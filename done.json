@@ -489,8 +489,7 @@
     "youtube_id": "FNFdJ7_mHTc",
     "date": "2026-11-29",
     "style": "manual",
-    "publish_at": "2026-11-29T12:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-11-29T12:30:00Z"
   },
   "120": {
     "title": "El tiburón de Groenlandia vive 400 años",
@@ -554,6 +553,14 @@
     "date": "2026-11-30",
     "style": "manual",
     "publish_at": "2026-11-30T21:00:00Z",
+    "comment_pending": true
+  },
+  "074": {
+    "title": "Por qué la sal derrite el hielo",
+    "youtube_id": "ojS0pqx-kXk",
+    "date": "2026-11-30",
+    "style": "manual",
+    "publish_at": "2026-12-01T00:30:00Z",
     "comment_pending": true
   }
 }
