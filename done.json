@@ -482,8 +482,7 @@
     "youtube_id": "11kgbwaqeqQ",
     "date": "2026-11-28",
     "style": "manual",
-    "publish_at": "2026-11-29T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-11-29T00:30:00Z"
   },
   "119": {
     "title": "El caracol tiene miles de dientes",
@@ -539,6 +538,14 @@
     "date": "2026-11-30",
     "style": "manual",
     "publish_at": "2026-11-30T15:00:00Z",
+    "comment_pending": true
+  },
+  "068": {
+    "title": "Por qué no se cae la Torre de Pisa",
+    "youtube_id": "ILOKUs8Bdh8",
+    "date": "2026-11-30",
+    "style": "manual",
+    "publish_at": "2026-11-30T17:30:00Z",
     "comment_pending": true
   }
 }
