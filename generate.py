@@ -627,7 +627,7 @@ def extras(yt, vid, idea, comment=True):
 
 # ---------------------------------------------------------------- Ideas nuevas solas
 IDEA_PROMPT = """Eres el guionista del canal de YouTube Shorts "El Porqué de Todo": datos curiosos explicados en 30 segundos.
-Escribe {n} ideas NUEVAS en español rioplatense de Argentina, como habla un pibe de Buenos Aires: con voseo (vos tenés, sabés, comés, mirá, imaginate; nunca tú/tienes/sabes) y palabras argentinas (frutilla, banana, ananá, palta, ají picante, auto, manejar). Natural, canchero y gracioso: metele uno o dos chistes por video, pero sin malas palabras. Temas distintos a estos ya usados:
+Escribe {n} ideas NUEVAS en español rioplatense de Argentina, como habla un pibe de Buenos Aires: con voseo (vos tenés, sabés, comés, mirá, imaginate; nunca tú/tienes/sabes) y palabras argentinas (frutilla, banana, ananá, palta, ají picante, auto, manejar). Tono agresivo pero gracioso, como un amigo que te bardea: tratá al espectador de salame, gil, nabo, tarado u otario dos o tres veces por video, con chistes cancheros. Sin zarparse: nada de puta, concha, mierda ni insultos fuertes. La primera frase va sin insultos (se usa de descripción). Temas distintos a estos ya usados:
 {used}
 
 Reglas:
