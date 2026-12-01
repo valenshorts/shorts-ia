@@ -509,6 +509,78 @@
     "desde": "2026-12-05"
   },
   {
+    "id": "132",
+    "title": "El cachalote, pedido de Subaru",
+    "yt_title": "El cachalote tiene el cerebro más grande del planeta 🐋",
+    "narration": "El cachalote tiene el cerebro más grande de todos los animales: unos ocho kilos. Baja a más de dos mil metros, aguanta más de una hora sin respirar, es el animal más ruidoso del planeta y pelea con calamares gigantes.",
+    "scenes": [
+      {
+        "image": "cartoon sperm whale"
+      }
+    ],
+    "tags": [
+      "animales",
+      "cachalote",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "cerebro",
+      "ocho kilos"
+    ],
+    "question": "¿Qué bicho querés que le toque al próximo? 🐋",
+    "nota": "Formato agresivo-gracioso, pedido del seguidor Subaru (demo/plugin/cachalote).",
+    "desde": "2026-12-06"
+  },
+  {
+    "id": "133",
+    "title": "Los perros, pedido de Uma",
+    "yt_title": "Tu perro entiende 165 palabras 🐶",
+    "narration": "La nariz de tu perro es única, como una huella digital. Huele miles de veces mejor que vos, no ve en blanco y negro, entiende unas ciento sesenta y cinco palabras y muchos se acomodan mirando al norte o al sur para hacer caca.",
+    "scenes": [
+      {
+        "image": "cartoon dog"
+      }
+    ],
+    "tags": [
+      "animales",
+      "perros",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "huella digital",
+      "165 palabras"
+    ],
+    "question": "¿Tu perro es más inteligente que vos? 🐶",
+    "nota": "Formato agresivo-gracioso, pedido de la seguidora Uma (demo/plugin/perros).",
+    "desde": "2026-12-06"
+  },
+  {
+    "id": "134",
+    "title": "La banana es una baya (versión random)",
+    "yt_title": "La banana es una baya y la frutilla no 🍌",
+    "narration": "La banana es una baya y la frutilla no. Además es un poquito radiactiva por el potasio, la planta no es un árbol sino una hierba gigante y casi todas las bananas que comprás son clones de la misma planta.",
+    "scenes": [
+      {
+        "image": "cartoon banana"
+      }
+    ],
+    "tags": [
+      "comida",
+      "banana",
+      "curiosidades"
+    ],
+    "playlist": "Comida increíble",
+    "highlight": [
+      "baya",
+      "clones"
+    ],
+    "question": "¿Sabías que la frutilla no es una baya? 🍌",
+    "nota": "Formato random con frases absurdas (demo/plugin/banana).",
+    "desde": "2026-12-07"
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
