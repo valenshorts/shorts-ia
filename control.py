@@ -1,0 +1,96 @@
+"""Control diario: ¿salió todo lo que tenía que salir hoy? Si algo anda mal, abre un issue (llega por mail).
+Si todo está bien, cierra los issues de control viejos. Lo corre control.yml a las 23:40 AR.
+Uso: python3 control.py   (necesita GH_TOKEN para issues y corridas; YT_* para chequear que los videos estén públicos)"""
+import json, os, subprocess, sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+AR = timezone(timedelta(hours=-3))
+ahora = datetime.now(timezone.utc)
+hoy = ahora.astimezone(AR).date()
+REPO = os.environ.get('GITHUB_REPOSITORY', 'valenshorts/shorts-ia')
+cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
+done = json.loads((ROOT / 'done.json').read_text(encoding='utf-8'))
+ideas = json.loads((ROOT / 'ideas.json').read_text(encoding='utf-8'))
+ig_done = json.loads((ROOT / 'ig_done.json').read_text(encoding='utf-8'))
+tt_done = json.loads((ROOT / 'tt_done.json').read_text(encoding='utf-8'))
+problemas, notas = [], []
+
+
+def gh(*a):
+    r = subprocess.run(['gh', *a], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ''
+
+
+def ar(iso):
+    return datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(AR)
+
+
+# 1) corridas que fallaron en las últimas 24 h
+runs = json.loads(gh('run', 'list', '-R', REPO, '-L', '60', '--json', 'name,conclusion,createdAt,url') or '[]')
+lim = (ahora - timedelta(hours=24)).isoformat()[:19]
+for r in runs:
+    if r['conclusion'] == 'failure' and r['createdAt'][:19] >= lim and r['name'] != 'Control diario':
+        problemas.append(f'Falló «{r["name"]}» ({ar(r["createdAt"]):%d/%m %H:%M}): {r["url"]}')
+
+# 2) YouTube: lo programado para hoy, ¿está público?
+hoy_yt = {k: v for k, v in done.items() if v.get('publish_at') and ar(v['publish_at']).date() == hoy
+          and ar(v['publish_at']) <= ahora.astimezone(AR)}
+esperados = len(cfg.get('publish_slots_ar') or [])
+salieron = len(hoy_yt)
+if salieron < esperados:
+    problemas.append(f'YouTube: hoy salieron {salieron} de {esperados} horarios '
+                     f'({", ".join(sorted(f"{ar(v["publish_at"]):%H:%M} {k}" for k, v in hoy_yt.items())) or "ninguno"})')
+if hoy_yt and os.environ.get('YT_CLIENT_ID'):
+    try:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        from stats import yt_refresh_token
+        creds = Credentials(None, refresh_token=yt_refresh_token(), client_id=os.environ['YT_CLIENT_ID'],
+                            client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token')
+        yt = build('youtube', 'v3', credentials=creds, cache_discovery=False)
+        ids = {v['youtube_id']: k for k, v in hoy_yt.items() if v.get('youtube_id')}
+        res = yt.videos().list(part='status', id=','.join(ids)).execute()
+        vistos = {}
+        for it in res.get('items', []):
+            vistos[it['id']] = it['status'].get('privacyStatus')
+        for vid, k in ids.items():
+            st = vistos.get(vid)
+            if st != 'public':
+                problemas.append(f'YouTube: el {k} (https://youtube.com/shorts/{vid}) está {st or "borrado"}, no público')
+    except Exception as e:
+        notas.append(f'No pude chequear YouTube: {str(e)[:150]}')
+
+# 3) Instagram y TikTok (borradores): ¿subieron algo hoy si había cola?
+publicos = [k for k, v in done.items() if v.get('youtube_id') and ar(v.get('publish_at') or (v['date'] + 'T12:00:00Z')) <= ahora.astimezone(AR)]
+for nombre, reg in (('Instagram', ig_done), ('TikTok (borradores)', tt_done)):
+    cola = [k for k in publicos if k not in reg]
+    hechos_hoy = [k for k, v in reg.items() if v.get('date') == hoy.isoformat()]
+    if cola and not hechos_hoy:
+        problemas.append(f'{nombre}: hoy no subió nada y hay {len(cola)} en cola')
+
+# 4) ¿queda material?
+pend = [x for x in ideas if str(x['id']) not in done]
+fechas = [ar(v['publish_at']).date() for v in done.values() if v.get('publish_at')]
+fechas += [date.fromisoformat(x['desde']) for x in pend if x.get('desde')]
+hasta = max(fechas + [hoy])
+if (hasta - hoy).days < 2 and len(pend) < 2 * max(esperados, 1):
+    problemas.append(f'Queda material de YouTube solo hasta el {hasta:%d/%m} ({len(pend)} ideas en cola): hace falta una tanda')
+
+# ---------------------------------------------------------------- aviso
+titulo = f'Control diario {hoy:%d/%m}'
+abiertos = json.loads(gh('issue', 'list', '-R', REPO, '--state', 'open', '--search', 'Control diario in:title',
+                         '--json', 'number,title') or '[]')
+print('\n'.join(problemas + notas) or 'Todo OK')
+if problemas:
+    cuerpo = '\n'.join(f'- {p}' for p in problemas + notas) + '\n\n_Lo abrió control.py. Se cierra solo cuando un control sale bien._'
+    if any(i['title'].startswith(titulo) for i in abiertos):
+        n = next(i['number'] for i in abiertos if i['title'].startswith(titulo))
+        gh('issue', 'comment', str(n), '-R', REPO, '-b', cuerpo)
+    else:
+        gh('issue', 'create', '-R', REPO, '-t', f'{titulo}: {len(problemas)} problema(s)', '-b', cuerpo)
+else:
+    for i in abiertos:
+        gh('issue', 'close', str(i['number']), '-R', REPO, '-c', f'Control del {hoy:%d/%m}: todo OK.')

@@ -38,6 +38,7 @@ jobs:
         run: |
           pip install -q google-api-python-client google-auth
           python stats.py
+          python resumen.py || echo "::warning::no se pudo armar stats/resumen.md"
 
       - name: Guardar stats/semana.json
         run: |

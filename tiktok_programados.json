@@ -1,0 +1,177 @@
+{
+  "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
+  "programados": [
+    {
+      "cuando": "01/12 13:00",
+      "carpeta": "muralla",
+      "id": "063",
+      "titulo": "La Gran Muralla no se ve desde el espacio",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "01/12 19:00",
+      "carpeta": "pisa",
+      "id": "068",
+      "titulo": "Por qué no se cae la Torre de Pisa",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "01/12 21:30",
+      "carpeta": "tripas",
+      "id": "071",
+      "titulo": "Por qué te suenan las tripas",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "02/12 13:00",
+      "carpeta": "sal",
+      "id": "074",
+      "titulo": "Por qué la sal derrite el hielo",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "02/12 16:00",
+      "carpeta": "cachalote",
+      "id": "132",
+      "titulo": "El cachalote (pedido de Subaru)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "02/12 19:00",
+      "carpeta": "cosquillas",
+      "id": "075",
+      "titulo": "Por qué no te podés hacer cosquillas",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "02/12 21:30",
+      "carpeta": "anana",
+      "id": "079",
+      "titulo": "El ananá te come mientras lo comés",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "03/12 13:00",
+      "carpeta": "cerebro",
+      "id": "081",
+      "titulo": "Tu cerebro gasta el 20% de tu energía",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "03/12 16:00",
+      "carpeta": "perros",
+      "id": "133",
+      "titulo": "Los perros (pedido de Uma)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "03/12 19:00",
+      "carpeta": "libertad",
+      "id": "083",
+      "titulo": "La Estatua de la Libertad era marrón",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "03/12 21:30",
+      "carpeta": "estomago",
+      "id": "086",
+      "titulo": "Tu estómago se renueva cada pocos días",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "04/12 13:00",
+      "carpeta": "jupiter",
+      "id": "088",
+      "titulo": "La tormenta gigante de Júpiter",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "04/12 16:00",
+      "carpeta": "banana",
+      "id": "134",
+      "titulo": "La banana (versión random)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "04/12 19:00",
+      "carpeta": "tardigrado",
+      "id": "044",
+      "titulo": "El osito de agua sobrevive en el espacio",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "04/12 21:30",
+      "carpeta": "elefantes",
+      "id": "058",
+      "titulo": "Los elefantes escuchan con los pies",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "05/12 13:00",
+      "carpeta": "mosquitos",
+      "id": "061",
+      "titulo": "Por qué los mosquitos te pican más a vos",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "05/12 16:00",
+      "carpeta": "venus",
+      "id": "126",
+      "titulo": "Venus (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "05/12 19:00",
+      "carpeta": "luciernagas",
+      "id": "078",
+      "titulo": "La luz de las luciérnagas",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "05/12 21:30",
+      "carpeta": "cleopatra",
+      "id": "127",
+      "titulo": "Cleopatra (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "06/12 13:00",
+      "carpeta": "miel",
+      "id": "128",
+      "titulo": "La miel (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "06/12 19:00",
+      "carpeta": "mitos",
+      "id": "129",
+      "titulo": "Mitos que te creíste (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "06/12 21:30",
+      "carpeta": "luna",
+      "id": "130",
+      "titulo": "La Luna (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "07/12 13:00",
+      "carpeta": "dormir",
+      "id": "131",
+      "titulo": "Dormir (versión puteada)",
+      "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "07/12 19:00",
+      "carpeta": "cuerpo",
+      "id": "125",
+      "titulo": "Tu cuerpo (versión puteada)",
+      "anotado": "2026-12-01"
+    }
+  ],
+  "no_publicar": [
+    "135",
+    "136"
+  ]
+}

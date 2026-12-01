@@ -1,0 +1,32 @@
+name: Control diario
+# Todos los días a las 23:40 AR revisa que haya salido todo: corridas en rojo, los Shorts de hoy públicos en YouTube,
+# Instagram y TikTok subiendo, y que quede material en la cola. Si algo falla abre un issue (llega por mail);
+# cuando un control sale bien, cierra los issues viejos. No cambia nada del canal.
+on:
+  schedule:
+    - cron: "40 2 * * *"    # 23:40 AR
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Controlar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python control.py
