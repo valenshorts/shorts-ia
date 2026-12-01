@@ -605,6 +605,30 @@
     "desde": "2026-12-08"
   },
   {
+    "id": "139",
+    "title": "Por qué se contagia el bostezo",
+    "yt_title": "¿Bostezaste? Te lo contagié 🥱",
+    "narration": "El bostezo se contagia: más o menos la mitad de la gente bosteza solo de ver a otro bostezar. Los bebés ya bostezan en la panza a las once semanas, una teoría dice que enfría el cerebro y hasta los perros se contagian los bostezos de sus dueños.",
+    "scenes": [
+      {
+        "image": "cartoon yawning person"
+      }
+    ],
+    "tags": [
+      "cuerpo humano",
+      "bostezo",
+      "curiosidades"
+    ],
+    "playlist": "Cuerpo humano",
+    "highlight": [
+      "contagia",
+      "bostezo"
+    ],
+    "question": "¿Bostezaste mirando esto? 🥱",
+    "nota": "Formato puteador re picante, motor del plugin (demo/plugin/bostezo).",
+    "desde": "2026-12-08"
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
