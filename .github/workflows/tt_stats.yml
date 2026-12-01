@@ -1,0 +1,39 @@
+name: Estadísticas de TikTok
+# Todos los días a las 08:45 AR guarda stats/tiktok.json y stats/tiktok.md (seguidores, vistas por video, mejores y peores)
+# con la API oficial de TikTok. Usa el mismo token que el workflow "TikTok" y comparte su grupo para no pisarse.
+# Si al token le faltan los permisos user.info.stats / video.list, stats/tiktok.md dice qué hacer.
+on:
+  schedule:
+    - cron: "45 11 * * *"   # 08:45 AR
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  tt_stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer estadísticas de TikTok
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: python tt_stats.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add stats/ tt_token.enc
+          git commit -qm "Estadísticas de TikTok" || { echo "nada nuevo"; exit 0; }
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 15; done
+          echo "::error::No se pudo guardar (ojo: tt_token.enc puede haber cambiado)"; exit 1
