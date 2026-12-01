@@ -1,0 +1,220 @@
+{
+ "id": "081",
+ "title": "Tu cerebro gasta el 20% de tu energía",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "pesa",
+   "text": "Mirá vos, salame: tu cerebro pesa más o menos el dos por ciento de tu cuerpo. El tuyo, capaz menos."
+  },
+  {
+   "key": "gasta",
+   "text": "Pero gasta cerca del veinte por ciento de toda tu energía, gil."
+  },
+  {
+   "key": "sillon",
+   "text": "Incluso cuando estás tirado en el sillón sin hacer nada, como siempre, nabo, tu cerebro sigue trabajando a toda máquina: controla tu respiración, tu corazón, ordena recuerdos y mantiene todo funcionando."
+  },
+  {
+   "key": "cansa",
+   "text": "Por eso pensar mucho cansa de verdad. Vos no corrés ese riesgo, tarado."
+  },
+  {
+   "key": "dormir",
+   "text": "Y por eso, cuando no dormís bien, lo primero que se te apaga es la cabeza. Andá a dormir, pelotudo."
+  }
+ ],
+ "keywords": [
+  "cerebro",
+  "dos",
+  "por",
+  "ciento",
+  "veinte",
+  "energía",
+  "sillón",
+  "máquina",
+  "respiración",
+  "corazón",
+  "recuerdos",
+  "cansa",
+  "dormís",
+  "apaga",
+  "cabeza"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "brillo",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "cerebro"
+  },
+  {
+   "tipo": "boom",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "veinte"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "inicio": 0.1
+  },
+  {
+   "tipo": "subida",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "cansa"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "apaga"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

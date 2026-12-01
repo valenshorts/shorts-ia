@@ -1,0 +1,226 @@
+{
+ "id": "086",
+ "title": "Tu estómago se renueva cada pocos días",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "acido",
+   "text": "Agarrate, salame: el ácido de tu estómago es tan fuerte que puede deshacer la carne."
+  },
+  {
+   "key": "porque",
+   "text": "Entonces, ¿por qué no se deshace el estómago, gil? Buena pregunta para alguien como vos."
+  },
+  {
+   "key": "formas",
+   "text": "Porque se protege de dos formas, nabo."
+  },
+  {
+   "key": "moco",
+   "text": "Primero, fabrica una capa de moco espeso que lo cubre por dentro. Sí, moco. No pongas esa cara, tarado."
+  },
+  {
+   "key": "renueva",
+   "text": "Y segundo, se renueva todo el tiempo: las células del revestimiento se reemplazan cada pocos días, otario."
+  },
+  {
+   "key": "danio",
+   "text": "Si el ácido daña algunas, ya hay otras nuevas listas. Un equipo que labura más que vos, boludo."
+  },
+  {
+   "key": "nuevo",
+   "text": "Tu estómago, por dentro, es nuevo casi cada semana. Tu cabeza, en cambio, sigue igual de vacía, pelotudo."
+  }
+ ],
+ "keywords": [
+  "ácido",
+  "estómago",
+  "carne",
+  "deshace",
+  "protege",
+  "moco",
+  "espeso",
+  "renueva",
+  "células",
+  "días",
+  "nuevas",
+  "nuevo",
+  "semana"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "ácido"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "inicio": 0.1
+  },
+  {
+   "tipo": "brillo",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "moco"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "renueva"
+  },
+  {
+   "tipo": "campana",
+   "escena": 6,
+   "gain": 0.7,
+   "palabra": "nuevo"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

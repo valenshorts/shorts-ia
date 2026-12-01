@@ -1,0 +1,227 @@
+{
+ "id": "074",
+ "title": "Por qué la sal derrite el hielo",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "derrite",
+   "text": "Escuchame, salame: cuando echás sal sobre el hielo, el hielo se derrite aunque haga un frío de locos, gil."
+  },
+  {
+   "key": "mezcla",
+   "text": "La sal se mezcla con el agua y le hace mucho más difícil congelarse. Química básica, nabo."
+  },
+  {
+   "key": "cero",
+   "text": "El agua pura se congela a cero grados, pero el agua salada necesita mucho más frío. ¿Me seguís, tarado?"
+  },
+  {
+   "key": "ciudades",
+   "text": "Por eso en las ciudades con nieve tiran sal en las calles. No es para condimentar la vereda, boludo."
+  },
+  {
+   "key": "limite",
+   "text": "Pero hay un límite, papafrita: si hace más de unos veintiún grados bajo cero, ni la sal sirve."
+  },
+  {
+   "key": "congela",
+   "text": "Ahí el agua salada también se congela. Y vos también, pelotudo. Abrigate."
+  }
+ ],
+ "keywords": [
+  "sal",
+  "hielo",
+  "derrite",
+  "frío",
+  "congelarse",
+  "cero",
+  "salada",
+  "nieve",
+  "calles",
+  "límite",
+  "veintiún",
+  "congela"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "brillo",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "derrite"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "mezcla"
+  },
+  {
+   "tipo": "grave",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "cero"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "calles"
+  },
+  {
+   "tipo": "boom",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "límite"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "congela"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

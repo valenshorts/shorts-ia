@@ -1,0 +1,228 @@
+{
+ "id": "079",
+ "title": "El ananá te come mientras lo comés",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "come",
+   "text": "Agarrate, salame: cuando comés ananá, el ananá también te come a vos."
+  },
+  {
+   "key": "proteinas",
+   "text": "Tiene una sustancia que deshace proteínas, y tu lengua está hecha de proteínas, gil."
+  },
+  {
+   "key": "hormigueo",
+   "text": "Por eso, si comés mucho, sentís un hormigueo y la lengua medio lastimada. Te lo buscaste, nabo."
+  },
+  {
+   "key": "repara",
+   "text": "Tranqui, tarado: tu boca se repara rápido, y el ácido del estómago desactiva la sustancia."
+  },
+  {
+   "key": "ablandar",
+   "text": "Es tan bestia deshaciendo proteínas que se usa para ablandar carne, otario."
+  },
+  {
+   "key": "pizzas",
+   "text": "Por eso el ananá cocido, como en las pizzas, ya no pica. Así que dejá de llorar por la pizza con ananá, pelotudo."
+  }
+ ],
+ "keywords": [
+  "ananá",
+  "come",
+  "proteínas",
+  "lengua",
+  "hormigueo",
+  "lastimada",
+  "repara",
+  "estómago",
+  "ablandar",
+  "carne",
+  "cocido",
+  "pizzas",
+  "pica"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "come"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "proteínas"
+  },
+  {
+   "tipo": "subida",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "hormigueo"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "repara"
+  },
+  {
+   "tipo": "boom",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "carne"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.7,
+   "palabra": "pica"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

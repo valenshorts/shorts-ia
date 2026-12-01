@@ -1,0 +1,218 @@
+{
+ "id": "088",
+ "title": "La tormenta gigante de Júpiter",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "jupiter",
+   "text": "Mirá esto, salame: en Júpiter hay una tormenta más grande que la Tierra entera."
+  },
+  {
+   "key": "mancha",
+   "text": "Se llama la Gran Mancha Roja, gil. Re original el nombre."
+  },
+  {
+   "key": "huracan",
+   "text": "Es un huracán gigante, con vientos de cientos de kilómetros por hora, que lleva girando por lo menos ciento cincuenta años, y quizás mucho más. Más años que tu tía haciendo dieta, nabo."
+  },
+  {
+   "key": "achicando",
+   "text": "Y en las últimas décadas se está achicando, tarado."
+  },
+  {
+   "key": "desaparecer",
+   "text": "Algún día, esa tormenta que vieron nuestros tatarabuelos podría desaparecer. Como vos cuando hay que lavar los platos, pelotudo."
+  }
+ ],
+ "keywords": [
+  "Júpiter",
+  "tormenta",
+  "Tierra",
+  "Gran",
+  "Mancha",
+  "Roja",
+  "huracán",
+  "vientos",
+  "ciento",
+  "cincuenta",
+  "años",
+  "achicando",
+  "desaparecer"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "tormenta"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "Mancha"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "huracán"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "achicando"
+  },
+  {
+   "tipo": "campana",
+   "escena": 4,
+   "gain": 0.7,
+   "palabra": "desaparecer"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

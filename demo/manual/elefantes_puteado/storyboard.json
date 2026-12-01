@@ -1,0 +1,229 @@
+{
+ "id": "058",
+ "title": "Los elefantes escuchan con los pies",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "pies",
+   "text": "Atención, salame: los elefantes pueden escuchar con los pies."
+  },
+  {
+   "key": "grave",
+   "text": "Cuando un elefante hace un sonido muy grave, la vibración no solo viaja por el aire, gil."
+  },
+  {
+   "key": "suelo",
+   "text": "También viaja por el suelo, a varios kilómetros. Y vos no escuchás a tu vieja desde la otra pieza, nabo."
+  },
+  {
+   "key": "patas",
+   "text": "Otros elefantes la sienten a través de sus patas, que tienen sensores especiales, tarado."
+  },
+  {
+   "key": "quietos",
+   "text": "A veces se quedan quietos, con una pata levantada, como si escucharan atentos. Más atentos que vos en clase, boludo."
+  },
+  {
+   "key": "avisan",
+   "text": "Así se avisan de peligros o se encuentran con su manada, sin verse ni oírse por el aire. Ellos sí tienen grupo, pelotudo."
+  }
+ ],
+ "keywords": [
+  "elefantes",
+  "escuchar",
+  "pies",
+  "grave",
+  "vibración",
+  "suelo",
+  "kilómetros",
+  "patas",
+  "sensores",
+  "quietos",
+  "pata",
+  "atentos",
+  "peligros",
+  "manada"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "pies"
+  },
+  {
+   "tipo": "grave",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "grave"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "suelo"
+  },
+  {
+   "tipo": "subida",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "sensores"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "quietos"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.7,
+   "palabra": "manada"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}

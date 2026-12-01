@@ -1,0 +1,232 @@
+{
+ "id": "044",
+ "title": "El osito de agua sobrevive en el espacio",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "animal",
+   "text": "Escuchame, gil: hay un bicho que sobrevivió en el espacio sin ninguna protección: el tardígrado, también llamado osito de agua."
+  },
+  {
+   "key": "mide",
+   "text": "Mide menos de un milímetro y vive en el musgo. Chiquito y más guapo que vos, salame."
+  },
+  {
+   "key": "nave",
+   "text": "En 2007 lo mandaron afuera de una nave, expuesto al vacío y a la radiación. Muchos volvieron vivos, nabo. Vos no aguantás un día sin wifi."
+  },
+  {
+   "key": "truco",
+   "text": "Su truco es secarse por completo, encogerse como una pelotita y apagarse casi del todo. Así puede aguantar años, tarado."
+  },
+  {
+   "key": "agua",
+   "text": "Le ponés una gota de agua, y en un rato vuelve a caminar. Más rápido que vos un lunes, pelotudo."
+  }
+ ],
+ "keywords": [
+  "espacio",
+  "tardígrado",
+  "osito",
+  "agua",
+  "milímetro",
+  "musgo",
+  "nave",
+  "vacío",
+  "radiación",
+  "vivos",
+  "secarse",
+  "pelotita",
+  "años",
+  "gota",
+  "caminar"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "brillo",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "tardígrado"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "milímetro"
+  },
+  {
+   "tipo": "boom",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "vacío"
+  },
+  {
+   "tipo": "subida",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "vivos"
+  },
+  {
+   "tipo": "grave",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "secarse"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "gota"
+  },
+  {
+   "tipo": "campana",
+   "escena": 4,
+   "gain": 0.7,
+   "palabra": "caminar"
+  }
+ ],
+ "nota": "Versión puteada (01/12): insultos livianos y frecuentes, TikTok-safe."
+}
