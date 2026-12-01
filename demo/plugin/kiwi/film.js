@@ -3,12 +3,12 @@
   const G = globalThis.G, C = globalThis.C;
   const { CX, clamp, lerp, pop, out, cue } = C;
   const ev = {
-    fruta: cue(0, 'fruta'), heladera: cue(0, 'heladera'), pajaro: cue(0, 'pájaro'),
+    almendra: cue(0, 'almendra'), nuez: cue(0, 'nuez'), fruta: cue(0, 'fruta'), pajaro: cue(0, 'pájaro'),
     vuela: cue(1, 'vuela'), tres: cue(1, 'tres'), plumas: cue(1, 'plumas'), reunion: cue(1, 'reunión'),
     nariz: cue(2, 'nariz'), pico: cue(2, 'pico'), lombrices: cue(2, 'lombrices'), medias: cue(2, 'medias'),
     huevo: cue(3, 'huevo'), quinto: cue(3, 'quinto'), nene: cue(3, 'nene'),
     macho: cue(4, 'macho'), meses: cue(4, 'meses'), gimnasio: cue(4, 'gimnasio'),
-    bicho: cue(5, 'bicho'), compartilo: cue(5, 'compartilo'), video: cue(5, 'video'),
+    tenes: cue(5, 'almendra'), bicho: cue(5, 'bicho'), compartilo: cue(5, 'compartilo'), video: cue(5, 'video'),
   };
   const BR = '#8A6440', BD = '#5C4028', BL = '#B08A5E';
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => { if (t > t0) C.text(ctx, s, x, y, { size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }); };
@@ -69,22 +69,30 @@
   C.film([
     function hook(ctx, t, a) {
       C.bg(ctx, '#2A3A5A', '#0E1630');
-      const bird = t > ev.pajaro - 0.15;
-      // heladera abierta con el kiwi fruta podrido
+      const fr = t > ev.fruta - 0.2, bird = t > ev.pajaro - 0.15;
+      // almendra ofendida (pedido de Almendra)
+      const ak = fr ? 1 - out(t, ev.fruta - 0.2, 0.3) : 1;
+      if (ak > 0.01) { ctx.save(); ctx.globalAlpha = ak; ctx.translate(CX, 1090); const s = 1.4 * pop(t, a, 0.5); ctx.scale(s, s); ctx.rotate(Math.sin(t * 2) * 0.06);
+        G.poly(ctx, [[0, -230], [70, -180], [120, -60], [125, 60], [90, 170], [0, 215], [-90, 170], [-125, 60], [-120, -60], [-70, -180]], { fill: '#C68A52', lw: 7, seed: 700 });
+        for (let k = 0; k < 6; k++) G.line(ctx, [[-60 + k * 24, -150 + (k % 2) * 30], [-50 + k * 22, 120 - (k % 3) * 20]], { color: '#9A6434', lw: 4, seed: 701 + k });
+        const angry = t > ev.nuez - 0.1;
+        G.ellipse(ctx, -40, -20, 13, angry ? 16 : 13, { fill: '#111', lw: 2, seed: 710 }); G.ellipse(ctx, 40, -20, 13, angry ? 16 : 13, { fill: '#111', lw: 2, seed: 711 });
+        if (angry) { G.line(ctx, [[-66, -58], [-20, -42]], { lw: 6, seed: 712 }); G.line(ctx, [[66, -58], [20, -42]], { lw: 6, seed: 713 }); G.ellipse(ctx, 0, 50, 26, 18, { fill: '#2A1020', lw: 5, seed: 714 }); }
+        else G.line(ctx, [[-24, 50], [0, 60], [24, 50]], { lw: 5, seed: 715 });
+        ctx.restore();
+        C.pill(ctx, t, ev.almendra, 'pedido de almendra', CX, 660, '#FFD22E');
+        BIG(ctx, t, ev.nuez, '¿NUEZ?', CX, 770, '#FF8A8A', 110); }
+      // las frutas
       const fk = bird ? 1 - out(t, ev.pajaro - 0.15, 0.3) : 1;
-      if (fk > 0.01) { ctx.save(); ctx.globalAlpha = fk;
-        G.rrect(ctx, 290, 620, 500, 700, 30, { fill: '#E8EEF4', lw: 7, seed: 540 }); G.rrect(ctx, 320, 650, 440, 640, 18, { fill: '#FDF8E0', lw: 4, seed: 541 });
-        C.glow(ctx, CX, 820, 220, '255,250,200', 0.35);
-        G.line(ctx, [[320, 900], [760, 900]], { lw: 5, seed: 542 }); G.line(ctx, [[320, 1100], [760, 1100]], { lw: 5, seed: 543 });
-        kiwiFruit(ctx, 460, 850, pop(t, ev.fruta - 0.2, 0.4), false);
-        kiwiFruit(ctx, 620, 860, pop(t, ev.fruta, 0.4), true);
-        if (t > ev.heladera) for (let k = 0; k < 3; k++) { const p = (t * 0.8 + k / 3) % 1; ctx.save(); ctx.globalAlpha = (1 - p) * 0.8; G.line(ctx, [[480 + k * 60, 800 - p * 120], [500 + k * 60 + Math.sin(t * 4 + k) * 14, 760 - p * 120]], { color: '#8FD45A', lw: 6, seed: 544 + k }); ctx.restore(); }
-        C.pill(ctx, t, ev.heladera, 'podrida desde marzo', CX, 1220, '#8FD45A');
+      if (fr && fk > 0.01) { ctx.save(); ctx.globalAlpha = fk;
+        kiwiFruit(ctx, 400, 1020, 1.5 * pop(t, ev.fruta - 0.2, 0.4), false);
+        kiwiFruit(ctx, 690, 1040, 1.5 * pop(t, ev.fruta, 0.4), true);
+        C.pill(ctx, t, ev.fruta, 'fruta peluda', CX, 760, '#8FD45A');
         ctx.restore(); }
       if (bird) { G.rays(ctx, CX, 1050, { n: 16, r0: 250, r1: 1200, color: '#FFD22E', lw: 10, alpha: 0.18, spin: t * 0.4 });
         kiwi(ctx, 470, 1300, 1.5 * pop(t, ev.pajaro - 0.15, 0.5), t, { mood: 'angry' });
         BIG(ctx, t, ev.pajaro, 'ES UN PÁJARO', CX, 720, '#fff', 104); }
-      return ['El kiwi', 'no es solo una *fruta*'];
+      return [t < ev.fruta - 0.2 ? 'Pedido de Almendra' : 'El kiwi', t < ev.fruta - 0.2 ? 'la que se llama como una *nuez*' : 'no es solo una *fruta*'];
     },
     function alas(ctx, t, a) {
       forest(ctx, t);
@@ -152,7 +160,7 @@
       kiwi(ctx, 250, 1300, 0.95 * pop(t, a, 0.5), t, { mood: 'proud', walk: t < ev.bicho });
       kiwiFruit(ctx, 870, 1180, pop(t, ev.bicho - 0.2, 0.4), false);
       if (t > ev.bicho) C.text(ctx, '=', 720, 1200, { size: 120 * pop(t, ev.bicho, 0.3), color: '#fff', stroke: '#0b1030', strokeW: 10 });
-      C.pill(ctx, t, ev.bicho, 'la fruta va por él', CX, 650, '#8FD45A');
+      if (t < ev.bicho) C.pill(ctx, t, ev.tenes, 'para almendra', CX, 650, '#FFD22E'); else C.pill(ctx, t, ev.bicho, 'la fruta va por él', CX, 650, '#8FD45A');
       BIG(ctx, t, ev.compartilo, 'COMPARTILO', CX, 790, '#fff', 100);
       return ['Por este bicho', 'se llama *kiwi* la fruta'];
     },

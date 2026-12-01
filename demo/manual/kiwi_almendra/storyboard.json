@@ -1,0 +1,264 @@
+{
+ "id": "137",
+ "title": "El kiwi (pedido de Almendra)",
+ "nota": "Puteador re picante (01/12). Subtítulos censurados.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Una tal Almendra me pidió este video de mierda, y encima la pelotuda se llama como una nuez. Ahí va: el kiwi no es solo una fruta peluda, también es un pájaro, la concha de la lora."
+  },
+  {
+   "key": "alas",
+   "text": "Un pájaro que no vuela un carajo. Tiene alas de unos tres centímetros escondidas abajo de las plumas. Al pedo, como vos en una reunión, zopenco."
+  },
+  {
+   "key": "nariz",
+   "text": "Es el único pájaro con la nariz en la punta del pico: huele las lombrices bajo tierra. Vos no olés ni tus medias, forro de mierda."
+  },
+  {
+   "key": "huevo",
+   "text": "La hembra pone un huevo que pesa casi un quinto de su cuerpo. Es como parir un nene de tres años, la puta madre."
+  },
+  {
+   "key": "macho",
+   "text": "Y después el macho se pasa casi tres meses empollándolo. Más aguante que vos en el gimnasio, mamerto."
+  },
+  {
+   "key": "cierre",
+   "text": "Ahí tenés, Almendra. Y la fruta se llama kiwi por este bicho, no al revés, cabeza de termo. Compartilo, que yo tampoco vuelo y nadie me hace un video."
+  }
+ ],
+ "keywords": [
+  "almendra",
+  "nuez",
+  "kiwi",
+  "fruta",
+  "pájaro",
+  "vuela",
+  "tres",
+  "centímetros",
+  "plumas",
+  "reunión",
+  "nariz",
+  "pico",
+  "lombrices",
+  "medias",
+  "huevo",
+  "quinto",
+  "nene",
+  "años",
+  "macho",
+  "meses",
+  "gimnasio",
+  "bicho",
+  "compartilo",
+  "video"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "nuez"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "pájaro"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "vuela"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "nariz"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "huevo"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "meses"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.6,
+   "palabra": "compartilo"
+  }
+ ],
+ "idea": {
+  "title": "El kiwi es un pájaro que no vuela (pedido de Almendra)",
+  "yt_title": "El kiwi es un pájaro (y pone un huevo GIGANTE) 🥝",
+  "narration": "El kiwi también es un pájaro de Nueva Zelanda. No vuela, tiene alas de unos tres centímetros, es el único pájaro con la nariz en la punta del pico, la hembra pone un huevo de casi un quinto de su peso y el macho lo empolla casi tres meses.",
+  "scenes": [
+   {
+    "image": "cartoon kiwi bird"
+   }
+  ],
+  "tags": [
+   "animales",
+   "kiwi",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "pájaro",
+   "huevo"
+  ],
+  "question": "¿Sabías que el kiwi era un pájaro? 🥝",
+  "nota": "Formato puteador re picante, motor del plugin (demo/plugin/kiwi).",
+  "desde": "2026-12-08"
+ }
+}
