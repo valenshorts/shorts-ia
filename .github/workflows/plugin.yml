@@ -75,7 +75,8 @@ jobs:
             D="demo/plugin/$c"
             if [ "${{ github.event.inputs.accion }}" = "publicar" ] && [ -f "$D/video.mp4" ] && [ -f "$D/qa.txt" ] && [ ! -s "$D/qa.txt" ]; then
               ID=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['id'])"); mkdir -p manual && cp "$D/video.mp4" "manual/$ID.mp4" && echo "En cola (ya estaba armado): manual/$ID.mp4"
-              git add manual/ && git commit -qm "Plugin: $c (publicar)" || true
+              python3 demo/plugin/encolar.py "$D" || true
+              git add manual/ ideas.json && git commit -qm "Plugin: $c (publicar)" || true
               for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then break; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
               continue
             fi
@@ -98,10 +99,10 @@ jobs:
             rm -rf "$D/engine" "$D/out" "$D/assets/voz.wav"
             if [ "${{ github.event.inputs.accion }}" = "publicar" ]; then
               if [ -s "$D/qa.txt" ]; then echo "::warning::$c tiene tramos quietos o negros: no se publica"
-              else ID=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['id'])"); mkdir -p manual && cp "$D/video.mp4" "manual/$ID.mp4" && echo "En cola: manual/$ID.mp4"; fi
+              else ID=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['id'])"); mkdir -p manual && cp "$D/video.mp4" "manual/$ID.mp4" && echo "En cola: manual/$ID.mp4"; python3 demo/plugin/encolar.py "$D" || true; fi
             fi
             # se guarda video por video (si algo se corta, lo hecho queda)
-            git add demo/plugin/ demo/manual/ manual/ 2>/dev/null || true
+            git add demo/plugin/ demo/manual/ manual/ ideas.json 2>/dev/null || true
             git commit -qm "Plugin: $c (${{ github.event.inputs.accion }})" || true
             for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then break; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
           done
