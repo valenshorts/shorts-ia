@@ -17,8 +17,8 @@
   C.film([
     function animal(ctx, t, a) {
       C.space(ctx, t);
-      C.earth(ctx, 200, 1700, 500, t * 0.3);
-      tardi(ctx, CX + Math.sin(t * 0.7) * 40, 960 + Math.cos(t * 0.9) * 30, 1.3 * pop(t, ev.tardigrado - 0.2, 0.6), t);
+      C.earth(ctx, 200, 1700, 500, t * 0.8);
+      tardi(ctx, CX + Math.sin(t * 0.7) * 40, 960 + Math.cos(t * 0.9) * 30, 1.3 * pop(t, Math.min(ev.tardigrado - 0.2, a + 0.5), 0.6), t);
       C.pill(ctx, t, ev.osito, 'osito de agua', CX, 1250, '#5fb8ff');
       return ['Sobrevivió en el espacio', 'el *tardígrado*'];
     },
