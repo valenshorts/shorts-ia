@@ -15,9 +15,11 @@ PIDE = re.compile(r'\b(hac[eé]|hagan|haz|hacer|pod[eé]s|podr[ií]as?|quiero|qu
                   re.I)
 NO = re.compile(r'^\W*(s[ií]+|no+|ya lo sab[ií]a|jaja+|ja+|xd+|primero|first)\W*$', re.I)
 
-out_p = ROOT / 'pedidos.json'
-data = json.loads(out_p.read_text(encoding='utf-8')) if out_p.exists() else {'visto': [], 'pedidos': []}
-visto = set(data['visto'])
+out_p, visto_p = ROOT / 'pedidos.json', ROOT / 'pedidos_visto.json'   # visto aparte: pedidos.json queda chico
+data = json.loads(out_p.read_text(encoding='utf-8')) if out_p.exists() else {'pedidos': []}
+lista_visto = json.loads(visto_p.read_text()) if visto_p.exists() else data.pop('visto', [])
+data.pop('visto', None)
+visto = set(lista_visto)
 nuevos = []
 
 
@@ -29,7 +31,7 @@ def es_pedido(t):
 def anotar(red, cid, video, autor, texto, fecha):
     if cid in visto:
         return
-    visto.add(cid); data['visto'].append(cid)
+    visto.add(cid); lista_visto.append(cid)
     if es_pedido(texto):
         p = {'id': cid, 'red': red, 'video': video, 'autor': autor, 'texto': texto.strip()[:300],
              'fecha': fecha[:10], 'hecho': False}
@@ -85,7 +87,7 @@ try:
 except Exception as e:
     print('[ig] no pude leer comentarios:', str(e)[:200])
 
-data['visto'] = data['visto'][-5000:]
+visto_p.write_text(json.dumps(lista_visto[-5000:]) + '\n', encoding='utf-8')
 data['actualizado'] = ahora[:16]
 out_p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 pend = [p for p in data['pedidos'] if not p['hecho']]
