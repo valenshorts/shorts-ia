@@ -1,1 +1,0 @@
-[Parsed_freezedetect_0 @ 0x7fd83c001c80] lavfi.freezedetect.freeze_start: 4
