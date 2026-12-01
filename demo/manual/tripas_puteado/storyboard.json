@@ -1,0 +1,227 @@
+{
+ "id": "071",
+ "title": "Por qué te suenan las tripas",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "suenan",
+   "text": "Escuchame, sorete: las tripas te suenan todo el tiempo, no solo cuando tenés hambre."
+  },
+  {
+   "key": "ondas",
+   "text": "Tu intestino se aprieta en ondas para empujar la comida, el líquido y el aire. Una licuadora con patas, eso sos, boludo."
+  },
+  {
+   "key": "lleno",
+   "text": "Cuando está lleno, la comida amortigua el ruido, gil."
+  },
+  {
+   "key": "vacio",
+   "text": "Pero cuando está vacío, solo quedan aire y jugos, y suena mucho más fuerte. Como un camión, la puta que te parió."
+  },
+  {
+   "key": "limpieza",
+   "text": "Y hay algo más, cabeza de termo: unas dos horas después de comer, el intestino hace una limpieza con ondas fuertes."
+  },
+  {
+   "key": "rugido",
+   "text": "Ese rugido no siempre es hambre, mamerto."
+  },
+  {
+   "key": "barriendo",
+   "text": "A veces es tu cuerpo barriendo la mugre. Como deberías hacer vos con tu pieza, forro de mierda."
+  }
+ ],
+ "keywords": [
+  "tripas",
+  "suenan",
+  "tiempo",
+  "hambre",
+  "intestino",
+  "ondas",
+  "lleno",
+  "amortigua",
+  "vacío",
+  "aire",
+  "fuerte",
+  "limpieza",
+  "rugido",
+  "barriendo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "grave",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "suenan"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "ondas"
+  },
+  {
+   "tipo": "boom",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "fuerte"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "limpieza"
+  },
+  {
+   "tipo": "campana",
+   "escena": 6,
+   "gain": 0.7,
+   "palabra": "barriendo"
+  }
+ ],
+ "nota": "Versión re puteada (01/12, pedido de Valentín: insultos picantes)."
+}

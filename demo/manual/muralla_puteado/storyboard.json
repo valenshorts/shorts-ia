@@ -1,0 +1,229 @@
+{
+ "id": "063",
+ "title": "La Gran Muralla no se ve desde el espacio",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "escuchaste",
+   "text": "Escuchame, pedazo de salamín: seguro escuchaste que la Gran Muralla China se ve desde el espacio."
+  },
+  {
+   "key": "mentira",
+   "text": "Es mentira, la concha de la lora. Te mintieron toda la vida, gil de goma."
+  },
+  {
+   "key": "angosta",
+   "text": "Es larguísima, pero muy angosta, y es del mismo color que la tierra que la rodea. Camuflada como tu ex, pelotudo."
+  },
+  {
+   "key": "astronautas",
+   "text": "Los astronautas lo dicen: a simple vista no se distingue un carajo, cabeza de termo."
+  },
+  {
+   "key": "cabello",
+   "text": "Es como intentar ver un cabello a varios metros de distancia. Y vos no ves ni el control de la tele, forro."
+  },
+  {
+   "key": "luces",
+   "text": "Lo que sí se ve de noche desde el espacio son las luces de las ciudades, las carreteras iluminadas y hasta los barcos de pesca en el mar. Así que dejá de repetir boludeces, la puta madre."
+  }
+ ],
+ "keywords": [
+  "Gran",
+  "Muralla",
+  "espacio",
+  "mentira",
+  "larguísima",
+  "angosta",
+  "color",
+  "astronautas",
+  "distingue",
+  "cabello",
+  "metros",
+  "luces",
+  "ciudades",
+  "barcos"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "inicio": 0.1
+  },
+  {
+   "tipo": "boom",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "mentira"
+  },
+  {
+   "tipo": "grave",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "angosta"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "astronautas"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "cabello"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.7,
+   "palabra": "luces"
+  }
+ ],
+ "nota": "Versión re puteada (01/12, pedido de Valentín: insultos picantes)."
+}

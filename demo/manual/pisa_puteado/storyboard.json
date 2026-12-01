@@ -1,0 +1,231 @@
+{
+ "id": "068",
+ "title": "Por qué no se cae la Torre de Pisa",
+ "pause": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "salvaron",
+   "text": "Agarrate, papafrita: la Torre de Pisa estuvo a punto de caerse, y la salvaron sacándole tierra."
+  },
+  {
+   "key": "inclinarse",
+   "text": "La Torre de Pisa empezó a inclinarse cuando todavía la estaban construyendo, hace más de ochocientos años. Una obra bien argentina, la reconcha de la lora."
+  },
+  {
+   "key": "suelo",
+   "text": "El suelo debajo es blando, como arena mojada, y un lado se hundió más que el otro. Como tu autoestima, zapallo."
+  },
+  {
+   "key": "siglos",
+   "text": "Durante siglos se fue inclinando cada vez más, y nadie hizo una mierda."
+  },
+  {
+   "key": "ingenieros",
+   "text": "Entonces los ingenieros sacaron tierra con mucho cuidado de debajo del lado alto. Genios. No como vos, pedazo de gil."
+  },
+  {
+   "key": "enderezo",
+   "text": "La torre se enderezó unos cuarenta centímetros, y hoy es más segura que nunca. Más derecha que vos después del boliche, pelotudo."
+  }
+ ],
+ "keywords": [
+  "Torre",
+  "Pisa",
+  "caerse",
+  "tierra",
+  "inclinarse",
+  "ochocientos",
+  "blando",
+  "arena",
+  "hundió",
+  "siglos",
+  "ingenieros",
+  "sacaron",
+  "enderezó",
+  "cuarenta",
+  "centímetros",
+  "segura"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "caerse"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "inclinarse"
+  },
+  {
+   "tipo": "grave",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "hundió"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "inclinando"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "sacaron"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.7,
+   "palabra": "segura"
+  }
+ ],
+ "nota": "Versión re puteada (01/12, pedido de Valentín: insultos picantes)."
+}
