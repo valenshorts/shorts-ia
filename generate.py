@@ -483,6 +483,9 @@ def youtube_title(idea):
 
 def youtube_description(idea):
     hook = sentences(idea["narration"])[0]
+    if ":" in hook[:45]:  # el llamado del gancho ("Escuchame, forro: ...") no va en la descripción
+        hook = hook.split(":", 1)[1].strip()
+        hook = hook[:1].upper() + hook[1:]
     tags = [re.sub(r"[^\wáéíóúñü]", "", t.lower()) for t in idea.get("tags", [])]
     hashtags = " ".join(f"#{t}" for t in dict.fromkeys(tags + ["curiosidades", "sabiasque", "datoscuriosos", "shorts"]) if t)
     return (f"{hook}\n\n"
@@ -627,12 +630,12 @@ def extras(yt, vid, idea, comment=True):
 
 # ---------------------------------------------------------------- Ideas nuevas solas
 IDEA_PROMPT = """Eres el guionista del canal de YouTube Shorts "El Porqué de Todo": datos curiosos explicados en 30 segundos.
-Escribe {n} ideas NUEVAS en español rioplatense de Argentina, como habla un pibe de Buenos Aires: con voseo (vos tenés, sabés, comés, mirá, imaginate; nunca tú/tienes/sabes) y palabras argentinas (frutilla, banana, ananá, palta, ají picante, auto, manejar). Tono re zarpado y gracioso, como un amigo argentino que te bardea sin filtro: puteá al espectador casi en cada frase, con puteadas FUERTES y VARIADAS, distintas en cada video (no repitas siempre las mismas; mezclá entre: la concha de la lora, la puta madre, la puta que te parió, hijo de puta, forro de mierda, pedazo de mierda, sorete, soretazo, pelotudo, pelotudo a cuerda, boludo, flor de boludo, mogólico, pajero, cagón, chupapija, la concha de tu hermana, andá a cagar, me cago en todo, cabeza de termo, salamín, ortiva, forro, garca, tarado), con chistes cancheros y bien argentinos. Que quede re divertido: la puteada es parte del chiste, no un insulto suelto. Nada de discriminación (ni por gordo, raza, religión ni orientación) ni chistes de violencia. La primera frase va sin insultos (se usa de descripción). Temas distintos a estos ya usados:
+Escribe {n} ideas NUEVAS en español rioplatense de Argentina, como habla un pibe de Buenos Aires: con voseo (vos tenés, sabés, comés, mirá, imaginate; nunca tú/tienes/sabes) y palabras argentinas (frutilla, banana, ananá, palta, ají picante, auto, manejar). Tono re zarpado y gracioso, como un amigo argentino que te bardea sin filtro: puteá al espectador casi en cada frase, con puteadas FUERTES y VARIADAS, distintas en cada video (no repitas siempre las mismas; mezclá entre: la concha de la lora, la puta madre, la puta que te parió, hijo de puta, forro de mierda, pedazo de mierda, sorete, soretazo, pelotudo, pelotudo a cuerda, boludo, flor de boludo, mogólico, pajero, cagón, chupapija, la concha de tu hermana, andá a cagar, me cago en todo, cabeza de termo, salamín, ortiva, forro, garca, tarado), con chistes cancheros y bien argentinos. Que quede re divertido: la puteada es parte del chiste, no un insulto suelto. Nada de discriminación (ni por gordo, raza, religión ni orientación) ni chistes de violencia. La narración ARRANCA con un llamado directo y zarpado al espectador que corte el scroll (pattern interrupt), seguido de dos puntos y enseguida el dato: por ejemplo "Escuchame, forro: …", "Prestá atención, pelotudo: …", "Pará de scrollear, sorete: …", "Mirá esto, la concha de la lora: …", "Ey, pajero: …". Variá el llamado en cada video, nunca el mismo dos veces seguidas. Temas distintos a estos ya usados:
 {used}
 
 Reglas:
 - Solo datos reales y comprobados por la ciencia. Si no estás seguro de un dato, no lo uses.
-- GANCHO: la primera frase dice YA lo más sorprendente del video, lo mismo que promete "yt_title". Nunca guardar la promesa del título para el final.
+- GANCHO: después del llamado ("Escuchame, forro:"), la primera frase dice YA lo más sorprendente del video, lo mismo que promete "yt_title". Nunca guardar la promesa del título para el final.
 - Nunca empezar explicando ("Cuando cortás...", "La lluvia va..."). Los ganchos que mejor funcionan en el canal: una contradicción ("Un clavo de acero se hunde, pero un barco de miles de toneladas flota") o algo que todos vivieron con un giro ("Se te arrugan los dedos en el agua. Parece que absorben agua, pero no").
 - La última frase es un final "wow".
 - Narración de 70 a 85 palabras, frases cortas y fáciles de decir en voz alta. Números escritos en letras.
