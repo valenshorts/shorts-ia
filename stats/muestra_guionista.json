@@ -1,34 +1,34 @@
 [
   {
-    "title": "Las huellas de la Luna duran millones de años",
-    "yt_title": "¿Cuánto tiempo duran tus pisadas en la Luna? 🌕",
-    "narration": "Las huellas que dejaron los astronautas en la Luna van a durar millones de años, salame. No es que se queden ahí porque alguien las cuide, tarado. Como la Luna no tiene atmósfera, no hay viento ni lluvia que las borre jamás. Quedan firmes como tu jermu esperándote con el palo de amasar, gil. Lo único que podría borrarlas es que caiga otro meteorito justo arriba, pero la probabilidad es menor a que te levantes a una modelo, papanatas.",
+    "title": "Las huellas en la Luna",
+    "yt_title": "¿Las huellas de los astronautas siguen en la Luna? 🌕",
+    "narration": "Las huellas de las botas que dejaron los astronautas en la Luna van a durar millones de años. Qué mirás, hijo de puta, si ahí arriba no hay viento ni lluvia que las borren. La concha de la lora, nada mueve ese polvo gris. Tampoco hay agua, sorete, así que quedan intactas por siempre. Van a seguir ahí cuando este planeta ya no exista, boludo a cuerda. Un monumento eterno a los tipos que llegaron más lejos.",
     "scenes": [
       {
-        "image": "a close-up of a single boot print in the gray dusty surface of the Moon, stark black space in the background",
-        "motion": "the camera slowly pushes in on the boot print"
+        "image": "a realistic astronaut footprint on the dusty gray surface of the moon, pitch black starry space background",
+        "motion": "tiny dust motes float gently in the soft light, camera slowly pushes in"
       },
       {
-        "image": "an astronaut boot standing still on the lunar surface, bright sunlight creating sharp shadows",
-        "motion": "the astronaut boot stands completely still while tiny dust particles settle"
+        "image": "a close-up of a boot print in lunar soil, high contrast crater shadows",
+        "motion": "camera slowly pans across the deep edges of the footprint"
       },
       {
-        "image": "a vast, dark lunar landscape with Earth visible as a small blue marble far away",
-        "motion": "Earth glows softly in the distant black sky, camera pans very slowly"
+        "image": "the American flag standing still on the moon with planet Earth glowing in the dark sky",
+        "motion": "the flag hangs completely motionless in the vacuum, camera gently tracks right"
       },
       {
-        "image": "a gray crater on the Moon surface viewed from above, clean sharp edges with no atmosphere haze",
-        "motion": "camera drifts slowly across the quiet crater rim"
+        "image": "a wide shot of the lunar landscape with deep craters and distant mountains in grey tones",
+        "motion": "starlight twinkles softly in the black sky, camera tilts down slowly"
       },
       {
-        "image": "a massive meteorite falling through deep dark space toward a distant rocky surface",
-        "motion": "the meteorite slowly drifts downward in the background"
+        "image": "a close-up of fine lunar dust particles glowing under bright sunlight",
+        "motion": "the dust particles settle slowly in the zero gravity, camera slowly zooms in"
       }
     ],
     "tags": [
       "espacio",
       "luna",
-      "astronáutica"
+      "astronomía"
     ],
     "playlist": "Espacio",
     "highlight": [
@@ -37,77 +37,77 @@
     ]
   },
   {
-    "title": "El kétchup se vendía como medicina",
-    "yt_title": "Cuando el kétchup era remedio y no salsa 🍅",
-    "narration": "En mil ochocientos treinta, el kétchup no se usaba para las papas fritas, nabo. Te lo tomabas en jarabe porque los médicos chantas decían que curaba la indigestión y los dolores de panza, zapallo. Sí, escuchá bien, mamerto: el tomate con vinagre y azúcar era un remedio milagroso. El Dr. John Cook Bennett lo vendía en pastillas. Por suerte ahora sos un gordo bajapapas que le manda kétchup a todo, y de milagro no te morís antes de pagar el alquiler, ganso.",
+    "title": "El kétchup como medicina",
+    "yt_title": "¿Sabías que el kétchup se usaba como medicina? 🍅",
+    "narration": "En mil ochocientos treinta, los yankis usaban el kétchup para curar la diarrea y la indigestión. No te rías, pedazo de mierda, que se vendía en pastillas. La puta madre, los médicos de antes te recetaban salsa de tomate con espinas para el dolor de panza. Un asco total, forro de mierda. Recién cincuenta años después empezó a usarse en las papas fritas. Pensá en eso la próxima vez que te tragues una hamburguesa, cabeza de termo.",
     "scenes": [
       {
-        "image": "a vintage glass medicine bottle labeled ketchup on an old wooden table next to red tomatoes",
-        "motion": "light flickers softly across the glass bottle"
+        "image": "an old vintage glass bottle labeled ketchup on a dark wooden table in an 1800s apothecary shop",
+        "motion": "a soft beam of warm light shifts slowly across the wooden table"
       },
       {
-        "image": "an old 19th-century pharmacy counter with glass jars and vintage brown bottles",
-        "motion": "dust motes float slowly in a beam of light"
+        "image": "old medical pill bottles and dried herbs arranged neatly next to a bright red tomato",
+        "motion": "camera slowly pushes in towards the red tomato"
       },
       {
-        "image": "a pile of fresh red tomatoes cut in half on a rustic cutting board, dramatic lighting",
-        "motion": "juices glisten on the tomato surface as camera drifts"
+        "image": "a vintage medical prescription paper with quill ink writing on it, sepia tones",
+        "motion": "dust motes drift slowly across the old paper, camera gently pans"
       },
       {
-        "image": "a doctor in 1800s attire holding up a round pill bottle with a serious expression",
-        "motion": "the vintage bottle sways slightly in the hand"
+        "image": "a classic diner plate with french fries and a blob of bright red ketchup next to them",
+        "motion": "steam rises very gently from the warm fries, camera slowly tilts down"
       },
       {
-        "image": "a modern french fry dipped in bright red ketchup on a white plate",
-        "motion": "a single drop of ketchup slides slowly down the french fry"
+        "image": "a close-up of rich red ketchup being poured smoothly on a white plate",
+        "motion": "the glossy red sauce slowly spreads out, camera pulls back slightly"
       }
     ],
     "tags": [
       "historia",
       "comida",
-      "kétchup"
+      "inventos"
     ],
-    "playlist": "Comida increíble",
+    "playlist": "Inventos por accidente",
     "highlight": [
-      "jarabe",
+      "curar la diarrea",
       "pastillas"
     ]
   },
   {
-    "title": "Saturno flotaría en el agua",
-    "yt_title": "¿El planeta Saturno flota en una pileta? 🪐",
-    "narration": "Si conseguís una pileta lo suficientemente gigante, Saturno flotaría como un patito de goma, otario. El planeta es enorme, pero es casi todo gas, así que su densidad es menor que la del agua, pelandrún. Imaginate semejante mole flotando en el agua mientras vos no podés ni flotar en la parte baja de la pileta municipal, bobalicón. Es un gigante gaseoso tan liviano que si lo metés en un Océano gigante, te hace la plancha mejor que vos, cabeza de termo.",
+    "title": "El oro en los océanos",
+    "yt_title": "¿Hay oro escondido en el fondo del mar? ✨",
+    "narration": "Los océanos de la Tierra guardan escondidas veinte millones de toneladas de oro puro. Sí, pelotudo, leíste bien. La puta que te parió, hay oro disuelto en toda el agua del mar. Pero está tan diluido que no sirve para nada, pajero. Si quisieras sacarlo, te gastarías diez veces más plata de la que ganarías. Así que seguí laburando por dos mangos, sorete, que ese tesoro no lo vas a ver ni en pedo.",
     "scenes": [
       {
-        "image": "the planet Saturn with its bright glowing rings against a deep dark starry background",
-        "motion": "the rings shimmer gently as camera orbits slowly"
+        "image": "deep blue ocean water glowing with tiny shimmering golden particles floating everywhere",
+        "motion": "the golden particles drift slowly like underwater snow, camera slowly pushes in"
       },
       {
-        "image": "a giant blue ocean with a huge yellow gas giant floating on the surface like a ball",
-        "motion": "gentle water ripples lap against the edge of the floating planet"
+        "image": "a vast deep sea trench with dark blue water and sunlight piercing from the top",
+        "motion": "light rays sway gently back and forth in the deep water"
       },
       {
-        "image": "a close-up of Saturn’s colorful cloud bands swirling in pastel yellow and orange tones",
-        "motion": "the gas clouds slowly drift and flow across the surface"
+        "image": "a pile of shiny gold bars resting on a dark sandy ocean floor next to coral reefs",
+        "motion": "small bubbles float slowly upward past the gold bars"
       },
       {
-        "image": "a clear blue swimming pool with a rubber duck floating on the water, simple bright style",
-        "motion": "the rubber duck bobs gently up and down in the water"
+        "image": "a close-up of sparkling golden specks swirling in deep blue liquid",
+        "motion": "the liquid swirls in a slow circular motion"
       },
       {
-        "image": "Saturno visto de costado con el sol iluminando sus anillos de hielo desde atrás",
-        "motion": "sunlight glows brightly through the icy ring particles"
+        "image": "a wide aerial view of deep blue open ocean waves glistening under bright sunlight",
+        "motion": "gentle ocean waves roll rhythmically across the water surface"
       }
     ],
     "tags": [
-      "espacio",
-      "saturno",
-      "ciencia"
+      "ciencia",
+      "mar",
+      "oro"
     ],
-    "playlist": "Espacio",
+    "playlist": "Ciencia loca",
     "highlight": [
-      "flotaría",
-      "gas"
+      "veinte millones",
+      "oro puro"
     ]
   }
 ]
