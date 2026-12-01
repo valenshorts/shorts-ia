@@ -581,6 +581,30 @@
     "desde": "2026-12-07"
   },
   {
+    "id": "137",
+    "title": "El kiwi es un pájaro que no vuela",
+    "yt_title": "El kiwi es un pájaro (y pone un huevo GIGANTE) 🥝",
+    "narration": "El kiwi también es un pájaro de Nueva Zelanda. No vuela, tiene alas de unos tres centímetros, es el único pájaro con la nariz en la punta del pico, la hembra pone un huevo de casi un quinto de su peso y el macho lo empolla casi tres meses.",
+    "scenes": [
+      {
+        "image": "cartoon kiwi bird"
+      }
+    ],
+    "tags": [
+      "animales",
+      "kiwi",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "pájaro",
+      "huevo"
+    ],
+    "question": "¿Sabías que el kiwi era un pájaro? 🥝",
+    "nota": "Formato puteador re picante, motor del plugin (demo/plugin/kiwi).",
+    "desde": "2026-12-08"
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
