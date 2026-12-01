@@ -1,0 +1,215 @@
+{
+ "id": "135",
+ "title": "Datos que nadie pidió (random)",
+ "nota": "Prueba formato random/absurdo, NO publicar hasta que Valentín apruebe.",
+ "pause": 0.2,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "pizza",
+   "text": "¿Sabías que si te comés una pizza entera y después te pisa un elefante, la pizza no tuvo nada que ver? Pensalo, salame."
+  },
+  {
+   "key": "baldosa",
+   "text": "El noventa y nueve por ciento de la gente que se tropieza con una baldosa floja, se tropezó con una baldosa floja. Dato, gil."
+  },
+  {
+   "key": "japon",
+   "text": "Las personas que nunca fueron a Japón, nunca fueron a Japón. La ciencia no para, nabo."
+  },
+  {
+   "key": "pescado",
+   "text": "Si dejás un pescado en la heladera y te vas dos años a Brasil, cuando volvés el pescado sigue ahí. Pero distinto, pelotudo."
+  },
+  {
+   "key": "cierre",
+   "text": "Y si llegaste hasta acá, perdiste veinte segundos de tu vida. Ya fue. Seguí, boludo."
+  }
+ ],
+ "keywords": [
+  "pizza",
+  "elefante",
+  "noventa",
+  "baldosa",
+  "japón",
+  "ciencia",
+  "pescado",
+  "brasil",
+  "distinto",
+  "veinte"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "elefante"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "tropieza"
+  },
+  {
+   "tipo": "campana",
+   "escena": 2,
+   "gain": 0.4,
+   "palabra": "ciencia"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "brasil"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "veinte"
+  }
+ ]
+}
