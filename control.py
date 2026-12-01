@@ -38,7 +38,9 @@ for r in runs:
 # 2) YouTube: lo programado para hoy, ¿está público?
 hoy_yt = {k: v for k, v in done.items() if v.get('publish_at') and ar(v['publish_at']).date() == hoy
           and ar(v['publish_at']) <= ahora.astimezone(AR)}
-esperados = len(cfg.get('publish_slots_ar') or [])
+ya_pasaron = [h for h in (cfg.get('publish_slots_ar') or [])
+              if datetime.combine(hoy, datetime.strptime(h, '%H:%M').time(), AR) <= ahora.astimezone(AR)]
+esperados = len(ya_pasaron)            # solo los horarios de hoy que ya pasaron
 salieron = len(hoy_yt)
 if salieron < esperados:
     problemas.append(f'YouTube: hoy salieron {salieron} de {esperados} horarios '
@@ -76,7 +78,7 @@ pend = [x for x in ideas if str(x['id']) not in done]
 fechas = [ar(v['publish_at']).date() for v in done.values() if v.get('publish_at')]
 fechas += [date.fromisoformat(x['desde']) for x in pend if x.get('desde')]
 hasta = max(fechas + [hoy])
-if (hasta - hoy).days < 2 and len(pend) < 2 * max(esperados, 1):
+if (hasta - hoy).days < 2 and len(pend) < 2 * max(len(cfg.get('publish_slots_ar') or []), 1):
     problemas.append(f'Queda material de YouTube solo hasta el {hasta:%d/%m} ({len(pend)} ideas en cola): hace falta una tanda')
 
 # ---------------------------------------------------------------- aviso
