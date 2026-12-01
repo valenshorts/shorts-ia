@@ -1,0 +1,46 @@
+name: Probar guionista automático
+# Le pide a Gemini (la misma consigna que usa el Short diario: IDEA_PROMPT + idea_focus) N guiones de muestra y los muestra
+# en el log y en stats/muestra_guionista.json. NO los agrega a ideas.json ni publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cuántos guiones de muestra"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pedir guiones
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          N: ${{ github.event.inputs.n }}
+        run: |
+          pip install -q -r requirements.txt
+          python - <<'PY'
+          import json, os
+          import generate as g
+          ideas = json.loads(open("ideas.json", encoding="utf-8").read())
+          res = g.gemini_ideas(ideas, n=int(os.environ.get("N") or 3))
+          os.makedirs("stats", exist_ok=True)
+          open("stats/muestra_guionista.json", "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, indent=2))
+          for i in res:
+              print("=" * 60); print(i.get("yt_title")); print(i.get("narration"))
+          PY
+      - name: Guardar muestra
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add stats/muestra_guionista.json
+          git commit -qm "Muestra del guionista automático" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
