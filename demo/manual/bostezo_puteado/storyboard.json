@@ -1,0 +1,254 @@
+{
+ "id": "139",
+ "title": "Por qué se contagia el bostezo",
+ "nota": "Puteador re picante (01/12). Subtítulos censurados.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Bostezá, salamín. Ah, ya bostezaste, ¿no? Es que el bostezo se contagia, la puta madre, y vos sos re fácil, gil de goma."
+  },
+  {
+   "key": "contagio",
+   "text": "Más o menos la mitad de la gente bosteza solo de ver a otro bostezar. Ni leyendo esto te salvás, zapallo."
+  },
+  {
+   "key": "panza",
+   "text": "Y bostezamos desde antes de nacer: a las once semanas los bebés ya bostezan en la panza. Aburridos desde el útero, como vos en clase, papanatas."
+  },
+  {
+   "key": "cerebro",
+   "text": "Una de las teorías dice que el bostezo sirve para enfriar el cerebro. Con lo poco que usás el tuyo, no sé para qué bostezás, sorete."
+  },
+  {
+   "key": "perro",
+   "text": "Hasta los perros se contagian los bostezos de sus dueños. Tu perro tiene más empatía que vos, forro de mierda."
+  },
+  {
+   "key": "cierre",
+   "text": "Si bostezaste mirando esto, comentá bostecé, pelandrún. Y no me culpes, que yo bostecé grabándolo, la concha de la lora."
+  }
+ ],
+ "keywords": [
+  "bostezá",
+  "bostezaste",
+  "contagia",
+  "fácil",
+  "mitad",
+  "leyendo",
+  "once",
+  "semanas",
+  "panza",
+  "útero",
+  "clase",
+  "enfriar",
+  "cerebro",
+  "tuyo",
+  "perros",
+  "dueños",
+  "empatía",
+  "comentá",
+  "bostecé",
+  "grabándolo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "contagia"
+  },
+  {
+   "tipo": "subida",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "mitad"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "panza"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "enfriar"
+  },
+  {
+   "tipo": "boom",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "perros"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.6,
+   "palabra": "comentá"
+  }
+ ],
+ "idea": {
+  "title": "Por qué se contagia el bostezo",
+  "yt_title": "¿Bostezaste? Te lo contagié 🥱",
+  "narration": "El bostezo se contagia: más o menos la mitad de la gente bosteza solo de ver a otro bostezar. Los bebés ya bostezan en la panza a las once semanas, una teoría dice que enfría el cerebro y hasta los perros se contagian los bostezos de sus dueños.",
+  "scenes": [
+   {
+    "image": "cartoon yawning person"
+   }
+  ],
+  "tags": [
+   "cuerpo humano",
+   "bostezo",
+   "curiosidades"
+  ],
+  "playlist": "Cuerpo humano",
+  "highlight": [
+   "contagia",
+   "bostezo"
+  ],
+  "question": "¿Bostezaste mirando esto? 🥱",
+  "nota": "Formato puteador re picante, motor del plugin (demo/plugin/bostezo).",
+  "desde": "2026-12-08"
+ }
+}
