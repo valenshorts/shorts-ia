@@ -1,0 +1,255 @@
+{
+ "id": "136",
+ "title": "Los flamencos (prueba cámara y reacciones)",
+ "nota": "PRUEBA de estilo nuevo: zoom/sacudida en remates, caras que reaccionan, golpe en cada puteada. No publicar.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Escuchame, cabeza de termo: los flamencos no nacen rosados. Nacen grises, como tu vida."
+  },
+  {
+   "key": "come",
+   "text": "Se ponen rosados por lo que comen: camarones y algas llenas de pigmento. Literal, son lo que comen. Vos serías una milanesa con papas fritas, la puta madre."
+  },
+  {
+   "key": "destine",
+   "text": "Si dejan de comer eso, se destiñen y quedan blancos como un fantasma, pelotudo."
+  },
+  {
+   "key": "cabeza",
+   "text": "Comen con la cabeza dada vuelta, colgando para abajo. Ni para comer hacen las cosas bien. Igual que vos, forro."
+  },
+  {
+   "key": "pata",
+   "text": "Y duermen parados en una pata sola. Vos te dormís sentado en el colectivo y te babeás, salamín."
+  },
+  {
+   "key": "cierre",
+   "text": "Y en inglés, a un grupo de flamencos le dicen extravagancia. Como tu tía en el casamiento. Compartilo, la concha de la lora."
+  }
+ ],
+ "keywords": [
+  "flamencos",
+  "rosados",
+  "grises",
+  "camarones",
+  "algas",
+  "milanesa",
+  "destiñen",
+  "blancos",
+  "fantasma",
+  "cabeza",
+  "vuelta",
+  "pata",
+  "colectivo",
+  "extravagancia",
+  "tía",
+  "compartilo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.45,
+   "palabra": "termo"
+  },
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.45,
+   "palabra": "vida"
+  },
+  {
+   "tipo": "boom",
+   "escena": 1,
+   "gain": 0.45,
+   "palabra": "madre"
+  },
+  {
+   "tipo": "boom",
+   "escena": 2,
+   "gain": 0.45,
+   "palabra": "pelotudo"
+  },
+  {
+   "tipo": "boom",
+   "escena": 3,
+   "gain": 0.45,
+   "palabra": "forro"
+  },
+  {
+   "tipo": "boom",
+   "escena": 4,
+   "gain": 0.45,
+   "palabra": "salamín"
+  },
+  {
+   "tipo": "boom",
+   "escena": 5,
+   "gain": 0.45,
+   "palabra": "lora"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.4,
+   "palabra": "camarones"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 2,
+   "gain": 0.4,
+   "palabra": "destiñen"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.4,
+   "palabra": "compartilo"
+  }
+ ]
+}
