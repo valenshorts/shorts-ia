@@ -1,0 +1,4139 @@
+{
+  "generado": "2026-12-01T16:56:17Z",
+  "semana": {
+    "desde": "2026-11-24",
+    "hasta": "2026-11-30"
+  },
+  "resumen": {
+    "videos_youtube": 93,
+    "videos_instagram": 81,
+    "youtube_vistas_total": 82639,
+    "youtube_vistas_semana": 27374,
+    "instagram_vistas_total": 120136,
+    "publicados_esta_semana": [
+      "009",
+      "011",
+      "016",
+      "017",
+      "038",
+      "047",
+      "050",
+      "051",
+      "055",
+      "056",
+      "060",
+      "063",
+      "068",
+      "071",
+      "074",
+      "075",
+      "079",
+      "081",
+      "105",
+      "105b",
+      "106",
+      "107",
+      "108",
+      "109",
+      "112",
+      "112b",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124"
+    ],
+    "top_semana_youtube": [
+      {
+        "id": "113",
+        "titulo": "La cucaracha vive una semana sin cabeza",
+        "vistas": 2773,
+        "retencion_pct": 82.4
+      },
+      {
+        "id": "055",
+        "titulo": "A qué huele el espacio",
+        "vistas": 1618,
+        "retencion_pct": 87.9
+      },
+      {
+        "id": "108",
+        "titulo": "El oxígeno también es tóxico",
+        "vistas": 1547,
+        "retencion_pct": 86.3
+      },
+      {
+        "id": "009",
+        "titulo": "Los flamencos nacen grises",
+        "vistas": 1384,
+        "retencion_pct": 61.5
+      },
+      {
+        "id": "115",
+        "titulo": "El wombat hace caca en forma de cubo",
+        "vistas": 1307,
+        "retencion_pct": 55.9
+      }
+    ]
+  },
+  "avisos": [],
+  "videos": [
+    {
+      "id": "005",
+      "titulo": "¿Cómo flota un barco de acero?",
+      "estilo": null,
+      "fecha": "2026-10-20",
+      "hora_ar": null,
+      "youtube": {
+        "id": "FrAwtO1yl5A",
+        "url": "https://youtube.com/shorts/FrAwtO1yl5A",
+        "vistas": 1568,
+        "likes": 27,
+        "comentarios": 1,
+        "duracion_s": 24.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1568,
+          "likes": 27,
+          "retencion_pct": 121.4,
+          "seg_medio_visto": 29.0,
+          "vistas_feed_shorts": 1465,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 28,
+            "YT_SEARCH": 69,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 1,
+            "SHORTS": 1465
+          }
+        }
+      }
+    },
+    {
+      "id": "006",
+      "titulo": "¿Por qué los gatos caen de pie?",
+      "estilo": null,
+      "fecha": "2026-10-21",
+      "hora_ar": null,
+      "youtube": {
+        "id": "D1u6qw3Tt-E",
+        "url": "https://youtube.com/shorts/D1u6qw3Tt-E",
+        "vistas": 21,
+        "likes": 1,
+        "comentarios": 1,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "total": {
+          "vistas": 21,
+          "likes": 1,
+          "retencion_pct": 59.4,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 1,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 7,
+            "YT_SEARCH": 7,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "007",
+      "titulo": "¿Por qué se te arrugan los dedos en el agua?",
+      "estilo": null,
+      "fecha": "2026-10-21",
+      "hora_ar": null,
+      "youtube": {
+        "id": "wHlZE_ma11Q",
+        "url": "https://youtube.com/shorts/wHlZE_ma11Q",
+        "vistas": 1657,
+        "likes": 29,
+        "comentarios": 4,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 5,
+          "likes": -1,
+          "retencion_pct": 565.9,
+          "seg_medio_visto": 113.0
+        },
+        "total": {
+          "vistas": 1657,
+          "likes": 29,
+          "retencion_pct": 76.6,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 1607,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 10,
+            "YT_SEARCH": 34,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 1,
+            "SHORTS": 1607
+          }
+        }
+      },
+      "instagram": {
+        "id": "18082296077349404",
+        "likes": 4,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfArqDuin0I/",
+        "publicado": "2026-10-27T20:09:51+0000",
+        "vistas": 335,
+        "alcance": 234,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.8,
+        "retencion_aprox_pct": 44.0
+      }
+    },
+    {
+      "id": "008",
+      "titulo": "El microondas se inventó por accidente",
+      "estilo": null,
+      "fecha": "2026-10-22",
+      "hora_ar": null,
+      "youtube": {
+        "id": "Apmd9kwdkHk",
+        "url": "https://youtube.com/shorts/Apmd9kwdkHk",
+        "vistas": 879,
+        "likes": 18,
+        "comentarios": 2,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 879,
+          "likes": 18,
+          "retencion_pct": 80.8,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 850,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 1,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 20,
+            "YT_OTHER_PAGE": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 850
+          }
+        }
+      },
+      "instagram": {
+        "id": "18399820618166115",
+        "likes": 7,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfBATIrFXIh/",
+        "publicado": "2026-10-27T23:10:14+0000",
+        "vistas": 294,
+        "alcance": 232,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 6.1,
+        "retencion_aprox_pct": 27.7
+      }
+    },
+    {
+      "id": "009",
+      "titulo": "Los flamencos nacen grises",
+      "estilo": "cine",
+      "fecha": "2026-11-25",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "Zk4ohDnsMTo",
+        "url": "https://youtube.com/shorts/Zk4ohDnsMTo",
+        "vistas": 1390,
+        "likes": 17,
+        "comentarios": 2,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1384,
+          "likes": 17,
+          "retencion_pct": 61.5,
+          "seg_medio_visto": 17.0
+        },
+        "total": {
+          "vistas": 1384,
+          "likes": 17,
+          "retencion_pct": 61.5,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 1351,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 15,
+            "YT_SEARCH": 17,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 1351
+          }
+        }
+      },
+      "instagram": {
+        "id": "18181890694435537",
+        "likes": 89,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfBWFNdjvBK/",
+        "publicado": "2026-10-28T02:20:34+0000",
+        "vistas": 2462,
+        "alcance": 1691,
+        "guardados": 0,
+        "compartidos": 1,
+        "seg_medio_visto": 21.1,
+        "retencion_aprox_pct": 72.8
+      }
+    },
+    {
+      "id": "010",
+      "titulo": "¿Qué pasa si cae un rayo en el mar?",
+      "estilo": null,
+      "fecha": "2026-10-24",
+      "hora_ar": null,
+      "youtube": {
+        "id": "1N_h_9AHhRs",
+        "url": "https://youtube.com/shorts/1N_h_9AHhRs",
+        "vistas": 1320,
+        "likes": 24,
+        "comentarios": 2,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 1.1,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1317,
+          "likes": 24,
+          "retencion_pct": 100.4,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 1236,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 8,
+            "YT_SEARCH": 67,
+            "YT_OTHER_PAGE": 5,
+            "NOTIFICATION": 0,
+            "SHORTS": 1236
+          }
+        }
+      },
+      "instagram": {
+        "id": "18168789778476796",
+        "likes": 74,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfC9k5MoNLK/",
+        "publicado": "2026-10-28T17:24:52+0000",
+        "vistas": 4369,
+        "alcance": 2907,
+        "guardados": 6,
+        "compartidos": 0,
+        "seg_medio_visto": 12.6,
+        "retencion_aprox_pct": 63.0
+      }
+    },
+    {
+      "id": "011",
+      "titulo": "¿Para qué tienen rayas las cebras?",
+      "estilo": "cine",
+      "fecha": "2026-11-24",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "u3iXSNTfQQ0",
+        "url": "https://youtube.com/shorts/u3iXSNTfQQ0",
+        "vistas": 1172,
+        "likes": 10,
+        "comentarios": 1,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1171,
+          "likes": 10,
+          "retencion_pct": 140.1,
+          "seg_medio_visto": 40.0
+        },
+        "total": {
+          "vistas": 1171,
+          "likes": 10,
+          "retencion_pct": 140.1,
+          "seg_medio_visto": 40.0,
+          "vistas_feed_shorts": 1118,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 22,
+            "YT_SEARCH": 29,
+            "YT_OTHER_PAGE": 2,
+            "SHORTS": 1118
+          }
+        }
+      },
+      "instagram": {
+        "id": "18150862672552605",
+        "likes": 73,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfDlc6hldQb/",
+        "publicado": "2026-10-28T23:13:22+0000",
+        "vistas": 4015,
+        "alcance": 2480,
+        "guardados": 4,
+        "compartidos": 2,
+        "seg_medio_visto": 16.4,
+        "retencion_aprox_pct": 56.6
+      }
+    },
+    {
+      "id": "012",
+      "titulo": "El airbag es más rápido que un parpadeo",
+      "estilo": null,
+      "fecha": "2026-10-26",
+      "hora_ar": null,
+      "youtube": {
+        "id": "t5so3jkX6X4",
+        "url": "https://youtube.com/shorts/t5so3jkX6X4",
+        "vistas": 2233,
+        "likes": 13,
+        "comentarios": 3,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 2233,
+          "likes": 13,
+          "retencion_pct": 81.7,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 2166,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 9,
+            "YT_SEARCH": 52,
+            "YT_OTHER_PAGE": 5,
+            "SHORTS": 2166,
+            "SOUND_PAGE": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "18076177415729626",
+        "likes": 32,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfD7OCAlHL_/",
+        "publicado": "2026-10-29T02:23:34+0000",
+        "vistas": 1963,
+        "alcance": 1386,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 10.1,
+        "retencion_aprox_pct": 48.1
+      }
+    },
+    {
+      "id": "013",
+      "titulo": "¿Por qué el hielo flota?",
+      "estilo": null,
+      "fecha": "2026-10-27",
+      "hora_ar": null,
+      "youtube": {
+        "id": "OuqrgEneYro",
+        "url": "https://youtube.com/shorts/OuqrgEneYro",
+        "vistas": 478,
+        "likes": 10,
+        "comentarios": 2,
+        "duracion_s": 23.0,
+        "estado": "public",
+        "total": {
+          "vistas": 478,
+          "likes": 10,
+          "retencion_pct": 88.3,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 455,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 7,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 8,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 2,
+            "SHORTS": 455
+          }
+        }
+      },
+      "instagram": {
+        "id": "17960299020253849",
+        "likes": 5,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfFieBMkYy7/",
+        "publicado": "2026-10-29T17:25:45+0000",
+        "vistas": 512,
+        "alcance": 419,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 7.3,
+        "retencion_aprox_pct": 31.7
+      }
+    },
+    {
+      "id": "014",
+      "titulo": "El pulpo tiene tres corazones",
+      "estilo": null,
+      "fecha": "2026-10-28",
+      "hora_ar": "20:00",
+      "youtube": {
+        "id": "rrLL5nE1hXI",
+        "url": "https://youtube.com/shorts/rrLL5nE1hXI",
+        "vistas": 16,
+        "likes": 1,
+        "comentarios": 2,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 16,
+          "likes": 1,
+          "retencion_pct": 86.4,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 12,
+            "YT_OTHER_PAGE": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "17967019101228384",
+        "likes": 18,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfGfya3gUED/",
+        "publicado": "2026-10-30T02:21:36+0000",
+        "vistas": 1619,
+        "alcance": 1253,
+        "guardados": 0,
+        "compartidos": 1,
+        "seg_medio_visto": 7.7,
+        "retencion_aprox_pct": 38.5
+      }
+    },
+    {
+      "id": "015",
+      "titulo": "¿Por qué ves estrellitas al pararte rápido?",
+      "estilo": null,
+      "fecha": "2026-10-29",
+      "hora_ar": null,
+      "youtube": {
+        "id": "ZFQJoDt97G8",
+        "url": "https://youtube.com/shorts/ZFQJoDt97G8",
+        "vistas": 1289,
+        "likes": 15,
+        "comentarios": 2,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 42.9,
+          "seg_medio_visto": 9.0
+        },
+        "total": {
+          "vistas": 1289,
+          "likes": 15,
+          "retencion_pct": 75.4,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 1248,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 6,
+            "YT_CHANNEL": 6,
+            "YT_SEARCH": 24,
+            "YT_OTHER_PAGE": 4,
+            "NOTIFICATION": 1,
+            "SHORTS": 1248
+          }
+        }
+      },
+      "instagram": {
+        "id": "18371352787214292",
+        "likes": 27,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfIGjdekagC/",
+        "publicado": "2026-10-30T17:19:34+0000",
+        "vistas": 980,
+        "alcance": 719,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 11.6,
+        "retencion_aprox_pct": 55.2
+      }
+    },
+    {
+      "id": "016",
+      "titulo": "Los delfines duermen con medio cerebro",
+      "estilo": "cine",
+      "fecha": "2026-11-26",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "TsLKIsudlJk",
+        "url": "https://youtube.com/shorts/TsLKIsudlJk",
+        "vistas": 133,
+        "likes": 3,
+        "comentarios": 2,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 126,
+          "likes": 2,
+          "retencion_pct": 67.1,
+          "seg_medio_visto": 18.0
+        },
+        "total": {
+          "vistas": 126,
+          "likes": 2,
+          "retencion_pct": 67.1,
+          "seg_medio_visto": 18.0,
+          "vistas_feed_shorts": 108,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 10,
+            "YT_SEARCH": 7,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 108
+          }
+        }
+      },
+      "instagram": {
+        "id": "18132885481825134",
+        "likes": 84,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfJE1guEdcl/",
+        "publicado": "2026-10-31T02:23:48+0000",
+        "vistas": 2645,
+        "alcance": 1833,
+        "guardados": 3,
+        "compartidos": 6,
+        "seg_medio_visto": 11.9,
+        "retencion_aprox_pct": 42.5
+      }
+    },
+    {
+      "id": "017",
+      "titulo": "¿Hace mal tronarse los dedos?",
+      "estilo": "cine",
+      "fecha": "2026-11-27",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "6nXpSr7_03Q",
+        "url": "https://youtube.com/shorts/6nXpSr7_03Q",
+        "vistas": 1302,
+        "likes": 24,
+        "comentarios": 2,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1274,
+          "likes": 23,
+          "retencion_pct": 72.2,
+          "seg_medio_visto": 20.0
+        },
+        "total": {
+          "vistas": 1274,
+          "likes": 23,
+          "retencion_pct": 72.2,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 1244,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 23,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 1244
+          }
+        }
+      },
+      "instagram": {
+        "id": "18118190471046474",
+        "likes": 93,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfLp9RrGAku/",
+        "publicado": "2026-11-01T02:26:42+0000",
+        "vistas": 3632,
+        "alcance": 2559,
+        "guardados": 1,
+        "compartidos": 1,
+        "seg_medio_visto": 15.6,
+        "retencion_aprox_pct": 53.8
+      }
+    },
+    {
+      "id": "018",
+      "titulo": "¿Por qué explotan las palomitas de maíz?",
+      "estilo": null,
+      "fecha": "2026-11-02",
+      "hora_ar": null,
+      "youtube": {
+        "id": "f3p_wDvcEZo",
+        "url": "https://youtube.com/shorts/f3p_wDvcEZo",
+        "vistas": 1278,
+        "likes": 13,
+        "comentarios": 3,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1278,
+          "likes": 13,
+          "retencion_pct": 68.9,
+          "seg_medio_visto": 13.0,
+          "vistas_feed_shorts": 1244,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 25,
+            "YT_OTHER_PAGE": 1,
+            "NOTIFICATION": 2,
+            "SHORTS": 1244
+          }
+        }
+      },
+      "instagram": {
+        "id": "18236289955323561",
+        "likes": 8,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfQzaTGDT5W/",
+        "publicado": "2026-11-03T02:25:28+0000",
+        "vistas": 673,
+        "alcance": 530,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.2,
+        "retencion_aprox_pct": 41.0
+      }
+    },
+    {
+      "id": "019",
+      "titulo": "¿Cuánta miel hace una abeja en toda su vida?",
+      "estilo": null,
+      "fecha": "2026-11-03",
+      "hora_ar": null,
+      "youtube": {
+        "id": "MHqEt_Jq2Ao",
+        "url": "https://youtube.com/shorts/MHqEt_Jq2Ao",
+        "vistas": 1248,
+        "likes": 28,
+        "comentarios": 1,
+        "duracion_s": 23.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1248,
+          "likes": 28,
+          "retencion_pct": 65.5,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 1207,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 32,
+            "YT_OTHER_PAGE": 2,
+            "NOTIFICATION": 2,
+            "SHORTS": 1207
+          }
+        }
+      },
+      "instagram": {
+        "id": "17909093952657964",
+        "likes": 11,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfTYK5CETAC/",
+        "publicado": "2026-11-04T02:25:12+0000",
+        "vistas": 379,
+        "alcance": 305,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 7.9,
+        "retencion_aprox_pct": 34.3
+      }
+    },
+    {
+      "id": "020",
+      "titulo": "¿Qué son las rayas blancas que dejan los aviones?",
+      "estilo": null,
+      "fecha": "2026-11-09",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "FDmi63WTWqE",
+        "url": "https://youtube.com/shorts/FDmi63WTWqE",
+        "vistas": 252,
+        "likes": 14,
+        "comentarios": 1,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 252,
+          "likes": 14,
+          "retencion_pct": 86.6,
+          "seg_medio_visto": 18.0,
+          "vistas_feed_shorts": 227,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 20,
+            "SHORTS": 227
+          }
+        }
+      },
+      "instagram": {
+        "id": "17977645287174263",
+        "likes": 6,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfixDtnDM8C/",
+        "publicado": "2026-11-10T01:51:14+0000",
+        "vistas": 416,
+        "alcance": 320,
+        "guardados": 2,
+        "compartidos": 0,
+        "seg_medio_visto": 8.0,
+        "retencion_aprox_pct": 38.1
+      }
+    },
+    {
+      "id": "021",
+      "titulo": "¿Por qué el mar es salado?",
+      "estilo": null,
+      "fecha": "2026-11-09",
+      "hora_ar": "15:00",
+      "youtube": {
+        "id": "GADWHHy27II",
+        "url": "https://youtube.com/shorts/GADWHHy27II",
+        "vistas": 1488,
+        "likes": 26,
+        "comentarios": 1,
+        "duracion_s": 19.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1488,
+          "likes": 26,
+          "retencion_pct": 71.1,
+          "seg_medio_visto": 13.0,
+          "vistas_feed_shorts": 1443,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 34,
+            "YT_OTHER_PAGE": 5,
+            "SHORTS": 1443
+          }
+        }
+      },
+      "instagram": {
+        "id": "18120291122112086",
+        "likes": 7,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfiDFyNCKnX/",
+        "publicado": "2026-11-09T19:09:23+0000",
+        "vistas": 372,
+        "alcance": 277,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.4,
+        "retencion_aprox_pct": 44.2
+      }
+    },
+    {
+      "id": "022",
+      "titulo": "¿Cómo gira tanto la cabeza un búho?",
+      "estilo": null,
+      "fecha": "2026-11-10",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "FS9uUrSLzK0",
+        "url": "https://youtube.com/shorts/FS9uUrSLzK0",
+        "vistas": 49,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 19.0,
+        "estado": "public",
+        "total": {
+          "vistas": 49,
+          "likes": 2,
+          "retencion_pct": 135.2,
+          "seg_medio_visto": 25.0,
+          "vistas_feed_shorts": 5,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 35,
+            "SHORTS": 5
+          }
+        }
+      },
+      "instagram": {
+        "id": "18133997080740675",
+        "likes": 9,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DflVqkljzQZ/",
+        "publicado": "2026-11-11T01:49:35+0000",
+        "vistas": 488,
+        "alcance": 335,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.3,
+        "retencion_aprox_pct": 48.9
+      }
+    },
+    {
+      "id": "023",
+      "titulo": "El camaleón no cambia de color para esconderse",
+      "estilo": null,
+      "fecha": "2026-11-10",
+      "hora_ar": "15:00",
+      "youtube": {
+        "id": "8Ld9BLHomEA",
+        "url": "https://youtube.com/shorts/8Ld9BLHomEA",
+        "vistas": 12,
+        "likes": 3,
+        "comentarios": 2,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 12,
+          "likes": 3,
+          "retencion_pct": 73.9,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 6,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 0,
+            "YT_SEARCH": 6,
+            "SHORTS": 6
+          }
+        }
+      },
+      "instagram": {
+        "id": "17967672692984550",
+        "likes": 57,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfkoBwAioMI/",
+        "publicado": "2026-11-10T19:10:47+0000",
+        "vistas": 2309,
+        "alcance": 1688,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 10.9,
+        "retencion_aprox_pct": 54.5
+      }
+    },
+    {
+      "id": "024",
+      "titulo": "¿Por qué el agua oxigenada hace espuma?",
+      "estilo": null,
+      "fecha": "2026-11-12",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "9D-p7RgL1Ug",
+        "url": "https://youtube.com/shorts/9D-p7RgL1Ug",
+        "vistas": 1225,
+        "likes": 41,
+        "comentarios": 1,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1222,
+          "likes": 41,
+          "retencion_pct": 79.4,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 1048,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 6,
+            "YT_SEARCH": 163,
+            "NOTIFICATION": 0,
+            "SHORTS": 1048
+          }
+        }
+      },
+      "instagram": {
+        "id": "18165079474494057",
+        "likes": 35,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Dfqf3-Vldd8/",
+        "publicado": "2026-11-13T01:55:01+0000",
+        "vistas": 2836,
+        "alcance": 2213,
+        "guardados": 2,
+        "compartidos": 0,
+        "seg_medio_visto": 10.5,
+        "retencion_aprox_pct": 50.0
+      }
+    },
+    {
+      "id": "025",
+      "titulo": "¿Cómo se inventó el velcro?",
+      "estilo": null,
+      "fecha": "2026-11-13",
+      "hora_ar": "00:30",
+      "youtube": {
+        "id": "yFlnSr91SSg",
+        "url": "https://youtube.com/shorts/yFlnSr91SSg",
+        "vistas": 10,
+        "likes": 3,
+        "comentarios": 1,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 10,
+          "likes": 3,
+          "retencion_pct": 70.7,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 4,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 1,
+            "NOTIFICATION": 2,
+            "SHORTS": 4
+          }
+        }
+      },
+      "instagram": {
+        "id": "18026750000947145",
+        "likes": 5,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfqzOQunCM8/",
+        "publicado": "2026-11-13T04:44:06+0000",
+        "vistas": 532,
+        "alcance": 412,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 23.4,
+        "retencion_aprox_pct": 100.0
+      }
+    },
+    {
+      "id": "026",
+      "titulo": "Hay tiburones que no pueden dejar de nadar",
+      "estilo": null,
+      "fecha": "2026-11-13",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "_Zbnedn35aw",
+        "url": "https://youtube.com/shorts/_Zbnedn35aw",
+        "vistas": 16,
+        "likes": 4,
+        "comentarios": 2,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 16,
+          "likes": 4,
+          "retencion_pct": 80.7,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 5,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 8,
+            "NOTIFICATION": 1,
+            "SHORTS": 5
+          }
+        }
+      },
+      "instagram": {
+        "id": "17877689751638747",
+        "likes": 52,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfsWbqwEpTs/",
+        "publicado": "2026-11-13T19:10:49+0000",
+        "vistas": 2862,
+        "alcance": 1907,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 13.3,
+        "retencion_aprox_pct": 63.3
+      }
+    },
+    {
+      "id": "027",
+      "titulo": "El hombre que tuvo hipo 68 años",
+      "estilo": null,
+      "fecha": "2026-11-13",
+      "hora_ar": "15:00",
+      "youtube": {
+        "id": "9ee5u-zCZho",
+        "url": "https://youtube.com/shorts/9ee5u-zCZho",
+        "vistas": 7,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 23.0,
+        "estado": "public",
+        "total": {
+          "vistas": 7,
+          "likes": 2,
+          "retencion_pct": 61.9,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 2,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 0,
+            "YT_SEARCH": 3,
+            "SHORTS": 2
+          }
+        }
+      },
+      "instagram": {
+        "id": "18112883096337297",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DftEJOCigVM/",
+        "publicado": "2026-11-14T01:50:45+0000",
+        "vistas": 747,
+        "alcance": 583,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.5,
+        "retencion_aprox_pct": 37.0
+      }
+    },
+    {
+      "id": "028",
+      "titulo": "¿Por qué la Coca explota con Mentos?",
+      "estilo": null,
+      "fecha": "2026-11-13",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "4FjDMTOFdx4",
+        "url": "https://youtube.com/shorts/4FjDMTOFdx4",
+        "vistas": 161,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 161,
+          "likes": 2,
+          "retencion_pct": 58.4,
+          "seg_medio_visto": 12.0,
+          "vistas_feed_shorts": 138,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 20,
+            "SHORTS": 138
+          }
+        }
+      },
+      "instagram": {
+        "id": "18374363848209585",
+        "likes": 4,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DftXdARgZXA/",
+        "publicado": "2026-11-14T04:39:03+0000",
+        "vistas": 177,
+        "alcance": 156,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 4.6,
+        "retencion_aprox_pct": 20.9
+      }
+    },
+    {
+      "id": "029",
+      "titulo": "¿Por qué un pez se ahoga fuera del agua?",
+      "estilo": null,
+      "fecha": "2026-11-14",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "kDJnQwYT1nE",
+        "url": "https://youtube.com/shorts/kDJnQwYT1nE",
+        "vistas": 13,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 13,
+          "likes": 2,
+          "retencion_pct": 77.6,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 5,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 2,
+            "YT_SEARCH": 6,
+            "SHORTS": 5
+          }
+        }
+      },
+      "instagram": {
+        "id": "18113967311235146",
+        "likes": 20,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfvpU22oO5b/",
+        "publicado": "2026-11-15T01:53:46+0000",
+        "vistas": 1463,
+        "alcance": 1134,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.5,
+        "retencion_aprox_pct": 42.5
+      }
+    },
+    {
+      "id": "030",
+      "titulo": "La luna se está yendo",
+      "estilo": null,
+      "fecha": "2026-11-15",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "Yny0NRxRq5w",
+        "url": "https://youtube.com/shorts/Yny0NRxRq5w",
+        "vistas": 1011,
+        "likes": 39,
+        "comentarios": 2,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1010,
+          "likes": 39,
+          "retencion_pct": 81.1,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 975,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 26,
+            "YT_OTHER_PAGE": 2,
+            "NOTIFICATION": 3,
+            "SHORTS": 975
+          }
+        }
+      },
+      "instagram": {
+        "id": "18124558571288225",
+        "likes": 12,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Dfyz4yTHKQk/",
+        "publicado": "2026-11-16T07:23:50+0000",
+        "vistas": 1590,
+        "alcance": 1143,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 10.8,
+        "retencion_aprox_pct": 51.4
+      }
+    },
+    {
+      "id": "031",
+      "titulo": "Los plátanos son radiactivos",
+      "estilo": null,
+      "fecha": "2026-11-15",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "1ASTtCWDRVc",
+        "url": "https://youtube.com/shorts/1ASTtCWDRVc",
+        "vistas": 15,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 15,
+          "likes": 2,
+          "retencion_pct": 94.9,
+          "seg_medio_visto": 19.0,
+          "vistas_feed_shorts": 6,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 2,
+            "YT_SEARCH": 6,
+            "SHORTS": 6
+          }
+        }
+      },
+      "instagram": {
+        "id": "18352847449271385",
+        "likes": 18,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Dfx5U3agsgl/",
+        "publicado": "2026-11-15T22:52:05+0000",
+        "vistas": 1615,
+        "alcance": 1267,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.2,
+        "retencion_aprox_pct": 43.8
+      }
+    },
+    {
+      "id": "032",
+      "titulo": "La miel nunca se echa a perder",
+      "estilo": null,
+      "fecha": "2026-11-16",
+      "hora_ar": "00:30",
+      "youtube": {
+        "id": "oI1pc3c20hY",
+        "url": "https://youtube.com/shorts/oI1pc3c20hY",
+        "vistas": 14,
+        "likes": 3,
+        "comentarios": 1,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 12,
+          "likes": 3,
+          "retencion_pct": 65.8,
+          "seg_medio_visto": 13.0,
+          "vistas_feed_shorts": 5,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 3,
+            "SHORTS": 5
+          }
+        }
+      },
+      "instagram": {
+        "id": "18020843441745384",
+        "likes": 70,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfzUkAHkk9P/",
+        "publicado": "2026-11-16T12:09:21+0000",
+        "vistas": 2587,
+        "alcance": 1684,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 10.9,
+        "retencion_aprox_pct": 54.5
+      }
+    },
+    {
+      "id": "033",
+      "titulo": "Los tiburones son más viejos que los árboles",
+      "estilo": null,
+      "fecha": "2026-11-16",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "eTSmZ5RnwlI",
+        "url": "https://youtube.com/shorts/eTSmZ5RnwlI",
+        "vistas": 16,
+        "likes": 4,
+        "comentarios": 1,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 14,
+          "likes": 4,
+          "retencion_pct": 65.1,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 8,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 2,
+            "SHORTS": 8
+          }
+        }
+      },
+      "instagram": {
+        "id": "18032726597877425",
+        "likes": 13,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df0y8_WFV5R/",
+        "publicado": "2026-11-17T01:54:09+0000",
+        "vistas": 480,
+        "alcance": 360,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.8,
+        "retencion_aprox_pct": 40.0
+      }
+    },
+    {
+      "id": "034",
+      "titulo": "En Venus un día dura más que un año",
+      "estilo": null,
+      "fecha": "2026-11-16",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "Ht8U0Ng8McA",
+        "url": "https://youtube.com/shorts/Ht8U0Ng8McA",
+        "vistas": 1096,
+        "likes": 26,
+        "comentarios": 2,
+        "duracion_s": 19.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1094,
+          "likes": 26,
+          "retencion_pct": 200.4,
+          "seg_medio_visto": 38.0,
+          "vistas_feed_shorts": 1067,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 2,
+            "YT_SEARCH": 25,
+            "SHORTS": 1067
+          }
+        }
+      },
+      "instagram": {
+        "id": "17956678623271455",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df1hBFDFSBH/",
+        "publicado": "2026-11-17T08:36:32+0000",
+        "vistas": 444,
+        "alcance": 329,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.6,
+        "retencion_aprox_pct": 45.3
+      }
+    },
+    {
+      "id": "035",
+      "titulo": "Una cucharadita de estrella de neutrones",
+      "estilo": null,
+      "fecha": "2026-11-17",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "XmFS5GNW7I4",
+        "url": "https://youtube.com/shorts/XmFS5GNW7I4",
+        "vistas": 163,
+        "likes": 10,
+        "comentarios": 1,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 0,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 161,
+          "likes": 10,
+          "retencion_pct": 93.3,
+          "seg_medio_visto": 18.0,
+          "vistas_feed_shorts": 153,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 6,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 1,
+            "SHORTS": 153
+          }
+        }
+      },
+      "instagram": {
+        "id": "17958916755293207",
+        "likes": 5,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df3KsshifNj/",
+        "publicado": "2026-11-18T00:00:06+0000",
+        "vistas": 339,
+        "alcance": 259,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 7.8,
+        "retencion_aprox_pct": 39.0
+      }
+    },
+    {
+      "id": "038",
+      "titulo": "Por qué se te tapan los oídos en el avión",
+      "estilo": "manual",
+      "fecha": "2026-11-26",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "2qEjLGRDnfc",
+        "url": "https://youtube.com/shorts/2qEjLGRDnfc",
+        "vistas": 1270,
+        "likes": 10,
+        "comentarios": 2,
+        "duracion_s": 30.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1259,
+          "likes": 9,
+          "retencion_pct": 51.4,
+          "seg_medio_visto": 15.0
+        },
+        "total": {
+          "vistas": 1259,
+          "likes": 9,
+          "retencion_pct": 51.4,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 1219,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 31,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 1219
+          }
+        }
+      },
+      "instagram": {
+        "id": "17942685138392887",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgOeMI_RfEu/",
+        "publicado": "2026-11-27T01:12:57+0000",
+        "vistas": 341,
+        "alcance": 267,
+        "guardados": 1,
+        "compartidos": 1,
+        "seg_medio_visto": 9.3,
+        "retencion_aprox_pct": 31.0
+      }
+    },
+    {
+      "id": "047",
+      "titulo": "La frutilla no es una baya, la banana sí",
+      "estilo": "manual",
+      "fecha": "2026-11-27",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "7t5qKYy-bKE",
+        "url": "https://youtube.com/shorts/7t5qKYy-bKE",
+        "vistas": 1083,
+        "likes": 8,
+        "comentarios": 3,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1019,
+          "likes": 6,
+          "retencion_pct": 63.1,
+          "seg_medio_visto": 17.0
+        },
+        "total": {
+          "vistas": 1019,
+          "likes": 6,
+          "retencion_pct": 63.1,
+          "seg_medio_visto": 17.0,
+          "vistas_feed_shorts": 985,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 24,
+            "YT_OTHER_PAGE": 3,
+            "SHORTS": 985
+          }
+        }
+      },
+      "instagram": {
+        "id": "18027251030715021",
+        "likes": 19,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgQrM0RgVUB/",
+        "publicado": "2026-11-27T21:45:03+0000",
+        "vistas": 752,
+        "alcance": 522,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 13.7,
+        "retencion_aprox_pct": 48.9
+      }
+    },
+    {
+      "id": "050",
+      "titulo": "Por qué se pone la piel de gallina",
+      "estilo": "manual",
+      "fecha": "2026-11-27",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "Z-WvwUAlELI",
+        "url": "https://youtube.com/shorts/Z-WvwUAlELI",
+        "vistas": 1048,
+        "likes": 19,
+        "comentarios": 2,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1026,
+          "likes": 19,
+          "retencion_pct": 60.8,
+          "seg_medio_visto": 16.0
+        },
+        "total": {
+          "vistas": 1026,
+          "likes": 19,
+          "retencion_pct": 60.8,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 1005,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 9,
+            "SHORTS": 1005
+          }
+        }
+      },
+      "instagram": {
+        "id": "17921745624460709",
+        "likes": 46,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgQ_wktSIUI/",
+        "publicado": "2026-11-28T00:44:45+0000",
+        "vistas": 2165,
+        "alcance": 1664,
+        "guardados": 8,
+        "compartidos": 0,
+        "seg_medio_visto": 10.8,
+        "retencion_aprox_pct": 40.0
+      }
+    },
+    {
+      "id": "051",
+      "titulo": "Tu corazón late 100 mil veces por día",
+      "estilo": "manual",
+      "fecha": "2026-11-28",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "h7eCzdNYQJU",
+        "url": "https://youtube.com/shorts/h7eCzdNYQJU",
+        "vistas": 1069,
+        "likes": 12,
+        "comentarios": 2,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 957,
+          "likes": 10,
+          "retencion_pct": 67.5,
+          "seg_medio_visto": 18.0
+        },
+        "total": {
+          "vistas": 957,
+          "likes": 10,
+          "retencion_pct": 67.5,
+          "seg_medio_visto": 18.0,
+          "vistas_feed_shorts": 920,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 30,
+            "YT_OTHER_PAGE": 1,
+            "PLAYLIST": 1,
+            "SHORTS": 920
+          }
+        }
+      },
+      "instagram": {
+        "id": "18124904998989900",
+        "likes": 4,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgTTL4ZzLvC/",
+        "publicado": "2026-11-28T22:12:49+0000",
+        "vistas": 296,
+        "alcance": 225,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 9.7,
+        "retencion_aprox_pct": 35.9
+      }
+    },
+    {
+      "id": "052",
+      "titulo": "Las huellas en la Luna duran millones de años",
+      "estilo": "manual",
+      "fecha": "2026-11-18",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "qR3iZrk8BVk",
+        "url": "https://youtube.com/shorts/qR3iZrk8BVk",
+        "vistas": 1185,
+        "likes": 32,
+        "comentarios": 2,
+        "duracion_s": 23.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 0,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1184,
+          "likes": 32,
+          "retencion_pct": 88.7,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 1118,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 10,
+            "YT_SEARCH": 47,
+            "YT_OTHER_PAGE": 4,
+            "NOTIFICATION": 3,
+            "SHORTS": 1118
+          }
+        }
+      },
+      "instagram": {
+        "id": "17893913604455337",
+        "likes": 73,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df6CEshialv/",
+        "publicado": "2026-11-19T02:42:27+0000",
+        "vistas": 3114,
+        "alcance": 2101,
+        "guardados": 3,
+        "compartidos": 5,
+        "seg_medio_visto": 13.2,
+        "retencion_aprox_pct": 57.4
+      }
+    },
+    {
+      "id": "055",
+      "titulo": "A qué huele el espacio",
+      "estilo": "manual",
+      "fecha": "2026-11-28",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "11kgbwaqeqQ",
+        "url": "https://youtube.com/shorts/11kgbwaqeqQ",
+        "vistas": 3648,
+        "likes": 29,
+        "comentarios": 1,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1618,
+          "likes": 18,
+          "retencion_pct": 87.9,
+          "seg_medio_visto": 24.0
+        },
+        "total": {
+          "vistas": 1618,
+          "likes": 18,
+          "retencion_pct": 87.9,
+          "seg_medio_visto": 24.0,
+          "vistas_feed_shorts": 1578,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 3,
+            "YT_SEARCH": 33,
+            "YT_OTHER_PAGE": 2,
+            "SHORTS": 1578
+          }
+        }
+      },
+      "instagram": {
+        "id": "18113308943233970",
+        "likes": 52,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgTvrHGoZpg/",
+        "publicado": "2026-11-29T02:21:56+0000",
+        "vistas": 2131,
+        "alcance": 1460,
+        "guardados": 4,
+        "compartidos": 0,
+        "seg_medio_visto": 20.9,
+        "retencion_aprox_pct": 74.6
+      }
+    },
+    {
+      "id": "056",
+      "titulo": "Por qué pica el ají",
+      "estilo": "manual",
+      "fecha": "2026-11-29",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "qWFV5NRm230",
+        "url": "https://youtube.com/shorts/qWFV5NRm230",
+        "vistas": 1331,
+        "likes": 12,
+        "comentarios": 2,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      },
+      "instagram": {
+        "id": "18457520137127925",
+        "likes": 9,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgVvuRMRzq2/",
+        "publicado": "2026-11-29T21:00:51+0000",
+        "vistas": 566,
+        "alcance": 453,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 8.7,
+        "retencion_aprox_pct": 31.1
+      }
+    },
+    {
+      "id": "059",
+      "titulo": "Llueven diamantes en Neptuno",
+      "estilo": "manual",
+      "fecha": "2026-11-17",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "CSHw8rBWFRc",
+        "url": "https://youtube.com/shorts/CSHw8rBWFRc",
+        "vistas": 1054,
+        "likes": 21,
+        "comentarios": 2,
+        "duracion_s": 25.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 0,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1053,
+          "likes": 21,
+          "retencion_pct": 73.0,
+          "seg_medio_visto": 18.0,
+          "vistas_feed_shorts": 1002,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 20,
+            "YT_SEARCH": 17,
+            "YT_OTHER_PAGE": 6,
+            "NOTIFICATION": 3,
+            "SHORTS": 1002
+          }
+        }
+      },
+      "instagram": {
+        "id": "18345014902278150",
+        "likes": 42,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df3fRPsj7cC/",
+        "publicado": "2026-11-18T02:59:50+0000",
+        "vistas": 1752,
+        "alcance": 1240,
+        "guardados": 1,
+        "compartidos": 5,
+        "seg_medio_visto": 11.2,
+        "retencion_aprox_pct": 44.8
+      }
+    },
+    {
+      "id": "060",
+      "titulo": "Los días eran más cortos",
+      "estilo": "manual",
+      "fecha": "2026-11-29",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "ou_dtTASsgk",
+        "url": "https://youtube.com/shorts/ou_dtTASsgk",
+        "vistas": 1094,
+        "likes": 21,
+        "comentarios": 1,
+        "duracion_s": 26.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "YT_CHANNEL": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "18166206112500837",
+        "likes": 39,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgV4MyihQOu/",
+        "publicado": "2026-11-29T22:14:54+0000",
+        "vistas": 2012,
+        "alcance": 1470,
+        "guardados": 2,
+        "compartidos": 1,
+        "seg_medio_visto": 12.4,
+        "retencion_aprox_pct": 47.7
+      }
+    },
+    {
+      "id": "063",
+      "titulo": "La Gran Muralla no se ve desde el espacio",
+      "estilo": "manual",
+      "fecha": "2026-11-29",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "UpOpxvi64uU",
+        "url": "https://youtube.com/shorts/UpOpxvi64uU",
+        "vistas": 1088,
+        "likes": 16,
+        "comentarios": 1,
+        "duracion_s": 25.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      },
+      "instagram": {
+        "id": "17917653003280916",
+        "likes": 31,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DgWXgRnBqLo/",
+        "publicado": "2026-11-30T02:48:27+0000",
+        "vistas": 2379,
+        "alcance": 1616,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 15.6,
+        "retencion_aprox_pct": 62.4
+      }
+    },
+    {
+      "id": "064",
+      "titulo": "Por qué cantas mejor en la ducha",
+      "estilo": "manual",
+      "fecha": "2026-11-19",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "x9xQXoNoSew",
+        "url": "https://youtube.com/shorts/x9xQXoNoSew",
+        "vistas": 1965,
+        "likes": 33,
+        "comentarios": 2,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 8,
+          "likes": 0,
+          "retencion_pct": 53.4,
+          "seg_medio_visto": 14.0
+        },
+        "total": {
+          "vistas": 1964,
+          "likes": 33,
+          "retencion_pct": 81.2,
+          "seg_medio_visto": 21.0,
+          "vistas_feed_shorts": 1879,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 4,
+            "YT_CHANNEL": 13,
+            "YT_SEARCH": 45,
+            "YT_OTHER_PAGE": 10,
+            "EXT_URL": 6,
+            "NOTIFICATION": 5,
+            "SHORTS": 1879,
+            "SOUND_PAGE": 2
+          }
+        }
+      },
+      "instagram": {
+        "id": "18147781384509773",
+        "likes": 166,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df8lJeImehf/",
+        "publicado": "2026-11-20T02:27:26+0000",
+        "vistas": 2926,
+        "alcance": 2282,
+        "guardados": 17,
+        "compartidos": 4,
+        "seg_medio_visto": 12.7,
+        "retencion_aprox_pct": 47.0
+      }
+    },
+    {
+      "id": "068",
+      "titulo": "Por qué no se cae la Torre de Pisa",
+      "estilo": "manual",
+      "fecha": "2026-11-30",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "ILOKUs8Bdh8",
+        "url": "https://youtube.com/shorts/ILOKUs8Bdh8",
+        "vistas": 1330,
+        "likes": 14,
+        "comentarios": 1,
+        "duracion_s": 31.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 46.6,
+          "seg_medio_visto": 14.0
+        },
+        "total": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 46.6,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "SUBSCRIBER": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "18144488560618164",
+        "likes": 30,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgY_2VGhZrK/",
+        "publicado": "2026-12-01T03:19:24+0000",
+        "vistas": 2364,
+        "alcance": 1648,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 21.4,
+        "retencion_aprox_pct": 69.0
+      }
+    },
+    {
+      "id": "069",
+      "titulo": "Cuánto pesa una nube",
+      "estilo": "manual",
+      "fecha": "2026-11-18",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "HafvDHfNUIs",
+        "url": "https://youtube.com/shorts/HafvDHfNUIs",
+        "vistas": 1002,
+        "likes": 27,
+        "comentarios": 1,
+        "duracion_s": 23.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 0,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1000,
+          "likes": 27,
+          "retencion_pct": 112.3,
+          "seg_medio_visto": 25.0,
+          "vistas_feed_shorts": 950,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 10,
+            "YT_SEARCH": 18,
+            "YT_OTHER_PAGE": 15,
+            "EXT_URL": 2,
+            "NOTIFICATION": 4,
+            "SHORTS": 950
+          }
+        }
+      },
+      "instagram": {
+        "id": "18653504704050883",
+        "likes": 6,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df5s7F4j5Cm/",
+        "publicado": "2026-11-18T23:37:38+0000",
+        "vistas": 518,
+        "alcance": 402,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 10.6,
+        "retencion_aprox_pct": 46.1
+      }
+    },
+    {
+      "id": "070",
+      "titulo": "La Tierra gira a 1600 km por hora",
+      "estilo": "manual",
+      "fecha": "2026-11-20",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "Pr8I-43_LTw",
+        "url": "https://youtube.com/shorts/Pr8I-43_LTw",
+        "vistas": 1341,
+        "likes": 22,
+        "comentarios": 1,
+        "duracion_s": 24.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 4,
+          "likes": 1,
+          "retencion_pct": 33.1,
+          "seg_medio_visto": 7.0
+        },
+        "total": {
+          "vistas": 1339,
+          "likes": 22,
+          "retencion_pct": 69.0,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 1299,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 1,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 11,
+            "YT_SEARCH": 19,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 4,
+            "SHORTS": 1299
+          }
+        }
+      },
+      "instagram": {
+        "id": "17995005198118951",
+        "likes": 45,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df-0-VlE0cw/",
+        "publicado": "2026-11-20T23:24:13+0000",
+        "vistas": 2153,
+        "alcance": 1552,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 12.0,
+        "retencion_aprox_pct": 50.0
+      }
+    },
+    {
+      "id": "071",
+      "titulo": "Por qué te suenan las tripas",
+      "estilo": "manual",
+      "fecha": "2026-11-30",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "TzuttItWkIU",
+        "url": "https://youtube.com/shorts/TzuttItWkIU",
+        "vistas": 1268,
+        "likes": 14,
+        "comentarios": 1,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      },
+      "instagram": {
+        "id": "18651560410060296",
+        "likes": 7,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgZR8gszsrT/",
+        "publicado": "2026-12-01T05:57:35+0000",
+        "vistas": 637,
+        "alcance": 500,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 11.6,
+        "retencion_aprox_pct": 41.4
+      }
+    },
+    {
+      "id": "074",
+      "titulo": "Por qué la sal derrite el hielo",
+      "estilo": "manual",
+      "fecha": "2026-11-30",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "ojS0pqx-kXk",
+        "url": "https://youtube.com/shorts/ojS0pqx-kXk",
+        "vistas": 898,
+        "likes": 24,
+        "comentarios": 1,
+        "duracion_s": 26.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      },
+      "instagram": {
+        "id": "17939675541405815",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgZfsyxp2IM/",
+        "publicado": "2026-12-01T07:57:47+0000",
+        "vistas": 424,
+        "alcance": 322,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.6,
+        "retencion_aprox_pct": 36.9
+      }
+    },
+    {
+      "id": "075",
+      "titulo": "Por qué no te podés hacer cosquillas",
+      "estilo": "manual",
+      "fecha": "2026-12-01",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "8sKejtpqf5w",
+        "url": "https://youtube.com/shorts/8sKejtpqf5w",
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 39.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "076",
+      "titulo": "El arcoíris es un círculo",
+      "estilo": "manual",
+      "fecha": "2026-11-21",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "yQYp8TB47hY",
+        "url": "https://youtube.com/shorts/yQYp8TB47hY",
+        "vistas": 2451,
+        "likes": 13,
+        "comentarios": 1,
+        "duracion_s": 26.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 26,
+          "likes": 1,
+          "retencion_pct": 71.1,
+          "seg_medio_visto": 18.0
+        },
+        "total": {
+          "vistas": 2446,
+          "likes": 13,
+          "retencion_pct": 95.4,
+          "seg_medio_visto": 24.0,
+          "vistas_feed_shorts": 2343,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 14,
+            "YT_SEARCH": 80,
+            "YT_OTHER_PAGE": 5,
+            "NOTIFICATION": 4,
+            "SHORTS": 2343
+          }
+        }
+      },
+      "instagram": {
+        "id": "17893299300620356",
+        "likes": 100,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgBTVGBj8HZ/",
+        "publicado": "2026-11-21T22:27:52+0000",
+        "vistas": 2657,
+        "alcance": 1677,
+        "guardados": 2,
+        "compartidos": 0,
+        "seg_medio_visto": 16.7,
+        "retencion_aprox_pct": 64.2
+      }
+    },
+    {
+      "id": "077",
+      "titulo": "En el espacio no hay sonido",
+      "estilo": "manual",
+      "fecha": "2026-11-21",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "bQkKZZD0bug",
+        "url": "https://youtube.com/shorts/bQkKZZD0bug",
+        "vistas": 1254,
+        "likes": 14,
+        "comentarios": 1,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 20,
+          "likes": 1,
+          "retencion_pct": 56.8,
+          "seg_medio_visto": 15.0
+        },
+        "total": {
+          "vistas": 1253,
+          "likes": 14,
+          "retencion_pct": 120.4,
+          "seg_medio_visto": 32.0,
+          "vistas_feed_shorts": 1157,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 15,
+            "YT_SEARCH": 70,
+            "YT_OTHER_PAGE": 6,
+            "NOTIFICATION": 5,
+            "SHORTS": 1157
+          }
+        }
+      },
+      "instagram": {
+        "id": "18121816544469309",
+        "likes": 85,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgBn33ID9Q3/",
+        "publicado": "2026-11-22T01:27:26+0000",
+        "vistas": 2395,
+        "alcance": 1654,
+        "guardados": 4,
+        "compartidos": 1,
+        "seg_medio_visto": 17.6,
+        "retencion_aprox_pct": 65.2
+      }
+    },
+    {
+      "id": "079",
+      "titulo": "El ananá te come mientras lo comés",
+      "estilo": "manual",
+      "fecha": "2026-12-01",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "_qtqh6kDlv4",
+        "url": "https://youtube.com/shorts/_qtqh6kDlv4",
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 32.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "081",
+      "titulo": "Tu cerebro gasta el 20% de tu energía",
+      "estilo": "manual",
+      "fecha": "2026-12-01",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "5p6OfLqOQg8",
+        "url": "https://youtube.com/shorts/5p6OfLqOQg8",
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 35.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "083",
+      "titulo": "La Estatua de la Libertad era marrón",
+      "estilo": "manual",
+      "fecha": "2026-12-02",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "uEs0ec27yrY",
+        "url": "https://youtube.com/shorts/uEs0ec27yrY",
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 35.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "086",
+      "titulo": "Tu estómago se renueva cada pocos días",
+      "estilo": "manual",
+      "fecha": "2026-12-02",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "29Y6ErdZ6Bo",
+        "url": "https://youtube.com/shorts/29Y6ErdZ6Bo",
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 39.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "088",
+      "titulo": "La tormenta gigante de Júpiter",
+      "estilo": "manual",
+      "fecha": "2026-12-02",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "ypr5D0WxxHw",
+        "url": "https://youtube.com/shorts/ypr5D0WxxHw",
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 31.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "089",
+      "titulo": "Saturno flotaría en el agua",
+      "estilo": "manual",
+      "fecha": "2026-11-20",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "rgqhoNPqak4",
+        "url": "https://youtube.com/shorts/rgqhoNPqak4",
+        "vistas": 1557,
+        "likes": 19,
+        "comentarios": 1,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 8,
+          "likes": 1,
+          "retencion_pct": 53.6,
+          "seg_medio_visto": 15.0
+        },
+        "total": {
+          "vistas": 1555,
+          "likes": 19,
+          "retencion_pct": 80.5,
+          "seg_medio_visto": 23.0,
+          "vistas_feed_shorts": 1474,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 22,
+            "YT_SEARCH": 46,
+            "YT_OTHER_PAGE": 6,
+            "EXT_URL": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 1474
+          }
+        }
+      },
+      "instagram": {
+        "id": "18041065838893042",
+        "likes": 45,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df_KubXmf6E/",
+        "publicado": "2026-11-21T02:34:17+0000",
+        "vistas": 1298,
+        "alcance": 940,
+        "guardados": 1,
+        "compartidos": 0,
+        "seg_medio_visto": 15.5,
+        "retencion_aprox_pct": 53.4
+      }
+    },
+    {
+      "id": "091",
+      "titulo": "Un rayo es más caliente que el Sol",
+      "estilo": null,
+      "fecha": "2026-11-05",
+      "hora_ar": null,
+      "youtube": {
+        "id": "R70fyimfCR0",
+        "url": "https://youtube.com/shorts/R70fyimfCR0",
+        "vistas": 1087,
+        "likes": 36,
+        "comentarios": 1,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1087,
+          "likes": 36,
+          "retencion_pct": 134.8,
+          "seg_medio_visto": 26.0,
+          "vistas_feed_shorts": 1039,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 42,
+            "YT_OTHER_PAGE": 4,
+            "NOTIFICATION": 1,
+            "SHORTS": 1039
+          }
+        }
+      },
+      "instagram": {
+        "id": "17993255726858876",
+        "likes": 2,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfYihjZGGus/",
+        "publicado": "2026-11-06T02:31:40+0000",
+        "vistas": 165,
+        "alcance": 126,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.4,
+        "retencion_aprox_pct": 42.0
+      }
+    },
+    {
+      "id": "092",
+      "titulo": "Sin Einstein, el GPS fallaría",
+      "estilo": null,
+      "fecha": "2026-11-07",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "ukWmHrHNbCE",
+        "url": "https://youtube.com/shorts/ukWmHrHNbCE",
+        "vistas": 842,
+        "likes": 9,
+        "comentarios": 1,
+        "duracion_s": 24.0,
+        "estado": "public",
+        "total": {
+          "vistas": 842,
+          "likes": 9,
+          "retencion_pct": 85.6,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 817,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 8,
+            "YT_CHANNEL": 2,
+            "YT_SEARCH": 10,
+            "YT_OTHER_PAGE": 5,
+            "SHORTS": 817
+          }
+        }
+      },
+      "instagram": {
+        "id": "17907253584355257",
+        "likes": 1,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfdnZAaivMC/",
+        "publicado": "2026-11-08T01:50:33+0000",
+        "vistas": 123,
+        "alcance": 107,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 3.1,
+        "retencion_aprox_pct": 12.9
+      }
+    },
+    {
+      "id": "093",
+      "titulo": "Los astronautas crecen en el espacio",
+      "estilo": null,
+      "fecha": "2026-11-04",
+      "hora_ar": null,
+      "youtube": {
+        "id": "TYqdtHsbBso",
+        "url": "https://youtube.com/shorts/TYqdtHsbBso",
+        "vistas": 14,
+        "likes": 2,
+        "comentarios": 1,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 14,
+          "likes": 2,
+          "retencion_pct": 71.4,
+          "seg_medio_visto": 15.0,
+          "vistas_feed_shorts": 2,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 6,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 2
+          }
+        }
+      },
+      "instagram": {
+        "id": "18110052794215518",
+        "likes": 34,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfV96FXFRBY/",
+        "publicado": "2026-11-05T02:33:24+0000",
+        "vistas": 2315,
+        "alcance": 1597,
+        "guardados": 0,
+        "compartidos": 1,
+        "seg_medio_visto": 10.6,
+        "retencion_aprox_pct": 48.2
+      }
+    },
+    {
+      "id": "094",
+      "titulo": "Naciste con 300 huesos",
+      "estilo": null,
+      "fecha": "2026-11-08",
+      "hora_ar": "00:30",
+      "youtube": {
+        "id": "J8-7LFKMGck",
+        "url": "https://youtube.com/shorts/J8-7LFKMGck",
+        "vistas": 19,
+        "likes": 1,
+        "comentarios": 1,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 19,
+          "likes": 1,
+          "retencion_pct": 86.9,
+          "seg_medio_visto": 19.0,
+          "vistas_feed_shorts": 5,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 9,
+            "SHORTS": 5
+          }
+        }
+      },
+      "instagram": {
+        "id": "17922273117243659",
+        "likes": 37,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/Dfd6tFyGKZO/",
+        "publicado": "2026-11-08T04:39:18+0000",
+        "vistas": 2217,
+        "alcance": 1650,
+        "guardados": 3,
+        "compartidos": 1,
+        "seg_medio_visto": 10.7,
+        "retencion_aprox_pct": 48.6
+      }
+    },
+    {
+      "id": "095",
+      "titulo": "El refrigerador pone duro el pan",
+      "estilo": null,
+      "fecha": "2026-11-06",
+      "hora_ar": null,
+      "youtube": {
+        "id": "L3lpXTxVHvc",
+        "url": "https://youtube.com/shorts/L3lpXTxVHvc",
+        "vistas": 1003,
+        "likes": 22,
+        "comentarios": 1,
+        "duracion_s": 22.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1003,
+          "likes": 22,
+          "retencion_pct": 57.2,
+          "seg_medio_visto": 12.0,
+          "vistas_feed_shorts": 984,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 1,
+            "YT_SEARCH": 16,
+            "YT_OTHER_PAGE": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 984
+          }
+        }
+      },
+      "instagram": {
+        "id": "18143404966716194",
+        "likes": 6,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfbGTgsDbsH/",
+        "publicado": "2026-11-07T02:23:11+0000",
+        "vistas": 496,
+        "alcance": 408,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.7,
+        "retencion_aprox_pct": 44.1
+      }
+    },
+    {
+      "id": "096",
+      "titulo": "El mito del chicle de 7 años",
+      "estilo": null,
+      "fecha": "2026-11-08",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "69g2_5WBw14",
+        "url": "https://youtube.com/shorts/69g2_5WBw14",
+        "vistas": 1074,
+        "likes": 38,
+        "comentarios": 1,
+        "duracion_s": 21.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1074,
+          "likes": 38,
+          "retencion_pct": 76.7,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 1044,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 25,
+            "PLAYLIST": 1,
+            "SHORTS": 1044
+          }
+        }
+      },
+      "instagram": {
+        "id": "18172424221426013",
+        "likes": 21,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DfgMyt7GQy2/",
+        "publicado": "2026-11-09T01:55:42+0000",
+        "vistas": 2191,
+        "alcance": 1615,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 10.5,
+        "retencion_aprox_pct": 50.0
+      }
+    },
+    {
+      "id": "097",
+      "titulo": "La Torre Eiffel crece en verano",
+      "estilo": null,
+      "fecha": "2026-11-09",
+      "hora_ar": "00:30",
+      "youtube": {
+        "id": "zFnHvuVcAio",
+        "url": "https://youtube.com/shorts/zFnHvuVcAio",
+        "vistas": 1027,
+        "likes": 23,
+        "comentarios": 1,
+        "duracion_s": 20.0,
+        "estado": "public",
+        "total": {
+          "vistas": 1027,
+          "likes": 23,
+          "retencion_pct": 114.2,
+          "seg_medio_visto": 22.0,
+          "vistas_feed_shorts": 1005,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 16,
+            "PLAYLIST": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 1005
+          }
+        }
+      },
+      "instagram": {
+        "id": "18183202222437464",
+        "likes": 40,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DfggvP8kTMc/",
+        "publicado": "2026-11-09T04:50:09+0000",
+        "vistas": 1872,
+        "alcance": 1328,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 10.4,
+        "retencion_aprox_pct": 52.0
+      }
+    },
+    {
+      "id": "097b",
+      "titulo": "La Torre Eiffel cambia de altura",
+      "estilo": "manual",
+      "fecha": "2026-11-18",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "XmlrZP6nMBE",
+        "url": "https://youtube.com/shorts/XmlrZP6nMBE",
+        "vistas": 1303,
+        "likes": 21,
+        "comentarios": 2,
+        "duracion_s": 24.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 0,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1301,
+          "likes": 21,
+          "retencion_pct": 97.5,
+          "seg_medio_visto": 23.0,
+          "vistas_feed_shorts": 1249,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 1,
+            "SUBSCRIBER": 3,
+            "YT_CHANNEL": 8,
+            "YT_SEARCH": 36,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 1,
+            "SHORTS": 1249
+          }
+        }
+      },
+      "instagram": {
+        "id": "18124911529947173",
+        "likes": 63,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DgJuyd5qX_k/",
+        "publicado": "2026-11-25T05:01:48+0000",
+        "vistas": 2395,
+        "alcance": 1537,
+        "guardados": 1,
+        "compartidos": 2,
+        "seg_medio_visto": 17.4,
+        "retencion_aprox_pct": 72.5
+      }
+    },
+    {
+      "id": "098",
+      "titulo": "Barcos pintados como cebras",
+      "estilo": "ai",
+      "fecha": "2026-11-20",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "Fw0zqf_YMBE",
+        "url": "https://youtube.com/shorts/Fw0zqf_YMBE",
+        "vistas": 1502,
+        "likes": 20,
+        "comentarios": 1,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 18,
+          "likes": 1,
+          "retencion_pct": 66.9,
+          "seg_medio_visto": 19.0
+        },
+        "total": {
+          "vistas": 1501,
+          "likes": 20,
+          "retencion_pct": 83.8,
+          "seg_medio_visto": 24.0,
+          "vistas_feed_shorts": 1429,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 14,
+            "YT_SEARCH": 46,
+            "YT_OTHER_PAGE": 9,
+            "NOTIFICATION": 2,
+            "SHORTS": 1429
+          }
+        }
+      },
+      "instagram": {
+        "id": "18120979423998663",
+        "likes": 7,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/Df_um3Tgs7f/",
+        "publicado": "2026-11-21T07:47:46+0000",
+        "vistas": 536,
+        "alcance": 389,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 14.5,
+        "retencion_aprox_pct": 50.0
+      }
+    },
+    {
+      "id": "099",
+      "titulo": "Tu cepillo de dientes y el inodoro",
+      "estilo": "ai",
+      "fecha": "2026-11-21",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "YZD1N9_cmwU",
+        "url": "https://youtube.com/shorts/YZD1N9_cmwU",
+        "vistas": 2354,
+        "likes": 19,
+        "comentarios": 1,
+        "duracion_s": 26.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 144,
+          "likes": 2,
+          "retencion_pct": 93.7,
+          "seg_medio_visto": 24.0
+        },
+        "total": {
+          "vistas": 2348,
+          "likes": 19,
+          "retencion_pct": 74.3,
+          "seg_medio_visto": 19.0,
+          "vistas_feed_shorts": 2221,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 21,
+            "YT_SEARCH": 101,
+            "YT_OTHER_PAGE": 3,
+            "EXT_URL": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 2221
+          }
+        }
+      },
+      "instagram": {
+        "id": "17940875760127136",
+        "likes": 11,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgCR1PXjvWa/",
+        "publicado": "2026-11-22T07:34:05+0000",
+        "vistas": 1357,
+        "alcance": 1202,
+        "guardados": 1,
+        "compartidos": 2,
+        "seg_medio_visto": 5.0,
+        "retencion_aprox_pct": 19.2
+      }
+    },
+    {
+      "id": "100",
+      "titulo": "Metió la cabeza en un acelerador de partículas",
+      "estilo": "cine",
+      "fecha": "2026-11-22",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "WsVhtzhAaeM",
+        "url": "https://youtube.com/shorts/WsVhtzhAaeM",
+        "vistas": 1052,
+        "likes": 27,
+        "comentarios": 1,
+        "duracion_s": 30.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 113,
+          "likes": 6,
+          "retencion_pct": 72.4,
+          "seg_medio_visto": 21.0
+        },
+        "total": {
+          "vistas": 1049,
+          "likes": 27,
+          "retencion_pct": 64.2,
+          "seg_medio_visto": 19.0,
+          "vistas_feed_shorts": 1007,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 23,
+            "YT_SEARCH": 13,
+            "YT_OTHER_PAGE": 4,
+            "NOTIFICATION": 2,
+            "SHORTS": 1007
+          }
+        }
+      },
+      "instagram": {
+        "id": "18122390008769101",
+        "likes": 23,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgD6y3sgvDk/",
+        "publicado": "2026-11-22T22:51:14+0000",
+        "vistas": 721,
+        "alcance": 526,
+        "guardados": 2,
+        "compartidos": 1,
+        "seg_medio_visto": 11.7,
+        "retencion_aprox_pct": 39.0
+      }
+    },
+    {
+      "id": "101",
+      "titulo": "Por qué la Ciudad de México se hunde",
+      "estilo": "ai",
+      "fecha": "2026-11-22",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "DvWuJ926CNg",
+        "url": "https://youtube.com/shorts/DvWuJ926CNg",
+        "vistas": 225,
+        "likes": 8,
+        "comentarios": 1,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 14,
+          "likes": 1,
+          "retencion_pct": 67.3,
+          "seg_medio_visto": 18.0
+        },
+        "total": {
+          "vistas": 224,
+          "likes": 8,
+          "retencion_pct": 85.6,
+          "seg_medio_visto": 23.0,
+          "vistas_feed_shorts": 202,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 17,
+            "YT_SEARCH": 4,
+            "YT_OTHER_PAGE": 1,
+            "NOTIFICATION": 0,
+            "SHORTS": 202
+          }
+        }
+      },
+      "instagram": {
+        "id": "18118097978611404",
+        "likes": 44,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgEPZxOHLUz/",
+        "publicado": "2026-11-23T01:51:09+0000",
+        "vistas": 2060,
+        "alcance": 1583,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 11.0,
+        "retencion_aprox_pct": 40.7
+      }
+    },
+    {
+      "id": "102",
+      "titulo": "Por qué orinaban en pañuelos en la guerra",
+      "estilo": "cine",
+      "fecha": "2026-11-22",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "eeBmGQKUa4Q",
+        "url": "https://youtube.com/shorts/eeBmGQKUa4Q",
+        "vistas": 1043,
+        "likes": 25,
+        "comentarios": 1,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 41,
+          "likes": 1,
+          "retencion_pct": 40.3,
+          "seg_medio_visto": 11.0
+        },
+        "total": {
+          "vistas": 1041,
+          "likes": 25,
+          "retencion_pct": 58.4,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 990,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 3,
+            "YT_CHANNEL": 21,
+            "YT_SEARCH": 19,
+            "YT_OTHER_PAGE": 8,
+            "SHORTS": 990
+          }
+        }
+      },
+      "instagram": {
+        "id": "18039997523907041",
+        "likes": 37,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgE8L9ZCkkg/",
+        "publicado": "2026-11-23T08:22:39+0000",
+        "vistas": 1958,
+        "alcance": 1491,
+        "guardados": 1,
+        "compartidos": 1,
+        "seg_medio_visto": 12.4,
+        "retencion_aprox_pct": 42.8
+      }
+    },
+    {
+      "id": "103",
+      "titulo": "Tus uñas tienen un sello protector",
+      "estilo": "ai",
+      "fecha": "2026-11-23",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "AjN3s3WU4io",
+        "url": "https://youtube.com/shorts/AjN3s3WU4io",
+        "vistas": 344,
+        "likes": 9,
+        "comentarios": 1,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 50,
+          "likes": 1,
+          "retencion_pct": 63.0,
+          "seg_medio_visto": 17.0
+        },
+        "total": {
+          "vistas": 341,
+          "likes": 9,
+          "retencion_pct": 59.3,
+          "seg_medio_visto": 16.0,
+          "vistas_feed_shorts": 295,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 18,
+            "YT_SEARCH": 25,
+            "YT_OTHER_PAGE": 1,
+            "NOTIFICATION": 1,
+            "SHORTS": 295
+          }
+        }
+      },
+      "instagram": {
+        "id": "18112569947338104",
+        "likes": 26,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgG_d6XEUdV/",
+        "publicado": "2026-11-24T03:29:39+0000",
+        "vistas": 2085,
+        "alcance": 1751,
+        "guardados": 0,
+        "compartidos": 1,
+        "seg_medio_visto": 10.1,
+        "retencion_aprox_pct": 36.1
+      }
+    },
+    {
+      "id": "104",
+      "titulo": "Por qué no adelantar un camión que dobla",
+      "estilo": "cine",
+      "fecha": "2026-11-23",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "f_QXzZOblNU",
+        "url": "https://youtube.com/shorts/f_QXzZOblNU",
+        "vistas": 34,
+        "likes": 6,
+        "comentarios": 1,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 23,
+          "likes": 3,
+          "retencion_pct": 42.8,
+          "seg_medio_visto": 11.0
+        },
+        "total": {
+          "vistas": 31,
+          "likes": 5,
+          "retencion_pct": 41.9,
+          "seg_medio_visto": 11.0,
+          "vistas_feed_shorts": 7,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 18,
+            "YT_SEARCH": 4,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 7
+          }
+        }
+      },
+      "instagram": {
+        "id": "18074085926607811",
+        "likes": 33,
+        "comentarios": 1,
+        "url": "https://www.instagram.com/reel/DgHMhx9itBv/",
+        "publicado": "2026-11-24T05:23:56+0000",
+        "vistas": 1682,
+        "alcance": 1290,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.6,
+        "retencion_aprox_pct": 35.6
+      }
+    },
+    {
+      "id": "105",
+      "titulo": "Un monje dentro de una estatua de Buda",
+      "estilo": "manual",
+      "fecha": "2026-11-24",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "yyc8b5MP25A",
+        "url": "https://youtube.com/shorts/yyc8b5MP25A",
+        "vistas": 988,
+        "likes": 22,
+        "comentarios": 2,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 986,
+          "likes": 22,
+          "retencion_pct": 74.6,
+          "seg_medio_visto": 21.0
+        },
+        "total": {
+          "vistas": 986,
+          "likes": 22,
+          "retencion_pct": 74.6,
+          "seg_medio_visto": 21.0,
+          "vistas_feed_shorts": 919,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 26,
+            "YT_SEARCH": 36,
+            "YT_OTHER_PAGE": 4,
+            "SHORTS": 919
+          }
+        }
+      },
+      "instagram": {
+        "id": "18000993849058960",
+        "likes": 69,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgJXls3h7FO/",
+        "publicado": "2026-11-25T01:39:05+0000",
+        "vistas": 1726,
+        "alcance": 1201,
+        "guardados": 5,
+        "compartidos": 1,
+        "seg_medio_visto": 15.5,
+        "retencion_aprox_pct": 53.4
+      }
+    },
+    {
+      "id": "105b",
+      "titulo": "Un monje dentro de una estatua de Buda",
+      "estilo": "manual",
+      "fecha": "2026-11-28",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "l7kW0E6a9Y0",
+        "url": "https://youtube.com/shorts/l7kW0E6a9Y0",
+        "vistas": 1152,
+        "likes": 30,
+        "comentarios": 2,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1107,
+          "likes": 28,
+          "retencion_pct": 79.1,
+          "seg_medio_visto": 22.0
+        },
+        "total": {
+          "vistas": 1107,
+          "likes": 28,
+          "retencion_pct": 79.1,
+          "seg_medio_visto": 22.0,
+          "vistas_feed_shorts": 1069,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 4,
+            "YT_SEARCH": 33,
+            "YT_OTHER_PAGE": 1,
+            "SHORTS": 1069
+          }
+        }
+      },
+      "instagram": {
+        "id": "18117392720141006",
+        "likes": 74,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgTIhyNx6oE/",
+        "publicado": "2026-11-28T20:39:54+0000",
+        "vistas": 2385,
+        "alcance": 1648,
+        "guardados": 3,
+        "compartidos": 0,
+        "seg_medio_visto": 15.8,
+        "retencion_aprox_pct": 54.5
+      }
+    },
+    {
+      "id": "105c",
+      "titulo": "Un monje dentro de una estatua de Buda",
+      "estilo": "manual",
+      "fecha": "2026-12-02",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "1mIZ0sSuQ2s",
+        "url": "https://youtube.com/shorts/1mIZ0sSuQ2s",
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 29.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "106",
+      "titulo": "Por qué no recordás tus sueños",
+      "estilo": "cine",
+      "fecha": "2026-11-24",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "pIrsm8JJMSE",
+        "url": "https://youtube.com/shorts/pIrsm8JJMSE",
+        "vistas": 1120,
+        "likes": 19,
+        "comentarios": 1,
+        "duracion_s": 27.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1115,
+          "likes": 17,
+          "retencion_pct": 104.8,
+          "seg_medio_visto": 28.0
+        },
+        "total": {
+          "vistas": 1118,
+          "likes": 17,
+          "retencion_pct": 104.7,
+          "seg_medio_visto": 28.0,
+          "vistas_feed_shorts": 1056,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 22,
+            "YT_SEARCH": 33,
+            "YT_OTHER_PAGE": 2,
+            "NOTIFICATION": 3,
+            "SHORTS": 1056
+          }
+        }
+      },
+      "instagram": {
+        "id": "18017547428977578",
+        "likes": 55,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgJqaieJQZK/",
+        "publicado": "2026-11-25T04:23:34+0000",
+        "vistas": 1388,
+        "alcance": 1102,
+        "guardados": 5,
+        "compartidos": 3,
+        "seg_medio_visto": 8.5,
+        "retencion_aprox_pct": 31.5
+      }
+    },
+    {
+      "id": "107",
+      "titulo": "Por qué los surfistas raspan sus tablas",
+      "estilo": "manual",
+      "fecha": "2026-11-26",
+      "hora_ar": "18:00",
+      "youtube": {
+        "id": "zJpbfYAkf10",
+        "url": "https://youtube.com/shorts/zJpbfYAkf10",
+        "vistas": 1268,
+        "likes": 16,
+        "comentarios": 2,
+        "duracion_s": 28.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1221,
+          "likes": 15,
+          "retencion_pct": 82.4,
+          "seg_medio_visto": 23.0
+        },
+        "total": {
+          "vistas": 1221,
+          "likes": 15,
+          "retencion_pct": 82.4,
+          "seg_medio_visto": 23.0,
+          "vistas_feed_shorts": 1185,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 8,
+            "YT_SEARCH": 18,
+            "YT_OTHER_PAGE": 8,
+            "SHORTS": 1185
+          }
+        }
+      },
+      "instagram": {
+        "id": "18115181594267992",
+        "likes": 47,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgOINO4B_JK/",
+        "publicado": "2026-11-26T22:00:52+0000",
+        "vistas": 2437,
+        "alcance": 1633,
+        "guardados": 3,
+        "compartidos": 1,
+        "seg_medio_visto": 16.0,
+        "retencion_aprox_pct": 57.1
+      }
+    },
+    {
+      "id": "108",
+      "titulo": "El oxígeno también es tóxico",
+      "estilo": "cine",
+      "fecha": "2026-11-25",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "p9Ak_RoSn84",
+        "url": "https://youtube.com/shorts/p9Ak_RoSn84",
+        "vistas": 1565,
+        "likes": 12,
+        "comentarios": 2,
+        "duracion_s": 29.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1547,
+          "likes": 12,
+          "retencion_pct": 86.3,
+          "seg_medio_visto": 25.0
+        },
+        "total": {
+          "vistas": 1549,
+          "likes": 12,
+          "retencion_pct": 86.4,
+          "seg_medio_visto": 25.0,
+          "vistas_feed_shorts": 1487,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 3,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 17,
+            "YT_SEARCH": 34,
+            "YT_OTHER_PAGE": 1,
+            "EXT_URL": 2,
+            "SHORTS": 1487
+          }
+        }
+      },
+      "instagram": {
+        "id": "17947468248365668",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgLj1-dpf3w/",
+        "publicado": "2026-11-25T22:04:37+0000",
+        "vistas": 161,
+        "alcance": 135,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 9.5,
+        "retencion_aprox_pct": 32.8
+      }
+    },
+    {
+      "id": "109",
+      "titulo": "El matcha se cultiva a la sombra",
+      "estilo": "cine",
+      "fecha": "2026-11-25",
+      "hora_ar": "21:30",
+      "youtube": {
+        "id": "ro76rV151Bw",
+        "url": "https://youtube.com/shorts/ro76rV151Bw",
+        "vistas": 1107,
+        "likes": 20,
+        "comentarios": 2,
+        "duracion_s": 26.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1097,
+          "likes": 20,
+          "retencion_pct": 54.9,
+          "seg_medio_visto": 14.0
+        },
+        "total": {
+          "vistas": 1097,
+          "likes": 20,
+          "retencion_pct": 54.9,
+          "seg_medio_visto": 14.0,
+          "vistas_feed_shorts": 1029,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 12,
+            "YT_SEARCH": 47,
+            "YT_OTHER_PAGE": 8,
+            "SHORTS": 1029
+          }
+        }
+      },
+      "instagram": {
+        "id": "18117297206149513",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgL5YR6tHoz/",
+        "publicado": "2026-11-26T01:12:49+0000",
+        "vistas": 265,
+        "alcance": 214,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 8.0,
+        "retencion_aprox_pct": 30.8
+      }
+    },
+    {
+      "id": "112",
+      "titulo": "El pulpo tiene tres corazones y nueve cerebros",
+      "estilo": "manual",
+      "fecha": "2026-11-25",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "op2HQ__qSoM",
+        "url": "https://youtube.com/shorts/op2HQ__qSoM",
+        "vistas": 1232,
+        "likes": 22,
+        "comentarios": 2,
+        "duracion_s": 37.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1223,
+          "likes": 21,
+          "retencion_pct": 73.3,
+          "seg_medio_visto": 27.0
+        },
+        "total": {
+          "vistas": 1223,
+          "likes": 21,
+          "retencion_pct": 73.3,
+          "seg_medio_visto": 27.0,
+          "vistas_feed_shorts": 1140,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 49,
+            "YT_SEARCH": 21,
+            "YT_OTHER_PAGE": 1,
+            "EXT_URL": 4,
+            "NOTIFICATION": 3,
+            "SHORTS": 1140
+          }
+        }
+      },
+      "instagram": {
+        "id": "18044530094839791",
+        "likes": 3,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgLvKNCONGR/",
+        "publicado": "2026-11-25T23:43:31+0000",
+        "vistas": 22,
+        "alcance": 13,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 17.3,
+        "retencion_aprox_pct": 46.8
+      }
+    },
+    {
+      "id": "112b",
+      "titulo": "El pulpo tiene tres corazones y nueve cerebros (versión IA)",
+      "estilo": "manual",
+      "fecha": "2026-11-28",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "qANmSNgwOag",
+        "url": "https://youtube.com/shorts/qANmSNgwOag",
+        "vistas": 36,
+        "likes": 4,
+        "comentarios": 2,
+        "duracion_s": 37.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 17,
+          "likes": 2,
+          "retencion_pct": 73.3,
+          "seg_medio_visto": 27.0
+        },
+        "total": {
+          "vistas": 17,
+          "likes": 2,
+          "retencion_pct": 73.3,
+          "seg_medio_visto": 27.0,
+          "vistas_feed_shorts": 10,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 1,
+            "YT_CHANNEL": 6,
+            "SHORTS": 10
+          }
+        }
+      },
+      "instagram": {
+        "id": "17998587183060638",
+        "error": "Unsupported get request. Object with ID '17998587183060638' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+      }
+    },
+    {
+      "id": "113",
+      "titulo": "La cucaracha vive una semana sin cabeza",
+      "estilo": "manual",
+      "fecha": "2026-11-25",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "w0fKrhpMdcE",
+        "url": "https://youtube.com/shorts/w0fKrhpMdcE",
+        "vistas": 2782,
+        "likes": 18,
+        "comentarios": 4,
+        "duracion_s": 33.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2773,
+          "likes": 18,
+          "retencion_pct": 82.4,
+          "seg_medio_visto": 27.0
+        },
+        "total": {
+          "vistas": 2773,
+          "likes": 18,
+          "retencion_pct": 82.4,
+          "seg_medio_visto": 27.0,
+          "vistas_feed_shorts": 2614,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 5,
+            "YT_CHANNEL": 46,
+            "YT_SEARCH": 95,
+            "YT_OTHER_PAGE": 6,
+            "PLAYLIST": 4,
+            "NOTIFICATION": 3,
+            "SHORTS": 2614
+          }
+        }
+      },
+      "instagram": {
+        "id": "17968542384247051",
+        "likes": 58,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgMKlrRxWK_/",
+        "publicado": "2026-11-26T03:43:13+0000",
+        "vistas": 2106,
+        "alcance": 1430,
+        "guardados": 2,
+        "compartidos": 3,
+        "seg_medio_visto": 17.0,
+        "retencion_aprox_pct": 51.5
+      }
+    },
+    {
+      "id": "114",
+      "titulo": "El perezoso baja del árbol una vez por semana",
+      "estilo": "manual",
+      "fecha": "2026-11-26",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "CvSN1_HEG_U",
+        "url": "https://youtube.com/shorts/CvSN1_HEG_U",
+        "vistas": 1047,
+        "likes": 25,
+        "comentarios": 3,
+        "duracion_s": 33.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1037,
+          "likes": 25,
+          "retencion_pct": 76.0,
+          "seg_medio_visto": 25.0
+        },
+        "total": {
+          "vistas": 1037,
+          "likes": 25,
+          "retencion_pct": 76.0,
+          "seg_medio_visto": 25.0,
+          "vistas_feed_shorts": 987,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 18,
+            "YT_SEARCH": 24,
+            "YT_OTHER_PAGE": 6,
+            "SHORTS": 987
+          }
+        }
+      },
+      "instagram": {
+        "id": "18058609877591609",
+        "likes": 61,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgOVj_kPpsB/",
+        "publicado": "2026-11-26T23:57:34+0000",
+        "vistas": 1825,
+        "alcance": 1351,
+        "guardados": 3,
+        "compartidos": 6,
+        "seg_medio_visto": 15.8,
+        "retencion_aprox_pct": 47.9
+      }
+    },
+    {
+      "id": "115",
+      "titulo": "El wombat hace caca en forma de cubo",
+      "estilo": "manual",
+      "fecha": "2026-11-26",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "8ADW2SYR3sg",
+        "url": "https://youtube.com/shorts/8ADW2SYR3sg",
+        "vistas": 1334,
+        "likes": 25,
+        "comentarios": 3,
+        "duracion_s": 37.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1307,
+          "likes": 24,
+          "retencion_pct": 55.9,
+          "seg_medio_visto": 20.0
+        },
+        "total": {
+          "vistas": 1307,
+          "likes": 24,
+          "retencion_pct": 55.9,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 1228,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 2,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 17,
+            "YT_SEARCH": 48,
+            "YT_OTHER_PAGE": 5,
+            "EXT_URL": 3,
+            "SHORTS": 1228
+          }
+        }
+      },
+      "instagram": {
+        "id": "18127764757898183",
+        "likes": 51,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgOvoEyupmF/",
+        "publicado": "2026-11-27T03:45:20+0000",
+        "vistas": 1986,
+        "alcance": 1597,
+        "guardados": 2,
+        "compartidos": 2,
+        "seg_medio_visto": 23.3,
+        "retencion_aprox_pct": 63.0
+      }
+    },
+    {
+      "id": "116",
+      "titulo": "El ajolote se regenera",
+      "estilo": "manual",
+      "fecha": "2026-11-27",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "fxOuPK96eKc",
+        "url": "https://youtube.com/shorts/fxOuPK96eKc",
+        "vistas": 1304,
+        "likes": 26,
+        "comentarios": 1,
+        "duracion_s": 38.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1294,
+          "likes": 24,
+          "retencion_pct": 54.0,
+          "seg_medio_visto": 20.0
+        },
+        "total": {
+          "vistas": 1294,
+          "likes": 24,
+          "retencion_pct": 54.0,
+          "seg_medio_visto": 20.0,
+          "vistas_feed_shorts": 1246,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "SUBSCRIBER": 2,
+            "YT_CHANNEL": 9,
+            "YT_SEARCH": 25,
+            "YT_OTHER_PAGE": 5,
+            "SHORTS": 1246
+          }
+        }
+      },
+      "instagram": {
+        "id": "17968364037233050",
+        "likes": 89,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgQ32_Ghxiw/",
+        "publicado": "2026-11-27T23:35:42+0000",
+        "vistas": 1673,
+        "alcance": 1297,
+        "guardados": 1,
+        "compartidos": 5,
+        "seg_medio_visto": 13.8,
+        "retencion_aprox_pct": 36.3
+      }
+    },
+    {
+      "id": "117",
+      "titulo": "El colibrí vive acelerado",
+      "estilo": "manual",
+      "fecha": "2026-11-27",
+      "hora_ar": "14:30",
+      "youtube": {
+        "id": "e2oR9lfESpU",
+        "url": "https://youtube.com/shorts/e2oR9lfESpU",
+        "vistas": 1094,
+        "likes": 20,
+        "comentarios": 1,
+        "duracion_s": 41.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1078,
+          "likes": 18,
+          "retencion_pct": 54.4,
+          "seg_medio_visto": 22.0
+        },
+        "total": {
+          "vistas": 1078,
+          "likes": 18,
+          "retencion_pct": 54.4,
+          "seg_medio_visto": 22.0,
+          "vistas_feed_shorts": 1030,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 0,
+            "YT_CHANNEL": 11,
+            "YT_SEARCH": 30,
+            "YT_OTHER_PAGE": 3,
+            "NOTIFICATION": 1,
+            "SHORTS": 1030
+          }
+        }
+      },
+      "instagram": {
+        "id": "18106019342651887",
+        "likes": 74,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgRSKWuov_D/",
+        "publicado": "2026-11-28T03:25:55+0000",
+        "vistas": 2139,
+        "alcance": 1558,
+        "guardados": 1,
+        "compartidos": 9,
+        "seg_medio_visto": 20.3,
+        "retencion_aprox_pct": 49.5
+      }
+    },
+    {
+      "id": "118",
+      "titulo": "La jirafa tiene las mismas vértebras que vos",
+      "estilo": "manual",
+      "fecha": "2026-11-28",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "9UgpAQ8mEfY",
+        "url": "https://youtube.com/shorts/9UgpAQ8mEfY",
+        "vistas": 1283,
+        "likes": 21,
+        "comentarios": 2,
+        "duracion_s": 39.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1248,
+          "likes": 18,
+          "retencion_pct": 54.7,
+          "seg_medio_visto": 21.0
+        },
+        "total": {
+          "vistas": 1248,
+          "likes": 18,
+          "retencion_pct": 54.7,
+          "seg_medio_visto": 21.0,
+          "vistas_feed_shorts": 1224,
+          "origen_vistas": {
+            "NO_LINK_OTHER": 1,
+            "YT_CHANNEL": 5,
+            "YT_SEARCH": 14,
+            "YT_OTHER_PAGE": 4,
+            "SHORTS": 1224
+          }
+        }
+      },
+      "instagram": {
+        "id": "18392782897235746",
+        "likes": 39,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgUWozYx4ho/",
+        "publicado": "2026-11-29T08:02:23+0000",
+        "vistas": 1544,
+        "alcance": 1107,
+        "guardados": 1,
+        "compartidos": 3,
+        "seg_medio_visto": 36.5,
+        "retencion_aprox_pct": 93.6
+      }
+    },
+    {
+      "id": "119",
+      "titulo": "El caracol tiene miles de dientes",
+      "estilo": "manual",
+      "fecha": "2026-11-29",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "FNFdJ7_mHTc",
+        "url": "https://youtube.com/shorts/FNFdJ7_mHTc",
+        "vistas": 1159,
+        "likes": 32,
+        "comentarios": 2,
+        "duracion_s": 41.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 2,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "YT_CHANNEL": 2
+          }
+        }
+      },
+      "instagram": {
+        "id": "17914912386566218",
+        "likes": 2,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgWAEJlyzOg/",
+        "publicado": "2026-11-29T23:23:38+0000",
+        "vistas": 192,
+        "alcance": 165,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 14.8,
+        "retencion_aprox_pct": 36.1
+      }
+    },
+    {
+      "id": "120",
+      "titulo": "El tiburón de Groenlandia vive 400 años",
+      "estilo": "manual",
+      "fecha": "2026-11-29",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "6DEKxU5rDCM",
+        "url": "https://youtube.com/shorts/6DEKxU5rDCM",
+        "vistas": 1032,
+        "likes": 29,
+        "comentarios": 2,
+        "duracion_s": 41.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0
+        },
+        "total": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 0.0,
+          "seg_medio_visto": 0.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "YT_CHANNEL": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "17988213096067620",
+        "likes": 51,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgXDVvFhDy9/",
+        "publicado": "2026-11-30T09:11:48+0000",
+        "vistas": 2278,
+        "alcance": 1686,
+        "guardados": 3,
+        "compartidos": 1,
+        "seg_medio_visto": 16.7,
+        "retencion_aprox_pct": 40.7
+      }
+    },
+    {
+      "id": "121",
+      "titulo": "La pulga salta 100 veces su tamaño",
+      "estilo": "manual",
+      "fecha": "2026-11-30",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "FQnlb_C8UhQ",
+        "url": "https://youtube.com/shorts/FQnlb_C8UhQ",
+        "vistas": 16,
+        "likes": 1,
+        "comentarios": 1,
+        "duracion_s": 39.0,
+        "estado": "public",
+        "semana": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 14.6,
+          "seg_medio_visto": 5.0
+        },
+        "total": {
+          "vistas": 1,
+          "likes": 0,
+          "retencion_pct": 14.6,
+          "seg_medio_visto": 5.0,
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {
+            "YT_CHANNEL": 1
+          }
+        }
+      },
+      "instagram": {
+        "id": "18362091517223490",
+        "likes": 44,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgZt8KMAwL5/",
+        "publicado": "2026-12-01T10:02:33+0000",
+        "vistas": 1821,
+        "alcance": 1450,
+        "guardados": 2,
+        "compartidos": 8,
+        "seg_medio_visto": 16.9,
+        "retencion_aprox_pct": 43.3
+      }
+    },
+    {
+      "id": "122",
+      "titulo": "El hipopótamo no sabe nadar",
+      "estilo": "manual",
+      "fecha": "2026-11-30",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "r8TVbgE3auk",
+        "url": "https://youtube.com/shorts/r8TVbgE3auk",
+        "vistas": 1189,
+        "likes": 42,
+        "comentarios": 1,
+        "duracion_s": 46.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      },
+      "instagram": {
+        "id": "18121351994044600",
+        "likes": 0,
+        "comentarios": 0,
+        "url": "https://www.instagram.com/reel/DgacLvshfpA/",
+        "publicado": "2026-12-01T16:46:39+0000",
+        "vistas": 0,
+        "alcance": 0,
+        "guardados": 0,
+        "compartidos": 0,
+        "seg_medio_visto": 0.0,
+        "retencion_aprox_pct": 0.0
+      }
+    },
+    {
+      "id": "123",
+      "titulo": "El panda es carnívoro y come bambú",
+      "estilo": "manual",
+      "fecha": "2026-12-01",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "GvbFUqKIwLk",
+        "url": "https://youtube.com/shorts/GvbFUqKIwLk",
+        "vistas": 268,
+        "likes": 19,
+        "comentarios": 2,
+        "duracion_s": 56.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "124",
+      "titulo": "El ornitorrinco, el bicho más raro",
+      "estilo": "manual",
+      "fecha": "2026-12-01",
+      "hora_ar": "12:00",
+      "youtube": {
+        "id": "XIqizxzAJ3k",
+        "url": "https://youtube.com/shorts/XIqizxzAJ3k",
+        "vistas": 269,
+        "likes": 40,
+        "comentarios": 2,
+        "duracion_s": 55.0,
+        "estado": "public",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    },
+    {
+      "id": "125",
+      "titulo": "Tu cuerpo hace cosas que no sabías",
+      "estilo": "manual",
+      "fecha": "2026-12-02",
+      "hora_ar": "09:30",
+      "youtube": {
+        "id": "VsNa_WCz89E",
+        "url": "https://youtube.com/shorts/VsNa_WCz89E",
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "duracion_s": 46.0,
+        "estado": "private",
+        "total": {
+          "vistas_feed_shorts": 0,
+          "origen_vistas": {}
+        }
+      }
+    }
+  ]
+}
