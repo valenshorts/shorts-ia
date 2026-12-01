@@ -1,0 +1,235 @@
+{
+ "id": "134",
+ "title": "La banana (versión random)",
+ "nota": "TikTok: agresivo pero gracioso, insultos livianos (sin puta/concha/mierda).",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "La banana es una baya. Y la frutilla no. Sí, gil: la frutilla te mintió toda la vida."
+  },
+  {
+   "key": "tio",
+   "text": "Mi tío Carlos una vez se comió una vela pensando que era queso. No tiene nada que ver, pero bueno."
+  },
+  {
+   "key": "radio",
+   "text": "La banana es un poquito radiactiva, por el potasio. Tranqui, salame: para que te haga algo tendrías que comerte millones de golpe."
+  },
+  {
+   "key": "arbol",
+   "text": "Y la planta de banana no es un árbol: es una hierba gigante, de varios metros. Ah, y las vacas no saben que es martes. Pensalo, nabo."
+  },
+  {
+   "key": "clones",
+   "text": "Casi todas las bananas que comprás son clones de la misma planta, la Cavendish. Son todas la misma banana, boludo."
+  },
+  {
+   "key": "cierre",
+   "text": "Y eso es todo. El pato del video anterior nunca existió. Seguí, tarado."
+  }
+ ],
+ "keywords": [
+  "banana",
+  "baya",
+  "frutilla",
+  "mintió",
+  "tío",
+  "carlos",
+  "vela",
+  "queso",
+  "radiactiva",
+  "potasio",
+  "millones",
+  "árbol",
+  "hierba",
+  "gigante",
+  "vacas",
+  "martes",
+  "clones",
+  "cavendish",
+  "misma",
+  "pato"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "frutilla"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "vela"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "radiactiva"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "vacas"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "clones"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "pato"
+  }
+ ]
+}

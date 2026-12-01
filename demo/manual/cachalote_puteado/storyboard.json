@@ -1,0 +1,236 @@
+{
+ "id": "132",
+ "title": "El cachalote (pedido de Subaru)",
+ "nota": "TikTok: agresivo pero gracioso, insultos livianos (sin puta/concha/mierda).",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El pelotudo de Subaru me pidió un video de esta morsa gorda. No es una morsa, salame: es un cachalote. Ahí va, Subaru."
+  },
+  {
+   "key": "cerebro",
+   "text": "Tiene el cerebro más grande de todos los animales: unos ocho kilos. El tuyo pesa como un alfajor, gil."
+  },
+  {
+   "key": "buceo",
+   "text": "Baja a más de dos mil metros de profundidad y aguanta la respiración más de una hora. Vos te ahogás subiendo una escalera, nabo."
+  },
+  {
+   "key": "grito",
+   "text": "Y es el animal más ruidoso del planeta: sus clics suenan más fuerte que un avión despegando. Como tu vieja llamándote a comer, boludo."
+  },
+  {
+   "key": "calamar",
+   "text": "Allá abajo se morfa calamares gigantes, y tiene la cara llena de marcas de ventosas de las peleas. Un guerrero. No como vos, otario."
+  },
+  {
+   "key": "cierre",
+   "text": "Listo, Subaru, ahí tenés tu morsa gorda. Ahora dejá de cagarte de risa en los comentarios y compartilo, pelotudo."
+  }
+ ],
+ "keywords": [
+  "subaru",
+  "morsa",
+  "gorda",
+  "cachalote",
+  "cerebro",
+  "ocho",
+  "kilos",
+  "alfajor",
+  "dos",
+  "mil",
+  "metros",
+  "hora",
+  "escalera",
+  "ruidoso",
+  "avión",
+  "vieja",
+  "calamares",
+  "gigantes",
+  "ventosas",
+  "guerrero",
+  "compartilo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "morsa"
+  },
+  {
+   "tipo": "subida",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "kilos"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "metros"
+  },
+  {
+   "tipo": "boom",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "avión"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "calamares"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "compartilo"
+  }
+ ]
+}

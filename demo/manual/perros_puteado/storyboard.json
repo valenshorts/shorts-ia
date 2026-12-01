@@ -1,0 +1,249 @@
+{
+ "id": "133",
+ "title": "Los perros (pedido de Uma)",
+ "nota": "TikTok: agresivo pero gracioso, insultos livianos (sin puta/concha/mierda).",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Uma me pidió un video de perros. Uma, esto es para vos. Los demás, atención, giles."
+  },
+  {
+   "key": "nariz",
+   "text": "La nariz de tu perro es única, como una huella digital. No hay dos iguales, salame."
+  },
+  {
+   "key": "olfato",
+   "text": "Huele decenas de miles de veces mejor que vos. Sabe lo que comiste ayer y dónde lo escondiste, nabo."
+  },
+  {
+   "key": "colores",
+   "text": "Y no ve en blanco y negro, eso es un mito: ve azules y amarillos. Vos ves todo gris porque es lunes, tarado."
+  },
+  {
+   "key": "palabras",
+   "text": "Un perro promedio entiende unas ciento sesenta y cinco palabras. Más que algunos que conozco, otario."
+  },
+  {
+   "key": "caca",
+   "text": "Y un estudio encontró que muchos se acomodan mirando al norte o al sur para hacer caca. Tu perro tiene brújula y vos te perdés en el shopping, boludo."
+  },
+  {
+   "key": "cierre",
+   "text": "Así que tu perro es más inteligente de lo que pensás. Y vos, bastante menos. Uma, de nada."
+  }
+ ],
+ "keywords": [
+  "uma",
+  "perros",
+  "nariz",
+  "huella",
+  "digital",
+  "iguales",
+  "miles",
+  "ayer",
+  "escondiste",
+  "blanco",
+  "negro",
+  "mito",
+  "azules",
+  "amarillos",
+  "lunes",
+  "ciento",
+  "sesenta",
+  "palabras",
+  "norte",
+  "sur",
+  "caca",
+  "brújula",
+  "shopping",
+  "inteligente"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "huevo",
+   "h*evo"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "perros"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "huella"
+  },
+  {
+   "tipo": "subida",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "miles"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "mito"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "palabras"
+  },
+  {
+   "tipo": "boom",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "brújula"
+  },
+  {
+   "tipo": "campana",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "nada"
+  }
+ ]
+}
