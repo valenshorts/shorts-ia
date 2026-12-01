@@ -365,6 +365,150 @@
     "desde": "2026-12-02"
   },
   {
+    "id": "126",
+    "title": "En Venus un día dura más que un año",
+    "yt_title": "En Venus el día dura más que el año 🪐",
+    "narration": "En Venus un día dura más que un año. Tarda doscientos cuarenta y tres días en girar sobre sí mismo y doscientos veinticinco en dar la vuelta al Sol, gira al revés y hace unos cuatrocientos sesenta y cinco grados.",
+    "scenes": [
+      {
+        "image": "cartoon venus"
+      }
+    ],
+    "tags": [
+      "espacio",
+      "venus",
+      "curiosidades"
+    ],
+    "playlist": "Espacio",
+    "highlight": [
+      "un día",
+      "un año"
+    ],
+    "question": "¿Te mudarías a Venus para que el día te alcance? 🪐",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/venus).",
+    "desde": "2026-12-03"
+  },
+  {
+    "id": "127",
+    "title": "Cleopatra vivió más cerca de vos que de las pirámides",
+    "yt_title": "Cleopatra está más cerca tuyo que de las pirámides 🏺",
+    "narration": "Cleopatra vivió más cerca de nuestra época que de la construcción de la Gran Pirámide. Las pirámides ya eran una atracción turística para griegos y romanos, y ella fue la primera de su familia en aprender egipcio.",
+    "scenes": [
+      {
+        "image": "cartoon cleopatra"
+      }
+    ],
+    "tags": [
+      "historia",
+      "cleopatra",
+      "egipto"
+    ],
+    "playlist": "Ciencia loca",
+    "highlight": [
+      "Cleopatra",
+      "pirámides"
+    ],
+    "question": "¿Sabías que para Cleopatra las pirámides ya eran re viejas? 🏺",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/cleopatra).",
+    "desde": "2026-12-03"
+  },
+  {
+    "id": "128",
+    "title": "La miel no se pudre nunca",
+    "yt_title": "La miel no se pudre nunca (en serio) 🍯",
+    "narration": "La miel no se pudre nunca. Encontraron miel de unos tres mil años en tumbas egipcias y seguía comible, porque tiene poquita agua, es muy ácida y las abejas le agregan una enzima que hace agua oxigenada.",
+    "scenes": [
+      {
+        "image": "cartoon miel"
+      }
+    ],
+    "tags": [
+      "comida",
+      "miel",
+      "curiosidades"
+    ],
+    "playlist": "Comida increíble",
+    "highlight": [
+      "nunca",
+      "tres mil años"
+    ],
+    "question": "¿Vos tirabas la miel cuando se ponía dura? 🍯",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/miel).",
+    "desde": "2026-12-04"
+  },
+  {
+    "id": "129",
+    "title": "Mitos que te creíste toda la vida",
+    "yt_title": "4 cosas que te creíste y son mentira 🧠",
+    "narration": "Hay cosas que te creíste toda la vida y son mentira. No usás solo el diez por ciento del cerebro, el chicle no queda siete años en la panza, los murciélagos no son ciegos y el rayo sí cae dos veces en el mismo lugar.",
+    "scenes": [
+      {
+        "image": "cartoon mitos"
+      }
+    ],
+    "tags": [
+      "mitos",
+      "ciencia",
+      "curiosidades"
+    ],
+    "playlist": "Mitos falsos",
+    "highlight": [
+      "mentira",
+      "diez por ciento"
+    ],
+    "question": "¿Cuál de estos te creías? 🧠",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/mitos).",
+    "desde": "2026-12-04"
+  },
+  {
+    "id": "130",
+    "title": "La Luna se está yendo",
+    "yt_title": "La Luna se está alejando de la Tierra 🌙",
+    "narration": "La Luna se aleja de la Tierra unos cuatro centímetros por año. Lo sabemos por los espejos que dejaron los astronautas del Apolo, y por eso los días se van alargando de a poquito.",
+    "scenes": [
+      {
+        "image": "cartoon luna"
+      }
+    ],
+    "tags": [
+      "espacio",
+      "luna",
+      "curiosidades"
+    ],
+    "playlist": "Espacio",
+    "highlight": [
+      "cuatro centímetros",
+      "láser"
+    ],
+    "question": "¿Sabías que la Luna se está yendo? 🌙",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/luna).",
+    "desde": "2026-12-05"
+  },
+  {
+    "id": "131",
+    "title": "Vas a pasar un tercio de tu vida durmiendo",
+    "yt_title": "Vas a dormir 25 años de tu vida 😴",
+    "narration": "Vas a pasar un tercio de tu vida durmiendo: unos veinticinco años. Unos seis de esos años los pasás soñando, el cerebro se limpia mientras dormís y ese tirón antes de dormirte se llama espasmo hípnico.",
+    "scenes": [
+      {
+        "image": "cartoon dormir"
+      }
+    ],
+    "tags": [
+      "cuerpo humano",
+      "dormir",
+      "curiosidades"
+    ],
+    "playlist": "Cuerpo humano",
+    "highlight": [
+      "un tercio",
+      "seis años"
+    ],
+    "question": "¿A vos también te agarra el tirón antes de dormirte? 😴",
+    "nota": "Formato puteador TikTok-safe, motor del plugin (demo/plugin/dormir).",
+    "desde": "2026-12-05"
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
