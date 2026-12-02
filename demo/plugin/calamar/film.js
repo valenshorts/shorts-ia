@@ -3,12 +3,12 @@
   const G = globalThis.G, C = globalThis.C;
   const { CX, clamp, lerp, pop, out, cue } = C;
   const ev = {
-    jesko: cue(0, 'jesko'), calamar: cue(0, 'calamar'), raro: cue(0, 'raro'),
+    calamar: cue(0, 'calamar'), raro: cue(0, 'raro'),
     tres: cue(1, 'tres'), azul: cue(1, 'azul'), visto: cue(1, 'visto'),
     dona: cue(2, 'dona'), medio: cue(2, 'medio'), grande: cue(2, 'grande'), chori: cue(2, 'choripán'),
     gigante: cue(3, 'gigante'), ojos: cue(3, 'ojos'), plato: cue(3, 'plato'), cagando: cue(3, 'cagando'),
     persiguen: cue(4, 'persiguen'), tinta: cue(4, 'tinta'), chorro: cue(4, 'chorro'), cuenta: cue(4, 'cuenta'),
-    jesko2: cue(5, 'jesko'), jaderr: cue(5, 'jaderr'), salamin: cue(5, 'salamín'),
+    jesko2: cue(5, 'jesko'), platense: cue(5, 'platense'), momo: cue(5, 'momo'), anios: cue(5, 'ciento'), campeones: cue(5, 'campeones'), corazones5: cue(5, 'corazones'), jaderr: cue(5, 'jaderr'), salamin: cue(5, 'salamín'),
   };
   const SQ = '#E8735E', SQD = '#B04A3A', SQL = '#F6A08A';
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => { if (t > t0) C.text(ctx, s, x, y, { size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }); };
@@ -44,9 +44,8 @@
     function hook(ctx, t, a) {
       sea(ctx, t);
       squid(ctx, CX, 990 + Math.sin(t * 2) * 15, 0.88 * pop(t, ev.calamar - 0.3, 0.5), t, { angry: t > ev.raro });
-      if (t < ev.raro) C.pill(ctx, t, ev.jesko, 'pedido de jesko', CX, 620, '#FFD22E');
       BIG(ctx, t, ev.raro, 'MÁS RARO QUE VOS', CX, 710, '#fff', 84);
-      return ['Pedido de Jesko', 'el *calamar*'];
+      return ['Escuchame, forro:', 'el *calamar*'];
     },
     function corazones(ctx, t, a) {
       sea(ctx, t);
@@ -103,12 +102,25 @@
     },
     function cierre(ctx, t, a) {
       sea(ctx, t);
-      if (t > ev.jaderr - 0.1) G.rays(ctx, CX, 1000, { n: 18, r0: 300, r1: 1300, color: '#FFD22E', lw: 10, alpha: 0.2, spin: t * 0.4 });
-      squid(ctx, CX, 990 + Math.sin(t * 2.5) * 20, 0.88 * pop(t, a, 0.5), t, { angry: t > ev.salamin });
-      if (t < ev.jaderr) C.pill(ctx, t, ev.jesko2, 'pedido de jesko', CX, 620, '#FFD22E');
-      else if (t < ev.salamin) C.pill(ctx, t, ev.jaderr, 'saludo a jaderr', CX, 620, '#FFD22E');
-      BIG(ctx, t, ev.salamin, 'SALAMÍN VOS', CX, 710, '#fff', 90);
-      return [t < ev.jaderr ? 'Ahí tenés' : 'Un saludo', t < ev.jaderr ? 'tu *calamar*, Jesko' : 'para *Jaderr*'];
+      const jad = t > ev.jaderr - 0.1;
+      if (t > ev.campeones - 0.1) G.rays(ctx, CX, 1000, { n: 18, r0: 300, r1: 1300, color: jad ? '#FFD22E' : '#C8A070', lw: 10, alpha: 0.2, spin: t * 0.4 });
+      const sy = 990 + Math.sin(t * 2.5) * 20, ss = 0.88 * pop(t, a, 0.5);
+      squid(ctx, jad ? CX : 330, sy, ss, t, { angry: t > ev.salamin });
+      // camiseta de Platense: blanca con banda marrón sobre el manto
+      if (t > ev.platense - 0.2 && !jad) { const k = pop(t, ev.platense - 0.2, 0.4); ctx.save(); ctx.translate(330, sy); ctx.scale(ss * k, ss * k);
+        G.rrect(ctx, -100, -90, 200, 160, 30, { fill: '#FFFFFF', lw: 6, seed: 1100 }); G.rrect(ctx, -100, -20, 200, 44, 6, { fill: '#6A3A1E', lw: 4, seed: 1101 }); ctx.restore(); }
+      if (!jad) {
+        C.pill(ctx, t, ev.jesko2, 'pedido de jesko', CX, 620, '#FFD22E');
+        if (t > ev.platense) C.pill(ctx, t, ev.platense, t > ev.momo ? 'como el momo' : 'platense: el calamar', 760, 760, '#C8A070');
+        if (t > ev.anios - 0.3) C.count(ctx, t, ev.anios - 0.3, 120, 760, 900, { suf: ' AÑOS', size: 84 });
+        if (t > ev.campeones - 0.2) { const s = pop(t, ev.campeones - 0.2, 0.4); ctx.save(); ctx.translate(760, 1090); ctx.scale(s, s);
+          G.poly(ctx, [[-70, -90], [70, -90], [50, 10], [-50, 10]], { fill: '#FFD22E', lw: 6, seed: 1110 }); G.rrect(ctx, -14, 10, 28, 50, 4, { fill: '#E8B820', lw: 5, seed: 1111 }); G.rrect(ctx, -60, 60, 120, 30, 6, { fill: '#8A5A2A', lw: 5, seed: 1112 }); ctx.restore(); }
+        for (let i = 0; i < 3; i++) if (t > ev.corazones5 - 0.2 + i * 0.2) heart(ctx, 640 + i * 120, 1260, pop(t, ev.corazones5 - 0.2 + i * 0.2, 0.4) * 0.6, t, i);
+      } else {
+        if (t < ev.salamin) C.pill(ctx, t, ev.jaderr, 'saludo a jaderr', CX, 620, '#FFD22E');
+        BIG(ctx, t, ev.salamin, 'SALAMÍN VOS', CX, 710, '#fff', 90);
+      }
+      return [jad ? 'Un saludo' : 'Pedido de Jesko', jad ? 'para *Jaderr*' : 'el *Calamar* de Platense'];
     },
   ]);
 })();

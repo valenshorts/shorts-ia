@@ -1,0 +1,261 @@
+{
+ "id": "141",
+ "title": "El calamar (pedido de Jesko)",
+ "nota": "Puteador re picante (02/12). Pedido de Jesko al final, enganchado con Platense (el Calamar) y el Momo; saludo a Jaderr.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Escuchame, forro: el calamar es más raro que vos, y eso que vos sos re raro, la concha de la lora."
+  },
+  {
+   "key": "corazones",
+   "text": "El calamar tiene tres corazones y la sangre azul. Tres corazones, y vos con uno solo no te bancás que te dejen en visto, pelotudo."
+  },
+  {
+   "key": "cerebro",
+   "text": "Su cerebro tiene forma de dona y la comida le pasa por el medio. Si traga un bocado muy grande, se lastima el cerebro. Como vos con el choripán, mamerto."
+  },
+  {
+   "key": "ojos",
+   "text": "El calamar gigante tiene los ojos más grandes del reino animal, del tamaño de un plato. Y vos con esos ojos no ves que te están cagando, cabeza de termo."
+  },
+  {
+   "key": "tinta",
+   "text": "Y si lo persiguen, tira tinta y sale disparado a chorro. Como vos cuando llega la cuenta del asado, chanta de mierda."
+  },
+  {
+   "key": "cierre",
+   "text": "Este video lo pidió Jesko, que seguro es de Platense, el Calamar, como el Momo. Tardaron ciento veinte años en salir campeones: para eso necesitás tres corazones, sorete. Y saludo a Jaderr, que me dijo salamín. Salamín las pelotas, Jaderr."
+  }
+ ],
+ "keywords": [
+  "jesko",
+  "calamar",
+  "raro",
+  "tres",
+  "corazones",
+  "azul",
+  "visto",
+  "dona",
+  "medio",
+  "grande",
+  "cerebro",
+  "choripán",
+  "gigante",
+  "ojos",
+  "plato",
+  "termo",
+  "tinta",
+  "chorro",
+  "cuenta",
+  "asado",
+  "jaderr",
+  "saludo",
+  "salamín",
+  "platense",
+  "momo",
+  "campeones",
+  "años"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "whoosh",
+   "escena": 0,
+   "gain": 0.5,
+   "palabra": "calamar"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "corazones"
+  },
+  {
+   "tipo": "boom",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "grande"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "ojos"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 4,
+   "gain": 0.6,
+   "palabra": "chorro"
+  },
+  {
+   "tipo": "campana",
+   "escena": 5,
+   "gain": 0.6,
+   "palabra": "campeones"
+  }
+ ],
+ "idea": {
+  "title": "El calamar tiene tres corazones (pedido de Jesko)",
+  "yt_title": "El calamar tiene 3 corazones y sangre azul 🦑",
+  "narration": "El calamar tiene tres corazones y la sangre azul. Su cerebro tiene forma de dona y la comida le pasa por el medio, el calamar gigante tiene los ojos más grandes del reino animal y escapa tirando tinta y saliendo disparado a chorro.",
+  "scenes": [
+   {
+    "image": "cartoon squid"
+   }
+  ],
+  "tags": [
+   "animales",
+   "calamar",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "corazones",
+   "azul"
+  ],
+  "question": "¿Sabías que el calamar tiene tres corazones? 🦑",
+  "nota": "Formato puteador re picante, motor del plugin (demo/plugin/calamar). Pedido de Jesko.",
+  "desde": "2026-12-08"
+ }
+}
