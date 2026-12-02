@@ -1,0 +1,208 @@
+{
+  "id": "140",
+  "title": "El perro verde existe (solo para subs)",
+  "nota": "Video EXCLUSIVO para suscriptores de TikTok. No va a YouTube ni a la cola (sin bloque idea). Solo armar, nunca publicar.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: este video lo ven solo los subs. Los ratones que miran gratis se lo pierden, la concha de la lora."
+    },
+    {
+      "key": "secreto",
+      "text": "Te tengo un secreto, pelotudo: el perro verde que tanto te gustó existe de verdad."
+    },
+    {
+      "key": "camada",
+      "text": "En dos mil veinte, en una granja de Cerdeña, en Italia, una perra blanca tuvo cinco cachorros, y uno salió verde, sorete."
+    },
+    {
+      "key": "pistacho",
+      "text": "El dueño le puso Pistacho y dijo que el verde trae suerte. Más suerte que vos seguro, pajero."
+    },
+    {
+      "key": "porque",
+      "text": "Pasa por la biliverdina, un pigmento verde que lo tiñe en la panza de la madre. El mismo que te pone verde un moretón, boludo."
+    },
+    {
+      "key": "seva",
+      "text": "Y no le dura: a medida que crece, el verde se le va borrando. Como tu sueldo a fin de mes, cabeza de termo."
+    },
+    {
+      "key": "cierre",
+      "text": "Bienvenido al club del perro verde. Pedime tu video en el chat de subs, la puta que te parió."
+    }
+  ],
+  "keywords": [
+    "subs",
+    "gratis",
+    "secreto",
+    "verde",
+    "existe",
+    "cerdeña",
+    "italia",
+    "cinco",
+    "cachorros",
+    "pistacho",
+    "suerte",
+    "biliverdina",
+    "pigmento",
+    "moretón",
+    "crece",
+    "borrando",
+    "sueldo",
+    "club",
+    "chat"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "huevo",
+      "h*evo"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "pajero",
+      "p*jero"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "forro"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "existe"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "verde"
+    },
+    {
+      "tipo": "campana",
+      "escena": 3,
+      "gain": 0.6,
+      "palabra": "suerte"
+    },
+    {
+      "tipo": "subida",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "biliverdina"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "borrando"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "club"
+    }
+  ]
+}
