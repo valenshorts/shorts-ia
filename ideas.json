@@ -629,6 +629,30 @@
     "desde": "2026-12-08"
   },
   {
+    "id": "141",
+    "title": "El calamar tiene tres corazones (pedido de Jesko)",
+    "yt_title": "El calamar tiene 3 corazones y sangre azul 🦑",
+    "narration": "El calamar tiene tres corazones y la sangre azul. Su cerebro tiene forma de dona y la comida le pasa por el medio, el calamar gigante tiene los ojos más grandes del reino animal y escapa tirando tinta y saliendo disparado a chorro.",
+    "scenes": [
+      {
+        "image": "cartoon squid"
+      }
+    ],
+    "tags": [
+      "animales",
+      "calamar",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "corazones",
+      "azul"
+    ],
+    "question": "¿Sabías que el calamar tiene tres corazones? 🦑",
+    "nota": "Formato puteador re picante, motor del plugin (demo/plugin/calamar). Pedido de Jesko.",
+    "desde": "2026-12-08"
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
