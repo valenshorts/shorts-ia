@@ -644,5 +644,21 @@
     "style": "manual",
     "publish_at": "2026-12-03T15:00:00Z",
     "comment_pending": true
+  },
+  "044": {
+    "title": "El osito de agua sobrevive en el espacio",
+    "youtube_id": "QcLZ2TBchac",
+    "date": "2026-12-03",
+    "style": "manual",
+    "publish_at": "2026-12-03T17:30:00Z",
+    "comment_pending": true
+  },
+  "058": {
+    "title": "Los elefantes escuchan con los pies",
+    "youtube_id": "bVg6N4mnbc0",
+    "date": "2026-12-03",
+    "style": "manual",
+    "publish_at": "2026-12-03T21:00:00Z",
+    "comment_pending": true
   }
 }
