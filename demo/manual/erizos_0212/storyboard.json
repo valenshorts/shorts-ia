@@ -1,0 +1,259 @@
+{
+  "id": "143",
+  "title": "Erizos (pedido de Caro)",
+  "nota": "Creado con canal.py nuevo el 02/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: esta forra de Caro, que se llama igual que mi ex, me pidió un video de erizos. Vamos, la concha de la lora."
+    },
+    {
+      "key": "puas",
+      "text": "El erizo tiene entre cinco mil y siete mil púas, y son pelos duros, no tienen veneno. Más pinchudo que vos un lunes a la mañana, cabeza de termo."
+    },
+    {
+      "key": "bola",
+      "text": "Cuando se asusta se hace una bola de pinches y no hay forma de agarrarlo. Igual que mi ex cuando le pedía explicaciones, la puta madre."
+    },
+    {
+      "key": "veneno",
+      "text": "El erizo europeo aguanta bastante el veneno de víbora: lo muerden y sigue como si nada. A vos te pica un mosquito y llamás a la ambulancia, papafrita."
+    },
+    {
+      "key": "baba",
+      "text": "Y cuando huele algo nuevo, lo chupa, hace espuma por la boca y se unta las púas con la baba. Ni los científicos saben por qué, mamerto."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió Caro. Y no, no le escribí a mi ex. Bueno, un poquito. Soy un sorete."
+    }
+  ],
+  "keywords": [
+    "caro",
+    "erizos",
+    "erizo",
+    "ex",
+    "cinco",
+    "siete",
+    "púas",
+    "veneno",
+    "pinchudo",
+    "termo",
+    "bola",
+    "agarrarlo",
+    "explicaciones",
+    "víbora",
+    "mosquito",
+    "ambulancia",
+    "papafrita",
+    "espuma",
+    "baba",
+    "científicos",
+    "mamerto",
+    "sorete",
+    "poquito"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "erizos"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "siete"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "bola"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "muerden"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "espuma"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "sorete"
+    }
+  ],
+  "idea": {
+    "title": "El erizo tiene 7.000 púas (pedido de Caro)",
+    "yt_title": "El erizo se unta las púas con su propia baba 🦔",
+    "narration": "El erizo tiene entre cinco mil y siete mil púas, que son pelos duros sin veneno; cuando se asusta se hace una bola, el erizo europeo resiste bastante el veneno de víbora y cuando huele algo nuevo hace espuma y se unta las púas con la baba.",
+    "scenes": [
+      {
+        "image": "cartoon hedgehog"
+      }
+    ],
+    "tags": [
+      "animales",
+      "erizo",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "púas",
+      "bola"
+    ],
+    "question": "¿Sabías que el erizo se unta las púas con baba? 🦔",
+    "tiktok": "Caro pidió erizos y yo terminé hablando de mi ex otra vez 🦔 7.000 púas y aun así es menos pinchudo que vos. ¿Vos también te hacés bolita cuando te piden explicaciones? #erizo #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/erizos). Pedido de Caro; arranque pedido por Valentín."
+  },
+  "pedido": "Caro"
+}
