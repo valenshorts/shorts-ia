@@ -729,6 +729,31 @@
     "nota": "Formato puteador, motor del plugin (demo/plugin/foca). Pedido de Vane para su hijo; al nene se lo saluda sin insultos."
   },
   {
+    "id": "145",
+    "title": "El pez luna pesa más de 2 toneladas (pedido de Francisco)",
+    "yt_title": "El pez luna pone 300 millones de huevos 🐟",
+    "narration": "El pez luna no tiene cola sino un volante de carne, es el pez óseo más pesado del mundo y puede pasar las dos toneladas, una hembra puede poner trescientos millones de huevos y se tira de costado al sol mientras los pájaros le comen los parásitos.",
+    "scenes": [
+      {
+        "image": "cartoon ocean sunfish"
+      }
+    ],
+    "tags": [
+      "animales",
+      "pez luna",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "toneladas",
+      "huevos"
+    ],
+    "question": "¿Sabías que el pez luna pone 300 millones de huevos? 🐟",
+    "tiktok": "Francisco Araña pidió el pez luna y le dimos el pez luna 🐟🕷️ Dos toneladas de pez y ni una gota de cola, como Francisco con los superpoderes. ¿Vos también sos el Spider-Man de Temu? #pezluna #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/pez_luna). Pedido de Francisco Araña (chiste Spider-Man de Temu, sin dibujar al personaje)."
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
