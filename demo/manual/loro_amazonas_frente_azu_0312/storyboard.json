@@ -1,0 +1,289 @@
+{
+  "id": "149",
+  "title": "Loro amazonas frente azul (pedido de Frost)",
+  "nota": "Creado con canal.py nuevo el 03/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, cabeza de termo: Frost me pidió el loro de frente azul, el loro hablador. La concha de la lora, en serio."
+    },
+    {
+      "key": "habla",
+      "text": "Imita voces humanas, timbres y silbidos. Repite todo, así que si en tu casa se putea, sale más mal hablado que vos, gil de goma."
+    },
+    {
+      "key": "vive",
+      "text": "Pesa unos cuatrocientos gramos y vive sesenta años, y hasta ochenta. Te ve nacer, casarte y quedarte pelado, mamerto."
+    },
+    {
+      "key": "trafico",
+      "text": "Se llevaron millones de la selva para venderlos de mascota, y en el Chaco les roban los pichones del nido. La puta madre, forro."
+    },
+    {
+      "key": "ciudad",
+      "text": "De tanto escaparse de las jaulas, hoy hay bandadas libres en plena Buenos Aires, durmiendo juntas en los árboles. Más vida social que vos, pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Frost, pedidazo. Yo me voy a la mierda, que el loro aprendió a decir sorete y me lo grita cada vez que paso."
+    }
+  ],
+  "keywords": [
+    "frost",
+    "loro",
+    "frente",
+    "azul",
+    "hablador",
+    "lora",
+    "serio",
+    "imita",
+    "voces",
+    "timbres",
+    "silbidos",
+    "repite",
+    "putea",
+    "goma",
+    "cuatrocientos",
+    "gramos",
+    "sesenta",
+    "ochenta",
+    "nacer",
+    "casarte",
+    "pelado",
+    "mamerto",
+    "ochenta",
+    "millones",
+    "selva",
+    "mascota",
+    "chaco",
+    "pichones",
+    "nido",
+    "forro",
+    "jaulas",
+    "bandadas",
+    "buenos",
+    "aires",
+    "árboles",
+    "social",
+    "pelandrún",
+    "pedidazo",
+    "sorete",
+    "grita"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "loro"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "imita"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "sesenta"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "millones"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "bandadas"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "sorete"
+    }
+  ],
+  "idea": {
+    "title": "El loro hablador vive hasta 80 años (pedido de Frost)",
+    "yt_title": "El loro que te sobrevive y te putea 🦜",
+    "narration": "El loro hablador o amazona frente azul imita voces humanas, timbres y silbidos, pesa unos cuatrocientos gramos y vive en promedio sesenta años, hasta ochenta. Se capturaron millones para venderlos como mascotas, en el Chaco se roban pichones de los nidos y hoy hay bandadas libres en Buenos Aires.",
+    "scenes": [
+      {
+        "image": "cartoon turquoise-fronted amazon parrot"
+      }
+    ],
+    "tags": [
+      "animales",
+      "loro hablador",
+      "amazona frente azul",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "sesenta",
+      "ochenta"
+    ],
+    "question": "¿Tu abuela tenía un loro que puteaba? 🦜",
+    "tiktok": "Frost pidió el loro de frente azul 🦜 Vive 80 años, repite todo y encima tiene más amigos que vos. Si tu abuela tenía uno que puteaba al cartero, contame. #lorohablador #boludatos #datoscuriosos",
+    "desde": "2026-12-04",
+    "nota": "Formato puteador, motor del plugin. Pedido de Frost (DM de TikTok, avatar gamer: se lo nombra sin insultarlo)."
+  },
+  "pedido": "Frost"
+}
