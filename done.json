@@ -650,8 +650,7 @@
     "youtube_id": "bVg6N4mnbc0",
     "date": "2026-12-03",
     "style": "manual",
-    "publish_at": "2026-12-03T21:00:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-03T21:00:00Z"
   },
   "061": {
     "title": "Por qué los mosquitos te pican más a vos",
@@ -699,6 +698,14 @@
     "date": "2026-12-04",
     "style": "manual",
     "publish_at": "2026-12-05T00:30:00Z",
+    "comment_pending": true
+  },
+  "130": {
+    "title": "La Luna se está yendo",
+    "youtube_id": "fgW8S9Yt__g",
+    "date": "2026-12-05",
+    "style": "manual",
+    "publish_at": "2026-12-05T12:30:00Z",
     "comment_pending": true
   }
 }
