@@ -8,7 +8,7 @@
     huevos: cue(2, 'huevos'), gallo: cue(2, 'gallo'), pollito: cue(2, 'pollito'), proyectos: cue(2, 'proyectos'),
     river: cue(3, 'river'), libertadores: cue(3, 'libertadores'), penarol: cue(3, 'peñarol'), cuatro: cue(3, 'cuatro'), banfield: cue(3, 'banfield'), cancha: cue(3, 'cancha'),
     vengo: cue(4, 'vengó'), gallardo: cue(4, 'gallardo'), cinco: cue(4, 'cinco'), madrid: cue(4, 'madrid'), bernabeu: cue(4, 'bernabéu'), paternidad: cue(4, 'paternidad'),
-    bosteros: cue(5, 'bosteros'), tres: cue(5, 'tres'), escriban: cue(5, 'escriban'), putean: cue(5, 'putean'),
+    bosteros: cue(5, 'bosteros'), agustin5: cue(5, 'agustín'), tres: cue(5, 'tres'), escriban: cue(5, 'escriban'), putean: cue(5, 'putean'),
   };
   const RED = '#E8303A';
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => { if (t > t0) C.text(ctx, s, x, y, { size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }); };
@@ -82,7 +82,7 @@
       hen(ctx, CX - 150, 1180, 1.25 * pop(t, a, 0.5), t, { peck: t < ev.gallinas, talk: Math.abs(Math.sin(t * 9)) * 0.6 });
       const bx = lerp(1250, 800, out(t, ev.futbol - 0.4, 0.8)); if (t > ev.futbol - 0.4) ball(ctx, bx, 1110, 70, -t * 4);
       C.pill(ctx, t, ev.loncho, 'pedido de loncho', CX, 640, '#FFD22E');
-      if (t > ev.agustin - 0.1) C.pill(ctx, t, ev.agustin, 'y de agustín', CX, 710, RED);
+      if (t > ev.agustin - 0.1) C.pill(ctx, t, ev.agustin, 'y de agustín', CX, 720, RED);
       if (t > ev.gallinas - 0.1) BIG(ctx, t, ev.gallinas, 'LAS DOS GALLINAS', CX, 830, '#fff', 84);
       return ['Pará de scrollear, gil de goma:', 'las dos *gallinas*'];
     },
@@ -90,12 +90,12 @@
       C.bg(ctx, '#FF9A4A', '#B8402A');
       G.poly(ctx, [[-60, 1160], [1140, 1150], [1140, 2000], [-60, 2000]], { fill: '#8A6A3A', lw: 6, seed: 270 });
       hen(ctx, 260, 1170, 0.9, t, { talk: Math.abs(Math.sin(t * 9)) * 0.5 });
-      trex(ctx, 760, 1170, 0.85 * pop(t, ev.dinosaurio - 0.3, 0.5), t);
+      trex(ctx, 700, 1170, 0.85 * pop(t, ev.dinosaurio - 0.3, 0.5), t);
       if (t > ev.tiranosaurio - 0.1) { ctx.save(); ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 8); C.text(ctx, '=', CX - 30, 960, { size: 140, color: '#FFD22E', stroke: '#0b1030', strokeW: 12 }); ctx.restore(); C.pill(ctx, t, ev.tiranosaurio, 'proteínas parecidas', CX, 760, '#FFD22E'); }
       if (t < ev.nuggets) BIG(ctx, t, ev.dinosaurio, 'DINOSAURIO', CX, 660, '#fff', 100);
       else { BIG(ctx, t, ev.nuggets, 'NUGGETS DE T-REX', CX, 660, '#FFD22E', 80);
         for (let i = 0; i < 9; i++) { const p = ((t - ev.nuggets) * 0.8 + i / 9) % 1; ctx.save(); ctx.translate(100 + (i * 131) % 900, 700 + p * 600); ctx.rotate(t * 2 + i); G.rrect(ctx, -34, -24, 68, 48, 20, { fill: '#D8902A', lw: 4, seed: 280 + i }); ctx.restore(); } }
-      return ['Es un *dinosaurio*', 'con plumas'];
+      return ['La gallina es', 'un *dinosaurio*'];
     },
     function huevo(ctx, t, a) {
       farm(ctx, t);
@@ -108,7 +108,7 @@
         C.pill(ctx, t, ev.gallo, 'sin gallo', 820, 980, RED); }
       if (t > ev.pollito - 0.1) BIG(ctx, t, ev.pollito, '0 POLLITOS', CX, 760, '#fff', 100);
       if (t > ev.proyectos - 0.1) C.pill(ctx, t, ev.proyectos, 'como tus proyectos', CX, 880, '#FFD22E');
-      return ['Pone *huevos*', 'sin gallo'];
+      return ['Pone huevos', 'sin *gallo*'];
     },
     function apodo(ctx, t, a) {
       pitch(ctx, t);
@@ -118,7 +118,7 @@
       if (lost && t < ev.banfield) BIG(ctx, t, ev.cuatro, 'LO DIO VUELTA', CX, 1200, '#FF8A8A', 80);
       if (t > ev.banfield - 0.3) { const p = out(t, ev.banfield - 0.3, 0.9); hen(ctx, lerp(900, 560, p), lerp(560, 1300, p), 0.7, t, { sash: true, dir: -1, talk: 1, angry: true }); }
       if (t > ev.cancha - 0.1) C.pill(ctx, t, ev.cancha, 'hinchas de banfield', CX, 1120, '#7AE07A');
-      return ['¿Por qué *gallina*?', 'la final del 66'];
+      return ['¿Por qué gallina?', 'la final del *66*'];
     },
     function hijo(ctx, t, a) {
       const mad = t > ev.madrid - 0.2;
@@ -138,7 +138,7 @@
       C.pill(ctx, t, ev.madrid, 'madrid', 760, 660, '#FFD22E');
       if (t > ev.bernabeu - 0.1 && t < ev.paternidad) BIG(ctx, t, ev.bernabeu, '3 a 1', 760, 1160, '#fff', 120);
       if (t > ev.paternidad - 0.1) BIG(ctx, t, ev.paternidad, 'PATERNIDAD', CX, 1200, '#FFD22E', 110);
-      return ['*3 a 1*', 'en el Bernabéu'];
+      return ['Final en Madrid:', '*3 a 1*'];
     },
     function cierre(ctx, t, a) {
       C.bg(ctx, '#2A3A6A', '#0A1030');
@@ -148,8 +148,8 @@
       ctx.save(); if (yell) ctx.translate(Math.sin(t * 30) * 6, 0);
       hen(ctx, CX - 60, 1220, 1.1 * pop(t, a, 0.5), t, { sash: true, talk: Math.abs(Math.sin(t * 9)) * (yell ? 1 : 0.5), angry: yell });
       ctx.restore();
-      if (t < ev.escriban + 0.6) { C.pill(ctx, t, ev.bosteros, 'ojo, bosteros', CX, 640, '#F2C230'); if (t > ev.tres - 0.1) BIG(ctx, t, ev.tres, 'ÚLTIMOS 3: BOCA', CX, 770, '#F2C230', 80); }
-      else C.pill(ctx, t, ev.escriban + 0.6, 'pedido de agustín y loncho', CX, 680, '#FFD22E');
+      if (t < ev.agustin5 - 0.1) { C.pill(ctx, t, ev.bosteros, 'ojo, bosteros', CX, 640, '#F2C230'); if (t > ev.tres - 0.1) BIG(ctx, t, ev.tres, 'ÚLTIMOS 3: BOCA', CX, 770, '#F2C230', 80); }
+      else C.pill(ctx, t, ev.agustin5 - 0.1, 'pedido de agustín y loncho', CX, 680, '#FFD22E');
       if (yell) for (let i = 0; i < 6; i++) { const side = i % 2, p = ((t - ev.putean) * 0.9 + i / 6) % 1; C.text(ctx, '#@%!', side ? 960 - p * 200 : 120 + p * 200, 900 + (i * 70) % 300, { size: 54, color: side ? '#7AB0FF' : '#FF8A8A', alpha: 1 - p * 0.5, stroke: '#0b1030', strokeW: 8 }); }
       return [yell ? 'Me putean' : 'Ojo, bosteros:', yell ? '*los dos lados*' : 'los últimos *3* son de Boca'];
     },
