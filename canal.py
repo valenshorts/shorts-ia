@@ -1,0 +1,987 @@
+"""canal.py — maneja el repo valenshorts/shorts-ia sin navegador (git + gh CLI) y hace las cuentas mecánicas.
+
+Arranque de cada chat: add_repo(valenshorts, shorts-ia, access="push"), clonar en /home/claude/shorts-ia y
+`python3 canal.py estado`. canal.py vive en el repo: no hace falta copiarlo del proyecto.
+
+Video nuevo:
+  canal.py nuevo "tema" [--pedido Nombre] [--carpeta x]   arma carpeta, plugin.json, storyboard y film.js con
+                                    id libre, día libre, caption_replace y playlist; solo queda escribir (ESCRIBIR)
+  canal.py dibujos palabra…         busca dibujos ya hechos en los film.js (perro, mar, cerebro…) y los imprime
+  canal.py dibujos                  catálogo: qué dibujos hay y en qué carpeta
+  canal.py repetido "tema" …        ¿ya hay un video de esto?
+  canal.py id                       próximo id libre
+Tandas:
+  canal.py validar  carpetas…       revisa storyboards y film.js ANTES de gastar una corrida (lo corre subir solo)
+  canal.py subir    carpetas…       valida + commit + push de demo/plugin/<c> y demo/manual/<base>
+  canal.py armar    carpetas…       lanza plugin.yml accion=armar
+  canal.py publicar carpetas…       lanza plugin.yml accion=publicar y marca hechos los pedidos de esos videos
+  canal.py esperar  [id]            espera la corrida y dice si salió bien (si falla, muestra el error)
+  canal.py revisar  carpetas…       duración, control, movimiento por escena y hoja chica (un cuadro por escena)
+                                    (--tt: además versión TikTok < 3,7 MB para file_upload; --manual 125)
+  canal.py todo     carpetas…       subir + armar + esperar + revisar
+Estado:
+  canal.py estado                   cola de YouTube, ids, armados sin publicar, TikTok, pedidos, corridas, notas
+  canal.py nota "texto"             agrega una nota a notas.md (lo que antes se escribía a mano en 03_ESTADO)
+  canal.py nota --borrar N          saca la nota N
+  canal.py cierre                   escribe ESTADO.md en el repo (estado + notas) y lo sube. Al terminar cada chat
+  canal.py resumen                  resumen de la semana (stats/resumen.md)
+  canal.py pedido hecho texto       marca hecho el pedido cuyo autor o texto contiene "texto"
+TikTok (registro en tiktok_programados.json del repo):
+  canal.py tt plan [carpetas…]      huecos + descripción + línea JS que baja el video del repo y lo programa
+                                    (sin file_upload, calidad completa) + la línea de respaldo
+  canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
+  canal.py tt borrar DD/MM HH:MM    saca un programado del registro
+"""
+import datetime as dt, glob, json, os, re, subprocess, sys, time, unicodedata
+
+REPO = os.environ.get('CANAL_REPO', os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(os.path.dirname(REPO), 'revision')
+TT = '/mnt/user-data/uploads/tt'
+AR = dt.timezone(dt.timedelta(hours=-3))
+TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+RAW = 'https://raw.githubusercontent.com/valenshorts/shorts-ia'
+PALABRAS_SEG = 3.0          # medido en 36 puteadores: 2,7–3,3 palabras por segundo
+TT_HORAS = ['13:00', '16:00', '19:00', '21:30']
+YT_POR_DIA = 2              # videos nuevos por día en la cola de YouTube (campo "desde")
+MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre',
+         'Noviembre', 'Diciembre']
+SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh'}
+INSULTOS = ('boludo boluda pelotudo pelotuda salame gil nabo tarado tarada otario bobo boba ortiva forro forra '
+            'sorete puta puto concha mierda termo salamín salamin pajero pajera tarúpido tarupido mogólico '
+            'mogolico idiota imbécil imbecil gordo garca chanta logi pavote pava zapallo papafrita mamerto '
+            'trolo turro turra cagón cagon cagar choto chota orto culo bestia animal burro burra').split()
+VACIAS = set('de la el los las un una y o que en es se por con para del al su sus lo le más mas no si sí como '
+             'cuando qué que porque por muy hay ser son está esta este eso esa todo todos tiene tienen pero sabías '
+             'sabias sabés sabes así asi te tu tus vos mi me ya pedido pidio pidió'.split())
+FALTA = 'ESCRIBIR'          # marca que deja `nuevo`; validar no deja subir mientras quede alguna
+
+
+# ---------------------------------------------------------------- utilidades
+def sh(*a, check=True, cwd=REPO):
+    r = subprocess.run(a, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit(f'ERROR en {" ".join(a)}:\n{r.stderr.strip() or r.stdout.strip()}')
+    return r.stdout.strip()
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', str(s).lower())
+    return ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+
+
+def palabras(s):
+    return re.findall(r"[a-záéíóúñü0-9]+", str(s).lower())
+
+
+def leer(p, defecto=None):
+    p = os.path.join(REPO, p)
+    if not os.path.exists(p):
+        return defecto
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def escribir(p, data):
+    with open(os.path.join(REPO, p), 'w', encoding='utf-8') as f:
+        f.write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+
+def num(i):
+    m = re.match(r'\d+', str(i))
+    return int(m.group()) if m else -1
+
+
+def ahora():
+    return dt.datetime.now(AR)
+
+
+def pull():
+    sh('git', 'pull', '--rebase', '--autostash', '-q', 'origin', 'main')
+
+
+def push(rutas, mensaje):
+    sh('git', 'add', *rutas)
+    if not sh('git', 'diff', '--cached', '--name-only'):
+        return False
+    sh('git', '-c', 'user.name=shorts-bot', '-c', 'user.email=shorts-bot@users.noreply.github.com',
+       'commit', '-q', '-m', mensaje + TRAILER)
+    for _ in range(3):
+        pull()
+        r = subprocess.run(['git', '-c', 'push.negotiate=true', 'push', '-q', 'origin', 'HEAD:main'],
+                           cwd=REPO, capture_output=True, text=True)
+        if r.returncode == 0:
+            return True
+        time.sleep(5)
+    sys.exit(f'falló el push\n{r.stderr}')
+
+
+def plugin(c):
+    try:
+        return leer(f'demo/plugin/{c}/plugin.json')
+    except Exception:
+        return None
+
+
+def storyboard(c):
+    pj = plugin(c)
+    try:
+        return leer(f'demo/manual/{pj["base"]}/storyboard.json') if pj else None
+    except Exception:
+        return None
+
+
+def carpetas_plugin():
+    return [f.split('/')[-2] for f in glob.glob(f'{REPO}/demo/plugin/*/plugin.json')]
+
+
+def todos_los_ids():
+    ids = {str(x['id']) for x in leer('ideas.json', [])} | set(leer('done.json', {}))
+    for c in carpetas_plugin():
+        pj = plugin(c)
+        if pj and pj.get('id'):
+            ids.add(str(pj['id']))
+    ids |= {os.path.basename(f)[:-4] for f in glob.glob(f'{REPO}/manual/*.mp4')}
+    return ids
+
+
+def proximo_id():
+    return max(num(i) for i in todos_los_ids()) + 1
+
+
+# ---------------------------------------------------------------- temas repetidos
+def temas_publicados():
+    """[(id, título, set de palabras)] de ideas.json + done.json."""
+    vistos, out = set(), []
+    for x in leer('ideas.json', []):
+        out.append((str(x['id']), x.get('title', ''), x.get('yt_title', '') + ' ' + ' '.join(x.get('tags', []))))
+        vistos.add(str(x['id']))
+    for k, v in leer('done.json', {}).items():
+        if k not in vistos:
+            out.append((k, v.get('title', ''), ''))
+    res = []
+    for i, t, extra in out:
+        w = {norm(p) for p in palabras(t + ' ' + extra) if len(p) > 3 and norm(p) not in VACIAS}
+        w -= {'pedido', 'curiosidades', 'animales', 'ciencia', 'datos', 'cuerpo', 'humano', 'espacio', 'naturaleza', 'shorts'}
+        res.append((i, t, w))
+    return res
+
+
+def parecidos(texto, excluir_id=None):
+    temas = temas_publicados()
+    df = {}
+    for _, t, _w in temas:   # en cuántos títulos aparece cada palabra: las comunes ("gigante", "pone") no cuentan
+        for p in {norm(p) for p in palabras(t)}:
+            df[p] = df.get(p, 0) + 1
+    q = {norm(p) for p in palabras(texto) if len(p) > 3 and norm(p) not in VACIAS and df.get(norm(p), 0) <= 4}
+    hits = []
+    for i, t, w in temas:
+        if i == excluir_id or not q or not w:
+            continue
+        comun = q & w
+        tit = {norm(p) for p in palabras(t) if len(p) > 3 and norm(p) not in VACIAS}
+        if comun & tit:                  # comparten una palabra del título (el tema principal)
+            hits.append((len(comun & tit) * 2 + len(comun), i, t))
+    return sorted(hits, reverse=True)[:5]
+
+
+def repetido(temas):
+    for tema in temas:
+        h = parecidos(tema)
+        print(f'«{tema}»: ' + ('nada parecido, dale' if not h else 'OJO, ya hay:'))
+        for _, i, t in h:
+            print(f'   {i}  {t}')
+
+
+# ---------------------------------------------------------------- nuevo video
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '_', norm(s)).strip('_')[:24] or 'video'
+
+
+def dia_libre():
+    ideas, done = leer('ideas.json', []), leer('done.json', {})
+    usados = {}
+    for x in ideas:
+        if str(x['id']) not in done and x.get('desde'):
+            usados[x['desde']] = usados.get(x['desde'], 0) + 1
+    d = ahora().date() + dt.timedelta(days=1)
+    while usados.get(d.isoformat(), 0) >= YT_POR_DIA:
+        d += dt.timedelta(days=1)
+    return d.isoformat()
+
+
+def ultimo_storyboard():
+    """El storyboard del video con id más alto que tenga caption_replace (de ahí se copian censura y playlist)."""
+    cs = sorted(carpetas_plugin(), key=lambda c: num((plugin(c) or {}).get('id')), reverse=True)
+    for c in cs:
+        sb = storyboard(c)
+        if sb and sb.get('caption_replace'):
+            return sb
+    return {}
+
+
+FILM = '''// {titulo}. Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1390-1530).
+// Dibujos ya hechos para reusar: python3 canal.py dibujos <palabra>
+(function () {{
+  const G = globalThis.G, C = globalThis.C;
+  const {{ CX, clamp, lerp, pop, out, cue }} = C;
+  // cue(escena, 'comienzo de palabra') = segundo en que se dice. Uno por cada cosa que aparece.
+  const ev = {{
+{cues}
+  }};
+  const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => {{ if (t > t0) C.text(ctx, s, x, y, {{ size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }}); }};
+  C.film([
+{escenas}
+  ]);
+}})();
+'''
+
+
+def nuevo(tema, pedido=None, carpeta=None):
+    pull()
+    h = parecidos(tema)
+    if h:
+        print('OJO, temas parecidos: ' + '; '.join(f'{i} «{t}»' for _, i, t in h[:3]))
+    c = carpeta or slug(tema)
+    if os.path.exists(f'{REPO}/demo/plugin/{c}'):
+        sys.exit(f'nuevo: ya existe demo/plugin/{c} (usá --carpeta otro_nombre)')
+    base = f'{c}_{ahora():%d%m}'
+    cid = str(proximo_id())
+    ref = ultimo_storyboard()
+    titulo = tema[:1].upper() + tema[1:] + (f' (pedido de {pedido})' if pedido else '')
+    keys = ['hook', 'dato1', 'dato2', 'dato3', 'dato4', 'cierre']
+    textos = {k: FALTA for k in keys}
+    textos['hook'] = f'Escuchame, forro: {FALTA}'
+    if pedido:
+        textos['cierre'] = f'Este video lo pidió {pedido}, {FALTA}'
+    sb = {
+        'id': cid, 'title': titulo, 'nota': f'Creado con canal.py nuevo el {ahora():%d/%m}.',
+        'pause': ref.get('pause', 0.15), 'tail': ref.get('tail', 0.3),
+        'scenes': [{'key': k, 'text': textos[k]} for k in keys],
+        'keywords': [],
+        'caption_replace': ref.get('caption_replace', []),
+        'sfx': [{'tipo': 'whoosh', 'escena': 0, 'gain': 0.5, 'palabra': FALTA}],
+        'idea': {
+            'title': titulo, 'yt_title': FALTA, 'narration': '(la completa subir con el guion)',
+            'scenes': [{'image': f'cartoon {slug(tema).replace("_", " ")}'}],
+            'tags': ['curiosidades', slug(tema).replace('_', ' ')],
+            'playlist': (ref.get('idea') or {}).get('playlist', 'Curiosidades'),
+            'highlight': [], 'question': FALTA, 'tiktok': FALTA,
+            'desde': dia_libre(),
+        },
+    }
+    if pedido:
+        sb['pedido'] = pedido
+    os.makedirs(f'{REPO}/demo/manual/{base}', exist_ok=True)
+    os.makedirs(f'{REPO}/demo/plugin/{c}', exist_ok=True)
+    escribir(f'demo/manual/{base}/storyboard.json', sb)
+    escribir(f'demo/plugin/{c}/plugin.json', {'base': base, 'id': cid})
+    cues = '\n'.join(f"    // {k}: cue({i}, '{FALTA}')," for i, k in enumerate(keys))
+    esc = []
+    for i, k in enumerate(keys):
+        cuerpo = ("      C.bg(ctx, '#2A3A6A', '#0A1030');\n      // " + FALTA + ': dibujo que se mueve TODO el tiempo\n'
+                  f"      return ['{'Escuchame, forro:' if k == 'hook' else 'kicker'}', '*{FALTA}*'];")
+        esc.append(f'    function {k}(ctx, t, a, b, d) {{\n{cuerpo}\n    }},')
+    with open(f'{REPO}/demo/plugin/{c}/film.js', 'w', encoding='utf-8') as f:
+        f.write(FILM.format(titulo=titulo, cues=cues, escenas='\n'.join(esc)))
+    print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}')
+    print(f'  guion:   demo/manual/{base}/storyboard.json  (completar todo lo que dice {FALTA}, keywords y sfx)')
+    print(f'  dibujo:  demo/plugin/{c}/film.js')
+    print(f'  después: python3 canal.py todo {c}')
+
+
+# ---------------------------------------------------------------- dibujos ya hechos
+def _funciones(js):
+    """[(nombre, comentario de arriba, código)] de las funciones de dibujo de un film.js."""
+    out, lineas = [], js.split('\n')
+    pat = re.compile(r'^\s*(?:function\s+(\w+)\s*\(|const\s+(\w+)\s*=\s*(?:\([^)]*\)|\w+)\s*=>)')
+    for i, l in enumerate(lineas):
+        m = pat.match(l)
+        if not m:
+            continue
+        nombre = m.group(1) or m.group(2)
+        if nombre in ('hook', 'cierre', 'BIG') or len(nombre) < 3:
+            continue
+        prof, cod = 0, []
+        for l2 in lineas[i:]:
+            cod.append(l2)
+            prof += l2.count('{') - l2.count('}')
+            if prof <= 0 and ('}' in l2 or '=>' in l2) and len(cod) >= 1 and (prof < 0 or l2.rstrip().endswith(('}', '};', '},', ';'))):
+                break
+            if len(cod) > 80:
+                break
+        com = lineas[i - 1].strip() if i and lineas[i - 1].strip().startswith('//') else ''
+        if 'ctx' in cod[0] or 'ctx' in ''.join(cod[:3]):
+            out.append((nombre, com, '\n'.join(cod)))
+    return out
+
+
+def dibujos(terminos):
+    todas = []
+    for c in sorted(carpetas_plugin()):
+        p = f'{REPO}/demo/plugin/{c}/film.js'
+        if os.path.exists(p):
+            for n, com, cod in _funciones(open(p, encoding='utf-8').read()):
+                todas.append((c, n, com, cod))
+    if not terminos:
+        cat = {}
+        for c, n, _, _ in todas:
+            cat.setdefault(n, []).append(c)
+        print(f'{len(todas)} dibujos en {len({c for c, *_ in todas})} videos (nombre: carpetas)')
+        print('; '.join(f'{n}: {",".join(cs[:3])}' for n, cs in sorted(cat.items())))
+        print('Helpers comunes: C.text C.pill C.count C.bg C.glow C.person C.space C.earth C.astronaut C.film | G.ellipse G.poly G.rrect '
+              'G.line G.limb G.heart (ver demo/plugin/_base/canal.js)')
+        return
+    ts = [norm(t) for t in terminos]
+    hits = [(c, n, com, cod) for c, n, com, cod in todas
+            if any(t in norm(n) or t in norm(com) or t == norm(c) for t in ts)]
+    if not hits:
+        print('No hay dibujos con ese nombre. Probá en inglés (dog, bird, brain, sea) o mirá el catálogo: canal.py dibujos')
+        return
+    vistos = set()
+    for c, n, com, cod in hits[:6]:
+        if cod in vistos:
+            continue
+        vistos.add(cod)
+        print(f'// ===== {n}  (demo/plugin/{c}/film.js) {com}\n{cod}\n')
+    if len(hits) > 6:
+        print('También: ' + ', '.join(f'{n} ({c})' for c, n, _, _ in hits[6:20]))
+
+
+# ---------------------------------------------------------------- validador
+def validar(carpetas):
+    errores, avisos = [], []
+    ids_otros = {}
+    for c0 in carpetas_plugin():
+        pj0 = plugin(c0)
+        if pj0 and pj0.get('id'):
+            ids_otros.setdefault(str(pj0['id']), []).append(c0)
+    ideas = leer('ideas.json', [])
+    pendientes = [x for x in ideas if str(x['id']) not in leer('done.json', {})]
+    hoy = ahora().strftime('%Y-%m-%d')
+    for c in carpetas:
+        E = lambda m: errores.append(f'{c}: {m}')
+        A = lambda m: avisos.append(f'{c}: {m}')
+        d = f'{REPO}/demo/plugin/{c}'
+        if not os.path.isdir(d):
+            E('no existe demo/plugin/' + c); continue
+        try:
+            pj = json.load(open(f'{d}/plugin.json', encoding='utf-8'))
+        except Exception as e:
+            E(f'plugin.json roto o falta ({e})'); continue
+        if not pj.get('base') or not pj.get('id'):
+            E('plugin.json necesita "base" e "id"'); continue
+        cid = str(pj['id'])
+        otros = [o for o in ids_otros.get(cid, []) if o != c]
+        if otros:
+            E(f'el id {cid} ya lo usa otra carpeta: {", ".join(otros)}')
+        if not os.path.exists(f'{d}/film.js'):
+            E('falta film.js')
+        else:
+            r = subprocess.run(['node', '--check', f'{d}/film.js'], capture_output=True, text=True)
+            if r.returncode:
+                ls = r.stderr.strip().splitlines()
+                err = next((l for l in ls if 'Error' in l), ls[-1] if ls else '?')
+                donde = next((l.split(':')[-1] for l in ls if 'film.js:' in l), '?')
+                E(f'film.js tiene un error de sintaxis (línea {donde}): {err[:160]}')
+            js = open(f'{d}/film.js', encoding='utf-8').read()
+            if FALTA in js:
+                E(f'film.js todavía dice {FALTA} (línea {js[:js.index(FALTA)].count(chr(10)) + 1})')
+            if re.search(r'ctx\.arc\([^;]*?-\s*[^;]*?\)', js) and 'Math.max(0' not in js:
+                A('film.js tiene ctx.arc con restas y sin Math.max(0, …): ojo con radios negativos')
+        sbp = f'{REPO}/demo/manual/{pj["base"]}/storyboard.json'
+        try:
+            sb = json.load(open(sbp, encoding='utf-8'))
+        except Exception as e:
+            E(f'storyboard de demo/manual/{pj["base"]} roto o falta ({e})'); continue
+        if FALTA in json.dumps(sb, ensure_ascii=False):
+            E(f'el storyboard todavía dice {FALTA}')
+        if str(sb.get('id', cid)) != cid:
+            E(f'id distinto: plugin.json dice {cid} y el storyboard {sb.get("id")}')
+        esc = sb.get('scenes') or []
+        if not esc or not all(isinstance(s, dict) and s.get('text') for s in esc):
+            E('"scenes" vacío o hay escenas sin "text"'); continue
+        texto = ' '.join(s['text'] for s in esc)
+        tn = norm(texto)
+        seg = len(texto.split()) / PALABRAS_SEG
+        if seg > 58:
+            E(f'dura unos {seg:.0f} s: pasa el minuto de los Shorts')
+        elif seg > 50 or seg < 15:
+            A(f'dura unos {seg:.0f} s')
+        primera = esc[0]['text'].strip()
+        llamado = primera.split(':', 1)[0] if ':' in primera[:45] else ''
+        if not llamado or not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero'}
+                                  for w in palabras(llamado)):
+            E('la narración tiene que arrancar con el llamado zarpado y dos puntos ("Escuchame, forro: …"). '
+              f'Arranca: «{primera[:50]}»')
+        ins = [w for w in palabras(texto) if norm(w) in {norm(i) for i in INSULTOS}]
+        if not ins:
+            E('no tiene ninguna puteada (regla: ningún video sin puteadas)')
+        elif len(ins) < len(esc) * 0.6:
+            A(f'pocas puteadas: {len(ins)} en {len(esc)} escenas (la regla es casi una por frase)')
+        for k in sb.get('keywords', []):
+            if norm(k) not in tn:
+                A(f'la palabra clave "{k}" no aparece en el guion (no se va a pintar)')
+        if not sb.get('caption_replace'):
+            A('falta caption_replace (los subtítulos van a mostrar las puteadas sin asterisco)')
+        for fx in sb.get('sfx', []):
+            if fx.get('tipo') not in SFX_TIPOS:
+                E(f'efecto "{fx.get("tipo")}" no existe ({", ".join(sorted(SFX_TIPOS))})')
+            i = fx.get('escena', 0)
+            if not isinstance(i, int) or not 0 <= i < len(esc):
+                E(f'efecto en la escena {i}, pero hay {len(esc)}')
+            elif 'palabra' in fx and norm(fx['palabra']) not in norm(esc[i]['text']):
+                A(f'el efecto "{fx.get("tipo")}" busca "{fx["palabra"]}" y no está en la escena {i}')
+        idea = sb.get('idea')
+        ya = any(str(x['id']) == cid for x in ideas)
+        if idea:
+            falta = [k for k in ('title', 'yt_title', 'narration', 'tags', 'playlist', 'question', 'desde')
+                     if not idea.get(k)]
+            if falta:
+                E('al bloque "idea" le falta: ' + ', '.join(falta))
+            if not idea.get('tiktok'):
+                A('falta "tiktok" en el bloque idea (la descripción de TikTok)')
+            if len(idea.get('yt_title', '')) > 100:
+                E(f'yt_title tiene {len(idea["yt_title"])} caracteres (YouTube corta en 100)')
+            de = idea.get('desde', '')
+            if de and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', de):
+                E(f'"desde" tiene que ser AAAA-MM-DD (dice {de})')
+            elif de and de < hoy:
+                A(f'"desde" ({de}) ya pasó: sale en el próximo horario libre')
+            elif de:
+                mismo = [x['id'] for x in pendientes if x.get('desde') == de and str(x['id']) != cid]
+                if len(mismo) >= 2:
+                    A(f'el {de} ya tiene {len(mismo)} en la cola ({", ".join(map(str, mismo))})')
+            if idea.get('playlist') and idea['playlist'] not in {x.get('playlist') for x in ideas}:
+                A(f'playlist nueva: "{idea["playlist"]}"')
+            if not ya:
+                for _, i, t in parecidos(idea.get('title', ''), cid)[:2]:
+                    A(f'tema parecido a {i} «{t}»')
+        elif not ya:
+            A('no trae bloque "idea" y el id no está en ideas.json: si se publica, no entra a la cola de YouTube')
+    for a in avisos:
+        print('  aviso  ', a)
+    for e in errores:
+        print('  ERROR  ', e)
+    print(f'validar: {len(carpetas)} carpetas, {len(errores)} errores, {len(avisos)} avisos')
+    return not errores
+
+
+def completar(c):
+    """Antes de subir: idea.narration = guion sin el llamado ni las puteadas fuertes, y keywords si están vacías."""
+    pj = plugin(c)
+    if not pj:
+        return
+    p = f'demo/manual/{pj["base"]}/storyboard.json'
+    try:
+        sb = leer(p)
+    except Exception:
+        return
+    if not sb or FALTA in json.dumps(sb, ensure_ascii=False):
+        return
+    cambio = False
+    idea = sb.get('idea') or {}
+    if idea and (not idea.get('narration') or idea['narration'].startswith('(la completa')):
+        txt = ' '.join(s['text'] for s in sb['scenes'][1:])
+        idea['narration'] = txt[:900]; cambio = True
+    if not sb.get('keywords'):
+        cuenta = {}
+        for w in palabras(' '.join(s['text'] for s in sb['scenes'])):
+            if len(w) > 4 and norm(w) not in VACIAS and norm(w) not in {norm(i) for i in INSULTOS}:
+                cuenta[w] = cuenta.get(w, 0) + 1
+        sb['keywords'] = [w for w, _ in sorted(cuenta.items(), key=lambda kv: -kv[1])[:20]]; cambio = True
+    if cambio:
+        escribir(p, sb)
+
+
+# ---------------------------------------------------------------- subir / lanzar / esperar / revisar
+def subir(carpetas, forzar=False):
+    pull()
+    for c in carpetas:
+        completar(c)
+    if not validar(carpetas) and not forzar:
+        sys.exit('subir: no subo nada hasta arreglar los errores (o usar --forzar)')
+    rutas = []
+    for c in carpetas:
+        rutas.append(f'demo/plugin/{c}')
+        pj = plugin(c)
+        if pj and os.path.isdir(f'{REPO}/demo/manual/{pj["base"]}'):
+            rutas.append(f'demo/manual/{pj["base"]}')
+    if push(rutas, f'Tanda: {" ".join(carpetas)}'):
+        print('subir: OK', sh('git', 'rev-parse', '--short', 'HEAD'))
+    else:
+        print('subir: nada nuevo')
+
+
+def ultima_corrida():
+    return sh('gh', 'run', 'list', '-w', 'plugin.yml', '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
+
+
+def lanzar(carpetas, accion):
+    antes = ultima_corrida()
+    for intento in range(4):
+        r = subprocess.run(['gh', 'api', '-X', 'POST',
+                            'repos/valenshorts/shorts-ia/actions/workflows/plugin.yml/dispatches', '-f', 'ref=main',
+                            '-f', f'inputs[carpeta]={" ".join(carpetas)}', '-f', f'inputs[accion]={accion}'],
+                           cwd=REPO, capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+        time.sleep(5)
+    else:
+        sys.exit(f'{accion}: no se pudo lanzar\n{r.stderr}')
+    if accion == 'publicar':
+        marcar_pedidos(carpetas)
+    for _ in range(30):
+        time.sleep(2)
+        nuevo_id = ultima_corrida()
+        if nuevo_id != antes:
+            print(f'{accion}: lanzado (corrida {nuevo_id})'); return nuevo_id
+    print(f'{accion}: lanzado (todavía no aparece la corrida)')
+
+
+def esperar(run_id=None):
+    run_id = run_id or ultima_corrida()
+    while True:
+        st = sh('gh', 'run', 'view', str(run_id), '--json', 'status,conclusion', '-q', '.status+" "+.conclusion')
+        if st.startswith('completed'):
+            break
+        time.sleep(30)
+    ok = st.endswith('success')
+    log = sh('gh', 'run', 'view', str(run_id), '--log', check=False)
+    avisos = sorted({l.split('::warning::')[-1] for l in log.splitlines() if '::warning::' in l})
+    print(f'corrida {run_id}: {"OK" if ok else "FALLÓ"}')
+    for a in avisos:
+        print('  aviso:', a)
+    if not ok:
+        print(sh('gh', 'run', 'view', str(run_id), '--log-failed', check=False)[-3000:])
+    return ok
+
+
+def escenas_de(c):
+    p = f'{REPO}/demo/plugin/{c}/assets/data.js'
+    if not os.path.exists(p):
+        return []
+    s = open(p, encoding='utf-8').read()
+    try:
+        return json.loads(s[s.index('{'):s.rindex('}') + 1])['scenes']
+    except Exception:
+        return []
+
+
+def movimiento(mp4, d):
+    """Diferencia media entre cuadros (4 por segundo, 90x160, gris) → lista de (segundo, valor)."""
+    import numpy as np
+    w, h = 90, 160
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', f'fps=4,scale={w}:{h},format=gray',
+                          '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8)[: len(raw) // (w * h) * w * h].reshape(-1, h, w).astype(np.int16)
+    if len(fr) < 2:
+        return []
+    dif = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))
+    return [((i + 1) / 4, float(v)) for i, v in enumerate(dif)]
+
+
+def revisar(carpetas, manual=False, tt=False):
+    from PIL import Image, ImageDraw
+    pull()
+    os.makedirs(OUT, exist_ok=True)
+    filas = []
+    for c in carpetas:
+        mp4 = f'{REPO}/manual/{c}.mp4' if manual else f'{REPO}/demo/plugin/{c}/video.mp4'
+        if not os.path.exists(mp4):
+            print(f'{c}: falta el video'); continue
+        qa_f = f'{REPO}/demo/plugin/{c}/qa.txt'
+        qa = open(qa_f).read().strip() if (not manual and os.path.exists(qa_f)) else ''
+        d = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4))
+        esc = (escenas_de(c) if not manual else []) or [{'key': f'{i + 1}', 'a': d * i / 6, 'b': d * (i + 1) / 6}
+                                                       for i in range(6)]
+        mov = movimiento(mp4, d)
+        cuadros, notas = [], []
+        for s in esc:
+            vals = [v for t, v in mov if s['a'] + 0.3 <= t <= s['b']]
+            m = sum(vals) / len(vals) if vals else 0
+            quieto = sum(1 for v in vals if v < 0.15) / 4        # segundos casi sin cambio
+            if m < 0.6 or quieto >= 1.0:
+                notas.append(f'{s["key"]} (mov {m:.1f}, {quieto:.1f} s casi quieto)')
+            f = f'{OUT}/f_{c}_{s["key"]}.png'
+            sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{(s["a"] + s["b"]) / 2:.2f}', '-i', mp4, '-frames:v', '1',
+               '-vf', 'scale=180:-2', f)
+            im = Image.open(f).convert('RGB')
+            dr = ImageDraw.Draw(im)
+            dr.rectangle([0, 0, im.width, 18], fill=(0, 0, 0))
+            dr.text((3, 3), f'{s["key"]} {m:.1f}', fill=(255, 80, 80) if m < 0.6 else (255, 255, 255))
+            cuadros.append(im)
+        fila = Image.new('RGB', (sum(i.width for i in cuadros), max(i.height for i in cuadros)))
+        x = 0
+        for im in cuadros:
+            fila.paste(im, (x, 0)); x += im.width
+        filas.append(fila)
+        extra = ''
+        if tt:
+            os.makedirs(TT, exist_ok=True)
+            vb = int(3.6 * 8 * 1024 * 1024 / d - 96000)
+            sh('ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-b:v', str(vb),
+               '-maxrate', str(int(vb * 1.2)), '-bufsize', str(vb * 2), '-preset', 'slow', '-c:a', 'aac', '-b:a',
+               '96k', '-movflags', '+faststart', f'{TT}/tt_{c}.mp4')
+            extra = f'  tiktok: {os.path.getsize(f"{TT}/tt_{c}.mp4") // 1024} KB'
+        print(f'{c}: {d:.1f} s  control: {"OK" if not qa else "TRAMOS QUIETOS: " + qa[:80]}  '
+              f'movimiento: {"OK" if not notas else "MIRAR " + "; ".join(notas)}{extra}')
+    if filas:
+        hoja = Image.new('RGB', (max(i.width for i in filas), sum(i.height for i in filas)))
+        y = 0
+        for i in filas:
+            hoja.paste(i, (0, y)); y += i.height
+        hoja.save(f'{OUT}/hoja.png')
+        print('hoja:', f'{OUT}/hoja.png', '(mirarla solo si algo dice MIRAR, o para chequear el dibujo una vez)')
+
+
+# ---------------------------------------------------------------- pedidos
+def marcar_pedidos(carpetas):
+    """Al publicar: los pedidos cuyo autor coincide con "pedido" del storyboard (o "pedido de X" del título) quedan hechos."""
+    datos = leer('pedidos.json', {'pedidos': []})
+    nombres = {}
+    for c in carpetas:
+        sb = storyboard(c) or {}
+        n = sb.get('pedido') or (re.search(r'pedido de ([^)]+)\)', sb.get('title', '')) or [None, None])[1]
+        if n:
+            nombres[norm(n).strip()] = c
+    if not nombres:
+        return
+    hechos = []
+    for p in datos.get('pedidos', []):
+        a = norm(p.get('autor', '')).lstrip('@')
+        for n, c in nombres.items():
+            if not p.get('hecho') and n and (n in a or a in n and len(a) > 2):
+                p['hecho'] = True; p['video'] = p.get('video'); p['resuelto_con'] = c; hechos.append(p['autor'])
+    if hechos:
+        escribir('pedidos.json', datos)
+        push(['pedidos.json'], 'Pedidos hechos: ' + ', '.join(hechos))
+        print('pedidos: marcados hechos ' + ', '.join(hechos))
+    else:
+        print('pedidos: ' + ', '.join(nombres) + ' no está en pedidos.json (seguro vino de TikTok): nada que marcar')
+
+
+def pedido_hecho(texto):
+    pull()
+    datos = leer('pedidos.json', {'pedidos': []})
+    t = norm(texto)
+    hits = [p for p in datos['pedidos'] if not p.get('hecho') and (t in norm(p.get('autor', '')) or t in norm(p.get('texto', '')))]
+    for p in hits:
+        p['hecho'] = True
+    if hits:
+        escribir('pedidos.json', datos)
+        push(['pedidos.json'], f'Pedidos hechos: {texto}')
+    print(f'pedido: {len(hits)} marcados hechos')
+
+
+# ---------------------------------------------------------------- TikTok
+def tt_reg():
+    return leer('tiktok_programados.json', {'programados': [], 'no_publicar': []})
+
+
+def tt_slots(dias=10):
+    t0 = ahora()
+    out = []
+    for d in range(dias + 1):
+        dia = (t0 + dt.timedelta(days=d)).date()
+        for h in TT_HORAS:
+            hh, mm = map(int, h.split(':'))
+            t = dt.datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=AR)
+            if t > t0 + dt.timedelta(minutes=30) and t <= t0 + dt.timedelta(days=10):
+                out.append(t)
+    return out
+
+
+def tt_desc(c):
+    sb = storyboard(c) or {}
+    idea = sb.get('idea') or {}
+    if idea.get('tiktok'):
+        return idea['tiktok']
+    pj = plugin(c) or {}
+    x = next((i for i in leer('ideas.json', []) if str(i['id']) == str(pj.get('id'))), {})
+    q = idea.get('question') or x.get('question') or ''
+    return q or None
+
+
+JS_SUBIR = ("(async()=>{{const r=await fetch({url});if(!r.ok)return 'no bajó el video: '+r.status;"
+            "const b=await r.blob();const i=document.querySelector('input[type=file]');if(!i)return 'no encontré el input';"
+            "const d=new DataTransfer();d.items.add(new File([b],{nombre},{{type:'video/mp4'}}));i.files=d.files;"
+            "i.dispatchEvent(new Event('change',{{bubbles:true}}));await new Promise(s=>setTimeout(s,15000));"
+            "const AF=Object.getPrototypeOf(async function(){{}}).constructor;"
+            "new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({desc},'{dia}','{mes}','{hh}','{mm}');"
+            "return 'subido '+(b.size/1048576).toFixed(1)+' MB, programando'}})()")
+
+
+def tt_plan(carpetas):
+    pull()
+    reg = tt_reg()
+    ocupados = {p['cuando'] for p in reg['programados']}
+    hechos = {p['carpeta'] for p in reg['programados']}
+    if not carpetas:   # por defecto: armados, sin tramos quietos, con id más nuevo que lo ya programado
+        tope = max([num((plugin(p['carpeta']) or {}).get('id', -1)) for p in reg['programados']] + [0])
+        carpetas = []
+        for c in carpetas_plugin():
+            pj = plugin(c) or {}
+            if num(pj.get('id')) > tope and str(pj.get('id')) not in map(str, reg['no_publicar']):
+                carpetas.append(c)
+        carpetas.sort(key=lambda c: num(plugin(c)['id']))
+    listos, problemas = [], []
+    for c in carpetas:
+        qa = f'{REPO}/demo/plugin/{c}/qa.txt'
+        if c in hechos:
+            problemas.append(f'{c}: ya está programado')
+        elif not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
+            problemas.append(f'{c}: no está armado')
+        elif os.path.exists(qa) and open(qa).read().strip():
+            problemas.append(f'{c}: tiene tramos quietos')
+        else:
+            listos.append(c)
+    libres = [t for t in tt_slots() if t.strftime('%d/%m %H:%M') not in ocupados]
+    print(f'Huecos libres en los próximos 10 días: {len(libres)}' +
+          (' → ' + ', '.join(t.strftime('%d/%m %H:%M') for t in libres[:12]) if libres else ''))
+    for p in problemas:
+        print('  ' + p)
+    if not listos:
+        print('No hay videos listos para programar.'); return
+    print('\nEn tiktokstudio/upload (una pestaña nueva por video), correr la línea "js". Después leer window.__st.')
+    marcar = []
+    for c, t in zip(listos, libres):
+        desc = tt_desc(c) or 'DESCRIPCIÓN'
+        sha = sh('git', 'log', '-1', '--format=%H', '--', f'demo/plugin/{c}/video.mp4')
+        url = f'{RAW}/{sha}/demo/plugin/{c}/video.mp4'
+        args = dict(desc=json.dumps(desc, ensure_ascii=False), dia=t.day, mes=MESES[t.month - 1],
+                    hh=f'{t:%H}', mm=f'{t:%M}')
+        print(f'## {t:%d/%m %H:%M}  {c}' + ('   FALTA descripción ("tiktok" en el bloque idea)' if desc == 'DESCRIPCIÓN' else ''))
+        print('   ' + desc.replace('\n', ' | '))
+        print('   js: ' + JS_SUBIR.format(url=json.dumps(url), nombre=json.dumps(f'{c}.mp4'), **args))
+        print("   respaldo (si el fetch falla): canal.py revisar --tt " + c + " → file_upload de "
+              f"{TT}/tt_{c}.mp4 → const AF=Object.getPrototypeOf(async function(){{}}).constructor; "
+              f"new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({args['desc']},'{t.day}',"
+              f"'{args['mes']}','{t:%H}','{t:%M}'); 'ok'")
+        marcar.append(f'{c} {t:%d/%m %H:%M}')
+    print('\nCuando estén todos programados: python3 canal.py tt marcar ' + ' '.join(marcar))
+    if len(listos) > len(libres):
+        print(f'\nSobran {len(listos) - len(libres)}: {", ".join(listos[len(libres):])} (TikTok deja hasta 10 días)')
+
+
+def tt_cuando(fecha, hora):
+    d, m = map(int, fecha.split('/'))
+    hh, mm = map(int, hora.split(':'))
+    return f'{d:02d}/{m:02d} {hh:02d}:{mm:02d}'
+
+
+def tt_marcar(args):
+    if len(args) % 3:
+        sys.exit('uso: canal.py tt marcar carpeta DD/MM HH:MM [carpeta DD/MM HH:MM …]')
+    pull()
+    reg = tt_reg()
+    hechos = []
+    for i in range(0, len(args), 3):
+        c, fecha, hora = args[i:i + 3]
+        cuando = tt_cuando(fecha, hora)
+        reg['programados'] = [p for p in reg['programados'] if p['cuando'] != cuando]
+        pj = plugin(c) or {}
+        reg['programados'].append({'cuando': cuando, 'carpeta': c, 'id': str(pj.get('id', '')),
+                                   'titulo': (storyboard(c) or {}).get('title') or c,
+                                   'anotado': ahora().strftime('%Y-%m-%d')})
+        hechos.append(f'{c} el {cuando}')
+    tt_ordenar(reg)
+    escribir('tiktok_programados.json', reg)
+    push(['tiktok_programados.json'], 'TikTok: ' + ', '.join(hechos))
+    print('tt: anotado ' + ', '.join(hechos))
+
+
+def tt_borrar(fecha, hora):
+    pull()
+    reg = tt_reg()
+    cuando = tt_cuando(fecha, hora)
+    reg['programados'] = [p for p in reg['programados'] if p['cuando'] != cuando]
+    escribir('tiktok_programados.json', reg)
+    push(['tiktok_programados.json'], f'TikTok: libre el {cuando}')
+    print(f'tt: liberado {cuando}')
+
+
+def tt_ordenar(reg):
+    año = ahora().year
+    def clave(p):
+        d, m = int(p['cuando'][:2]), int(p['cuando'][3:5])
+        y = año + (1 if m < ahora().month - 6 else 0)
+        return (y, m, d, p['cuando'][6:])
+    reg['programados'].sort(key=clave)
+    # se borran los que ya salieron hace más de 15 días (el registro no crece para siempre)
+    lim = ahora() - dt.timedelta(days=15)
+    reg['programados'] = [p for p in reg['programados']
+                          if dt.datetime(clave(p)[0], clave(p)[1], clave(p)[2], tzinfo=AR) >= lim]
+
+
+# ---------------------------------------------------------------- notas / estado / cierre
+NOTAS = 'notas.md'
+
+
+def notas():
+    p = f'{REPO}/{NOTAS}'
+    if not os.path.exists(p):
+        return []
+    return [l[2:].strip() for l in open(p, encoding='utf-8') if l.startswith('- ')]
+
+
+def nota(args):
+    pull()
+    ns = notas()
+    if args[:1] == ['--borrar']:
+        i = int(args[1]) - 1
+        print('nota borrada:', ns.pop(i))
+    else:
+        ns.append(f'{ahora():%d/%m} {" ".join(args)}')
+    with open(f'{REPO}/{NOTAS}', 'w', encoding='utf-8') as f:
+        f.write('# Notas para el próximo chat (canal.py nota "…" / canal.py nota --borrar N)\n\n' +
+                ''.join(f'- {n}\n' for n in ns))
+    push([NOTAS], 'Notas')
+    print(f'notas: {len(ns)}')
+
+
+def estado(imprimir=True):
+    pull()
+    t = ahora()
+    hoy = t.strftime('%Y-%m-%d')
+    ideas, done = leer('ideas.json', []), leer('done.json', {})
+    L = [f'# Estado automático ({t:%d/%m %H:%M})', '']
+    L.append(f'**Próximo id libre: {proximo_id()}**  ·  próximo día libre en YouTube: {dia_libre()}')
+    prog = {}
+    for k, v in done.items():
+        pa = v.get('publish_at')
+        if pa:
+            a = dt.datetime.fromisoformat(pa.replace('Z', '+00:00')).astimezone(AR)
+            if a > t:
+                prog.setdefault(a.strftime('%d/%m'), []).append(f'{a:%H:%M} {k}')
+    pend = [x for x in ideas if str(x['id']) not in done]
+    cola = {}
+    for x in pend:
+        cola.setdefault(x.get('desde') or 'ya', []).append(str(x['id']))
+    L += ['', '## YouTube']
+    L.append('Programados: ' + ('; '.join(f'{d}: {", ".join(sorted(v))}' for d, v in sorted(
+        prog.items(), key=lambda kv: kv[0][3:] + kv[0][:2])) or 'ninguno'))
+    con_video = {os.path.basename(f)[:-4] for f in glob.glob(f'{REPO}/manual/*.mp4')}
+    L.append(f'En cola sin subir: {len(pend)} ' + ('(' + '; '.join(
+        f'{"ya" if d == "ya" else d[8:] + "/" + d[5:7]}: {", ".join(v)}' for d, v in sorted(cola.items())) + ')'
+        if pend else ''))
+    sin_mp4 = [str(x['id']) for x in pend if str(x['id']) not in con_video]
+    if sin_mp4:
+        L.append(f'En la cola sin manual/<id>.mp4 (los arma el generador automático): {", ".join(sin_mp4[:15])}')
+    por_dia = len(leer('config.json', {}).get('publish_slots_ar') or [5])
+    futuros = sum(len(v) for v in prog.values())
+    dias = -(-(futuros + len(pend)) // por_dia)
+    desdes = [dt.date.fromisoformat(d) for d in cola if d != 'ya']
+    hasta = max([t.date() + dt.timedelta(days=dias)] + desdes)
+    dias = (hasta - t.date()).days
+    L.append(f'Hay material hasta el {hasta:%d/%m} ({dias} días)' + ('  ⚠️ se está por vaciar' if dias < 3 else ''))
+    arm = []
+    for c in carpetas_plugin():
+        pj = plugin(c) or {}
+        i = str(pj.get('id'))
+        if os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4') and i not in con_video and i not in done:
+            arm.append(f'{c} ({i})')
+    reg = tt_reg()
+    if arm:
+        L.append('Armados sin publicar: ' + ', '.join(sorted(arm, key=lambda s: num(s.split('(')[-1]))))
+    L.append('No publicar nunca: ' + ', '.join(map(str, reg.get('no_publicar', []))))
+    L += ['', '## TikTok (programados a mano)']
+    ocup = {p['cuando']: p for p in reg['programados']}
+    vacios = []
+    for d in range(8):
+        dia = t + dt.timedelta(days=d)
+        fila = []
+        for h in TT_HORAS:
+            k = f'{dia:%d/%m} {h}'
+            if dt.datetime.strptime(f'{dia:%Y-%m-%d} {h}', '%Y-%m-%d %H:%M').replace(tzinfo=AR) < t:
+                continue
+            if k in ocup:
+                fila.append(f'{h} {ocup[k]["carpeta"]}')
+            else:
+                fila.append(f'{h} **vacío**'); vacios.append(k)
+        if fila:
+            L.append(f'- {dia:%d/%m}: ' + ' | '.join(fila))
+    L.append(f'Huecos en los próximos 8 días: {len(vacios)}')
+    publicos = [k for k, v in done.items() if v.get('youtube_id') and
+                dt.datetime.fromisoformat((v.get('publish_at') or (v.get('date', hoy) + 'T00:00:00Z'))
+                                          .replace('Z', '+00:00')) <= t]
+    ig, ttd = leer('ig_done.json', {}), leer('tt_done.json', {})
+    L += ['', '## Otras colas',
+          f'Instagram: {len([k for k in publicos if k not in ig])} públicos en YouTube sin subir a Instagram',
+          f'TikTok (borradores del workflow): {len([k for k in publicos if k not in ttd and num(k) >= 4])} sin mandar']
+    ped = [p for p in leer('pedidos.json', {}).get('pedidos', []) if not p.get('hecho')]
+    L.append(f'Pedidos de seguidores sin hacer: {len(ped)}' +
+             (' → ' + '; '.join(f'{p["autor"]}: {p["texto"][:50]}' for p in ped[:5]) if ped else ''))
+    r = subprocess.run(['gh', 'run', 'list', '-L', '40', '--json', 'name,conclusion,createdAt,status'],
+                       cwd=REPO, capture_output=True, text=True)
+    if r.returncode == 0:
+        lim = (t - dt.timedelta(days=2)).astimezone(dt.timezone.utc).isoformat()
+        mal = [x for x in json.loads(r.stdout) if x['conclusion'] == 'failure' and x['createdAt'] >= lim[:19]]
+        L += ['', '## Corridas de GitHub (48 h)',
+              'Todo OK' if not mal else 'Fallaron: ' + ', '.join(f'{x["name"]} ({x["createdAt"][5:16]})' for x in mal)]
+    ns = notas()
+    L += ['', '## Notas (canal.py nota)'] + ([f'{i + 1}. {n}' for i, n in enumerate(ns)] or ['ninguna'])
+    texto = '\n'.join(L)
+    if imprimir:
+        print(texto)
+    return texto
+
+
+def cierre():
+    texto = estado(imprimir=False)
+    with open(f'{REPO}/ESTADO.md', 'w', encoding='utf-8') as f:
+        f.write(texto + '\n')
+    push(['ESTADO.md'], 'Estado al cierre del chat')
+    print(texto)
+    print('\ncierre: ESTADO.md actualizado en el repo')
+
+
+# ---------------------------------------------------------------- resumen semanal
+def resumen():
+    pull()
+    p = f'{REPO}/stats/resumen.md'
+    if not os.path.exists(p) or os.path.getmtime(f'{REPO}/stats/semana.json') > os.path.getmtime(p):
+        sh('python3', 'resumen.py')
+    print(open(p, encoding='utf-8').read())
+
+
+# ---------------------------------------------------------------- main
+def opcion(args, nombre):
+    if nombre in args:
+        i = args.index(nombre)
+        v = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return v
+    return None
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    cmd, args = sys.argv[1], sys.argv[2:]
+    forzar = '--forzar' in args
+    args = [a for a in args if a != '--forzar']
+    if cmd == 'validar': sys.exit(0 if validar(args) else 1)
+    elif cmd == 'subir': subir(args, forzar)
+    elif cmd in ('armar', 'publicar'): lanzar(args, cmd)
+    elif cmd == 'esperar': sys.exit(0 if esperar(args[0] if args else None) else 1)
+    elif cmd == 'revisar': revisar([a for a in args if not a.startswith('--')], '--manual' in args, '--tt' in args)
+    elif cmd == 'todo':
+        subir(args, forzar)
+        rid = lanzar(args, 'armar')
+        if esperar(rid): revisar(args)
+    elif cmd == 'nuevo':
+        ped, car = opcion(args, '--pedido'), opcion(args, '--carpeta')
+        nuevo(' '.join(args), ped, car)
+    elif cmd == 'dibujos': dibujos(args)
+    elif cmd == 'repetido': repetido(args)
+    elif cmd == 'id': print(proximo_id())
+    elif cmd == 'estado': estado()
+    elif cmd == 'nota' and args: nota(args)
+    elif cmd == 'cierre': cierre()
+    elif cmd == 'resumen': resumen()
+    elif cmd == 'pedido' and args[:1] == ['hecho'] and len(args) > 1: pedido_hecho(' '.join(args[1:]))
+    elif cmd == 'tt' and args[:1] == ['plan']: tt_plan(args[1:])
+    elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:])
+    elif cmd == 'tt' and args[:1] == ['borrar'] and len(args) == 3: tt_borrar(args[1], args[2])
+    else:
+        sys.exit(__doc__)

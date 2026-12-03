@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: stats
@@ -53,3 +54,14 @@ jobs:
             sleep 15
           done
           [ -n "$ok" ] || { echo "::error::No se pudieron guardar las estadísticas"; exit 1; }
+
+      - name: Mandar el resumen por mail (issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s stats/resumen.md ] || { echo "no hay resumen"; exit 0; }
+          { cat stats/resumen.md; [ -s stats/tiktok.md ] && { echo; echo "---"; echo; cat stats/tiktok.md; }; } > /tmp/cuerpo.md
+          T="Resumen semanal $(TZ=America/Argentina/Buenos_Aires date +%d/%m)"
+          for n in $(gh issue list --state open --search "Resumen semanal in:title" --json number -q '.[].number'); do gh issue close "$n" || true; done
+          gh issue create --title "$T" --body-file /tmp/cuerpo.md || echo "::warning::no pude abrir el issue del resumen"

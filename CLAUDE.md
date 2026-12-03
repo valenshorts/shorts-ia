@@ -1,0 +1,43 @@
+# Boludatos (ex "El Porqué de Todo") — lo único que hay que leer al arrancar
+
+Canal de Shorts de curiosidades con puteadas argentinas (YouTube @elxqdetodoyt, IG/TikTok @elporquedetodo.ok).
+Todo lo mecánico lo hace `canal.py` (está en este repo). **Primer comando de cada chat: `python3 canal.py estado`**
+(cola de YouTube, id libre, día libre, grilla de TikTok, pedidos, corridas en rojo y notas pendientes).
+No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual: el estado y las reglas viven acá.
+
+## Hacer un video (pedido de Valentín o de un seguidor)
+1. `python3 canal.py nuevo "tema" [--pedido Nombre]` → arma carpeta, ids, día, censura y playlist.
+2. Completar todo lo que dice `ESCRIBIR` en `demo/manual/<base>/storyboard.json` y `demo/plugin/<c>/film.js`.
+   Antes de dibujar: `python3 canal.py dibujos <palabra>` (perro, dog, sea, brain…) para reusar dibujos hechos.
+3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
+   o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
+4. `python3 canal.py publicar <c>` (también marca hecho el pedido).
+5. TikTok: `python3 canal.py tt plan <c>` → en tiktokstudio/upload (pestaña nueva) correr la línea `js`
+   (baja el video del repo y llama a `localStorage.__auto`), leer `window.__st`. Si el fetch falla, usar la línea de
+   respaldo. Al final, el `tt marcar …` que imprime (uno solo para todos).
+6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
+
+## Reglas de contenido
+- Arranca con llamado zarpado + dos puntos ("Escuchame, forro:", "Pará de scrollear, sorete:"), variando el llamado.
+- Puteadas casi en cada frase, re picantes y variadas (la concha de la lora, la puta madre, forro de mierda, sorete,
+  cabeza de termo, gil de goma, papafrita, zapallo, mamerto, pelandrún, chanta…). No repetir nabo/tarado/otario.
+- Datos reales y verificados, de todos los temas. Nada de videos random (rechazado). Rioplatense con voseo.
+- Pedidos de seguidores: nombrarlo en el video (al final o "el pelotudo de X me pidió…").
+- 35-55 s. Cierre autoburlón sin silencio (`tail` 0.3). `idea.tiktok`: descripción graciosa, argentina, con remate.
+- Visual: motor animation-studio (dibujo papel), Montserrat, todo se mueve siempre (`qa.txt` vacío), sin texto
+  cortado, subtítulos sin tapar dibujos. Nada de carita en la esquina ni Remotion/Revideo/Manim.
+
+## Prohibido
+- Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
+  publicar videos congelados; arrancar tandas sin que las pida; publicar 135, 136 ni 140 (exclusivo de suscriptores).
+
+## Cómo hablarle
+Rioplatense, directo, con humor. Pasos listos para copiar y pegar. Un solo archivo para mostrar videos.
+
+## Trucos que siguen valiendo
+- `gh workflow run` no anda: canal.py usa la API REST. Un workflow recién pusheado da 404 unos segundos.
+- `publicar` sobre una carpeta con `video.mp4` viejo copia el viejo: si cambió el guion, `armar` primero
+  (y base nueva para que se rehaga la voz).
+- TikTok: pestañas de fondo miden 0 (clics no andan, JS sí); `__auto` necesita 12-15 s después de cargar el video;
+  cancelar: `window.__fin=()=>{}`; borrar programado: `window.__delOld('texto')` en tiktokstudio/content.
+- `ctx.arc` con radios que pueden dar negativo: `Math.max(0, …)`.
