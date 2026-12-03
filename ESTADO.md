@@ -1,4 +1,4 @@
-# Estado automático (03/12 13:34)
+# Estado automático (03/12 14:01)
 
 **Próximo id libre: 151**  ·  próximo día libre en YouTube: 2026-12-04
 
@@ -39,4 +39,4 @@ Todo OK
 7. 03/12 03/12 Pedidos hechos y en TikTok: carpincho (Renata, 07/12 16:00), erizos (Caro, 03/12 10:00), foca (hijo de Vane, 03/12 11:00), pez luna (Francisco Araña, 03/12 12:00), gato (Ian, 03/12 14:30). Ids 142-146 publicados en YouTube. A los que parecen menores (Renata, Ian, hijo de Vane) se los nombra sin insultarlos.
 8. 03/12 03/12 Armados y revisados SIN publicar (falta OK de Valentín): animales_con_sindrome_de (id 147, Galo, tono leve) y tiburon_blanco (id 148, Indominus). Plan: TikTok 04/12 10:00 y 11:00.
 9. 03/12 03/12 Galo (Down, id 147) y tiburón blanco (Indominus, id 148) publicados en YouTube y en TikTok 03/12 17:30 y 23:00. OJO: el carpincho ya salió en TikTok como respuesta a Renata (03/12 00:57, lo subió Valentín) y además sigue programado el 07/12 16:00: preguntar si se borra el programado.
-10. 03/12 03/12 Loro frente azul (id 149, Frost) y Gallina+River (id 150, Agustín arg + loncho624) armados y revisados, SIN publicar: el clasificador frenó 'canal.py publicar'. Falta OK de Valentín: publicar + tt plan (sugerido TikTok 07/12 21:30 y 08/12 13:00, o antes si quiere).
+10. 03/12 03/12 Loro (id 149, Frost) y Gallina+River v2 (id 150, base gallina_river_boca_v2_0312, más dinámico y pro River, cierre 13 a 8 en mano a mano) armados SIN publicar: el clasificador frena 'canal.py publicar'. Falta OK de Valentín + tt plan.
