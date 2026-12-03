@@ -108,7 +108,6 @@
       else room(ctx, t);
       if (!eg && t > ev.ian5 + 0.4) G.rays(ctx, CX, 1000, { n: 18, r0: 280, r1: 1300, color: '#FFD22E', lw: 10, alpha: 0.2, spin: t * 0.4 });
       cat(ctx, eg ? 330 : CX - 60, 1000, 1.0 * pop(t, a, 0.5), t, {});
-      if (eg) { ctx.save(); ctx.translate(eg ? 480 : CX + 90, 900); G.poly(ctx, [[-50, -60], [50, -60], [30, 20], [-30, 20]], { fill: '#3A6AD0', lw: 5, seed: 710 }); G.rrect(ctx, -50, -60, 100, 16, 4, { fill: '#FFD22E', lw: 3, seed: 711 }); ctx.restore(); }
       if (!eg) { C.pill(ctx, t, ev.ian5, 'pedido de ian', CX, 650, '#FFD22E'); BIG(ctx, t, ev.ian5 + 0.4, 'RE BUEN GUSTO', CX, 770, '#fff', 90); }
       else if (t < ev.dignidad) C.pill(ctx, t, ev.egipto, 'antiguo egipto', CX, 650, '#FFD22E');
       if (t > ev.dignidad - 0.1) BIG(ctx, t, ev.dignidad, 'ADIÓS DIGNIDAD', CX, 700, '#FF8A8A', 84);

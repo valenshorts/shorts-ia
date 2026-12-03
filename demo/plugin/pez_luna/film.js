@@ -56,7 +56,7 @@
   C.film([
     function hook(ctx, t, a) {
       sea(ctx, t);
-      mola(ctx, 420, 1020 + Math.sin(t * 1.8) * 14, 0.95 * pop(t, ev.luna - 0.4, 0.5), t, { oh: t > ev.temu });
+      mola(ctx, 420, 1020 + Math.sin(t * 1.8) * 14, (0.75 + 0.2 * pop(t, ev.luna - 0.4, 0.5)) * pop(t, a, 0.4), t, { oh: t > ev.temu });
       if (t > ev.arania - 0.2) spider(ctx, 830, lerp(560, 900, out(t, ev.arania - 0.2, 0.8)), 1.2, t);
       C.pill(ctx, t, ev.francisco, 'pedido de francisco araña', CX, 640, '#FFD22E');
       if (t > ev.temu - 0.1) BIG(ctx, t, ev.temu, 'SPIDER-MAN DE TEMU', CX, 1240, '#FF5A5A', 70);
