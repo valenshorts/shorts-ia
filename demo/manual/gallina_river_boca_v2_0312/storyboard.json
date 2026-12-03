@@ -7,7 +7,7 @@
   "scenes": [
     {
       "key": "hook",
-      "text": "Pará de scrollear, gil de goma: loncho me pidió la gallina y Agustín, fútbol. Hoy, las dos gallinas, la puta madre."
+      "text": "Pará de scrollear, gil de goma: loncho me pidió la gallina y Agustín, fútbol. Las dos gallinas, la puta madre."
     },
     {
       "key": "dino",
@@ -15,19 +15,23 @@
     },
     {
       "key": "huevo",
-      "text": "Y pone huevos sin gallo, pero de ahí no nace ningún pollito. Como tus proyectos, zapallo."
+      "text": "Y pone huevos sin gallo, pero no nace ningún pollito. Como tus proyectos, zapallo."
     },
     {
       "key": "apodo",
-      "text": "¿Y por qué a River le dicen gallina? En la final de la Libertadores del sesenta y seis le ganaba dos a cero a Peñarol y perdió cuatro a dos. Después, los de Banfield le tiraron una gallina a la cancha. La concha de la lora."
+      "text": "¿Por qué a River le dicen gallina? En la final de la Libertadores del sesenta y seis perdió cuatro a dos con Peñarol, y los de Banfield le tiraron una gallina a la cancha. La concha de la lora."
     },
     {
-      "key": "hijo",
-      "text": "Pero la gallina se vengó: con Gallardo eliminó a Boca cinco veces seguidas, con la final de Madrid incluida, tres a uno en el Bernabéu. Eso es paternidad, chanta."
+      "key": "cinco",
+      "text": "Pero la gallina se vengó: con Gallardo eliminó a Boca cinco veces seguidas. Cinco, mamerto, contalas con la mano."
+    },
+    {
+      "key": "madrid",
+      "text": "Y la más pesada: la final de la Libertadores en Madrid. Tres a uno en el Bernabéu, el superclásico más importante de la historia, chanta."
     },
     {
       "key": "cierre",
-      "text": "Ojo, bosteros, los últimos tres mano a mano los ganó Boca, no me escriban. Agustín, loncho, cumplido. Me voy, que me putean los dos lados."
+      "text": "Y en mano a mano, River le gana el historial trece a ocho. Eso es paternidad, bosteros. Agustín, loncho, cumplido. Me voy, que me putean."
     }
   ],
   "keywords": [
@@ -50,8 +54,8 @@
     "river",
     "libertadores",
     "sesenta",
-    "peñarol",
     "cuatro",
+    "peñarol",
     "banfield",
     "cancha",
     "lora",
@@ -59,13 +63,20 @@
     "gallardo",
     "boca",
     "cinco",
+    "mamerto",
+    "mano",
+    "pesada",
     "madrid",
-    "bernabéu",
-    "paternidad",
-    "chanta",
-    "bosteros",
     "tres",
-    "escriban",
+    "bernabéu",
+    "superclásico",
+    "historia",
+    "chanta",
+    "historial",
+    "trece",
+    "ocho",
+    "paternidad",
+    "bosteros",
     "putean"
   ],
   "caption_replace": [
@@ -250,16 +261,22 @@
       "palabra": "cinco"
     },
     {
-      "tipo": "campana",
+      "tipo": "boom_grande",
       "escena": 5,
       "gain": 0.5,
-      "palabra": "putean"
+      "palabra": "tres"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "paternidad"
     }
   ],
   "idea": {
     "title": "Por qué a River le dicen gallina y la paternidad sobre Boca (pedido de Agustín y loncho624)",
     "yt_title": "Por qué a River le dicen gallina 🐔⚽",
-    "narration": "La gallina desciende de los dinosaurios y sus proteínas se parecen a las de un tiranosaurio, pone huevos sin gallo aunque no nacen pollitos, a River le dicen gallina porque en la final de la Libertadores de 1966 perdió 4 a 2 con Peñarol después de ir ganando 2 a 0 y en el partido siguiente los hinchas de Banfield le tiraron una gallina, y con Gallardo eliminó a Boca cinco veces seguidas entre 2014 y 2019, aunque Boca ganó los últimos tres mano a mano.",
+    "narration": "La gallina desciende de los dinosaurios y sus proteínas se parecen a las de un tiranosaurio, pone huevos sin gallo aunque no nacen pollitos, a River le dicen gallina porque perdió 4 a 2 con Peñarol la final de la Libertadores de 1966 y los hinchas de Banfield le tiraron una gallina, con Gallardo eliminó a Boca cinco veces seguidas, le ganó 3 a 1 la final de Madrid y en series mano a mano le gana el historial 13 a 8.",
     "scenes": [
       {
         "image": "cartoon chicken soccer"
@@ -275,12 +292,12 @@
     "playlist": "Curiosidades",
     "highlight": [
       "cinco",
-      "paternidad"
+      "trece"
     ],
     "question": "¿Sos gallina o bostero? 🐔⚽",
-    "tiktok": "Agustín pidió fútbol y loncho pidió la gallina, así que hice las dos gallinas 🐔⚽ Se comen nuggets de T-rex y le tienen la paternidad a Boca. Bosteros, los veo en los comentarios. #river #boca #boludatos",
+    "tiktok": "Agustín pidió fútbol y loncho pidió la gallina, así que hice las dos gallinas 🐔⚽ Comen nuggets de T-rex y tienen de hijo a Boca: 13 a 8 en mano a mano. Bosteros, los leo abajo llorando. #river #boca #boludatos",
     "desde": "2026-12-04",
-    "nota": "Formato puteador, motor del plugin. Pedidos de Agustín arg (fulbo) y loncho624 (gallina + aguante River) en un solo video. Se los nombra sin insultarlos."
+    "nota": "v2 (03/12): más dinámico y más pro River a pedido de Valentín. Pedidos de Agustín arg y loncho624, nombrados sin insultarlos."
   },
   "pedido": "Agustín y loncho624"
 }
