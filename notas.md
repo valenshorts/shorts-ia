@@ -4,3 +4,4 @@
 - 02/12 Pedidos ya hechos: cachalote (Subaru), perros (Uma), kiwi (Almendra), calamar (Jesko). Saludo hecho: Jaderr.
 - 02/12 Id 138 reservado para "vidas" (claude/pendiente/VIDAS_137.md en el proyecto), sin subir.
 - 02/12 La marca de agua de arriba de los videos (canal.js) todavía dice "EL PORQUÉ DE TODO": preguntarle si la cambiamos a Boludatos.
+- 02/12 Valentín NO quiere respuestas automáticas a seguidores (config responder_pedidos queda en false). No volver a ofrecerlo.
