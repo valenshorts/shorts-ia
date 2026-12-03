@@ -51,6 +51,13 @@
       "anotado": "2026-12-01"
     },
     {
+      "cuando": "02/12 22:30",
+      "carpeta": "calamar",
+      "id": "141",
+      "titulo": "El calamar (pedido de Jesko)",
+      "anotado": "2026-12-02"
+    },
+    {
       "cuando": "03/12 13:00",
       "carpeta": "cerebro",
       "id": "081",
@@ -140,6 +147,13 @@
       "id": "128",
       "titulo": "La miel (versión puteada)",
       "anotado": "2026-12-01"
+    },
+    {
+      "cuando": "06/12 16:00",
+      "carpeta": "bostezo",
+      "id": "139",
+      "titulo": "Por qué se contagia el bostezo",
+      "anotado": "2026-12-02"
     },
     {
       "cuando": "06/12 19:00",
