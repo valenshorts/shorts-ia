@@ -81,7 +81,7 @@
       capy(ctx, 400, 1000, 1.0, t, { walk: true });
       C.count(ctx, t, ev.sesenta - 0.2, 60, 760, 680, { suf: ' KG', size: 96 });
       // ratita chiquita al lado
-      if (t > ev.rata - 0.2) { const s = pop(t, ev.rata - 0.2, 0.4) * 0.22; capy(ctx, 860, 1100, s, t, { walk: true }); G.line(ctx, [[810, 1110], [760, 1130 + Math.sin(t * 6) * 10]], { color: '#C88A8A', lw: 5, seed: 760 }); C.pill(ctx, t, ev.rata, 'una rata...', 860, 960, '#FFB0B0'); }
+      if (t > ev.rata - 0.2) { const s = pop(t, ev.rata - 0.2, 0.4) * 0.22; capy(ctx, 860, 1100, s, t, { walk: true }); G.line(ctx, [[810, 1110], [760, 1130 + Math.sin(t * 6) * 10]], { color: '#C88A8A', lw: 5, seed: 760 }); C.pill(ctx, t, ev.rata, 'una rata...', 860, 1200, '#FFB0B0'); }
       if (t > ev.perro - 0.2 && t < ev.social) BIG(ctx, t, ev.perro, 'TAMAÑO PERRO', CX, 820, '#FFD22E', 80);
       if (t > ev.social - 0.2) { const s = pop(t, ev.social - 0.2, 0.4); for (let i = 0; i < 3; i++) { const bx = 250 + i * 150, by = 760 + Math.sin(t * 3 + i) * 12; ctx.save(); ctx.translate(bx, by); ctx.scale(s, s); G.heart(ctx, 0, 0, 3, { fill: '#FF5A7A', seed: 770 + i }); ctx.restore(); } C.pill(ctx, t, ev.social, 'más amigos que vos', 760, 860, '#FF8AB0'); }
       return ['Puede pesar', 'más de *60 kilos*'];
@@ -97,8 +97,11 @@
       if (dive > 0) for (let i = 0; i < 10; i++) { const p = (t * 0.6 + i * 0.1) % 1; ctx.save(); ctx.globalAlpha = 0.7 * (1 - p); ctx.strokeStyle = '#DDF4FF'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(560 + Math.sin(t * 3 + i) * 20, 1150 - p * 230, Math.max(0, 6 + (i % 3) * 4), 0, 7); ctx.stroke(); ctx.restore(); }
       // pata con membranas
       if (t > ev.membranas - 0.2 && t < ev.cinco) { const s = pop(t, ev.membranas - 0.2, 0.4); ctx.save(); ctx.translate(800, 720); ctx.scale(s, s); ctx.rotate(Math.sin(t * 3) * 0.1);
-        G.poly(ctx, [[-70, 40], [-60, -50], [-20, 10], [0, -70], [20, 10], [60, -50], [70, 40]], { fill: '#E8A0A0', lw: 6, seed: 790 });
-        for (const fx of [-60, 0, 60]) G.ellipse(ctx, fx, fx === 0 ? -70 : -50, 14, 14, { fill: FURD, lw: 4, seed: 791 + fx }); ctx.restore(); C.pill(ctx, t, ev.membranas, 'patas de pato', 800, 840, '#FFB0B0'); }
+        const tips = [[-80, 90], [0, 110], [80, 90]];
+        G.poly(ctx, [[-30, -10], ...tips.map(([x, y]) => [x * 0.85, y * 0.8]), [30, -10]], { fill: '#F4A8B0', lw: 5, seed: 790 });
+        for (const [i, [x, y]] of tips.entries()) G.limb(ctx, [[0, -20], [x * 0.5, y * 0.4], [x, y]], { color: FURD, lw: 22, ink: INK, outline: 3, seed: 791 + i });
+        G.ellipse(ctx, 0, -40, 60, 50, { fill: FUR, lw: 6, seed: 795 });
+        ctx.restore(); C.pill(ctx, t, ev.membranas, 'patas de pato', 800, 840, '#FFB0B0'); }
       if (t > ev.cinco - 0.2) { C.count(ctx, t, ev.cinco - 0.2, 5, 780, 700, { suf: ' MIN', size: 96 });
         const p = clamp((t - ev.cinco) / 3, 0, 1); ctx.save(); ctx.translate(780, 830); G.ellipse(ctx, 0, 0, 60, 60, { fill: '#fff', lw: 6, seed: 795 }); G.line(ctx, [[0, 0], [Math.sin(p * 6.28 * 3) * 45, -Math.cos(p * 6.28 * 3) * 45]], { color: '#E04040', lw: 6, seed: 796 }); ctx.restore(); }
       BIG(ctx, t, ev.sopa, 'Y VOS CON LA SOPA', CX, 1290, '#FFD22E', 70);
@@ -110,7 +113,7 @@
       capy(ctx, 380, 1000, 0.95, t, { chew: t > ev.caca });
       if (t < ev.caca) C.pill(ctx, t, ev.maniana, 'a la mañana...', CX, 680, '#FFD22E');
       for (let i = 0; i < 3; i++) poop(ctx, 680 + i * 110, 1120 + Math.sin(t * 4 + i) * 6, pop(t, ev.caca - 0.2 + i * 0.15, 0.35) * 1.3, i);
-      if (t < ev.cuatro - 0.2) BIG(ctx, t, ev.caca, 'SE COME SU CACA', CX, 720, '#fff', 84);
+      if (t < ev.cuatro - 0.2) BIG(ctx, t, ev.caca, 'ÑAM ÑAM', CX, 720, '#fff', 96);
       if (t > ev.pasto - 0.2 && t < ev.cuatro - 0.2) C.pill(ctx, t, ev.pasto, 'para digerir el pasto', CX, 840, '#7FE08A');
       if (t > ev.cuatro - 0.2) { const s = pop(t, ev.cuatro - 0.2, 0.4); ctx.save(); ctx.translate(780, 760); ctx.scale(s, s);
         G.rrect(ctx, -150, -60, 300, 120, 20, { fill: '#1A1A2A', lw: 6, seed: 800 }); C.text(ctx, '04:00', 0, 24, { size: 72, color: '#FF4A4A', shadow: false }); ctx.restore();
