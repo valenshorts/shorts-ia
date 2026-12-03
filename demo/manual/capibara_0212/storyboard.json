@@ -1,0 +1,267 @@
+{
+  "id": "142",
+  "title": "Capibara (pedido de Renata)",
+  "nota": "Creado con canal.py nuevo el 02/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: el capibara, que acá le decimos carpincho, es el roedor más grande del mundo, la puta madre."
+    },
+    {
+      "key": "dato1",
+      "text": "Puede pesar más de sesenta kilos. Es una rata del tamaño de un perro grande, y encima tiene más vida social que vos, cabeza de termo."
+    },
+    {
+      "key": "dato2",
+      "text": "Tiene membranas entre los dedos y aguanta hasta cinco minutos abajo del agua. Vos te ahogás con la sopa, papafrita."
+    },
+    {
+      "key": "dato3",
+      "text": "A la mañana se come su propia caca para digerir mejor el pasto. Y aun así come más sano que vos a las cuatro de la mañana, gil de goma."
+    },
+    {
+      "key": "dato4",
+      "text": "Y es tan tranqui que los pájaros y hasta los monos se le suben arriba, y ni se mosquea. Vos te calentás si te tocan bocina, pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió Renata, que tiene re buen gusto. No como yo, que me paso la noche hablando de carpinchos con un sorete como vos."
+    }
+  ],
+  "keywords": [
+    "renata",
+    "capibara",
+    "carpincho",
+    "roedor",
+    "grande",
+    "mundo",
+    "sesenta",
+    "kilos",
+    "rata",
+    "perro",
+    "social",
+    "termo",
+    "membranas",
+    "cinco",
+    "minutos",
+    "agua",
+    "sopa",
+    "papafrita",
+    "mañana",
+    "caca",
+    "pasto",
+    "sano",
+    "cuatro",
+    "pájaros",
+    "monos",
+    "tranqui",
+    "bocina",
+    "gusto",
+    "noche",
+    "sorete"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "carpincho"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "sesenta"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "agua"
+    },
+    {
+      "tipo": "boom",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "caca"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "monos"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "gusto"
+    }
+  ],
+  "idea": {
+    "title": "El carpincho, el roedor más grande del mundo (pedido de Renata)",
+    "yt_title": "El carpincho se come su propia caca 💩🦫",
+    "narration": "El capibara o carpincho es el roedor más grande del mundo: puede pesar más de sesenta kilos, tiene membranas entre los dedos, aguanta hasta cinco minutos bajo el agua, se come su propia caca para digerir mejor el pasto y es tan tranquilo que los pájaros y los monos se le suben arriba.",
+    "scenes": [
+      {
+        "image": "cartoon capybara"
+      }
+    ],
+    "tags": [
+      "animales",
+      "capibara",
+      "carpincho",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "carpincho",
+      "roedor"
+    ],
+    "question": "¿Sabías que el carpincho es el roedor más grande del mundo? 🦫",
+    "tiktok": "Renata pidió carpincho y le dimos carpincho 🦫 Más de 60 kilos de pura paz interior, cosa que vos no vas a tener nunca. ¿Vos te dejarías subir un mono arriba sin chistar? #carpincho #capibara #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/capibara). Pedido de Renata (se la nombra con cariño, sin insultarla)."
+  },
+  "pedido": "Renata"
+}
