@@ -7,3 +7,4 @@
 - 02/12 Valentín NO quiere respuestas automáticas a seguidores (config responder_pedidos queda en false). No volver a ofrecerlo.
 - 02/12 02/12 Carpincho (id 142, base capibara_0212, pedido de Renata) armado y revisado, SIN publicar: el clasificador frenó 'canal.py publicar'. Falta: publicar capibara + tt plan (hueco 07/12 16:00).
 - 03/12 03/12 Pedidos hechos y en TikTok: carpincho (Renata, 07/12 16:00), erizos (Caro, 03/12 10:00), foca (hijo de Vane, 03/12 11:00), pez luna (Francisco Araña, 03/12 12:00), gato (Ian, 03/12 14:30). Ids 142-146 publicados en YouTube. A los que parecen menores (Renata, Ian, hijo de Vane) se los nombra sin insultarlos.
+- 03/12 03/12 Armados y revisados SIN publicar (falta OK de Valentín): animales_con_sindrome_de (id 147, Galo, tono leve) y tiburon_blanco (id 148, Indominus). Plan: TikTok 04/12 10:00 y 11:00.
