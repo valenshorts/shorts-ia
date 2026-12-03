@@ -754,6 +754,32 @@
     "nota": "Formato puteador, motor del plugin (demo/plugin/pez_luna). Pedido de Francisco Araña (chiste Spider-Man de Temu, sin dibujar al personaje)."
   },
   {
+    "id": "147",
+    "title": "¿Los animales pueden tener síndrome de Down? (pedido de Galo)",
+    "yt_title": "¿Un animal puede tener síndrome de Down? 🧬",
+    "narration": "El síndrome de Down es una copia de más del cromosoma 21 humano, así que los animales no pueden tenerlo exactamente; una chimpancé en Japón, Kanako, nació con trisomía del cromosoma 22, el equivalente; el tigre Kenny no tenía Down sino malformaciones por endogamia, y los perros y gatos con Down de internet suelen tener otras condiciones.",
+    "scenes": [
+      {
+        "image": "cartoon chromosome"
+      }
+    ],
+    "tags": [
+      "animales",
+      "genética",
+      "curiosidades",
+      "mitos"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "cromosoma",
+      "mentira"
+    ],
+    "question": "¿Te habías comido lo del tigre Kenny? 🐯",
+    "tiktok": "Galo preguntó si los animales pueden tener Down y la respuesta te rompe la cabeza 🧬 Spoiler: el tigre Kenny era fake y vos lo compartiste igual. ¿O me vas a decir que no? #animales #boludatos #datoscuriosos",
+    "desde": "2026-12-04",
+    "nota": "Tono leve a pedido de Valentín (TikTok). Mito desmentido; puteadas solo al espectador, nunca sobre personas con Down. Pedido de Galo."
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
