@@ -704,6 +704,31 @@
     "nota": "Formato puteador, motor del plugin (demo/plugin/erizos). Pedido de Caro; arranque pedido por Valentín."
   },
   {
+    "id": "144",
+    "title": "La foca duerme mientras se hunde (pedido del hijo de Vane)",
+    "yt_title": "La foca se duerme una siesta mientras se hunde 🦭",
+    "narration": "El lobo marino de Mar del Plata no es una foca: la foca no tiene orejas y en tierra se arrastra con la panza. Con los bigotes siente el rastro de un pez, el elefante marino baja a más de dos kilómetros y aguanta casi dos horas sin respirar, y duerme mientras se hunde en espiral.",
+    "scenes": [
+      {
+        "image": "cartoon seal"
+      }
+    ],
+    "tags": [
+      "animales",
+      "foca",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "foca",
+      "lobo"
+    ],
+    "question": "¿Sabías que el lobo marino no es una foca? 🦭",
+    "tiktok": "El hijo de Vane pidió foca y acá está, campeón 🦭 Se duerme mientras se hunde a 2 km y vos no podés dormir sin el ventilador. ¿Sabías que el de Mar del Plata ni siquiera es foca? #foca #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/foca). Pedido de Vane para su hijo; al nene se lo saluda sin insultos."
+  },
+  {
     "id": "001",
     "title": "¿Por qué las ventanas de los aviones son redondas?",
     "narration": "Las ventanas de los aviones son redondas, y la razón da miedo. En 1954, dos aviones Comet, los primeros jets de pasajeros del mundo, se partieron en pleno vuelo. Los ingenieros metieron un avión entero en un tanque de agua y lo inflaron y desinflaron miles de veces, hasta que se rajó. La grieta había empezado en una esquina. Una forma cuadrada junta toda la fuerza en las puntas. Un círculo la reparte. Por eso hoy ninguna ventana de avión tiene esquinas.",
