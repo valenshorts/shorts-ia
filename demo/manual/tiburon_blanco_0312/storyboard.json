@@ -1,0 +1,269 @@
+{
+  "id": "148",
+  "title": "Tiburon blanco (pedido de Indominus)",
+  "nota": "Creado con canal.py nuevo el 03/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Pará de scrollear, sorete: Indominus, que tiene nombre de gladiador romano, me pidió el tiburón blanco. Ave, César, la concha de la lora."
+    },
+    {
+      "key": "nadar",
+      "text": "El tiburón blanco no puede dejar de nadar: si se queda quieto, no le pasa agua por las branquias y se ahoga. Vos te pasás el día en el sillón y respirás igual, atorrante."
+    },
+    {
+      "key": "sensores",
+      "text": "Tiene sensores en el hocico que detectan la electricidad del corazón de un pez escondido en la arena. Vos no detectás que te dejaron de seguir, papafrita."
+    },
+    {
+      "key": "dientes",
+      "text": "Tiene unos trescientos dientes en filas y los va cambiando toda la vida, así que en total gasta miles. Y vos no vas al dentista hace tres años, chanta."
+    },
+    {
+      "key": "orcas",
+      "text": "Pero tiene un enemigo: las orcas. En Sudáfrica lo cazan y le sacan el hígado como si fuera un kiosco. El rey del mar, cagado a palos, pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Y puede vivir más de setenta años. Indominus, bien ahí con el pedido. Yo en el Coliseo duro lo que un pancho en la boca de este bicho."
+    }
+  ],
+  "keywords": [
+    "indominus",
+    "gladiador",
+    "romano",
+    "tiburón",
+    "blanco",
+    "césar",
+    "nadar",
+    "quieto",
+    "branquias",
+    "ahoga",
+    "sillón",
+    "atorrante",
+    "sensores",
+    "hocico",
+    "electricidad",
+    "corazón",
+    "arena",
+    "seguir",
+    "papafrita",
+    "trescientos",
+    "dientes",
+    "miles",
+    "dentista",
+    "chanta",
+    "orcas",
+    "sudáfrica",
+    "hígado",
+    "kiosco",
+    "palos",
+    "pelandrún",
+    "setenta",
+    "coliseo",
+    "pancho"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "tiburón"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "nadar"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "electricidad"
+    },
+    {
+      "tipo": "boom",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "trescientos"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "orcas"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "coliseo"
+    }
+  ],
+  "idea": {
+    "title": "El tiburón blanco no puede dejar de nadar (pedido de Indominus)",
+    "yt_title": "Las orcas le comen el hígado al tiburón blanco 🦈",
+    "narration": "El tiburón blanco no puede dejar de nadar porque si se queda quieto no le pasa agua por las branquias, detecta la electricidad del corazón de los peces con sensores en el hocico, tiene unos trescientos dientes que cambia toda la vida, las orcas lo cazan para comerle el hígado y puede vivir más de setenta años.",
+    "scenes": [
+      {
+        "image": "cartoon great white shark"
+      }
+    ],
+    "tags": [
+      "animales",
+      "tiburón blanco",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "orcas",
+      "dientes"
+    ],
+    "question": "¿Sabías que las orcas cazan tiburones blancos? 🦈",
+    "tiktok": "Indominus, nombre de gladiador romano, pidió el tiburón blanco 🦈⚔️ El rey del mar y las orcas lo cagan a palos igual. ¿Vos durarías algo en el Coliseo o sos como yo? #tiburonblanco #boludatos #datoscuriosos",
+    "desde": "2026-12-04",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/tiburon_blanco). Pedido de Indominus (chiste gladiador romano)."
+  },
+  "pedido": "Indominus"
+}

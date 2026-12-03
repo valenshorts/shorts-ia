@@ -1,0 +1,266 @@
+{
+  "id": "147",
+  "title": "Animales con sindrome de down (pedido de Galo)",
+  "nota": "Creado con canal.py nuevo el 03/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: Galo me preguntó qué pasa si un animal tiene síndrome de Down. Y la respuesta te va a romper la cabeza, salame."
+    },
+    {
+      "key": "cromosoma",
+      "text": "El síndrome de Down es tener una copia de más del cromosoma veintiuno humano. Y los animales no tienen nuestros cromosomas, así que Down, Down, no pueden tener, papafrita."
+    },
+    {
+      "key": "kanako",
+      "text": "Pero hay casos parecidos: en Japón, una chimpancé llamada Kanako nació con una copia de más del cromosoma veintidós, que en ellos es el equivalente al nuestro."
+    },
+    {
+      "key": "kenny",
+      "text": "¿Y el tigre blanco Kenny, el viral? Mentira: no tenía Down. Tenía la cara así por cruzar tigres parientes para sacarlos blancos. Te comiste el verso, cabeza de termo."
+    },
+    {
+      "key": "internet",
+      "text": "Y los perros y gatos con Down de internet casi siempre tienen otra cosa, como problemas de tiroides. Antes de compartir, chequeá, gil de goma."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió Galo. Ya sabés más que yo hace una hora, que me creía lo de los perros con Down. Soy un mamerto."
+    }
+  ],
+  "keywords": [
+    "galo",
+    "síndrome",
+    "down",
+    "cabeza",
+    "salame",
+    "cromosoma",
+    "veintiuno",
+    "copia",
+    "papafrita",
+    "japón",
+    "chimpancé",
+    "kanako",
+    "veintidós",
+    "tigre",
+    "blanco",
+    "kenny",
+    "viral",
+    "mentira",
+    "parientes",
+    "verso",
+    "termo",
+    "perros",
+    "gatos",
+    "internet",
+    "tiroides",
+    "compartir",
+    "chequeá",
+    "goma",
+    "mamerto"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "down"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "cromosoma"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "kanako"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "mentira"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "chequeá"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "mamerto"
+    }
+  ],
+  "idea": {
+    "title": "¿Los animales pueden tener síndrome de Down? (pedido de Galo)",
+    "yt_title": "¿Un animal puede tener síndrome de Down? 🧬",
+    "narration": "El síndrome de Down es una copia de más del cromosoma 21 humano, así que los animales no pueden tenerlo exactamente; una chimpancé en Japón, Kanako, nació con trisomía del cromosoma 22, el equivalente; el tigre Kenny no tenía Down sino malformaciones por endogamia, y los perros y gatos con Down de internet suelen tener otras condiciones.",
+    "scenes": [
+      {
+        "image": "cartoon chromosome"
+      }
+    ],
+    "tags": [
+      "animales",
+      "genética",
+      "curiosidades",
+      "mitos"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "cromosoma",
+      "mentira"
+    ],
+    "question": "¿Te habías comido lo del tigre Kenny? 🐯",
+    "tiktok": "Galo preguntó si los animales pueden tener Down y la respuesta te rompe la cabeza 🧬 Spoiler: el tigre Kenny era fake y vos lo compartiste igual. ¿O me vas a decir que no? #animales #boludatos #datoscuriosos",
+    "desde": "2026-12-04",
+    "nota": "Tono leve a pedido de Valentín (TikTok). Mito desmentido; puteadas solo al espectador, nunca sobre personas con Down. Pedido de Galo."
+  },
+  "pedido": "Galo"
+}
