@@ -1,13 +1,13 @@
-# Estado automático (03/12 00:38)
+# Estado automático (03/12 01:37)
 
-**Próximo id libre: 147**  ·  próximo día libre en YouTube: 2026-12-04
+**Próximo id libre: 149**  ·  próximo día libre en YouTube: 2026-12-04
 
 ## YouTube
 Programados: 03/12: 09:30 126, 12:00 127, 14:30 044, 18:00 058, 21:30 061; 04/12: 09:30 128, 12:00 129, 14:30 142
-En cola sin subir: 37 (03/12: 143, 144, 145; 05/12: 130, 131; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
+En cola sin subir: 38 (03/12: 143, 144, 145; 04/12: 147; 05/12: 130, 131; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042
-Hay material hasta el 12/12 (9 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146)
+Hay material hasta el 13/12 (10 días)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
@@ -37,3 +37,5 @@ Fallaron: Short diario (12-02T03:28)
 5. 02/12 Valentín NO quiere respuestas automáticas a seguidores (config responder_pedidos queda en false). No volver a ofrecerlo.
 6. 02/12 02/12 Carpincho (id 142, base capibara_0212, pedido de Renata) armado y revisado, SIN publicar: el clasificador frenó 'canal.py publicar'. Falta: publicar capibara + tt plan (hueco 07/12 16:00).
 7. 03/12 03/12 Pedidos hechos y en TikTok: carpincho (Renata, 07/12 16:00), erizos (Caro, 03/12 10:00), foca (hijo de Vane, 03/12 11:00), pez luna (Francisco Araña, 03/12 12:00), gato (Ian, 03/12 14:30). Ids 142-146 publicados en YouTube. A los que parecen menores (Renata, Ian, hijo de Vane) se los nombra sin insultarlos.
+8. 03/12 03/12 Armados y revisados SIN publicar (falta OK de Valentín): animales_con_sindrome_de (id 147, Galo, tono leve) y tiburon_blanco (id 148, Indominus). Plan: TikTok 04/12 10:00 y 11:00.
+9. 03/12 03/12 Galo (Down, id 147) y tiburón blanco (Indominus, id 148) publicados en YouTube y en TikTok 03/12 17:30 y 23:00. OJO: el carpincho ya salió en TikTok como respuesta a Renata (03/12 00:57, lo subió Valentín) y además sigue programado el 07/12 16:00: preguntar si se borra el programado.
