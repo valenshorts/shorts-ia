@@ -622,8 +622,7 @@
     "youtube_id": "ypr5D0WxxHw",
     "date": "2026-12-02",
     "style": "manual",
-    "publish_at": "2026-12-03T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-03T00:30:00Z"
   },
   "126": {
     "title": "En Venus un día dura más que un año",
@@ -687,6 +686,14 @@
     "date": "2026-12-04",
     "style": "manual",
     "publish_at": "2026-12-04T17:30:00Z",
+    "comment_pending": true
+  },
+  "143": {
+    "title": "El erizo tiene 7.000 púas (pedido de Caro)",
+    "youtube_id": "AURBnE-Ekns",
+    "date": "2026-12-04",
+    "style": "manual",
+    "publish_at": "2026-12-04T21:00:00Z",
     "comment_pending": true
   }
 }
