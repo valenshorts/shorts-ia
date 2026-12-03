@@ -6,3 +6,4 @@
 - 02/12 La marca de agua de arriba de los videos (canal.js) todavía dice "EL PORQUÉ DE TODO": preguntarle si la cambiamos a Boludatos.
 - 02/12 Valentín NO quiere respuestas automáticas a seguidores (config responder_pedidos queda en false). No volver a ofrecerlo.
 - 02/12 02/12 Carpincho (id 142, base capibara_0212, pedido de Renata) armado y revisado, SIN publicar: el clasificador frenó 'canal.py publicar'. Falta: publicar capibara + tt plan (hueco 07/12 16:00).
+- 03/12 03/12 Pedidos hechos y en TikTok: carpincho (Renata, 07/12 16:00), erizos (Caro, 03/12 10:00), foca (hijo de Vane, 03/12 11:00), pez luna (Francisco Araña, 03/12 12:00), gato (Ian, 03/12 14:30). Ids 142-146 publicados en YouTube. A los que parecen menores (Renata, Ian, hijo de Vane) se los nombra sin insultarlos.
