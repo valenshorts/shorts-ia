@@ -94,3 +94,46 @@ pend = [p for p in data['pedidos'] if not p['hecho']]
 print(f'pedidos: {len(nuevos)} nuevos, {len(pend)} sin hacer')
 for p in nuevos:
     print(f'  [{p["red"]}] {p["autor"]} (video {p["video"]}): {p["texto"][:100]}')
+
+# ---------------------------------------------------------------- respuestas (config.json: "responder_pedidos": true)
+# Cuando un pedido quedó hecho (canal.py publicar lo marca con "resuelto_con") y su video ya es público,
+# se le contesta el comentario al seguidor. Texto en config.json "respuesta_pedido" ({autor} y {tema}).
+CFG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
+TEXTO = CFG.get('respuesta_pedido') or 'Listo, {autor}: ya salió tu video de {tema}. Andá a verlo, salame 😂'
+PRUEBA = not CFG.get('responder_pedidos')
+
+
+def tema_e_id(c):
+    try:
+        pj = json.loads((ROOT / 'demo/plugin' / c / 'plugin.json').read_text(encoding='utf-8'))
+        sb = json.loads((ROOT / 'demo/manual' / pj['base'] / 'storyboard.json').read_text(encoding='utf-8'))
+        t = re.sub(r'\s*\(pedido de [^)]*\)', '', sb.get('title', c)).strip()
+        return (t[:1].lower() + t[1:]) if t else c, str(pj['id'])
+    except Exception:
+        return c, None
+
+
+for p in data['pedidos']:
+    if not p.get('hecho') or not p.get('resuelto_con') or p.get('respondido'):
+        continue
+    tema, vid_id = tema_e_id(p['resuelto_con'])
+    d = done.get(vid_id or '', {})
+    if not d.get('youtube_id') or (d.get('publish_at') or '9') > ahora:
+        continue                                   # el video todavía no es público
+    msg = TEXTO.format(autor=p['autor'], tema=tema)
+    if PRUEBA:
+        print(f'[responder, PRUEBA] {p["red"]} a {p["autor"]}: {msg}'); continue
+    try:
+        if p['red'] == 'youtube':
+            yt.comments().insert(part='snippet', body={'snippet': {'parentId': p['id'], 'textOriginal': msg}}).execute()
+        elif p['red'] == 'instagram':
+            urllib.request.urlopen(urllib.request.Request(
+                f'https://graph.instagram.com/v23.0/{p["id"]}/replies',
+                data=urllib.parse.urlencode({'message': msg, 'access_token': tok}).encode()), timeout=30)
+        else:
+            continue
+        p['respondido'] = ahora[:16]
+        print(f'[responder] {p["red"]} a {p["autor"]}: {msg}')
+    except Exception as e:
+        print(f'[responder] no pude contestarle a {p["autor"]}: {str(e)[:200]}')
+out_p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

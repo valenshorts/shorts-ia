@@ -153,7 +153,7 @@
           head(ctx, t, hd[0], hd[1], hd[2] === undefined ? s.a + 0.05 : hd[2]);
         }
         captions(ctx, t);
-        G.decor(() => { ctx.save(); font(ctx, 28, 700); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.textAlign = 'center'; ctx.letterSpacing = '3.4px'; ctx.fillText('EL PORQUÉ DE TODO', CX, 124); ctx.restore(); });
+        G.decor(() => { ctx.save(); font(ctx, 28, 700); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.textAlign = 'center'; ctx.letterSpacing = '3.4px'; ctx.fillText('BOLUDATOS', CX, 124); ctx.restore(); });
       },
       post: { paper: 0.35, vignette: 0.4, grain: 0.05 },
       fadeOut: 0,
