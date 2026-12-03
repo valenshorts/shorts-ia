@@ -1,0 +1,266 @@
+{
+  "id": "144",
+  "title": "Foca (pedido de Vane)",
+  "nota": "Creado con canal.py nuevo el 02/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Pará de scrollear, sorete: hoy hablamos de la foca, la concha de la lora."
+    },
+    {
+      "key": "lobo",
+      "text": "Primero: el bicho de Mar del Plata no es una foca, es un lobo marino. La foca no tiene orejitas y en tierra se arrastra con la panza, como vos después del asado, mamerto."
+    },
+    {
+      "key": "bigotes",
+      "text": "Con los bigotes siente el rastro que deja un pez al nadar, aunque esté todo oscuro. Vos no encontrás las llaves con la luz prendida, pelandrún."
+    },
+    {
+      "key": "buceo",
+      "text": "El elefante marino, que es una foca gigante, baja a más de dos kilómetros de profundidad y aguanta casi dos horas sin respirar. Vos subís una escalera y te morís, papafrita."
+    },
+    {
+      "key": "siesta",
+      "text": "Y en esos buceos se echa una siesta mientras se hunde, girando en espiral como una hoja. Vos no podés dormir sin el ventilador, chanta."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió el hijo de Vane. ¡Un saludo, campeón! Y perdón por las puteadas: el maleducado acá soy yo, que soy un gil de goma."
+    }
+  ],
+  "keywords": [
+    "vane",
+    "hijo",
+    "foca",
+    "focas",
+    "lobo",
+    "marino",
+    "mar",
+    "plata",
+    "orejitas",
+    "panza",
+    "asado",
+    "mamerto",
+    "bigotes",
+    "pez",
+    "oscuro",
+    "llaves",
+    "pelandrún",
+    "elefante",
+    "dos",
+    "kilómetros",
+    "horas",
+    "escalera",
+    "papafrita",
+    "siesta",
+    "espiral",
+    "hoja",
+    "ventilador",
+    "chanta",
+    "campeón",
+    "goma"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "foca"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "lobo"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "bigotes"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "kilómetros"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "espiral"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "campeón"
+    }
+  ],
+  "idea": {
+    "title": "La foca duerme mientras se hunde (pedido del hijo de Vane)",
+    "yt_title": "La foca se duerme una siesta mientras se hunde 🦭",
+    "narration": "El lobo marino de Mar del Plata no es una foca: la foca no tiene orejas y en tierra se arrastra con la panza. Con los bigotes siente el rastro de un pez, el elefante marino baja a más de dos kilómetros y aguanta casi dos horas sin respirar, y duerme mientras se hunde en espiral.",
+    "scenes": [
+      {
+        "image": "cartoon seal"
+      }
+    ],
+    "tags": [
+      "animales",
+      "foca",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "foca",
+      "lobo"
+    ],
+    "question": "¿Sabías que el lobo marino no es una foca? 🦭",
+    "tiktok": "El hijo de Vane pidió foca y acá está, campeón 🦭 Se duerme mientras se hunde a 2 km y vos no podés dormir sin el ventilador. ¿Sabías que el de Mar del Plata ni siquiera es foca? #foca #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/foca). Pedido de Vane para su hijo; al nene se lo saluda sin insultos."
+  },
+  "pedido": "Vane"
+}

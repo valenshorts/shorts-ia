@@ -1,0 +1,264 @@
+{
+  "id": "146",
+  "title": "Gato (pedido de Ian)",
+  "nota": "Creado con canal.py nuevo el 02/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Gato, vos, salame: hoy hablamos de gatos porque Ian me lo pidió, y lo que Ian pide se hace, la puta madre."
+    },
+    {
+      "key": "duerme",
+      "text": "Un gato se pasa durmiendo dos tercios de su vida. Como vos en la facultad, pero él por lo menos es lindo, cabeza de termo."
+    },
+    {
+      "key": "miau",
+      "text": "Los gatos adultos casi no se maúllan entre ellos: el miau lo usan con nosotros, para pedirnos comida. Te manipula un bicho de cuatro kilos, papafrita."
+    },
+    {
+      "key": "dulce",
+      "text": "No sienten el sabor dulce, les falta el receptor. Así que no le convidés el alfajor, que no lo valora, mamerto."
+    },
+    {
+      "key": "cae",
+      "text": "Y casi siempre cae parado: se da vuelta en el aire en menos de un segundo. Vos te caés de la cama y quedás ahí tirado, pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió Ian, que tiene re buen gusto. En el antiguo Egipto matar un gato te podía costar la vida. A mí hacer estos videos me cuesta la dignidad."
+    }
+  ],
+  "keywords": [
+    "ian",
+    "gato",
+    "gatos",
+    "salame",
+    "dos",
+    "tercios",
+    "durmiendo",
+    "facultad",
+    "lindo",
+    "termo",
+    "miau",
+    "comida",
+    "manipula",
+    "cuatro",
+    "kilos",
+    "papafrita",
+    "dulce",
+    "receptor",
+    "alfajor",
+    "mamerto",
+    "parado",
+    "aire",
+    "segundo",
+    "cama",
+    "pelandrún",
+    "egipto",
+    "vida",
+    "dignidad"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "gatos"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "tercios"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "manipula"
+    },
+    {
+      "tipo": "boom",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "alfajor"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "aire"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "dignidad"
+    }
+  ],
+  "idea": {
+    "title": "El gato duerme dos tercios de su vida (pedido de Ian)",
+    "yt_title": "Tu gato te maúlla para manipularte 🐈",
+    "narration": "Un gato duerme dos tercios de su vida, los gatos adultos casi no se maúllan entre ellos sino que el miau lo usan con las personas, no sienten el sabor dulce y casi siempre caen parados porque se dan vuelta en el aire en menos de un segundo.",
+    "scenes": [
+      {
+        "image": "cartoon cat"
+      }
+    ],
+    "tags": [
+      "animales",
+      "gato",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "gatos",
+      "miau"
+    ],
+    "question": "¿Sabías que tu gato maúlla solo para vos? 🐈",
+    "tiktok": "Ian pidió gatos y Ian manda 🐈 Tu gato duerme más que vos y encima te maneja con un miau. ¿Quién es la mascota de quién, salame? #gato #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/gato). Pedido de Ian; arranque tipo \"Gato, vos, salame\" pedido por Valentín, sin insultar a Ian."
+  },
+  "pedido": "Ian"
+}

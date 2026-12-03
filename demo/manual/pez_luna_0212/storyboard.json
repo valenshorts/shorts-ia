@@ -1,0 +1,265 @@
+{
+  "id": "145",
+  "title": "Pez luna (pedido de Francisco)",
+  "nota": "Creado con canal.py nuevo el 02/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: Francisco Araña me pidió el pez luna. Araña de apellido. O sea, el Spider-Man de Temu, la concha de la lora."
+    },
+    {
+      "key": "cola",
+      "text": "El pez luna parece una cabeza que se olvidó el cuerpo: no tiene cola, tiene un volante de carne atrás. Como vos, que atrás de esa cara no tenés nada, zapallo."
+    },
+    {
+      "key": "peso",
+      "text": "Es el pez con huesos más pesado del mundo: puede pasar las dos toneladas. Pesa más que un auto, y aun así es menos pesado que vos, papafrita."
+    },
+    {
+      "key": "huevos",
+      "text": "Una hembra puede poner trescientos millones de huevos, más que cualquier otro vertebrado. Y vos no podés mantener viva ni una planta, gil de goma."
+    },
+    {
+      "key": "sol",
+      "text": "Y se tira de costado en la superficie a tomar sol, mientras los pájaros le comen los bichos de encima. Tremendo spa, chanta."
+    },
+    {
+      "key": "cierre",
+      "text": "Francisco, si te pica una araña radioactiva, avisá. Mientras tanto, seguís siendo el Spider-Man de Temu, y yo el boludo que te hace los videos."
+    }
+  ],
+  "keywords": [
+    "francisco",
+    "araña",
+    "pez",
+    "luna",
+    "spider-man",
+    "temu",
+    "cabeza",
+    "cuerpo",
+    "cola",
+    "volante",
+    "zapallo",
+    "pesado",
+    "dos",
+    "toneladas",
+    "auto",
+    "papafrita",
+    "trescientos",
+    "millones",
+    "huevos",
+    "vertebrado",
+    "planta",
+    "goma",
+    "costado",
+    "sol",
+    "pájaros",
+    "spa",
+    "chanta",
+    "radioactiva",
+    "boludo"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "luna"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "cola"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "toneladas"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "millones"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "sol"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "radioactiva"
+    }
+  ],
+  "idea": {
+    "title": "El pez luna pesa más de 2 toneladas (pedido de Francisco)",
+    "yt_title": "El pez luna pone 300 millones de huevos 🐟",
+    "narration": "El pez luna no tiene cola sino un volante de carne, es el pez óseo más pesado del mundo y puede pasar las dos toneladas, una hembra puede poner trescientos millones de huevos y se tira de costado al sol mientras los pájaros le comen los parásitos.",
+    "scenes": [
+      {
+        "image": "cartoon ocean sunfish"
+      }
+    ],
+    "tags": [
+      "animales",
+      "pez luna",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "toneladas",
+      "huevos"
+    ],
+    "question": "¿Sabías que el pez luna pone 300 millones de huevos? 🐟",
+    "tiktok": "Francisco Araña pidió el pez luna y le dimos el pez luna 🐟🕷️ Dos toneladas de pez y ni una gota de cola, como Francisco con los superpoderes. ¿Vos también sos el Spider-Man de Temu? #pezluna #boludatos #datoscuriosos",
+    "desde": "2026-12-03",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/pez_luna). Pedido de Francisco Araña (chiste Spider-Man de Temu, sin dibujar al personaje)."
+  },
+  "pedido": "Francisco"
+}
