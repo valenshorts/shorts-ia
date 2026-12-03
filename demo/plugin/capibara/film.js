@@ -101,7 +101,7 @@
         G.poly(ctx, [[-30, -10], ...tips.map(([x, y]) => [x * 0.85, y * 0.8]), [30, -10]], { fill: '#F4A8B0', lw: 5, seed: 790 });
         for (const [i, [x, y]] of tips.entries()) G.limb(ctx, [[0, -20], [x * 0.5, y * 0.4], [x, y]], { color: FURD, lw: 22, ink: INK, outline: 3, seed: 791 + i });
         G.ellipse(ctx, 0, -40, 60, 50, { fill: FUR, lw: 6, seed: 795 });
-        ctx.restore(); C.pill(ctx, t, ev.membranas, 'patas de pato', 800, 840, '#FFB0B0'); }
+        ctx.restore(); C.pill(ctx, t, ev.membranas, 'patas de pato', 800, 610, '#FFB0B0'); }
       if (t > ev.cinco - 0.2) { C.count(ctx, t, ev.cinco - 0.2, 5, 780, 700, { suf: ' MIN', size: 96 });
         const p = clamp((t - ev.cinco) / 3, 0, 1); ctx.save(); ctx.translate(780, 830); G.ellipse(ctx, 0, 0, 60, 60, { fill: '#fff', lw: 6, seed: 795 }); G.line(ctx, [[0, 0], [Math.sin(p * 6.28 * 3) * 45, -Math.cos(p * 6.28 * 3) * 45]], { color: '#E04040', lw: 6, seed: 796 }); ctx.restore(); }
       BIG(ctx, t, ev.sopa, 'Y VOS CON LA SOPA', CX, 1290, '#FFD22E', 70);
