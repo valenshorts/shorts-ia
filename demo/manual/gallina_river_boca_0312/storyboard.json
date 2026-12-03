@@ -1,0 +1,286 @@
+{
+  "id": "150",
+  "title": "La gallina y River (pedido de Agustín y loncho624)",
+  "nota": "Creado con canal.py nuevo el 03/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Pará de scrollear, gil de goma: loncho me pidió la gallina y Agustín, fútbol. Hoy, las dos gallinas, la puta madre."
+    },
+    {
+      "key": "dino",
+      "text": "La gallina es un dinosaurio con plumas: sus proteínas se parecen a las de un tiranosaurio. Te comés nuggets de T-rex, papafrita."
+    },
+    {
+      "key": "huevo",
+      "text": "Y pone huevos sin gallo, pero de ahí no nace ningún pollito. Como tus proyectos, zapallo."
+    },
+    {
+      "key": "apodo",
+      "text": "¿Y por qué a River le dicen gallina? En la final de la Libertadores del sesenta y seis le ganaba dos a cero a Peñarol y perdió cuatro a dos. Después, los de Banfield le tiraron una gallina a la cancha. La concha de la lora."
+    },
+    {
+      "key": "hijo",
+      "text": "Pero la gallina se vengó: con Gallardo eliminó a Boca cinco veces seguidas, con la final de Madrid incluida, tres a uno en el Bernabéu. Eso es paternidad, chanta."
+    },
+    {
+      "key": "cierre",
+      "text": "Ojo, bosteros, los últimos tres mano a mano los ganó Boca, no me escriban. Agustín, loncho, cumplido. Me voy, que me putean los dos lados."
+    }
+  ],
+  "keywords": [
+    "loncho",
+    "gallina",
+    "agustín",
+    "fútbol",
+    "gallinas",
+    "dinosaurio",
+    "plumas",
+    "proteínas",
+    "tiranosaurio",
+    "nuggets",
+    "papafrita",
+    "huevos",
+    "gallo",
+    "pollito",
+    "proyectos",
+    "zapallo",
+    "river",
+    "libertadores",
+    "sesenta",
+    "peñarol",
+    "cuatro",
+    "banfield",
+    "cancha",
+    "lora",
+    "vengó",
+    "gallardo",
+    "boca",
+    "cinco",
+    "madrid",
+    "bernabéu",
+    "paternidad",
+    "chanta",
+    "bosteros",
+    "tres",
+    "escriban",
+    "putean"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "gallina"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "dinosaurio"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "huevos"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "cuatro"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "cinco"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "putean"
+    }
+  ],
+  "idea": {
+    "title": "Por qué a River le dicen gallina y la paternidad sobre Boca (pedido de Agustín y loncho624)",
+    "yt_title": "Por qué a River le dicen gallina 🐔⚽",
+    "narration": "La gallina desciende de los dinosaurios y sus proteínas se parecen a las de un tiranosaurio, pone huevos sin gallo aunque no nacen pollitos, a River le dicen gallina porque en la final de la Libertadores de 1966 perdió 4 a 2 con Peñarol después de ir ganando 2 a 0 y en el partido siguiente los hinchas de Banfield le tiraron una gallina, y con Gallardo eliminó a Boca cinco veces seguidas entre 2014 y 2019, aunque Boca ganó los últimos tres mano a mano.",
+    "scenes": [
+      {
+        "image": "cartoon chicken soccer"
+      }
+    ],
+    "tags": [
+      "fútbol",
+      "river",
+      "boca",
+      "gallina",
+      "curiosidades"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "cinco",
+      "paternidad"
+    ],
+    "question": "¿Sos gallina o bostero? 🐔⚽",
+    "tiktok": "Agustín pidió fútbol y loncho pidió la gallina, así que hice las dos gallinas 🐔⚽ Se comen nuggets de T-rex y le tienen la paternidad a Boca. Bosteros, los veo en los comentarios. #river #boca #boludatos",
+    "desde": "2026-12-04",
+    "nota": "Formato puteador, motor del plugin. Pedidos de Agustín arg (fulbo) y loncho624 (gallina + aguante River) en un solo video. Se los nombra sin insultarlos."
+  },
+  "pedido": "Agustín y loncho624"
+}
