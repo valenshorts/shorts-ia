@@ -67,12 +67,12 @@
       if (t > ev.silbidos - 0.1) bubble(ctx, t, ev.silbidos, 'FIU FIU', 740, 1060, '#BFF0FF', 54);
       if (t > ev.putea - 0.1) { ctx.save(); ctx.translate(Math.sin(t * 40) * 6, 0); bubble(ctx, t, ev.putea, '#@%&!', 760, 700, '#FF8A8A', 70); ctx.restore(); }
       C.pill(ctx, t, ev.repite, 'repite todo', 330, 640, '#FFD22E');
-      return ['Imita *voces*', 'timbres y silbidos'];
+      return ['Imita voces,', '*timbres y silbidos*'];
     },
     function vive(ctx, t, a) {
       jungle(ctx, t, '#5A3A7A', '#1A0E30'); branch(ctx, 1220, 4);
       parrot(ctx, 220, 1210, 0.9, t, { talk: talkAt(t) * 0.5 });
-      C.pill(ctx, t, ev.gramos, 'unos 400 gramos', 220, 640, '#3EC8E8');
+      C.pill(ctx, t, ev.gramos, 'unos 400 gramos', 240, 1255, '#3EC8E8');
       if (t < ev.ochenta) C.count(ctx, t, ev.sesenta - 0.2, 60, 700, 720, { suf: ' AÑOS', size: 100 });
       else C.count(ctx, t, ev.ochenta - 0.2, 80, 700, 720, { suf: ' AÑOS', size: 110, color: '#FF8A8A' });
       // vos envejeciendo
@@ -86,7 +86,7 @@
         if (k === 'viejo') { G.ellipse(ctx, -20, -50, 22, 10, { fill: '#fff', lw: 0, seed: 346, alpha: 0.8 }); G.line(ctx, [[-30, 30], [0, 22], [30, 30]], { color: '#ddd', lw: 10, seed: 347 }); }
         ctx.restore(); }
       if (t > ev.pelado - 0.1) C.pill(ctx, t, ev.pelado, 'y el loro sigue', 720, 1200, '#FFD22E');
-      return ['Vive *60 años*', 'y puede llegar a 80'];
+      return ['Vive 60 años', 'y puede llegar a *80*'];
     },
     function trafico(ctx, t, a) {
       const nido = t > ev.chaco - 0.2;
@@ -128,7 +128,7 @@
       if (t < ev.bandadas) { const p = out(t, a, 1.2); parrot(ctx, lerp(1100, 700, p), lerp(560, 840, p), 0.4, t, { flap: true, dir: -1 }); }
       C.pill(ctx, t, ev.buenos, 'buenos aires', CX, 640, '#FFD22E');
       if (t > ev.social - 0.1) BIG(ctx, t, ev.social, 'MÁS AMIGOS QUE VOS', CX, 1250, '#fff', 70);
-      return ['Bandadas *libres*', 'en Buenos Aires'];
+      return ['Bandadas libres', 'en *Buenos Aires*'];
     },
     function cierre(ctx, t, a) {
       jungle(ctx, t); branch(ctx, 1150, 5);
