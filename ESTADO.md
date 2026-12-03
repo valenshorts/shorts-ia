@@ -1,4 +1,4 @@
-# Estado automático (02/12 21:39)
+# Estado automático (02/12 21:50)
 
 **Próximo id libre: 142**  ·  próximo día libre en YouTube: 2026-12-03
 
@@ -33,3 +33,4 @@ Fallaron: Short diario (12-02T03:28)
 2. 02/12 Pedidos ya hechos: cachalote (Subaru), perros (Uma), kiwi (Almendra), calamar (Jesko). Saludo hecho: Jaderr.
 3. 02/12 Id 138 reservado para "vidas" (claude/pendiente/VIDAS_137.md en el proyecto), sin subir.
 4. 02/12 La marca de agua de arriba de los videos (canal.js) todavía dice "EL PORQUÉ DE TODO": preguntarle si la cambiamos a Boludatos.
+5. 02/12 Valentín NO quiere respuestas automáticas a seguidores (config responder_pedidos queda en false). No volver a ofrecerlo.
