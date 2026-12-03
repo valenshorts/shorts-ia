@@ -11,6 +11,7 @@ Video nuevo:
   canal.py repetido "tema" …        ¿ya hay un video de esto?
   canal.py id                       próximo id libre
 Tandas:
+  canal.py guion    carpetas…       solo el storyboard: duración y reglas. Correrlo ANTES de dibujar el film.js
   canal.py validar  carpetas…       revisa storyboards y film.js ANTES de gastar una corrida (lo corre subir solo)
   canal.py subir    carpetas…       valida + commit + push de demo/plugin/<c> y demo/manual/<base>
   canal.py armar    carpetas…       lanza plugin.yml accion=armar
@@ -29,14 +30,18 @@ Estado:
 TikTok (registro en tiktok_programados.json del repo):
   canal.py tt plan [carpetas…]      huecos + descripción + línea JS que baja el video del repo y lo programa
                                     (sin file_upload, calidad completa) + la línea de respaldo
+  canal.py tt archivo c [DD/MM HH:MM] [c2 …]   plan B directo: comprime, deja el archivo para file_upload,
+                                    imprime la línea js (__auto) y el tt marcar. Acepta cualquier horario (ej. hoy)
   canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
   canal.py tt borrar DD/MM HH:MM    saca un programado del registro
 """
+import shutil
 import datetime as dt, glob, json, os, re, subprocess, sys, time, unicodedata
 
 REPO = os.environ.get('CANAL_REPO', os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(REPO), 'revision')
 TT = '/mnt/user-data/uploads/tt'
+TT_SUBIR = '/home/claude/tt'           # copia para file_upload (Chrome no sube desde /mnt)
 AR = dt.timezone(dt.timedelta(hours=-3))
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 RAW = 'https://raw.githubusercontent.com/valenshorts/shorts-ia'
@@ -348,7 +353,8 @@ def dibujos(terminos):
 
 
 # ---------------------------------------------------------------- validador
-def validar(carpetas):
+def validar(carpetas, solo_guion=False):
+    """solo_guion=True (canal.py guion): revisa solo el storyboard, para chequear duración y reglas ANTES de dibujar."""
     errores, avisos = [], []
     ids_otros = {}
     for c0 in carpetas_plugin():
@@ -374,7 +380,9 @@ def validar(carpetas):
         otros = [o for o in ids_otros.get(cid, []) if o != c]
         if otros:
             E(f'el id {cid} ya lo usa otra carpeta: {", ".join(otros)}')
-        if not os.path.exists(f'{d}/film.js'):
+        if solo_guion:
+            pass
+        elif not os.path.exists(f'{d}/film.js'):
             E('falta film.js')
         else:
             r = subprocess.run(['node', '--check', f'{d}/film.js'], capture_output=True, text=True)
@@ -403,6 +411,9 @@ def validar(carpetas):
         texto = ' '.join(s['text'] for s in esc)
         tn = norm(texto)
         seg = len(texto.split()) / PALABRAS_SEG
+        if solo_guion:
+            print(f'{c}: dura unos {seg:.0f} s' + ('  → RECORTAR antes de dibujar (regla 35-55 s)' if seg > 55 else
+                  '  → alargar un poco (regla 35-55 s)' if seg < 35 else '  → bien, ya se puede dibujar'))
         if seg > 58:
             E(f'dura unos {seg:.0f} s: pasa el minuto de los Shorts')
         elif seg > 50 or seg < 15:
@@ -617,12 +628,7 @@ def revisar(carpetas, manual=False, tt=False):
         filas.append(fila)
         extra = ''
         if tt:
-            os.makedirs(TT, exist_ok=True)
-            vb = int(3.6 * 8 * 1024 * 1024 / d - 96000)
-            sh('ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-b:v', str(vb),
-               '-maxrate', str(int(vb * 1.2)), '-bufsize', str(vb * 2), '-preset', 'slow', '-c:a', 'aac', '-b:a',
-               '96k', '-movflags', '+faststart', f'{TT}/tt_{c}.mp4')
-            extra = f'  tiktok: {os.path.getsize(f"{TT}/tt_{c}.mp4") // 1024} KB'
+            extra = f'  tiktok: {os.path.getsize(tt_comprimir(c, mp4, d)) // 1024} KB'
         print(f'{c}: {d:.1f} s  control: {"OK" if not qa else "TRAMOS QUIETOS: " + qa[:80]}  '
               f'movimiento: {"OK" if not notas else "MIRAR " + "; ".join(notas)}{extra}')
     if filas:
@@ -761,6 +767,65 @@ def tt_plan(carpetas):
     print('\nCuando estén todos programados: python3 canal.py tt marcar ' + ' '.join(marcar))
     if len(listos) > len(libres):
         print(f'\nSobran {len(listos) - len(libres)}: {", ".join(listos[len(libres):])} (TikTok deja hasta 10 días)')
+
+
+def tt_comprimir(c, mp4=None, d=None):
+    """Versión < 3,7 MB para file_upload. Queda en TT y una copia en /home/claude/tt (de ahí sí deja subir Chrome)."""
+    mp4 = mp4 or f'{REPO}/demo/plugin/{c}/video.mp4'
+    d = d or float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4))
+    os.makedirs(TT, exist_ok=True); os.makedirs(TT_SUBIR, exist_ok=True)
+    vb = int(3.6 * 8 * 1024 * 1024 / d - 96000)
+    sh('ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-b:v', str(vb),
+       '-maxrate', str(int(vb * 1.2)), '-bufsize', str(vb * 2), '-preset', 'slow', '-c:a', 'aac', '-b:a',
+       '96k', '-movflags', '+faststart', f'{TT}/tt_{c}.mp4')
+    shutil.copy(f'{TT}/tt_{c}.mp4', f'{TT_SUBIR}/tt_{c}.mp4')
+    return f'{TT_SUBIR}/tt_{c}.mp4'
+
+
+def tt_archivo(args):
+    """Plan B directo (el fetch del repo falla dentro de TikTok): comprime, deja el archivo listo para file_upload
+    e imprime la línea JS de __auto y el tt marcar. Uso: tt archivo c [DD/MM HH:MM] [c2 [DD/MM HH:MM] …]
+    Sin fecha usa el próximo hueco libre de la grilla. Acepta cualquier horario (ej. hoy 18:15)."""
+    pull()
+    reg = tt_reg()
+    ocupados = {p['cuando'] for p in reg['programados']}
+    pedidos, i = [], 0
+    while i < len(args):
+        c = args[i]; i += 1
+        cuando = None
+        if i + 1 < len(args) and re.fullmatch(r'\d{1,2}/\d{1,2}', args[i]):
+            cuando = tt_cuando(args[i], args[i + 1]); i += 2
+        pedidos.append((c, cuando))
+    libres = [t.strftime('%d/%m %H:%M') for t in tt_slots() if t.strftime('%d/%m %H:%M') not in ocupados]
+    marcar = []
+    print('Pasos por video (UNA pestaña de TikTok a la vez: en pestañas de fondo la revisión de contenido se traba):')
+    print('  1) pestaña nueva en tiktok.com/tiktokstudio/upload  2) find "file-input" → file_upload del archivo')
+    print('  3) correr la línea js  4) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
+    print('  NO tocar "Programar" a mano antes: el cartel que sale ofrece "Publicar ahora" (prohibido).\n')
+    for c, cuando in pedidos:
+        if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
+            print(f'{c}: no está armado'); continue
+        if c in {p['carpeta'] for p in reg['programados']}:
+            print(f'  ojo: {c} ya figura programado en TikTok')
+        if not cuando:
+            if not libres:
+                print(f'{c}: no hay huecos libres en la grilla, pasale fecha y hora'); continue
+            cuando = libres.pop(0)
+        elif cuando in ocupados:
+            print(f'  ojo: {cuando} ya tiene algo anotado')
+        dd, mm_, hh, mi = map(int, re.split(r'[/ :]', cuando))
+        ruta = tt_comprimir(c)
+        desc = tt_desc(c) or 'DESCRIPCIÓN'
+        js = ("await new Promise(s=>setTimeout(s,14000)); const AF=Object.getPrototypeOf(async function(){}).constructor; "
+              f"new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({json.dumps(desc, ensure_ascii=False)},"
+              f"'{dd}','{MESES[mm_ - 1]}','{hh:02d}','{mi:02d}'); 'ok'")
+        print(f'## {cuando}  {c}  ({os.path.getsize(ruta) // 1024} KB)')
+        print(f'   archivo: {ruta}')
+        print(f'   js: {js}')
+        print("   chequeo: JSON.stringify(window.__st)\n")
+        marcar.append(f'{c} {cuando}')
+    if marcar:
+        print('Cuando estén todos programados: python3 canal.py tt marcar ' + ' '.join(marcar))
 
 
 def tt_cuando(fecha, hora):
@@ -961,6 +1026,7 @@ if __name__ == '__main__':
     forzar = '--forzar' in args
     args = [a for a in args if a != '--forzar']
     if cmd == 'validar': sys.exit(0 if validar(args) else 1)
+    elif cmd == 'guion': sys.exit(0 if validar(args, solo_guion=True) else 1)
     elif cmd == 'subir': subir(args, forzar)
     elif cmd in ('armar', 'publicar'): lanzar(args, cmd)
     elif cmd == 'esperar': sys.exit(0 if esperar(args[0] if args else None) else 1)
@@ -982,6 +1048,7 @@ if __name__ == '__main__':
     elif cmd == 'pedido' and args[:1] == ['hecho'] and len(args) > 1: pedido_hecho(' '.join(args[1:]))
     elif cmd == 'tt' and args[:1] == ['plan']: tt_plan(args[1:])
     elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:])
+    elif cmd == 'tt' and args[:1] == ['archivo'] and len(args) > 1: tt_archivo(args[1:])
     elif cmd == 'tt' and args[:1] == ['borrar'] and len(args) == 3: tt_borrar(args[1], args[2])
     else:
         sys.exit(__doc__)

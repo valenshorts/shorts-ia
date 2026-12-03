@@ -7,14 +7,19 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 
 ## Hacer un video (pedido de Valentín o de un seguidor)
 1. `python3 canal.py nuevo "tema" [--pedido Nombre]` → arma carpeta, ids, día, censura y playlist.
-2. Completar todo lo que dice `ESCRIBIR` en `demo/manual/<base>/storyboard.json` y `demo/plugin/<c>/film.js`.
+2. Completar primero el `storyboard.json` (guion, keywords, sfx, idea) y correr `python3 canal.py guion <c>`:
+   si dice RECORTAR, recortar ahí (35-55 s) ANTES de dibujar. Recién después el `film.js`.
    Antes de dibujar: `python3 canal.py dibujos <palabra>` (perro, dog, sea, brain…) para reusar dibujos hechos.
+   En el film.js, solo la línea de abajo del titular admite `*resaltado*` (en la de arriba se ven los asteriscos).
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
 4. `python3 canal.py publicar <c>` (también marca hecho el pedido).
-5. TikTok: `python3 canal.py tt plan <c>` → en tiktokstudio/upload (pestaña nueva) correr la línea `js`
-   (baja el video del repo y llama a `localStorage.__auto`), leer `window.__st`. Si el fetch falla, usar la línea de
-   respaldo. Al final, el `tt marcar …` que imprime (uno solo para todos).
+5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …` (desde 03/12 el fetch del repo falla dentro de TikTok,
+   así que va directo el archivo comprimido). Por video: pestaña nueva en tiktokstudio/upload → `find "file-input"` →
+   `file_upload` del archivo que imprime → correr la línea `js` → esperar ~10-12 min la revisión de TikTok y leer
+   `window.__st` hasta "OK … programado". UNA pestaña a la vez (en las de fondo la revisión se traba) y no tocar
+   "Programar" a mano (el cartel ofrece "Publicar ahora"). Al final, el `tt marcar …` que imprime.
+   `tt plan` queda para ver huecos.
 6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
 
 ## Reglas de contenido
