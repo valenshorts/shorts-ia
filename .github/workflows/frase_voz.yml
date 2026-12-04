@@ -31,7 +31,7 @@ jobs:
           TEXTO: ${{ github.event.inputs.texto }}
           NOMBRE: ${{ github.event.inputs.nombre }}
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python - <<'PY'
           import os, re, shutil, tempfile
           from pathlib import Path
