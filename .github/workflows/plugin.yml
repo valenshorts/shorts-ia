@@ -90,8 +90,8 @@ jobs:
             cp /tmp/Montserrat.ttf "$D/assets/Montserrat.ttf"
             mkdir -p "$D/out"
             ( cd "$D" && node engine/render.js video ) || { echo "::warning::falló $c"; rm -rf "$D/engine" "$D/out"; continue; }
-            ffmpeg -v error -y -i "$D/out/video.mp4" -i "$D/assets/voz.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -profile:v high \
-              -maxrate 8000k -bufsize 16000k -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 -shortest \
+            ffmpeg -v error -y -i "$D/out/video.mp4" -i "$D/assets/voz.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -profile:v high \
+              -maxrate 12000k -bufsize 24000k -pix_fmt yuv420p -r 30 -c:a aac -b:a 256k -ar 48000 -shortest \
               -movflags +faststart "$D/video.mp4"
             ffmpeg -hide_banner -i "$D/video.mp4" -vf "freezedetect=n=0.002:d=0.7,blackdetect=d=0.2" -an -f null - 2>&1 \
               | grep -E "freeze_start|black_start" > "$D/qa.txt" || true

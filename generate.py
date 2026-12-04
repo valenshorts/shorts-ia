@@ -471,7 +471,7 @@ def assemble(visuals, voice, subs, total, out, sfx=None, mascot=None):
               f"[vo][amb][fx]amix=inputs=3:duration=first:normalize=0,apad=pad_dur=2,afade=t=out:st={total - 0.12:.2f}:d=0.12[a]")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", voice, *ain, *extra,
          "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-         "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out])
 
 

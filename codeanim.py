@@ -280,7 +280,7 @@ def render(html, secs, dest, browser):
     pg.set_content(html, wait_until="load")
     pg.evaluate("document.fonts.ready")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg",
-                           "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                           "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
                            "-r", str(FPS), str(tmp)], stdin=subprocess.PIPE)
     try:
         for f in range(int(round(secs * FPS))):
