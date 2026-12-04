@@ -1,0 +1,324 @@
+{
+  "id": "153",
+  "title": "La oficina de pedidos del Profe",
+  "nota": "Video para FIJAR en el perfil de TikTok (promo de suscripciones). Solo TikTok: NO publicar en YouTube (no hay subs allá).",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: ¿sabés cuántos pedidos de videos me llegan por día? Más de mil, la pucha madre."
+    },
+    {
+      "key": "cuenta",
+      "text": "¿Y sabés cuántos videos hago por día? Cuatro. Hacé la cuenta, cabeza de termo: para hacer los pedidos de hoy tardo doscientos cincuenta días."
+    },
+    {
+      "key": "fila",
+      "text": "Así que se terminó el \"hacé uno del ornitorrinco\". Desde hoy los pedidos tienen fila, y la fila tiene precio, papafrita."
+    },
+    {
+      "key": "salame",
+      "text": "Si sos Salame, entrás al aula: chat de grupo, stickers y videos exclusivos."
+    },
+    {
+      "key": "termo",
+      "text": "Si sos Cabeza de Termo, tu pedido se cuela adelante de todos y te nombro en el video."
+    },
+    {
+      "key": "oro",
+      "text": "Y si sos Forro de Oro, tu pedido sale sí o sí, con puteada personalizada de regalo."
+    },
+    {
+      "key": "cierre",
+      "text": "¿Y si no sos sub? Seguí comentando, gil de goma, que capaz algún día te toca. Capaz. El botón está en el perfil. Clase terminada."
+    }
+  ],
+  "keywords": [
+    "pedidos",
+    "mil",
+    "cuatro",
+    "cuenta",
+    "termo",
+    "doscientos",
+    "días",
+    "ornitorrinco",
+    "fila",
+    "precio",
+    "papafrita",
+    "salame",
+    "aula",
+    "chat",
+    "stickers",
+    "exclusivos",
+    "cabeza",
+    "cuela",
+    "nombro",
+    "forro",
+    "oro",
+    "puteada",
+    "regalo",
+    "sub",
+    "gil",
+    "capaz",
+    "botón",
+    "perfil",
+    "clase"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "clics",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "pedidos",
+      "hasta": "mil",
+      "n": 8
+    },
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.55,
+      "palabra": "mil"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "cuatro"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 1,
+      "gain": 0.6,
+      "palabra": "doscientos"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "fila"
+    },
+    {
+      "tipo": "campana",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "precio"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "salame"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "cuela"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "nombro"
+    },
+    {
+      "tipo": "subida",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "oro"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "puteada"
+    },
+    {
+      "tipo": "grave",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "capaz"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "clase"
+    }
+  ],
+  "idea": {
+    "title": "La oficina de pedidos del Profe (fijado de suscripciones)",
+    "yt_title": "La oficina de pedidos del Profe 🎓",
+    "narration": "¿Y sabés cuántos videos hago por día? Cuatro. Hacé la cuenta, cabeza de termo: para hacer los pedidos de hoy tardo doscientos cincuenta días. Así que se terminó el \"hacé uno del ornitorrinco\". Desde hoy los pedidos tienen fila, y la fila tiene precio, papafrita. Si sos Salame, entrás al aula: chat de grupo, stickers y videos exclusivos. Si sos Cabeza de Termo, tu pedido se cuela adelante de todos y te nombro en el video. Y si sos Forro de Oro, tu pedido sale sí o sí, con puteada personalizada de regalo. ¿Y si no sos sub? Seguí comentando, gil de goma, que capaz algún día te toca. Capaz. El botón está en el perfil. Clase terminada.",
+    "scenes": [
+      {
+        "image": "cartoon dog teacher queue"
+      }
+    ],
+    "tags": [
+      "boludatos",
+      "suscripciones",
+      "pedidos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "fila",
+      "oro"
+    ],
+    "question": "¿En qué nivel estás, salame?",
+    "tiktok": "Me llegan más de mil pedidos por día y hago cuatro videos. Hacé la cuenta 🧮 Desde hoy los pedidos tienen fila: los subs pasan primero 🎓 Salame, Cabeza de Termo o Forro de Oro: ¿vos en qué nivel estás, gil? 👇 #boludatos #suscripciones #pedidos #datoscuriosos",
+    "desde": "2026-12-05",
+    "nota": "SOLO TikTok, fijado en el perfil. No publicar en YouTube."
+  }
+}
