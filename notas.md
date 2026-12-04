@@ -12,3 +12,4 @@
 - 03/12 03/12 Airbus A380 (id 151, base airbus_a380_0312, pedido de Cotorrabicho) armado y revisado (54,5 s, control OK), SIN publicar: falta OK de Valentín. Después: canal.py publicar airbus_a380 + tt archivo.
 - 04/12 04/12 Airbus A380 (151) subido a mano por Valentín a TikTok 04/12 ~00:40 (no lo dejó como respuesta al comentario). YouTube: sin publicar, preguntar.
 - 04/12 04/12 Calidad: render CRF 16 (antes 2,3 Mbps) y TikTok en partes con el original (antes 720p ~0,5 Mbps). Los programados en TikTok del 04/12 al 07/12 se subieron en la calidad vieja: preguntarle si los reemplazamos.
+- 04/12 04/12 Cola de YouTube rearmada en calidad máxima (CRF 16): 149, 150, 147, 132, 133, 134, 137, 139, 141, 078 → manual/<id>.mp4 a 4,8-9,1 Mbps. 145 pez luna ya se había subido con la calidad vieja (sale 05/12 14:30). Airbus 151 en calidad máxima, sin publicar en YouTube (esperando OK).
