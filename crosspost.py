@@ -37,10 +37,10 @@ def temp_link(path):
     tries = [
         ("uguu", ["-F", f"files[]=@{path}", "https://uguu.se/upload"],
          lambda t: json.loads(t)["files"][0]["url"]),
-        ("tmpfiles", ["-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
-         lambda t: json.loads(t)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)),
         ("litterbox", ["-F", "reqtype=fileupload", "-F", "time=1h", "-F", f"fileToUpload=@{path}",
                        "https://litterbox.catbox.moe/resources/internals/api.php"], lambda t: t.strip()),
+        ("tmpfiles", ["-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
+         lambda t: json.loads(t)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)),
     ]
     for name, args, parse in tries:
         out = subprocess.run(["curl", "-s", "-m", "240", *ua, *args], capture_output=True, text=True).stdout
@@ -54,33 +54,72 @@ def temp_link(path):
     raise RuntimeError("No pude subir el video a ningún alojamiento temporal")
 
 
+def _ig_resumable(uid, tok):
+    """Sube el archivo directo a Instagram (sin alojamiento temporal). Devuelve el id del contenedor."""
+    c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "upload_type": "resumable",
+                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
+    data = VIDEO.read_bytes()
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
+    r = http(uri, data=data, method="POST", headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                                       "file_size": str(len(data))})
+    log("Subida directa a Instagram:", r)
+    return c["id"]
+
+
+def _ig_link(uid, tok):
+    link = temp_link(VIDEO)
+    log("Link temporal listo")
+    c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "video_url": link,
+                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
+    return c["id"]
+
+
+def _ig_wait(cid, tok):
+    for _ in range(60):  # Instagram procesa el video
+        st = http(f"{IG_API}/{cid}?fields=status_code,status&access_token={tok}")
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram rechazó el video: {st}")
+        time.sleep(10)
+    raise RuntimeError("Instagram no terminó de procesar el video en 10 minutos")
+
+
+def _ig_mark(name, value):
+    p = ROOT / name
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if value is None:
+        d.pop(META["id"], None)
+    else:
+        d[META["id"]] = value(d.get(META["id"]))
+    p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def instagram():
     import igtoken  # el token más nuevo (lo renueva ig_token.yml cada mes); si no, el secreto IG_TOKEN
     uid, tok = os.environ.get("IG_USER_ID"), igtoken.load()
     if not (uid and tok):
         log("Instagram: sin datos, lo salteo.")
         return
-    # Instagram baja el video desde un link: lo subo a un alojamiento temporal que se borra solo
-    link = temp_link(VIDEO)
-    log("Link temporal listo")
-    c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "video_url": link,
-                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
-    cid = c["id"]
-    for _ in range(60):  # Instagram procesa el video
-        st = http(f"{IG_API}/{cid}?fields=status_code,status&access_token={tok}")
-        if st.get("status_code") == "FINISHED":
+    cid, errs = None, []
+    for name, fn in (("directa", _ig_resumable), ("link", _ig_link)):
+        try:
+            c = fn(uid, tok)
+            _ig_wait(c, tok)
+            cid = c
             break
-        if st.get("status_code") == "ERROR":
-            raise RuntimeError(f"Instagram rechazó el video: {st}")
-        time.sleep(10)
-    else:
-        raise RuntimeError("Instagram no terminó de procesar el video en 10 minutos; se reintenta en el próximo horario")
+        except Exception as e:
+            msg = e.read().decode()[:300] if hasattr(e, "read") else str(e)
+            log(f"Instagram ({name}) falló: {msg}")
+            errs.append(f"{name}: {msg}")
+    if not cid:  # anoto el fallo: a los 3 fallos la cola lo saltea para no trabar a los demás
+        _ig_mark("ig_fail.json", lambda v: {"n": (v or {}).get("n", 0) + 1, "last": time.strftime("%Y-%m-%d"),
+                                            "err": errs[-1][:200]})
+        raise RuntimeError("Instagram: no se pudo subir por ningún método")
     res = http(f"{IG_API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
     log("Instagram: publicado", res.get("id"))
-    p = ROOT / "ig_done.json"  # anota lo subido para que la cola no lo repita
-    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    d[META["id"]] = {"ig_id": res.get("id"), "date": time.strftime("%Y-%m-%d")}
-    p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+    _ig_mark("ig_done.json", lambda v: {"ig_id": res.get("id"), "date": time.strftime("%Y-%m-%d")})
+    _ig_mark("ig_fail.json", None)
 
 
 def _tt_save(refresh, sec):
