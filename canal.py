@@ -30,8 +30,10 @@ Estado:
 TikTok (registro en tiktok_programados.json del repo):
   canal.py tt plan [carpetas…]      huecos + descripción + línea JS que baja el video del repo y lo programa
                                     (sin file_upload, calidad completa) + la línea de respaldo
-  canal.py tt archivo c [DD/MM HH:MM] [c2 …]   plan B directo: comprime, deja el archivo para file_upload,
-                                    imprime la línea js (__auto) y el tt marcar. Acepta cualquier horario (ej. hoy)
+  canal.py tt archivo c [DD/MM HH:MM] [c2 …]   corta el video ORIGINAL en partes de 3,5 MB (calidad intacta),
+                                    imprime js a (inputs), las partes para file_upload, js c (pega y programa) y el
+                                    tt marcar. Acepta cualquier horario (ej. hoy). Ya no se comprime a 720p.
+  canal.py tt manual c [c2 …]       copia el video original a outputs + descripción, para que Valentín suba a mano
   canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
   canal.py tt borrar DD/MM HH:MM    saca un programado del registro
 """
@@ -770,7 +772,7 @@ def tt_plan(carpetas):
 
 
 def tt_comprimir(c, mp4=None, d=None):
-    """Versión < 3,7 MB para file_upload. Queda en TT y una copia en /home/claude/tt (de ahí sí deja subir Chrome)."""
+    """Versión < 3,7 MB (720p, mala calidad). Solo respaldo: lo normal ahora es tt_partes (calidad original)."""
     mp4 = mp4 or f'{REPO}/demo/plugin/{c}/video.mp4'
     d = d or float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4))
     os.makedirs(TT, exist_ok=True); os.makedirs(TT_SUBIR, exist_ok=True)
@@ -780,6 +782,59 @@ def tt_comprimir(c, mp4=None, d=None):
        '96k', '-movflags', '+faststart', f'{TT}/tt_{c}.mp4')
     shutil.copy(f'{TT}/tt_{c}.mp4', f'{TT_SUBIR}/tt_{c}.mp4')
     return f'{TT_SUBIR}/tt_{c}.mp4'
+
+
+PARTE = int(3.5 * 1024 * 1024)   # file_upload de Claude in Chrome acepta hasta ~3,8 MB por llamada
+
+
+def tt_partes(c, mp4=None):
+    """Corta el video ORIGINAL (sin recomprimir) en pedazos de 3,5 MB para file_upload; en TikTok se pegan con JS."""
+    mp4 = mp4 or f'{REPO}/demo/plugin/{c}/video.mp4'
+    os.makedirs(TT_SUBIR, exist_ok=True)
+    for f in os.listdir(TT_SUBIR):
+        if f.startswith(f'tt_{c}.parte'):
+            os.remove(f'{TT_SUBIR}/{f}')
+    data = open(mp4, 'rb').read()
+    rutas = []
+    for k in range(0, len(data), PARTE):
+        r = f'{TT_SUBIR}/tt_{c}.parte{k // PARTE + 1:02d}'
+        open(r, 'wb').write(data[k:k + PARTE]); rutas.append(r)
+    return rutas, len(data)
+
+
+# 1) crea un input por parte (visibles arriba, para que find los encuentre)
+JS_PARTES_CREAR = ("document.querySelectorAll('.__parte').forEach(e=>e.remove());"
+                   "for(let k=1;k<={n};k++){{const i=document.createElement('input');i.type='file';"
+                   "i.className='__parte';i.setAttribute('aria-label','parte '+k);i.title='parte '+k;"
+                   "i.style.cssText='position:fixed;top:'+(k*22)+'px;left:0;z-index:999999;width:220px;height:20px';"
+                   "document.body.appendChild(i)}}'creados {n}'")
+# 2) pega las partes, las mete en el input de TikTok y programa con __auto
+JS_PARTES_PEGAR = ("(async()=>{{const ps=[...document.querySelectorAll('.__parte')];"
+                   "if(ps.some(p=>!p.files.length))return 'faltan partes: '+ps.map((p,k)=>p.files.length?'':k+1).join(' ');"
+                   "const b=new Blob(ps.map(p=>p.files[0]),{{type:'video/mp4'}});"
+                   "if(b.size!=={total})return 'tamaño mal: '+b.size+' (esperaba {total})';"
+                   "const i=[...document.querySelectorAll('input[type=file]')].find(x=>!x.classList.contains('__parte'));"
+                   "if(!i)return 'no encontré el input de TikTok';"
+                   "const d=new DataTransfer();d.items.add(new File([b],{nombre},{{type:'video/mp4'}}));i.files=d.files;"
+                   "i.dispatchEvent(new Event('change',{{bubbles:true}}));ps.forEach(p=>p.remove());"
+                   "await new Promise(s=>setTimeout(s,15000));"
+                   "const AF=Object.getPrototypeOf(async function(){{}}).constructor;"
+                   "new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({desc},'{dia}','{mes}','{hh}','{mm}');"
+                   "return 'subido '+(b.size/1048576).toFixed(1)+' MB en calidad original, programando'}})()")
+
+
+def tt_manual(args):
+    """Para que Valentín lo suba a mano: deja el video ORIGINAL en outputs (no comprimido) y la descripción."""
+    pull()
+    for c in args:
+        mp4 = f'{REPO}/demo/plugin/{c}/video.mp4'
+        if not os.path.exists(mp4):
+            print(f'{c}: no está armado'); continue
+        os.makedirs('/mnt/user-data/outputs', exist_ok=True)
+        dst = f'/mnt/user-data/outputs/{c}.mp4'
+        shutil.copy(mp4, dst)
+        print(f'{c}: {dst} ({os.path.getsize(dst) / 1048576:.1f} MB, calidad original)')
+        print('   descripción: ' + (tt_desc(c) or '(sin idea.tiktok)'))
 
 
 def tt_archivo(args):
@@ -799,8 +854,8 @@ def tt_archivo(args):
     libres = [t.strftime('%d/%m %H:%M') for t in tt_slots() if t.strftime('%d/%m %H:%M') not in ocupados]
     marcar = []
     print('Pasos por video (UNA pestaña de TikTok a la vez: en pestañas de fondo la revisión de contenido se traba):')
-    print('  1) pestaña nueva en tiktok.com/tiktokstudio/upload  2) find "file-input" → file_upload del archivo')
-    print('  3) correr la línea js  4) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
+    print('  1) pestaña nueva en tiktok.com/tiktokstudio/upload  2) js a (crea los inputs de las partes)')
+    print('  3) file_upload de cada parte  4) js c (las pega y programa)  5) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
     print('  NO tocar "Programar" a mano antes: el cartel que sale ofrece "Publicar ahora" (prohibido).\n')
     for c, cuando in pedidos:
         if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
@@ -814,15 +869,17 @@ def tt_archivo(args):
         elif cuando in ocupados:
             print(f'  ojo: {cuando} ya tiene algo anotado')
         dd, mm_, hh, mi = map(int, re.split(r'[/ :]', cuando))
-        ruta = tt_comprimir(c)
+        rutas, total = tt_partes(c)
         desc = tt_desc(c) or 'DESCRIPCIÓN'
-        js = ("await new Promise(s=>setTimeout(s,14000)); const AF=Object.getPrototypeOf(async function(){}).constructor; "
-              f"new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({json.dumps(desc, ensure_ascii=False)},"
-              f"'{dd}','{MESES[mm_ - 1]}','{hh:02d}','{mi:02d}'); 'ok'")
-        print(f'## {cuando}  {c}  ({os.path.getsize(ruta) // 1024} KB)')
-        print(f'   archivo: {ruta}')
-        print(f'   js: {js}')
-        print("   chequeo: JSON.stringify(window.__st)\n")
+        print(f'## {cuando}  {c}  ({total / 1048576:.1f} MB, calidad original, {len(rutas)} partes)')
+        print(f'   a) js: ' + JS_PARTES_CREAR.format(n=len(rutas)))
+        print('   b) por cada parte: find "parte N" → file_upload del archivo:')
+        for k, r in enumerate(rutas, 1):
+            print(f'      parte {k}: {r}')
+        print('   c) js: ' + JS_PARTES_PEGAR.format(total=total, nombre=json.dumps(f'{c}.mp4'),
+              desc=json.dumps(desc, ensure_ascii=False), dia=dd, mes=MESES[mm_ - 1], hh=f'{hh:02d}', mm=f'{mi:02d}'))
+        print("   chequeo: JSON.stringify(window.__st)")
+        print(f'   respaldo viejo (720p, peor calidad): file_upload de {tt_comprimir(c)} al input de TikTok\n')
         marcar.append(f'{c} {cuando}')
     if marcar:
         print('Cuando estén todos programados: python3 canal.py tt marcar ' + ' '.join(marcar))
@@ -1049,6 +1106,7 @@ if __name__ == '__main__':
     elif cmd == 'tt' and args[:1] == ['plan']: tt_plan(args[1:])
     elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:])
     elif cmd == 'tt' and args[:1] == ['archivo'] and len(args) > 1: tt_archivo(args[1:])
+    elif cmd == 'tt' and args[:1] == ['manual'] and len(args) > 1: tt_manual(args[1:])
     elif cmd == 'tt' and args[:1] == ['borrar'] and len(args) == 3: tt_borrar(args[1], args[2])
     else:
         sys.exit(__doc__)
