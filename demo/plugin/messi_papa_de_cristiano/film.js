@@ -90,9 +90,8 @@
       papa(ctx, lerp(-200, 340, out(t, a, 0.5)), 1300, 1.25, t, { mood: 'smug', kick: true });
       if (t > ev.papa - 0.3) hijo(ctx, lerp(1300, 790, out(t, ev.papa - 0.3, 0.5)), 1300, 0.85, t, { chupete: true });
       ball(ctx, 520 + Math.sin(t * 3) * 30, 1250 - Math.abs(Math.sin(t * 5)) * 140, 44, spin);
-      BIG(ctx, t, ev.messi, '10', 340, 660, CEL, 120);
-      if (t > ev.papa - 0.1) BIG(ctx, t, ev.papa, 'EL PAPÁ', CX, 800, '#FFD22E', 110);
-      if (t > ev.numeros - 0.1) C.pill(ctx, t, ev.numeros, 'con números', CX, 920, '#fff');
+      if (t > ev.papa - 0.1) BIG(ctx, t, ev.papa, 'EL PAPÁ', 760, 680, '#FFD22E', 100);
+      if (t > ev.numeros - 0.1) C.pill(ctx, t, ev.numeros, 'con números', 760, 790, '#fff');
       return ['Pará la pelota, forro:', 'el papá *eterno*'];
     },
     function mano(ctx, t, a) {
@@ -129,12 +128,12 @@
       for (let i = 0; i < n8; i++) gold(ctx, 150 + (i % 4) * 110, 700 + Math.floor(i / 4) * 110, 0.9 * pop(t, ev.ocho - 0.3 + i * 0.12, 0.25), t, i);
       const n5 = t > ev.cinco - 0.3 ? Math.min(5, 1 + Math.floor((t - ev.cinco + 0.3) / 0.12)) : 0;
       for (let i = 0; i < n5; i++) gold(ctx, 650 + (i % 3) * 120, 700 + Math.floor(i / 3) * 110, 0.9 * pop(t, ev.cinco - 0.3 + i * 0.12, 0.25), t, i + 10);
-      if (n8) C.text(ctx, String(n8), 315, 990, { size: 120, color: CEL, stroke: '#0b1030', strokeW: 12 });
-      if (n5) C.text(ctx, String(n5), 770, 990, { size: 120, color: '#FF6A6A', stroke: '#0b1030', strokeW: 12 });
-      if (t > ev.record - 0.1) C.pill(ctx, t, ev.record, 'récord histórico', 315, 1070, '#FFD22E');
+      if (n8) C.text(ctx, String(n8), 315, 960, { size: 110, color: CEL, stroke: '#0b1030', strokeW: 12 });
+      if (n5) C.text(ctx, String(n5), 770, 960, { size: 110, color: '#FF6A6A', stroke: '#0b1030', strokeW: 12 });
+      if (t > ev.record - 0.1) C.pill(ctx, t, ev.record, 'récord histórico', 315, 1040, '#FFD22E');
       C.pill(ctx, t, ev.balones, 'balones de oro', CX, 610, '#FFD22E');
-      papa(ctx, 300, 1330, 0.55, t, { mood: 'smug', wave: true });
-      hijo(ctx, 790, 1330, 0.45, t, { mood: t > ev.dedos ? 'sad' : 'happy' });
+      papa(ctx, 300, 1330, 0.4, t, { mood: 'smug', wave: true });
+      hijo(ctx, 790, 1330, 0.34, t, { mood: t > ev.dedos ? 'sad' : 'happy' });
       return ['Balones de Oro:', '*8 a 5*'];
     },
     function mundial(ctx, t, a) {
