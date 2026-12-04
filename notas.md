@@ -10,3 +10,4 @@
 - 03/12 03/12 Armados y revisados SIN publicar (falta OK de Valentín): animales_con_sindrome_de (id 147, Galo, tono leve) y tiburon_blanco (id 148, Indominus). Plan: TikTok 04/12 10:00 y 11:00.
 - 03/12 03/12 Galo (Down, id 147) y tiburón blanco (Indominus, id 148) publicados en YouTube y en TikTok 03/12 17:30 y 23:00. OJO: el carpincho ya salió en TikTok como respuesta a Renata (03/12 00:57, lo subió Valentín) y además sigue programado el 07/12 16:00: preguntar si se borra el programado.
 - 03/12 03/12 Airbus A380 (id 151, base airbus_a380_0312, pedido de Cotorrabicho) armado y revisado (54,5 s, control OK), SIN publicar: falta OK de Valentín. Después: canal.py publicar airbus_a380 + tt archivo.
+- 04/12 04/12 Airbus A380 (151) subido a mano por Valentín a TikTok 04/12 ~00:40 (no lo dejó como respuesta al comentario). YouTube: sin publicar, preguntar.
