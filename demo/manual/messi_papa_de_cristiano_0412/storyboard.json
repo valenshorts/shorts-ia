@@ -240,7 +240,9 @@
       "tipo": "clics",
       "escena": 2,
       "gain": 0.5,
-      "palabra": "doce"
+      "palabra": "veintidós",
+      "hasta": "asistencias",
+      "n": 6
     },
     {
       "tipo": "brillo",
