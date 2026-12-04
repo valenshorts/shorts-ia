@@ -657,8 +657,7 @@
     "youtube_id": "PpNBiQyiw7s",
     "date": "2026-12-03",
     "style": "manual",
-    "publish_at": "2026-12-04T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-04T00:30:00Z"
   },
   "128": {
     "title": "La miel no se pudre nunca",
@@ -706,6 +705,14 @@
     "date": "2026-12-05",
     "style": "manual",
     "publish_at": "2026-12-05T12:30:00Z",
+    "comment_pending": true
+  },
+  "131": {
+    "title": "Vas a pasar un tercio de tu vida durmiendo",
+    "youtube_id": "XGwtNOTaOEQ",
+    "date": "2026-12-05",
+    "style": "manual",
+    "publish_at": "2026-12-05T15:00:00Z",
     "comment_pending": true
   }
 }
