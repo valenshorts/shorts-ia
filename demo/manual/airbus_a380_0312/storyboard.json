@@ -1,0 +1,278 @@
+{
+  "id": "151",
+  "title": "Airbus A380 (pedido de Cotorrabicho)",
+  "nota": "Creado con canal.py nuevo el 03/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Prestá atención, cabeza de termo: el pelotudo de Cotorrabicho me pidió el Airbus A380, el avión de pasajeros más grande del mundo. Un edificio con alas, la concha de la lora."
+    },
+    {
+      "key": "pisos",
+      "text": "Tiene dos pisos enteros y está habilitado para llevar ochocientas cincuenta y tres personas. Más gente que en el cumple de quince de tu prima, papafrita."
+    },
+    {
+      "key": "alas",
+      "text": "Las alas son tan enormes que arriba entran unos setenta autos estacionados. Y vos no podés estacionar un Gol en una cuadra vacía, gil de goma."
+    },
+    {
+      "key": "ducha",
+      "text": "Emirates le puso duchas a la primera clase, en pleno vuelo. Vos no te bañás ni en tierra firme, sorete."
+    },
+    {
+      "key": "fracaso",
+      "text": "Y aun así fue un fracaso: Airbus lo dejó de fabricar en dos mil veintiuno, con apenas doscientos cincuenta y uno entregados. Las aerolíneas prefirieron aviones de dos motores, más baratos. La puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Cotorrabicho, ahí tenés tu avión, mamerto. Yo soy como el A380: grandote, caro y nadie me quiere."
+    }
+  ],
+  "keywords": [
+    "cotorrabicho",
+    "airbus",
+    "a380",
+    "grande",
+    "edificio",
+    "alas",
+    "pisos",
+    "ochocientas",
+    "personas",
+    "prima",
+    "papafrita",
+    "setenta",
+    "autos",
+    "gol",
+    "gil",
+    "emirates",
+    "duchas",
+    "sorete",
+    "fracaso",
+    "veintiuno",
+    "doscientos",
+    "motores",
+    "baratos",
+    "avión",
+    "mamerto",
+    "grandote",
+    "caro",
+    "quiere",
+    "termo"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "airbus"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "ochocientas"
+    },
+    {
+      "tipo": "subida",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "setenta"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "duchas"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 4,
+      "gain": 0.6,
+      "palabra": "fracaso"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "grandote"
+    }
+  ],
+  "idea": {
+    "title": "El Airbus A380, el avión de pasajeros más grande del mundo (pedido de Cotorrabicho)",
+    "yt_title": "El avión más grande del mundo fue un FRACASO ✈️",
+    "narration": "El Airbus A380 es el avión de pasajeros más grande del mundo: tiene dos pisos enteros, está habilitado para 853 personas, en sus alas entran unos setenta autos, Emirates le puso duchas en primera clase y aun así Airbus dejó de fabricarlo en 2021 con solo 251 entregados.",
+    "scenes": [
+      {
+        "image": "cartoon airbus a380"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "airbus a380",
+      "aviones",
+      "avión más grande del mundo"
+    ],
+    "playlist": "Ciencia loca",
+    "highlight": [
+      "fracaso",
+      "duchas"
+    ],
+    "question": "¿Sabías que el avión más grande del mundo fue un fracaso? ✈️",
+    "tiktok": "Cotorrabicho pidió el Airbus A380 y acá está, bobo ✈️ Dos pisos, duchas y 853 personas… y igual fracasó. Como mi vida pero con alas. ¿Te subiste alguna vez o viajás en el 60 como yo? #airbusa380 #aviones #boludatos #datoscuriosos",
+    "desde": "2026-12-04",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/airbus_a380). Pedido de Cotorrabicho (TikTok)."
+  },
+  "pedido": "Cotorrabicho"
+}
