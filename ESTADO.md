@@ -1,17 +1,17 @@
-# Estado automático (04/12 15:22)
+# Estado automático (04/12 17:51)
 
-**Próximo id libre: 154**  ·  próximo día libre en YouTube: 2026-12-05
+**Próximo id libre: 155**  ·  próximo día libre en YouTube: 2026-12-05
 
 ## YouTube
 Programados: 04/12: 18:00 143, 21:30 144; 05/12: 09:30 130, 12:00 131, 14:30 145, 18:00 147, 21:30 149
-En cola sin subir: 33 (03/12: 150; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
+En cola sin subir: 34 (03/12: 150; 05/12: 154; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042
-Hay material hasta el 12/12 (8 días)
+Hay material hasta el 13/12 (9 días)
 Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 04/12: 16:00 banana | 19:00 tardigrado | 21:30 elefantes
+- 04/12: 19:00 tardigrado | 21:30 elefantes
 - 05/12: 13:00 mosquitos | 16:00 venus | 19:00 luciernagas | 21:30 cleopatra
 - 06/12: 13:00 miel | 16:00 bostezo | 19:00 mitos | 21:30 luna
 - 07/12: 13:00 dormir | 16:00 capibara | 19:00 cuerpo | 21:30 **vacío**
@@ -45,3 +45,5 @@ Fallaron: Frase con la voz de Valentín (12-04T17:37)
 13. 04/12 04/12 Cola de YouTube rearmada en calidad máxima (CRF 16): 149, 150, 147, 132, 133, 134, 137, 139, 141, 078 → manual/<id>.mp4 a 4,8-9,1 Mbps. 145 pez luna ya se había subido con la calidad vieja (sale 05/12 14:30). Airbus 151 en calidad máxima, sin publicar en YouTube (esperando OK).
 14. 04/12 04/12 Messi papá de Cristiano (id 152, base messi_papa_de_cristiano_0412, pedido de tobi, sin nombrarlo) armado y revisado (53,9 s, control OK). Valentín lo sube a mano como respuesta al comentario. YouTube: SIN publicar, falta OK (canal.py publicar messi_papa_de_cristiano).
 15. 04/12 04/12 Video FIJADO de subs 'La oficina de pedidos del Profe' (id 153, carpeta subs_pedidos, base subs_pedidos_0412, 44,6 s, control OK). SOLO TikTok, Valentín lo sube a mano y lo fija. NUNCA publicar en YouTube. También: grupo de TikTok 'Aula Boludatos' (solo subs) creado con foto del Profe.
+16. 04/12 04/12 Dengue (id 154, base dengue_0412, pedido de Juan Cruz, primer suscriptor Salame) armado (44,5 s, control OK) y PUBLICADO en la cola de YouTube desde 05/12. TikTok: Valentín lo sube a mano (tt manual). Si dice que no lo quería en YouTube todavía, sacarlo de ideas.json.
+17. 04/12 04/12 Dengue v2 (base dengue_0412b, 38,6 s, control OK): más dinámico y cierre corto. Armado, SIN publicar: en ideas.json/manual/154.mp4 sigue la v1. Con el OK de Valentín: canal.py publicar dengue (reemplaza el 154). TikTok lo sube él a mano.
