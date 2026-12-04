@@ -1,0 +1,303 @@
+{
+  "id": "152",
+  "title": "Messi, el papá eterno de Cristiano",
+  "nota": "Creado con canal.py nuevo el 04/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Pará la pelota, forro de mierda: Messi es el papá eterno de Cristiano, y te lo demuestro con números, la concha de la lora."
+    },
+    {
+      "key": "mano",
+      "text": "Se enfrentaron treinta y seis veces: Messi ganó dieciséis, Cristiano once, y empataron nueve. Paternidad, papafrita."
+    },
+    {
+      "key": "asist",
+      "text": "En esos partidos Messi metió veintidós goles y dio doce asistencias. Cristiano dio una sola. Una, zapallo, como las neuronas que te quedan."
+    },
+    {
+      "key": "balon",
+      "text": "Balones de Oro: Messi tiene ocho, el récord. Cristiano, cinco. Contalos con los dedos, mamerto."
+    },
+    {
+      "key": "mundial",
+      "text": "Y el Mundial: Messi lo ganó en Qatar. Cristiano jugó seis y en eliminación directa no metió ni un gol. Cero, pelandrún."
+    },
+    {
+      "key": "goles",
+      "text": "¿Que Cristiano tiene más goles? Sí, salamín, unos cincuenta más. Pero Messi dio ciento cincuenta asistencias más. El papá le hace los mandados."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que ya sabés: el diez es el papá y el siete es el hijo. Y yo soy el primo que pierde hasta en la play, la puta madre."
+    }
+  ],
+  "keywords": [
+    "messi",
+    "cristiano",
+    "papá",
+    "eterno",
+    "números",
+    "treinta",
+    "dieciséis",
+    "once",
+    "nueve",
+    "paternidad",
+    "papafrita",
+    "veintidós",
+    "doce",
+    "asistencias",
+    "una",
+    "zapallo",
+    "neuronas",
+    "balones",
+    "ocho",
+    "récord",
+    "cinco",
+    "mamerto",
+    "mundial",
+    "qatar",
+    "seis",
+    "cero",
+    "pelandrún",
+    "goles",
+    "cincuenta",
+    "salamín",
+    "ciento",
+    "mandados",
+    "diez",
+    "siete",
+    "hijo",
+    "primo",
+    "play"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "messi"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "dieciséis"
+    },
+    {
+      "tipo": "clics",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "doce"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "ocho"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.6,
+      "palabra": "qatar"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "cero"
+    },
+    {
+      "tipo": "subida",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "ciento"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "papá"
+    }
+  ],
+  "idea": {
+    "title": "Messi, el papá eterno de Cristiano (en números)",
+    "yt_title": "Por qué Messi es el PAPÁ de Cristiano 🐐",
+    "narration": "Messi le gana el mano a mano a Cristiano Ronaldo: en 36 partidos ganó 16 contra 11 (9 empates), metió 22 goles y dio 12 asistencias contra 1, tiene 8 Balones de Oro contra 5 y ganó el Mundial de Qatar, mientras Cristiano nunca marcó en eliminación directa de un Mundial.",
+    "scenes": [
+      {
+        "image": "cartoon football rivalry numbers"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "messi",
+      "cristiano ronaldo",
+      "messi vs cristiano",
+      "futbol",
+      "balon de oro"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "paternidad",
+      "ocho"
+    ],
+    "question": "¿Messi o Cristiano? Los números no mienten 🐐",
+    "tiktok": "El diez es el papá y el siete es el hijo, no lo digo yo, lo dicen los números 🐐🇦🇷 16 a 11 en el mano a mano, 8 Balones de Oro contra 5 y una Copa del Mundo que el otro todavía está buscando. Bichos, no me puteen que es estadística. ¿Quién es el papá? 👇 #messi #cristianoronaldo #messivsronaldo #boludatos #futbol",
+    "desde": "2026-12-05",
+    "nota": "Formato puteador, motor del plugin (demo/plugin/messi_papa_de_cristiano). Pedido de tobi (TikTok); se le responde con el video, sin nombrarlo."
+  }
+}
