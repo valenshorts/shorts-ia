@@ -1,0 +1,279 @@
+{
+  "id": "154",
+  "title": "Dengue (pedido de Juan Cruz)",
+  "nota": "Creado con canal.py nuevo el 04/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, forro: el dengue no te lo pega un mosquito cualquiera, la concha de la lora. Te lo pega una mina."
+    },
+    {
+      "key": "dato1",
+      "text": "Solo pica la hembra del Aedes aegypti, porque necesita tu sangre para hacer los huevos. Sos el delivery de una embarazada, pelandrún."
+    },
+    {
+      "key": "dato2",
+      "text": "Y pica de día, papafrita. Vos con el espiral toda la noche, y ella te espera a la tarde."
+    },
+    {
+      "key": "dato3",
+      "text": "Sus huevos aguantan hasta un año secos en un balde, y con un poco de lluvia nacen. Al mosquito lo criaste vos en tu patio, cabeza de termo."
+    },
+    {
+      "key": "dato4",
+      "text": "Argentina tuvo más de quinientos ochenta mil casos en una sola temporada, récord histórico. Le dicen fiebre quebrantahuesos porque te duele todo, la puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Este video lo pidió Juan Cruz, el primer suscriptor, que se hizo Salame. Y yo hago videos de mosquitos por un dólar y medio: el salame soy yo."
+    }
+  ],
+  "keywords": [
+    "dengue",
+    "mina",
+    "hembra",
+    "sangre",
+    "huevos",
+    "embarazada",
+    "día",
+    "espiral",
+    "noche",
+    "tarde",
+    "año",
+    "balde",
+    "lluvia",
+    "patio",
+    "termo",
+    "récord",
+    "casos",
+    "quebrantahuesos",
+    "juan",
+    "cruz",
+    "suscriptor",
+    "salame",
+    "temporada",
+    "dólar"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "mosquito"
+    },
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "mina"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "hembra"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "día"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "lluvia"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "récord"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "salame"
+    }
+  ],
+  "idea": {
+    "title": "Dengue: te lo pega una mina (pedido de Juan Cruz)",
+    "yt_title": "El dengue solo te lo pega la hembra 🦟",
+    "narration": "Solo pica la hembra del Aedes aegypti, porque necesita sangre para hacer los huevos. Pica de día, sus huevos aguantan hasta un año secos y en la temporada 2023-2024 Argentina tuvo más de 580 mil casos confirmados, el récord de la historia.",
+    "scenes": [
+      {
+        "image": "cartoon mosquito"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "dengue",
+      "mosquitos",
+      "salud"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "hembra",
+      "día"
+    ],
+    "question": "¿Sabías que el dengue solo te lo pega la hembra? 🦟",
+    "tiktok": "El dengue te lo pega una mina y vos encima le das de comer 🦟 Juan Cruz se hizo Salame y se ganó su video. Dá vuelta los baldes, mamerto. #dengue #mosquitos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-05",
+    "nota": "Pedido de Juan Cruz, primer suscriptor (plan Salame)."
+  },
+  "pedido": "Juan Cruz"
+}
