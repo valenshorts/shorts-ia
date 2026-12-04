@@ -39,6 +39,8 @@ def temp_link(path):
          lambda t: json.loads(t)["files"][0]["url"]),
         ("litterbox", ["-F", "reqtype=fileupload", "-F", "time=1h", "-F", f"fileToUpload=@{path}",
                        "https://litterbox.catbox.moe/resources/internals/api.php"], lambda t: t.strip()),
+        ("catbox", ["-F", "reqtype=fileupload", "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
+         lambda t: t.strip()),
         ("tmpfiles", ["-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
          lambda t: json.loads(t)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)),
     ]
@@ -54,15 +56,32 @@ def temp_link(path):
     raise RuntimeError("No pude subir el video a ningún alojamiento temporal")
 
 
-def _ig_resumable(uid, tok):
-    """Sube el archivo directo a Instagram (sin alojamiento temporal). Devuelve el id del contenedor."""
-    c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "upload_type": "resumable",
+def _gh_link(path):
+    """Sube el video como archivo de un release del repo (público) y devuelve el link de descarga."""
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not (repo and os.environ.get("GH_TOKEN")):
+        raise RuntimeError("sin GH_TOKEN/GITHUB_REPOSITORY")
+    if subprocess.run(["gh", "release", "view", "ig-temp", "-R", repo], capture_output=True).returncode:
+        subprocess.run(["gh", "release", "create", "ig-temp", "-R", repo, "--title", "ig-temp", "--latest=false",
+                        "--notes", "Videos temporales para Instagram (se borran solos después de subir)"], check=True)
+    subprocess.run(["gh", "release", "upload", "ig-temp", str(path), "-R", repo, "--clobber"], check=True)
+    return f"https://github.com/{repo}/releases/download/ig-temp/{Path(path).name}"
+
+
+def _gh_clean(path):
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo:
+        subprocess.run(["gh", "release", "delete-asset", "ig-temp", Path(path).name, "-R", repo, "-y"],
+                       capture_output=True)
+
+
+def _ig_github(uid, tok):
+    link = _gh_link(VIDEO)
+    log("Link de GitHub listo:", link)
+    c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "video_url": link,
                                         "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
-    data = VIDEO.read_bytes()
-    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
-    r = http(uri, data=data, method="POST", headers={"Authorization": f"OAuth {tok}", "offset": "0",
-                                                       "file_size": str(len(data))})
-    log("Subida directa a Instagram:", r)
     return c["id"]
 
 
@@ -102,7 +121,7 @@ def instagram():
         log("Instagram: sin datos, lo salteo.")
         return
     cid, errs = None, []
-    for name, fn in (("directa", _ig_resumable), ("link", _ig_link)):
+    for name, fn in (("github", _ig_github), ("link", _ig_link)):
         try:
             c = fn(uid, tok)
             _ig_wait(c, tok)
@@ -112,6 +131,7 @@ def instagram():
             msg = e.read().decode()[:300] if hasattr(e, "read") else str(e)
             log(f"Instagram ({name}) falló: {msg}")
             errs.append(f"{name}: {msg}")
+    _gh_clean(VIDEO)
     if not cid:  # anoto el fallo: a los 3 fallos la cola lo saltea para no trabar a los demás
         _ig_mark("ig_fail.json", lambda v: {"n": (v or {}).get("n", 0) + 1, "last": time.strftime("%Y-%m-%d"),
                                             "err": errs[-1][:200]})
