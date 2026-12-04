@@ -1,4 +1,4 @@
-# TikTok (03/12 10:52)
+# TikTok (04/12 16:55)
 
 ⚠️ Al token le faltan permisos: user.info.stats, video.list.
 Hay que agregarlos en developers.tiktok.com (la app → Products: Login Kit y Display API → Scopes) y
