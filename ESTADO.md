@@ -1,13 +1,13 @@
-# Estado automático (04/12 14:24)
+# Estado automático (04/12 15:22)
 
-**Próximo id libre: 153**  ·  próximo día libre en YouTube: 2026-12-05
+**Próximo id libre: 154**  ·  próximo día libre en YouTube: 2026-12-05
 
 ## YouTube
-Programados: 04/12: 14:30 142, 18:00 143, 21:30 144; 05/12: 09:30 130, 12:00 131, 14:30 145, 18:00 147, 21:30 149
+Programados: 04/12: 18:00 143, 21:30 144; 05/12: 09:30 130, 12:00 131, 14:30 145, 18:00 147, 21:30 149
 En cola sin subir: 33 (03/12: 150; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042
-Hay material hasta el 13/12 (9 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152)
+Hay material hasta el 12/12 (8 días)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
@@ -22,12 +22,12 @@ No publicar nunca: 135, 136, 140
 Huecos en los próximos 8 días: 17
 
 ## Otras colas
-Instagram: 13 públicos en YouTube sin subir a Instagram
-TikTok (borradores del workflow): 8 sin mandar
+Instagram: 14 públicos en YouTube sin subir a Instagram
+TikTok (borradores del workflow): 9 sin mandar
 Pedidos de seguidores sin hacer: 0
 
 ## Corridas de GitHub (48 h)
-Todo OK
+Fallaron: Frase con la voz de Valentín (12-04T17:37)
 
 ## Notas (canal.py nota)
 1. 02/12 Tandas nuevas EN PAUSA: Valentín pide videos sueltos con temas suyos o de seguidores.
@@ -44,3 +44,4 @@ Todo OK
 12. 04/12 04/12 Calidad: render CRF 16 (antes 2,3 Mbps) y TikTok en partes con el original (antes 720p ~0,5 Mbps). Los programados en TikTok del 04/12 al 07/12 se subieron en la calidad vieja: preguntarle si los reemplazamos.
 13. 04/12 04/12 Cola de YouTube rearmada en calidad máxima (CRF 16): 149, 150, 147, 132, 133, 134, 137, 139, 141, 078 → manual/<id>.mp4 a 4,8-9,1 Mbps. 145 pez luna ya se había subido con la calidad vieja (sale 05/12 14:30). Airbus 151 en calidad máxima, sin publicar en YouTube (esperando OK).
 14. 04/12 04/12 Messi papá de Cristiano (id 152, base messi_papa_de_cristiano_0412, pedido de tobi, sin nombrarlo) armado y revisado (53,9 s, control OK). Valentín lo sube a mano como respuesta al comentario. YouTube: SIN publicar, falta OK (canal.py publicar messi_papa_de_cristiano).
+15. 04/12 04/12 Video FIJADO de subs 'La oficina de pedidos del Profe' (id 153, carpeta subs_pedidos, base subs_pedidos_0412, 44,6 s, control OK). SOLO TikTok, Valentín lo sube a mano y lo fija. NUNCA publicar en YouTube. También: grupo de TikTok 'Aula Boludatos' (solo subs) creado con foto del Profe.
