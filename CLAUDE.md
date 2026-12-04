@@ -14,12 +14,13 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
 4. `python3 canal.py publicar <c>` (también marca hecho el pedido).
-5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …` (desde 03/12 el fetch del repo falla dentro de TikTok,
-   así que va directo el archivo comprimido). Por video: pestaña nueva en tiktokstudio/upload → `find "file-input"` →
-   `file_upload` del archivo que imprime → correr la línea `js` → esperar ~10-12 min la revisión de TikTok y leer
-   `window.__st` hasta "OK … programado". UNA pestaña a la vez (en las de fondo la revisión se traba) y no tocar
+5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …`. Desde 04/12 sube el video ORIGINAL en calidad máxima,
+   cortado en partes de 3,5 MB (file_upload no acepta más de ~3,8 MB). NUNCA volver a comprimir a 720p: se veía mal.
+   Por video: pestaña nueva en tiktokstudio/upload → correr `js a` (crea inputs "parte N") → `find "parte N"` +
+   `file_upload` de cada parte → correr `js c` (pega las partes, las mete en el input de TikTok y programa) →
+   esperar ~10-12 min la revisión y leer `window.__st` hasta "OK … programado". UNA pestaña a la vez y no tocar
    "Programar" a mano (el cartel ofrece "Publicar ahora"). Al final, el `tt marcar …` que imprime.
-   `tt plan` queda para ver huecos.
+   Si Valentín lo sube a mano: `python3 canal.py tt manual <c>` (original a outputs + descripción). `tt plan` = huecos.
 6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
 
 ## Reglas de contenido
@@ -29,6 +30,7 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - Datos reales y verificados, de todos los temas. Nada de videos random (rechazado). Rioplatense con voseo.
 - Pedidos de seguidores: nombrarlo en el video (al final o "el pelotudo de X me pidió…").
 - 35-55 s. Cierre autoburlón sin silencio (`tail` 0.3). `idea.tiktok`: descripción graciosa, argentina, con remate.
+- Calidad: render final CRF 16 slow (1080x1920, ~6-10 Mbps). No bajarla para ahorrar espacio.
 - Visual: motor animation-studio (dibujo papel), Montserrat, todo se mueve siempre (`qa.txt` vacío), sin texto
   cortado, subtítulos sin tapar dibujos. Nada de carita en la esquina ni Remotion/Revideo/Manim.
 
