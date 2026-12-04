@@ -685,8 +685,7 @@
     "youtube_id": "AURBnE-Ekns",
     "date": "2026-12-04",
     "style": "manual",
-    "publish_at": "2026-12-04T21:00:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-04T21:00:00Z"
   },
   "144": {
     "title": "La foca duerme mientras se hunde (pedido del hijo de Vane)",
@@ -734,6 +733,14 @@
     "date": "2026-12-05",
     "style": "manual",
     "publish_at": "2026-12-06T00:30:00Z",
+    "comment_pending": true
+  },
+  "132": {
+    "title": "El cachalote, pedido de Subaru",
+    "youtube_id": "6BXOiELcHeg",
+    "date": "2026-12-06",
+    "style": "manual",
+    "publish_at": "2026-12-06T12:30:00Z",
     "comment_pending": true
   }
 }
