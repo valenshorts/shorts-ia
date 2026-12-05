@@ -12,6 +12,7 @@
   };
   // agujero negro: disco naranja que gira + sombra negra + anillo de luz
   function hole(ctx, x, y, r, t, seed, tilt = 0.32) {
+    r = Math.max(1, r);
     C.glow(ctx, x, y, r * 3.2, '255,140,40', 0.35);
     ctx.save(); ctx.translate(x, y);
     // mitad de atrás del disco
