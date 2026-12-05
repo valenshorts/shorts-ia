@@ -1,0 +1,281 @@
+{
+  "id": "156",
+  "title": "Si caés en un agujero negro te estira como un fideo",
+  "nota": "Creado con canal.py nuevo el 05/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Escuchame, sorete: si te caés en un agujero negro no te morís aplastado. Te estira como un fideo, la concha de la lora."
+    },
+    {
+      "key": "dato1",
+      "text": "La gravedad en tus pies es muchísimo más fuerte que en tu cabeza, así que te estira y te afina. Los científicos le dicen espaguetización, en serio, papafrita."
+    },
+    {
+      "key": "dato2",
+      "text": "En uno chiquito te hace tallarín antes de entrar. En uno supermasivo cruzás el borde sin sentir nada, y te estira más adentro, pelandrún."
+    },
+    {
+      "key": "dato3",
+      "text": "Y tu amigo que mira de afuera te ve caer cada vez más lento y más rojo, hasta que te borrás. Nunca te ve entrar, cabeza de chorlito."
+    },
+    {
+      "key": "dato4",
+      "text": "La primera foto de uno se sacó en dos mil diecinueve, y pesa seis mil quinientos millones de soles, la puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que si ves uno, no te metas, fideo con patas. Aunque con lo flaco que sos, ya venís espaguetizado."
+    }
+  ],
+  "keywords": [
+    "agujero",
+    "negro",
+    "fideo",
+    "aplastado",
+    "gravedad",
+    "pies",
+    "cabeza",
+    "espaguetización",
+    "tallarín",
+    "supermasivo",
+    "borde",
+    "amigo",
+    "lento",
+    "rojo",
+    "borrás",
+    "foto",
+    "diecinueve",
+    "millones",
+    "soles",
+    "flaco",
+    "espaguetizado",
+    "chorlito"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "agujero"
+    },
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "fideo"
+    },
+    {
+      "tipo": "subida",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "estira"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "espaguetización"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "supermasivo"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.4,
+      "palabra": "lento"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "millones"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "espaguetizado"
+    }
+  ],
+  "idea": {
+    "title": "Si caés en un agujero negro te estira como un fideo",
+    "yt_title": "Si caés en un agujero negro te hace fideo 🍝",
+    "narration": "Cerca de un agujero negro, la diferencia de gravedad entre pies y cabeza te estira: se llama espaguetización. En uno de masa estelar ocurre antes del horizonte; en uno supermasivo, después. Un observador externo te ve frenar y enrojecer sin cruzar nunca. La primera foto (M87*, 2019) muestra uno de 6.500 millones de masas solares.",
+    "scenes": [
+      {
+        "image": "cartoon si caes en un agujero ne"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "espacio",
+      "agujero negro",
+      "astronomia"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "fideo",
+      "espaguetización"
+    ],
+    "question": "¿Sabías que un agujero negro te convierte en fideo? 🍝",
+    "tiktok": "Los científicos le pusieron \"espaguetización\" a morir en un agujero negro y nadie los frenó 🍝🕳️ ¿Vos entrarías de pie o de cabeza, salame? #agujeronegro #espacio #datoscuriosos #boludatos #ciencia",
+    "desde": "2026-12-06"
+  }
+}

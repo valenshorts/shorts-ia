@@ -1,0 +1,275 @@
+{
+  "id": "155",
+  "title": "La mateína es cafeína y la yerba es pariente del acebo de Navidad",
+  "nota": "Creado con canal.py nuevo el 05/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Pará de scrollear, cabeza de termo: el mate que tomás todas las mañanas tiene la misma droga que el café, la puta madre."
+    },
+    {
+      "key": "dato1",
+      "text": "La famosa mateína no existe, gil de goma. Es cafeína, la misma molécula exacta, con otro nombre para que te sientas sano."
+    },
+    {
+      "key": "dato2",
+      "text": "Y la yerba es pariente del acebo, esa planta de hojas pinchudas y bolitas rojas que colgás en Navidad. Te estás tomando el adorno del arbolito, zapallo."
+    },
+    {
+      "key": "dato3",
+      "text": "Los guaraníes ya la tomaban mucho antes de que llegaran los españoles, y los jesuitas la plantaron en chacras. Vos no inventaste nada, chanta."
+    },
+    {
+      "key": "dato4",
+      "text": "Cada argentino se toma más de seis kilos de yerba por año. Seis kilos, mamerto, lo que pesa un bebé de seis meses."
+    },
+    {
+      "key": "cierre",
+      "text": "Y yo te lo explico con el mate lavado de anoche, porque soy tan forro como vos."
+    }
+  ],
+  "keywords": [
+    "mate",
+    "termo",
+    "café",
+    "droga",
+    "mateína",
+    "cafeína",
+    "molécula",
+    "sano",
+    "yerba",
+    "acebo",
+    "navidad",
+    "arbolito",
+    "adorno",
+    "guaraníes",
+    "españoles",
+    "jesuitas",
+    "chacras",
+    "chanta",
+    "kilos",
+    "bebé",
+    "lavado",
+    "forro"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "mate"
+    },
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "café"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "cafeína"
+    },
+    {
+      "tipo": "campana",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "navidad"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "jesuitas"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "kilos"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.6,
+      "palabra": "forro"
+    }
+  ],
+  "idea": {
+    "title": "La mateína es cafeína y la yerba es pariente del acebo de Navidad",
+    "yt_title": "La mateína NO existe: es cafeína 🧉",
+    "narration": "La mateína es la misma molécula que la cafeína. La yerba mate (Ilex paraguariensis) es del mismo género que el acebo navideño. Los guaraníes la consumían antes de la conquista y los jesuitas la cultivaron. En Argentina se consumen más de 6 kilos por persona al año.",
+    "scenes": [
+      {
+        "image": "cartoon la mateina es cafeina y "
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "mate",
+      "yerba mate",
+      "argentina"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "cafeína",
+      "acebo"
+    ],
+    "question": "¿Sabías que la mateína es cafeína? 🧉",
+    "tiktok": "Te pasaste la vida diciendo \"yo no tomo café, tomo mate\" y era lo mismo, salame 🧉 Encima es pariente del adorno de Navidad. ¿Cuántos mates te tomaste hoy? #mate #yerbamate #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-06"
+  }
+}
