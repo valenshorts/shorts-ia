@@ -1,30 +1,30 @@
-# Estado automático (04/12 17:51)
+# Estado automático (05/12 17:14)
 
-**Próximo id libre: 155**  ·  próximo día libre en YouTube: 2026-12-05
+**Próximo id libre: 157**  ·  próximo día libre en YouTube: 2026-12-06
 
 ## YouTube
-Programados: 04/12: 18:00 143, 21:30 144; 05/12: 09:30 130, 12:00 131, 14:30 145, 18:00 147, 21:30 149
-En cola sin subir: 34 (03/12: 150; 05/12: 154; 06/12: 132, 133; 07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 078, 082, 085, 087)
+Programados: 05/12: 18:00 147, 21:30 149; 06/12: 09:30 132, 12:00 133, 14:30 150, 18:00 154, 21:30 078
+En cola sin subir: 29 (07/12: 134; 08/12: 137, 139, 141; ya: 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 110, 111, 046, 065, 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042
-Hay material hasta el 13/12 (9 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153)
+Hay material hasta el 13/12 (8 días)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mate (155), agujero_negro (156)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 04/12: 19:00 tardigrado | 21:30 elefantes
-- 05/12: 13:00 mosquitos | 16:00 venus | 19:00 luciernagas | 21:30 cleopatra
+- 05/12: 19:00 luciernagas | 21:30 cleopatra
 - 06/12: 13:00 miel | 16:00 bostezo | 19:00 mitos | 21:30 luna
 - 07/12: 13:00 dormir | 16:00 capibara | 19:00 cuerpo | 21:30 **vacío**
 - 08/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 09/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 10/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 11/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 17
+- 12/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+Huecos en los próximos 8 días: 21
 
 ## Otras colas
-Instagram: 14 públicos en YouTube sin subir a Instagram
+Instagram: 16 públicos en YouTube sin subir a Instagram
 TikTok (borradores del workflow): 9 sin mandar
-Pedidos de seguidores sin hacer: 0
+Pedidos de seguidores sin hacer: 1 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo
 
 ## Corridas de GitHub (48 h)
 Fallaron: Frase con la voz de Valentín (12-04T17:37)
@@ -47,3 +47,5 @@ Fallaron: Frase con la voz de Valentín (12-04T17:37)
 15. 04/12 04/12 Video FIJADO de subs 'La oficina de pedidos del Profe' (id 153, carpeta subs_pedidos, base subs_pedidos_0412, 44,6 s, control OK). SOLO TikTok, Valentín lo sube a mano y lo fija. NUNCA publicar en YouTube. También: grupo de TikTok 'Aula Boludatos' (solo subs) creado con foto del Profe.
 16. 04/12 04/12 Dengue (id 154, base dengue_0412, pedido de Juan Cruz, primer suscriptor Salame) armado (44,5 s, control OK) y PUBLICADO en la cola de YouTube desde 05/12. TikTok: Valentín lo sube a mano (tt manual). Si dice que no lo quería en YouTube todavía, sacarlo de ideas.json.
 17. 04/12 04/12 Dengue v2 (base dengue_0412b, 38,6 s, control OK): más dinámico y cierre corto. Armado, SIN publicar: en ideas.json/manual/154.mp4 sigue la v1. Con el OK de Valentín: canal.py publicar dengue (reemplaza el 154). TikTok lo sube él a mano.
+18. 04/12 04/12: Instagram arreglado. Ahora el video se aloja en el release ig-temp del repo (los hostings temporales fallaban); un video que falla 3 veces se saltea (ig_fail.json); 5 turnos con espera al azar de 0-45 min.
+19. 05/12 05/12 Mate (id 155, base mate_0512, 41,9 s) y agujero negro (id 156, base agujero_negro_0512, 45,9 s) armados y revisados (control OK), SIN publicar en YouTube. TikTok: no hubo Chrome; se le pasaron a Valentín para subir a mano 07/12 21:30 (mate) y 23:00 (agujero). Si los programa: canal.py tt marcar mate 07/12 21:30 agujero_negro 07/12 23:00. YouTube con su OK: canal.py publicar mate agujero_negro.
