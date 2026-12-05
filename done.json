@@ -699,8 +699,7 @@
     "youtube_id": "fgW8S9Yt__g",
     "date": "2026-12-05",
     "style": "manual",
-    "publish_at": "2026-12-05T12:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-05T12:30:00Z"
   },
   "131": {
     "title": "Vas a pasar un tercio de tu vida durmiendo",
@@ -764,6 +763,14 @@
     "date": "2026-12-06",
     "style": "manual",
     "publish_at": "2026-12-06T21:00:00Z",
+    "comment_pending": true
+  },
+  "078": {
+    "title": "La luz de las luciérnagas",
+    "youtube_id": "w7xKy8O68eQ",
+    "date": "2026-12-06",
+    "style": "manual",
+    "publish_at": "2026-12-07T00:30:00Z",
     "comment_pending": true
   }
 }
