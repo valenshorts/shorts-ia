@@ -692,8 +692,7 @@
     "youtube_id": "z-Caq40DFLs",
     "date": "2026-12-04",
     "style": "manual",
-    "publish_at": "2026-12-05T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-05T00:30:00Z"
   },
   "130": {
     "title": "La Luna se está yendo",
@@ -741,6 +740,14 @@
     "date": "2026-12-06",
     "style": "manual",
     "publish_at": "2026-12-06T12:30:00Z",
+    "comment_pending": true
+  },
+  "133": {
+    "title": "Los perros, pedido de Uma",
+    "youtube_id": "5_QmYgVMsd8",
+    "date": "2026-12-06",
+    "style": "manual",
+    "publish_at": "2026-12-06T15:00:00Z",
     "comment_pending": true
   }
 }
