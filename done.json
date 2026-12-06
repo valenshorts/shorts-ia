@@ -727,8 +727,7 @@
     "youtube_id": "yZZtIyClzjA",
     "date": "2026-12-05",
     "style": "manual",
-    "publish_at": "2026-12-06T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-06T00:30:00Z"
   },
   "132": {
     "title": "El cachalote, pedido de Subaru",
@@ -776,6 +775,14 @@
     "date": "2026-12-07",
     "style": "manual",
     "publish_at": "2026-12-07T12:30:00Z",
+    "comment_pending": true
+  },
+  "110": {
+    "title": "La Comic-Con empezó con 300 personas",
+    "youtube_id": "UPn42126aRI",
+    "date": "2026-12-07",
+    "style": "cine",
+    "publish_at": "2026-12-07T15:00:00Z",
     "comment_pending": true
   }
 }
