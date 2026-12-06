@@ -734,8 +734,7 @@
     "youtube_id": "6BXOiELcHeg",
     "date": "2026-12-06",
     "style": "manual",
-    "publish_at": "2026-12-06T12:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-06T12:30:00Z"
   },
   "133": {
     "title": "Los perros, pedido de Uma",
@@ -799,6 +798,14 @@
     "date": "2026-12-07",
     "style": "cine",
     "publish_at": "2026-12-07T21:00:00Z",
+    "comment_pending": true
+  },
+  "065": {
+    "title": "El plástico de burbujas era papel tapiz",
+    "youtube_id": "yTTKJCUHbiA",
+    "date": "2026-12-07",
+    "style": "cine",
+    "publish_at": "2026-12-08T00:30:00Z",
     "comment_pending": true
   }
 }
