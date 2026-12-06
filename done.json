@@ -792,5 +792,13 @@
     "style": "cine",
     "publish_at": "2026-12-07T17:30:00Z",
     "comment_pending": true
+  },
+  "046": {
+    "title": "Por qué las hojas cambian de color",
+    "youtube_id": "7BgyiH_JPOY",
+    "date": "2026-12-07",
+    "style": "cine",
+    "publish_at": "2026-12-07T21:00:00Z",
+    "comment_pending": true
   }
 }
