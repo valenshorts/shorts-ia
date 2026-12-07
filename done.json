@@ -790,8 +790,7 @@
     "youtube_id": "7BgyiH_JPOY",
     "date": "2026-12-07",
     "style": "cine",
-    "publish_at": "2026-12-07T21:00:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-07T21:00:00Z"
   },
   "065": {
     "title": "El plástico de burbujas era papel tapiz",
@@ -839,6 +838,22 @@
     "date": "2026-12-08",
     "style": "cine",
     "publish_at": "2026-12-09T00:30:00Z",
+    "comment_pending": true
+  },
+  "073": {
+    "title": "Los peces dorados tienen buena memoria",
+    "youtube_id": "m8qsJrMxz3w",
+    "date": "2026-12-09",
+    "style": "cine",
+    "publish_at": "2026-12-09T12:30:00Z",
+    "comment_pending": true
+  },
+  "080": {
+    "title": "Los girasoles siguen al sol",
+    "youtube_id": "OvrwdmzY1s4",
+    "date": "2026-12-09",
+    "style": "cine",
+    "publish_at": "2026-12-09T15:00:00Z",
     "comment_pending": true
   }
 }
