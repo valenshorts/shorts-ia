@@ -827,5 +827,21 @@
     "style": "manual",
     "publish_at": "2026-12-08T17:30:00Z",
     "comment_pending": true
+  },
+  "066": {
+    "title": "Los post-it nacieron de un pegamento malo",
+    "youtube_id": "yu_Xd99R92c",
+    "date": "2026-12-08",
+    "style": "cine",
+    "publish_at": "2026-12-08T21:00:00Z",
+    "comment_pending": true
+  },
+  "067": {
+    "title": "La penicilina por un descuido",
+    "youtube_id": "FNxf1Di3d-c",
+    "date": "2026-12-08",
+    "style": "cine",
+    "publish_at": "2026-12-09T00:30:00Z",
+    "comment_pending": true
   }
 }
