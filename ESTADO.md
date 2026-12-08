@@ -1,17 +1,17 @@
-# Estado automático (08/12 12:15)
+# Estado automático (08/12 15:29)
 
-**Próximo id libre: 169**  ·  próximo día libre en YouTube: 2026-12-09
+**Próximo id libre: 176**  ·  próximo día libre en YouTube: 2026-12-15
 
 ## YouTube
-Programados: 08/12: 14:30 141, 18:00 156, 21:30 155; 09/12: 09:30 157, 12:00 166
-En cola sin subir: 31 (10/12: 158, 159; 11/12: 161, 160; 12/12: 162, 163; 13/12: 164, 165; 14/12: 167, 168; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
+Programados: 08/12: 18:00 156, 21:30 155; 09/12: 09:30 157, 12:00 166
+En cola sin subir: 33 (09/12: 169, 175; 10/12: 158, 159; 11/12: 161, 160; 12/12: 162, 163; 13/12: 164, 165; 14/12: 167, 168; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054
 Hay material hasta el 16/12 (8 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 08/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 08/12: 16:00 **vacío** | 19:00 pez_loro | 21:30 **vacío**
 - 09/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 10/12: 13:00 cocodrilo | 16:00 **vacío** | 19:00 pepino_de_mar | 21:30 **vacío**
 - 11/12: 13:00 rata_topo | 16:00 **vacío** | 19:00 buitre | 21:30 **vacío**
@@ -19,11 +19,11 @@ No publicar nunca: 135, 136, 140
 - 13/12: 13:00 lagarto_cornudo | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 14/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 15/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 25
+Huecos en los próximos 8 días: 23
 
 ## Otras colas
-Instagram: 15 públicos en YouTube sin subir a Instagram
-TikTok (borradores del workflow): 9 sin mandar
+Instagram: 16 públicos en YouTube sin subir a Instagram
+TikTok (borradores del workflow): 10 sin mandar
 Pedidos de seguidores sin hacer: 2 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta
 
 ## Corridas de GitHub (48 h)
@@ -60,3 +60,4 @@ Todo OK
 28. 08/12 08/12 Textos de TikTok de 157-165 reescritos con 'Este bicho…' sin nombrar al animal (idea.tiktok). Si Valentín ya subió alguno con el texto viejo, no pasa nada. YouTube: de 14/12 en adelante solo quedan 057, 062, 072, 082, 085, 087 con manual/<id>.mp4; preguntar si arma otra tanda de bichos para 14/12+.
 29. 08/12 08/12 Formato consejo absurdo EN PRUEBA: 166 heladera (YouTube 09/12 12:00), 167 inodoro y 168 almohada (cola 14/12). Mirar cómo andan antes de hacer más. TikTok: los sube Valentín a mano.
 30. 08/12 08/12 TikTok programados con Chrome: cocodrilo 10/12 13:00, pepino 10/12 19:00, rata topo 11/12 13:00, buitre 11/12 19:00, pez bruja 12/12 13:00, escarabajo 12/12 19:00, lagarto 13/12 13:00. FALTA zorrino 13/12 19:00 (se cortó Chrome antes de programarlo): tt archivo zorrino 13/12 19:00.
+31. 08/12 08/12 Tanda bichos (pedido Valentín, 3/día hoy y mañana): pez loro 169, mosca 170 (saludo a beni.cab por regalos), koala 171, estrella de mar 172, langosta 173, hormiga zombi 174. Todos armados (control OK) y PUBLICADOS en la cola de YouTube (09/12 169-170, 15/12 171-172, 16/12 173-174). TikTok: pez loro programado 08/12 19:00 (marcado). TikTok cortó las comprobaciones del día ('límite de comprobaciones'), así que los otros 5 los programa Valentín a mano (mosca 08/12 21:30 ya cargada en una pestaña de Chrome; koala 08/12 23:00; estrella 09/12 13:00; langosta 09/12 19:00; hormiga 09/12 21:30). Si lo hace: canal.py tt marcar mosca 08/12 21:30 koala 08/12 23:00 estrella_de_mar 09/12 13:00 langosta 09/12 19:00 hormiga_zombi 09/12 21:30
