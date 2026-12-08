@@ -421,10 +421,12 @@ def validar(carpetas, solo_guion=False):
         elif seg > 50 or seg < 15:
             A(f'dura unos {seg:.0f} s')
         primera = esc[0]['text'].strip()
-        llamado = primera.split(':', 1)[0] if ':' in primera[:45] else ''
-        if not llamado or not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero'}
-                                  for w in palabras(llamado)):
-            E('la narración tiene que arrancar con el llamado zarpado y dos puntos ("Escuchame, forro: …"). '
+        # 08/12: el llamado ("Escuchame, forro:") es opcional; lo que no puede faltar es una puteada en la primera frase
+        # (fórmula de los mejores: dato fuerte + puteada al protagonista, como cucaracha/panda/ornitorrinco)
+        frase1 = re.split(r'[.!?]', primera)[0]
+        if not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero', 'chanta'}
+                   for w in palabras(frase1)):
+            E('la primera frase tiene que pegar: dato fuerte + puteada (al protagonista o un llamado tipo "Escuchame, forro:"). '
               f'Arranca: «{primera[:50]}»')
         ins = [w for w in palabras(texto) if norm(w) in {norm(i) for i in INSULTOS}]
         if not ins:

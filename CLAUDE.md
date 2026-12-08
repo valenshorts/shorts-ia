@@ -23,8 +23,18 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
    Si Valentín lo sube a mano: `python3 canal.py tt manual <c>` (original a outputs + descripción). `tt plan` = huecos.
 6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
 
+## Fórmula ganadora (08/12, pedido de Valentín: TODOS los videos nuevos así)
+Los mejores en todas las redes son cucaracha (113), panda (123, 43.600 vistas en IG) y ornitorrinco (124, top de
+YouTube). Leer sus guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
+- El protagonista es UN bicho/cosa con algo extremo o asqueroso, tratado como un personaje chanta: las puteadas van
+  contra él ("la hija de puta más indestructible del planeta", "el muy forro", "hasta el dedo es chanta").
+- Primera frase = el dato más fuerte + puteada al protagonista, sin intro. Nada de "hoy te cuento".
+- 7-8 frases cortas, un dato por frase, cada una con remate. Humor escatológico/absurdo cuando el dato lo da (caga 40 veces por día).
+- Cierre que se da vuelta hacia el espectador ("y esta forra sigue acá, en tu cocina", "vos estás bien, gil").
+- El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.
+
 ## Reglas de contenido
-- Arranca con llamado zarpado + dos puntos ("Escuchame, forro:", "Pará de scrollear, sorete:"), variando el llamado.
+- Arranca fuerte: dato + puteada al protagonista (ver fórmula). El llamado zarpado ("Escuchame, forro:") es opcional, variando.
 - Puteadas casi en cada frase, re picantes y variadas (la concha de la lora, la puta madre, forro de mierda, sorete,
   cabeza de termo, gil de goma, papafrita, zapallo, mamerto, pelandrún, chanta…). No repetir nabo/tarado/otario.
 - Datos reales y verificados, de todos los temas. Nada de videos random (rechazado). Rioplatense con voseo.
