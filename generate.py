@@ -903,6 +903,8 @@ def make_one(ideas, done, slot):
     hechos = {p.stem for p in manual_dir.glob("*.mp4")} if manual_dir.exists() else set()
     resub = load_resubidos()
     rehacer = [k for k, r in resub.items() if r.get("estado") == "rehacer" and k in done]
+    if CFG.get("solo_manual"):  # 08/12 Valentín: nada de videos con el motor viejo (gastan ElevenLabs al pedo)
+        rehacer = []
     if rehacer and resubido_ese_dia(resub, done, slot):
         log(f"Ya sale un video rehecho ese día: los que faltan ({', '.join(rehacer)}) esperan al próximo.")
         rehacer = []
@@ -912,6 +914,11 @@ def make_one(ideas, done, slot):
         return rehacer_uno(idea, done, slot, resub)
     dia = slot_day(iso(slot)) if slot else today_ar()  # "desde" en ideas.json: esa idea no sale antes de ese día (AR)
     pending = [i for i in ideas if i["id"] not in done and i.get("desde", "") <= dia]
+    if CFG.get("solo_manual"):  # solo los hechos a mano (manual/<id>.mp4); el resto espera, sin generar nada
+        sin = [i["id"] for i in pending if i["id"] not in hechos]
+        pending = [i for i in pending if i["id"] in hechos]
+        if sin:
+            log(f"solo_manual: no se generan con el motor viejo ({', '.join(sin[:20])})")
     if not pending:
         log("No quedan ideas nuevas. Agregá más a ideas.json.")
         return "noideas"
@@ -1206,7 +1213,8 @@ def main():
             log(f"Ya hay videos de sobra programados (el próximo horario libre es el {ar_text(iso(slot))} AR): por ahora no hace falta preparar más.")
             return
         log(f"Próximo horario libre: {ar_text(iso(slot)) + ' AR' if slot else 'publicar ya'}")
-        ideas = refill_ideas(ideas, done)
+        if not CFG.get("solo_manual"):  # con solo_manual no se escriben ideas automáticas
+            ideas = refill_ideas(ideas, done)
         result = make_one(ideas, done, slot)
         if result != "uploaded" or time.time() - T0 > CFG.get("more_videos_if_minutes_left", 30) * 60:
             break
