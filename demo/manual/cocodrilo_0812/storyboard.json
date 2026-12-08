@@ -1,0 +1,298 @@
+{
+ "id": "158",
+ "title": "El cocodrilo muerde como una tonelada y no puede sacar la lengua (pedido de Andrés Marote)",
+ "nota": "Creado con canal.py nuevo el 08/12.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El cocodrilo tiene la mordida más fuerte del planeta, y el muy forro no puede ni sacar la lengua."
+  },
+  {
+   "key": "mordida",
+   "text": "Un cocodrilo de agua salada muerde con la fuerza de una tonelada y media, la concha de la lora."
+  },
+  {
+   "key": "cinta",
+   "text": "Pero los músculos para abrir la boca son tan flojos que se la cerrás con cinta de embalar. Un patovica con mandíbula de goma."
+  },
+  {
+   "key": "lengua",
+   "text": "Y la lengua la tiene pegada al piso de la boca. No te la puede sacar ni para burlarse, el sorete."
+  },
+  {
+   "key": "piedras",
+   "text": "Traga piedras a propósito, boludo. Le sirven para moler la comida en la panza y para hundirse mejor."
+  },
+  {
+   "key": "huesos",
+   "text": "Se morfa al bicho entero, con huesos y todo, y lo disuelve con el ácido de la panza, la puta madre."
+  },
+  {
+   "key": "llora",
+   "text": "Encima llora mientras come. Las lágrimas de cocodrilo existen, el muy chanta."
+  },
+  {
+   "key": "cierre",
+   "text": "Me lo pidió Andrés Marote. Ahí tenés, Andrés: te arranca una pierna, pero lo callás con cinta. Como a vos, bocón."
+  }
+ ],
+ "keywords": [
+  "cocodrilo",
+  "tiene",
+  "mordida",
+  "fuerte",
+  "planeta",
+  "puede",
+  "sacar",
+  "lengua",
+  "salada",
+  "muerde",
+  "fuerza",
+  "tonelada",
+  "media",
+  "músculos",
+  "abrir",
+  "flojos",
+  "cerrás",
+  "cinta",
+  "embalar",
+  "patovica",
+  "mandíbula",
+  "pegada",
+  "burlarse",
+  "traga",
+  "piedras",
+  "propósito",
+  "sirven",
+  "moler",
+  "comida",
+  "panza"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.6,
+   "palabra": "lengua"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "tonelada"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "cinta"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "pegada"
+  },
+  {
+   "tipo": "subida",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "piedras"
+  },
+  {
+   "tipo": "boom",
+   "escena": 5,
+   "gain": 0.6,
+   "palabra": "ácido"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "llora"
+  },
+  {
+   "tipo": "campana",
+   "escena": 7,
+   "gain": 0.5,
+   "palabra": "Andrés"
+  }
+ ],
+ "idea": {
+  "title": "El cocodrilo muerde como una tonelada y no puede sacar la lengua (pedido de Andrés Marote)",
+  "yt_title": "El cocodrilo no puede sacar la lengua 🐊",
+  "narration": "El cocodrilo de agua salada tiene la mordida más fuerte medida (unos 16.400 N, ~1,7 t). Los músculos que abren la mandíbula son débiles y se la puede mantener cerrada con cinta. La lengua está unida al piso de la boca por una membrana. Traga piedras (gastrolitos) que ayudan a triturar y como lastre. Digiere huesos con un ácido gástrico muy fuerte. Lagrimea mientras come.",
+  "scenes": [
+   {
+    "image": "cartoon cocodrilo"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "cocodrilo",
+   "animales",
+   "reptiles"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "lengua",
+   "tonelada"
+  ],
+  "question": "¿Sabías que el cocodrilo no puede sacar la lengua? 🐊",
+  "tiktok": "Muerde con una tonelada y media de fuerza pero se la cerrás con cinta de embalar y encima no puede sacar la lengua: el patovica más chanta del pantano 🐊 Pedido de Andrés Marote. ¿Le pondrías la cinta vos? #cocodrilo #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-10"
+ },
+ "pedido": "Andrés Marote"
+}
