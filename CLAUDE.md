@@ -39,6 +39,11 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - Cierre que se da vuelta hacia el espectador ("y esta forra sigue acá, en tu cocina", "vos estás bien, gil").
 - El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.
 
+## Videos de truco 3D (Claude vs ChatGPT, serie)
+Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Blender + montaje
+(`python3 truco3d/hacer.py truco3d/guiones/<base>.json todo`). Ya salieron 175 y 176. Lo próximo: la final con el
+"montaje v3" (menos cosas en pantalla, zona segura). Las cartas son CC BY-SA 3.0: crédito siempre (campo `credito`).
+
 ## Reglas de contenido
 - Arranca fuerte: dato + puteada al protagonista (ver fórmula). El llamado zarpado ("Escuchame, forro:") es opcional, variando.
 - Puteadas casi en cada frase, re picantes y variadas (la concha de la lora, la puta madre, forro de mierda, sorete,

@@ -1,0 +1,57 @@
+import json, sys, os
+# uso: python3 trabajos.py guion.json carpeta_renders salida_dir
+G = json.load(open(sys.argv[1]))
+O = os.path.abspath(sys.argv[2])
+SAL = sys.argv[3]
+orden = [e["carta"] for e in G["eventos"] if e.get("accion") == "tirar"]
+def jug(k): return orden[:k]
+T, vistos = [], set()
+def add(d):
+    if d["out"] not in vistos:
+        vistos.add(d["out"]); T.append(d)
+def pose_key(p): return "_".join(f"{k}{v}" for k, v in sorted(p.items())) or "n"
+def cu(q, est, pose, boca):
+    out = f"{O}/cu_{q}_J{est}_{pose_key(pose)}_{boca}.png"
+    add({"out": out, "cam": f"CU_{q}", "jugadas": jug(est), "repartido": True, "boca": {q: boca}, "pose": {q: pose}})
+    return out
+est = 0
+plan = []
+for i, e in enumerate(G["eventos"]):
+    if "texto" not in e:
+        continue
+    q, p = e["quien"], e.get("pose", {})
+    for b in (0, 1):
+        cu(q, est, p, b)
+    if e.get("pensamiento_antes") or e.get("pensamiento"):
+        cu(q, est, dict(p, mirada=1), 0)
+    if e.get("sena"):
+        cu(q, est + 1, {"ceja": -1, "sonrisa": 1}, 0)
+    if e.get("tension"):              # reacción del otro: transpira
+        otro = "gpt" if q == "claude" else "claude"
+        cu(otro, est, {"sudor": 1, "mirada": 1}, 0)
+    if e.get("accion") == "tirar":
+        c = e["carta"]
+        n = 24 if e.get("lenta") else 9
+        cam = "MESA_BAJA" if e.get("lenta") else "MESA"
+        for f in range(n):
+            add({"out": f"{O}/vuelo_{c}_{f}.png", "cam": cam, "jugadas": jug(est), "repartido": True,
+                 "vuelo": {"carta": c, "t": f / (n - 1)}, "lowres": not e.get("lenta")})
+        est += 1
+        add({"out": f"{O}/mesa_J{est}.png", "cam": "MESA", "jugadas": jug(est), "repartido": True})
+        if e.get("lenta"):
+            add({"out": f"{O}/baja_J{est}.png", "cam": "MESA_BAJA", "jugadas": jug(est), "repartido": True})
+# planos generales y reparto
+add({"out": f"{O}/wide_pre.png", "cam": "WIDE", "jugadas": [], "repartido": False})
+add({"out": f"{O}/wide_D0.png", "cam": "WIDE", "jugadas": [], "repartido": True})
+add({"out": f"{O}/mesa_J0.png", "cam": "MESA", "jugadas": [], "repartido": True})
+add({"out": f"{O}/wide_final.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {"claude": 1},
+     "pose": {"claude": {"salto": 1, "sonrisa": 1}, "gpt": {"sudor": 1, "mirada": 1}}})
+add({"out": f"{O}/wide_final2.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {"claude": 0},
+     "pose": {"claude": {"salto": 0, "sonrisa": 1}, "gpt": {"sudor": 1, "mirada": 1}}})
+for f in range(14):
+    add({"out": f"{O}/reparto_{f}.png", "cam": "WIDE", "jugadas": [], "repartido": False, "reparto_t": f / 13, "lowres": True})
+alta = [t for t in T if not t.get("lowres")]
+baja = [t for t in T if t.get("lowres")]
+json.dump(alta, open(os.path.join(SAL, "trab_alta.json"), "w"))
+json.dump(baja, open(os.path.join(SAL, "trab_baja.json"), "w"))
+print(len(alta), len(baja))

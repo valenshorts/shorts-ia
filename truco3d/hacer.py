@@ -1,0 +1,99 @@
+"""Hace un video de truco 3D de punta a punta (Claude vs ChatGPT u otros). Ver truco3d/README.md.
+
+Uso (desde la raíz del repo):
+  python3 truco3d/hacer.py truco3d/guiones/<base>.json voces     # sube lineas.json, lanza el workflow, espera y baja los wav
+  python3 truco3d/hacer.py truco3d/guiones/<base>.json render    # instala bpy si falta y renderiza (saltea lo ya hecho)
+  python3 truco3d/hacer.py truco3d/guiones/<base>.json prueba    # montaje rápido + hoja de control (control/hoja.jpg)
+  python3 truco3d/hacer.py truco3d/guiones/<base>.json final     # montaje en calidad del canal (CRF 16 slow)
+  python3 truco3d/hacer.py truco3d/guiones/<base>.json todo      # voces + render + prueba
+Trabaja en /home/claude/truco3d_trabajo/<base>/ (renders, voces, control, mp4).
+"""
+import json, os, subprocess, sys, time, glob, shutil
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+K = os.path.join(REPO, "truco3d")
+GUION = os.path.abspath(sys.argv[1])
+PASO = sys.argv[2] if len(sys.argv) > 2 else "todo"
+G = json.load(open(GUION))
+BASE = G["base"]
+TR = f"/home/claude/truco3d_trabajo/{BASE}"
+REND, VOC = f"{TR}/renders", f"{TR}/voces"
+os.makedirs(REND, exist_ok=True)
+
+def sh(*c, **kw):
+    print("$", " ".join(map(str, c)), flush=True)
+    return subprocess.run(list(map(str, c)), check=True, **kw)
+
+def voces():
+    carpeta = f"demo/truco/{BASE}"
+    os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
+    lineas = [{"i": i, "quien": e["quien"], "texto": e["texto"]} for i, e in enumerate(G["eventos"]) if "texto" in e]
+    json.dump(lineas, open(f"{REPO}/{carpeta}/lineas.json", "w"), ensure_ascii=False, indent=1)
+    print(f"{len(lineas)} líneas, {sum(len(l['texto']) for l in lineas)} caracteres (~créditos de ElevenLabs)")
+    sh("git", "-C", REPO, "pull", "-q", "--rebase")
+    sh("git", "-C", REPO, "add", f"{carpeta}/lineas.json")
+    subprocess.run(["git", "-C", REPO, "commit", "-qm", f"Truco 3D: líneas de {BASE}"])
+    sh("git", "-C", REPO, "-c", "push.negotiate=true", "push", "-q", "origin", "main")
+    antes = subprocess.run(["gh", "run", "list", "-w", "voces_truco.yml", "-L", "1", "--json", "databaseId", "-q", ".[0].databaseId"],
+                           cwd=REPO, capture_output=True, text=True).stdout.strip()
+    time.sleep(3)
+    sh("gh", "api", "-X", "POST", "repos/valenshorts/shorts-ia/actions/workflows/voces_truco.yml/dispatches",
+       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", f"inputs[voz_gpt]={G.get('voz_gpt', 'nPczCjzI2devNBz1zQrb')}", cwd=REPO)
+    for _ in range(90):
+        time.sleep(10)
+        r = subprocess.run(["gh", "run", "list", "-w", "voces_truco.yml", "-L", "1", "--json", "databaseId,status,conclusion"],
+                           cwd=REPO, capture_output=True, text=True).stdout
+        j = json.loads(r or "[]")
+        if j and str(j[0]["databaseId"]) != antes and j[0]["status"] == "completed":
+            if j[0]["conclusion"] != "success":
+                sys.exit(f"el workflow de voces falló: gh run view {j[0]['databaseId']} --log-failed")
+            break
+    else:
+        sys.exit("el workflow de voces no terminó en 15 min")
+    sh("git", "-C", REPO, "pull", "-q", "--rebase")
+    shutil.rmtree(VOC, ignore_errors=True)
+    shutil.copytree(f"{REPO}/{carpeta}/voces", VOC)
+    t = json.load(open(f"{VOC}/tiempos.json"))
+    print(f"voces listas: {len(t)} líneas, {sum(v['dur'] for v in t.values()):.1f} s de diálogo")
+
+def render():
+    try:
+        import bpy  # noqa
+    except ImportError:
+        sh(sys.executable, "-m", "pip", "install", "-q", "bpy", "--break-system-packages")
+    sh(sys.executable, f"{K}/trabajos.py", GUION, REND, TR)
+    env = dict(os.environ, GUION=GUION)
+    for nombre, res in (("trab_alta.json", ("540", "960", "14")), ("trab_baja.json", ("432", "768", "7"))):
+        tr = [x for x in json.load(open(f"{TR}/{nombre}")) if not os.path.exists(x["out"])]
+        if not tr:
+            continue
+        json.dump(tr, open(f"{TR}/_pend.json", "w"))
+        print(f"renderizando {len(tr)} ({nombre})…", flush=True)
+        sh(sys.executable, f"{K}/escena.py", f"{TR}/_pend.json", f"{K}/cartas", *res, env=env,
+           stdout=open(f"{TR}/render.log", "a"), stderr=subprocess.STDOUT)
+    print("renders:", len(glob.glob(f"{REND}/*.png")))
+
+def montar(final):
+    env = dict(os.environ, GUION=GUION, TRABAJO=TR, RENDERS=REND, CARTAS=f"{K}/cartas",
+               PRESET="slow" if final else "veryfast", CRF="16" if final else "20")
+    salida = f"{TR}/{BASE}{'' if final else '_prueba'}.mp4"
+    shutil.rmtree(f"{TR}/control", ignore_errors=True)
+    sh(sys.executable, f"{K}/montaje.py", salida, VOC if os.path.exists(f"{VOC}/tiempos.json") else "", env=env)
+    from PIL import Image
+    fs = sorted(glob.glob(f"{TR}/control/*.jpg"))
+    ims = [Image.open(f).resize((180, 320)) for f in fs]
+    cols = 10
+    hoja = Image.new("RGB", (180 * cols, 320 * ((len(ims) + cols - 1) // cols)))
+    for i, im in enumerate(ims):
+        hoja.paste(im, ((i % cols) * 180, (i // cols) * 320))
+    hoja.save(f"{TR}/control/hoja.jpg")
+    print("video:", salida, "· hoja:", f"{TR}/control/hoja.jpg")
+
+if PASO in ("voces", "todo"):
+    voces()
+if PASO in ("render", "todo"):
+    render()
+if PASO in ("prueba", "todo"):
+    montar(False)
+if PASO == "final":
+    montar(True)

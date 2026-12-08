@@ -1,0 +1,74 @@
+# truco3d — videos de truco en 3D (Claude vs ChatGPT y la serie)
+
+Videos verticales hechos 100% por código: escena en Blender (bpy), montaje en Python (PIL + ffmpeg),
+voces con ElevenLabs en GitHub. Ya salieron: **175** (mano 1, gana GPT) y **176** (la revancha, gana Claude).
+Lo que sigue: **la final** (¿Gemini o Grok?) con el **montaje v3** de abajo.
+
+## Arrancar en un chat nuevo (lo que hay que hacer, en orden)
+1. `add_repo(valenshorts, shorts-ia, access="push")`, clonar en `/home/claude/shorts-ia`, `python3 canal.py estado`.
+2. Leer este README entero (no hace falta leer nada más del proyecto).
+3. Si Valentín aprobó el **montaje v3**: implementarlo en `montaje.py` (ver lista) y probarlo con los renders
+   de la revancha (`hacer.py truco3d/guiones/revancha.json render` los regenera si no están; tarda ~35 min) o,
+   más barato, directo con el guion nuevo.
+4. Escribir `truco3d/guiones/<base>.json` (copiar `revancha.json`). Validar las reglas del truco A MANO (abajo).
+5. `python3 truco3d/hacer.py truco3d/guiones/<base>.json todo` (voces ~5 min + render ~35-45 min + prueba ~2 min).
+   Correr el render con `run_in_background` y esperar en el mismo turno (si el turno termina, el proceso muere).
+6. Mirar `control/hoja.jpg`. Si está bien: `hacer.py … final` y mandarle el mp4 a Valentín (UN archivo).
+7. Con su OK, publicar (ver "Publicar").
+
+## Archivos
+- `escena.py`: escena Blender. Lee una lista de trabajos (json) y renderiza todo en una sesión.
+  Cámaras: `WIDE`, `MESA`, `MESA_BAJA` (a ras de la mesa, para la cámara lenta), `CU_claude`, `CU_gpt`.
+  Poses por jugador: `boca` 0/1, `ceja` 1 enojo / -1 arriba (seña), `sonrisa`, `sorpresa` (boca en O),
+  `mirada` (abajo), `sudor`, `salto`. Jugadores: discos con cara (Claude naranja, GPT verde), **sin logos reales**.
+- `trabajos.py guion.json renders/ trabajo/`: arma `trab_alta.json` (planos) y `trab_baja.json` (tiradas y reparto).
+- `montaje.py salida.mp4 [voces]`: montaje completo (cold open, cantos, pensamientos, seña, mostrar envido,
+  barra de probabilidad, anotador, subtítulos karaoke, música y efectos por código, humo, luz roja).
+- `hacer.py`: orquesta todo (voces → render → montaje). Trabaja en `/home/claude/truco3d_trabajo/<base>/`.
+- `cartas/`: baraja española clásica, 40 cartas + `dorso.png` (500x770). **Licencia CC BY-SA 3.0** (ver `cartas/LICENCIA.md`):
+  el crédito va SIEMPRE en la descripción → campo `credito` en `ideas.json` (generate.py e instagram.yml lo agregan solos).
+  Valentín rechazó cartas dibujadas por código: tienen que ser las del mazo de truco normal.
+
+## Formato del guion (`guiones/*.json`)
+- `base`, `puntos_inicio`, `mano` (quién es mano), `manos` ({"claude": ["1e","6c","5c"], "gpt": [...]}; palos o/c/e/b),
+  `cold_open` (índice del evento que se muestra primero), `probabilidad` ([[índice_evento, %Claude], …]),
+  `censura` ({"puta": "p*ta"}), `voz_gpt` (opcional, ID de ElevenLabs).
+- `eventos`: `{"tipo":"titulo"}` · `{"tipo":"cierre"}` · líneas `{"quien","texto", "pose":{…}, "canto":"TRUCO",
+  "accion":"repartir|tirar|mostrar", "carta":"4b", "lenta":1, "pensamiento":"…", "pensamiento_antes":"…",
+  "sena":"ancho de espada", "tension":1, "puntos":{"claude":3}}`.
+- El texto de cierre ("GANÓ CLAUDE 31 A 27", la pregunta) está en `montaje.py` (sección cierre): cambiarlo por guion.
+- Voces: Claude = voz clonada de Valentín; ChatGPT = voz de stock. Para otros personajes (Gemini, Grok) hay que
+  agregar su voz al workflow `voces_truco.yml` (hoy solo sabe `claude` y `gpt`) y su color/nombre en escena y montaje.
+
+## Reglas del truco que hay que chequear siempre (1 vs 1, sin flor, a 30)
+- Orden: 1e > 1b > 7e > 7o > 3 > 2 > 1c/1o > 12 > 11 > 10 > 7c/7b > 6 > 5 > 4.
+- Envido: dos del mismo palo = 20 + valores (10-12 valen 0); si no, la carta más alta. Mentir se descubre al final.
+- Falta envido: vale lo que le falta al que va ganando para llegar a 30 (si está en las buenas).
+- Truco 2, retruco 3, vale cuatro 4 (si se quiere). Gana la mano quien gana 2 de 3; el que gana una baza sale en la siguiente.
+
+## Montaje v3 — mejoras PROPUESTAS (08/12, Valentín: "hay demasiadas cosas en pantalla, subtítulos muy grandes")
+Zona segura medida (TikTok/Reels/Shorts): arriba tapan las pestañas hasta y≈210; a la derecha los botones en
+x>930, y 820-1560; abajo el texto y la música desde y≈1520. Hoy el marcador queda debajo de las pestañas, las
+manos caen en el texto de abajo y la mano de GPT bajo los botones.
+1. **Un solo HUD arriba, chico** (y 230-300): "CLAUDE 24 · 27 GPT" en una barra fina cuyo relleno ES la probabilidad
+   (se fusionan marcador y "¿Quién gana?"). Los palitos solo cuando cambian los puntos (aparecen, suman, se van).
+2. **Subtítulos chicos y sin caja**: Montserrat 900 de 44-48 px, máximo 2 líneas, borde negro y sombra, karaoke en
+   amarillo, en y≈1300-1420. Sin el nombre (el color del texto dice quién habla: naranja Claude, verde GPT).
+3. **Manos fuera de la pantalla fija**: mostrar la mano solo del que juega, chiquita y al lado de su disco, 1 s
+   antes de tirar; en la mesa se ven las cartas en 3D (cámara MESA más cerca para que se lean).
+4. **Máximo 2 elementos encima a la vez** (HUD + subtítulo, o HUD + canto). El canto reemplaza al subtítulo.
+5. **Cantos más prolijos**: más chicos (≈150 px), sin rotar todo el tiempo; golpe de zoom + flash de 2 cuadros.
+6. **Seña sin tapar la cara**: cartel arriba (y≈420) y flechas a las cejas; el disco se ve entero.
+7. **Encuadre**: bajar la cámara de los primeros planos para usar el tercio de abajo (hoy es piso oscuro vacío) y
+   dejar el disco centrado en y≈45 %.
+8. **Cartas que se lean**: plano detalle de cada carta tirada (0,5 s) y cartas agrandadas x4 con mejor filtro.
+9. **Menos rojo, más contraste**: la tensión con viñeta y latido de luz, no con filtro rojo fuerte.
+10. **Audio**: bajar la música cuando hablan (ducking), limitador, voces 2-3 dB más arriba.
+11. **Ritmo**: pensamientos de 1,6-1,8 s, cortes en el beat; apuntar a 55-65 s (más de 60 s cuenta para Creator Rewards).
+12. **Portada**: primer cuadro con el canto más fuerte y los dos discos, para la miniatura de TikTok.
+
+## Publicar (como 175 y 176)
+- Carpeta `demo/plugin/<base>/` con `video.mp4`, `plugin.json` ({"base","id"}) y `qa.txt` vacío; `demo/manual/<base>/storyboard.json`
+  con el bloque `idea` (incluido `credito`); `manual/<id>.mp4`; entrada en `ideas.json` con `desde` (indent 2) después
+  de los puteadores pendientes. **No** usar `canal.py publicar` (re-armaría con plugin.yml): commit + push a mano.
+- Instagram lo sube solo cuando sale en YouTube. TikTok: `canal.py tt archivo <base> DD/MM HH:MM` (19:00 rinde más) o lo sube Valentín.
