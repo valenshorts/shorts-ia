@@ -104,8 +104,9 @@ class Mano:
         p, e = PERS[quien], envido(self.cartas[quien])
         r = self.rng.random()
         canto = None
-        if e >= p["falta"] or (e >= p["real"] + 1 and self.falta_vale() <= 4):
-            canto = "falta envido"
+        gana_con_falta = self.puntos[quien] + self.falta_vale() >= self.a
+        if e >= p["falta"] or (e >= p["real"] + 1 and self.falta_vale() <= 4) or (gana_con_falta and e >= 29):
+            canto = "falta envido"            # si la falta te da el partido y tenés con qué, se canta la falta
         elif e >= p["real"]:
             canto = "real envido"
         elif e >= p["envido"] or r < p["farol_env"]:
@@ -130,6 +131,8 @@ class Mano:
                 elif self.rng.random() < pr["farol_env"] * 0.5 and ult == "envido":
                     sube = "real envido"
             umbral = pr["acepta_env"] + (2 if ult == "falta envido" else 1 if ult == "real envido" else 0)
+            if ult == "falta envido" and self.puntos[actual] + self.falta_vale() >= self.a:
+                umbral = max(umbral, 31)       # si la pierdo, pierdo el partido: solo con mucho
             if sube:
                 cadena.append((resp, sube)); actual = resp
                 continue
@@ -158,6 +161,11 @@ class Mano:
     def fin_envido_corta(self):
         return False
 
+    def pendiente(self, q):
+        """Puntos del envido que q ya tiene asegurados en esta mano (se anotan antes que el truco)."""
+        r = self.env_res
+        return r["valor"] if r and r["ganador"] == q else 0
+
     def valor_envido(self, cadena):
         v = 0
         for c in cadena:
@@ -185,6 +193,17 @@ class Mano:
         umbral = [p["truco"], p["retruco"], p["vale4"]][self.truco_nivel]
         v = self.eval_truco(quien)
         farol = self.rng.random() < p["farol"] * (1.5 if self.truco_nivel == 0 else 0.6)
+        falta_mia = self.a - self.puntos[quien] - self.pendiente(quien)
+        falta_otro = self.a - self.puntos[OTRO[quien]] - self.pendiente(OTRO[quien])
+        if falta_mia <= self.truco_val:
+            farol = False                 # con lo que ya vale la mano gano: no tiene sentido arriesgar
+            umbral = max(umbral, 0.9)
+        elif falta_mia <= self.truco_val + 1:
+            farol = False                 # me falta poco: subir solo con mano de verdad, nunca de farol
+            umbral = max(umbral, 0.72)
+        if falta_otro <= self.truco_val + 1:
+            umbral = max(umbral, 0.75)    # si el otro sube y me gana, se lleva el partido
+            farol = farol and self.rng.random() < 0.3
         if v < umbral and not farol:
             return
         nivel = self.truco_nivel
@@ -202,6 +221,10 @@ class Mano:
             pr = PERS[resp]
             vr = self.eval_truco(resp)
             acepta = pr["acepta_tr"] + 0.08 * nivel
+            if self.a - self.puntos[resp] - self.pendiente(resp) <= nivel + 1:
+                acepta = max(acepta, 0.5)        # no querer me deja a un punto: igual, quiero con algo decente
+            if self.a - self.puntos[quien] - self.pendiente(quien) <= nivel + 2 and vr < 0.7:
+                acepta = max(acepta, 0.62)       # si lo quiero y pierdo, él gana el partido
             if vr >= acepta or self.rng.random() < pr["farol"] * 0.4:
                 umbral_sube = [pr["retruco"], pr["vale4"], 9][nivel]
                 if nivel < 2 and (vr >= umbral_sube or self.rng.random() < pr["farol"] * 0.25):

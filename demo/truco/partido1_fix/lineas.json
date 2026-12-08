@@ -1,0 +1,57 @@
+[
+ {
+  "i": 702,
+  "quien": "gpt",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 1101,
+  "quien": "claude",
+  "texto": "Catorce a doce. Reparto la última."
+ },
+ {
+  "i": 1102,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 1103,
+  "quien": "claude",
+  "texto": "No quiero. Llevate el puntito, pobre."
+ },
+ {
+  "i": 1104,
+  "quien": "gpt",
+  "texto": "Seis de oro."
+ },
+ {
+  "i": 1105,
+  "quien": "claude",
+  "texto": "Once de basto. Primera mía."
+ },
+ {
+  "i": 1106,
+  "quien": "claude",
+  "texto": "Seis de copa."
+ },
+ {
+  "i": 1107,
+  "quien": "gpt",
+  "texto": "¡Doce de basto! Una y una, mandarina."
+ },
+ {
+  "i": 1108,
+  "quien": "gpt",
+  "texto": "Seis de basto… dale, que tengo fe."
+ },
+ {
+  "i": 1109,
+  "quien": "claude",
+  "texto": "Tres de oro. Chau, chatarra."
+ },
+ {
+  "i": 1110,
+  "quien": "claude",
+  "texto": "¡Quince! ¡Ganó Claude, la concha de tu hermana!"
+ }
+]

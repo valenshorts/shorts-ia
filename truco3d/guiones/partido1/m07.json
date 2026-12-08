@@ -34,12 +34,12 @@
   },
   {
    "quien": "gpt",
-   "texto": "¡Real envido!",
-   "canto": "REAL ENVIDO",
+   "texto": "¡Falta envido!",
+   "canto": "FALTA ENVIDO",
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "treinta de oro. Por una vez no miento"
+   "pensamiento_antes": "treinta de oro. Si me la quiere, gano el partido"
   },
   {
    "quien": "claude",

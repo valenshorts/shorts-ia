@@ -53,22 +53,6 @@
   },
   {
    "quien": "gpt",
-   "texto": "¡Truco!",
-   "canto": "TRUCO",
-   "pose": {
-    "ceja": 1
-   },
-   "pensamiento_antes": "no tengo nada. Absolutamente nada. Vamos igual"
-  },
-  {
-   "quien": "claude",
-   "texto": "Quiero.",
-   "pose": {
-    "ceja": 1
-   }
-  },
-  {
-   "quien": "gpt",
    "texto": "Seis de oro.",
    "accion": "tirar",
    "carta": "6o",
@@ -84,28 +68,47 @@
    "carta": "11b",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "pensamiento_antes": "me falta uno. Ni truco ni nada: la juego callado"
   },
   {
    "quien": "claude",
-   "texto": "¡Quiero retruco!",
-   "canto": "RETRUCO",
-   "pose": {
-    "ceja": 1
-   },
-   "pensamiento_antes": "me queda un tres… y le veo cara de nada"
+   "texto": "Seis de copa.",
+   "accion": "tirar",
+   "carta": "6c"
   },
   {
    "quien": "gpt",
-   "texto": "No quiero… me cago en Anthropic.",
+   "texto": "¡Doce de basto! Una y una, mandarina.",
+   "accion": "tirar",
+   "carta": "12b",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de basto… dale, que tengo fe.",
+   "accion": "tirar",
+   "carta": "6b",
    "pose": {
     "sudor": 1,
     "mirada": 1
    },
-   "tension": 1,
+   "pensamiento_antes": "si tiene basura, se lo empato"
+  },
+  {
+   "quien": "claude",
+   "texto": "Tres de oro. Chau, chatarra.",
+   "accion": "tirar",
+   "carta": "3o",
+   "lenta": 1,
+   "pose": {
+    "ceja": 1
+   },
    "puntos": {
     "gpt": 1,
-    "claude": 2
+    "claude": 1
    }
   },
   {

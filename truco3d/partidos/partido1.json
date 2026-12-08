@@ -668,7 +668,7 @@
     {
      "quien": "gpt",
      "tipo": "canto",
-     "canto": "REAL ENVIDO"
+     "canto": "FALTA ENVIDO"
     },
     {
      "quien": "claude",
@@ -723,7 +723,7 @@
     "claude": 9,
     "gpt": 8
    },
-   "picante": 10
+   "picante": 12
   },
   {
    "n": 8,
@@ -1061,16 +1061,6 @@
     },
     {
      "quien": "gpt",
-     "tipo": "canto",
-     "canto": "TRUCO",
-     "farol": true
-    },
-    {
-     "quien": "claude",
-     "tipo": "quiero"
-    },
-    {
-     "quien": "gpt",
      "tipo": "tirar",
      "carta": "6o",
      "nombre": "6 de oro",
@@ -1091,13 +1081,43 @@
     },
     {
      "quien": "claude",
-     "tipo": "canto",
-     "canto": "RETRUCO",
-     "farol": false
+     "tipo": "tirar",
+     "carta": "6c",
+     "nombre": "6 de copa",
+     "baza": 2
     },
     {
      "quien": "gpt",
-     "tipo": "no_quiero"
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "6b",
+     "nombre": "6 de basto",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "3o",
+     "nombre": "3 de oro",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "claude"
     },
     {
      "quien": "gpt",
@@ -1112,8 +1132,8 @@
     {
      "quien": "claude",
      "tipo": "puntos",
-     "suma": 2,
-     "por": "truco",
+     "suma": 1,
+     "por": "la mano",
      "marcador": {
       "claude": 15,
       "gpt": 13
@@ -1121,14 +1141,15 @@
     }
    ],
    "puntos_mano": {
-    "claude": 2,
+    "claude": 1,
     "gpt": 1
    },
    "marcador": {
     "claude": 15,
     "gpt": 13
    },
-   "picante": 9
+   "picante": 2
   }
- ]
+ ],
+ "nota": "Manos 7 y 11 rejugadas con la IA que mira el marcador (08/12, pedido de Valentín)."
 }
