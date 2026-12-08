@@ -75,5 +75,9 @@
   "idea_focus": "El Porqué de Todo es de TODOS los temas: espacio, cuerpo humano, ciencia, historia, comida, tecnología, inventos, deportes, lugares, dinero, idiomas, psicología, animales, vida cotidiana. Mezclá temas distintos en cada tanda, sin repetir siempre los mismos. Tono: re zarpado y gracioso, puteando al espectador casi en cada frase con puteadas fuertes y variadas (la concha de la lora, la puta madre, la puta que te parió, forro de mierda, sorete, pelotudo, mogólico, pajero, cabeza de termo…) y chistes cancheros. Siempre un dato real; nada de videos random sin dato. Arrancá con un dato que sorprenda en la primera frase.",
   "responder_pedidos": false,
   "respuesta_pedido": "Listo, {autor}, la concha de la lora: ya salió tu video de {tema}. Andá a verlo y comentá, salame 😂",
-  "solo_manual": true
+  "solo_manual": true,
+  "tt_mejores": [
+    "113",
+    "123"
+  ]
 }

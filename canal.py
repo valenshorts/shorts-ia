@@ -26,6 +26,8 @@ Estado:
   canal.py nota --borrar N          saca la nota N
   canal.py cierre                   escribe ESTADO.md en el repo (estado + notas) y lo sube. Al terminar cada chat
   canal.py resumen                  resumen de la semana (stats/resumen.md)
+  canal.py mejores [--aplicar] [--n 4]   ranking de los que mejor andan; --aplicar los vuelve a encolar (el 1 de
+                                    cada mes lo hace solo el workflow mejores.yml). TikTok: tt_mejores en config.json
   canal.py pedido hecho texto       marca hecho el pedido cuyo autor o texto contiene "texto"
 TikTok (registro en tiktok_programados.json del repo):
   canal.py tt plan [carpetas…]      huecos + descripción + línea JS que baja el video del repo y lo programa
@@ -1032,6 +1034,10 @@ def estado(imprimir=True):
     L += ['', '## Otras colas',
           f'Instagram: {len([k for k in publicos if k not in ig])} públicos en YouTube sin subir a Instagram',
           f'TikTok (borradores del workflow): {len([k for k in publicos if k not in ttd and num(k) >= 4])} sin mandar']
+    ttr = leer('tt_resubir.json', [])
+    if ttr:  # resubida mensual de los mejores (mejores.py): falta programarlos en TikTok
+        L.append(f'Resubir en TikTok (los mejores del mes, mejores.py): {len(ttr)} → ' +
+                 ', '.join(x['carpeta'] for x in ttr) + '  (tt archivo …; al terminar, vaciar tt_resubir.json)')
     ped = [p for p in leer('pedidos.json', {}).get('pedidos', []) if not p.get('hecho')]
     L.append(f'Pedidos de seguidores sin hacer: {len(ped)}' +
              (' → ' + '; '.join(f'{p["autor"]}: {p["texto"][:50]}' for p in ped[:5]) if ped else ''))
@@ -1101,6 +1107,7 @@ if __name__ == '__main__':
     elif cmd == 'repetido': repetido(args)
     elif cmd == 'id': print(proximo_id())
     elif cmd == 'estado': estado()
+    elif cmd == 'mejores': subprocess.run([sys.executable, os.path.join(REPO, 'mejores.py')] + args, cwd=REPO)
     elif cmd == 'nota' and args: nota(args)
     elif cmd == 'cierre': cierre()
     elif cmd == 'resumen': resumen()

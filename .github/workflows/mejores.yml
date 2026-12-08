@@ -1,0 +1,45 @@
+name: Resubir los mejores (mensual)
+
+# El 1 de cada mes, los 4 videos que mejor andan (YouTube + Instagram + los marcados de TikTok en config.json
+# "tt_mejores") vuelven a la cola de YouTube con el MISMO archivo final (sin rehacer voz: no gasta ElevenLabs).
+# De YouTube pasan solos a Instagram. TikTok queda anotado en tt_resubir.json (se programa desde el chat).
+on:
+  schedule:
+    - cron: "17 13 1 * *"   # 1 de cada mes, 10:17 AR
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cuántos videos"
+        required: true
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mejores
+  cancel-in-progress: false
+
+jobs:
+  mejores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Elegir y encolar
+        run: python mejores.py --aplicar --n "${{ github.event.inputs.n || '4' }}"
+      - name: Guardar
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add ideas.json resubidos_mensual.json tt_resubir.json manual/
+          git commit -m "Resubida mensual de los mejores" || { echo "nada para guardar"; exit 0; }
+          for i in 1 2 3 4; do
+            if git pull --rebase && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          exit 1
