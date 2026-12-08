@@ -1,0 +1,532 @@
+[
+ {
+  "i": 101,
+  "quien": "claude",
+  "texto": "Arrancamos de cero, chatarra. Reparto yo."
+ },
+ {
+  "i": 102,
+  "quien": "gpt",
+  "texto": "Seis de oro. Para ir calentando."
+ },
+ {
+  "i": 103,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 104,
+  "quien": "gpt",
+  "texto": "Quiero, papafrita."
+ },
+ {
+  "i": 105,
+  "quien": "claude",
+  "texto": "Once de copa. Primera mía."
+ },
+ {
+  "i": 106,
+  "quien": "claude",
+  "texto": "Dos de oro. Mirá cómo te paso por arriba."
+ },
+ {
+  "i": 107,
+  "quien": "gpt",
+  "texto": "Cinco de basto… la puta madre."
+ },
+ {
+  "i": 108,
+  "quien": "claude",
+  "texto": "Dos a cero. Andá acostumbrándote."
+ },
+ {
+  "i": 201,
+  "quien": "gpt",
+  "texto": "Dos a cero, nada. Reparto yo y te doy vuelta."
+ },
+ {
+  "i": 202,
+  "quien": "claude",
+  "texto": "Cinco de copa."
+ },
+ {
+  "i": 203,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 204,
+  "quien": "claude",
+  "texto": "No quiero. No te creo nada, pero no quiero."
+ },
+ {
+  "i": 205,
+  "quien": "gpt",
+  "texto": "Seis de espada. Primera mía."
+ },
+ {
+  "i": 206,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 207,
+  "quien": "claude",
+  "texto": "No quiero, la concha de tu madre."
+ },
+ {
+  "i": 208,
+  "quien": "gpt",
+  "texto": "Seis de envido tenía, gil. Dos a dos."
+ },
+ {
+  "i": 301,
+  "quien": "claude",
+  "texto": "Dos a dos. Reparto y te rompo el orto."
+ },
+ {
+  "i": 302,
+  "quien": "gpt",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 303,
+  "quien": "claude",
+  "texto": "No quiero. Con veinte no me suicido."
+ },
+ {
+  "i": 304,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 305,
+  "quien": "claude",
+  "texto": "Quiero, mamerto."
+ },
+ {
+  "i": 306,
+  "quien": "gpt",
+  "texto": "Siete de oro."
+ },
+ {
+  "i": 307,
+  "quien": "claude",
+  "texto": "Seis de copa. Ni para el arranque."
+ },
+ {
+  "i": 308,
+  "quien": "gpt",
+  "texto": "Seis de oro, para ver."
+ },
+ {
+  "i": 309,
+  "quien": "claude",
+  "texto": "Once de basto. Una y una, forro."
+ },
+ {
+  "i": 310,
+  "quien": "claude",
+  "texto": "Doce de basto. Dale, mostrá."
+ },
+ {
+  "i": 311,
+  "quien": "gpt",
+  "texto": "Siete de espada, la concha de la lora."
+ },
+ {
+  "i": 312,
+  "quien": "claude",
+  "texto": "Cinco a dos… y encima tenía treinta y tres."
+ },
+ {
+  "i": 401,
+  "quien": "gpt",
+  "texto": "Cinco a dos. Reparto y sigo cobrando."
+ },
+ {
+  "i": 402,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 403,
+  "quien": "gpt",
+  "texto": "Quiero. No me asustás, mandarina."
+ },
+ {
+  "i": 404,
+  "quien": "claude",
+  "texto": "Doce de espada."
+ },
+ {
+  "i": 405,
+  "quien": "gpt",
+  "texto": "Dos de oro. Primera mía, mandarina."
+ },
+ {
+  "i": 406,
+  "quien": "gpt",
+  "texto": "Seis de copa."
+ },
+ {
+  "i": 407,
+  "quien": "claude",
+  "texto": "Doce de basto. Una y una."
+ },
+ {
+  "i": 408,
+  "quien": "claude",
+  "texto": "Y el siete de oro, sorete."
+ },
+ {
+  "i": 409,
+  "quien": "gpt",
+  "texto": "Once de espada… me cago en todo."
+ },
+ {
+  "i": 501,
+  "quien": "claude",
+  "texto": "Cuatro a cinco. Reparto, y agarrate."
+ },
+ {
+  "i": 502,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 503,
+  "quien": "claude",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 504,
+  "quien": "gpt",
+  "texto": "Quiero… creo."
+ },
+ {
+  "i": 505,
+  "quien": "gpt",
+  "texto": "Once de basto."
+ },
+ {
+  "i": 506,
+  "quien": "claude",
+  "texto": "Doce de espada. Primera mía."
+ },
+ {
+  "i": 507,
+  "quien": "claude",
+  "texto": "Doce de copa, para que te ilusiones."
+ },
+ {
+  "i": 508,
+  "quien": "gpt",
+  "texto": "¡Dos de copa! Una y una, mandarina."
+ },
+ {
+  "i": 509,
+  "quien": "claude",
+  "texto": "Dale, tirá lo que te queda. Yo tengo el ancho."
+ },
+ {
+  "i": 510,
+  "quien": "gpt",
+  "texto": "Me voy al mazo. Hijo de puta."
+ },
+ {
+  "i": 511,
+  "quien": "claude",
+  "texto": "Siete a cinco. Ahí te quiero ver."
+ },
+ {
+  "i": 601,
+  "quien": "gpt",
+  "texto": "Siete a cinco. Reparto y te bajo los humos."
+ },
+ {
+  "i": 602,
+  "quien": "claude",
+  "texto": "Once de basto."
+ },
+ {
+  "i": 603,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 604,
+  "quien": "claude",
+  "texto": "Quiero, cabeza de termo."
+ },
+ {
+  "i": 605,
+  "quien": "gpt",
+  "texto": "Uno de copa. Primera mía."
+ },
+ {
+  "i": 606,
+  "quien": "gpt",
+  "texto": "Diez de basto."
+ },
+ {
+  "i": 607,
+  "quien": "claude",
+  "texto": "Dos de oro. Una y una, gil."
+ },
+ {
+  "i": 608,
+  "quien": "claude",
+  "texto": "Diez de oro… dale, decime que tenés basura."
+ },
+ {
+  "i": 609,
+  "quien": "gpt",
+  "texto": "Tres de oro. Basura tu vieja."
+ },
+ {
+  "i": 610,
+  "quien": "claude",
+  "texto": "Siete a siete. La puta madre."
+ },
+ {
+  "i": 701,
+  "quien": "claude",
+  "texto": "Siete iguales. Reparto."
+ },
+ {
+  "i": 702,
+  "quien": "gpt",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 703,
+  "quien": "claude",
+  "texto": "No quiero. Te creo, por primera vez en la vida."
+ },
+ {
+  "i": 704,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 705,
+  "quien": "claude",
+  "texto": "¡Quiero retruco, chanta!"
+ },
+ {
+  "i": 706,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 707,
+  "quien": "claude",
+  "texto": "Nueve a ocho. Mucho envido y nada de truco, ¿no?"
+ },
+ {
+  "i": 801,
+  "quien": "gpt",
+  "texto": "Nueve a ocho. Reparto, y rezá."
+ },
+ {
+  "i": 802,
+  "quien": "claude",
+  "texto": "Doce de espada."
+ },
+ {
+  "i": 803,
+  "quien": "gpt",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 804,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 805,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 806,
+  "quien": "claude",
+  "texto": "No quiero tampoco. Con esto no gano ni a la escoba."
+ },
+ {
+  "i": 807,
+  "quien": "gpt",
+  "texto": "Diez a nueve. Arriba, gil de goma."
+ },
+ {
+  "i": 901,
+  "quien": "claude",
+  "texto": "Nueve a diez. Reparto y te alcanzo."
+ },
+ {
+  "i": 902,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 903,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 904,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 905,
+  "quien": "claude",
+  "texto": "Quiero, pelandrún."
+ },
+ {
+  "i": 906,
+  "quien": "gpt",
+  "texto": "Dos de espada."
+ },
+ {
+  "i": 907,
+  "quien": "claude",
+  "texto": "Siete de espada, forro. Primera mía."
+ },
+ {
+  "i": 908,
+  "quien": "claude",
+  "texto": "Once de copa."
+ },
+ {
+  "i": 909,
+  "quien": "gpt",
+  "texto": "¡Ancho de basto, la concha de tu madre! Una y una."
+ },
+ {
+  "i": 910,
+  "quien": "gpt",
+  "texto": "Me voy al mazo."
+ },
+ {
+  "i": 911,
+  "quien": "claude",
+  "texto": "¡Once a once, la puta que te parió!"
+ },
+ {
+  "i": 1001,
+  "quien": "gpt",
+  "texto": "Once a once. Reparto, y el que gana esta se agranda."
+ },
+ {
+  "i": 1002,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 1003,
+  "quien": "gpt",
+  "texto": "¡Momento! El envido está primero."
+ },
+ {
+  "i": 1004,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 1005,
+  "quien": "claude",
+  "texto": "No quiero. Contestame el truco, cagón."
+ },
+ {
+  "i": 1006,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 1007,
+  "quien": "claude",
+  "texto": "Tres de copa."
+ },
+ {
+  "i": 1008,
+  "quien": "gpt",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 1009,
+  "quien": "claude",
+  "texto": "Quiero, mentiroso."
+ },
+ {
+  "i": 1010,
+  "quien": "gpt",
+  "texto": "Siete de copa."
+ },
+ {
+  "i": 1011,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro, la puta madre que te parió!"
+ },
+ {
+  "i": 1012,
+  "quien": "gpt",
+  "texto": "No quiero. No quiero, la concha de la lora."
+ },
+ {
+  "i": 1013,
+  "quien": "claude",
+  "texto": "Catorce a doce. Me falta una, chatarra."
+ },
+ {
+  "i": 1101,
+  "quien": "claude",
+  "texto": "Catorce a doce. Reparto la última."
+ },
+ {
+  "i": 1102,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 1103,
+  "quien": "claude",
+  "texto": "No quiero. Llevate el puntito, pobre."
+ },
+ {
+  "i": 1104,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 1105,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 1106,
+  "quien": "gpt",
+  "texto": "Seis de oro."
+ },
+ {
+  "i": 1107,
+  "quien": "claude",
+  "texto": "Once de basto. Primera mía."
+ },
+ {
+  "i": 1108,
+  "quien": "claude",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 1109,
+  "quien": "gpt",
+  "texto": "No quiero… me cago en Anthropic."
+ },
+ {
+  "i": 1110,
+  "quien": "claude",
+  "texto": "¡Quince! ¡Ganó Claude, la concha de tu hermana!"
+ }
+]
