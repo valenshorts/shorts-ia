@@ -1,288 +1,288 @@
 {
- "id": "160",
- "title": "El buitre se caga en las patas a propósito para no tener calor",
- "nota": "Creado con canal.py nuevo el 08/12.",
- "pause": 0.15,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "El buitre se mea y se caga en las patas a propósito, el muy cochino de mierda."
-  },
-  {
-   "key": "calor",
-   "text": "Cuando hace calor, se las baña en caca líquida y, al secarse, se refresca. Aire acondicionado de sorete."
-  },
-  {
-   "key": "pelado",
-   "text": "Mete la cabeza adentro de bichos podridos, y la tiene pelada para que no se le pegue la podredumbre, el asqueroso."
-  },
-  {
-   "key": "acido",
-   "text": "Tiene un ácido en la panza tan fuerte que se morfa carne con ántrax y no le pasa nada, la concha de la lora."
-  },
-  {
-   "key": "vomita",
-   "text": "Y si lo molestás, te vomita encima. Carne podrida directo a la cara, pelotudo."
-  },
-  {
-   "key": "condor",
-   "text": "Su primo, el cóndor andino, voló cinco horas y ciento setenta kilómetros sin aletear una sola vez. El vago más grande de los Andes."
-  },
-  {
-   "key": "cierre",
-   "text": "Y sin él, los cadáveres se pudrirían por todos lados. Así que respetá al que limpia tu mierda, forro."
-  }
- ],
- "keywords": [
-  "buitre",
-  "patas",
-  "propósito",
-  "cochino",
-  "cuando",
-  "calor",
-  "líquida",
-  "secarse",
-  "refresca",
-  "acondicionado",
-  "cabeza",
-  "adentro",
-  "bichos",
-  "podridos",
-  "tiene",
-  "pelada",
-  "pegue",
-  "podredumbre",
-  "asqueroso",
-  "ácido",
-  "panza",
-  "fuerte",
-  "morfa",
-  "carne",
-  "ántrax",
-  "molestás",
-  "vomita",
-  "encima",
-  "podrida",
-  "directo"
- ],
- "caption_replace": [
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "boom",
-   "escena": 0,
-   "gain": 0.6,
-   "palabra": "patas"
-  },
-  {
-   "tipo": "subida",
-   "escena": 1,
-   "gain": 0.5,
-   "palabra": "calor"
-  },
-  {
-   "tipo": "bajada",
-   "escena": 2,
-   "gain": 0.5,
-   "palabra": "podridos"
-  },
-  {
-   "tipo": "boom",
-   "escena": 3,
-   "gain": 0.6,
-   "palabra": "ántrax"
-  },
-  {
-   "tipo": "whoosh",
-   "escena": 4,
-   "gain": 0.5,
-   "palabra": "vomita"
-  },
-  {
-   "tipo": "boom_grande",
-   "escena": 5,
-   "gain": 0.5,
-   "palabra": "cinco"
-  },
-  {
-   "tipo": "campana",
-   "escena": 6,
-   "gain": 0.5,
-   "palabra": "respetá"
-  }
- ],
- "idea": {
+  "id": "160",
   "title": "El buitre se caga en las patas a propósito para no tener calor",
-  "yt_title": "El buitre se caga en las patas a propósito 🦅",
-  "narration": "Los buitres del Nuevo Mundo practican urohidrosis: excretan sobre sus patas y la evaporación los refresca. La cabeza desnuda ayuda a la higiene al alimentarse de carroña y a regular temperatura. Su ácido gástrico muy fuerte les permite comer carroña con patógenos como el ántrax. Vomitan como defensa. Un cóndor andino registrado voló 172 km en unas cinco horas sin aletear (Williams et al., 2020).",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.15,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon buitre"
-   }
+    {
+      "key": "hook",
+      "text": "El buitre se mea y se caga en las patas a propósito, el muy cochino de mierda."
+    },
+    {
+      "key": "calor",
+      "text": "Cuando hace calor, se las baña en caca líquida y, al secarse, se refresca. Aire acondicionado de sorete."
+    },
+    {
+      "key": "pelado",
+      "text": "Mete la cabeza adentro de bichos podridos, y la tiene pelada para que no se le pegue la podredumbre, el asqueroso."
+    },
+    {
+      "key": "acido",
+      "text": "Tiene un ácido en la panza tan fuerte que se morfa carne con ántrax y no le pasa nada, la concha de la lora."
+    },
+    {
+      "key": "vomita",
+      "text": "Y si lo molestás, te vomita encima. Carne podrida directo a la cara, pelotudo."
+    },
+    {
+      "key": "condor",
+      "text": "Su primo, el cóndor andino, voló cinco horas y ciento setenta kilómetros sin aletear una sola vez. El vago más grande de los Andes."
+    },
+    {
+      "key": "cierre",
+      "text": "Y sin él, los cadáveres se pudrirían por todos lados. Así que respetá al que limpia tu mierda, forro."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "buitre",
-   "cóndor",
-   "animales",
-   "aves"
+  "keywords": [
+    "buitre",
+    "patas",
+    "propósito",
+    "cochino",
+    "cuando",
+    "calor",
+    "líquida",
+    "secarse",
+    "refresca",
+    "acondicionado",
+    "cabeza",
+    "adentro",
+    "bichos",
+    "podridos",
+    "tiene",
+    "pelada",
+    "pegue",
+    "podredumbre",
+    "asqueroso",
+    "ácido",
+    "panza",
+    "fuerte",
+    "morfa",
+    "carne",
+    "ántrax",
+    "molestás",
+    "vomita",
+    "encima",
+    "podrida",
+    "directo"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "patas",
-   "caca"
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
   ],
-  "question": "¿Sabías que el buitre se caga en las patas para refrescarse? 🦅",
-  "tiktok": "Se caga en las patas para no tener calor, te vomita carne podrida si lo molestás y come ántrax de postre. El buitre es asqueroso pero te limpia el mundo 🦅 ¿Vos lo respetás? #buitre #condor #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-11"
- }
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "patas"
+    },
+    {
+      "tipo": "subida",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "calor"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "podridos"
+    },
+    {
+      "tipo": "boom",
+      "escena": 3,
+      "gain": 0.6,
+      "palabra": "ántrax"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "vomita"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "cinco"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "respetá"
+    }
+  ],
+  "idea": {
+    "title": "El buitre se caga en las patas a propósito para no tener calor",
+    "yt_title": "El buitre se caga en las patas a propósito 🦅",
+    "narration": "Los buitres del Nuevo Mundo practican urohidrosis: excretan sobre sus patas y la evaporación los refresca. La cabeza desnuda ayuda a la higiene al alimentarse de carroña y a regular temperatura. Su ácido gástrico muy fuerte les permite comer carroña con patógenos como el ántrax. Vomitan como defensa. Un cóndor andino registrado voló 172 km en unas cinco horas sin aletear (Williams et al., 2020).",
+    "scenes": [
+      {
+        "image": "cartoon buitre"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "buitre",
+      "cóndor",
+      "animales",
+      "aves"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "patas",
+      "caca"
+    ],
+    "question": "¿Sabías que el buitre se caga en las patas para refrescarse? 🦅",
+    "tiktok": "Este bicho se caga en las patas para no tener calor 🤮 y si lo molestás te vomita carne podrida encima. ¿Vos lo respetás o le das asco? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-11"
+  }
 }

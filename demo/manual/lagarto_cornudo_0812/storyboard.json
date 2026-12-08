@@ -1,297 +1,297 @@
 {
- "id": "164",
- "title": "El lagarto cornudo dispara sangre por los ojos",
- "nota": "Creado con canal.py nuevo el 08/12.",
- "pause": 0.15,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "El lagarto cornudo dispara sangre por los ojos, y el muy hijo de puta apunta."
-  },
-  {
-   "key": "chorro",
-   "text": "Cuando lo ataca un coyote, se le hinchan los ojos y tira un chorro de sangre de más de un metro, la concha de la lora."
-  },
-  {
-   "key": "gusto",
-   "text": "Y la sangre tiene un gusto tan asqueroso que perros y coyotes salen corriendo, escupiendo como boludos."
-  },
-  {
-   "key": "globo",
-   "text": "Si eso no alcanza, se infla como un globo lleno de pinches para que no lo puedan tragar. Un chizito con cuernos, el forro."
-  },
-  {
-   "key": "agua",
-   "text": "Toma agua con la espalda: la piel tiene canalitos que le llevan la lluvia directo a la boca. Pajita incorporada, el vago de mierda."
-  },
-  {
-   "key": "hormigas",
-   "text": "Y come hormigas. Hormigas que pican, una atrás de otra, la puta madre."
-  },
-  {
-   "key": "chiquito",
-   "text": "Encima es chiquito como tu mano y tiene cara de dinosaurio, el sorete."
-  },
-  {
-   "key": "cierre",
-   "text": "Así que la próxima vez que llores por un examen, acordate: hay un bicho que llora sangre por deporte, flojito."
-  }
- ],
- "keywords": [
-  "lagarto",
-  "cornudo",
-  "dispara",
-  "sangre",
-  "apunta",
-  "cuando",
-  "ataca",
-  "coyote",
-  "hinchan",
-  "chorro",
-  "metro",
-  "tiene",
-  "gusto",
-  "asqueroso",
-  "perros",
-  "coyotes",
-  "salen",
-  "corriendo",
-  "escupiendo",
-  "alcanza",
-  "infla",
-  "globo",
-  "lleno",
-  "pinches",
-  "puedan",
-  "tragar",
-  "chizito",
-  "cuernos",
-  "espalda",
-  "canalitos"
- ],
- "caption_replace": [
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "boom",
-   "escena": 0,
-   "gain": 0.6,
-   "palabra": "sangre"
-  },
-  {
-   "tipo": "boom_grande",
-   "escena": 1,
-   "gain": 0.5,
-   "palabra": "chorro"
-  },
-  {
-   "tipo": "bajada",
-   "escena": 2,
-   "gain": 0.5,
-   "palabra": "asqueroso"
-  },
-  {
-   "tipo": "subida",
-   "escena": 3,
-   "gain": 0.5,
-   "palabra": "infla"
-  },
-  {
-   "tipo": "brillo",
-   "escena": 4,
-   "gain": 0.5,
-   "palabra": "canalitos"
-  },
-  {
-   "tipo": "whoosh",
-   "escena": 5,
-   "gain": 0.5,
-   "palabra": "hormigas"
-  },
-  {
-   "tipo": "boom",
-   "escena": 6,
-   "gain": 0.6,
-   "palabra": "dinosaurio"
-  },
-  {
-   "tipo": "campana",
-   "escena": 7,
-   "gain": 0.5,
-   "palabra": "deporte"
-  }
- ],
- "idea": {
+  "id": "164",
   "title": "El lagarto cornudo dispara sangre por los ojos",
-  "yt_title": "Este lagarto dispara sangre por los ojos 🦎",
-  "narration": "Varios lagartos cornudos (Phrynosoma, como el de Texas) lanzan un chorro de sangre por los senos oculares que puede superar el metro; la sangre tiene compuestos desagradables para cánidos como coyotes y perros. Se inflan para dificultar que los traguen. Su piel tiene canales capilares que llevan el agua de lluvia hasta la boca. Se alimentan sobre todo de hormigas. Miden unos 7-12 cm.",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.15,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon lagarto cornudo"
-   }
+    {
+      "key": "hook",
+      "text": "El lagarto cornudo dispara sangre por los ojos, y el muy hijo de puta apunta."
+    },
+    {
+      "key": "chorro",
+      "text": "Cuando lo ataca un coyote, se le hinchan los ojos y tira un chorro de sangre de más de un metro, la concha de la lora."
+    },
+    {
+      "key": "gusto",
+      "text": "Y la sangre tiene un gusto tan asqueroso que perros y coyotes salen corriendo, escupiendo como boludos."
+    },
+    {
+      "key": "globo",
+      "text": "Si eso no alcanza, se infla como un globo lleno de pinches para que no lo puedan tragar. Un chizito con cuernos, el forro."
+    },
+    {
+      "key": "agua",
+      "text": "Toma agua con la espalda: la piel tiene canalitos que le llevan la lluvia directo a la boca. Pajita incorporada, el vago de mierda."
+    },
+    {
+      "key": "hormigas",
+      "text": "Y come hormigas. Hormigas que pican, una atrás de otra, la puta madre."
+    },
+    {
+      "key": "chiquito",
+      "text": "Encima es chiquito como tu mano y tiene cara de dinosaurio, el sorete."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que la próxima vez que llores por un examen, acordate: hay un bicho que llora sangre por deporte, flojito."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "lagarto cornudo",
-   "animales",
-   "reptiles"
+  "keywords": [
+    "lagarto",
+    "cornudo",
+    "dispara",
+    "sangre",
+    "apunta",
+    "cuando",
+    "ataca",
+    "coyote",
+    "hinchan",
+    "chorro",
+    "metro",
+    "tiene",
+    "gusto",
+    "asqueroso",
+    "perros",
+    "coyotes",
+    "salen",
+    "corriendo",
+    "escupiendo",
+    "alcanza",
+    "infla",
+    "globo",
+    "lleno",
+    "pinches",
+    "puedan",
+    "tragar",
+    "chizito",
+    "cuernos",
+    "espalda",
+    "canalitos"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "sangre",
-   "ojos"
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
   ],
-  "question": "¿Sabías que este lagarto dispara sangre por los ojos? 🦎",
-  "tiktok": "Dispara sangre por los ojos, se infla como un chizito con pinches y toma agua con la espalda. El lagarto cornudo llora sangre por deporte y vos por un parcial 🦎 #lagartocornudo #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-13"
- }
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "sangre"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "chorro"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "asqueroso"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "infla"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "canalitos"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "hormigas"
+    },
+    {
+      "tipo": "boom",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "dinosaurio"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "deporte"
+    }
+  ],
+  "idea": {
+    "title": "El lagarto cornudo dispara sangre por los ojos",
+    "yt_title": "Este lagarto dispara sangre por los ojos 🦎",
+    "narration": "Varios lagartos cornudos (Phrynosoma, como el de Texas) lanzan un chorro de sangre por los senos oculares que puede superar el metro; la sangre tiene compuestos desagradables para cánidos como coyotes y perros. Se inflan para dificultar que los traguen. Su piel tiene canales capilares que llevan el agua de lluvia hasta la boca. Se alimentan sobre todo de hormigas. Miden unos 7-12 cm.",
+    "scenes": [
+      {
+        "image": "cartoon lagarto cornudo"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "lagarto cornudo",
+      "animales",
+      "reptiles"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "sangre",
+      "ojos"
+    ],
+    "question": "¿Sabías que este lagarto dispara sangre por los ojos? 🦎",
+    "tiktok": "Este bicho dispara sangre por los ojos 🩸 y toma agua con la espalda. Llora sangre por deporte y vos por un parcial. #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-13"
+  }
 }

@@ -1,297 +1,297 @@
 {
- "id": "159",
- "title": "El pepino de mar te tira las tripas por el culo para defenderse",
- "nota": "Creado con canal.py nuevo el 08/12.",
- "pause": 0.15,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "El pepino de mar, cuando se asusta, te tira las tripas por el culo. Así se defiende, el hijo de puta."
-  },
-  {
-   "key": "tripas",
-   "text": "El otro se queda masticando eso y el muy forro se raja. Y en unas semanas le vuelven a crecer."
-  },
-  {
-   "key": "respira",
-   "text": "Encima respira por el culo. Chupa agua por atrás y la larga por atrás, la concha de su madre."
-  },
-  {
-   "key": "inquilino",
-   "text": "Y hay un pez que vive adentro de su culo. Se mete de cola y sale de noche a comer. Un inquilino de mierda."
-  },
-  {
-   "key": "cerebro",
-   "text": "No tiene cerebro. Ni uno, cabeza de termo. Y vive igual, como varios que conocés."
-  },
-  {
-   "key": "arena",
-   "text": "Se la pasa tragando arena del fondo y cagándola limpita. Es una aspiradora con ano, el mamerto."
-  },
-  {
-   "key": "blando",
-   "text": "Y si lo agarrás, se pone duro como un palo o blando como un moco, el pelandrún."
-  },
-  {
-   "key": "cierre",
-   "text": "Y en Asia lo pagan carísimo para comerlo. Gente pagando fortunas por un bicho que respira por el culo. Y vos te quejás del guiso, papafrita."
-  }
- ],
- "keywords": [
-  "pepino",
-  "cuando",
-  "asusta",
-  "tripas",
-  "defiende",
-  "queda",
-  "masticando",
-  "semanas",
-  "vuelven",
-  "crecer",
-  "encima",
-  "respira",
-  "chupa",
-  "atrás",
-  "larga",
-  "madre",
-  "adentro",
-  "noche",
-  "comer",
-  "inquilino",
-  "tiene",
-  "cerebro",
-  "cabeza",
-  "termo",
-  "igual",
-  "varios",
-  "conocés",
-  "tragando",
-  "arena",
-  "fondo"
- ],
- "caption_replace": [
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "boom",
-   "escena": 0,
-   "gain": 0.6,
-   "palabra": "tripas"
-  },
-  {
-   "tipo": "whoosh",
-   "escena": 1,
-   "gain": 0.5,
-   "palabra": "raja"
-  },
-  {
-   "tipo": "bajada",
-   "escena": 2,
-   "gain": 0.5,
-   "palabra": "respira"
-  },
-  {
-   "tipo": "brillo",
-   "escena": 3,
-   "gain": 0.5,
-   "palabra": "pez"
-  },
-  {
-   "tipo": "boom",
-   "escena": 4,
-   "gain": 0.6,
-   "palabra": "cerebro"
-  },
-  {
-   "tipo": "subida",
-   "escena": 5,
-   "gain": 0.5,
-   "palabra": "aspiradora"
-  },
-  {
-   "tipo": "whoosh",
-   "escena": 6,
-   "gain": 0.5,
-   "palabra": "moco"
-  },
-  {
-   "tipo": "campana",
-   "escena": 7,
-   "gain": 0.5,
-   "palabra": "guiso"
-  }
- ],
- "idea": {
+  "id": "159",
   "title": "El pepino de mar te tira las tripas por el culo para defenderse",
-  "yt_title": "Este bicho te tira las tripas por el culo 🥒",
-  "narration": "Los pepinos de mar (holoturias) pueden eviscerarse como defensa, expulsando órganos internos que luego regeneran en semanas. Respiran con un árbol respiratorio que bombea agua por la cloaca, donde viven peces perla (Carapus), que entran de cola. No tienen cerebro. Se alimentan de sedimento y lo devuelven limpio. Su colágeno mutable les permite endurecerse o ablandarse. Son un manjar caro en Asia.",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.15,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon pepino de mar"
-   }
+    {
+      "key": "hook",
+      "text": "El pepino de mar, cuando se asusta, te tira las tripas por el culo. Así se defiende, el hijo de puta."
+    },
+    {
+      "key": "tripas",
+      "text": "El otro se queda masticando eso y el muy forro se raja. Y en unas semanas le vuelven a crecer."
+    },
+    {
+      "key": "respira",
+      "text": "Encima respira por el culo. Chupa agua por atrás y la larga por atrás, la concha de su madre."
+    },
+    {
+      "key": "inquilino",
+      "text": "Y hay un pez que vive adentro de su culo. Se mete de cola y sale de noche a comer. Un inquilino de mierda."
+    },
+    {
+      "key": "cerebro",
+      "text": "No tiene cerebro. Ni uno, cabeza de termo. Y vive igual, como varios que conocés."
+    },
+    {
+      "key": "arena",
+      "text": "Se la pasa tragando arena del fondo y cagándola limpita. Es una aspiradora con ano, el mamerto."
+    },
+    {
+      "key": "blando",
+      "text": "Y si lo agarrás, se pone duro como un palo o blando como un moco, el pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Y en Asia lo pagan carísimo para comerlo. Gente pagando fortunas por un bicho que respira por el culo. Y vos te quejás del guiso, papafrita."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "pepino de mar",
-   "animales",
-   "mar"
+  "keywords": [
+    "pepino",
+    "cuando",
+    "asusta",
+    "tripas",
+    "defiende",
+    "queda",
+    "masticando",
+    "semanas",
+    "vuelven",
+    "crecer",
+    "encima",
+    "respira",
+    "chupa",
+    "atrás",
+    "larga",
+    "madre",
+    "adentro",
+    "noche",
+    "comer",
+    "inquilino",
+    "tiene",
+    "cerebro",
+    "cabeza",
+    "termo",
+    "igual",
+    "varios",
+    "conocés",
+    "tragando",
+    "arena",
+    "fondo"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "tripas",
-   "culo"
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
   ],
-  "question": "¿Sabías que el pepino de mar respira por el culo? 🥒",
-  "tiktok": "Te tira las tripas por el culo, respira por el culo y tiene un pez viviendo en el culo. El pepino de mar no tiene cerebro pero tiene inquilino 🥒 ¿Vos lo comerías? #pepinodemar #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-10"
- }
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "tripas"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "raja"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "respira"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "pez"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.6,
+      "palabra": "cerebro"
+    },
+    {
+      "tipo": "subida",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "aspiradora"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "moco"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "guiso"
+    }
+  ],
+  "idea": {
+    "title": "El pepino de mar te tira las tripas por el culo para defenderse",
+    "yt_title": "Este bicho te tira las tripas por el culo 🥒",
+    "narration": "Los pepinos de mar (holoturias) pueden eviscerarse como defensa, expulsando órganos internos que luego regeneran en semanas. Respiran con un árbol respiratorio que bombea agua por la cloaca, donde viven peces perla (Carapus), que entran de cola. No tienen cerebro. Se alimentan de sedimento y lo devuelven limpio. Su colágeno mutable les permite endurecerse o ablandarse. Son un manjar caro en Asia.",
+    "scenes": [
+      {
+        "image": "cartoon pepino de mar"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pepino de mar",
+      "animales",
+      "mar"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "tripas",
+      "culo"
+    ],
+    "question": "¿Sabías que el pepino de mar respira por el culo? 🥒",
+    "tiktok": "Este bicho respira por el culo y tiene un pez viviendo adentro del culo 🍑 No tiene cerebro pero tiene inquilino. ¿Lo comerías? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-10"
+  }
 }
