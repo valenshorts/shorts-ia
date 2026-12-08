@@ -10,10 +10,18 @@ def add(d):
     if d["out"] not in vistos:
         vistos.add(d["out"]); T.append(d)
 def pose_key(p): return "_".join(f"{k}{v}" for k, v in sorted(p.items())) or "n"
+# partido completo: los primeros planos (y los planos generales sin cartas jugadas) se renderizan UNA vez en
+# CU_DIR y se comparten entre todas las manos (en los primeros planos no se ven las cartas de la mesa).
+CU_DIR = os.environ.get("CU_DIR")
 def cu(q, est, pose, boca):
+    if CU_DIR:
+        out = f"{CU_DIR}/cu_{q}_J0_{pose_key(pose)}_{boca}.png"
+        add({"out": out, "cam": f"CU_{q}", "jugadas": [], "repartido": True, "boca": {q: boca}, "pose": {q: pose}})
+        return out
     out = f"{O}/cu_{q}_J{est}_{pose_key(pose)}_{boca}.png"
     add({"out": out, "cam": f"CU_{q}", "jugadas": jug(est), "repartido": True, "boca": {q: boca}, "pose": {q: pose}})
     return out
+GEN = CU_DIR or O
 est = 0
 plan = []
 for i, e in enumerate(G["eventos"]):
@@ -41,22 +49,25 @@ for i, e in enumerate(G["eventos"]):
         if e.get("lenta"):
             add({"out": f"{O}/baja_J{est}.png", "cam": "MESA_BAJA", "jugadas": jug(est), "repartido": True})
 # planos generales y reparto
-add({"out": f"{O}/wide_pre.png", "cam": "WIDE", "jugadas": [], "repartido": False})
-add({"out": f"{O}/wide_D0.png", "cam": "WIDE", "jugadas": [], "repartido": True})
-add({"out": f"{O}/mesa_J0.png", "cam": "MESA", "jugadas": [], "repartido": True})
-GAN = G.get("ganador", "claude"); PER = "gpt" if GAN == "claude" else "claude"
-add({"out": f"{O}/wide_final.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 1},
-     "pose": {GAN: {"salto": 1, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
-add({"out": f"{O}/wide_final2.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 0},
-     "pose": {GAN: {"salto": 0, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
+add({"out": f"{GEN}/wide_pre.png", "cam": "WIDE", "jugadas": [], "repartido": False})
+add({"out": f"{GEN}/wide_D0.png", "cam": "WIDE", "jugadas": [], "repartido": True})
+add({"out": f"{GEN}/mesa_J0.png", "cam": "MESA", "jugadas": [], "repartido": True})
+if any(e.get("tipo") == "cierre" for e in G["eventos"]):
+    GAN = G.get("ganador", "claude")
+    PER = "gpt" if GAN == "claude" else "claude"
+    add({"out": f"{O}/wide_final.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 1},
+         "pose": {GAN: {"salto": 1, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
+    add({"out": f"{O}/wide_final2.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 0},
+         "pose": {GAN: {"salto": 0, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
 # portada (montaje v3): los dos discos en el momento del canto del cold open
-co = G["eventos"][G["cold_open"]]
-k_co = len([e for e in G["eventos"][:G["cold_open"]] if e.get("accion") == "tirar"])
-otro_co = "gpt" if co["quien"] == "claude" else "claude"
-add({"out": f"{O}/wide_cold.png", "cam": "WIDE", "jugadas": jug(k_co), "repartido": True, "boca": {co["quien"]: 1},
-     "pose": {co["quien"]: co.get("pose", {}), otro_co: {"sudor": 1, "mirada": 1}}})
+if G.get("cold_open") is not None:
+    co = G["eventos"][G["cold_open"]]
+    k_co = len([e for e in G["eventos"][:G["cold_open"]] if e.get("accion") == "tirar"])
+    otro_co = "gpt" if co["quien"] == "claude" else "claude"
+    add({"out": f"{O}/wide_cold.png", "cam": "WIDE", "jugadas": jug(k_co), "repartido": True, "boca": {co["quien"]: 1},
+         "pose": {co["quien"]: co.get("pose", {}), otro_co: {"sudor": 1, "mirada": 1}}})
 for f in range(14):
-    add({"out": f"{O}/reparto_{f}.png", "cam": "WIDE", "jugadas": [], "repartido": False, "reparto_t": f / 13, "lowres": True})
+    add({"out": f"{GEN}/reparto_{f}.png", "cam": "WIDE", "jugadas": [], "repartido": False, "reparto_t": f / 13, "lowres": True})
 alta = [t for t in T if not t.get("lowres")]
 baja = [t for t in T if t.get("lowres")]
 json.dump(alta, open(os.path.join(SAL, "trab_alta.json"), "w"))

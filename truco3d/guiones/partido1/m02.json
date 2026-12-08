@@ -1,0 +1,123 @@
+{
+ "base": "partido1_m02",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 2",
+ "titulo_mano": "MANO 2",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 2,
+  "gpt": 0
+ },
+ "a_cuantos": 15,
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "2e",
+   "4e",
+   "5c"
+  ],
+  "gpt": [
+   "6e",
+   "5b",
+   "6o"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Dos a cero, nada. Reparto yo y te doy vuelta.",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco de copa.",
+   "accion": "tirar",
+   "carta": "5c",
+   "pensamiento_antes": "veintiséis… si me canta, lo pienso"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Envido.",
+   "canto": "ENVIDO",
+   "pensamiento_antes": "tengo seis de envido. Seis. Pero él no lo sabe"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero. No te creo nada, pero no quiero.",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de espada. Primera mía.",
+   "accion": "tirar",
+   "carta": "6e",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero, la concha de tu madre.",
+   "pose": {
+    "ceja": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de envido tenía, gil. Dos a dos.",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   58
+  ],
+  [
+   7,
+   50
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 2. Ver truco3d/partidos/partido1.json."
+}

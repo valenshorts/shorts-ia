@@ -1,0 +1,117 @@
+{
+ "base": "partido1_m08",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 8",
+ "titulo_mano": "MANO 8",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 9,
+  "gpt": 8
+ },
+ "a_cuantos": 15,
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "1o",
+   "12e",
+   "7b"
+  ],
+  "gpt": [
+   "2e",
+   "1b",
+   "7e"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Nueve a ocho. Reparto, y rezá.",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Doce de espada.",
+   "accion": "tirar",
+   "carta": "12e"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Real envido!",
+   "canto": "REAL ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "veintinueve, el ancho de basto y el siete de espada. Dios existe"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero.",
+   "pose": {
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero tampoco. Con esto no gano ni a la escoba.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Diez a nueve. Arriba, gil de goma.",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   54
+  ],
+  [
+   6,
+   46
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 8. Ver truco3d/partidos/partido1.json."
+}

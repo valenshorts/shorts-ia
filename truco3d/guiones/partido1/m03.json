@@ -1,0 +1,164 @@
+{
+ "base": "partido1_m03",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 3",
+ "titulo_mano": "MANO 3",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 2,
+  "gpt": 2
+ },
+ "a_cuantos": 15,
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "7e",
+   "6o",
+   "7o"
+  ],
+  "claude": [
+   "6c",
+   "11b",
+   "12b"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Dos a dos. Reparto y te rompo el orto.",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Falta envido!",
+   "canto": "FALTA ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "treinta y tres. Por fin una que no es mentira"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero. Con veinte no me suicido.",
+   "pose": {
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero, mamerto.",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "once y doce de basto… algo es algo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Siete de oro.",
+   "accion": "tirar",
+   "carta": "7o",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Seis de copa. Ni para el arranque.",
+   "accion": "tirar",
+   "carta": "6c",
+   "pose": {
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de oro, para ver.",
+   "accion": "tirar",
+   "carta": "6o"
+  },
+  {
+   "quien": "claude",
+   "texto": "Once de basto. Una y una, forro.",
+   "accion": "tirar",
+   "carta": "11b",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Doce de basto. Dale, mostrá.",
+   "accion": "tirar",
+   "carta": "12b",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Siete de espada, la concha de la lora.",
+   "accion": "tirar",
+   "carta": "7e",
+   "lenta": 1,
+   "pose": {
+    "sonrisa": 1
+   },
+   "puntos": {
+    "gpt": 3
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco a dos… y encima tenía treinta y tres.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   11,
+   38
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 3. Ver truco3d/partidos/partido1.json."
+}

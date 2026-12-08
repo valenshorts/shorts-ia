@@ -1,0 +1,89 @@
+"""Video de un partido completo: una mano por guion (truco3d/guiones/<partido>/mNN.json) y al final un mp4 largo.
+
+Uso (desde la raíz del repo):
+  python3 truco3d/partido_video.py <partido> voces     # TODAS las líneas en una sola corrida del workflow, y se reparten
+  python3 truco3d/partido_video.py <partido> render    # renderiza mano por mano (primeros planos compartidos en <partido>_cu)
+  python3 truco3d/partido_video.py <partido> montaje   # un mp4 por mano (cada uno sirve como Short) + el largo
+  python3 truco3d/partido_video.py <partido> todo
+Trabaja en /home/claude/truco3d_trabajo/<base de cada mano>/ y deja el largo en /home/claude/truco3d_trabajo/<partido>_completo.mp4.
+"""
+import glob, json, os, shutil, subprocess, sys, time
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PART, PASO = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "todo")
+GUIONES = sorted(glob.glob(f"{REPO}/truco3d/guiones/{PART}/m*.json"))
+TRB = "/home/claude/truco3d_trabajo"
+CU = f"{TRB}/{PART}_cu"
+os.makedirs(CU, exist_ok=True)
+
+def sh(*c, **kw):
+    print("$", " ".join(map(str, c)), flush=True)
+    return subprocess.run(list(map(str, c)), check=True, **kw)
+
+def voces():
+    carpeta = f"demo/truco/{PART}"
+    os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
+    lineas = []
+    for gi, g in enumerate(GUIONES, 1):
+        G = json.load(open(g))
+        lineas += [{"i": gi * 100 + i, "quien": e["quien"], "texto": e["texto"]} for i, e in enumerate(G["eventos"]) if "texto" in e]
+    json.dump(lineas, open(f"{REPO}/{carpeta}/lineas.json", "w"), ensure_ascii=False, indent=1)
+    print(f"{len(lineas)} líneas, {sum(len(l['texto']) for l in lineas)} caracteres")
+    sh("git", "-C", REPO, "pull", "-q", "--rebase")
+    sh("git", "-C", REPO, "add", f"{carpeta}/lineas.json")
+    subprocess.run(["git", "-C", REPO, "commit", "-qm", f"Truco 3D: líneas de {PART}"])
+    sh("git", "-C", REPO, "-c", "push.negotiate=true", "push", "-q", "origin", "main")
+    antes = subprocess.run(["gh", "run", "list", "-w", "voces_truco.yml", "-L", "1", "--json", "databaseId", "-q", ".[0].databaseId"],
+                           cwd=REPO, capture_output=True, text=True).stdout.strip()
+    time.sleep(3)
+    sh("gh", "api", "-X", "POST", "repos/valenshorts/shorts-ia/actions/workflows/voces_truco.yml/dispatches",
+       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", "inputs[voz_gpt]=argentina", cwd=REPO)
+    for _ in range(150):
+        time.sleep(10)
+        j = json.loads(subprocess.run(["gh", "run", "list", "-w", "voces_truco.yml", "-L", "1", "--json", "databaseId,status,conclusion"],
+                                      cwd=REPO, capture_output=True, text=True).stdout or "[]")
+        if j and str(j[0]["databaseId"]) != antes and j[0]["status"] == "completed":
+            if j[0]["conclusion"] != "success":
+                sys.exit(f"falló el workflow de voces: gh run view {j[0]['databaseId']} --log-failed")
+            break
+    else:
+        sys.exit("el workflow de voces no terminó en 25 min")
+    sh("git", "-C", REPO, "pull", "-q", "--rebase")
+    t = json.load(open(f"{REPO}/{carpeta}/voces/tiempos.json"))
+    for gi, g in enumerate(GUIONES, 1):
+        base = json.load(open(g))["base"]
+        dst = f"{TRB}/{base}/voces"
+        shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+        mio = {}
+        for k, v in t.items():
+            if int(k) // 100 == gi:
+                i = int(k) % 100
+                shutil.copy(f"{REPO}/{carpeta}/voces/{int(k):02d}.wav", f"{dst}/{i:02d}.wav")
+                mio[str(i)] = v
+        json.dump(mio, open(f"{dst}/tiempos.json", "w"), ensure_ascii=False)
+        print(f"{base}: {len(mio)} voces")
+
+def render():
+    env = dict(os.environ, CU_DIR=CU)
+    for g in GUIONES:
+        sh(sys.executable, f"{REPO}/truco3d/hacer.py", g, "render", env=env)
+
+def montaje():
+    final = os.environ.get("CALIDAD", "final") == "final"
+    partes = []
+    for g in GUIONES:
+        base = json.load(open(g))["base"]
+        sh(sys.executable, f"{REPO}/truco3d/hacer.py", g, "final" if final else "prueba")
+        partes.append(f"{TRB}/{base}/{base}{'' if final else '_prueba'}.mp4")
+    lista = f"{TRB}/{PART}_lista.txt"
+    open(lista, "w").write("".join(f"file '{p}'\n" for p in partes))
+    salida = f"{TRB}/{PART}_completo{'' if final else '_prueba'}.mp4"
+    sh("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", "-movflags", "+faststart", salida)
+    print("LARGO:", salida)
+
+if PASO in ("voces", "todo"):
+    voces()
+if PASO in ("render", "todo"):
+    render()
+if PASO in ("montaje", "todo"):
+    montaje()

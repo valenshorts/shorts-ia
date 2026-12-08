@@ -1,0 +1,165 @@
+{
+ "base": "partido1_m10",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 10",
+ "titulo_mano": "MANO 10",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 11,
+  "gpt": 11
+ },
+ "a_cuantos": 15,
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "3c",
+   "7e",
+   "10b"
+  ],
+  "gpt": [
+   "10e",
+   "7c",
+   "11c"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Once a once. Reparto, y el que gana esta se agranda.",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "un tres y el siete de espada. Esta es mía"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Momento! El envido está primero.",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Envido.",
+   "canto": "ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero. Contestame el truco, cagón.",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero."
+  },
+  {
+   "quien": "claude",
+   "texto": "Tres de copa.",
+   "accion": "tirar",
+   "carta": "3c"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Quiero retruco!",
+   "canto": "RETRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "siete y once de copa… si no lo asusto, estoy muerto"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero, mentiroso.",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Siete de copa.",
+   "accion": "tirar",
+   "carta": "7c",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro, la puta madre que te parió!",
+   "canto": "VALE CUATRO",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1
+  },
+  {
+   "quien": "gpt",
+   "texto": "No quiero. No quiero, la concha de la lora.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "tension": 1,
+   "puntos": {
+    "gpt": 1,
+    "claude": 3
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Catorce a doce. Me falta una, chatarra.",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   12,
+   58
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 10. Ver truco3d/partidos/partido1.json."
+}

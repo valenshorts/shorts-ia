@@ -70,19 +70,20 @@ def prob_en(i):
     return prob[max(ks)] if ks else 50
 
 # cold open: el vale cuatro, antes de todo
-co = G["cold_open"]
-eco = EV[co]
-dco = dur_voz(co, eco["texto"])
-plan.append({"tipo": "cold", "i": co, "quien": eco["quien"], "texto": eco["texto"], "t0": 0.0, "voz0": 0.3,
-             "t1": dco + 0.65, "est": sum(1 for e in EV[:co] if e.get("accion") == "tirar"), "pose": eco.get("pose", {}), "canto": eco.get("canto"), "env": envolvente(co),
-             "puntos": dict(puntos), "prob": 50, "tension": 1})
-t = dco + 0.65
-plan.append({"tipo": "rebobina", "t0": t, "t1": t + 0.9, "est": 0, "puntos": dict(puntos), "prob": 50})
-t += 0.9
+co = G.get("cold_open")
+if co is not None:
+    eco = EV[co]
+    dco = dur_voz(co, eco["texto"])
+    plan.append({"tipo": "cold", "i": co, "quien": eco["quien"], "texto": eco["texto"], "t0": 0.0, "voz0": 0.3,
+                 "t1": dco + 0.65, "est": sum(1 for e in EV[:co] if e.get("accion") == "tirar"), "pose": eco.get("pose", {}),
+                 "canto": eco.get("canto"), "env": envolvente(co), "puntos": dict(puntos), "prob": 50, "tension": 1})
+    t = dco + 0.65
+    plan.append({"tipo": "rebobina", "t0": t, "t1": t + 0.9, "est": 0, "puntos": dict(puntos), "prob": 50})
+    t += 0.9
 for i, e in enumerate(EV):
     if e.get("tipo") == "titulo":
-        plan.append({"tipo": "titulo", "t0": t, "t1": t + 1.6, "est": 0, "puntos": dict(puntos), "prob": prob_en(0)})
-        t += 1.6
+        plan.append({"tipo": "titulo", "t0": t, "t1": t + G.get("dur_titulo", 1.6), "est": 0, "puntos": dict(puntos), "prob": prob_en(0)})
+        t += G.get("dur_titulo", 1.6)
         continue
     if e.get("tipo") == "cierre":
         plan.append({"tipo": "cierre", "t0": t, "t1": t + 2.6, "est": 6, "puntos": dict(puntos), "prob": 100})
@@ -120,7 +121,7 @@ for i, e in enumerate(EV):
     t += largo
     if e.get("puntos"):
         for k, v in e["puntos"].items():
-            puntos[k] += v
+            puntos[k] = min(G.get("a_cuantos", 30), puntos[k] + v)
         p["puntos_nuevos"] = dict(puntos)
     if e.get("pensamiento"):
         plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento"], "t0": t, "t1": t + 1.8,
@@ -444,8 +445,9 @@ def carta_detalle(lz, n, k):
 def jug_vis(est):
     return orden[:est]
 
-T_COLD = next(x["t0"] for x in plan if x.get("tipo") == "linea" and x.get("i") == co)
-SEG_ANTES = int(round((T_COLD - plan[2]["t0"]) / 5.0) * 5) or 10
+if co is not None:
+    T_COLD = next(x["t0"] for x in plan if x.get("tipo") == "linea" and x.get("i") == co)
+    SEG_ANTES = int(round((T_COLD - plan[2]["t0"]) / 5.0) * 5) or 10
 
 def cuadro(n):
     tt = n / FPS
@@ -560,6 +562,13 @@ def cuadro(n):
         texto_c(d, 520, 890, "ANTES…", f, (255, 255, 255), 8)
     elif tipo == "titulo":
         k = min(tl / 0.3, 1)
+        if G.get("titulo_mano"):
+            texto_c(d, 520, 640 + (1 - k) * 60, G["titulo_mano"], fz(F_ANTON, 190), (255, 255, 255, int(255 * k)), 12)
+            pi = G["puntos_inicio"]
+            texto_c(d, 520, 880, f"CLAUDE {pi['claude']}  ·  {pi['gpt']} GPT", fz(F_ANTON, 90), AMARILLO + (int(255 * k),), 8)
+            if G.get("subtitulo"):
+                texto_c(d, 520, 1010, G["subtitulo"], fz(F_ARCH, 44), (255, 255, 255, int(255 * k)), 5)
+            return lz.convert("RGB")
         for txt, y, f, c in (("CLAUDE", 600, fz(F_ANTON, 150), COL["claude"]), ("VS", 750, fz(F_ANTON, 110), (255, 255, 255)),
                              ("CHATGPT", 860, fz(F_ANTON, 150), COL["gpt"])):
             texto_c(d, 520, y + (1 - k) * 60, txt, f, c + (int(255 * k),), 10)

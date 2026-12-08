@@ -1,0 +1,119 @@
+{
+ "base": "partido1_m07",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 7",
+ "titulo_mano": "MANO 7",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 7,
+  "gpt": 7
+ },
+ "a_cuantos": 15,
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "10o",
+   "4o",
+   "6o"
+  ],
+  "claude": [
+   "7e",
+   "1c",
+   "11o"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete iguales. Reparto.",
+   "accion": "repartir"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Real envido!",
+   "canto": "REAL ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "treinta de oro. Por una vez no miento"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero. Te creo, por primera vez en la vida.",
+   "pose": {
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "y para el truco no tengo un carajo… pero ya fue"
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Quiero retruco, chanta!",
+   "canto": "RETRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "el siete de espada. Este se va a cagar"
+  },
+  {
+   "quien": "gpt",
+   "texto": "No quiero.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1,
+    "claude": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Nueve a ocho. Mucho envido y nada de truco, ¿no?",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   6,
+   54
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 7. Ver truco3d/partidos/partido1.json."
+}

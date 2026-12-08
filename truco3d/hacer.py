@@ -71,6 +71,11 @@ def render():
         print(f"renderizando {len(tr)} ({nombre})…", flush=True)
         sh(sys.executable, f"{K}/escena.py", f"{TR}/_pend.json", f"{K}/cartas", *res, env=env,
            stdout=open(f"{TR}/render.log", "a"), stderr=subprocess.STDOUT)
+    if os.environ.get("CU_DIR"):          # partido: traer los planos compartidos a la carpeta de esta mano
+        for f in glob.glob(os.environ["CU_DIR"] + "/*.png"):
+            dst = os.path.join(REND, os.path.basename(f))
+            if not os.path.exists(dst):
+                os.symlink(f, dst)
     print("renders:", len(glob.glob(f"{REND}/*.png")))
 
 def montar(final):

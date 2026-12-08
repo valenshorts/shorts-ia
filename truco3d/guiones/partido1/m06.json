@@ -1,0 +1,146 @@
+{
+ "base": "partido1_m06",
+ "titulo": "Claude vs ChatGPT, partido a 15: mano 6",
+ "titulo_mano": "MANO 6",
+ "dur_titulo": 1.2,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 7,
+  "gpt": 5
+ },
+ "a_cuantos": 15,
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "2o",
+   "11b",
+   "10o"
+  ],
+  "gpt": [
+   "3o",
+   "1c",
+   "10b"
+  ]
+ },
+ "cold_open": null,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Siete a cinco. Reparto y te bajo los humos.",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Once de basto.",
+   "accion": "tirar",
+   "carta": "11b"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un tres y un uno de copa. Hoy como"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero, cabeza de termo.",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "un dos y un diez… que Dios me ayude"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Uno de copa. Primera mía.",
+   "accion": "tirar",
+   "carta": "1c",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Diez de basto.",
+   "accion": "tirar",
+   "carta": "10b"
+  },
+  {
+   "quien": "claude",
+   "texto": "Dos de oro. Una y una, gil.",
+   "accion": "tirar",
+   "carta": "2o",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Diez de oro… dale, decime que tenés basura.",
+   "accion": "tirar",
+   "carta": "10o",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Tres de oro. Basura tu vieja.",
+   "accion": "tirar",
+   "carta": "3o",
+   "pose": {
+    "sonrisa": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete a siete. La puta madre.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  }
+ ],
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "cago": "c*go",
+  "cagón": "c*gón",
+  "cagar": "c*gar",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "probabilidad": [
+  [
+   0,
+   58
+  ],
+  [
+   9,
+   50
+  ]
+ ],
+ "ganador": "claude",
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 13",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Simulación partido1 (semilla 238924003), mano 6. Ver truco3d/partidos/partido1.json."
+}
