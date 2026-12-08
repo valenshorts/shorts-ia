@@ -77,14 +77,11 @@
   "respuesta_pedido": "Listo, {autor}, la concha de la lora: ya salió tu video de {tema}. Andá a verlo y comentá, salame 😂",
   "solo_manual": true,
   "tt_mejores": [
-    "123",
     "113",
+    "123",
+    "141",
     "116",
     "142",
-    "119",
-    "152",
-    "061",
-    "063",
-    "122"
+    "119"
   ]
 }

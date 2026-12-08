@@ -1,24 +1,26 @@
-# TikTok @boludatos.ok — top al 08/12
+# TikTok @boludatos.ok — top REAL (TikTok Studio, 08/12 02:30)
 
-**Los dos mejores, por lejos: panda (123) y cucaracha (113), ~1 millón de vistas cada uno (dato de Valentín).**
-Ojo: la tabla de abajo salió del listado público de vidIQ y está DESACTUALIZADA (no muestra el panda y a la cucaracha
-le daba 60 mil). Sirve solo para ver el orden aproximado del resto; para números reales, TikTok Studio o tt_stats.py
-cuando el token tenga permisos.
-
-| Vistas | Video | id | Compartidos |
+| Vistas | Video | Fecha | Texto de la publicación |
 |---|---|---|---|
-| 96,3 mil | Ajolote (le crece otra pata) | 116 | 4.000 |
-| 61,2 mil | Carpincho (pedido de Renata) | 142 | 2.100 |
-| 60,8 mil | Cucaracha ("Que culiau", 25/11) | 113 | 2.800 |
-| 48,5 mil | Messi papá de Cristiano (pedido de tobi) | 152 | 1.100 |
-| 43,6 mil | Caracol (más dientes que tu familia) | 119 | 2.100 |
-| 38,7 mil | Mosquitos te eligen a vos | 061 | 671 |
-| 33,7 mil | La Gran Muralla no se ve | 063 | 1.200 |
-| 32,5 mil | Hipopótamo no sabe nadar | 122 | 1.400 |
-| 29,8 mil | Cachalote (pedido de Subaru) | 132 | 745 |
-| 26,1 mil | Foca (pedido del hijo de Vane) | 144 | 1.500 |
-| 23,6 mil | Gato (pedido de Ian) | 146 | 878 |
+| 1,9 M | Cucaracha (113) | 26/11 19:00 | Este bicho vive una semana SIN CABEZA 🪳 ¿Le tenés asco o…? |
+| 1,2 M | Panda (123) | 29/11 19:00 | El panda es carnívoro pero come pasto 🐼 ¿Sabías que…? |
+| 383 mil | Calamar (141, pedido de Jesko, Platense) | 02/12 22:30 | Jesko me pidió el calamar y le salió el Calamar de Platense |
+| 146 mil | Perezoso | 27/11 19:00 | Este animal baja del árbol solo para ir al baño 🦥 |
+| 133 mil | Jirafa | 26/11 13:00 | La jirafa tiene las mismas vértebras en el cuello que vos 🦒 |
+| 97 mil | Ajolote (116) | 28/11 19:00 | Le cortás una pata y le crece otra nueva 🦎 |
+| 73 mil | "Un enfermito jajaja" (subida a mano 25/11) | 25/11 | |
+| 61 mil | "Que culiau" (subida a mano 25/11) | 25/11 | |
+| 61 mil | Carpincho (142, Renata) | 03/12 | |
+| 49 mil | Messi (152, tobi) | 04/12 | |
+| 44 mil | Caracol (119) | 27/11 | Este bicho tiene más dientes que toda tu familia 🐌 |
+| 39 mil | Mosquitos (061) | 05/12 | |
+| 34 mil | Gran Muralla (063) | 01/12 | |
+| 33 mil | Hipopótamo (122) | 28/11 | |
 
-Los que menos: sal (6,9 mil), ají (6 mil), piel de gallina (5,9 mil), mate (3,9 mil), cuerpo (4,2 mil).
-Patrón: bicho con un rasgo extremo/asqueroso o un superpoder (ajolote, caracol, cucaracha, hipopótamo, carpincho),
-pedidos con el nombre del seguidor, y mitos que te desarman (muralla, mosquitos). Física/química/cuerpo rinden menos.
+Lo que se ve:
+- Ganan los BICHOS con un dato extremo/asqueroso (cucaracha, panda, perezoso caga, jirafa, ajolote, caracol).
+- Muchos top usan un texto de publicación con "Este bicho / Este animal" + el dato, sin nombrar al animal (curiosidad).
+- Las 19:00 es el horario de todos los que pasaron 100 mil.
+- Pedido + guiño local (calamar de Platense) también explota.
+- Lo de cuerpo/física/química/historia queda en 4-20 mil.
+- Para actualizar: TikTok Studio → Contenido, ordenar por Visualizaciones (lo hace Claude con el navegador de la compu).

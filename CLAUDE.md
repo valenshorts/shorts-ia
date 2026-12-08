@@ -24,9 +24,10 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
 
 ## Fórmula ganadora (08/12, pedido de Valentín: TODOS los videos nuevos así)
-TikTok: panda (123) y cucaracha (113), ~1 millón de vistas CADA UNO: son el modelo. Después, lejos: ajolote, carpincho,
-caracol, Messi, mosquitos (`stats/tiktok_top.md`, números de vidIQ desactualizados). IG: panda 43.600. YouTube: ornitorrinco. Temas que rinden: bichos con un rasgo extremo/asqueroso o un
-superpoder, pedidos con nombre, mitos que te desarman. Física/química/cuerpo rinden menos. Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
+TikTok REAL (`stats/tiktok_top.md`, TikTok Studio): cucaracha 1,9 M, panda 1,2 M, calamar de Platense 383 mil, perezoso
+146 mil, jirafa 133 mil, ajolote 97 mil. Todos los de +100 mil son BICHOS con un dato extremo/asqueroso, salieron a las
+19:00 y el texto de la publicación arranca con "Este bicho/animal…" + el dato, sin nombrarlo. Cuerpo/física/historia: 4-20 mil.
+Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
 - El protagonista es UN bicho/cosa con algo extremo o asqueroso, tratado como un personaje chanta: las puteadas van
   contra él ("la hija de puta más indestructible del planeta", "el muy forro", "hasta el dedo es chanta").
 - Primera frase = el dato más fuerte + puteada al protagonista, sin intro. Nada de "hoy te cuento".
