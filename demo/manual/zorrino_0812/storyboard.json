@@ -1,0 +1,287 @@
+{
+ "id": "165",
+ "title": "El zorrino avisa antes de tirarte el chorro (y el jugo de tomate no sirve)",
+ "nota": "Creado con canal.py nuevo el 08/12.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El zorrino te tira un chorro de baranda a tres metros, y el muy hijo de puta apunta a la cara."
+  },
+  {
+   "key": "olor",
+   "text": "El olor se siente a más de un kilómetro de distancia, la puta madre. Un perfume de la concha de la lora."
+  },
+  {
+   "key": "avisa",
+   "text": "Pero es un caballero: antes de tirar, avisa. Pisotea el piso, bufa y algunos hasta se paran de manos, el payaso."
+  },
+  {
+   "key": "balas",
+   "text": "Tiene para unos cinco o seis tiros y después tarda como diez días en recargar. Un arma de sorete con cargador."
+  },
+  {
+   "key": "tomate",
+   "text": "Y el jugo de tomate no te saca el olor: tu nariz se cansa y deja de sentirlo. Te cagaron toda la vida, gil."
+  },
+  {
+   "key": "buho",
+   "text": "Su peor enemigo es el búho, que casi no tiene olfato. Le chupa un huevo el perfume y se lo morfa igual."
+  },
+  {
+   "key": "cierre",
+   "text": "Así que si un zorrino se te para de manos, rajá. No es un show, es la última advertencia, salame."
+  }
+ ],
+ "keywords": [
+  "zorrino",
+  "chorro",
+  "baranda",
+  "metros",
+  "apunta",
+  "siente",
+  "kilómetro",
+  "distancia",
+  "madre",
+  "perfume",
+  "caballero",
+  "antes",
+  "tirar",
+  "avisa",
+  "pisotea",
+  "algunos",
+  "hasta",
+  "paran",
+  "manos",
+  "payaso",
+  "tiene",
+  "cinco",
+  "tiros",
+  "después",
+  "tarda",
+  "recargar",
+  "cargador",
+  "tomate",
+  "nariz",
+  "cansa"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.6,
+   "palabra": "chorro"
+  },
+  {
+   "tipo": "subida",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "kilómetro"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "manos"
+  },
+  {
+   "tipo": "boom",
+   "escena": 3,
+   "gain": 0.6,
+   "palabra": "tiros"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "tomate"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "búho"
+  },
+  {
+   "tipo": "campana",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "rajá"
+  }
+ ],
+ "idea": {
+  "title": "El zorrino avisa antes de tirarte el chorro (y el jugo de tomate no sirve)",
+  "yt_title": "El zorrino te avisa antes de dispararte 🦨",
+  "narration": "Los zorrinos lanzan su secreción (tioles) a unos 3 m y apuntan a la cara. El olor puede percibirse a más de un kilómetro. Antes de disparar avisan pisoteando, bufando y algunas especies haciendo la vertical. Tienen secreción para unos 5-6 disparos y tardan hasta unos 10 días en reponerla. El jugo de tomate no neutraliza el olor: solo produce fatiga olfativa. Su principal depredador es el búho cornudo, de olfato muy pobre.",
+  "scenes": [
+   {
+    "image": "cartoon zorrino"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "zorrino",
+   "animales",
+   "mamíferos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "chorro",
+   "avisa"
+  ],
+  "question": "¿Sabías que el zorrino te avisa antes de disparar? 🦨",
+  "tiktok": "Te avisa, se para de manos y después te deja oliendo a baranda por días. Y no, el jugo de tomate no sirve, te cagaron toda la vida 🦨 ¿A vos te tiró alguna vez? #zorrino #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-13"
+ }
+}

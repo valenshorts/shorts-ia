@@ -1,0 +1,297 @@
+{
+ "id": "161",
+ "title": "La rata topo desnuda: fea como la puta madre y casi inmortal",
+ "nota": "Creado con canal.py nuevo el 08/12.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "La rata topo desnuda es fea como la puta madre, pero es casi inmortal, la muy forra."
+  },
+  {
+   "key": "anios",
+   "text": "Una rata común vive dos o tres años. Esta pasa los treinta, la hija de puta."
+  },
+  {
+   "key": "cancer",
+   "text": "Casi nunca le agarra cáncer. Los científicos la estudian como un tesoro, a esa salchicha arrugada."
+  },
+  {
+   "key": "oxigeno",
+   "text": "Aguanta dieciocho minutos sin oxígeno. Dieciocho. Vos te ahogás subiendo una escalera, gordo."
+  },
+  {
+   "key": "picante",
+   "text": "Y no siente el ardor del ácido ni del picante. Le ponés ají en la jeta y ni se mosquea, la turra."
+  },
+  {
+   "key": "dientes",
+   "text": "Cava con los dientes, que le salen por afuera de la boca, y cierra los labios atrás para no tragar tierra. Chanta."
+  },
+  {
+   "key": "reina",
+   "text": "Y vive como las abejas: una reina y todos los demás laburando para ella como giles."
+  },
+  {
+   "key": "cierre",
+   "text": "Pelada, arrugada, dientuda y casi inmortal. Ser lindo no sirve para nada, pancho."
+  }
+ ],
+ "keywords": [
+  "desnuda",
+  "madre",
+  "inmortal",
+  "común",
+  "treinta",
+  "nunca",
+  "agarra",
+  "cáncer",
+  "científicos",
+  "estudian",
+  "tesoro",
+  "salchicha",
+  "arrugada",
+  "aguanta",
+  "dieciocho",
+  "minutos",
+  "oxígeno",
+  "ahogás",
+  "subiendo",
+  "escalera",
+  "gordo",
+  "siente",
+  "ardor",
+  "ácido",
+  "picante",
+  "ponés",
+  "mosquea",
+  "dientes",
+  "salen",
+  "afuera"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.6,
+   "palabra": "inmortal"
+  },
+  {
+   "tipo": "subida",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "treinta"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "tesoro"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "dieciocho"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "ají"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "dientes"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "reina"
+  },
+  {
+   "tipo": "campana",
+   "escena": 7,
+   "gain": 0.5,
+   "palabra": "lindo"
+  }
+ ],
+ "idea": {
+  "title": "La rata topo desnuda: fea como la puta madre y casi inmortal",
+  "yt_title": "La rata más fea del mundo es casi inmortal 🐀",
+  "narration": "La rata topo desnuda (Heterocephalus glaber) vive más de 30 años, frente a 2-3 de una rata común; el cáncer es rarísimo en la especie. Sobrevive 18 minutos sin oxígeno (Park et al., 2017). Es insensible al ardor del ácido y de la capsaicina. Cava con los incisivos, con los labios cerrados detrás de los dientes. Es eusocial: una reina y obreras.",
+  "scenes": [
+   {
+    "image": "cartoon rata topo desnuda"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "rata topo desnuda",
+   "animales",
+   "ciencia"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "inmortal",
+   "treinta"
+  ],
+  "question": "¿Sabías que esta rata vive más de 30 años? 🐀",
+  "tiktok": "Pelada, arrugada, dientuda y casi inmortal: la rata topo desnuda vive 30 años, no le agarra cáncer y se ríe del picante 🐀 Ser lindo no sirve para nada. ¿La adoptarías? #ratatopodesnuda #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-11"
+ }
+}

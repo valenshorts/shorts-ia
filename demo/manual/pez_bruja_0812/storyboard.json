@@ -1,0 +1,287 @@
+{
+ "id": "162",
+ "title": "El pez bruja te llena de baba en un segundo y se limpia haciéndose un nudo",
+ "nota": "Creado con canal.py nuevo el 08/12.",
+ "pause": 0.15,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El pez bruja es el bicho más baboso del planeta: si lo tocás, larga un litro de moco en menos de un segundo, el hijo de puta."
+  },
+  {
+   "key": "baba",
+   "text": "La baba crece diez mil veces en el agua y le tapa las agallas al tiburón que lo quiso morfar. Defensa de moco, la puta madre."
+  },
+  {
+   "key": "nudo",
+   "text": "Y para sacársela de encima, se hace un nudo y se lo corre por el cuerpo. Se limpia haciéndose un nudo, el pelotudo."
+  },
+  {
+   "key": "cadaver",
+   "text": "Come bichos muertos desde adentro: se mete en el cadáver y lo vacía. Un okupa de mierda."
+  },
+  {
+   "key": "piel",
+   "text": "Encima absorbe comida por la piel. Come por la piel, boludo."
+  },
+  {
+   "key": "camion",
+   "text": "En 2017 volcó un camión lleno de peces bruja en una ruta de Estados Unidos y dejó los autos bañados en baba."
+  },
+  {
+   "key": "cierre",
+   "text": "Y en Corea se lo comen a la parrilla. Así que la próxima vez que digas que algo es un asco, acordate de esto, cagón."
+  }
+ ],
+ "keywords": [
+  "bruja",
+  "bicho",
+  "baboso",
+  "planeta",
+  "tocás",
+  "larga",
+  "litro",
+  "menos",
+  "segundo",
+  "crece",
+  "veces",
+  "agallas",
+  "tiburón",
+  "quiso",
+  "morfar",
+  "defensa",
+  "madre",
+  "sacársela",
+  "encima",
+  "corre",
+  "cuerpo",
+  "limpia",
+  "haciéndose",
+  "bichos",
+  "muertos",
+  "desde",
+  "adentro",
+  "cadáver",
+  "vacía",
+  "okupa"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.6,
+   "palabra": "litro"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "diez"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "nudo"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 3,
+   "gain": 0.5,
+   "palabra": "cadáver"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "piel"
+  },
+  {
+   "tipo": "boom",
+   "escena": 5,
+   "gain": 0.6,
+   "palabra": "camión"
+  },
+  {
+   "tipo": "campana",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "asco"
+  }
+ ],
+ "idea": {
+  "title": "El pez bruja te llena de baba en un segundo y se limpia haciéndose un nudo",
+  "yt_title": "El bicho más baboso del planeta 🤢",
+  "narration": "El pez bruja (mixino) libera un limo que se expande hasta 10.000 veces en menos de medio segundo y puede taparle las agallas a un depredador; puede producir cerca de un litro. Se anuda para quitarse el limo y para arrancar carne. Se alimenta de cadáveres metiéndose dentro, y puede absorber nutrientes por la piel (Glover et al., 2011). En julio de 2017 un camión con peces bruja volcó en Oregón. En Corea se comen asados.",
+  "scenes": [
+   {
+    "image": "cartoon pez bruja"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "pez bruja",
+   "animales",
+   "mar"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "baba",
+   "moco"
+  ],
+  "question": "¿Sabías que este pez larga un litro de baba en un segundo? 🤢",
+  "tiktok": "Larga un litro de moco en un segundo, se limpia haciéndose un nudo y come por la piel. El pez bruja es lo más asqueroso del mar y en Corea lo hacen a la parrilla 🤢 ¿Te animás? #pezbruja #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-12"
+ }
+}
