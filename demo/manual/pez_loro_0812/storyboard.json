@@ -1,0 +1,301 @@
+{
+  "id": "169",
+  "title": "La arena del Caribe es caca de pez",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Esa arena blanquita del Caribe donde te tirás a tomar sol es caca de pez, boludo."
+    },
+    {
+      "key": "pico",
+      "text": "El culpable es el pez loro, que tiene los dientes pegados como un pico y muerde el coral, el muy sorete."
+    },
+    {
+      "key": "muele",
+      "text": "Se lo traga, lo muele en la garganta, y lo que no le sirve lo caga hecho arena, la concha de la lora."
+    },
+    {
+      "key": "kilos",
+      "text": "Uno grande puede cagar cientos de kilos de arena por año. Una fábrica de playa con orto."
+    },
+    {
+      "key": "moco",
+      "text": "Y a la noche duerme adentro de una bolsa de moco que se fabrica él mismo, como un mamerto en bolsa de dormir."
+    },
+    {
+      "key": "sexo",
+      "text": "Encima muchos nacen hembra y después se vuelven machos. Hace lo que se le canta, el chanta."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que la próxima vez que hagas castillitos en el Caribe, acordate: estás jugando con caca, gil de goma."
+    }
+  ],
+  "keywords": [
+    "arena",
+    "caribe",
+    "caca",
+    "pez",
+    "loro",
+    "dientes",
+    "pico",
+    "coral",
+    "garganta",
+    "muele",
+    "kilos",
+    "fábrica",
+    "playa",
+    "moco",
+    "bolsa",
+    "hembra",
+    "machos",
+    "castillitos"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "caca"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "coral"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "arena"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "cientos"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "moco"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "machos"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "caca"
+    }
+  ],
+  "idea": {
+    "title": "La arena del Caribe es caca de pez",
+    "yt_title": "La arena del Caribe es caca de pez 🐟",
+    "narration": "El pez loro raspa coral y algas con un pico de dientes fusionados, lo muele y excreta arena fina: en algunos arrecifes produce gran parte de la arena blanca de las playas (un pez grande, cientos de kilos por año). Muchas especies duermen dentro de un capullo de moco que fabrican cada noche. Muchas especies empiezan como hembras y algunas se vuelven machos.",
+    "scenes": [
+      {
+        "image": "cartoon pez loro"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pez loro",
+      "peces",
+      "mar",
+      "playa",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "caca",
+      "moco"
+    ],
+    "question": "¿Sabías que la arena blanca de las playas es caca de pez? 🏝️",
+    "tiktok": "Este bicho fabrica la arena de las playas del Caribe… cagándola 🏝️💩 Sí, te revolcaste en eso. ¿Volvés a tirarte en la arena o ya fue? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-09"
+  }
+}
