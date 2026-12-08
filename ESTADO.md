@@ -1,25 +1,25 @@
-# Estado automático (08/12 02:54)
+# Estado automático (08/12 03:17)
 
-**Próximo id libre: 167**  ·  próximo día libre en YouTube: 2026-12-09
+**Próximo id libre: 169**  ·  próximo día libre en YouTube: 2026-12-09
 
 ## YouTube
 Programados: 08/12: 09:30 137, 12:00 139, 14:30 141, 18:00 156, 21:30 155; 09/12: 09:30 157
-En cola sin subir: 29 (10/12: 158, 159; 11/12: 161, 160; 12/12: 162, 163; 13/12: 164, 165; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
+En cola sin subir: 30 (09/12: 166; 10/12: 158, 159; 11/12: 161, 160; 12/12: 162, 163; 13/12: 164, 165; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054
-Hay material hasta el 15/12 (7 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), consejo_heladera (166)
+Hay material hasta el 16/12 (8 días)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), consejo_inodoro (167), consejo_almohada (168)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
 - 08/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 09/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 10/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 11/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 10/12: 13:00 cocodrilo | 16:00 **vacío** | 19:00 pepino_de_mar | 21:30 **vacío**
+- 11/12: 13:00 rata_topo | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 12/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 13/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 14/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 15/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 32
+Huecos en los próximos 8 días: 29
 
 ## Otras colas
 Instagram: 16 públicos en YouTube sin subir a Instagram
@@ -58,3 +58,4 @@ Todo OK
 26. 08/12 08/12 Stats reales de TikTok sacadas de TikTok Studio con el navegador de la compu (stats/tiktok_top.md). Formato 'consejo absurdo' anotado en CLAUDE.md: hacer un prototipo para que Valentín lo vea.
 27. 08/12 08/12 Prototipo 'consejo absurdo' (id 166, carpeta consejo_heladera, base consejo_heladera_0812, 27,5 s, control OK): heladera que se fue con tu ex. ARMADO, SIN publicar: Valentín tiene que verlo y dar OK. No publicar sin OK.
 28. 08/12 08/12 Textos de TikTok de 157-165 reescritos con 'Este bicho…' sin nombrar al animal (idea.tiktok). Si Valentín ya subió alguno con el texto viejo, no pasa nada. YouTube: de 14/12 en adelante solo quedan 057, 062, 072, 082, 085, 087 con manual/<id>.mp4; preguntar si arma otra tanda de bichos para 14/12+.
+29. 08/12 08/12 Consejos absurdos 167 inodoro (consejo_inodoro) y 168 almohada (consejo_almohada) armados, control OK, desde 14/12. SIN publicar: el clasificador pidió OK de Valentín. Con su OK: python3 canal.py publicar consejo_inodoro consejo_almohada. 166 heladera ya publicado (09/12).
