@@ -1,11 +1,11 @@
-# Estado automático (08/12 00:49)
+# Estado automático (08/12 01:00)
 
 **Próximo id libre: 158**  ·  próximo día libre en YouTube: 2026-12-09
 
 ## YouTube
-Programados: 08/12: 09:30 137, 12:00 139, 14:30 141, 18:00 066, 21:30 067; 09/12: 09:30 073, 12:00 080, 14:30 084
-En cola sin subir: 19 (06/12: 156, 155; 09/12: 157; ya: 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
-En la cola sin manual/<id>.mp4 (los arma el generador automático): 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085
+Programados: 08/12: 09:30 137, 12:00 139, 14:30 141
+En cola sin subir: 24 (06/12: 156, 155; 09/12: 157; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
+En la cola sin manual/<id>.mp4 (los arma el generador automático): 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054
 Hay material hasta el 14/12 (6 días)
 Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153)
 No publicar nunca: 135, 136, 140
@@ -53,3 +53,4 @@ Todo OK
 21. 08/12 08/12 Fórmula ganadora en CLAUDE.md (cucaracha/panda/ornitorrinco). Resubida mensual: mejores.py + workflow mejores.yml (el 1 de cada mes, 4 videos; TikTok queda en tt_resubir.json). tt_mejores en config: 113, 123. Falta el @ real de TikTok para ver stats públicas (elporquedetodo.ok y boludatos no aparecen).
 22. 08/12 08/12 Tortuga caimán (id 157, base tortuga_caiman_0812, pedido de pendulòó que mandó regalos) armada y revisada, SIN publicar en YouTube; Valentín la sube a mano a TikTok. Pendiente que Valentín describa el formato 'random' que quiere (el link de TikTok no se pudo abrir).
 23. 08/12 08/12 TikTok real es @boludatos.ok (ver stats/tiktok_top.md). Mate, agujero negro y tortuga publicados en la cola de YouTube (155, 156, 157). Mate y agujero ya los subió Valentín a TikTok como respuestas.
+24. 08/12 08/12 Borrados de YouTube (con su OK) los 5 viejos del motor cine programados: 066, 067, 073, 080, 084. El diario ya no tiene la clave de ElevenLabs y solo publica manual/<id>.mp4 (solo_manual). NUNCA reactivar la generación automática.
