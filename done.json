@@ -797,8 +797,7 @@
     "youtube_id": "yTTKJCUHbiA",
     "date": "2026-12-07",
     "style": "cine",
-    "publish_at": "2026-12-08T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-08T00:30:00Z"
   },
   "137": {
     "title": "El kiwi es un pájaro que no vuela",
@@ -854,6 +853,14 @@
     "date": "2026-12-09",
     "style": "cine",
     "publish_at": "2026-12-09T15:00:00Z",
+    "comment_pending": true
+  },
+  "084": {
+    "title": "El kétchup se vendía como medicina",
+    "youtube_id": "epc8MFJWZCA",
+    "date": "2026-12-09",
+    "style": "cine",
+    "publish_at": "2026-12-09T17:30:00Z",
     "comment_pending": true
   }
 }
