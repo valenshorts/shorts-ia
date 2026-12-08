@@ -55,7 +55,7 @@ jobs:
           done = json.loads(Path("done.json").read_text(encoding="utf-8"))
           ig = json.loads(Path("ig_done.json").read_text(encoding="utf-8")) if Path("ig_done.json").exists() else {}
           fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
-          pend = sorted(k for k, v in done.items() if v.get("youtube_id") and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
+          pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
           manual = os.environ.get("VIDEOS", "").strip()
           print(f"[ig] Pendientes en la cola: {pend or 'ninguno'}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -87,7 +87,7 @@ jobs:
           from pathlib import Path
           found = {}
           for f in sorted(Path("dl").rglob("short_*.mp4"), key=lambda p: int(p.relative_to("dl").parts[0])):  # gana la corrida más nueva
-              found[re.search(r"short_(\d+[a-z]?)\.mp4", f.name).group(1)] = f  # con letra: 097b, 112b
+              found[re.search(r"short_(\d+[a-z0-9]*)\.mp4", f.name).group(1)] = f  # con letra: 097b, 112b
           done = json.loads(Path("done.json").read_text(encoding="utf-8"))
           igp = Path("ig_done.json")
           ig = json.loads(igp.read_text(encoding="utf-8")) if igp.exists() else {}
@@ -95,7 +95,7 @@ jobs:
           if not want:  # cola: el más viejo que falte y que todavía se pueda bajar (GitHub guarda 14 días)
               now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())  # solo los que ya son públicos en YouTube
               fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
-              pend = sorted(k for k, v in done.items() if v.get("youtube_id") and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
+              pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
               for k in pend:
                   if k not in found:
                       print(f"[ig] {k} ya no está para bajar (más de 14 días): lo salteo"); continue
