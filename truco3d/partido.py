@@ -23,6 +23,7 @@ Reglas (las del README):
 - Los puntos del envido se anotan antes que los del truco; si alguien llega al final, el partido termina ahí.
 """
 import argparse, json, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 PALOS = "oceb"
 NUMS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
@@ -361,6 +362,230 @@ class Mano:
                     eventos=self.eventos, puntos_mano=self.puntos_mano, marcador=dict(self.puntos),
                     picante=self.picante())
 
+
+# =========================================================================== cerebro (decisiones calculadas)
+import cerebro as CB
+
+# personalidad: cuánto miente cada uno y cuánta chance de partido está dispuesto a regalar por mentir
+MENTIRA = {"claude": dict(prob=0.10, costo=0.015), "gpt": dict(prob=0.25, costo=0.035)}
+
+class ManoCerebro(Mano):
+    """Misma mano y mismas reglas, pero cada decisión maximiza la chance de ganar el PARTIDO (ver cerebro.py)."""
+
+    # ------------------------------------------------------------- utilidades
+    def publicas(self):
+        jug = [b[k] for b in self.bazas for k in J if k in b]
+        mesa = list(self.baza_actual.values()) if hasattr(self, "baza_actual") else []
+        return set(jug) | set(mesa)
+
+    def vistas(self, q):
+        return set(self.cartas[q]) | self.publicas()
+
+    def base(self):
+        """Puntos ya asegurados: marcador + envido resuelto (se anota antes que el truco)."""
+        b = dict(self.puntos)
+        if self.env_res:
+            b[self.env_res["ganador"]] += self.env_res["valor"]
+        return b
+
+    def V(self, q, mio=0, suyo=0):
+        return CB.valor(self.base(), q, self.a, mio, suyo)
+
+    def miente(self, q, perdida):
+        """Se manda la mentira solo si es de su estilo y le cuesta poca chance de partido."""
+        m = MENTIRA[q]
+        return self.rng.random() < m["prob"] and perdida <= m["costo"]
+
+    # ------------------------------------------------------------- envido
+    def ronda_envido(self, quien):
+        if self.env_cerrado or self.truco_quiero:
+            return
+        mano = quien == self.mano
+        no_canto = self.V(quien)
+        muestras = CB.sortear_rival(self.rng, self.vistas(quien), 3)
+        opciones = {}
+        for canto in ("envido", "real envido", "falta envido"):
+            val = self.valor_envido([canto])
+            thr = 26 if val <= 2 else 27 if val == 3 else 28 if val < 8 else 29   # el otro mira cuánto vale, no el nombre
+            q_acc = sum(1 for m in muestras if CB.envido(m) >= thr) / len(muestras)
+            pw = CB.p_envido(self.rng, self.cartas[quien], self.vistas(quien), mano, lambda m, t=thr: CB.envido(m) >= t)
+            opciones[canto] = q_acc * (pw * self.V(quien, val) + (1 - pw) * self.V(quien, 0, val)) + (1 - q_acc) * self.V(quien, 1)
+        mejor = max(opciones, key=opciones.get)
+        if opciones["falta envido"] >= opciones[mejor] - 0.01:
+            mejor = "falta envido"            # a (casi) igual valor, la falta: es lo que canta cualquiera
+        canto = None
+        if opciones[mejor] > no_canto + 0.002:
+            canto = mejor
+        elif self.miente(quien, max(0.0, no_canto - opciones["envido"])):
+            canto = "envido" if self.rng.random() < 0.7 else "real envido"
+        if not canto:
+            return
+        self.env_cantado = True
+        cadena = [(quien, canto)]
+        actual = quien
+        while True:
+            resp = OTRO[actual]
+            ult = cadena[-1][1]
+            vals = [c for _, c in cadena]
+            v_q = self.valor_envido(vals)
+            v_no = max(1, self.valor_envido(vals[:-1])) if len(vals) > 1 else 1
+            filtro = CB.filtro_canto(ult.upper(), MENTIRA[actual]["prob"])
+            pw = CB.p_envido(self.rng, self.cartas[resp], self.vistas(resp), resp == self.mano, filtro)
+            ev_q = pw * self.V(resp, v_q) + (1 - pw) * self.V(resp, 0, v_q)
+            ev_no = self.V(resp, 0, v_no)
+            sube = None
+            if ult != "falta envido" and pw > 0.6:
+                subidas = (["envido envido"] if ult == "envido" and len(cadena) == 1 else []) + \
+                          (["real envido"] if ult in ("envido", "envido envido") else []) + ["falta envido"]
+                for s2 in subidas:
+                    v2 = self.valor_envido(vals + [s2])
+                    ev2 = 0.5 * (pw * self.V(resp, v2) + (1 - pw) * self.V(resp, 0, v2)) + 0.5 * self.V(resp, v_q)
+                    if ev2 > max(ev_q, ev_no) + 0.01:
+                        sube = s2
+                        break
+            if sube:
+                cadena.append((resp, sube)); actual = resp
+                continue
+            quiere = ev_q >= ev_no
+            self.env_cerrado = True
+            for q, c in cadena:
+                self.ev(q, "canto", canto=c.upper())
+            if quiere:
+                self.ev(resp, "quiero")
+                em, ep = CB.envido(self.cartas[self.mano]), CB.envido(self.cartas[OTRO[self.mano]])
+                gan = self.mano if em >= ep else OTRO[self.mano]
+                self.env_res = dict(querido=True, valor=v_q, ganador=gan,
+                                    tantos={self.mano: em, OTRO[self.mano]: ep}, cadena=vals)
+                self.ev(self.mano, "tanto", tanto=em)
+                if gan == self.mano:
+                    self.ev(OTRO[self.mano], "son_buenas", tanto=ep)
+                else:
+                    self.ev(OTRO[self.mano], "tanto", tanto=ep)
+            else:
+                self.ev(resp, "no_quiero")
+                self.env_res = dict(querido=False, valor=v_no, ganador=cadena[-1][0], cadena=vals)
+            return
+
+    # ------------------------------------------------------------- truco
+    def muestras(self, q, n=60):
+        """[(mano posible del rival, ¿gano yo?, chance que él mismo se da)] desde la situación actual.
+        La chance del rival se calcula desde SUS ojos (sorteando mis cartas posibles): así el modelo de
+        cuándo me quiere es el de un jugador que también piensa."""
+        otro = OTRO[q]
+        bz = [("A" if b["gana"] == q else "B" if b["gana"] else None) for b in self.bazas]
+        bz_o = [("B" if x == "A" else "A" if x == "B" else None) for x in bz]
+        sale = self.bazas[-1]["gana"] if self.bazas and self.bazas[-1]["gana"] else self._sale
+        mesa = self.baza_actual.get(otro) if q not in self.baza_actual else None
+        mesa_mia = self.baza_actual.get(q) if otro not in self.baza_actual else None
+        pub = self.publicas()
+        out = []
+        for m in CB.sortear_rival(self.rng, self.vistas(q), len(self.quedan[otro]))[:n]:
+            gano = CB.jugar_resto(self.quedan[q], m, bz, "A" if sale == q else "B", "A" if self.mano == q else "B", mesa)
+            p_el = CB.p_truco(self.rng, m, set(m) | pub, len(self.quedan[q]), bz_o, "A" if sale == otro else "B",
+                              "A" if self.mano == otro else "B", mesa_mia)
+            out.append((m, gano, p_el))
+        return out
+
+    def acepta(self, el, p_el, vq, vno):
+        """El rival quiere si a él le conviene, con la chance que él se da."""
+        return p_el * self.V(el, vq) + (1 - p_el) * self.V(el, 0, vq) >= self.V(el, 0, vno)
+
+    def ronda_truco(self, quien):
+        if self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != quien) or self.ganador:
+            return
+        v = self.truco_val
+        el = OTRO[quien]
+        mu = self.muestras(quien)
+        pt = sum(g for _, g, _ in mu) / len(mu)
+        ev_no = pt * self.V(quien, v) + (1 - pt) * self.V(quien, 0, v)
+        ev_si = sum((self.V(quien, v + 1) if g else self.V(quien, 0, v + 1)) if self.acepta(el, pe, v + 1, v)
+                    else self.V(quien, v) for _, g, pe in mu) / len(mu)
+        farol = False
+        if ev_si <= ev_no + 0.003:
+            if not self.miente(quien, ev_no - ev_si):
+                return
+            farol = True
+        nivel = self.truco_nivel
+        while True:
+            canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]
+            self.ev(quien, "canto", canto=canto, farol=farol)
+            resp = OTRO[quien]
+            if nivel == 0 and not self.bazas and not self.env_cerrado and resp not in self.baza_actual:
+                n0 = len(self.eventos)
+                self.ronda_envido(resp)                 # "¡el envido está primero!"
+                if len(self.eventos) > n0:
+                    self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+            vq, vno = nivel + 2, nivel + 1
+            mu_r = self.muestras(resp)
+            creible = [x for x in mu_r if x[2] >= 0.5 or self.rng.random() < MENTIRA[quien]["prob"] * 2]
+            mu_r = creible or mu_r
+            pr = sum(g for _, g, _ in mu_r) / len(mu_r)
+            ev_q = pr * self.V(resp, vq) + (1 - pr) * self.V(resp, 0, vq)
+            ev_n = self.V(resp, 0, vno)
+            ev_sube = -1.0
+            if nivel < 2:   # si subo, el otro quiere solo si le conviene
+                ev_sube = sum((self.V(resp, vq + 1) if g else self.V(resp, 0, vq + 1)) if self.acepta(quien, pe, vq + 1, vq)
+                              else self.V(resp, vq) for _, g, pe in mu_r) / len(mu_r)
+            sube_bien = ev_sube > max(ev_q, ev_n) + 0.01
+            if nivel < 2 and (sube_bien or (ev_q >= ev_n and self.miente(resp, max(0.0, ev_q - ev_sube)))):
+                self.ev(resp, "quiero")
+                nivel += 1
+                self.truco_val, self.truco_quiero, self.truco_nivel = nivel + 1, resp, nivel
+                quien, farol = resp, not sube_bien
+                continue
+            if ev_q >= ev_n:
+                self.ev(resp, "quiero")
+                self.truco_val, self.truco_quiero, self.truco_nivel = vq, resp, nivel + 1
+                return
+            self.ev(resp, "no_quiero")
+            self.cerrar(quien, vno, "no quiso el " + canto.lower())
+            return
+
+    # ------------------------------------------------------------- cartas y mazo
+    def elegir_carta(self, q, sale):
+        otro = OTRO[q]
+        bz = [("A" if b["gana"] == q else "B" if b["gana"] else None) for b in self.bazas]
+        mesa = None if sale else self.baza_actual[otro]
+        return CB.mejor_carta(self.rng, self.quedan[q], self.vistas(q), len(self.quedan[otro]),
+                              bz, "A" if sale else "B", "A" if self.mano == q else "B", mesa)
+
+    def jugar(self):
+        sale = self.mano
+        for nb in range(3):
+            self.baza_actual = {}
+            self._sale = sale
+            for turno in (sale, OTRO[sale]):
+                if self.ganador:
+                    break
+                if nb == 0:
+                    self.ronda_envido(turno)
+                self.ronda_truco(turno)
+                if self.ganador:
+                    break
+                if self.truco_quiero and any(x["gana"] == OTRO[turno] for x in self.bazas) \
+                        and sum(g for _, g, _ in self.muestras(turno, 30)) == 0:
+                    self.mazo(turno)
+                    break
+                c = self.elegir_carta(turno, turno == sale)
+                self.quedan[turno].remove(c)
+                self.baza_actual[turno] = c
+                self.ev(turno, "tirar", carta=c, nombre=nombre(c), baza=nb + 1)
+            if self.ganador:
+                break
+            a, b = self.baza_actual[sale], self.baza_actual[OTRO[sale]]
+            gana = sale if rank(a) > rank(b) else OTRO[sale] if rank(b) > rank(a) else None
+            self.bazas.append(dict(self.baza_actual, gana=gana))
+            self.ev(gana, "baza", n=nb + 1, gana=gana or "parda")
+            g = self.resolver_bazas()
+            if g:
+                self.cerrar(g, self.truco_val, "ganó las bazas")
+                break
+            if gana:
+                sale = gana
+        if not self.ganador:
+            self.cerrar(self.mano, self.truco_val, "todo pardo, gana el mano")
+
+
 def texto(m):
     L = [f"— Mano {m['n']} (es mano {m['mano']}) —"]
     for q in J:
@@ -382,14 +607,14 @@ def texto(m):
     L.append(f"  picante: {m['picante']}")
     return "\n".join(L)
 
-def partido(a=15, semilla=None):
+def partido(a=15, semilla=None, cerebro=True):
     semilla = semilla if semilla is not None else random.SystemRandom().randrange(10 ** 9)
     rng = random.Random(semilla)
     puntos = {"claude": 0, "gpt": 0}
     mano = rng.choice(J)
     manos = []
     while max(puntos.values()) < a and len(manos) < 60:
-        m = Mano(rng, puntos, mano, a, len(manos) + 1)
+        m = (ManoCerebro if cerebro else Mano)(rng, puntos, mano, a, len(manos) + 1)
         m.jugar()
         m.anotar()
         manos.append(m.resumen())
@@ -402,8 +627,9 @@ if __name__ == "__main__":
     ap.add_argument("--a", type=int, default=15, choices=(15, 30))
     ap.add_argument("--semilla", type=int)
     ap.add_argument("--salida")
+    ap.add_argument("--sin-cerebro", action="store_true", help="la IA vieja de umbrales")
     x = ap.parse_args()
-    P = partido(x.a, x.semilla)
+    P = partido(x.a, x.semilla, not x.sin_cerebro)
     for m in P["manos"]:
         print(texto(m))
     top = sorted(P["manos"], key=lambda m: -m["picante"])[:4]
