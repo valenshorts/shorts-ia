@@ -1,0 +1,304 @@
+{
+  "id": "157",
+  "title": "La tortuga caimán pesca con un gusano trucho en la lengua (pedido de pendulòó)",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.15,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La tortuga caimán es la chanta más grande del río: pesca con la lengua, la hija de puta."
+    },
+    {
+      "key": "dato1",
+      "text": "Tiene un pedacito rosado en la lengua que se mueve como un gusano. Abre la boca, espera quieta, y cuando el pescado boludo se acerca, clac."
+    },
+    {
+      "key": "dato2",
+      "text": "Es tan vaga que le crecen algas en el caparazón. Tiene una huerta en la espalda, la concha de su madre."
+    },
+    {
+      "key": "dato3",
+      "text": "Pasa los ochenta kilos y aguanta casi cincuenta minutos abajo del agua, la muy forra."
+    },
+    {
+      "key": "dato4",
+      "text": "Y si le metés el dedo en la boca, te lo arranca. Ni se te ocurra, pelotudo."
+    },
+    {
+      "key": "dato5",
+      "text": "El sexo de las crías lo decide la temperatura del nido. Las hace el clima, boludo."
+    },
+    {
+      "key": "dato6",
+      "text": "Y tiene tres filas de pinches en el caparazón, como un dinosaurio. Un dinosaurio vago con un gusano trucho."
+    },
+    {
+      "key": "cierre",
+      "text": "Me la pidió pendulòó, que encima me mandó regalos, un fenómeno. Vos, que mirás gratis, aprendé, rata."
+    }
+  ],
+  "keywords": [
+    "tortuga",
+    "caimán",
+    "chanta",
+    "río",
+    "lengua",
+    "gusano",
+    "rosado",
+    "boca",
+    "pescado",
+    "clac",
+    "algas",
+    "caparazón",
+    "huerta",
+    "ochenta",
+    "kilos",
+    "cincuenta",
+    "minutos",
+    "agua",
+    "dedo",
+    "arranca",
+    "crías",
+    "temperatura",
+    "nido",
+    "clima",
+    "pinches",
+    "dinosaurio",
+    "trucho",
+    "pendulòó",
+    "regalos",
+    "rata"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "lengua"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "gusano"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.6,
+      "palabra": "clac"
+    },
+    {
+      "tipo": "subida",
+      "escena": 2,
+      "gain": 0.4,
+      "palabra": "algas"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "kilos"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.6,
+      "palabra": "arranca"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "temperatura"
+    },
+    {
+      "tipo": "boom",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "dinosaurio"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.6,
+      "palabra": "regalos"
+    }
+  ],
+  "idea": {
+    "title": "La tortuga caimán pesca con un gusano trucho en la lengua (pedido de pendulòó)",
+    "yt_title": "La tortuga caimán pesca con un gusano trucho 🐢",
+    "narration": "La tortuga caimán (Macrochelys temminckii) tiene en la lengua un apéndice rosado con forma de gusano que usa de señuelo para pescar con la boca abierta. Le crecen algas en el caparazón, supera los 80 kg, aguanta 40-50 minutos bajo el agua, puede amputar un dedo de un mordisco y el sexo de sus crías depende de la temperatura del nido.",
+    "scenes": [
+      {
+        "image": "cartoon la tortuga caiman pesca "
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "tortuga",
+      "animales",
+      "tortuga caiman"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "gusano",
+      "lengua"
+    ],
+    "question": "¿Sabías que la tortuga caimán pesca con la lengua? 🐢",
+    "tiktok": "Pesca con un gusano trucho en la lengua y no se mueve ni para comer: la tortuga caimán es tu ídolo y no lo sabías 🐢 Pedido de pendulòó, que encima mandó regalos, un crack. ¿Le meterías el dedo? #tortugacaiman #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-09"
+  },
+  "pedido": "pendulòó"
+}
