@@ -1,4 +1,4 @@
-# Estado automático (08/12 02:20)
+# Estado automático (08/12 02:30)
 
 **Próximo id libre: 166**  ·  próximo día libre en YouTube: 2026-12-09
 
@@ -22,7 +22,7 @@ No publicar nunca: 135, 136, 140
 Huecos en los próximos 8 días: 32
 
 ## Otras colas
-Instagram: 17 públicos en YouTube sin subir a Instagram
+Instagram: 16 públicos en YouTube sin subir a Instagram
 TikTok (borradores del workflow): 10 sin mandar
 Pedidos de seguidores sin hacer: 2 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta
 
@@ -55,3 +55,4 @@ Todo OK
 23. 08/12 08/12 TikTok real es @boludatos.ok (ver stats/tiktok_top.md). Mate, agujero negro y tortuga publicados en la cola de YouTube (155, 156, 157). Mate y agujero ya los subió Valentín a TikTok como respuestas.
 24. 08/12 08/12 Borrados de YouTube (con su OK) los 5 viejos del motor cine programados: 066, 067, 073, 080, 084. El diario ya no tiene la clave de ElevenLabs y solo publica manual/<id>.mp4 (solo_manual). NUNCA reactivar la generación automática.
 25. 08/12 08/12 Tanda fórmula ganadora (pedido de Valentín): cocodrilo 158 (pedido Andrés Marote, marcado hecho), pepino de mar 159, buitre 160, rata topo desnuda 161, pez bruja 162, escarabajo pelotero 163, lagarto cornudo 164, zorrino 165. Todos armados (control OK) y PUBLICADOS en la cola de YouTube 10-13/12 (2 por día). 09/12 tiene solo 157. TikTok: sin Chrome, se le pasaron los 8 para subir a mano (sugerido 10-13/12 13:00 y 19:00); si los programa: tt marcar con esos horarios. Dibujos nuevos reusables: coco, pepino, buitre (+cóndor volando), rata, bruja, bicho/bola, lagarto, coyote, zorrino, buho.
+26. 08/12 08/12 Stats reales de TikTok sacadas de TikTok Studio con el navegador de la compu (stats/tiktok_top.md). Formato 'consejo absurdo' anotado en CLAUDE.md: hacer un prototipo para que Valentín lo vea.
