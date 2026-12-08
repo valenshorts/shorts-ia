@@ -39,7 +39,14 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - Arranca fuerte: dato + puteada al protagonista (ver fórmula). El llamado zarpado ("Escuchame, forro:") es opcional, variando.
 - Puteadas casi en cada frase, re picantes y variadas (la concha de la lora, la puta madre, forro de mierda, sorete,
   cabeza de termo, gil de goma, papafrita, zapallo, mamerto, pelandrún, chanta…). No repetir nabo/tarado/otario.
-- Datos reales y verificados, de todos los temas. Nada de videos random (rechazado). Rioplatense con voseo.
+- Datos reales y verificados, de todos los temas. Rioplatense con voseo. El "random" de tautologías (135) quedó rechazado.
+- Formato "consejo absurdo" (08/12, referencia de Valentín: @don_limpio_fit, 120 mil likes, 18 s, 3D): todavía SIN probar.
+  1) Problema surrealista dicho como si fuera normal ("Si tu aspiradora está paseando a tu vecino con correa…"),
+  2) "la mayoría de la gente hace" otra pavada, 3) "Esto es un error." mirando a cámara, 4) 3 pasos de lógica de sueño
+  con total autoridad (meter a Drácula en una valija, cosquillas a una momia hasta que te da una pileta, pedirle
+  casamiento a un semáforo a caballo), 5) cierre circular (ahora la aspiradora te pasea a vos también).
+  Voz seria de documental, subtítulos palabra por palabra, música de comedia, 15-25 s, un plano por frase. Sin datos.
+  Primero un prototipo para que Valentín lo vea antes de publicar.
 - Pedidos de seguidores: nombrarlo en el video (al final o "el pelotudo de X me pidió…").
 - 35-55 s. Cierre autoburlón sin silencio (`tail` 0.3). `idea.tiktok`: descripción graciosa, argentina, con remate.
 - Calidad: render final CRF 16 slow (1080x1920, ~6-10 Mbps). No bajarla para ahorrar espacio.
