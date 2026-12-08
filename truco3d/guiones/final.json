@@ -1,0 +1,250 @@
+{
+ "base": "truco_final",
+ "titulo": "Claude vs ChatGPT: la final del truco",
+ "subtitulo": "LA FINAL DEL TRUCO",
+ "etiqueta_cold": "EN VIVO · LA FINAL",
+ "puntos_inicio": {
+  "claude": 27,
+  "gpt": 27
+ },
+ "a_cuantos": 30,
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "6c",
+   "10b",
+   "4c"
+  ],
+  "gpt": [
+   "4e",
+   "2b",
+   "3b"
+  ]
+ },
+ "reparto_azar": "Cartas repartidas con random.SystemRandom el 08/12 (mazo de 40 mezclado, 3 y 3 alternadas). La mano también salió al azar.",
+ "ganador": "gpt",
+ "cold_open": 11,
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Uno a uno, tostadora. El que gana se queda con todo.",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintisiete iguales. Reparto yo, que te tiemblan las manos.",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido.",
+   "canto": "ENVIDO",
+   "pensamiento_antes": "treinta de mano. Esto es mío"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero.",
+   "pensamiento_antes": "veinticinco… algo es algo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Treinta, pelotudo.",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Son buenas. Anotá, chanta.",
+   "pose": {
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cuatro de copa, para ver qué tenés.",
+   "accion": "tirar",
+   "carta": "4c"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cuatro de espada. Parda, campeón.",
+   "accion": "tirar",
+   "carta": "4e",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "me queda un diez y un seis… si no quiere, gano la final"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Quiero retruco, mentiroso de mierda!",
+   "canto": "RETRUCO",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro, la puta madre que te parió!",
+   "canto": "VALE CUATRO",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "si me achico me empata… a la mierda"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero. No me tiembla ni un transistor.",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "si tiene el ancho me fui… pero tiene cara de no tener un carajo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Diez de basto. Rezá, chatarra.",
+   "accion": "tirar",
+   "carta": "10b",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Dos de basto. Te cagué la final, forro.",
+   "accion": "tirar",
+   "carta": "2b",
+   "lenta": 1,
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "No… ¡la concha de la lora!",
+   "pose": {
+    "sudor": 1,
+    "sorpresa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Mostrá el treinta, que lo anotás igual.",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Seis y cuatro de copa. Veintinueve para mí…",
+   "accion": "mostrar",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "claude": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Y cuatro para mí. ¡Treinta y uno, campeón del mundo!",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "gpt": 4
+   }
+  },
+  {
+   "tipo": "cierre"
+  }
+ ],
+ "mostrar": {
+  "quien": "claude",
+  "cartas": [
+   "6c",
+   "4c"
+  ],
+  "cuenta": "6 + 4 + 20 = 30",
+  "sello": "ERA VERDAD",
+  "sello_col": [
+   40,
+   200,
+   90
+  ]
+ },
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "31 A 29",
+  "pregunta": "¿Claude tenía que achicarse? Comentá"
+ },
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo"
+ },
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   3,
+   55
+  ],
+  [
+   5,
+   65
+  ],
+  [
+   8,
+   55
+  ],
+  [
+   10,
+   35
+  ],
+  [
+   11,
+   45
+  ],
+  [
+   12,
+   30
+  ],
+  [
+   13,
+   15
+  ],
+  [
+   14,
+   0
+  ]
+ ],
+ "nota_reglas": "1 vs 1, sin flor, a 30. 27 a 27, Claude es mano (ChatGPT reparte). Envido: Claude 6c+4c+20 = 30; GPT 2b+3b+20 = 25; envido querido = 2 para Claude. Primera: 4c vs 4e, los dos son el 4 más bajo: parda. Después de parda sale el mano (Claude) y la segunda define. Truco, retruco, vale cuatro querido (4). Segunda: 2b gana a 10b. Parda + segunda = gana GPT. Se anota primero el envido (Claude 29) y después el vale cuatro (GPT 27+4 = 31). Gana ChatGPT 31 a 29. Claude, con 29, podía no querer el retruco (GPT +2 = 29 a 29 y seguían): subir a vale cuatro fue farol.",
+ "voz_gpt": "argentina"
+}

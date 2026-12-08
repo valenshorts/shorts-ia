@@ -41,6 +41,41 @@ jobs:
           lineas = json.loads((base / "lineas.json").read_text(encoding="utf-8"))
           out = base / "voces"; out.mkdir(parents=True, exist_ok=True)
           tiempos = {}
+          # voz_gpt = "argentina": busca una voz masculina argentina en la librería pública de ElevenLabs y la suma a la cuenta
+          if os.environ["VOZ_GPT"].strip().lower() == "argentina":
+              import urllib.request, urllib.parse
+              H = {"xi-api-key": os.environ["ELEVEN_API_KEY"].strip(), "Content-Type": "application/json"}
+              def api(path, data=None):
+                  req = urllib.request.Request("https://api.elevenlabs.io" + path, data=json.dumps(data).encode() if data else None, headers=H)
+                  return json.loads(urllib.request.urlopen(req, timeout=60).read())
+              elegida = None
+              try:
+                  mias = api("/v1/voices").get("voices", [])
+                  elegida = next((v["voice_id"] for v in mias if v["name"].startswith("Truco GPT AR")), None)
+              except Exception as e:
+                  print("no pude listar voces:", e)
+              cands = []
+              for q in ({"accent": "argentine"}, {"accent": "argentinian"}, {"accent": "rioplatense"}, {"search": "argentino"}, {"search": "argentina"}):
+                  if elegida or cands:
+                      break
+                  try:
+                      r = api("/v1/shared-voices?" + urllib.parse.urlencode(dict(q, language="es", gender="male", page_size=30, sort="usage_character_count_1y")))
+                      cands = [v for v in r.get("voices", []) if not elegida]
+                      print(q, "→", [(v["name"], v.get("accent")) for v in cands[:8]])
+                  except Exception as e:
+                      print("búsqueda", q, "falló:", e)
+              if not elegida and cands:
+                  v = cands[0]
+                  try:
+                      elegida = api(f"/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": "Truco GPT AR " + v["name"][:20]})["voice_id"]
+                      print("voz argentina sumada:", v["name"], v.get("accent"), elegida)
+                  except Exception as e:
+                      print("no pude sumar la voz, la uso directo:", e); elegida = v["voice_id"]
+              if elegida:
+                  print("ChatGPT con voz argentina:", elegida)
+                  os.environ["VOZ_GPT"] = elegida
+              else:
+                  print("no encontré voz argentina, uso la de stock"); os.environ["VOZ_GPT"] = "nPczCjzI2devNBz1zQrb"
           for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"])):
               mias = [l for l in lineas if l["quien"] == quien]
               os.environ["ELEVEN_VOICE_ID"] = voz
