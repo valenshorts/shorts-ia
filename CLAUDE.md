@@ -24,8 +24,9 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 6. Al terminar el chat: `python3 canal.py nota "…"` para lo pendiente y `python3 canal.py cierre`.
 
 ## Fórmula ganadora (08/12, pedido de Valentín: TODOS los videos nuevos así)
-Los mejores en todas las redes son cucaracha (113), panda (123, 43.600 vistas en IG) y ornitorrinco (124, top de
-YouTube). Leer sus guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
+TikTok (`stats/tiktok_top.md`): ajolote 96 mil, carpincho 61 mil, cucaracha 61 mil, Messi 48 mil, caracol 44 mil,
+mosquitos 39 mil. IG: panda 43.600. YouTube: ornitorrinco. Temas que rinden: bichos con un rasgo extremo/asqueroso o un
+superpoder, pedidos con nombre, mitos que te desarman. Física/química/cuerpo rinden menos. Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
 - El protagonista es UN bicho/cosa con algo extremo o asqueroso, tratado como un personaje chanta: las puteadas van
   contra él ("la hija de puta más indestructible del planeta", "el muy forro", "hasta el dedo es chanta").
 - Primera frase = el dato más fuerte + puteada al protagonista, sin intro. Nada de "hoy te cuento".

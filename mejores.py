@@ -64,7 +64,7 @@ def ranking(dias):
         ig = v.get("instagram") or {}
         pts = (yt.get("vistas") or 0) + (ig.get("vistas") or ig.get("plays") or 0) + 20 * (ig.get("compartidos") or ig.get("shares") or 0)
         if i in tt_top:
-            pts += 1_000_000 - tt_top.index(i)  # los que Valentín marcó como mejores de TikTok van primero
+            pts += 1_000_000 - 50_000 * tt_top.index(i)  # los que Valentín marcó como mejores de TikTok van primero
         ultima = max([v.get("fecha") or "2000-01-01"] + mens.get(i, []))
         apto = (hoy - dt.date.fromisoformat(ultima[:10])).days >= dias
         filas.append((pts, i, v.get("titulo", ""), carp[i], apto, ultima))
