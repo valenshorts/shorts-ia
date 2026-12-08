@@ -1,9 +1,9 @@
-# Estado automático (08/12 03:24)
+# Estado automático (08/12 12:15)
 
 **Próximo id libre: 169**  ·  próximo día libre en YouTube: 2026-12-09
 
 ## YouTube
-Programados: 08/12: 09:30 137, 12:00 139, 14:30 141, 18:00 156, 21:30 155; 09/12: 09:30 157, 12:00 166
+Programados: 08/12: 14:30 141, 18:00 156, 21:30 155; 09/12: 09:30 157, 12:00 166
 En cola sin subir: 31 (10/12: 158, 159; 11/12: 161, 160; 12/12: 162, 163; 13/12: 164, 165; 14/12: 167, 168; ya: 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054, 057, 062, 072, 082, 085, 087)
 En la cola sin manual/<id>.mp4 (los arma el generador automático): 066, 067, 073, 080, 084, 090, 036, 037, 039, 040, 042, 048, 049, 053, 054
 Hay material hasta el 16/12 (8 días)
@@ -14,15 +14,15 @@ No publicar nunca: 135, 136, 140
 - 08/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 09/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 10/12: 13:00 cocodrilo | 16:00 **vacío** | 19:00 pepino_de_mar | 21:30 **vacío**
-- 11/12: 13:00 rata_topo | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 12/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 13/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 11/12: 13:00 rata_topo | 16:00 **vacío** | 19:00 buitre | 21:30 **vacío**
+- 12/12: 13:00 pez_bruja | 16:00 **vacío** | 19:00 escarabajo_pelotero | 21:30 **vacío**
+- 13/12: 13:00 lagarto_cornudo | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 14/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 15/12: 13:00 **vacío** | 16:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 29
+Huecos en los próximos 8 días: 25
 
 ## Otras colas
-Instagram: 16 públicos en YouTube sin subir a Instagram
+Instagram: 15 públicos en YouTube sin subir a Instagram
 TikTok (borradores del workflow): 9 sin mandar
 Pedidos de seguidores sin hacer: 2 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta
 
@@ -59,3 +59,4 @@ Todo OK
 27. 08/12 08/12 Prototipo 'consejo absurdo' (id 166, carpeta consejo_heladera, base consejo_heladera_0812, 27,5 s, control OK): heladera que se fue con tu ex. ARMADO, SIN publicar: Valentín tiene que verlo y dar OK. No publicar sin OK.
 28. 08/12 08/12 Textos de TikTok de 157-165 reescritos con 'Este bicho…' sin nombrar al animal (idea.tiktok). Si Valentín ya subió alguno con el texto viejo, no pasa nada. YouTube: de 14/12 en adelante solo quedan 057, 062, 072, 082, 085, 087 con manual/<id>.mp4; preguntar si arma otra tanda de bichos para 14/12+.
 29. 08/12 08/12 Formato consejo absurdo EN PRUEBA: 166 heladera (YouTube 09/12 12:00), 167 inodoro y 168 almohada (cola 14/12). Mirar cómo andan antes de hacer más. TikTok: los sube Valentín a mano.
+30. 08/12 08/12 TikTok programados con Chrome: cocodrilo 10/12 13:00, pepino 10/12 19:00, rata topo 11/12 13:00, buitre 11/12 19:00, pez bruja 12/12 13:00, escarabajo 12/12 19:00, lagarto 13/12 13:00. FALTA zorrino 13/12 19:00 (se cortó Chrome antes de programarlo): tt archivo zorrino 13/12 19:00.
