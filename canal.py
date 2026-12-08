@@ -400,6 +400,12 @@ def validar(carpetas, solo_guion=False):
                 E(f'film.js todavía dice {FALTA} (línea {js[:js.index(FALTA)].count(chr(10)) + 1})')
             if re.search(r'ctx\.arc\([^;]*?-\s*[^;]*?\)', js) and 'Math.max(0' not in js:
                 A('film.js tiene ctx.arc con restas y sin Math.max(0, …): ojo con radios negativos')
+            # texto que se sale de su caja (globo/cartel de ancho fijo): pasó en 167 inodoro, Valentín pidió que NUNCA más
+            for m in re.finditer(r'(?:function\s+|const\s+)(globo|bubble|burbuja|bocadillo|cartel|letrero|nube)\w*\s*(?:=\s*)?\(', js):
+                linea = js[m.start():js.find('\n', m.start())]
+                if 'C.globo' not in linea and 'C.cartel' not in linea:
+                    E(f'film.js arma su propio {m.group(1)} (línea {js[:m.start()].count(chr(10)) + 1}): globos y carteles '
+                      'SOLO con C.globo / C.cartel, que agrandan la caja según el texto (si no, el texto se sale)')
         sbp = f'{REPO}/demo/manual/{pj["base"]}/storyboard.json'
         try:
             sb = json.load(open(sbp, encoding='utf-8'))

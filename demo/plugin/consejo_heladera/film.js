@@ -20,9 +20,7 @@
     ctx.translate(cx + Math.sin(t * 61) * sh, cy + Math.cos(t * 53) * sh); ctx.scale(1 + z, 1 + z); ctx.translate(-cx, -cy);
   }
   const rays = (ctx, t, color, alpha = 0.1, cy = 960) => G.rays(ctx, CX, cy, { n: 18, r0: 200, r1: 1400, color, lw: 10, alpha, spin: t * 0.3 });
-  const cartel = (ctx, t, t0, txt, x, y, col = '#D8303A', w = 460, size = 52) => { if (t < t0) return; const k = pop(t, t0, 0.35);
-    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.06 + Math.sin(t * 4) * 0.03); ctx.scale(k, k);
-    G.rrect(ctx, -w / 2, -60, w, 120, 20, { fill: col, lw: 7, seed: 890 }); C.text(ctx, txt, 0, 20, { size, color: '#fff', shadow: false }); ctx.restore(); };
+  const cartel = (ctx, t, t0, txt, x, y, col = '#D8303A', w = 0, size = 52) => C.cartel(ctx, t, t0, txt, x, y, { col, size });
   const corazones = (ctx, t, x, y, n = 5) => { for (let i = 0; i < n; i++) { const p = (t * 0.6 + i / n) % 1;
     ctx.save(); ctx.globalAlpha = 1 - p; G.heart(ctx, x + Math.sin(t * 2 + i * 2) * 60, y - p * 260, 0.7 + 0.25 * (i % 2), { fill: '#FF5FA8', seed: 950 + i }); ctx.restore(); } };
   // número de paso grande, estilo manual de instrucciones

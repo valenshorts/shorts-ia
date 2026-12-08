@@ -160,5 +160,34 @@
       async init() { await Studio.loadFont('M', 'assets/Montserrat.ttf', '100 900'); },
     });
   };
+
+  // Caja con texto que SIEMPRE lo contiene: mide el texto y agranda la caja; si no entra en pantalla, achica la letra.
+  // Usar SIEMPRE estas dos para globos de diálogo y carteles (nunca una caja de ancho fijo hecha a mano).
+  function cajaTexto(ctx, txt, size, padX, maxW) {
+    ctx.save(); font(ctx, size, 900); let tw = ctx.measureText(txt).width; ctx.restore();
+    if (tw + 2 * padX > maxW) { size *= (maxW - 2 * padX) / tw; tw = maxW - 2 * padX; }
+    return { size, w: tw + 2 * padX };
+  }
+  // globo de diálogo con colita. o: { col, size, min, cola: -1|1 (lado de la colita), alpha }
+  C.globo = (ctx, t, t0, txt, x, y, o = {}) => {
+    if (t < t0) return; const k = C.pop(t, t0, 0.35);
+    const { size, w } = cajaTexto(ctx, txt, o.size || 48, 44, W - 2 * SAFE);
+    const bw = Math.max(o.min || 0, w), h = size * 1.9 + 20, col = o.col || '#fff', cola = o.cola || -1;
+    x = clamp(x, SAFE + bw / 2, W - SAFE - bw / 2);
+    ctx.save(); ctx.translate(x, y + Math.sin(t * 3) * 6); ctx.scale(k, k);
+    G.rrect(ctx, -bw / 2, -h / 2, bw, h, Math.min(40, h / 2), { fill: col, lw: 6, seed: 470 });
+    G.poly(ctx, [[cola * 30, h / 2 - 4], [cola * 60, h / 2 + 46], [cola * -10, h / 2 - 4]], { fill: col, lw: 6, seed: 471 });
+    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#0b1030', shadow: false }); ctx.restore();
+  };
+  // cartel inclinado que aparece de golpe. o: { col, size, min }
+  C.cartel = (ctx, t, t0, txt, x, y, o = {}) => {
+    if (t < t0) return; const k = C.pop(t, t0, 0.35);
+    const { size, w } = cajaTexto(ctx, txt, o.size || 56, 40, W - 2 * SAFE - 40);
+    const bw = Math.max(o.min || 0, w), h = size * 1.7 + 30;
+    x = clamp(x, SAFE + bw / 2 + 20, W - SAFE - bw / 2 - 20);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.06 + Math.sin(t * 4) * 0.03); ctx.scale(k, k);
+    G.rrect(ctx, -bw / 2, -h / 2, bw, h, 20, { fill: o.col || '#D8303A', lw: 7, seed: 890 });
+    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#fff', shadow: false }); ctx.restore();
+  };
   globalThis.C = C;
 })();
