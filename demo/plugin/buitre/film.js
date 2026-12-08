@@ -54,14 +54,18 @@
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     const br = Math.sin(t * 2 + seed) * 4, ag = o.agacha || 0, al = o.alas || 0;
     // patas
-    for (const lx of [-30, 30]) { G.limb(ctx, [[lx, 80], [lx + 4, 210]], { color: '#C8B8A8', lw: 20, outline: '#5A4A3A' });
+    if (!al) for (const lx of [-30, 30]) { G.limb(ctx, [[lx, 80], [lx + 4, 210]], { color: '#C8B8A8', lw: 20, outline: '#5A4A3A' });
       const p = o.patas || 0; if (p > 0) { G.limb(ctx, [[lx, 90], [lx + 4, 90 + 120 * p]], { color: '#F4F4EC', lw: 24, outline: '#B8B8A8' });
         for (let k = 0; k < 2; k++) { const d = ((t * 0.8 + k * 0.5 + lx) % 1); G.ellipse(ctx, lx + 6, 100 + d * 110 * p, 6, 9, { fill: '#FFFFFF', lw: 2, seed: seed + 2 + k, alpha: 1 - d }); } }
       G.line(ctx, [[lx - 20, 214], [lx + 30, 214]], { color: '#5A4A3A', lw: 8, seed: seed + 5 }); }
     // alas
-    for (const d of [-1, 1]) { ctx.save(); ctx.translate(d * 20, -10); ctx.rotate(d * (-0.2 - al * 1.1 + Math.sin(t * 3 + seed) * 0.05 * (1 - al)));
-      G.poly(ctx, [[0, -20], [d * (80 + 260 * al), 40 - 60 * al], [d * (60 + 300 * al), 140 - 100 * al], [0, 110]], { fill: d > 0 ? BK : BKD, lw: 6, seed: seed + 10 + d });
-      if (al > 0 && o.condor) G.poly(ctx, [[d * 80 * al, 20], [d * 260 * al, 0], [d * 280 * al, 60], [d * 90 * al, 80]], { fill: '#E8E8E0', lw: 4, seed: seed + 14 + d });
+    for (const d of [-1, 1]) { ctx.save(); ctx.translate(d * 20, -10);
+      if (al > 0) { const fl = Math.sin(t * 1.2 + d) * 10;
+        G.poly(ctx, [[0, -30], [d * 360, -50 + fl], [d * 420, -10 + fl], [d * 380, 20 + fl], [d * 300, 30 + fl], [0, 50]], { fill: d > 0 ? BK : BKD, lw: 6, seed: seed + 10 + d });
+        for (let k = 0; k < 4; k++) G.line(ctx, [[d * (340 + k * 20), 10 + fl], [d * (370 + k * 22), 40 + fl]], { color: BK, lw: 8, seed: seed + 16 + k });
+        if (o.condor) G.poly(ctx, [[d * 120, -10], [d * 300, -30 + fl], [d * 310, 20 + fl], [d * 130, 30]], { fill: '#E8E8E0', lw: 4, seed: seed + 14 + d }); }
+      else { ctx.rotate(d * (-0.2 + Math.sin(t * 3 + seed) * 0.05));
+        G.poly(ctx, [[0, -20], [d * 80, 40], [d * 60, 140], [0, 110]], { fill: d > 0 ? BK : BKD, lw: 6, seed: seed + 10 + d }); }
       ctx.restore(); }
     // cuerpo
     G.ellipse(ctx, 0, 20 + br, 110, 120, { fill: BK, lw: 7, seed: seed + 20 });
