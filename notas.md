@@ -28,3 +28,4 @@
 - 08/12 08/12 Stats reales de TikTok sacadas de TikTok Studio con el navegador de la compu (stats/tiktok_top.md). Formato 'consejo absurdo' anotado en CLAUDE.md: hacer un prototipo para que Valentín lo vea.
 - 08/12 08/12 Prototipo 'consejo absurdo' (id 166, carpeta consejo_heladera, base consejo_heladera_0812, 27,5 s, control OK): heladera que se fue con tu ex. ARMADO, SIN publicar: Valentín tiene que verlo y dar OK. No publicar sin OK.
 - 08/12 08/12 Textos de TikTok de 157-165 reescritos con 'Este bicho…' sin nombrar al animal (idea.tiktok). Si Valentín ya subió alguno con el texto viejo, no pasa nada. YouTube: de 14/12 en adelante solo quedan 057, 062, 072, 082, 085, 087 con manual/<id>.mp4; preguntar si arma otra tanda de bichos para 14/12+.
+- 08/12 08/12 Formato consejo absurdo EN PRUEBA: 166 heladera (YouTube 09/12 12:00), 167 inodoro y 168 almohada (cola 14/12). Mirar cómo andan antes de hacer más. TikTok: los sube Valentín a mano.
