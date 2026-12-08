@@ -52,6 +52,9 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - Calidad: render final CRF 16 slow (1080x1920, ~6-10 Mbps). No bajarla para ahorrar espacio.
 - Visual: motor animation-studio (dibujo papel), Montserrat, todo se mueve siempre (`qa.txt` vacío), sin texto
   cortado, subtítulos sin tapar dibujos. Nada de carita en la esquina ni Remotion/Revideo/Manim.
+- **NUNCA texto que se salga de su caja** (orden de Valentín, 08/12, pasó en 167): globos de diálogo y carteles SOLO con
+  `C.globo(ctx,t,t0,txt,x,y,{col,size})` / `C.cartel(ctx,t,t0,txt,x,y,{col,size})` (miden el texto y agrandan la caja).
+  `validar` tira ERROR si un film.js arma su propio globo/cartel. Igual, mirar en la hoja que ningún texto toque el borde.
 
 ## Prohibido
 - Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
