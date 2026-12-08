@@ -44,10 +44,17 @@ for i, e in enumerate(G["eventos"]):
 add({"out": f"{O}/wide_pre.png", "cam": "WIDE", "jugadas": [], "repartido": False})
 add({"out": f"{O}/wide_D0.png", "cam": "WIDE", "jugadas": [], "repartido": True})
 add({"out": f"{O}/mesa_J0.png", "cam": "MESA", "jugadas": [], "repartido": True})
-add({"out": f"{O}/wide_final.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {"claude": 1},
-     "pose": {"claude": {"salto": 1, "sonrisa": 1}, "gpt": {"sudor": 1, "mirada": 1}}})
-add({"out": f"{O}/wide_final2.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {"claude": 0},
-     "pose": {"claude": {"salto": 0, "sonrisa": 1}, "gpt": {"sudor": 1, "mirada": 1}}})
+GAN = G.get("ganador", "claude"); PER = "gpt" if GAN == "claude" else "claude"
+add({"out": f"{O}/wide_final.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 1},
+     "pose": {GAN: {"salto": 1, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
+add({"out": f"{O}/wide_final2.png", "cam": "WIDE", "jugadas": orden, "repartido": True, "boca": {GAN: 0},
+     "pose": {GAN: {"salto": 0, "sonrisa": 1}, PER: {"sudor": 1, "mirada": 1}}})
+# portada (montaje v3): los dos discos en el momento del canto del cold open
+co = G["eventos"][G["cold_open"]]
+k_co = len([e for e in G["eventos"][:G["cold_open"]] if e.get("accion") == "tirar"])
+otro_co = "gpt" if co["quien"] == "claude" else "claude"
+add({"out": f"{O}/wide_cold.png", "cam": "WIDE", "jugadas": jug(k_co), "repartido": True, "boca": {co["quien"]: 1},
+     "pose": {co["quien"]: co.get("pose", {}), otro_co: {"sudor": 1, "mirada": 1}}})
 for f in range(14):
     add({"out": f"{O}/reparto_{f}.png", "cam": "WIDE", "jugadas": [], "repartido": False, "reparto_t": f / 13, "lowres": True})
 alta = [t for t in T if not t.get("lowres")]

@@ -1,6 +1,6 @@
-"""Montaje de la revancha del truco (1080x1920) con todas las mejoras.
+"""Montaje de los videos de truco 3D (1080x1920) — montaje v3: menos cosas en pantalla y todo dentro de la zona segura.
 
-Uso: python3 montaje2.py salida.mp4 [carpeta_voces]
+Uso: python3 montaje.py salida.mp4 [carpeta_voces]  (lo llama hacer.py; ver truco3d/README.md)
 """
 import json, math, os, random, re, subprocess, sys, wave
 import numpy as np
@@ -73,11 +73,11 @@ def prob_en(i):
 co = G["cold_open"]
 eco = EV[co]
 dco = dur_voz(co, eco["texto"])
-plan.append({"tipo": "cold", "i": co, "quien": eco["quien"], "texto": eco["texto"], "t0": 0.0, "voz0": 0.15,
-             "t1": dco + 0.5, "est": 2, "pose": eco.get("pose", {}), "canto": eco.get("canto"), "env": envolvente(co),
+plan.append({"tipo": "cold", "i": co, "quien": eco["quien"], "texto": eco["texto"], "t0": 0.0, "voz0": 0.3,
+             "t1": dco + 0.65, "est": sum(1 for e in EV[:co] if e.get("accion") == "tirar"), "pose": eco.get("pose", {}), "canto": eco.get("canto"), "env": envolvente(co),
              "puntos": dict(puntos), "prob": 50, "tension": 1})
-t = dco + 0.5
-plan.append({"tipo": "rebobina", "t0": t, "t1": t + 0.9, "est": 2, "puntos": dict(puntos), "prob": 50})
+t = dco + 0.65
+plan.append({"tipo": "rebobina", "t0": t, "t1": t + 0.9, "est": 0, "puntos": dict(puntos), "prob": 50})
 t += 0.9
 for i, e in enumerate(EV):
     if e.get("tipo") == "titulo":
@@ -91,9 +91,9 @@ for i, e in enumerate(EV):
     q = e["quien"]
     pr = prob_en(i)
     if e.get("pensamiento_antes"):
-        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento_antes"], "t0": t, "t1": t + 2.1,
+        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento_antes"], "t0": t, "t1": t + 1.7,
                      "est": est, "pose": dict(e.get("pose", {}), mirada=1), "puntos": dict(puntos), "prob": pr})
-        t += 2.1
+        t += 1.7
     d = dur_voz(i, e["texto"])
     p = {"tipo": "linea", "i": i, "quien": q, "texto": e["texto"], "t0": t, "voz0": t + 0.05, "est": est,
          "pose": e.get("pose", {}), "canto": e.get("canto"), "puntos": dict(puntos), "env": envolvente(i), "prob": pr,
@@ -123,9 +123,9 @@ for i, e in enumerate(EV):
             puntos[k] += v
         p["puntos_nuevos"] = dict(puntos)
     if e.get("pensamiento"):
-        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento"], "t0": t, "t1": t + 2.3,
+        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento"], "t0": t, "t1": t + 1.8,
                      "est": est, "pose": dict(e.get("pose", {}), mirada=1), "puntos": dict(puntos), "prob": prob_en(i + 1) if i + 1 in prob else pr})
-        t += 2.3
+        t += 1.8
     if e.get("sena"):
         plan.append({"tipo": "sena", "quien": q, "texto": e["sena"], "t0": t, "t1": t + 2.0, "est": est,
                      "puntos": dict(puntos), "prob": pr})
@@ -174,16 +174,24 @@ hum = ImageEnhance.Contrast(hum).enhance(2.2)
 HUMO_A = hum.point(lambda v: int(max(0, v - 120) * 0.35))
 HUMO_C = Image.new("RGB", HUMO_A.size, (225, 205, 180))
 
-# ------------------------------------------------------------------ gráficos
+# ------------------------------------------------------------------ gráficos (montaje v3)
+# Zona segura: arriba tapan las pestañas hasta y≈210; botones a la derecha en x>930, y 820-1560; abajo texto desde y≈1520.
+# Regla: encima de la imagen, como máximo 2 cosas a la vez (HUD + subtítulo / canto / globo / carta).
 CARTA_IM = {n: Image.open(f"{CARTAS}/{n}.png").convert("RGBA") for n in sum(G["manos"].values(), [])}
-CARTA_CH = {n: c.resize((118, 182), Image.LANCZOS) for n, c in CARTA_IM.items()}
+CARTA_CH = {n: c.resize((96, 148), Image.LANCZOS) for n, c in CARTA_IM.items()}
+CARTA_DET = {n: c.resize((420, 647), Image.LANCZOS) for n, c in CARTA_IM.items()}
+GAN = G.get("ganador", "claude")
+SUB_CX, SUB_W = 520, 800          # subtítulo centrado a la izquierda de los botones (x<930)
 
 def caja(lz, xy, fill, r=24, outline=None, w=0):
     ImageDraw.Draw(lz).rounded_rectangle(xy, radius=r, fill=fill, outline=outline, width=w)
 
-def palitos(d, x, y, n, col):
+def texto_c(d, x, y, txt, f, fill, sw=0, sf=(0, 0, 0)):
+    tw = d.textlength(txt, font=f)
+    d.text((x - tw / 2, y), txt, font=f, fill=fill, stroke_width=sw, stroke_fill=sf)
+
+def palitos(d, x, y, n, col, s=22, g=9):
     """Anotador de truco: cuadraditos de 5 fósforos (4 lados + diagonal)."""
-    s, g = 26, 10
     for k in range(math.ceil(n / 5)):
         m = min(5, n - 5 * k)
         bx = x + k * (s + g)
@@ -191,63 +199,77 @@ def palitos(d, x, y, n, col):
         for j in range(m):
             d.line(lados[j], fill=col, width=4)
 
-def marcador(lz, p, t):
-    d = ImageDraw.Draw(lz)
-    pts = p["puntos"]
-    nuevos = p.get("puntos_nuevos")
-    ver, pop = dict(pts), {}
-    if nuevos and t > p["t1"] - 0.9:
-        k = min((t - (p["t1"] - 0.9)) / 0.25, 1)
-        for q in ver:
-            if nuevos[q] != pts[q]:
-                ver[q] = nuevos[q] if k >= 0.5 else pts[q]
-                pop[q] = k
-    for q, x0 in (("claude", 60), ("gpt", W / 2 + 15)):
-        x1 = x0 + W / 2 - 75
-        caja(lz, (x0, 100, x1, 250), (15, 15, 18, 220), outline=COL[q] + (255,), w=5)
-        d.text((x0 + 22, 114), NOMBRE[q], font=fz(F_ARCH, 32), fill=COL[q])
-        palitos(d, x0 + 24, 172, min(ver[q], 30), (235, 225, 205))
-        esc = 1 + 0.5 * math.sin(math.pi * pop[q]) if q in pop else 1.0
-        fp = fz(F_ANTON, int(96 * esc))
-        txt = str(ver[q])
-        tw = d.textlength(txt, font=fp)
-        d.text((x1 - 22 - tw, 172 - 48 * esc), txt, font=fp, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
-        if q in pop and pop[q] > 0.3:
-            d.text((x1 - 175, 258), f"+{nuevos[q] - pts[q]}", font=fz(F_ANTON, 76), fill=COL[q], stroke_width=5, stroke_fill=(0, 0, 0))
-    tw = d.textlength("A 30", font=fz(F_ARCH, 28))
-    caja(lz, (W / 2 - tw / 2 - 14, 236, W / 2 + tw / 2 + 14, 280), AMARILLO + (255,), r=14)
-    d.text((W / 2 - tw / 2, 240), "A 30", font=fz(F_ARCH, 28), fill=(15, 15, 15))
-
 PROB_ACT = [50.0]
-def barra_prob(lz, objetivo):
-    PROB_ACT[0] += (objetivo - PROB_ACT[0]) * 0.12
+def hud(lz, p, t):
+    """Un solo HUD fino (y 232-300): CLAUDE 27 · 27 GPT, el relleno de la barra es la probabilidad."""
+    PROB_ACT[0] += (p.get("prob", 50) - PROB_ACT[0]) * 0.12
     v = PROB_ACT[0] / 100
     d = ImageDraw.Draw(lz)
-    x0, x1, y = 60, W - 60, 300
-    d.text((W / 2 - d.textlength("¿QUIÉN GANA?", font=fz(F_ARCH, 22)) / 2, y), "¿QUIÉN GANA?", font=fz(F_ARCH, 22), fill=(235, 235, 235),
-           stroke_width=3, stroke_fill=(0, 0, 0))
-    y += 32
-    caja(lz, (x0, y, x1, y + 30), (20, 20, 22, 230), r=15)
+    x0, x1, y0, y1 = 80, 1000, 240, 292
+    pts, nuevos = dict(p["puntos"]), p.get("puntos_nuevos")
+    pop = {}
+    if nuevos and t > p["t1"] - 1.3:
+        k = min((t - (p["t1"] - 1.3)) / 0.3, 1)
+        for q in pts:
+            if nuevos[q] != p["puntos"][q]:
+                pop[q] = k
+                if k >= 0.5:
+                    pts[q] = nuevos[q]
+    caja(lz, (x0 - 4, y0 - 4, x1 + 4, y1 + 4), (0, 0, 0, 170), r=30)
     xm = x0 + (x1 - x0) * v
-    if xm > x0 + 4:
-        caja(lz, (x0, y, xm, y + 30), COL["claude"] + (255,), r=15)
-    if xm < x1 - 4:
-        caja(lz, (xm, y, x1, y + 30), COL["gpt"] + (255,), r=15)
-    f = fz(F_ARCH, 22)
-    d.text((x0 + 14, y + 2), f"{round(v * 100)}%", font=f, fill=(255, 255, 255))
-    tx = f"{round((1 - v) * 100)}%"
-    d.text((x1 - 14 - d.textlength(tx, font=f), y + 2), tx, font=f, fill=(255, 255, 255))
+    if xm > x0 + 6:
+        caja(lz, (x0, y0, xm, y1), COL["claude"] + (240,), r=26)
+    if xm < x1 - 6:
+        caja(lz, (xm, y0, x1, y1), COL["gpt"] + (240,), r=26)
+    f, fn = fz(F_ARCH, 30), fz(F_ANTON, 44)
+    for q, lado in (("claude", -1), ("gpt", 1)):
+        esc = 1 + 0.45 * math.sin(math.pi * pop[q]) if q in pop else 1.0
+        fp = fz(F_ANTON, int(44 * esc))
+        num, nom = str(pts[q]), ("CLAUDE" if q == "claude" else "GPT")
+        if lado < 0:
+            d.text((x0 + 24, y0 + 9), nom, font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+            xn = x0 + 36 + d.textlength(nom, font=f)
+            d.text((xn, y0 + 26 - 32 * esc), num, font=fp, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+        else:
+            tw = d.textlength(nom, font=f)
+            d.text((x1 - 24 - tw, y0 + 9), nom, font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+            tn = d.textlength(num, font=fp)
+            d.text((x1 - 36 - tw - tn, y0 + 26 - 32 * esc), num, font=fp, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+    texto_c(d, (x0 + x1) / 2, y0 + 12, f"A {G.get('a_cuantos', 30)}", fz(F_ARCH, 24), (255, 255, 255, 200), 3)
+    # palitos: solo cuando cambian los puntos (aparecen, suman, se van)
+    for q, k in pop.items():
+        a = int(255 * min(1, k * 3))
+        n = pts[q]
+        ancho = math.ceil(n / 5) * 31
+        bx = x0 + 20 if q == "claude" else x1 - 20 - ancho
+        caja(lz, (bx - 14, y1 + 14, bx + ancho + 8, y1 + 60), (0, 0, 0, int(a * 0.7)), r=16)
+        palitos(d, bx, y1 + 26, n, (240, 230, 210, a))
+        if k > 0.3:
+            tx = f"+{nuevos[q] - p['puntos'][q]}"
+            fx = fz(F_ANTON, 60)
+            xx = bx + ancho + 24 if q == "claude" else bx - 24 - d.textlength(tx, font=fx)
+            d.text((xx, y1 + 6), tx, font=fx, fill=COL[q], stroke_width=4, stroke_fill=(0, 0, 0))
 
-def manos(lz, vistas, volando=None, ocultas=False):
+def pildora(lz, txt, y=246, col=(220, 35, 35)):
     d = ImageDraw.Draw(lz)
-    for q, x0 in (("claude", 50), ("gpt", W - 50 - 3 * 106 - 20)):
-        quedan = [n for n in G["manos"][q] if n not in vistas and n != volando]
-        d.text((x0, 1372), NOMBRE[q], font=fz(F_ARCH, 24), fill=COL[q], stroke_width=3, stroke_fill=(0, 0, 0))
-        for i, n in enumerate(quedan):
-            c = CARTA_CH[n].rotate((i - (len(quedan) - 1) / 2) * -7, expand=True, resample=Image.BICUBIC)
-            lz.alpha_composite(c, (int(x0 + i * 100), int(1406 + abs(i - (len(quedan) - 1) / 2) * 6)))
+    f = fz(F_ARCH, 30)
+    tw = d.textlength(txt, font=f)
+    caja(lz, (540 - tw / 2 - 28, y - 6, 540 + tw / 2 + 28, y + 46), col + (240,), r=26)
+    d.text((540 - tw / 2, y + 2), txt, font=f, fill=(255, 255, 255))
+
+def cortar_lineas(d, pal, f, ancho):
+    lineas, act = [], []
+    for k, w in enumerate(pal):
+        if act and d.textlength(" ".join(pal[j] for j in act + [k]), font=f) > ancho:
+            lineas.append(act); act = [k]
+        else:
+            act.append(k)
+    if act:
+        lineas.append(act)
+    return lineas
 
 def subtitulo(lz, p, t):
+    """Chicos y sin caja: Montserrat 900 46 px, máx. 2 líneas, borde + sombra, karaoke amarillo, color = quién habla."""
     q = p["quien"]
     texto = p["texto"]
     for k, v in G.get("censura", {}).items():
@@ -256,84 +278,86 @@ def subtitulo(lz, p, t):
     tl = t - p["voz0"]
     if str(p["i"]) in tiempos:
         ws = tiempos[str(p["i"])]["palabras"]
-        dichas = sum(1 for (a, b, w) in ws if a <= tl + 0.04)
         activa = max([k for k, (a, b, w) in enumerate(ws) if a <= tl + 0.04] or [-1])
+        if ws and tl > ws[min(activa, len(ws) - 1)][1] + 0.25:
+            activa = -2 if activa == len(ws) - 1 else activa   # terminó la última: ninguna en amarillo
     else:
-        dichas = int(tl / 0.3) + 1
-        activa = dichas - 1
-    dichas = max(1, min(dichas, len(pal)))
+        activa = int(max(0, tl) / 0.3)
+    activa = min(activa, len(pal) - 1) if activa != -2 else -2
+    dichas = len(pal) if activa == -2 else max(1, activa + 1)
     d = ImageDraw.Draw(lz)
-    f = fz(F_MONT, 60, 900)
-    lineas, act = [], []
-    for w in pal:
-        if d.textlength(" ".join(act + [w]), font=f) > W - 170 and act:
-            lineas.append(act); act = [w]
-        else:
-            act.append(w)
-    lineas.append(act)
-    alto = len(lineas) * 72 + 64
-    y0 = 1352 - alto
-    caja(lz, (55, y0, W - 55, 1356), (12, 12, 14, 210), outline=COL[q] + (255,), w=4)
-    d.text((85, y0 + 12), NOMBRE[q], font=fz(F_ARCH, 28), fill=COL[q])
-    k = 0
-    for li, ln in enumerate(lineas):
-        x = 85
-        for w in ln:
+    f = fz(F_MONT, 46, 900)
+    lineas = cortar_lineas(d, pal, f, SUB_W)
+    # máximo 2 líneas: ventana que sigue a la palabra activa
+    ref = len(pal) - 1 if activa == -2 else max(0, activa)
+    li_act = next(i for i, ln in enumerate(lineas) if ref in ln)
+    ini = min(max(0, li_act - (li_act % 2)), max(0, len(lineas) - 2))
+    vis = lineas[ini:ini + 2]
+    y0 = 1420 - len(vis) * 60
+    sombra = Image.new("RGBA", (W, 200), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sombra)
+    for li, ln in enumerate(vis):
+        frase = " ".join(pal[k] for k in ln)
+        x = SUB_CX - d.textlength(frase, font=f) / 2
+        ds.text((x + 4, li * 60 + 6), frase, font=f, fill=(0, 0, 0, 170))
+    lz.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(5)), (0, int(y0)))
+    for li, ln in enumerate(vis):
+        frase = " ".join(pal[k] for k in ln)
+        x = SUB_CX - d.textlength(frase, font=f) / 2
+        for k in ln:
             if k == activa:
                 col = AMARILLO
             elif k < dichas:
-                col = (255, 255, 255)
+                col = tuple(min(255, int(c * 0.35 + 255 * 0.65)) for c in COL[q])
             else:
-                col = (255, 255, 255, 55)
-            d.text((x, y0 + 54 + li * 72), w, font=f, fill=col)
-            x += d.textlength(w + " ", font=f)
-            k += 1
+                col = COL[q] + (110,)
+            d.text((x, y0 + li * 60), pal[k], font=f, fill=col, stroke_width=5, stroke_fill=(0, 0, 0))
+            x += d.textlength(pal[k] + " ", font=f)
 
-def canto(lz, p, t):
+def canto(lz, p, t, desde_ya=False):
+    """Más chico (≈150 px), sin rotar; golpe de zoom al entrar. Va donde va el subtítulo (lo reemplaza)."""
     c = p.get("canto")
     if not c:
         return
-    k = (t - p["t0"]) / 0.3
+    k = 1.0 if desde_ya else min(max((t - p["t0"]) / 0.18, 0), 1)
     if k <= 0:
         return
-    k = min(k, 1)
     e = 1 - (1 - k) ** 3
-    base = 230 if len(c) < 8 else 170 if len(c) < 12 else 140
-    fs = int(base * (2.2 - 1.2 * e))
+    base = 150 if len(c) < 9 else 128 if len(c) < 13 else 112
+    fs = int(base * (1.5 - 0.5 * e))
     txt = f"¡{c}!"
-    capa = Image.new("RGBA", (W * 2, 620), (0, 0, 0, 0))
-    dc = ImageDraw.Draw(capa)
-    f = fz(F_ANTON, fs)
-    tw = dc.textlength(txt, font=f)
-    dc.text((W - tw / 2, 310 - fs * 0.62), txt, font=f, fill=COL[p["quien"]], stroke_width=16, stroke_fill=(0, 0, 0))
-    capa = capa.rotate(-6 + 4 * math.sin(t * 9), resample=Image.BICUBIC)
-    capa.putalpha(capa.getchannel("A").point(lambda v: int(v * min(1, k * 2))))
-    lz.alpha_composite(capa, (-W // 2, 520))
-
-def burbuja(lz, x0, y0, x1, y1, titulo, texto, t0, t, col):
-    k = min((t - t0) / 0.3, 1)
     d = ImageDraw.Draw(lz)
-    for cx, cy, r in ((W * 0.6, y1 + 50, 26), (W * 0.66, y1 + 105, 16)):
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(245, 245, 245, int(235 * k)))
-    f = fz(F_MONT, 42, 700)
-    n = int(max(0, t - t0 - 0.25) / 0.035)
-    txt = texto[:n]
+    f = fz(F_ANTON, fs)
+    while d.textlength(txt, font=f) > SUB_W + 40 and fs > 60:
+        fs -= 6; f = fz(F_ANTON, fs)
+    tw = d.textlength(txt, font=f)
+    y = 1360 - fs * 0.62
+    d.text((SUB_CX - tw / 2, y), txt, font=f, fill=COL[p["quien"]] + (int(255 * min(1, k * 2)),), stroke_width=10, stroke_fill=(0, 0, 0))
+
+def burbuja(lz, texto, t0, t, dur, col, quien):
+    """Globo de pensamiento arriba de la cara (y 360-…), se escribe en el 60 % del tiempo."""
+    k = min((t - t0) / 0.2, 1)
+    d = ImageDraw.Draw(lz)
+    x0, x1, y0 = 110, 900, 360
+    f = fz(F_MONT, 40, 700)
     lineas, act = [], ""
     for w in texto.split(" "):
-        if d.textlength((act + " " + w).strip(), font=f) > x1 - x0 - 110:
+        if d.textlength((act + " " + w).strip(), font=f) > x1 - x0 - 100:
             lineas.append(act); act = w
         else:
             act = (act + " " + w).strip()
     lineas.append(act)
-    y1 = max(y1, y0 + 100 + len(lineas) * 54)
-    caja(lz, (x0, y0, x1, y1), (245, 245, 245, int(238 * k)), r=70)
-    d.text((x0 + 55, y0 + 26), titulo, font=fz(F_ARCH, 28), fill=col + (int(255 * k),))
-    escrito, cuenta = [], 0
-    for ln in lineas:
-        resto = max(0, min(len(ln), n - cuenta))
-        escrito.append(ln[:resto]); cuenta += len(ln) + 1
-    for i, ln in enumerate(escrito):
-        d.text((x0 + 55, y0 + 80 + i * 54), ln, font=f, fill=(30, 30, 35, int(255 * k)))
+    y1 = y0 + 92 + len(lineas) * 50
+    for cx, cy, r in ((560, y1 + 38, 22), (600, y1 + 82, 13)):
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(245, 245, 245, int(235 * k)))
+    caja(lz, (x0, y0, x1, y1), (245, 245, 245, int(238 * k)), r=60)
+    d.text((x0 + 50, y0 + 22), ("CLAUDE" if quien == "claude" else "CHATGPT") + " piensa…", font=fz(F_ARCH, 26), fill=col + (int(255 * k),))
+    vel = max(0.012, (dur * 0.6 - 0.15) / max(1, len(texto)))
+    n = int(max(0, t - t0 - 0.15) / vel)
+    cuenta = 0
+    for i, ln in enumerate(lineas):
+        resto = max(0, min(len(ln), n - cuenta)); cuenta += len(ln) + 1
+        d.text((x0 + 50, y0 + 72 + i * 50), ln[:resto], font=f, fill=(30, 30, 35, int(255 * k)))
 
 def boca(p, t):
     if p.get("env") is not None:
@@ -344,49 +368,84 @@ def boca(p, t):
     tl = t - p["voz0"]
     return int(tl * 8) % 2 if 0 <= tl < p["t1"] - p["t0"] - 0.4 else 0
 
-def grado(im, rojo=0.0, brillo=1.0):
-    if rojo <= 0 and abs(brillo - 1) < 1e-3:
+# viñeta para la tensión (en vez del filtro rojo)
+_yy, _xx = np.mgrid[0:H, 0:W]
+_r = np.sqrt(((_xx - W / 2) / (W * 0.62)) ** 2 + ((_yy - H * 0.45) / (H * 0.6)) ** 2)
+VIN = np.clip((_r - 0.55) / 0.6, 0, 1)[..., None].astype(np.float32)
+del _yy, _xx, _r
+
+def grado(im, tension=0.0, brillo=1.0, t=0.0):
+    if tension <= 0 and abs(brillo - 1) < 1e-3:
         return im
     a = np.asarray(im).astype(np.float32)
-    if rojo > 0:
-        a = a * (1 - 0.45 * rojo) + np.array([255, 30, 20]) * 0.22 * rojo
+    if tension > 0:
+        lat = 0.5 + 0.5 * max(0.0, math.sin(t * 2 * math.pi * 1.4)) ** 6     # latido de luz
+        a = a * (1 - 0.75 * tension * VIN) * (1 + 0.10 * tension * lat)
+        a = (a - 128) * (1 + 0.12 * tension) + 128                          # más contraste
     a *= brillo
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
+MOS = G.get("mostrar", {})
 def mostrar_envido(lz, p, t):
     tl = t - p["t0"] - (p["t1"] - p["t0"] - 2.6) + 0.2
-    if tl <= 0:
-        return
+    if tl <= 0 or not MOS:
+        return False
     d = ImageDraw.Draw(lz)
-    lz.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(140 * min(1, tl / 0.3)))))
-    for j, n in enumerate(["4b", "3b"]):
+    lz.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(150 * min(1, tl / 0.3)))))
+    cs = MOS["cartas"]
+    for j, n in enumerate(cs):
         k = min(max((tl - j * 0.25) / 0.35, 0), 1)
         if k <= 0:
             continue
-        c = CARTA_IM[n].resize((300, 462), Image.LANCZOS)
         esc = 0.6 + 0.4 * (1 - (1 - k) ** 3)
-        c = c.resize((int(300 * esc), int(462 * esc)), Image.LANCZOS).rotate(-8 + 16 * j, expand=True, resample=Image.BICUBIC)
-        lz.alpha_composite(c, (int(W / 2 - 320 + j * 330 + (300 - c.width) / 2), int(560 + (462 - c.height) / 2)))
+        c = CARTA_IM[n].resize((int(300 * esc), int(462 * esc)), Image.LANCZOS).rotate(-8 + 16 * j, expand=True, resample=Image.BICUBIC)
+        cx = 520 + (j - (len(cs) - 1) / 2) * 330
+        lz.alpha_composite(c, (int(cx - c.width / 2), int(560 + 231 - c.height / 2)))
     if tl > 0.7:
-        txt = "4 + 3 + 20 = 27"
-        f = fz(F_ANTON, 110)
-        tw = d.textlength(txt, font=f)
-        d.text((W / 2 - tw / 2, 1060), txt, font=f, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
-    if tl > 1.2:
+        texto_c(d, 520, 1060, MOS["cuenta"], fz(F_ANTON, 100), (255, 255, 255), 8)
+    if tl > 1.2 and MOS.get("sello"):
         k = min((tl - 1.2) / 0.25, 1)
-        capa = Image.new("RGBA", (900, 260), (0, 0, 0, 0))
+        col = tuple(MOS.get("sello_col", (230, 40, 40)))
+        capa = Image.new("RGBA", (900, 240), (0, 0, 0, 0))
         dc = ImageDraw.Draw(capa)
-        dc.rounded_rectangle((20, 20, 880, 240), radius=30, outline=(230, 40, 40), width=16)
-        f = fz(F_ANTON, 170)
-        tw = dc.textlength("¡MENTIRA!", font=f)
-        dc.text((450 - tw / 2, 18), "¡MENTIRA!", font=f, fill=(230, 40, 40))
-        esc = 2.2 - 1.2 * k
-        capa = capa.resize((int(900 * esc), int(260 * esc))).rotate(-12, expand=True, resample=Image.BICUBIC)
+        dc.rounded_rectangle((20, 20, 880, 220), radius=30, outline=col, width=14)
+        f = fz(F_ANTON, 140)
+        tw = dc.textlength(MOS["sello"], font=f)
+        dc.text((450 - tw / 2, 28), MOS["sello"], font=f, fill=col)
+        esc = 0.8 * (1.8 - 0.8 * k)
+        capa = capa.resize((int(900 * esc), int(240 * esc))).rotate(-10, expand=True, resample=Image.BICUBIC)
         capa.putalpha(capa.getchannel("A").point(lambda v: int(v * k)))
-        lz.alpha_composite(capa, (int(W / 2 - capa.width / 2), int(820 - capa.height / 2)))
+        lz.alpha_composite(capa, (int(520 - capa.width / 2), int(820 - capa.height / 2)))
+    return True
+
+def mano_chica(lz, q, sin, t_rel):
+    """La mano solo del que juega, chiquita y abajo del disco, el último segundo antes de tirar."""
+    quedan = [n for n in G["manos"][q] if n not in sin]
+    if not quedan:
+        return
+    k = min(max(t_rel / 0.2, 0), 1)
+    n = len(quedan)
+    for i, c in enumerate(quedan):
+        im = CARTA_CH[c].rotate((i - (n - 1) / 2) * -9, expand=True, resample=Image.BICUBIC)
+        if k < 1:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * k)))
+        x = SUB_CX - 60 + (i - (n - 1) / 2) * 84
+        lz.alpha_composite(im, (int(x), int(1120 + abs(i - (n - 1) / 2) * 8 + (1 - k) * 30)))
+
+def carta_detalle(lz, n, k):
+    """Plano detalle de la carta tirada (0,5 s): la carta real, grande y nítida."""
+    lz.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(130 * min(1, k * 4)))))
+    e = 1 - (1 - min(1, k * 3)) ** 3
+    c = CARTA_DET[n]
+    esc = 0.85 + 0.15 * e
+    c = c.resize((int(c.width * esc), int(c.height * esc)), Image.LANCZOS).rotate(-4, expand=True, resample=Image.BICUBIC)
+    lz.alpha_composite(c, (int(520 - c.width / 2), int(820 - c.height / 2)))
 
 def jug_vis(est):
     return orden[:est]
+
+T_COLD = next(x["t0"] for x in plan if x.get("tipo") == "linea" and x.get("i") == co)
+SEG_ANTES = int(round((T_COLD - plan[2]["t0"]) / 5.0) * 5) or 10
 
 def cuadro(n):
     tt = n / FPS
@@ -394,44 +453,47 @@ def cuadro(n):
     tl = tt - p["t0"]
     dur = p["t1"] - p["t0"]
     est = p["est"]
-    vis = jug_vis(est)
-    volando, shake, rojo, brillo = None, 0, 0.0, 1.0
+    shake, tension, brillo = 0, 0.0, 1.0
     tipo = p["tipo"]
+    detalle = None
+    portada = tipo == "cold" and tl < 0.45
     if tipo in ("cold", "linea"):
         q = p["quien"]
         if p.get("tension"):
-            rojo = 0.55 + 0.25 * math.sin(tt * 12)
-        if "tira" in p and tt >= p["t_tiro"]:
+            tension = 1.0
+        if portada:
+            base = zoom(img("wide_cold"), 1.12 - 0.04 * tl / 0.45, 0.5, 0.45)
+        elif "tira" in p and tt >= p["t_tiro"]:
             ft = (tt - p["t_tiro"]) / p["dur_vuelo"]
             if ft < 1:
                 nfr = 24 if p.get("lenta") else 9
                 base = img(f"vuelo_{p['tira']}_{min(nfr - 1, int(ft * nfr))}")
                 if p.get("lenta"):
                     base = zoom(base, 1.0 + 0.08 * ft)
-                volando = p["tira"]
             else:
                 ex = (tt - p["t_tiro"] - p["dur_vuelo"])
                 nombre = f"baja_J{p['est_post']}" if p.get("lenta") else f"mesa_J{p['est_post']}"
                 base = zoom(img(nombre), 1.0 + 0.05 * min(1, ex))
-                vis = jug_vis(p["est_post"])
                 if ex < 0.25:
                     shake = (22 if p.get("lenta") else 10) * (1 - ex / 0.25)
+                if 0.05 <= ex < 0.55:
+                    detalle = (p["tira"], (ex - 0.05) / 0.5)
         elif p.get("tension") and tt > p["t1"] - 0.5 and tipo == "linea":
             otro = "gpt" if q == "claude" else "claude"
             base = zoom(cu(otro, est, {"sudor": 1, "mirada": 1}, 0), 1.08 + 0.05 * (tt - (p["t1"] - 0.5)))
         else:
             z = 1.03 + 0.05 * tl / max(0.5, dur)
             if p.get("canto"):
-                z += 0.1 * max(0, 1 - tl / 0.3) + 0.06       # golpe de zoom en el canto
-                brillo = 1 + 0.25 * max(0, 1 - tl / 0.25)
+                z += 0.12 * max(0, 1 - tl / 0.25) + 0.05       # golpe de zoom en el canto
+                brillo = 1.6 if n - int(p["t0"] * FPS) < 2 else 1.0   # flash de 2 cuadros
             lado = 0.5 + (0.03 if (p.get("i", 0) % 2) else -0.03) * tl / max(0.5, dur)
             base = zoom(cu(q, est, p["pose"], boca(p, tt)), z, lado, 0.5)
-        if p.get("canto") and tl < 0.35:
-            shake = max(shake, 22 * (1 - tl / 0.35))
+        if p.get("canto") and tl < 0.3 and not portada:
+            shake = max(shake, 16 * (1 - tl / 0.3))
     elif tipo == "rebobina":
         k = tl / dur
         f = max(0, int((1 - k) * 8))
-        base = img(f"vuelo_4b_{f}") if f < 9 else img("mesa_J0")
+        base = img(f"vuelo_{orden[0]}_{f}")
         base = ImageChops.offset(base, int(random.uniform(-30, 30)), 0)
         a = np.asarray(base).astype(np.float32)
         a = a.mean(axis=2, keepdims=True).repeat(3, 2) * 0.8 + np.array([10, 20, 40])
@@ -443,89 +505,91 @@ def cuadro(n):
     elif tipo == "pensamiento":
         base = zoom(cu(p["quien"], est, p["pose"], 0), 1.06 + 0.05 * tl / dur)
     elif tipo == "sena":
-        base = zoom(cu(p["quien"], est, {"ceja": -1, "sonrisa": 1}, 0), 1.12 + 0.06 * tl / dur, 0.5, 0.45)
+        base = zoom(cu(p["quien"], est, {"ceja": -1, "sonrisa": 1}, 0), 1.08 + 0.04 * tl / dur, 0.5, 0.5)
     elif tipo == "cierre":
         salto = int(tl * 4) % 2 == 0 and tl < 2.5
         base = zoom(img("wide_final" if salto else "wide_final2"), 1.05 + 0.1 * tl / dur, 0.5, 0.45)
-        vis = orden
     if shake:
         base = zoom(base, 1.04, dx=random.uniform(-shake, shake), dy=random.uniform(-shake, shake))
-    base = grado(base, rojo, brillo * (1 + 0.04 * math.sin(tt * 23) * (1 if p.get("canto") else 0)))
+    base = grado(base, tension, brillo, tt)
     lz = base.convert("RGBA")
-    # humo
+    # humo suave
     ox, oy = int(150 + 120 * math.sin(tt * 0.11)), int((tt * 14) % 400)
-    a = HUMO_A.crop((ox, oy, ox + W, oy + H))
+    a = HUMO_A.crop((ox, oy, ox + W, oy + H)).point(lambda v: int(v * 0.7))
     lz.alpha_composite(Image.merge("RGBA", (*HUMO_C.crop((0, 0, W, H)).split(), a)))
-    # legibilidad
-    lz.alpha_composite(Image.new("RGBA", (W, 380), (0, 0, 0, 125)))
-    g = Image.linear_gradient("L").resize((W, 760)).point(lambda v: int(v * 0.85))
-    capa = Image.new("RGBA", (W, 760), (0, 0, 0, 255)); capa.putalpha(g)
-    lz.alpha_composite(capa, (0, H - 760))
-    marcador(lz, p, tt)
-    barra_prob(lz, p.get("prob", 50))
+    # degradé suave arriba (HUD) y abajo (subtítulo); el tercio de abajo ya no es piso vacío
+    g = Image.linear_gradient("L").resize((W, 420)).point(lambda v: int((255 - v) * 0.45))
+    capa = Image.new("RGBA", (W, 420), (0, 0, 0, 255)); capa.putalpha(g)
+    lz.alpha_composite(capa, (0, 0))
+    g = Image.linear_gradient("L").resize((W, 640)).point(lambda v: int(v * 0.55))
+    capa = Image.new("RGBA", (W, 640), (0, 0, 0, 255)); capa.putalpha(g)
+    lz.alpha_composite(capa, (0, H - 640))
     d = ImageDraw.Draw(lz)
+    # 1) arriba: HUD (o la píldora EN VIVO en el cold open)
     if tipo == "cold":
-        caja(lz, (W / 2 - 200, 420, W / 2 + 200, 476), (230, 40, 40, 235), r=28)
-        tw = d.textlength("EN VIVO · LA REVANCHA", font=fz(F_ARCH, 26))
-        d.text((W / 2 - tw / 2, 432), "EN VIVO · LA REVANCHA", font=fz(F_ARCH, 26), fill=(255, 255, 255))
-    if tipo == "rebobina":
-        f = fz(F_ANTON, 120)
-        for txt, y in (("◀◀ 40 SEGUNDOS", 760), ("ANTES…", 900)):
-            tw = d.textlength(txt, font=f)
-            d.text((W / 2 - tw / 2, y), txt, font=f, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
-    if tipo == "titulo":
+        pildora(lz, G.get("etiqueta_cold", "EN VIVO"))
+    elif tipo not in ("titulo", "rebobina", "cierre"):
+        hud(lz, p, tt)
+    # 2) un solo elemento más
+    if tipo in ("cold", "linea"):
+        if detalle:
+            carta_detalle(lz, *detalle)
+        elif p.get("mostrar") and mostrar_envido(lz, p, tt):
+            pass
+        elif p.get("canto") and (tl < 1.1 or portada):
+            canto(lz, p, tt, desde_ya=(tipo == "cold"))
+        elif "tira" in p and p["t_tiro"] - 1.0 <= tt < p["t_tiro"] and tt - p["voz0"] > 0.9:
+            mano_chica(lz, p["quien"], jug_vis(est), tt - (p["t_tiro"] - 1.0))
+        elif not portada:
+            subtitulo(lz, p, tt)
+    elif tipo == "pensamiento":
+        burbuja(lz, p["texto"], p["t0"], tt, dur, COL[p["quien"]], p["quien"])
+    elif tipo == "sena":
+        k = min(tl / 0.25, 1)
+        t1 = "SEÑA: " + p["texto"].upper()
+        f1 = fz(F_ARCH, 38)
+        w1 = d.textlength(t1, font=f1)
+        caja(lz, (520 - w1 / 2 - 28, 400, 520 + w1 / 2 + 28, 466), AMARILLO + (int(255 * k),), r=32)
+        d.text((520 - w1 / 2, 410), t1, font=f1, fill=(15, 15, 15, int(255 * k)))
+        for ex in (-1, 1):   # flechitas a las cejas, sin tapar el disco
+            x = 520 + ex * 120
+            d.polygon([(x - 16, 480), (x + 16, 480), (x, 520)], fill=AMARILLO)
+    elif tipo == "rebobina":
+        f = fz(F_ANTON, 110)
+        texto_c(d, 520, 760, f"◀◀ {SEG_ANTES} SEGUNDOS", f, (255, 255, 255), 8)
+        texto_c(d, 520, 890, "ANTES…", f, (255, 255, 255), 8)
+    elif tipo == "titulo":
         k = min(tl / 0.3, 1)
         for txt, y, f, c in (("CLAUDE", 600, fz(F_ANTON, 150), COL["claude"]), ("VS", 750, fz(F_ANTON, 110), (255, 255, 255)),
                              ("CHATGPT", 860, fz(F_ANTON, 150), COL["gpt"])):
-            tw = d.textlength(txt, font=f)
-            d.text((W / 2 - tw / 2, y + (1 - k) * 60), txt, font=f, fill=c + (int(255 * k),), stroke_width=10, stroke_fill=(0, 0, 0))
-        sub = "LA REVANCHA DEL TRUCO"
-        tw = d.textlength(sub, font=fz(F_ARCH, 50))
-        d.text((W / 2 - tw / 2, 1060), sub, font=fz(F_ARCH, 50), fill=AMARILLO, stroke_width=5, stroke_fill=(0, 0, 0))
-    if tipo == "cierre":
+            texto_c(d, 520, y + (1 - k) * 60, txt, f, c + (int(255 * k),), 10)
+        texto_c(d, 520, 1060, G.get("subtitulo", "TRUCO"), fz(F_ARCH, 50), AMARILLO, 5)
+    elif tipo == "cierre":
         k = min(tl / 0.3, 1)
-        for txt, y, f, c in (("GANÓ CLAUDE", 560, fz(F_ANTON, 150), COL["claude"]), ("31 A 27", 730, fz(F_ANTON, 120), (255, 255, 255))):
+        ci = G.get("cierre", {})
+        texto_c(d, 520, 560, ci.get("linea1", "GANÓ " + NOMBRE[GAN]), fz(F_ANTON, 140), COL[GAN] + (int(255 * k),), 10)
+        texto_c(d, 520, 720, ci.get("linea2", ""), fz(F_ANTON, 120), (255, 255, 255, int(255 * k)), 10)
+        if tl > 1.0 and ci.get("pregunta"):
+            txt = ci["pregunta"]
+            fs = 42
+            while d.textlength(txt, font=fz(F_ARCH, fs)) > 780:
+                fs -= 2
+            f = fz(F_ARCH, fs)
             tw = d.textlength(txt, font=f)
-            d.text((W / 2 - tw / 2, y), txt, font=f, fill=c + (int(255 * k),), stroke_width=10, stroke_fill=(0, 0, 0))
-        if tl > 1.0:
-            txt = "¿La final? ¿Gemini o Grok? Comentá"
-            f = fz(F_ARCH, 42)
-            tw = d.textlength(txt, font=f)
-            caja(lz, (W / 2 - tw / 2 - 30, 960, W / 2 + tw / 2 + 30, 1036), AMARILLO + (255,), r=38)
-            d.text((W / 2 - tw / 2, 972), txt, font=f, fill=(15, 15, 15))
-        for j, txt in enumerate(["Recreación: diálogos y jugadas escritos para el video",
+            caja(lz, (520 - tw / 2 - 26, 940, 520 + tw / 2 + 26, 940 + fs + 34), AMARILLO + (255,), r=34)
+            d.text((520 - tw / 2, 952), txt, font=f, fill=(15, 15, 15))
+        for j, txt in enumerate(["Diálogos escritos para el video · cartas al azar",
                                  "Cartas: Basquetteur / Wikimedia Commons (CC BY-SA 3.0)"]):
-            f = fz(F_MONT, 26, 600)
+            f = fz(F_MONT, 24, 600)
             tw = d.textlength(txt, font=f)
-            caja(lz, (W / 2 - tw / 2 - 18, 1110 + j * 50, W / 2 + tw / 2 + 18, 1150 + j * 50), (0, 0, 0, 190), r=18)
-            d.text((W / 2 - tw / 2, 1116 + j * 50), txt, font=f, fill=(225, 225, 230))
-    if tipo not in ("titulo", "rebobina"):
-        manos(lz, vis, volando)
-    if tipo in ("cold", "linea"):
-        subtitulo(lz, p, tt)
-        canto(lz, p, tt)
-        if p.get("mostrar"):
-            mostrar_envido(lz, p, tt)
-    if tipo == "pensamiento":
-        burbuja(lz, 100, 520, W - 100, 780, "piensa…", p["texto"], p["t0"], tt, COL[p["quien"]])
-    if tipo == "sena":
-        k = min(tl / 0.25, 1)
-        f1, f2 = fz(F_ARCH, 40), fz(F_MONT, 32, 700)
-        t1, t2 = "SEÑA: ANCHO DE ESPADA", "levantar las cejas · (no tiene compañero, el pelotudo)"
-        w1 = d.textlength(t1, font=f1)
-        caja(lz, (W / 2 - w1 / 2 - 30, 1130, W / 2 + w1 / 2 + 30, 1200), AMARILLO + (int(255 * k),), r=34)
-        d.text((W / 2 - w1 / 2, 1140), t1, font=f1, fill=(15, 15, 15, int(255 * k)))
-        w2 = d.textlength(t2, font=f2)
-        caja(lz, (W / 2 - w2 / 2 - 22, 1214, W / 2 + w2 / 2 + 22, 1266), (0, 0, 0, int(200 * k)), r=24)
-        d.text((W / 2 - w2 / 2, 1222), t2, font=f2, fill=(255, 255, 255, int(255 * k)))
-        for ex in (-1, 1):   # flechitas a las cejas
-            x = W / 2 + ex * 110
-            d.polygon([(x - 18, 560), (x + 18, 560), (x, 520)], fill=AMARILLO)
+            caja(lz, (520 - tw / 2 - 16, 1110 + j * 48, 520 + tw / 2 + 16, 1148 + j * 48), (0, 0, 0, 190), r=18)
+            d.text((520 - tw / 2, 1115 + j * 48), txt, font=f, fill=(225, 225, 230))
     return lz.convert("RGB")
 
 # ------------------------------------------------------------------ audio
 N = int(TOTAL * SR) + SR
 pista = np.zeros(N, np.float32)
+voz = np.zeros(N, np.float32)
 musica = np.zeros(N, np.float32)
 rng = np.random.default_rng(4)
 te = np.arange(N) / SR
@@ -647,10 +711,25 @@ for p in plan:
         if VOCES:
             with wave.open(f"{VOCES}/{p['i']:02d}.wav") as w:
                 v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-            mezclar(pista, v, p["voz0"])
-pista += musica * 0.22
-pista = np.tanh(pista * 1.1) / np.tanh(1.1)
-pista = pista / (np.abs(pista).max() + 1e-6) * 0.92
+            mezclar(voz, v, p["voz0"], 10 ** (2.5 / 20))   # voces 2,5 dB arriba
+# ducking: la música baja cuando hablan
+env_v = pb(np.abs(voz), int(0.08 * SR))
+env_v = env_v / (np.percentile(env_v[env_v > 1e-4], 95) + 1e-6) if (env_v > 1e-4).any() else env_v
+duck = 1 - 0.6 * np.clip(env_v * 1.5, 0, 1)
+duck = pb(pb(duck, int(0.12 * SR)), int(0.12 * SR))
+pista += voz + musica * 0.22 * duck
+# limitador: ganancia que baja rápido y se recupera lento, techo -1 dBFS
+
+techo = 10 ** (-1 / 20)
+pista = pista / (np.percentile(np.abs(pista), 99.7) + 1e-6) * techo * 0.9
+blo = 480
+g = np.ones(N, np.float32); act = 1.0
+for i in range(0, N, blo):
+    m = np.abs(pista[i:i + blo]).max() if i < N else 0
+    obj = min(1.0, techo / (m + 1e-9))
+    act = obj if obj < act else act + (obj - act) * 0.02
+    g[i:i + blo] = act
+pista = np.clip(pista * pb(g, blo), -techo, techo)
 wav = f"{B}/_audio_rev.wav"
 with wave.open(wav, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
