@@ -1,0 +1,278 @@
+{
+  "id": "168",
+  "title": "Consejo absurdo: si tu almohada te cobra alquiler",
+  "nota": "Formato 'consejo absurdo' (aprobado por Valentín 08/12).",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "problema",
+      "text": "Si tu almohada te cobra alquiler para dejarte dormir, no te hagas drama, cabeza de termo."
+    },
+    {
+      "key": "mayoria",
+      "text": "La mayoría duerme en el piso como un perro. Pelandrunes."
+    },
+    {
+      "key": "error",
+      "text": "Esto es un error."
+    },
+    {
+      "key": "paso1",
+      "text": "Primero: escondé un dinosaurio en el placard y apagá la luz."
+    },
+    {
+      "key": "paso2",
+      "text": "Segundo: mirá fijo a un sapo hasta que te pague las expensas."
+    },
+    {
+      "key": "paso3",
+      "text": "Tercero: subastá tus medias en la luna. Con galera."
+    },
+    {
+      "key": "cierre",
+      "text": "Listo. La almohada ya no te cobra: ahora duerme en tu cama y vos en el piso, gil."
+    }
+  ],
+  "keywords": [
+    "almohada",
+    "alquiler",
+    "dormir",
+    "drama",
+    "mayoría",
+    "piso",
+    "perro",
+    "pelandrunes",
+    "error",
+    "primero",
+    "dinosaurio",
+    "placard",
+    "luz",
+    "segundo",
+    "sapo",
+    "expensas",
+    "tercero",
+    "medias",
+    "luna",
+    "galera",
+    "listo",
+    "cama"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "almohada"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "pelandrunes"
+    },
+    {
+      "tipo": "grave",
+      "escena": 2,
+      "gain": 0.7,
+      "palabra": "error"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "luz"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "expensas"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "galera"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "piso"
+    }
+  ],
+  "idea": {
+    "title": "Consejo absurdo: si tu almohada te cobra alquiler",
+    "yt_title": "Qué hacer si tu almohada te cobra alquiler 🛏️",
+    "narration": "Formato consejo absurdo: problema surrealista, lo que hace la mayoría, \"esto es un error\", tres pasos con lógica de sueño y cierre circular. Sin datos.",
+    "scenes": [
+      {
+        "image": "cartoon consejo absurdo tu almoh"
+      }
+    ],
+    "tags": [
+      "consejos",
+      "humor",
+      "absurdo",
+      "boludatos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "tiktok": "Consejo de un profesional: si tu almohada te cobra alquiler, NO duermas en el piso 🛏️🦖🐸🌙 ¿Qué otro problema te resuelvo? #consejos #humor #absurdo #boludatos #argentina",
+    "desde": "2026-12-14"
+  }
+}

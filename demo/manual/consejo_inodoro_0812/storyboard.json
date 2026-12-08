@@ -1,0 +1,280 @@
+{
+  "id": "167",
+  "title": "Consejo absurdo: si tu inodoro te habla en francés",
+  "nota": "Formato 'consejo absurdo' (aprobado por Valentín 08/12).",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "problema",
+      "text": "Si tu inodoro empezó a hablarte en francés a las tres de la mañana, calmate, papafrita."
+    },
+    {
+      "key": "mayoria",
+      "text": "La mayoría tira la cadena y se hace la boluda. Zapallos."
+    },
+    {
+      "key": "error",
+      "text": "Esto es un error."
+    },
+    {
+      "key": "paso1",
+      "text": "Primero: sentá a un pulpo en el bidet para que te traduzca."
+    },
+    {
+      "key": "paso2",
+      "text": "Segundo: dale medialunas a una paloma hasta que te firme un contrato."
+    },
+    {
+      "key": "paso3",
+      "text": "Tercero: cantale el himno a la ducha. En patineta."
+    },
+    {
+      "key": "cierre",
+      "text": "Listo. El inodoro ya habla en castellano. Y ahora vos hablás en francés, sorete."
+    }
+  ],
+  "keywords": [
+    "inodoro",
+    "francés",
+    "tres",
+    "mañana",
+    "calmate",
+    "mayoría",
+    "cadena",
+    "boluda",
+    "zapallos",
+    "error",
+    "primero",
+    "pulpo",
+    "bidet",
+    "traduzca",
+    "segundo",
+    "medialunas",
+    "paloma",
+    "contrato",
+    "tercero",
+    "himno",
+    "ducha",
+    "patineta",
+    "listo",
+    "castellano"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "inodoro"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "zapallos"
+    },
+    {
+      "tipo": "grave",
+      "escena": 2,
+      "gain": 0.7,
+      "palabra": "error"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "pulpo"
+    },
+    {
+      "tipo": "campana",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "contrato"
+    },
+    {
+      "tipo": "subida",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "patineta"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "francés"
+    }
+  ],
+  "idea": {
+    "title": "Consejo absurdo: si tu inodoro te habla en francés",
+    "yt_title": "Qué hacer si tu inodoro te habla en francés 🚽",
+    "narration": "Formato consejo absurdo: problema surrealista, lo que hace la mayoría, \"esto es un error\", tres pasos con lógica de sueño y cierre circular. Sin datos.",
+    "scenes": [
+      {
+        "image": "cartoon consejo absurdo tu inodo"
+      }
+    ],
+    "tags": [
+      "consejos",
+      "humor",
+      "absurdo",
+      "boludatos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "tiktok": "Consejo de un profesional: si tu inodoro te habla en francés a las 3 AM, NO tires la cadena 🚽🐙🥐🛹 ¿Qué otro problema te resuelvo? #consejos #humor #absurdo #boludatos #argentina",
+    "desde": "2026-12-14"
+  }
+}
