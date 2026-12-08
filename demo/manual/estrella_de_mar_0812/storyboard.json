@@ -1,0 +1,301 @@
+{
+  "id": "172",
+  "title": "La estrella de mar come con el estómago afuera",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La estrella de mar no tiene cerebro, la muy pelotuda. Cero. Y vive igual."
+    },
+    {
+      "key": "sangre",
+      "text": "Tampoco tiene sangre: se llena el cuerpo de agua de mar y listo, la forra de goma."
+    },
+    {
+      "key": "estomago",
+      "text": "Y para comer saca el estómago por la boca, la concha de su madre. Lo escupe para afuera."
+    },
+    {
+      "key": "almeja",
+      "text": "Abre una almeja, le mete el estómago adentro y la derrite ahí mismo. Un delivery de mierda."
+    },
+    {
+      "key": "ojos",
+      "text": "Tiene un ojo en la punta de cada brazo. Ve con las patas, la muy turra."
+    },
+    {
+      "key": "brazo",
+      "text": "Le cortás un brazo y le crece otro. Y algunas, de un solo brazo, se arman una estrella entera, la reputa madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que la próxima vez que le saques una foto en la playa, acordate: tiene menos cerebro que vos. Y mirá que es difícil, gil."
+    }
+  ],
+  "keywords": [
+    "estrella",
+    "mar",
+    "cerebro",
+    "sangre",
+    "agua",
+    "cuerpo",
+    "estómago",
+    "boca",
+    "afuera",
+    "almeja",
+    "derrite",
+    "delivery",
+    "ojo",
+    "punta",
+    "brazo",
+    "crece",
+    "entera",
+    "foto",
+    "playa"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "cerebro"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "agua"
+    },
+    {
+      "tipo": "boom",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "estómago"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "almeja"
+    },
+    {
+      "tipo": "subida",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "ojo"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "entera"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "difícil"
+    }
+  ],
+  "idea": {
+    "title": "La estrella de mar come con el estómago afuera",
+    "yt_title": "La estrella de mar come con el estómago afuera ⭐",
+    "narration": "Las estrellas de mar no tienen cerebro (tienen una red de nervios) ni sangre: usan agua de mar bombeada por su sistema vascular acuífero. Muchas comen evaginando el estómago por la boca, lo meten entre las valvas de un mejillón o almeja y lo digieren adentro. Tienen un ojo simple en la punta de cada brazo. Pueden regenerar brazos perdidos y algunas especies regeneran el cuerpo entero a partir de un brazo con parte del disco.",
+    "scenes": [
+      {
+        "image": "cartoon estrella de mar"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "estrella de mar",
+      "mar",
+      "animales marinos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "estómago",
+      "cerebro"
+    ],
+    "question": "¿Sabías que la estrella de mar saca el estómago para comer? ⭐",
+    "tiktok": "Este bicho no tiene cerebro ni sangre y para comer saca el estómago por la boca 🤢 Y vos le sacás fotos en la playa. ¿Sabías esto? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-15"
+  }
+}

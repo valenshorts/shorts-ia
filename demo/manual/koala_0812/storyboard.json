@@ -1,0 +1,302 @@
+{
+  "id": "171",
+  "title": "El koala de bebé come caca de su mamá",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "El koala de bebé morfa caca de la madre, el muy hijo de puta, y encima parece un peluche."
+    },
+    {
+      "key": "papilla",
+      "text": "La madre le prepara una papilla de caca especial, y el pendejo se la toma como si fuera un yogur, la concha de la lora."
+    },
+    {
+      "key": "bacterias",
+      "text": "Lo hace para llenarse la panza de bacterias, porque el eucalipto que come es venenoso, el muy gil."
+    },
+    {
+      "key": "duerme",
+      "text": "Y como esas hojas no le dan casi nada de energía, duerme hasta veinte horas por día, el vago de mierda."
+    },
+    {
+      "key": "huellas",
+      "text": "Encima tiene huellas digitales casi iguales a las tuyas. Puede afanar y que te culpen a vos, el chanta."
+    },
+    {
+      "key": "grito",
+      "text": "Y cuando el macho quiere levantar, larga un rugido grave que parece un chancho eructando, el mamerto."
+    },
+    {
+      "key": "cierre",
+      "text": "Y todos se mueren por abrazarlo. Vos abrazás un bicho que comió caca. Bien ahí, zapallo."
+    }
+  ],
+  "keywords": [
+    "koala",
+    "peluche",
+    "bebé",
+    "caca",
+    "madre",
+    "papilla",
+    "yogur",
+    "bacterias",
+    "eucalipto",
+    "venenoso",
+    "energía",
+    "duerme",
+    "veinte",
+    "horas",
+    "huellas",
+    "digitales",
+    "afanar",
+    "rugido",
+    "chancho",
+    "abrazarlo"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "caca"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "papilla"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "venenoso"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "veinte"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "huellas"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "rugido"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "zapallo"
+    }
+  ],
+  "idea": {
+    "title": "El koala de bebé come caca de su mamá",
+    "yt_title": "El koala de bebé come caca de su mamá 🐨",
+    "narration": "Los koalas duermen o descansan unas 18 a 22 horas por día porque el eucalipto es tóxico y muy pobre en energía. Las crías, antes de pasar a las hojas, comen \"pap\", una papilla de heces de la madre que les da las bacterias para digerir el eucalipto. Sus huellas digitales son tan parecidas a las humanas que cuesta distinguirlas. Los machos braman con un sonido grave enorme para su tamaño.",
+    "scenes": [
+      {
+        "image": "cartoon koala"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "koala",
+      "australia",
+      "mamíferos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "caca",
+      "duerme"
+    ],
+    "question": "¿Sabías que los koalas bebés comen caca de su mamá? 🐨",
+    "tiktok": "Este bicho de peluche duerme 20 horas por día y de bebé come caca de la madre 🐨💩 Y todos lo quieren abrazar. ¿Vos lo abrazarías igual? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-15"
+  }
+}

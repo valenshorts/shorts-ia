@@ -1,0 +1,303 @@
+{
+  "id": "173",
+  "title": "La langosta te mea en la cara para pelear",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La langosta hace pis por la cara, y se lo tira en la jeta al que tiene adelante, la hija de puta."
+    },
+    {
+      "key": "pelea",
+      "text": "Cuando pelea, le mea la cara al rival para decirle quién manda. Un barra brava de mar, el sorete."
+    },
+    {
+      "key": "levante",
+      "text": "Y para levantarse a una hembra, también le tira pis en la cara. El romanticismo, la concha de la lora."
+    },
+    {
+      "key": "estomago",
+      "text": "Mastica con el estómago: tiene dientes adentro de la panza, la muy forra."
+    },
+    {
+      "key": "sangre",
+      "text": "Y tiene la sangre azul, como una princesa. Una princesa que mea por la cara, la cabeza de termo."
+    },
+    {
+      "key": "pobres",
+      "text": "Hace siglos en Estados Unidos era comida de pobres y se la daban a los presos, que se quejaban de comer tanta langosta, los muy giles."
+    },
+    {
+      "key": "cierre",
+      "text": "Y vos la pagás carísima en un restaurante. Pagaste una fortuna por un bicho que mea por la cara, papafrita."
+    }
+  ],
+  "keywords": [
+    "langosta",
+    "pis",
+    "cara",
+    "jeta",
+    "pelea",
+    "rival",
+    "barra",
+    "hembra",
+    "romanticismo",
+    "mastica",
+    "estómago",
+    "dientes",
+    "panza",
+    "sangre",
+    "azul",
+    "princesa",
+    "siglos",
+    "pobres",
+    "presos",
+    "restaurante",
+    "fortuna"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "pis"
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "rival"
+    },
+    {
+      "tipo": "campana",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "hembra"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "dientes"
+    },
+    {
+      "tipo": "subida",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "azul"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "presos"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "fortuna"
+    }
+  ],
+  "idea": {
+    "title": "La langosta te mea en la cara para pelear",
+    "yt_title": "La langosta te mea en la cara para pelear 🦞",
+    "narration": "Las langostas tienen las glándulas excretoras en la cabeza y orinan por poros cerca de la base de las antenas; usan la orina con señales químicas para pelear y para el cortejo, lanzándola hacia la cara del otro. Tienen receptores químicos (gusto/olfato) en las patas. Mastican con un molino gástrico con dientes dentro del estómago. Su sangre (hemolinfa) con hemocianina toma color azulado. En la Norteamérica colonial se la consideraba comida de pobres y se daba a presos y sirvientes.",
+    "scenes": [
+      {
+        "image": "cartoon langosta"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "langosta",
+      "mar",
+      "crustáceos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "pis",
+      "cara"
+    ],
+    "question": "¿Sabías que la langosta hace pis por la cara? 🦞",
+    "tiktok": "Este bicho pelea y coquetea tirándote PIS EN LA CARA 🦞 Y la pagás carísima en los restaurantes. ¿Te la comerías igual? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}

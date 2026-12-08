@@ -1,0 +1,304 @@
+{
+  "id": "174",
+  "title": "El hongo que convierte hormigas en zombis",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Hay un hongo que convierte a las hormigas en zombis, y no es una serie de Netflix, la puta madre."
+    },
+    {
+      "key": "controla",
+      "text": "Se le mete en el cuerpo y le maneja los músculos como un joystick, el muy forro. La pobre ya no manda más."
+    },
+    {
+      "key": "trepa",
+      "text": "La hace salir del hormiguero, subir a una planta y morder una hoja a la altura justa, la concha de la lora."
+    },
+    {
+      "key": "muerde",
+      "text": "Ahí se queda agarrada con los dientes hasta morirse. Ni los soretes del hongo la sueltan."
+    },
+    {
+      "key": "cabeza",
+      "text": "Y después le sale un palito por la cabeza que llueve esporas sobre las hormigas de abajo. Un rociador de zombis, la reconcha de su madre."
+    },
+    {
+      "key": "fosil",
+      "text": "Encontraron hojas con estas mordidas de hace cuarenta y ocho millones de años. Este hijo de puta zombifica hace rato."
+    },
+    {
+      "key": "cierre",
+      "text": "Tranqui, que a los humanos no nos agarra. Por ahora, gil."
+    }
+  ],
+  "keywords": [
+    "hongo",
+    "hormigas",
+    "zombis",
+    "serie",
+    "cuerpo",
+    "músculos",
+    "joystick",
+    "hormiguero",
+    "planta",
+    "hoja",
+    "altura",
+    "dientes",
+    "morirse",
+    "palito",
+    "cabeza",
+    "esporas",
+    "rociador",
+    "mordidas",
+    "cuarenta",
+    "millones",
+    "humanos"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "zombis"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "joystick"
+    },
+    {
+      "tipo": "subida",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "planta"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "morirse"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "cabeza"
+    },
+    {
+      "tipo": "boom",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "cuarenta"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "ahora"
+    }
+  ],
+  "idea": {
+    "title": "El hongo que convierte hormigas en zombis",
+    "yt_title": "El hongo que convierte hormigas en zombis 🍄",
+    "narration": "El hongo Ophiocordyceps unilateralis infecta hormigas carpinteras en selvas tropicales, invade sus músculos y altera su conducta: la hormiga deja la colonia, trepa a unos 25 cm del suelo y muerde la nervadura de una hoja (mordida de la muerte), típicamente cerca del mediodía. Muere agarrada y del cuello/cabeza le crece un tallo que suelta esporas sobre las hormigas de abajo. Las obreras sanas suelen sacar a las infectadas lejos del nido. Hay hojas fósiles con estas mordidas de unos 48 millones de años.",
+    "scenes": [
+      {
+        "image": "cartoon hormiga zombi"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "hormiga zombi",
+      "hongo",
+      "cordyceps",
+      "insectos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "zombi",
+      "cabeza"
+    ],
+    "question": "¿Sabías que hay un hongo que convierte hormigas en zombis? 🧟",
+    "tiktok": "Este bicho no manda más en su cuerpo: un hongo la maneja como un joystick y después le sale por la cabeza 🧟🍄 Y no es una serie, es real. ¿Te da cosa o no? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "id": "170",
+  "title": "La mosca te vomita la comida antes de comerla",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La mosca no puede masticar, así que te vomita la comida encima, la hija de puta."
+    },
+    {
+      "key": "sopa",
+      "text": "Te escupe jugos de la panza, te derrite el sánguche y después se lo chupa como sopa, la muy forra de mierda."
+    },
+    {
+      "key": "patas",
+      "text": "Y el gusto lo siente con las patas. Se te para en el asado y lo está probando con los pies, la forra."
+    },
+    {
+      "key": "frota",
+      "text": "Por eso se frota las patitas todo el tiempo: no está tramando nada, se está limpiando la mugre, la cabeza de termo."
+    },
+    {
+      "key": "lenta",
+      "text": "¿Y por qué no la podés matar nunca? Porque ve todo en cámara lenta. Tu manotazo para ella es una tortuga, boludo."
+    },
+    {
+      "key": "huevos",
+      "text": "Una sola hembra pone unos quinientos huevos en su vida, la reconcha de su madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que si se te paró en la comida, ya le vomitó encima. Buen provecho, pelandrún. Y un saludo especial a Beni Cab, que me mandó regalos."
+    }
+  ],
+  "keywords": [
+    "mosca",
+    "masticar",
+    "vomita",
+    "comida",
+    "jugos",
+    "panza",
+    "derrite",
+    "sánguche",
+    "sopa",
+    "gusto",
+    "patas",
+    "asado",
+    "pies",
+    "frota",
+    "limpiando",
+    "matar",
+    "cámara",
+    "lenta",
+    "manotazo",
+    "tortuga",
+    "quinientos",
+    "huevos",
+    "provecho"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "vomita"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "sopa"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "patas"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "limpiando"
+    },
+    {
+      "tipo": "boom",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "lenta"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "quinientos"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "provecho"
+    }
+  ],
+  "idea": {
+    "title": "La mosca te vomita la comida antes de comerla",
+    "yt_title": "La mosca te vomita la comida antes de comerla 🪰",
+    "narration": "La mosca doméstica no puede masticar: libera saliva y jugos digestivos sobre la comida sólida para disolverla y la sorbe con su probóscide esponjosa. Tiene receptores del gusto en las patas, por eso se las frota (también para limpiarlas). Procesa unas 250 imágenes por segundo, por eso ve tu mano en cámara lenta. Una hembra pone unos 500 huevos en su vida, que dura unas semanas.",
+    "scenes": [
+      {
+        "image": "cartoon mosca"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "mosca",
+      "insectos",
+      "bichos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "vomita",
+      "patas"
+    ],
+    "question": "¿Sabías que la mosca vomita sobre tu comida? 🪰",
+    "tiktok": "Este bicho no puede masticar, así que te VOMITA la comida y después la chupa como sopa 🤮 Pensalo la próxima que se te pare en el sánguche. Saludo especial a beni.cab por los regalos 🎁 ¿La matás o la dejás? #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-09"
+  }
+}
