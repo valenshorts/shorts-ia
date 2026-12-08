@@ -88,8 +88,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}  # para avisar por mail si un video no pasa el control de calidad
-          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}  # voz clonada de Valentín (si falla, sale con la voz de siempre)
-          ELEVEN_VOICE_ID: ${{ secrets.ELEVEN_VOICE_ID }}
+          # 08/12 Valentín: el diario NUNCA más usa ElevenLabs (solo publica videos hechos a mano, config solo_manual)
         run: python generate.py
 
       - name: Guardar lo generado para el próximo intento
