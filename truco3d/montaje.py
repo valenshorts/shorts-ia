@@ -85,8 +85,8 @@ for i, e in enumerate(EV):
         t += 1.6
         continue
     if e.get("tipo") == "cierre":
-        plan.append({"tipo": "cierre", "t0": t, "t1": t + 4.2, "est": 6, "puntos": dict(puntos), "prob": 100})
-        t += 4.2
+        plan.append({"tipo": "cierre", "t0": t, "t1": t + 2.6, "est": 6, "puntos": dict(puntos), "prob": 100})
+        t += 2.6
         continue
     q = e["quien"]
     pr = prob_en(i)
@@ -507,7 +507,7 @@ def cuadro(n):
     elif tipo == "sena":
         base = zoom(cu(p["quien"], est, {"ceja": -1, "sonrisa": 1}, 0), 1.08 + 0.04 * tl / dur, 0.5, 0.5)
     elif tipo == "cierre":
-        salto = int(tl * 4) % 2 == 0 and tl < 2.5
+        salto = int(tl * 4) % 2 == 0 and tl < 2.0
         base = zoom(img("wide_final" if salto else "wide_final2"), 1.05 + 0.1 * tl / dur, 0.5, 0.45)
     if shake:
         base = zoom(base, 1.04, dx=random.uniform(-shake, shake), dy=random.uniform(-shake, shake))
@@ -569,7 +569,7 @@ def cuadro(n):
         ci = G.get("cierre", {})
         texto_c(d, 520, 560, ci.get("linea1", "GANÓ " + NOMBRE[GAN]), fz(F_ANTON, 140), COL[GAN] + (int(255 * k),), 10)
         texto_c(d, 520, 720, ci.get("linea2", ""), fz(F_ANTON, 120), (255, 255, 255, int(255 * k)), 10)
-        if tl > 1.0 and ci.get("pregunta"):
+        if tl > 0.5 and ci.get("pregunta"):
             txt = ci["pregunta"]
             fs = 42
             while d.textlength(txt, font=fz(F_ARCH, fs)) > 780:
@@ -673,7 +673,7 @@ for p in plan:
         mezclar(pista, uuuh(1.8) * 0.45, p["t_tiro"] + p["dur_vuelo"] + 0.1)
     if p["tipo"] == "cierre":
         n = int(2.5 * SR); tt = np.arange(n) / SR
-        acorde = sum(np.sin(2 * np.pi * f * tt) for f in (261.6, 329.6, 392, 523.2)) * np.exp(-tt * 1.2)
+        acorde = sum(np.sin(2 * np.pi * f * tt) for f in (261.6, 329.6, 392, 523.2)) * np.exp(-tt * 2.0)
         mezclar(pista, (acorde / 4).astype(np.float32), p["t0"], 0.6)
 amb = ruido(TOTAL + 1, 60) + ruido(TOTAL + 1, 12) * 0.3
 amb = amb[:N] if len(amb) >= N else np.pad(amb, (0, N - len(amb)))

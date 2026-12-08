@@ -79,17 +79,20 @@ jobs:
           for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"])):
               mias = [l for l in lineas if l["quien"] == quien]
               os.environ["ELEVEN_VOICE_ID"] = voz
-              w = Path(tempfile.mkdtemp())
-              try:
-                  full, grupos = eleven.guion([l["texto"] for l in mias], w)
-              except RuntimeError as e:
-                  if quien == "gpt" and ("404" in str(e) or "400" in str(e)):
-                      print("voz de GPT no disponible, uso Adam:", e)
-                      os.environ["ELEVEN_VOICE_ID"] = "pNInz6obpgDQGcFmaJgB"
-                      full, grupos = eleven.guion([l["texto"] for l in mias], w)
-                  else:
-                      raise
-              for l, (wav, pal) in zip(mias, eleven.cortar(full, grupos, w, prefijo=quien)):
+              # cada línea en su propio pedido: si van todas juntas, la voz lee un monólogo y cada frase
+              # termina con tono de "sigo hablando" (se nota el corte). Así cada una cierra como frase.
+              for l in mias:
+                  w = Path(tempfile.mkdtemp())
+                  try:
+                      full, grupos = eleven.guion([l["texto"]], w)
+                  except RuntimeError as e:
+                      if quien == "gpt" and ("404" in str(e) or "400" in str(e)):
+                          print("voz de GPT no disponible, uso Adam:", e)
+                          os.environ["ELEVEN_VOICE_ID"] = "pNInz6obpgDQGcFmaJgB"
+                          full, grupos = eleven.guion([l["texto"]], w)
+                      else:
+                          raise
+                  (wav, pal), = eleven.cortar(full, grupos, w, prefijo=quien)
                   shutil.copy(wav, out / f"{l['i']:02d}.wav")
                   tiempos[l["i"]] = {"quien": quien, "dur": eleven._dur(wav), "palabras": pal}
           (out / "tiempos.json").write_text(json.dumps(tiempos, ensure_ascii=False, indent=1), encoding="utf-8")
