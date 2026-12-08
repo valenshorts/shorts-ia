@@ -1,0 +1,289 @@
+{
+  "id": "166",
+  "title": "Consejo absurdo: si tu heladera se fue con tu ex",
+  "nota": "PROTOTIPO del formato 'consejo absurdo' (08/12). NO publicar sin el OK de Valentín.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "problema",
+      "text": "Si tu heladera se fue de casa y ahora vive con tu ex, tranquilo, pelotudo."
+    },
+    {
+      "key": "mayoria",
+      "text": "La mayoría le manda un audio de veinte minutos. Mamertos."
+    },
+    {
+      "key": "error",
+      "text": "Esto es un error."
+    },
+    {
+      "key": "paso1",
+      "text": "Primero: metele un pingüino en una valija y dejala en su puerta."
+    },
+    {
+      "key": "paso2",
+      "text": "Segundo: hacele cosquillas a una vaca hasta que te devuelva el freezer, sorete."
+    },
+    {
+      "key": "paso3",
+      "text": "Tercero: pedile casamiento a la lucecita de la heladera. A caballo."
+    },
+    {
+      "key": "cierre",
+      "text": "Listo. La heladera vuelve. Y ahora tu ex vive adentro, gil."
+    }
+  ],
+  "keywords": [
+    "heladera",
+    "casa",
+    "vive",
+    "tranquilo",
+    "mayoría",
+    "audio",
+    "veinte",
+    "minutos",
+    "mamertos",
+    "error",
+    "primero",
+    "pingüino",
+    "valija",
+    "puerta",
+    "segundo",
+    "cosquillas",
+    "vaca",
+    "freezer",
+    "tercero",
+    "casamiento",
+    "lucecita",
+    "caballo",
+    "listo",
+    "vuelve",
+    "adentro"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "heladera"
+    },
+    {
+      "tipo": "clics",
+      "escena": 1,
+      "gain": 0.4,
+      "palabra": "audio",
+      "hasta": "minutos",
+      "n": 6
+    },
+    {
+      "tipo": "boom",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "mamertos"
+    },
+    {
+      "tipo": "grave",
+      "escena": 2,
+      "gain": 0.7,
+      "palabra": "error"
+    },
+    {
+      "tipo": "boom",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "valija"
+    },
+    {
+      "tipo": "subida",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "freezer"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "caballo"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 6,
+      "gain": 0.6,
+      "palabra": "adentro"
+    }
+  ],
+  "idea": {
+    "title": "Consejo absurdo: si tu heladera se fue con tu ex",
+    "yt_title": "Qué hacer si tu heladera se fue con tu ex 🧊",
+    "narration": "Formato consejo absurdo: problema surrealista dicho como normal, lo que hace la mayoría, \"esto es un error\", tres pasos con lógica de sueño y cierre circular. Sin datos.",
+    "scenes": [
+      {
+        "image": "cartoon heladera caminando"
+      }
+    ],
+    "tags": [
+      "consejos",
+      "humor",
+      "absurdo",
+      "boludatos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué consejo absurdo querés que te dé el próximo?",
+    "tiktok": "Consejo de un profesional: si tu heladera se fue con tu ex, NO le mandes un audio 🧊🐧🐄🐴 ¿Qué otro problema te resuelvo? #consejos #humor #absurdo #boludatos #argentina",
+    "desde": "2026-12-09"
+  }
+}
