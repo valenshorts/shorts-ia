@@ -30,7 +30,11 @@ TikTok REAL (`stats/tiktok_top.md`, TikTok Studio): cucaracha 1,9 M, panda 1,2 M
 Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard.json`) antes de escribir. Lo que tienen:
 - El protagonista es UN bicho/cosa con algo extremo o asqueroso, tratado como un personaje chanta: las puteadas van
   contra él ("la hija de puta más indestructible del planeta", "el muy forro", "hasta el dedo es chanta").
-- Primera frase = el dato más fuerte + puteada al protagonista, sin intro. Nada de "hoy te cuento".
+- **EL INSULTO ES EL HOOK (Valentín, 08/12, lo más importante):** los que más vistas tuvieron putean en las PRIMERAS
+  palabras: "La cucaracha es la hija de puta más indestructible…", "Este hijo de puta en blanco y negro…" (panda),
+  "El perezoso es el hijo de puta más vago…". Si la puteada llega tarde, el video no pega. La primera frase arranca
+  con el bicho + insulto (o directo el insulto) y el dato va pegado después. `validar` da ERROR si no hay puteada en
+  las primeras 8 palabras. Nada de "hoy te cuento" ni de dato primero y puteada al final de la frase.
 - 7-8 frases cortas, un dato por frase, cada una con remate. Humor escatológico/absurdo cuando el dato lo da (caga 40 veces por día).
 - Cierre que se da vuelta hacia el espectador ("y esta forra sigue acá, en tu cocina", "vos estás bien, gil").
 - El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.

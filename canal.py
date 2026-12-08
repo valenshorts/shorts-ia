@@ -436,6 +436,13 @@ def validar(carpetas, solo_guion=False):
                    for w in palabras(frase1)):
             E('la primera frase tiene que pegar: dato fuerte + puteada (al protagonista o un llamado tipo "Escuchame, forro:"). '
               f'Arranca: «{primera[:50]}»')
+        # 08/12 (Valentín, MUY importante): los que más vistas tuvieron putean DE ENTRADA. El insulto ES el hook
+        # ("La cucaracha es la hija de puta…", "Este hijo de puta en blanco y negro…"). Puteada en las primeras 8 palabras.
+        elif not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'forra', 'sorete', 'pajero', 'chanta'}
+                     for w in palabras(frase1)[:8]):
+            E('el insulto ES el hook: la puteada tiene que estar en las primeras 8 palabras '
+              '(«La cucaracha es la hija de puta…», «Este hijo de puta en blanco y negro…»). '
+              f'Arranca: «{primera[:60]}»')
         ins = [w for w in palabras(texto) if norm(w) in {norm(i) for i in INSULTOS}]
         if not ins:
             E('no tiene ninguna puteada (regla: ningún video sin puteadas)')
