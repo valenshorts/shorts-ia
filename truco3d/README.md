@@ -16,6 +16,23 @@ voces con ElevenLabs en GitHub. Ya salieron: **175** (mano 1, gana GPT) y **176*
 6. Mirar `control/hoja.jpg`. Si está bien: `hacer.py … final` y mandarle el mp4 a Valentín (UN archivo).
 7. Con su OK, publicar (ver "Publicar").
 
+## Partido completo (08/12)
+- `partido.py [--a 15|30] [--salida truco3d/partidos/<x>.json]`: simula un partido entero con cartas al azar de verdad y
+  reglas reales (envido/real/falta, "el envido está primero", truco/retruco/vale cuatro, mazo, pardas). Imprime el log
+  y el "picante" de cada mano (para elegir Shorts).
+- `cerebro.py`: las decisiones se CALCULAN: chance de ganar el partido según el marcador (programación dinámica sobre la
+  distribución real de puntos por mano) + Monte Carlo de las cartas que no se ven (incluido cómo piensa el rival).
+  Por eso a 27 iguales con 30 de mano canta falta, y con 29 no se manda faroles. Personalidad: ChatGPT miente más
+  (`MENTIRA` en partido.py), pero solo cuando le cuesta poca chance de partido. **Nada de jugadas sin sentido**
+  (Valentín, 08/12: "¿por qué va a cantar truco si está a un punto de ganar?").
+- Guiones: `guiones/<partido>/armar.py` escribe un `mNN.json` por mano (diálogos a mano, cartas y puntos chequeados
+  contra la simulación con asserts).
+- `partido_video.py <partido> voces|render|montaje|todo`: TODAS las voces en una corrida del workflow; render mano por
+  mano con los primeros planos compartidos (`CU_DIR`); un mp4 por mano (cada uno sirve de Short) + el largo concatenado.
+  El partido 1 (15-13, 11 manos) tardó ~2 h de render en el contenedor (2 núcleos).
+- Voces: el workflow ahora genera UNA LÍNEA POR PEDIDO (antes iban todas juntas y cada frase terminaba con tono de
+  "sigo hablando"; Valentín lo notó).
+
 ## Archivos
 - `escena.py`: escena Blender. Lee una lista de trabajos (json) y renderiza todo en una sesión.
   Cámaras: `WIDE`, `MESA`, `MESA_BAJA` (a ras de la mesa, para la cámara lenta), `CU_claude`, `CU_gpt`.
