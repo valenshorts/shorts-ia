@@ -488,10 +488,11 @@ def youtube_description(idea):
         hook = hook[:1].upper() + hook[1:]
     tags = [re.sub(r"[^\wáéíóúñü]", "", t.lower()) for t in idea.get("tags", [])]
     hashtags = " ".join(f"#{t}" for t in dict.fromkeys(tags + ["curiosidades", "sabiasque", "datoscuriosos", "shorts"]) if t)
+    credito = f"{idea['credito']}\n\n" if idea.get("credito") else ""  # créditos que pide una licencia (ej. CC BY-SA)
     return (f"{hook}\n\n"
             "🤔 ¿Lo sabías? Contalo en los comentarios 👇\n"
             "🔔 Suscribite: un dato nuevo todos los días.\n\n"
-            f"{hashtags}")
+            f"{credito}{hashtags}")
 
 
 def upload(video, idea, work, publish_at):
