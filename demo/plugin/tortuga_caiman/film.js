@@ -164,7 +164,7 @@
         const a = t * 2.5; G.line(ctx, [[0, 0], [Math.sin(a) * 100, -Math.cos(a) * 100]], { color: '#D8303A', lw: 9, seed: 132 });
         C.text(ctx, '50', 0, 60, { size: 60, color: '#0b1030', shadow: false }); ctx.restore();
         C.pill(ctx, t, ev.cincuenta, 'casi 50 min sin respirar', 760, 1260, '#19B8B2'); }
-      return ['Pesa más de 80 kilos', 'y no *respira*'];
+      return ['Pesa más de 80 kilos', 'y aguanta sin *respirar*'];
     },
     function dato4(ctx, t) {
       punch(ctx, t, [ev.arranca, ev.arranca + 0.3]);
