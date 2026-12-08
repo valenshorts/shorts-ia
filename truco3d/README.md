@@ -2,7 +2,7 @@
 
 Videos verticales hechos 100% por código: escena en Blender (bpy), montaje en Python (PIL + ffmpeg),
 voces con ElevenLabs en GitHub. Ya salieron: **175** (mano 1, gana GPT) y **176** (la revancha, gana Claude).
-Lo que sigue: **la final** (¿Gemini o Grok?) con el **montaje v3** de abajo.
+**La final** (`guiones/final.json`, Claude vs ChatGPT otra vez, cartas repartidas al azar de verdad) ya usa el **montaje v3** (implementado el 08/12).
 
 ## Arrancar en un chat nuevo (lo que hay que hacer, en orden)
 1. `add_repo(valenshorts, shorts-ia, access="push")`, clonar en `/home/claude/shorts-ia`, `python3 canal.py estado`.
@@ -36,7 +36,6 @@ Lo que sigue: **la final** (¿Gemini o Grok?) con el **montaje v3** de abajo.
 - `eventos`: `{"tipo":"titulo"}` · `{"tipo":"cierre"}` · líneas `{"quien","texto", "pose":{…}, "canto":"TRUCO",
   "accion":"repartir|tirar|mostrar", "carta":"4b", "lenta":1, "pensamiento":"…", "pensamiento_antes":"…",
   "sena":"ancho de espada", "tension":1, "puntos":{"claude":3}}`.
-- El texto de cierre ("GANÓ CLAUDE 31 A 27", la pregunta) está en `montaje.py` (sección cierre): cambiarlo por guion.
 - Voces: Claude = voz clonada de Valentín; ChatGPT = voz de stock. Para otros personajes (Gemini, Grok) hay que
   agregar su voz al workflow `voces_truco.yml` (hoy solo sabe `claude` y `gpt`) y su color/nombre en escena y montaje.
 
@@ -46,7 +45,7 @@ Lo que sigue: **la final** (¿Gemini o Grok?) con el **montaje v3** de abajo.
 - Falta envido: vale lo que le falta al que va ganando para llegar a 30 (si está en las buenas).
 - Truco 2, retruco 3, vale cuatro 4 (si se quiere). Gana la mano quien gana 2 de 3; el que gana una baza sale en la siguiente.
 
-## Montaje v3 — mejoras PROPUESTAS (08/12, Valentín: "hay demasiadas cosas en pantalla, subtítulos muy grandes")
+## Montaje v3 — IMPLEMENTADO 08/12 (pedido de Valentín: "hay demasiadas cosas en pantalla, subtítulos muy grandes")
 Zona segura medida (TikTok/Reels/Shorts): arriba tapan las pestañas hasta y≈210; a la derecha los botones en
 x>930, y 820-1560; abajo el texto y la música desde y≈1520. Hoy el marcador queda debajo de las pestañas, las
 manos caen en el texto de abajo y la mano de GPT bajo los botones.
