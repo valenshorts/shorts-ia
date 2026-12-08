@@ -1,4 +1,9 @@
-# TikTok @boludatos.ok — top al 08/12 (vistas públicas, vidIQ)
+# TikTok @boludatos.ok — top al 08/12
+
+**Los dos mejores, por lejos: panda (123) y cucaracha (113), ~1 millón de vistas cada uno (dato de Valentín).**
+Ojo: la tabla de abajo salió del listado público de vidIQ y está DESACTUALIZADA (no muestra el panda y a la cucaracha
+le daba 60 mil). Sirve solo para ver el orden aproximado del resto; para números reales, TikTok Studio o tt_stats.py
+cuando el token tenga permisos.
 
 | Vistas | Video | id | Compartidos |
 |---|---|---|---|
