@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Dale chatarra, de cero arrancamos. Reparto yo",
+   "texto": "Dale que arrancamos de cero. Reparto yo, vení",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -55,7 +55,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Quiero, papafrita"
+   "texto": "Quiero, papafrita. Vení"
   },
   {
    "quien": "claude",

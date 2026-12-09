@@ -59,7 +59,7 @@ for i, l in enumerate(G["lineas"]):
     if l.get("susto"):
         plan.append(dict(i=-3, t0=t, t1=t + SUSTO, plano=l["susto"], es_susto=True, texto=""))
         t += SUSTO
-FIN = 0.9
+FIN = 0.6
 plan.append(dict(i=-1, t0=t, t1=t + FIN, plano="opciones", final=True, texto=""))
 TOTAL = t + FIN
 print(f"duración {TOTAL:.1f} s")
@@ -227,10 +227,11 @@ def whatsapp_audio(lz, k, dur):
     texto_c(d, x0 + 72, y0 + 48, "M", fz(F_UI, 46, 700), (255, 255, 255, a))
     d.polygon([(x0 + 150, y0 + 48), (x0 + 150, y0 + 102), (x0 + 192, y0 + 75)], fill=(220, 225, 228, a))   # play
     bx = x0 + 220
+    paso = (x1 - 40 - bx) / len(ONDA)                               # que las barritas entren en la burbuja
     for i, h in enumerate(ONDA):
-        hh = int(10 + 44 * h); x = bx + i * 17
+        hh = int(10 + 44 * h); x = int(bx + i * paso)
         col = (37, 211, 102, a) if i / len(ONDA) < prog else (160, 170, 175, a)
-        d.rounded_rectangle((x, y0 + 75 - hh // 2, x + 8, y0 + 75 + hh // 2), radius=4, fill=col)
+        d.rounded_rectangle((x, y0 + 75 - hh // 2, x + max(4, int(paso * 0.5)), y0 + 75 + hh // 2), radius=3, fill=col)
     seg = int(prog * 4)
     d.text((bx, y0 + 112), f"0:0{seg}", font=fz(F_UI, 26, 500), fill=(160, 170, 175, a))
     d.text((x1 - 90, y0 + 112), "3:10", font=fz(F_UI, 26, 500), fill=(160, 170, 175, a))
@@ -273,10 +274,45 @@ def cuadro(n):
         j += 1; fin = plan[j]["t1"]
     u = (tt - ini) / max(0.5, fin - ini)
     if p["plano"] == "opciones" or p.get("final"):
+        ops_pl = G["final"]["opciones_planos"]
+        tv = tt - p.get("voz0", p["t0"])
+        ws = tiempos.get(str(p["i"]), {}).get("palabras", []) if p["i"] >= 0 else []
+        t_b = next((a for a, b, w in ws if w.upper().startswith("B")), None)
+        modo, cual = "split", None
+        if not p.get("final"):
+            if t_b is not None:                                    # "A: … B: …": A entera, después B entera
+                cual = 0 if tv < t_b else 1; modo = "full"
+            else:                                                  # "¿Cuál de las dos…?": cortes que se aceleran
+                largo = p["t1"] - p["t0"]
+                if tl < largo * 0.72:
+                    paso_c = max(0.12, 0.55 - 0.45 * tl / (largo * 0.72))
+                    cual = int(tl / paso_c) % 2; modo = "full"
+        if modo == "full":
+            pl = ops_pl[cual]
+            k_loc = tv - (t_b or 0) if cual == 1 and t_b is not None else tv
+            dx, dy, rot = mano(tt, 1.6)
+            im = encuadre(cuadro_plano(pl, 0.3 + 0.6 * min(1, max(0, k_loc) / 3)), 1.1 + 0.08 * min(1, max(0, k_loc) / 3), dx, dy, rot)
+            corte = (tl < 0.05) or (t_b is not None and abs(tv - t_b) < 0.05)
+            im = grado(im, tt, aberr=6 if corte else 0, flash=0.25 if corte else 0.0,
+                       interior=0.5 if pl == "puerta_entrada" else True)
+            lz = im.convert("RGBA")
+            g = Image.linear_gradient("L").resize((W, 760)).point(lambda v: int(v * 0.6))
+            c = Image.new("RGBA", (W, 760), (0, 0, 0, 255)); c.putalpha(g); lz.alpha_composite(c, (0, H - 760))
+            d = ImageDraw.Draw(lz)
+            o = G["final"]["opciones"][cual]
+            f = fz(F_TIT, 110, 800)
+            col = ROJO if cual == 0 else (70, 130, 235)
+            tw = d.textlength(o, font=f)
+            d.rounded_rectangle((CX - tw / 2 - 40, 330, CX + tw / 2 + 40, 470), radius=20, fill=(0, 0, 0, 170), outline=col, width=6)
+            texto_c(d, CX, 340, o, f, (245, 240, 235))
+            subtitulo(lz, p, tt)
+            return lz.convert("RGB")
         lz = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         opciones(lz, tt - ini)
         if not p.get("final"):
             subtitulo(lz, p, tt)
+        else:
+            lz = Image.fromarray(np.asarray(grado(lz.convert("RGB"), tt, aberr=10 * max(0, 1 - tl / 0.3), flash=0.4 * max(0, 1 - tl / 0.12)))).convert("RGBA")
         return lz.convert("RGB")
     fuerza = 2.2 if p["plano"] in ("figura_cerca", "mirilla_cerca") else 3.5 if p.get("es_susto") else 1.0
     dx, dy, rot = mano(tt, fuerza)
@@ -453,6 +489,15 @@ for p in plan:
         mez(sfx, golpe(32, 2.0), p["t0"], 0.65)
     if p.get("final"):
         mez(sfx, golpe(50, 1.0), p["t0"], 0.5)
+    if p.get("plano") == "opciones" and not p.get("final"):
+        ws = tiempos.get(str(p["i"]), {}).get("palabras", [])
+        t_b = next((a for a, b, w in ws if w.upper().startswith("B")), None)
+        if t_b is not None:
+            mez(sfx, golpe(60, 0.6), p["t0"], 0.35); mez(sfx, golpe(60, 0.6), p["voz0"] + t_b, 0.35)
+        else:
+            tc, largo = 0.0, (p["t1"] - p["t0"]) * 0.72
+            while tc < largo:
+                mez(sfx, toc(), p["t0"] + tc, 0.5); tc += max(0.12, 0.55 - 0.45 * tc / largo)
     if VOC and p["i"] >= 0 and os.path.exists(f"{VOC}/{p['i']:02d}.wav"):
         with wave.open(f"{VOC}/{p['i']:02d}.wav") as w:
             v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768

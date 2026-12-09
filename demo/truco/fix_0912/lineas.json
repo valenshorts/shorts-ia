@@ -1,0 +1,32 @@
+[
+ {
+  "i": 101,
+  "quien": "claude",
+  "texto": "Dale que arrancamos de cero. Reparto yo, vení"
+ },
+ {
+  "i": 104,
+  "quien": "gpt",
+  "texto": "Quiero, papafrita. Vení"
+ },
+ {
+  "i": 1013,
+  "quien": "claude",
+  "texto": "Catorce a doce. Me falta una sola, fantasma"
+ },
+ {
+  "i": 1109,
+  "quien": "claude",
+  "texto": "Tres de oro. Chau, salame"
+ },
+ {
+  "i": 9909,
+  "quien": "claude",
+  "texto": "Seis y cuatro de basto, en la mesa. A ver las tuyas"
+ },
+ {
+  "i": 9911,
+  "quien": "claude",
+  "texto": "Treinta a dos. Andá a leer el reglamento, salame"
+ }
+]

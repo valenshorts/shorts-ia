@@ -48,6 +48,10 @@ for i, e in enumerate(G["eventos"]):
         add({"out": f"{O}/mesa_J{est}.png", "cam": "MESA", "jugadas": jug(est), "repartido": True})
         if e.get("lenta"):
             add({"out": f"{O}/baja_J{est}.png", "cam": "MESA_BAJA", "jugadas": jug(est), "repartido": True})
+# el tanto se muestra EN LA MESA (Valentín, 09/12: "que sea como una partida normal")
+if G.get("mesa_mostrar"):
+    cartas_m = G["mesa_mostrar"].get("claude", []) + G["mesa_mostrar"].get("gpt", [])
+    add({"out": f"{O}/mostrar.png", "cam": "MESA", "jugadas": cartas_m, "repartido": True})
 # planos generales y reparto
 add({"out": f"{GEN}/wide_pre.png", "cam": "WIDE", "jugadas": [], "repartido": False})
 add({"out": f"{GEN}/wide_D0.png", "cam": "WIDE", "jugadas": [], "repartido": True})

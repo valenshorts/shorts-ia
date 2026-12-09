@@ -339,7 +339,7 @@ def burbuja(lz, texto, t0, t, dur, col, quien):
     """Globo de pensamiento arriba de la cara (y 360-…), se escribe en el 60 % del tiempo."""
     k = min((t - t0) / 0.2, 1)
     d = ImageDraw.Draw(lz)
-    x0, x1, y0 = 110, 900, 360
+    x0, x1, y0 = 110, 900, 470
     f = fz(F_MONT, 40, 700)
     lineas, act = [], ""
     for w in texto.split(" "):
@@ -390,6 +390,19 @@ MOS = G.get("mostrar", {})
 def mostrar_envido(lz, p, t):
     tl = t - p["t0"] - (p["t1"] - p["t0"] - 2.6) + 0.2
     if tl <= 0 or not MOS:
+        return False
+    if G.get("mesa_mostrar"):                                # las cartas están en la mesa: solo un cartel chico
+        d = ImageDraw.Draw(lz)
+        a = int(255 * min(1, tl / 0.25))
+        f = fz(F_ARCH, 40); tx = MOS["cuenta"]
+        tw = d.textlength(tx, font=f)
+        d.rounded_rectangle((520 - tw / 2 - 26, 1180, 520 + tw / 2 + 26, 1246), radius=30, fill=(15, 15, 18, int(a * 0.85)))
+        d.text((520 - tw / 2, 1190), tx, font=f, fill=(255, 255, 255, a))
+        if tl > 0.9 and MOS.get("sello"):
+            col = tuple(MOS.get("sello_col", (230, 40, 40)))
+            f2 = fz(F_ANTON, 64); s2 = MOS["sello"]; tw2 = d.textlength(s2, font=f2)
+            d.rounded_rectangle((520 - tw2 / 2 - 24, 1080, 520 + tw2 / 2 + 24, 1166), radius=14, fill=col + (int(a * 0.95),))
+            d.text((520 - tw2 / 2, 1084), s2, font=f2, fill=(255, 255, 255, a))
         return False
     d = ImageDraw.Draw(lz)
     lz.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(150 * min(1, tl / 0.3)))))
@@ -442,6 +455,19 @@ def carta_detalle(lz, n, k):
     c = c.resize((int(c.width * esc), int(c.height * esc)), Image.LANCZOS).rotate(-4, expand=True, resample=Image.BICUBIC)
     lz.alpha_composite(c, (int(520 - c.width / 2), int(820 - c.height / 2)))
 
+CARTA_MINI = {n: c.resize((62, 95), Image.LANCZOS) for n, c in CARTA_IM.items()}
+def panel_manos(lz, vistas):
+    """Las cartas de cada uno, chiquitas, debajo del marcador: el espectador ve todo (como en la tele)."""
+    d = ImageDraw.Draw(lz)
+    for q, x0 in (("claude", 84), ("gpt", 1000 - 3 * 68 - 4)):
+        d.rounded_rectangle((x0 - 10, 312, x0 + 3 * 68 + 4, 440), radius=16, fill=(0, 0, 0, 150))
+        d.text((x0, 316), "CLAUDE" if q == "claude" else "GPT", font=fz(F_ARCH, 18), fill=COL[q])
+        for i, n in enumerate(G["manos"][q]):
+            c = CARTA_MINI[n]
+            if n in vistas:
+                c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v: int(v * 0.28)))
+            lz.alpha_composite(c, (x0 + i * 68, 340))
+
 def jug_vis(est):
     return orden[:est]
 
@@ -480,6 +506,8 @@ def cuadro(n):
                     shake = (22 if p.get("lenta") else 10) * (1 - ex / 0.25)
                 if G.get("detalle_carta") and 0.05 <= ex < 0.55:   # Valentín (08/12): sin la carta grande, solo la mesa
                     detalle = (p["tira"], (ex - 0.05) / 0.5)
+        elif p.get("mostrar") and G.get("mesa_mostrar") and tl > dur - 2.6 + 0.2:
+            base = zoom(img("mostrar"), 1.04 + 0.06 * min(1, (tl - (dur - 2.4)) / 2.4))
         elif p.get("tension") and tt > p["t1"] - 0.5 and tipo == "linea":
             otro = "gpt" if q == "claude" else "claude"
             base = zoom(cu(otro, est, {"sudor": 1, "mirada": 1}, 0), 1.08 + 0.05 * (tt - (p["t1"] - 0.5)))
@@ -532,6 +560,8 @@ def cuadro(n):
         pildora(lz, G.get("etiqueta_cold", "EN VIVO"))
     elif tipo not in ("titulo", "rebobina", "cierre"):
         hud(lz, p, tt)
+        vis_p = jug_vis(p.get("est_post", est) if ("tira" in p and tt >= p.get("t_tiro", 1e9)) else est)
+        panel_manos(lz, vis_p)
     # 2) un solo elemento más
     if tipo in ("cold", "linea"):
         if detalle:
@@ -540,8 +570,6 @@ def cuadro(n):
             pass
         elif p.get("canto") and (tl < 1.1 or portada):
             canto(lz, p, tt, desde_ya=(tipo == "cold"))
-        elif "tira" in p and p["t_tiro"] - 1.0 <= tt < p["t_tiro"] and tt - p["voz0"] > 0.9:
-            mano_chica(lz, p["quien"], jug_vis(est), tt - (p["t_tiro"] - 1.0))
         elif not portada:
             subtitulo(lz, p, tt)
     elif tipo == "pensamiento":

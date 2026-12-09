@@ -92,7 +92,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Seis y cuatro de basto. A ver las tuyas",
+   "texto": "Seis y cuatro de basto, en la mesa. A ver las tuyas",
    "accion": "mostrar",
    "pose": {
     "ceja": 1
@@ -111,7 +111,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Treinta a dos. Andá a leer el reglamento, chatarra",
+   "texto": "Treinta a dos. Andá a leer el reglamento, salame",
    "pose": {
     "sonrisa": 1,
     "salto": 1
@@ -169,5 +169,15 @@
   ]
  ],
  "nota_reglas": "A 30 con malas y buenas. 5 a 2: los dos en las malas, la falta envido vale el partido. Claude mano 6b+4b = 30; GPT 7c+3c = 30. Empate en el envido: gana el mano (Claude). Se anota el envido primero: Claude 30, partido terminado (no hace falta jugar las bazas).",
- "estabilidad": 0.35
+ "estabilidad": 0.35,
+ "mesa_mostrar": {
+  "claude": [
+   "6b",
+   "4b"
+  ],
+  "gpt": [
+   "7c",
+   "3c"
+  ]
+ }
 }

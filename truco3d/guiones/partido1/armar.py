@@ -22,10 +22,10 @@ S, M, CE, SU, SA = {"sonrisa": 1}, {"mirada": 1}, {"ceja": 1}, {"sudor": 1, "mir
 
 MANOS = {
  1: [
-  L("claude", "Dale chatarra, de cero arrancamos. Reparto yo", accion="repartir", pose=CE),
+  L("claude", "Dale que arrancamos de cero. Reparto yo, vení", accion="repartir", pose=CE),
   T("gpt", "Seis de oro… pa ir calentando", "6o", pose=S),
   C("claude", "¡Truco!", "TRUCO", pose=CE, pensamiento_antes="un tres y un dos… este no sabe lo que se viene"),
-  L("gpt", "Quiero, papafrita"),
+  L("gpt", "Quiero, papafrita. Vení"),
   T("claude", "Once de copa. Esta es mía eh", "11c"),
   T("claude", "Y el dos de oro… mirá cómo te paso por arriba", "2o", pose=CE),
   T("gpt", "Cinco de basto… ah la puta madre", "5b", pose=SU, puntos={"claude": 2}),
@@ -137,7 +137,7 @@ MANOS = {
   T("gpt", "Siete de copa…", "7c", pose=SU),
   C("claude", "¡Quiero vale cuatro, la puta madre que te parió!", "VALE CUATRO", pose=CE, tension=1),
   L("gpt", "No quiero. No quiero… la concha de la lora", pose=SU, tension=1, puntos={"gpt": 1, "claude": 3}),
-  L("claude", "Catorce a doce. Me falta una, chatarra", pose=S),
+  L("claude", "Catorce a doce. Me falta una sola, fantasma", pose=S),
  ],
  11: [
   L("claude", "Catorce a doce. Reparto la última", accion="repartir", pose=CE),
@@ -148,7 +148,7 @@ MANOS = {
   T("claude", "Seis de copa", "6c"),
   T("gpt", "¡Doce de basto! Una y una, mandarina", "12b", pose=S),
   T("gpt", "Seis de basto… dale que tengo fe", "6b", pose=SU, pensamiento_antes="si tiene basura, se lo empato"),
-  T("claude", "Tres de oro. Chau, chatarra", "3o", lenta=1, pose=CE, puntos={"gpt": 1, "claude": 1}),
+  T("claude", "Tres de oro. Chau, salame", "3o", lenta=1, pose=CE, puntos={"gpt": 1, "claude": 1}),
   L("claude", "¡Quince! ¡Ganó Claude, la concha de tu hermana!", pose=SA),
  ],
 }
