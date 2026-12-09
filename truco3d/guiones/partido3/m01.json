@@ -16,6 +16,20 @@
  "estabilidad": 0.35,
  "cold_open": null,
  "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
  "base": "partido3_m01",
  "titulo": "Truco en el patio, mano 1",
  "titulo_mano": "MANO 1",

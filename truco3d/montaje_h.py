@@ -36,11 +36,27 @@ def fuente(p, s, peso=None):
     return f
 
 FC = {}
+MINIMAL = G.get("estilo", "") == "minimal"
 def fz(p, s, peso=None):
+    if MINIMAL and p in (F_ANTON, F_ARCH):      # una sola familia: Montserrat (800 títulos, 700 rótulos)
+        p, s, peso = F_MONT, int(s * (0.78 if p == F_ANTON else 0.92)), (800 if p == F_ANTON else 700)
     k = (p, s, peso)
     if k not in FC:
         FC[k] = fuente(p, s, peso)
     return FC[k]
+
+if MINIMAL:
+    # nada de contornos negros gruesos: sombra corrida y apenas un filo
+    _texto_orig = ImageDraw.ImageDraw.text
+    def _texto_min(self, xy, text, fill=None, font=None, *a, stroke_width=0, stroke_fill=None, **kw):
+        if stroke_width and isinstance(xy, tuple):
+            al = fill[3] if isinstance(fill, tuple) and len(fill) == 4 else 255
+            off = max(2, round(stroke_width * 0.4))
+            _texto_orig(self, (xy[0] + off * 0.5, xy[1] + off), text, fill=(0, 0, 0, int(al * 0.5)), font=font, **kw)
+            return _texto_orig(self, xy, text, fill=fill, font=font, stroke_width=1 if stroke_width >= 4 else 0,
+                               stroke_fill=(0, 0, 0, int(al * 0.35)), **kw)
+        return _texto_orig(self, xy, text, fill=fill, font=font, *a, **kw)
+    ImageDraw.ImageDraw.text = _texto_min
 
 # ------------------------------------------------------------------ voces
 tiempos = json.load(open(f"{VOCES}/tiempos.json")) if VOCES else {}
@@ -168,7 +184,7 @@ def zoom(im, z, cx=0.5, cy=0.5, dx=0, dy=0):
     cw, ch = W / z, H / z
     x0 = min(max(cx * W - cw / 2 + dx, 0), W - cw)
     y0 = min(max(cy * H - ch / 2 + dy, 0), H - ch)
-    return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+    return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BICUBIC if MINIMAL else Image.BILINEAR)
 
 
 # ------------------------------------------------------------------ gráficos (horizontal)
@@ -240,13 +256,103 @@ def anotador(lz, p, t):
             xx = x0 - 30 - d.textlength(tx, font=fx) if q == "claude" else x1 + 30
             d.text((xx, y0 + 40), tx, font=fx, fill=COL[q] + (int(255 * min(1, (k - 0.3) * 4)),), stroke_width=5, stroke_fill=(0, 0, 0))
 
+PAPEL = None
+def papel(w, h):
+    """Hojita de anotador: papel crema con renglones finos y un borde apenas más oscuro."""
+    rnd = random.Random(7)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=10, fill=(246, 240, 224, 245))
+    a = np.asarray(im).astype(np.int16)
+    ruido = np.random.default_rng(3).normal(0, 4, (h, w, 1)).astype(np.int16)
+    a[..., :3] = np.clip(a[..., :3] + ruido, 0, 255)
+    im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im)
+    for y in range(58, h - 8, 26):
+        d.line((12, y, w - 12, y), fill=(150, 175, 205, 70), width=1)
+    d.line((w // 2, 14, w // 2, h - 14), fill=(60, 60, 70, 150), width=2)
+    d.line((14, 50, w - 14, 50), fill=(60, 60, 70, 150), width=2)
+    return im
+
+def _fosforo(d, a, b, k, rnd, tinta):
+    """Un fósforo dibujado: palito de madera con la cabeza roja; k (0-1) = cuánto ya se dibujó."""
+    (x0, y0), (x1, y1) = a, b
+    x1, y1 = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
+    j = rnd.uniform(-1.2, 1.2)
+    d.line((x0, y0 + j, x1, y1 - j), fill=(120, 88, 48, 255), width=8)
+    d.line((x0, y0 + j, x1, y1 - j), fill=(214, 178, 120, 255), width=5)
+    if k >= 1:
+        d.ellipse((x1 - 6, y1 - j - 6, x1 + 6, y1 - j + 6), fill=(178, 44, 32, 255))
+
+def fosforos(d, x, y, n, nuevo_k=1.0, nuevos=0, s=40, g=14):
+    """Cuadraditos de 5 (4 lados + la diagonal), de a dos por fila, como en la mesa. Los últimos `nuevos`
+    palitos se van dibujando con nuevo_k."""
+    rnd = random.Random(int(x) * 7 + 3)
+    for i in range(n):
+        k_, j = divmod(i, 5)
+        bx = x + (k_ % 2) * (s + g)
+        by = y + (k_ // 2) * (s + g)
+        lados = [((bx, by), (bx + s, by)), ((bx + s, by), (bx + s, by + s)), ((bx + s, by + s), (bx, by + s)),
+                 ((bx, by + s), (bx, by)), ((bx, by), (bx + s, by + s))]
+        kk = nuevo_k if i >= n - nuevos else 1.0
+        if kk > 0:
+            _fosforo(d, *lados[j], kk, rnd, None)
+
+def anotador_papel(lz, p, t):
+    global PAPEL
+    pts, nuevos = dict(p["puntos"]), p.get("puntos_nuevos")
+    x0, y0, w, h = 800, 18, 320, 196
+    if PAPEL is None:
+        PAPEL = papel(w, h)
+    sombra = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle((15, 19, w + 15, h + 19), radius=12, fill=(0, 0, 0, 90))
+    lz.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(7)), (x0 - 15, y0 - 15))
+    lz.alpha_composite(PAPEL, (x0, y0))
+    d = ImageDraw.Draw(lz)
+    tinta = (40, 42, 52)
+    f = fz(F_MONT, 22, 700)
+    for q, cx in (("claude", x0 + w * 0.25), ("gpt", x0 + w * 0.75)):
+        nom = "CLAUDE" if q == "claude" else "CHATGPT"
+        _texto_c_simple(d, cx, y0 + 15, nom, f, COL[q])
+    k_dib, add = 1.0, {}
+    if nuevos and t > p["t1"] - 1.3:
+        k_dib = min((t - (p["t1"] - 1.3)) / 0.7, 1)
+        add = {q: nuevos[q] - p["puntos"][q] for q in pts if nuevos[q] != p["puntos"][q]}
+        for q in add:
+            pts[q] = nuevos[q]
+    for q, cx in (("claude", x0 + w * 0.25), ("gpt", x0 + w * 0.75)):
+        n = pts[q]
+        fosforos(d, cx - 54, y0 + 64, n, k_dib, add.get(q, 0))
+        tx = str(n)
+        fn = fz(F_MONT, 20, 600)
+        d.text((cx + 66 - d.textlength(tx, font=fn), y0 + h - 30), tx, font=fn, fill=tinta + (170,))
+    fa = fz(F_MONT, 18, 600)
+    _texto_c_simple(d, x0 + w / 2, y0 + h + 8, f"A {G.get('a_cuantos', 15)}", fa, (255, 255, 255, 200))
+    for q, v in add.items():
+        al = int(255 * min(1, k_dib * 3) * (1 if k_dib < 1 else max(0, 1 - (t - (p["t1"] - 0.6)) / 0.6)))
+        tx = f"+{v}"
+        fx = fz(F_MONT, 54, 800)
+        xx = x0 - 24 - d.textlength(tx, font=fx) if q == "claude" else x0 + w + 24
+        _texto_orig_o_normal(d, (xx, y0 + 56), tx, fx, COL[q] + (max(0, al),))
+
+def _texto_c_simple(d, x, y, txt, f, fill):
+    tw = d.textlength(txt, font=f)
+    _texto_orig_o_normal(d, (x - tw / 2, y), txt, f, fill)
+
+def _texto_orig_o_normal(d, xy, txt, f, fill):
+    (_texto_orig if MINIMAL else ImageDraw.ImageDraw.text)(d, xy, txt, fill=fill, font=f)
+
 def paneles(lz, vistas, quien_habla=None):
     """A cada costado: el nombre y las 3 cartas de cada uno (las tiradas, apagadas). El espectador ve todo."""
     d = ImageDraw.Draw(lz)
     for q, x0 in (("claude", 34), ("gpt", 1920 - 34 - 3 * 84 - 12)):
         x1 = x0 + 3 * 84 + 12
         borde = COL[q] + (255,) if q == quien_habla else (255, 255, 255, 60)
-        caja(lz, (x0, 22, x1, 196), (10, 10, 12, 175), r=18, outline=borde, w=4 if q == quien_habla else 2)
+        if MINIMAL:
+            caja(lz, (x0, 22, x1, 196), (10, 10, 12, 110), r=16, outline=borde if q == quien_habla else (255, 255, 255, 35),
+                 w=3 if q == quien_habla else 1)
+        else:
+            caja(lz, (x0, 22, x1, 196), (10, 10, 12, 175), r=18, outline=borde, w=4 if q == quien_habla else 2)
         nom = "CLAUDE" if q == "claude" else "CHATGPT"
         d.text((x0 + 16, 30), nom, font=fz(F_ARCH, 26), fill=COL[q], stroke_width=2, stroke_fill=(0, 0, 0))
         if G.get("mano") == q:
@@ -492,7 +598,7 @@ def cuadro(n):
     lz.alpha_composite(capa, (0, H - 330))
     d = ImageDraw.Draw(lz)
     if tipo in ("linea", "pensamiento", "reparto"):
-        anotador(lz, p, tt)
+        (anotador_papel if MINIMAL else anotador)(lz, p, tt)
         vis_p = jug_vis(p.get("est_post", est) if ("tira" in p and tt >= p.get("t_tiro", 1e9)) else est)
         paneles(lz, vis_p, p.get("quien"))
     if tipo == "linea":
@@ -532,7 +638,7 @@ def cuadro(n):
             tw = d.textlength(txt, font=f)
             caja(lz, (960 - tw / 2 - 30, 580, 960 + tw / 2 + 30, 668), AMARILLO + (255,), r=40)
             d.text((960 - tw / 2, 594), txt, font=f, fill=(15, 15, 15))
-        for j, txt in enumerate(["Diálogos escritos para el video · cartas al azar",
+        for j, txt in enumerate([G.get("creditos", "Diálogos escritos para el video · cartas al azar"),
                                  "Cartas: Basquetteur / Wikimedia Commons (CC BY-SA 3.0)"]):
             f = fz(F_MONT, 26, 600)
             tw = d.textlength(txt, font=f)
@@ -704,7 +810,7 @@ CRF = os.environ.get("CRF", "16")
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                        "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", PRESET, "-crf", CRF, "-pix_fmt", "yuv420p",
                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", SALIDA], stdin=subprocess.PIPE)
-for n in range(int(TOTAL * FPS)):
+for n in range(int(TOTAL * FPS) if not os.environ.get("SOLO_CONTROL") else 0):
     ff.stdin.write(cuadro(n).tobytes())
 ff.stdin.close(); ff.wait()
 os.makedirs(f"{B}/control", exist_ok=True)

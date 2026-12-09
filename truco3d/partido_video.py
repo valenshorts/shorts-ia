@@ -14,7 +14,7 @@ import glob, json, os, shutil, subprocess, sys, time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART, PASO = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "todo")
 GUIONES = sorted(glob.glob(f"{REPO}/truco3d/guiones/{PART}/m*.json"))
-TRB = "/home/claude/truco3d_trabajo"
+TRB = os.environ.get("TRUCO_TRABAJO", "/home/claude/truco3d_trabajo")
 CU = f"{TRB}/{PART}_cu"
 os.makedirs(CU, exist_ok=True)
 
@@ -61,6 +61,11 @@ def voces():
     else:
         sys.exit("el workflow de voces no terminó en 25 min")
     sh("git", "-C", REPO, "pull", "-q", "--rebase", "--autostash")
+    repartir()
+
+def repartir():
+    """Reparte las voces ya generadas (demo/truco/<partido>/voces) en la carpeta de trabajo de cada mano."""
+    carpeta = f"demo/truco/{PART}"
     t = json.load(open(f"{REPO}/{carpeta}/voces/tiempos.json"))
     for gi, g in enumerate(GUIONES, 1):
         base = json.load(open(g))["base"]
@@ -95,6 +100,8 @@ def montaje():
 
 if PASO in ("voces", "todo"):
     voces()
+if PASO == "repartir":
+    repartir()
 if PASO in ("render", "todo"):
     render()
 if PASO in ("montaje", "todo"):

@@ -149,7 +149,9 @@ def prob(cl, gp):
 
 def base_guion(n):
     return {"formato": "h", "set": "patio", "a_cuantos": 15, "censura": CENSURA, "voz_gpt": "argentina",
-            "voz_narrador": "argentina_relator", "estabilidad": 0.35, "cold_open": None, "ganador": "gpt"}
+            "voz_narrador": "argentina_relator", "estabilidad": 0.35, "cold_open": None, "ganador": "gpt",
+            "estilo": "minimal", "render": {"alta": [1920, 1080, 32], "baja": [1920, 1080, 12]},
+            "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después"}
 
 def main():
     sim = {m["n"]: m for m in P["manos"]}

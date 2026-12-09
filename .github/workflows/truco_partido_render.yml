@@ -1,0 +1,176 @@
+name: Truco partido en 1080 (render repartido)
+# Render 3D NATIVO 1920x1080 de un partido "truco en el patio" (truco3d/guiones/<partido>/mNN.json), repartido en
+# varios jobs para no pasar las 6 h de GitHub: cada mano se parte en <partes> jobs de render, después un job por mano
+# hace el montaje (con las voces de demo/truco/<partido>/voces) y al final se junta el largo.
+# Resultado (commit en main): demo/truco/<partido>/video/<partido>.mp4.partNN (partes de 90 MB) + hojas de control.
+on:
+  workflow_dispatch:
+    inputs:
+      partido:
+        description: "Carpeta de guiones (truco3d/guiones/<partido>)"
+        required: true
+        default: "partido3"
+      partes:
+        description: "En cuántos jobs se reparte el render de cada mano"
+        required: true
+        default: "3"
+      res:
+        description: "Solo para probar el circuito: resolución baja, ej. 480,270,4 (vacío = la del guion, 1080)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      manos: ${{ steps.p.outputs.manos }}
+      render: ${{ steps.p.outputs.render }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d/guiones
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, json, os
+          part, n = "${{ github.event.inputs.partido }}", int("${{ github.event.inputs.partes }}")
+          manos = [os.path.basename(g)[:-5] for g in sorted(glob.glob(f"truco3d/guiones/{part}/m*.json"))]
+          print("manos=" + json.dumps(manos))
+          print("render=" + json.dumps([{"mano": m, "k": k} for m in manos for k in range(n)]))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.render) }}
+    env:
+      TRUCO_TRABAJO: ${{ github.workspace }}/_trabajo
+      SHARD: ${{ matrix.k }}/${{ github.event.inputs.partes }}
+      TRUCO_RES: ${{ github.event.inputs.res }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar Blender (bpy) y la fuente de los discos
+        run: |
+          pip install -q bpy numpy pillow
+          F=/usr/share/fonts/truetype/google-fonts/ofl/archivoblack
+          sudo mkdir -p $F
+          sudo curl -fsSL --retry 3 -o $F/ArchivoBlack-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+      - name: Render (parte ${{ matrix.k }} de ${{ matrix.mano }})
+        run: |
+          G=truco3d/guiones/${{ github.event.inputs.partido }}/${{ matrix.mano }}.json
+          python3 truco3d/hacer.py "$G" render
+          BASE=$(python3 -c "import json;print(json.load(open('$G'))['base'])")
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+          ls "$TRUCO_TRABAJO/$BASE/renders" | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.mano }}-${{ matrix.k }}
+          path: ${{ env.TRUCO_TRABAJO }}/${{ env.BASE }}/renders/
+          retention-days: 3
+          compression-level: 1
+
+  montaje:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mano: ${{ fromJson(needs.plan.outputs.manos) }}
+    env:
+      TRUCO_TRABAJO: ${{ github.workspace }}/_trabajo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/${{ github.event.inputs.partido }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Herramientas y fuentes
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy pillow
+          F=/usr/share/fonts/truetype/google-fonts/ofl
+          sudo mkdir -p $F/anton $F/archivoblack $F/montserrat
+          U=https://raw.githubusercontent.com/google/fonts/main/ofl
+          sudo curl -fsSL --retry 3 -o $F/anton/Anton-Regular.ttf $U/anton/Anton-Regular.ttf
+          sudo curl -fsSL --retry 3 -o $F/archivoblack/ArchivoBlack-Regular.ttf $U/archivoblack/ArchivoBlack-Regular.ttf
+          sudo curl -fsSL --retry 3 -o "$F/montserrat/Montserrat[wght].ttf" "$U/montserrat/Montserrat%5Bwght%5D.ttf"
+      - name: Voces de la mano
+        run: python3 truco3d/partido_video.py ${{ github.event.inputs.partido }} repartir
+      - name: Juntar los renders
+        run: |
+          G=truco3d/guiones/${{ github.event.inputs.partido }}/${{ matrix.mano }}.json
+          BASE=$(python3 -c "import json;print(json.load(open('$G'))['base'])")
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-${{ matrix.mano }}-*
+          path: ${{ env.TRUCO_TRABAJO }}/${{ env.BASE }}/renders
+          merge-multiple: true
+      - name: Montaje final (CRF 16 slow)
+        run: |
+          G=truco3d/guiones/${{ github.event.inputs.partido }}/${{ matrix.mano }}.json
+          python3 truco3d/trabajos.py "$G" "$TRUCO_TRABAJO/$BASE/renders" "$TRUCO_TRABAJO/$BASE"
+          python3 - "$TRUCO_TRABAJO/$BASE" <<'PY'
+          import json, os, sys
+          tr = sys.argv[1]
+          falta = [x["out"] for n in ("trab_alta.json", "trab_baja.json") for x in json.load(open(f"{tr}/{n}")) if not os.path.exists(x["out"])]
+          print("faltan", len(falta), falta[:5])
+          sys.exit(1 if falta else 0)
+          PY
+          python3 truco3d/hacer.py "$G" final
+          mkdir -p _salida && cp "$TRUCO_TRABAJO/$BASE/$BASE.mp4" _salida/ && cp "$TRUCO_TRABAJO/$BASE/control/hoja.jpg" "_salida/${BASE}_hoja.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v-${{ matrix.mano }}
+          path: _salida/
+          retention-days: 7
+          compression-level: 0
+
+  juntar:
+    needs: montaje
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: demo/truco/${{ github.event.inputs.partido }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v-*
+          path: _v
+          merge-multiple: true
+      - name: Largo + partes para el repo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          P=${{ github.event.inputs.partido }}
+          ls -la _v
+          for f in $(ls _v/*.mp4 | sort); do echo "file '$PWD/$f'"; done > _lista.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i _lista.txt -c copy -movflags +faststart "_v/${P}_completo.mp4"
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 "_v/${P}_completo.mp4"
+          D=demo/truco/$P/video
+          mkdir -p $D
+          rm -f $D/*
+          split -b 90M -d "_v/${P}_completo.mp4" "$D/${P}_completo.mp4.part"
+          cp _v/*_hoja.jpg $D/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -qm "Truco: $P en 1080 nativo (partes)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done

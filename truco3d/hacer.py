@@ -16,7 +16,7 @@ GUION = os.path.abspath(sys.argv[1])
 PASO = sys.argv[2] if len(sys.argv) > 2 else "todo"
 G = json.load(open(GUION))
 BASE = G["base"]
-TR = f"/home/claude/truco3d_trabajo/{BASE}"
+TR = f"{os.environ.get('TRUCO_TRABAJO', '/home/claude/truco3d_trabajo')}/{BASE}"
 REND, VOC = f"{TR}/renders", f"{TR}/voces"
 os.makedirs(REND, exist_ok=True)
 
@@ -66,8 +66,16 @@ def render():
     env = dict(os.environ, GUION=GUION)
     resol = (("trab_alta.json", ("960", "540", "14")), ("trab_baja.json", ("768", "432", "7"))) if G.get("formato") == "h" else \
             (("trab_alta.json", ("540", "960", "14")), ("trab_baja.json", ("432", "768", "7")))
+    if G.get("render"):        # p. ej. {"alta": [1920, 1080, 32], "baja": [1920, 1080, 12]}: render nativo 1080
+        resol = (("trab_alta.json", tuple(map(str, G["render"]["alta"]))), ("trab_baja.json", tuple(map(str, G["render"]["baja"]))))
+    if os.environ.get("TRUCO_RES"):   # prueba rápida: "480,270,4"
+        r = tuple(os.environ["TRUCO_RES"].split(","))
+        resol = (("trab_alta.json", r), ("trab_baja.json", r))
     for nombre, res in resol:
         tr = [x for x in json.load(open(f"{TR}/{nombre}")) if not os.path.exists(x["out"])]
+        if os.environ.get("SHARD"):       # "k/n": este job renderiza solo uno de cada n cuadros (render repartido)
+            k, n = map(int, os.environ["SHARD"].split("/"))
+            tr = tr[k::n]
         if not tr:
             continue
         json.dump(tr, open(f"{TR}/_pend.json", "w"))
