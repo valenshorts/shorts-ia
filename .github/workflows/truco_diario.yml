@@ -8,7 +8,13 @@ on:
     - cron: "15 21 * * *"   # 18:15 AR
     - cron: "15 17 * * *"   # 14:15 AR: solo Instagram (el Short de las 13:00 ya salió en YouTube)
     - cron: "15 0 * * *"    # 21:15 AR: solo Instagram (el de las 20:30)
-  workflow_dispatch: {}
+    - cron: "15 1 * * *"    # 22:15 AR: solo Instagram
+  workflow_dispatch:
+    inputs:
+      cuantos:
+        description: "Cuántos videos subir a YouTube en esta corrida (cada uno gasta ~1.600 del cupo de 10.000)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -31,10 +37,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Subir
-        if: github.event.schedule != '15 17 * * *' && github.event.schedule != '15 0 * * *'
+        if: github.event.schedule != '15 17 * * *' && github.event.schedule != '15 0 * * *' && github.event.schedule != '15 1 * * *'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          POR_CORRIDA: ${{ github.event.inputs.cuantos }}
         run: |
           pip install -q google-api-python-client google-auth
           python truco3d/canal/subir.py

@@ -86,7 +86,11 @@ def main():
     if not tok:
         print('::warning::Instagram de truco sin conectar: falta el secreto IG_TOKEN_TRUCO (ver truco3d/CANAL.md)'); return
     uid = http(f"{API}/me?fields=user_id,username&access_token={tok}")
-    x = pend[0]
+    for x in pend[:int(os.environ.get("IG_POR_CORRIDA") or 2)]:
+        subir(x, uid, tok, done, ahora)
+
+
+def subir(x, uid, tok, done, ahora):
     texto = x.get("instagram") or f"{x['titulo']}\n\n{x.get('descripcion', '')}"
     cap = f"{texto}\n\n{CFG['credito_cartas']}"[:2150]
     video = ROOT / x["archivo"]

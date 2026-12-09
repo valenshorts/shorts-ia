@@ -9,7 +9,7 @@ Sube UNO por corrida como programado (privado + publishAt) en el próximo horari
 lista y anota en subidos.json. Token: truco3d/canal/yt_token_truco.enc (lo crea el workflow "Conectar canal de truco").
 Sin token, avisa y no hace nada (el canal de Boludatos no se toca nunca desde acá).
 """
-import datetime as dt, json, os, subprocess, sys
+import datetime as dt, json, os, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,12 +42,35 @@ def proximo_horario(subidos):
     return None
 
 
+REF = re.compile(r'\{link:([^}]+)\}')
+
+
+def archivo(x):
+    """El mp4 del video; si pesa más de 100 MB va partido en <archivo>.partNN (se pega acá)."""
+    f = ROOT / x['archivo']
+    if f.exists():
+        return f
+    partes = sorted(f.parent.glob(f.name + '.part*'))
+    if not partes:
+        return None
+    out = Path('/tmp') / f.name
+    if not out.exists():
+        with open(out, 'wb') as o:
+            for pt in partes:
+                o.write(pt.read_bytes())
+    return out
+
+
+def links(txt, subidos):
+    return REF.sub(lambda m: f"https://youtu.be/{subidos[m.group(1)]['youtube_id']}", txt)
+
+
 def main():
     cola = json.loads((C / 'cola.json').read_text(encoding='utf-8'))
     sp = C / 'subidos.json'
     subidos = json.loads(sp.read_text(encoding='utf-8'))
     hoy = dt.datetime.now(AR).date().isoformat()
-    pend = [x for x in cola if x['id'] not in subidos and x.get('desde', '') <= hoy and (ROOT / x['archivo']).exists()]
+    pend = [x for x in cola if x['id'] not in subidos and x.get('desde', '') <= hoy and archivo(x)]
     if not pend:
         print('Canal de truco: nada para subir'); return
     rt = token()
@@ -59,17 +82,20 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
-    for x in pend[:CFG.get('por_corrida', 1)]:
-        pa = proximo_horario(subidos)
+    for x in pend[:int(os.environ.get('POR_CORRIDA') or CFG.get('por_corrida', 1))]:
+        if not all(r in subidos for r in REF.findall(x.get('descripcion', '') + x.get('comentario', ''))):
+            print(f"Canal de truco: {x['id']} espera a que se suba el video al que enlaza"); continue
+        pa = x.get('publish_at') if x.get('publish_at', '') > dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') else None
+        pa = pa or proximo_horario(subidos)
         if not pa:
             print('Canal de truco: no hay horario libre en los próximos días'); break
         titulo = x['titulo'] if x.get('largo') else f"{x['titulo']} #shorts"
-        desc = f"{x.get('descripcion', '')}\n\n{CFG['credito_cartas']}"
+        desc = links(f"{x.get('descripcion', '')}\n\n{CFG['credito_cartas']}", subidos)
         body = {'snippet': {'title': titulo[:100], 'description': desc[:4900], 'categoryId': '20',
                             'tags': (CFG['tags_base'] + x.get('tags', []))[:30], 'defaultLanguage': 'es'},
                 'status': {'privacyStatus': 'private', 'publishAt': pa, 'selfDeclaredMadeForKids': False}}
         req = yt.videos().insert(part='snippet,status', body=body,
-                                 media_body=MediaFileUpload(str(ROOT / x['archivo']), chunksize=8 * 1024 * 1024, resumable=True))
+                                 media_body=MediaFileUpload(str(archivo(x)), chunksize=8 * 1024 * 1024, resumable=True))
         res = None
         while res is None:
             _, res = req.next_chunk()
@@ -87,6 +113,13 @@ def main():
                     'kind': 'youtube#video', 'videoId': vid}}}).execute()
             except Exception as e:
                 print(f'  sin lista ({str(e)[:120]})')
+        com = x.get('comentario') or CFG.get('comentario')
+        if com:
+            try:
+                yt.commentThreads().insert(part='snippet', body={'snippet': {'videoId': vid, 'topLevelComment': {
+                    'snippet': {'textOriginal': links(com, subidos)}}}}).execute()
+            except Exception as e:
+                print(f'  sin comentario ({str(e)[:120]})')
         subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo']}
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
