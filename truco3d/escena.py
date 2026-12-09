@@ -559,7 +559,12 @@ for tr in TRAB:
         enojo = tr.get("ceja", {}).get(k, 0)
         for o in c["cejas"]:
             o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * enojo)
-    poner_cam(tr["cam"])
+    if isinstance(tr["cam"], list):  # cámara a medida: [loc, mira, lens, dof(0|1)]
+        CAMS["_libre"] = tuple(tr["cam"][:3])
+        poner_cam("_libre")
+        cd.dof.use_dof = bool(tr["cam"][3]) if len(tr["cam"]) > 3 else False
+    else:
+        poner_cam(tr["cam"])
     r.filepath = tr["out"]
     bpy.ops.render.render(write_still=True)
 print("OK", len(TRAB))
