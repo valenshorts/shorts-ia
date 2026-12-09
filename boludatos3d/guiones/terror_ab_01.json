@@ -1,0 +1,50 @@
+{
+ "voz": "claude",
+ "musica": "terror",
+ "titulo": "ELEGÍ VOS · PARTE 1",
+ "lineas": [
+  {
+   "texto": "Son las tres de la mañana y el celular se te prende solo.",
+   "plano": "celu"
+  },
+  {
+   "texto": "Un mensaje de tu propio número: no mires la puerta.",
+   "plano": "celu_msg"
+  },
+  {
+   "texto": "Obvio que mirás la puerta, pelotudo.",
+   "plano": "puerta"
+  },
+  {
+   "texto": "Está entreabierta… y vos la cerraste antes de dormir.",
+   "plano": "puerta2"
+  },
+  {
+   "texto": "En el pasillo hay algo alto, flaco y quieto. Te está mirando.",
+   "plano": "figura"
+  },
+  {
+   "texto": "El celular vibra otra vez: si te movés, te ve.",
+   "plano": "figura_cerca"
+  },
+  {
+   "texto": "A: saltás por la ventana. B: te tapás con la frazada y rezás.",
+   "plano": "opciones"
+  },
+  {
+   "texto": "Comentá A o B. Lo que gane, pasa en la parte dos.",
+   "plano": "opciones"
+  }
+ ],
+ "final": {
+  "pregunta": "¿A o B? Comentá",
+  "opciones": [
+   "A · LA VENTANA",
+   "B · LA FRAZADA"
+  ]
+ },
+ "censura": {
+  "pelotudo": "pel*tudo"
+ },
+ "base": "terror_ab_01"
+}

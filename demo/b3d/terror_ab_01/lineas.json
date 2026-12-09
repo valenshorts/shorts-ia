@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "claude",
+  "texto": "Son las tres de la mañana y el celular se te prende solo."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Un mensaje de tu propio número: no mires la puerta."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Obvio que mirás la puerta, pelotudo."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Está entreabierta… y vos la cerraste antes de dormir."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "En el pasillo hay algo alto, flaco y quieto. Te está mirando."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "El celular vibra otra vez: si te movés, te ve."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "A: saltás por la ventana. B: te tapás con la frazada y rezás."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Comentá A o B. Lo que gane, pasa en la parte dos."
+ }
+]

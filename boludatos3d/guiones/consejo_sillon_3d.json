@@ -1,0 +1,42 @@
+{
+ "voz": "gpt",
+ "musica": "comedia",
+ "titulo": "CONSEJO PROFESIONAL",
+ "lineas": [
+  {
+   "texto": "Si tu sillón te está pidiendo un aumento de sueldo…",
+   "plano": "sillon"
+  },
+  {
+   "texto": "la mayoría de la gente le compra un almohadón nuevo.",
+   "plano": "almohadon"
+  },
+  {
+   "texto": "Esto es un error, pelotudo.",
+   "plano": "sillon_cerca"
+  },
+  {
+   "texto": "Primero: escondé el control remoto adentro de una sandía.",
+   "plano": "sandia"
+  },
+  {
+   "texto": "Segundo: ponele un sombrero a la luna, sin que se dé cuenta.",
+   "plano": "luna"
+  },
+  {
+   "texto": "Tercero: subite a la heladera y pedile perdón al sillón, cantando en latín.",
+   "plano": "heladera"
+  },
+  {
+   "texto": "Listo. Ahora el sillón te paga el sueldo a vos… en sandías.",
+   "plano": "final"
+  }
+ ],
+ "final": {
+  "pregunta": "¿Qué otro problema tenés? Comentá"
+ },
+ "censura": {
+  "pelotudo": "pel*tudo"
+ },
+ "base": "consejo_sillon_3d"
+}
