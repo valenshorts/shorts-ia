@@ -578,10 +578,11 @@ def depto(pieza_ang=0.0, mano_en_puerta=False, flicker=1.0):
     piv.location = (1.08, 2.05, 0); piv.rotation_euler = (0, 0, math.radians(pieza_ang))
     hoja = caja((0.0, 0.45, 1.03), (0.05, 0.9, 2.06), madera); hoja.parent = piv
     caja((2.2, 2.5, 1.3), (2.2, 2.6, 2.6), mat("negro_p", (0.0, 0.0, 0.0), rug=1.0))
-    if mano_en_puerta:
-        piel = mat("piel_m", (0.82, 0.74, 0.68), rug=0.5, sss=0.2)
+    if mano_en_puerta:                                      # dedos largos agarrando el marco, del lado de adentro
+        piel = mat("piel_m", (0.85, 0.80, 0.76), rug=0.5, emis=0.15)
         for j in range(4):
-            cil((1.12, 2.08 + 0.02 * j, 1.25 - 0.035 * j), 0.011, 0.11, piel, rot=(0, math.radians(90), 0))
+            cil((1.07, 2.93, 1.32 - 0.045 * j), 0.014, 0.16, piel, rot=(0, math.radians(90), 0))
+        luz("POINT", (0.6, 2.7, 1.4), 6, (0.6, 0.7, 1.0))
     # pasillo del edificio, afuera (y>6): tubo fluorescente frío
     baldosa = ruido_mat("bald", (0.16, 0.17, 0.15), (0.26, 0.27, 0.24), 40, rug=0.4, bump=0.3)
     sucia = ruido_mat("pared_e", (0.20, 0.23, 0.19), (0.32, 0.34, 0.28), 7, rug=0.95, bump=0.3)
@@ -604,7 +605,7 @@ def escena_vieja(plano, k, n):
         luz("AREA", (-3.5, -1.0, 1.8), 40, (0.35, 0.45, 0.85), 1.2, (0, 1, 1))
         camara((-0.95 + 0.12 * f, 1.15 + 0.2 * f, 1.30 - 0.12 * f), (-0.6, 1.8, 0.72), 40, dof=0.8 - 0.1 * f, fstop=1.4)
         return
-    pieza = {"pieza_abre": 6 + 32 * f}.get(plano, 0.0)
+    pieza = {"pieza_abre": -(8 + 47 * f)}.get(plano, 0.0)      # se abre hacia adentro de la pieza
     depto(pieza_ang=pieza, mano_en_puerta=(plano == "pieza_abre" and k >= 2), flicker=flick)
     luz("AREA", (-0.9, 1.0, 2.3), 18, (0.35, 0.45, 0.85), 1.5, (0, 1, 0))     # luna tenue
     niebla(0.02)
@@ -612,8 +613,8 @@ def escena_vieja(plano, k, n):
         camara((-0.55, 0.3 + 0.25 * f, 1.45), (1.0, 2.5, 1.05), 30)
     elif plano == "puerta_entrada":
         vieja((0.0, 6.55, 0.0), sonrisa=False)               # está ahí: se le ven los pies por la luz de abajo
-        luz("POINT", (0.0, 6.9, 0.25), 25 * flick, (0.75, 0.95, 0.8))
-        camara((0.15, 2.4 + 1.2 * f, 0.55 - 0.1 * f), (0.0, 6.0, 0.25), 30)
+        luz("POINT", (0.0, 6.35, 0.08), 140 * flick, (0.75, 0.95, 0.8))
+        camara((0.1, 3.4 + 1.0 * f, 0.38 - 0.08 * f), (0.0, 6.0, 0.2), 30)
     elif plano in ("mirilla", "mirilla_cerca", "susto"):
         # vista desde la mirilla: ojo de pez
         caja((0.0, 6.0, 1.08), (0.9, 0.06, 2.12), mat("tapa", (0, 0, 0)))  # (la puerta no se ve desde adentro de la mirilla)

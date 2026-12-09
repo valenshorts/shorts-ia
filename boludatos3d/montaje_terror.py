@@ -107,11 +107,13 @@ del _yy, _xx
 rng = np.random.default_rng(3)
 GRANO = [(rng.normal(0, 1, (H // 4, W // 4)) * 5).astype(np.float32) for _ in range(6)]
 
-def grado(im, tt, aberr=0.0, glitch=0.0, flash=0.0):
+def grado(im, tt, aberr=0.0, glitch=0.0, flash=0.0, interior=False):
     a = np.asarray(im).astype(np.float32)
+    if interior:                                                  # escenas oscuras: levantar sombras sin lavar
+        a = 255 * (a / 255) ** (interior if isinstance(interior, float) else 0.72)
     a = a * np.array([0.92, 0.98, 1.08])                     # frío, azulado
     parp = 1.0 - (0.4 if (int(tt * 30) % 53 in (0, 1)) else 0.0)
-    a = a * (1 - 0.85 * VIN) * parp
+    a = a * (1 - (0.6 if interior else 0.85) * VIN) * parp
     a += np.repeat(np.repeat(GRANO[int(tt * 24) % 6], 4, 0), 4, 1)[..., None]
     a = (a - 120) * 1.12 + 120
     if aberr:
@@ -239,7 +241,7 @@ def opciones(lz, k):
     ops, planos = G["final"]["opciones"], G["final"]["opciones_planos"]
     e = min(1, k / 0.25)
     for j, (o, pl) in enumerate(zip(ops, planos)):
-        im = grado(cuadro_plano(pl, 0.5 + 0.5 * math.sin(k)), k + j)
+        im = grado(cuadro_plano(pl, 0.5 + 0.5 * math.sin(k)), k + j, interior=0.5 if pl == "puerta_entrada" else True)
         mitad = im.crop((0, int(H * 0.25), W, int(H * 0.75))).resize((W, H // 2))
         mitad = mitad.convert("RGBA")
         y = 0 if j == 0 else H // 2
@@ -295,7 +297,8 @@ def cuadro(n):
         flash = 0.0
     base = cuadro_plano(p["plano"], u)
     im = encuadre(base, z, dx, dy, rot)
-    im = grado(im, tt, aberr, glitch, flash)
+    interior = 0.5 if p["plano"] == "puerta_entrada" else (not p["plano"].startswith(("mirilla", "susto")))
+    im = grado(im, tt, aberr, glitch, flash, interior=interior)
     lz = im.convert("RGBA")
     g = Image.linear_gradient("L").resize((W, 760)).point(lambda v: int(v * 0.6))
     c = Image.new("RGBA", (W, 760), (0, 0, 0, 255)); c.putalpha(g); lz.alpha_composite(c, (0, H - 760))
