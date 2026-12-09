@@ -69,7 +69,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Decí vos",
+   "texto": "Dos… tengo dos",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -77,17 +77,9 @@
   },
   {
    "quien": "claude",
-   "texto": "Veintisiete",
+   "texto": "Veintisiete, papá. ¿Con dos me cantás envido?",
    "pose": {
     "sonrisa": 1
-   }
-  },
-  {
-   "quien": "gpt",
-   "texto": "Son buenas",
-   "pose": {
-    "sudor": 1,
-    "mirada": 1
    },
    "puntos": {
     "claude": 2
@@ -151,7 +143,7 @@
    54
   ],
   [
-   11,
+   10,
    70
   ]
  ],

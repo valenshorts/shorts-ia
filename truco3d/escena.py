@@ -180,26 +180,26 @@ if PATIO:
         caja((-3.8 + i * 0.7, 3.6, 2.0), (0.42, 0.02, 0.62), mat(f"ropa{i}", c, 0.9))
     # mesa de plástico roja (la de cervecería) con cerveza, vasos y sifón
     M_ROJO = mat("plastico_rojo", (0.72, 0.03, 0.02), 0.35)
-    caja((0, 0, 0.745), (1.75, 1.15, 0.05), M_ROJO)
-    caja((0, -0.565, 0.71), (1.75, 0.03, 0.06), M_ROJO)
-    caja((0, 0.565, 0.71), (1.75, 0.03, 0.06), M_ROJO)
-    for dx in (-0.8, 0.8):
-        for dy in (-0.5, 0.5):
+    caja((0, 0, 0.745), (1.9, 1.32, 0.05), M_ROJO)
+    caja((0, -0.65, 0.71), (1.9, 0.03, 0.06), M_ROJO)
+    caja((0, 0.65, 0.71), (1.9, 0.03, 0.06), M_ROJO)
+    for dx in (-0.88, 0.88):
+        for dy in (-0.58, 0.58):
             caja((dx, dy, 0.36), (0.06, 0.06, 0.72), M_ROJO)
     M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
     M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.1))
     M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
     M_VASO = mat("vaso", (0.9, 0.9, 0.9), 0.05, trans=0.9)
-    cil((0.6, 0.48, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
-    cil((0.6, 0.48, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
-    for x in (-0.42, 0.42):
-        cil((x, 0.42, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
-        cil((x, 0.42, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
+    cil((0.13, 0.54, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
+    cil((0.13, 0.54, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
+    for x, y in ((-0.8, 0.5), (0.8, -0.5)):
+        cil((x, y, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
+        cil((x, y, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
     M_SIFON = mat("sifon", (0.1, 0.3, 0.75), 0.08, trans=0.7)
     M_CROMO = mat("cromo", (0.8, 0.8, 0.82), 0.15, metal=1.0)
-    cil((-0.6, 0.46, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
-    cil((-0.6, 0.46, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
-    caja((-0.55, 0.46, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
+    cil((-0.13, 0.54, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
+    cil((-0.13, 0.54, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
+    caja((-0.08, 0.54, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
 else:
     # ---------------------------------------------------------------- sala
     M_PISO = mat_madera("piso", (0.05, 0.025, 0.012), (0.11, 0.06, 0.03), 2.0, anillos=False)
@@ -271,7 +271,27 @@ for k, j in JUG.items():
     yaw = math.radians(90 * s - 38 * s)
     grupo = bpy.data.objects.new("jug_" + k, None)
     col.objects.link(grupo)
-    grupo.location = (x, 0.05, 1.18)
+    grupo.location = (x, 0.05, 1.34)
+    # cuerpo: torso redondeado, cuello, brazos y manos (guantes) apoyadas en la mesa al lado de sus cartas
+    M_CUERPO = mat("cuerpo_" + k, tuple(c * 0.55 for c in j["color"]), 0.5)
+    M_GUANTE = mat("guante_" + k, (0.95, 0.95, 0.93), 0.4)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.2, depth=0.34, location=(x, 0.05, 0.72))
+    o = bpy.context.active_object; o.data.materials.append(M_CUERPO)
+    bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(x, 0.05, 0.89))
+    o = bpy.context.active_object; o.scale = (1, 1, 0.55); o.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
+    cil((x, 0.05, 0.98), 0.06, 0.12, M_CUERPO)
+    for hy in (-0.27, 0.2):
+        hombro = Vector((x - s * 0.04, 0.05 + (0.19 if hy > 0 else -0.19), 0.88))
+        mano = Vector((s * 0.93, hy, 0.81))
+        d = mano - hombro
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=d.length, location=(hombro + mano) / 2)
+        o = bpy.context.active_object; o.data.materials.append(M_CUERPO)
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=hombro)
+        bpy.context.active_object.data.materials.append(M_CUERPO)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, location=mano)
+        o = bpy.context.active_object; o.scale = (1.2, 1, 0.7); o.data.materials.append(M_GUANTE); bpy.ops.object.shade_smooth()
     grupo.rotation_euler = (math.radians(90), 0, yaw + math.radians(180) * (s < 0) * 0)
     M_D = mat("disco_" + k, j["color"], 0.35, emis=(j["color"], 0.35))
     M_A = mat("aro_" + k, j["aro"], 0.3, emis=(j["aro"], 0.4))
@@ -320,6 +340,7 @@ for k, j in JUG.items():
             pass
     # cada parte se arma en el plano XY del disco (cara hacia +Z local) -> el grupo la para
     grupo.rotation_euler = (math.radians(90), 0, math.radians(-37 * s))
+    grupo.scale = (0.8, 0.8, 0.8)
     CARAS[k] = {"cerrada": cerrada, "abierta": abierta, "cejas": cejas, "grupo": grupo, "ojos": ojos,
                 "sonrisa": sonrisa, "bocao": bocao, "gotas": gotas, "z0": grupo.location.z}
 
@@ -351,6 +372,10 @@ def carta_obj(nombre):
 
 MESA_Z = 0.775
 MAZO_Y = -0.3 if PATIO else -0.55
+REPARTE = "gpt" if G.get("mano") == "claude" else "claude"
+# el que reparte deja el mazo a su derecha: Claude mira a +x (su derecha es -y), GPT mira a -x (su derecha es +y)
+MAZO_POS = (-0.55, -0.48) if REPARTE == "claude" else (0.55, 0.48)
+MAZO_YAW = math.radians(96 if REPARTE == "claude" else 84)
 CARTA = {}
 for k in ("claude", "gpt"):
     for n in MANOS[k]:
@@ -358,13 +383,13 @@ for k in ("claude", "gpt"):
 mazo = []
 for i in range(8):
     o = carta_obj("dorso")
-    o.location = (0.0, MAZO_Y, MESA_Z + 0.004 * i)
-    o.rotation_euler = (math.pi, 0, math.radians(12))
+    o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
+    o.rotation_euler = (math.pi, 0, MAZO_YAW)
     mazo.append(o)
 
 def lugar_jugada(k, i):
     s = -1 if k == "claude" else 1
-    return Vector((s * 0.3, 0.32 - 0.3 * i, MESA_Z + 0.004 + 0.002 * i)), math.radians(s * 8 + (i - 1) * 6)
+    return Vector((s * 0.26, 0.24 - 0.26 * i, MESA_Z + 0.004 + 0.002 * i)), math.radians(s * 4 + (i - 1) * 3)
 
 def lugar_mano(k, idx):
     s = -1 if k == "claude" else 1
@@ -422,18 +447,18 @@ sc.camera = cam
 CAMS = {
     "WIDE": ((0, -3.15, 2.15), (0, 0.15, 1.02), 17.5),
     "MESA": ((0, -0.72, 2.02), (0, 0.12, 0.78), 29),
-    "CU_claude": ((0.35, -1.75, 1.28), (-1.35, 0.1, 1.02), 40),
+    "CU_claude": ((0.35, -1.75, 1.28), (-1.35, 0.1, 1.1), 40),
     "MESA_BAJA": ((-0.8, -1.0, 1.22), (-0.3, -0.25, 0.78), 30),
-    "CU_gpt": ((-0.35, -1.75, 1.28), (1.35, 0.1, 1.02), 40),
+    "CU_gpt": ((-0.35, -1.75, 1.28), (1.35, 0.1, 1.1), 40),
 }
 CAMS_H = {
     "WIDE": ((0, -3.7, 1.85), (0, 0.25, 1.0), 27),
     "MESA": ((0, -1.05, 2.05), (0, 0.02, 0.78), 26),
-    "CU_claude": ((0.45, -1.7, 1.3), (-1.0, 0.0, 1.12), 34),
+    "CU_claude": ((0.45, -1.7, 1.3), (-1.0, 0.0, 1.17), 34),
     "MESA_BAJA": ((-0.95, -1.05, 1.15), (-0.2, -0.15, 0.8), 34),
-    "CU_gpt": ((-0.45, -1.7, 1.3), (1.0, 0.0, 1.12), 34),
-    "POV_claude": ((-1.0, -0.42, 1.36), (1.32, 0.12, 1.05), 30),
-    "POV_gpt": ((1.0, -0.42, 1.36), (-1.32, 0.12, 1.05), 30),
+    "CU_gpt": ((-0.45, -1.7, 1.3), (1.0, 0.0, 1.17), 34),
+    "POV_claude": ((-1.0, -0.42, 1.36), (1.32, 0.12, 1.12), 38),
+    "POV_gpt": ((1.0, -0.42, 1.36), (-1.32, 0.12, 1.12), 38),
 }
 if W > H:
     CAMS = CAMS_H
@@ -467,7 +492,7 @@ for tr in TRAB:
     rt = tr.get("reparto_t")
     # mazo: queda en la mesa
     for i, o in enumerate(mazo):
-        o.location = (0.0, MAZO_Y, MESA_Z + 0.004 * i)
+        o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
     # cartas en mano (boca abajo frente a cada jugador) o jugadas
     cuenta = {"claude": 0, "gpt": 0}
     for k in ("claude", "gpt"):
@@ -483,10 +508,10 @@ for tr in TRAB:
                     if u <= 0:
                         o.location = (0, 0, -20)
                         continue
-                    ini = Vector((0.0, MAZO_Y, MESA_Z + 0.04))
+                    ini = Vector((MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.04))
                     e = ease(u)
                     pos = ini.lerp(pos, e) + Vector((0, 0, 0.25 * math.sin(math.pi * u)))
-                    yaw = math.radians(12) + (yaw - math.radians(12)) * e + 6 * (1 - e)
+                    yaw = MAZO_YAW + (yaw - MAZO_YAW) * e
                 poner(o, pos, yaw, boca_arriba=False)
             else:
                 o.location = (0, 0, -20)
