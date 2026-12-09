@@ -21,7 +21,7 @@ def sh(*c, **kw):
     return subprocess.run(list(map(str, c)), check=True, **kw)
 
 def voces():
-    sh("git", "-C", REPO, "pull", "-q", "--rebase")       # primero traer lo nuevo, después escribir
+    sh("git", "-C", REPO, "pull", "-q", "--rebase", "--autostash")       # primero traer lo nuevo, después escribir
     carpeta = f"demo/truco/{PART}"
     os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
     lineas = []
@@ -49,7 +49,7 @@ def voces():
             break
     else:
         sys.exit("el workflow de voces no terminó en 25 min")
-    sh("git", "-C", REPO, "pull", "-q", "--rebase")
+    sh("git", "-C", REPO, "pull", "-q", "--rebase", "--autostash")
     t = json.load(open(f"{REPO}/{carpeta}/voces/tiempos.json"))
     for gi, g in enumerate(GUIONES, 1):
         base = json.load(open(g))["base"]

@@ -21,7 +21,7 @@ for base in sys.argv[1:]:
             if u["conclusion"] != "success":
                 sys.exit(f"falló: gh run view {u['databaseId']} --log-failed")
             break
-    sh("git", "pull", "-q", "--rebase")
+    sh("git", "pull", "-q", "--rebase", "--autostash")
     dst = f"/home/claude/b3d_trabajo/{base}/voces"
     shutil.rmtree(dst, ignore_errors=True); shutil.copytree(f"{REPO}/{carpeta}/voces", dst)
     print(base, "voces listas", flush=True)
