@@ -442,60 +442,55 @@
  {
   "i": 8004,
   "quien": "gpt",
-  "texto": "Decí vos"
+  "texto": "Dos… tengo dos"
  },
  {
   "i": 8005,
   "quien": "claude",
-  "texto": "Veintisiete"
+  "texto": "Veintisiete, papá. ¿Con dos me cantás envido?"
  },
  {
   "i": 8006,
   "quien": "gpt",
-  "texto": "Son buenas"
- },
- {
-  "i": 8007,
-  "quien": "gpt",
   "texto": "¡Truco!"
  },
  {
-  "i": 8307,
+  "i": 8306,
   "quien": "gpt",
   "texto": "Tengo el dos de espada. Lo recupero acá"
  },
  {
-  "i": 8008,
+  "i": 8007,
   "quien": "claude",
   "texto": "Quiero"
  },
  {
-  "i": 8308,
+  "i": 8307,
   "quien": "claude",
   "texto": "El ancho de espada en la mano y este me canta truco"
  },
  {
-  "i": 8009,
+  "i": 8008,
   "quien": "gpt",
   "texto": "Doce de basto"
  },
  {
-  "i": 8010,
+  "i": 8009,
   "quien": "claude",
   "texto": "¡Retruco!"
  },
  {
-  "i": 8011,
+  "i": 8010,
   "quien": "gpt",
   "texto": "No… no quiero"
  },
  {
-  "i": 8311,
+  "i": 8310,
   "quien": "gpt",
   "texto": "Si canta retruco con eso en la mesa, tiene el ancho. Me voy"
  },
  {
-  "i": 8012,
+  "i": 8011,
   "quien": "claude",
   "texto": "Trece a ocho. Andá enfriando la cerveza, que es mía"
  },
@@ -517,7 +512,7 @@
  {
   "i": 9003,
   "quien": "gpt",
-  "texto": "El envido está primero. ¡Real envido!"
+  "texto": "Pará, pará… ¡real envido!"
  },
  {
   "i": 9303,
@@ -627,45 +622,35 @@
  {
   "i": 10005,
   "quien": "claude",
-  "texto": "¡Truco!"
+  "texto": "Tres de espada"
  },
  {
   "i": 10305,
   "quien": "claude",
-  "texto": "Catorce. Me falta una sola. Truco, y que decida él"
+  "texto": "Catorce. Ni loco canto truco: si me lo retruca y gana, se lleva tres y me da vuelta el partido. Juego callado"
  },
  {
   "i": 10006,
-  "quien": "gpt",
-  "texto": "Quiero. ¿Qué voy a hacer? Si no quiero, perdí"
- },
- {
-  "i": 10306,
-  "quien": "gpt",
-  "texto": "No quiero y gana. Quiero y… rezo"
- },
- {
-  "i": 10007,
-  "quien": "claude",
-  "texto": "Tres de espada"
- },
- {
-  "i": 10008,
   "quien": "claude",
   "texto": "Diez de espada"
  },
  {
-  "i": 10009,
+  "i": 10007,
   "quien": "gpt",
   "texto": "Diez de oro… parda"
  },
  {
-  "i": 10010,
+  "i": 10307,
+  "quien": "gpt",
+  "texto": "Si canto truco y me lo quiere, aunque gane llego a catorce. No me sirve de nada"
+ },
+ {
+  "i": 10008,
   "quien": "claude",
   "texto": "Parda, y la primera es mía. ¡Quince! Andá abriendo la cerveza"
  },
  {
-  "i": 10011,
+  "i": 10009,
   "quien": "gpt",
   "texto": "Revancha. Ya. Reparto yo"
  }
