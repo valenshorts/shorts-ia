@@ -1,0 +1,7 @@
+[
+ {"out": "/tmp/id/r3d/wide.png", "cam": "WIDE", "jugadas": ["1e","1b"], "repartido": true, "pose": {"claude": {"ceja": 1}, "gpt": {"sorpresa": 1, "sudor": 1}}},
+ {"out": "/tmp/id/r3d/wide_neutro.png", "cam": "WIDE", "jugadas": [], "repartido": true, "pose": {"claude": {"sonrisa": 1}, "gpt": {"ceja": 1}}},
+ {"out": "/tmp/id/r3d/mesa.png", "cam": "MESA", "jugadas": ["1e","7e","7o","1b"], "repartido": true},
+ {"out": "/tmp/id/r3d/cu_claude.png", "cam": "CU_claude", "jugadas": ["1e"], "repartido": true, "pose": {"claude": {"ceja": 1}}, "boca": {"claude": 1}},
+ {"out": "/tmp/id/r3d/cu_gpt.png", "cam": "CU_gpt", "jugadas": ["1e"], "repartido": true, "pose": {"gpt": {"sorpresa": 1, "sudor": 1, "ceja": -1}}}
+]
