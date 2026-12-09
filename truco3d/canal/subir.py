@@ -4,10 +4,7 @@
 Cola: truco3d/canal/cola.json, una entrada por video:
   {"id": "T001", "archivo": "truco3d/canal/videos/T001.mp4" (los videos del canal van en esa carpeta), "titulo": "...", "descripcion": "...",
    "tags": [...], "largo": true|false, "playlist": "Partidos completos" | "Manos picantes" | "Torneo de IAs",
-   "desde": "AAAA-MM-DD" (opcional), "miniatura": "truco3d/canal/miniaturas/<id>.jpg" (opcional)}
-Miniatura: si existe truco3d/canal/miniaturas/<id>.jpg (o la ruta del campo "miniatura") se carga con thumbnails.set
-al subir; si falla (canal sin verificar por teléfono) o se agrega después, se reintenta en las corridas siguientes.
-Se arma con truco3d/canal/marca/largo.py (python3 largo.py cola <id> <guion.json> "LÍNEA 1" "LÍNEA 2").
+   "desde": "AAAA-MM-DD" (opcional)}
 Sube UNO por corrida como programado (privado + publishAt) en el próximo horario libre de config.json, lo agrega a su
 lista y anota en subidos.json. Token: truco3d/canal/yt_token_truco.enc (lo crea el workflow "Conectar canal de truco").
 Sin token, avisa y no hace nada (el canal de Boludatos no se toca nunca desde acá).
@@ -85,20 +82,16 @@ def lista(yt, vid, nombre):
         return False
 
 
-def miniatura(x):
-    f = ROOT / x['miniatura'] if x.get('miniatura') else C / 'miniaturas' / f"{x['id']}.jpg"
-    return f if f.exists() else None
-
-
-def poner_miniatura(yt, vid, f):
+def miniatura(yt, vid, k):
+    """Miniatura propia: truco3d/canal/miniaturas/<id>.jpg (1280x720). Necesita el canal verificado por teléfono."""
     from googleapiclient.http import MediaFileUpload
     try:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(f), mimetype='image/jpeg')).execute()
-        print(f'  miniatura cargada ({f.name})')
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(C / 'miniaturas' / f'{k}.jpg'),
+                                                                   mimetype='image/jpeg')).execute()
+        print(f'  miniatura de {k} cargada')
         return True
     except Exception as e:
-        print(f'::warning::Miniatura sin cargar ({str(e)[:200]}). Si dice que no tiene permiso: verificar el canal '
-              'por teléfono en youtube.com/verify')
+        print(f'  sin miniatura para {k} ({str(e)[:200]})')
         return False
 
 
@@ -125,10 +118,8 @@ def main():
     # lo que no se pudo con el video privado (comentario) o falló (lista): se reintenta cuando ya es público
     arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
                 and (v.get('comentado') is False or v.get('en_lista') is False)]
-    # miniaturas nuevas o que fallaron: no hace falta esperar a que el video sea público
-    arreglos += [k for k, v in subidos.items() if k in por_id and k not in arreglos
-                 and miniatura(por_id[k]) and v.get('miniatura') != miniatura(por_id[k]).name]
-    if not pend and not arreglos:
+    minis = [k for k, v in subidos.items() if not v.get('miniatura') and (C / 'miniaturas' / f'{k}.jpg').exists()]
+    if not pend and not arreglos and not minis:
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -139,17 +130,17 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
+    for k in minis:
+        subidos[k]['miniatura'] = miniatura(yt, subidos[k]['youtube_id'], k)
+        sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for k in arreglos:
         v, x = subidos[k], por_id[k]
-        if v.get('en_lista') is False and v.get('publish_at', '') <= ahora_z:
+        if v.get('en_lista') is False:
             v['en_lista'] = lista(yt, v['youtube_id'], x.get('playlist'))
-        f = miniatura(x)
-        if f and v.get('miniatura') != f.name:
-            v['miniatura'] = f.name if poner_miniatura(yt, v['youtube_id'], f) else False
-        if v.get('comentado') is False and v.get('publish_at', '') <= ahora_z:
+        if v.get('comentado') is False:
             com = x.get('comentario') or CFG.get('comentario')
             v['comentado'] = comentar(yt, v['youtube_id'], links(com, subidos)) if com else True
-        print(f"Canal de truco: arreglos de {k}: lista {v.get('en_lista')}, comentario {v.get('comentado')}, miniatura {v.get('miniatura')}")
+        print(f"Canal de truco: arreglos de {k}: lista {v['en_lista']}, comentario {v['comentado']}")
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for x in pend[:int(os.environ.get('POR_CORRIDA') or CFG.get('por_corrida', 1))]:
         if not all(r in subidos for r in REF.findall(x.get('descripcion', '') + x.get('comentario', ''))):
@@ -173,9 +164,8 @@ def main():
         en_lista = lista(yt, vid, x.get('playlist'))
         subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo'],
                             'en_lista': en_lista, 'comentado': False}
-        f = miniatura(x)
-        if f:
-            subidos[x['id']]['miniatura'] = f.name if poner_miniatura(yt, vid, f) else False
+        if (C / 'miniaturas' / f"{x['id']}.jpg").exists():
+            subidos[x['id']]['miniatura'] = miniatura(yt, vid, x['id'])
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
