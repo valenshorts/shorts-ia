@@ -322,14 +322,14 @@ def puerta(abierta):
     caja((2.85, 6.0, 1.5), (0.1, 4, 3), pas)
     caja((1.9, 6.0, 3.0), (1.8, 4, 0.1), pas)
 
-def figura(y, z0=0.0):
+def figura(y, z0=0.0, x=1.9):
     negro = mat("sombra", (0.005, 0.005, 0.005), rug=1.0)
-    cil((1.9, y, 1.25 + z0), 0.22, 2.2, negro, r2=0.15)
-    esfera((1.9, y, 2.55 + z0), 0.24, negro, esc=(1, 1, 1.25))
-    for x in (-0.08, 0.08):
-        esfera((1.9 + x, y - 0.2, 2.6 + z0), 0.035, mat("ojo", (1, 1, 0.9), emis=25))
+    cil((x, y, 1.25 + z0), 0.22, 2.2, negro, r2=0.15)
+    esfera((x, y, 2.55 + z0), 0.24, negro, esc=(1, 1, 1.25))
+    for dx in (-0.08, 0.08):
+        esfera((x + dx, y - 0.2, 2.6 + z0), 0.035, mat("ojo", (1, 1, 0.9), emis=25))
     for lado in (-1, 1):
-        cil((1.9 + lado * 0.28, y, 1.0 + z0), 0.05, 1.9, negro, rot=(0, math.radians(8 * lado), 0))
+        cil((x + lado * 0.28, y, 1.0 + z0), 0.05, 1.9, negro, rot=(0, math.radians(8 * lado), 0))
 
 def celular(encendido):
     caja((-0.6, 1.8, 0.72), (0.18, 0.34, 0.02), mat("cel", (0.02, 0.02, 0.02), rug=0.2), bisel=0.01)
@@ -355,7 +355,10 @@ def escena_terror(plano, k, n):
     elif plano in ("figura", "figura_cerca"):
         puerta(55)
         luz("POINT", (1.9, 7.2, 2.2), 260 * parpadeo, (1.0, 0.85, 0.6))
-        figura(5.6 if plano == "figura" else 4.6 - 0.15 * k)
+        if plano == "figura":
+            figura(5.6, x=2.3)
+        else:
+            figura(4.6 - 0.15 * k)
         camara((-1.2, -1.5, 1.3), (1.9, 5.0, 1.8), 30 if plano == "figura" else 45)
     elif plano == "opciones":
         puerta(55); figura(4.4); celular(0.5)
@@ -385,14 +388,15 @@ def sillon(cara="normal", cartel=None):
     for x, s in ((-0.35, 1), (0.35, -1)):
         caja((x, 2.84, 1.48), (0.3, 0.04, 0.05), ceja, rot=(0, math.radians(s * (18 if cara == "enojo" else -5)), 0))
     if cara == "sonrisa":
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.22, minor_radius=0.03, location=(0, 2.9, 0.92), rotation=(math.radians(90), 0, 0))
-        ob(bpy.context.object, negro)
+        for j in range(9):                      # sonrisa: arco de puntitos
+            a = math.radians(200 + j * 17.5)
+            esfera((0.24 * math.cos(a), 2.88, 0.98 + 0.16 * math.sin(a)), 0.035, negro, seg=12)
     else:
         caja((0, 2.9, 0.92), (0.35, 0.04, 0.04), negro)
     if cartel:
         caja((0.9, 2.0, 1.55), (1.5, 0.05, 0.7), mat("cart", (1, 0.95, 0.75)), rot=(0, math.radians(-6), 0))
         cil((0.9, 2.03, 0.9), 0.03, 1.0, mat("palo", (0.3, 0.2, 0.1)))
-        texto(cartel, (0.9, 1.96, 1.42), 0.2, mat("tx", (0.1, 0.1, 0.1)), rot=(math.radians(90), math.radians(-6), 0))
+        texto(cartel, (0.9, 1.96, 1.45), 0.14, mat("tx", (0.1, 0.1, 0.1)), rot=(math.radians(90), math.radians(-6), 0))
 
 def sandia(loc, r=0.45, control=False):
     m = bpy.data.materials.new("sandia"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
