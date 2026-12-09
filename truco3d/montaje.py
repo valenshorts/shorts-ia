@@ -340,7 +340,8 @@ def burbuja(lz, texto, t0, t, dur, col, quien):
     """Globo de pensamiento arriba de la cara (y 360-…), se escribe en el 60 % del tiempo."""
     k = min((t - t0) / 0.2, 1)
     d = ImageDraw.Draw(lz)
-    x0, x1, y0 = 110, 900, 470
+    x0, x1, y0 = 110, 900, 1150          # debajo de la cara (arriba tapaba los ojos)
+    texto = texto[:1].upper() + texto[1:]
     f = fz(F_MONT, 40, 700)
     lineas, act = [], ""
     for w in texto.split(" "):
@@ -350,7 +351,7 @@ def burbuja(lz, texto, t0, t, dur, col, quien):
             act = (act + " " + w).strip()
     lineas.append(act)
     y1 = y0 + 92 + len(lineas) * 50
-    for cx, cy, r in ((560, y1 + 38, 22), (600, y1 + 82, 13)):
+    for cx, cy, r in ((560, y0 - 38, 22), (600, y0 - 82, 13)):
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(245, 245, 245, int(235 * k)))
     caja(lz, (x0, y0, x1, y1), (245, 245, 245, int(238 * k)), r=60)
     d.text((x0 + 50, y0 + 22), ("CLAUDE" if quien == "claude" else "CHATGPT") + " piensa…", font=fz(F_ARCH, 26), fill=col + (int(255 * k),))
