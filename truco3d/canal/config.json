@@ -1,10 +1,20 @@
 {
-  "nombre": "ESCRIBIR (ver CANAL.md: Truco de Máquinas / IA Truquera / Truco Bot)",
-  "horarios_ar": ["13:00", "20:30"],
+  "nombre": "Proyecto Truco",
+  "horarios_ar": [
+    "13:00",
+    "20:30"
+  ],
   "por_corrida": 1,
   "minimo_minutos_antes": 30,
   "dias_adelante": 3,
-  "tags_base": ["truco", "truco argentino", "inteligencia artificial", "chatgpt", "claude", "cartas españolas"],
+  "tags_base": [
+    "truco",
+    "truco argentino",
+    "inteligencia artificial",
+    "chatgpt",
+    "claude",
+    "cartas españolas"
+  ],
   "credito_cartas": "Cartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).",
   "comentario": "¿Quién gana el próximo? Comentá 👇"
 }
