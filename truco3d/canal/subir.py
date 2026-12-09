@@ -82,6 +82,11 @@ def lista(yt, vid, nombre):
         return False
 
 
+def huella(f):
+    import hashlib
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:12]
+
+
 def miniatura(yt, vid, k):
     """Miniatura propia: truco3d/canal/miniaturas/<id>.jpg (1280x720). Necesita el canal verificado por teléfono."""
     from googleapiclient.http import MediaFileUpload
@@ -89,7 +94,7 @@ def miniatura(yt, vid, k):
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(C / 'miniaturas' / f'{k}.jpg'),
                                                                    mimetype='image/jpeg')).execute()
         print(f'  miniatura de {k} cargada')
-        return True
+        return huella(C / 'miniaturas' / f'{k}.jpg')
     except Exception as e:
         print(f'  sin miniatura para {k} ({str(e)[:200]})')
         return False
@@ -119,7 +124,8 @@ def main():
     arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
                 and (v.get('comentado') is False or v.get('en_lista') is False)]
     retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
-    minis = [k for k, v in subidos.items() if not v.get('miniatura') and (C / 'miniaturas' / f'{k}.jpg').exists()]
+    minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
+             and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
     if not pend and not arreglos and not minis and not retit:
         print('Canal de truco: nada para subir'); return
     rt = token()
