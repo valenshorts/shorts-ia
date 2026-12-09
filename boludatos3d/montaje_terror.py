@@ -52,7 +52,8 @@ if G.get("gancho"):
     t = GANCHO
 for i, l in enumerate(G["lineas"]):
     d = dur_voz(i, l["texto"])
-    p = dict(i=i, t0=t, voz0=t + 0.08, t1=t + d + 0.3, **{k: v for k, v in l.items() if k != "susto"})
+    pre = 1.35 if l.get("sfx") == "toc" else 0.0
+    p = dict(i=i, t0=t, voz0=t + 0.08 + pre, t1=t + pre + d + 0.25, **{k: v for k, v in l.items() if k != "susto"})
     plan.append(p)
     t = p["t1"]
     if l.get("susto"):
@@ -170,12 +171,13 @@ def subtitulo(lz, p, tt):
         frase = " ".join(pal[k] for k in ln)
         x = CX - d.textlength(frase, font=f) / 2
         for k in ln:
+            base_c = (255, 196, 210) if p.get("quien") == "gpt" else (240, 236, 228)
             if k == act:
-                col = (255, 70, 60)
+                col = (255, 70, 60) if p.get("quien") != "gpt" else (255, 120, 170)
             elif k < act:
-                col = (240, 236, 228)
+                col = base_c
             else:
-                col = (240, 236, 228, 90)
+                col = base_c + (90,)
             d.text((x, y0 + j * 70), pal[k], font=f, fill=col, stroke_width=5, stroke_fill=(0, 0, 0))
             x += d.textlength(pal[k] + " ", font=f)
 
@@ -193,6 +195,43 @@ def notificacion(lz, txt, k):
     d.text((x1 - 110, y0 + 30), "ahora", font=fz(F_UI, 26, 500), fill=(170, 170, 178, a))
     d.text((x0 + 145, y0 + 68), "Tu número", font=fz(F_UI, 36, 700), fill=(255, 255, 255, a))
     d.text((x0 + 145, y0 + 112), txt, font=fz(F_UI, 36, 400), fill=(235, 235, 240, a))
+    lz.alpha_composite(capa)
+
+def whatsapp_aviso(lz, k):
+    e = 1 - (1 - min(1, k / 0.35)) ** 3
+    y0 = int(150 + 90 * e); a = int(255 * min(1, k * 4))
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
+    x0, x1 = 90, 930
+    d.rounded_rectangle((x0, y0, x1, y0 + 170), radius=44, fill=(38, 38, 42, int(a * 0.94)))
+    d.rounded_rectangle((x0 + 30, y0 + 34, x0 + 120, y0 + 124), radius=24, fill=(37, 211, 102, a))
+    d.ellipse((x0 + 48, y0 + 52, x0 + 102, y0 + 106), outline=(255, 255, 255, a), width=6)
+    d.text((x0 + 145, y0 + 30), "WHATSAPP", font=fz(F_UI, 26, 600), fill=(170, 170, 178, a))
+    d.text((x1 - 110, y0 + 30), "ahora", font=fz(F_UI, 26, 500), fill=(170, 170, 178, a))
+    d.text((x0 + 145, y0 + 68), "Mamá", font=fz(F_UI, 36, 700), fill=(255, 255, 255, a))
+    xm, ym = x0 + 152, y0 + 118                                     # micrófono dibujado
+    d.rounded_rectangle((xm, ym, xm + 14, ym + 24), radius=7, fill=(37, 211, 102, a))
+    d.arc((xm - 6, ym + 6, xm + 20, ym + 32), 0, 180, fill=(37, 211, 102, a), width=3)
+    d.text((xm + 34, ym - 6), "Mensaje de voz (0:04)", font=fz(F_UI, 34, 400), fill=(235, 235, 240, a))
+    lz.alpha_composite(capa)
+
+ONDA = [0.25 + 0.75 * abs(math.sin(i * 0.7) * math.sin(i * 0.23 + 1)) for i in range(34)]
+def whatsapp_audio(lz, k, dur):
+    """Burbuja de nota de voz (modo oscuro), con la onda avanzando mientras suena."""
+    a = int(255 * min(1, k * 5)); prog = min(1, max(0, (k - 0.08) / max(0.5, dur)))
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
+    x0, x1, y0 = 120, 900, 300
+    d.rounded_rectangle((x0, y0, x1, y0 + 150), radius=30, fill=(32, 44, 51, int(a * 0.96)))
+    d.ellipse((x0 + 22, y0 + 25, x0 + 122, y0 + 125), fill=(120, 110, 105, a))      # foto de "Mamá"
+    texto_c(d, x0 + 72, y0 + 48, "M", fz(F_UI, 46, 700), (255, 255, 255, a))
+    d.polygon([(x0 + 150, y0 + 48), (x0 + 150, y0 + 102), (x0 + 192, y0 + 75)], fill=(220, 225, 228, a))   # play
+    bx = x0 + 220
+    for i, h in enumerate(ONDA):
+        hh = int(10 + 44 * h); x = bx + i * 17
+        col = (37, 211, 102, a) if i / len(ONDA) < prog else (160, 170, 175, a)
+        d.rounded_rectangle((x, y0 + 75 - hh // 2, x + 8, y0 + 75 + hh // 2), radius=4, fill=col)
+    seg = int(prog * 4)
+    d.text((bx, y0 + 112), f"0:0{seg}", font=fz(F_UI, 26, 500), fill=(160, 170, 175, a))
+    d.text((x1 - 90, y0 + 112), "3:10", font=fz(F_UI, 26, 500), fill=(160, 170, 175, a))
     lz.alpha_composite(capa)
 
 def opciones(lz, k):
@@ -237,7 +276,7 @@ def cuadro(n):
         if not p.get("final"):
             subtitulo(lz, p, tt)
         return lz.convert("RGB")
-    fuerza = 2.2 if p["plano"] in ("figura_cerca",) else 3.5 if p.get("es_susto") else 1.0
+    fuerza = 2.2 if p["plano"] in ("figura_cerca", "mirilla_cerca") else 3.5 if p.get("es_susto") else 1.0
     dx, dy, rot = mano(tt, fuerza)
     z = 1.06 + 0.05 * u
     aberr = glitch = flash = 0.0
@@ -250,6 +289,8 @@ def cuadro(n):
         z = 1.25 - 0.1 * (tl / GANCHO); aberr = 6
     if p.get("mensaje") and tl < 0.35:
         glitch = 1.0 - tl / 0.35; aberr = 8
+    if p.get("susurro"):
+        aberr = 3 + 2 * math.sin(tt * 9)
     if tl < 0.06 and n > 0 and not p.get("es_susto"):
         flash = 0.0
     base = cuadro_plano(p["plano"], u)
@@ -265,6 +306,10 @@ def cuadro(n):
         return lz.convert("RGB")
     if p.get("mensaje"):
         notificacion(lz, p["mensaje"], tl)
+    if p.get("whatsapp") == "aviso":
+        whatsapp_aviso(lz, tl)
+    elif p.get("whatsapp") == "audio":
+        whatsapp_audio(lz, tt - p["voz0"], dur_voz(p["i"], p["texto"]))
     subtitulo(lz, p, tt)
     return lz.convert("RGB")
 
@@ -297,8 +342,8 @@ def reverb(x, seg=2.6, mezcla=0.45):
     return x * (1 - mezcla) + y * mezcla * 1.6
 
 t_sust = [p["t0"] for p in plan if p.get("es_susto")]
-t_fig = next((p["t0"] for p in plan if p.get("plano") == "figura"), TOTAL * 0.5)
-t_cerca = next((p["t0"] for p in plan if p.get("plano") == "figura_cerca"), TOTAL * 0.6)
+t_fig = next((p["t0"] for p in plan if p.get("plano") in ("figura", "mirilla")), TOTAL * 0.5)
+t_cerca = next((p["t0"] for p in plan if p.get("plano") in ("figura_cerca", "mirilla_cerca")), TOTAL * 0.6)
 t_op = next((p["t0"] for p in plan if p.get("plano") == "opciones"), TOTAL - 4)
 
 # 1) zumbido grave: dos sierras desafinadas filtradas, respira lento
@@ -356,6 +401,31 @@ for ts in t_sust:
     mus[i0:i1] *= np.linspace(1, 0.05, i1 - i0).astype(np.float32)
     mus[i1:int((ts + SUSTO) * SR)] *= 0.25
     mez(sfx, chillido(), ts, 0.7); mez(sfx, golpe(), ts, 1.0)
+# 6b) ronquidos (de la pieza) que se cortan de golpe, golpes en la puerta, ding de WhatsApp
+def ronquido(d):
+    n = int(d * SR); tt = np.arange(n) / SR
+    ciclo = np.clip(np.sin(2 * np.pi * tt / 3.2), 0, 1) ** 2
+    s = pb(ar.normal(0, 1, n).astype(np.float32), 40) * (1 + 0.6 * np.sin(2 * np.pi * 38 * tt))
+    return (s * ciclo).astype(np.float32)
+def toc():
+    n = int(0.25 * SR); tt = np.arange(n) / SR
+    s = np.sin(2 * np.pi * 120 * tt) * np.exp(-tt * 30) + pb(ar.normal(0, 1, n).astype(np.float32), 4) * np.exp(-tt * 60) * 0.6
+    return s.astype(np.float32)
+t_ron0 = next((p["t0"] for p in plan if p.get("sfx") == "ronquido"), None)
+t_ron1 = next((p["t0"] for p in plan if p.get("sfx") == "corte_ronquido"), None)
+if t_ron0 is not None and t_ron1 is not None:
+    mez(sfx, ronquido(t_ron1 - t_ron0) / 6, t_ron0, 0.5)
+for p in plan:
+    if p.get("sfx") == "toc":
+        for j in range(3):
+            mez(sfx, toc(), p["t0"] + 0.15 + j * 0.38, 0.9)
+    if p.get("whatsapp") == "aviso":
+        for j, f in enumerate((1320, 1760)):
+            n = int(0.18 * SR); tt = np.arange(n) / SR
+            mez(sfx, (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 18)).astype(np.float32), p["t0"] + 0.1 + j * 0.12, 0.35)
+    if p.get("es_susto"):
+        for j in range(3):
+            mez(sfx, toc(), p["t0"] + j * 0.09, 1.6)                # ¡PUM PUM PUM! contra la puerta
 # 6) vibración del celular, crujido de la puerta, golpe del título, golpe al mostrar la figura
 def vibra():
     n = int(0.9 * SR); tt = np.arange(n) / SR
@@ -376,15 +446,20 @@ for p in plan:
         mez(sfx, vibra(), p["t0"], 0.35)
     if p.get("plano") == "puerta2":
         mez(sfx, crujido(), p["t0"] + 0.2, 0.32)
-    if p.get("plano") == "figura" and p["t0"] == t_fig:
+    if p.get("plano") in ("figura", "mirilla") and p["t0"] == t_fig:
         mez(sfx, golpe(32, 2.0), p["t0"], 0.65)
     if p.get("final"):
         mez(sfx, golpe(50, 1.0), p["t0"], 0.5)
     if VOC and p["i"] >= 0 and os.path.exists(f"{VOC}/{p['i']:02d}.wav"):
         with wave.open(f"{VOC}/{p['i']:02d}.wav") as w:
             v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        if p.get("whatsapp") == "audio":                         # nota de voz: parlante de celular
+            v = v - pb(v, 0.0025 * SR); v = pb(v, 6) * 2.2
+            mez(sfx, np.sin(2 * np.pi * 2000 * np.arange(int(0.03 * SR)) / SR).astype(np.float32) * 0.3, p["voz0"] - 0.06)
+        if p.get("susurro"):                                         # desde la pieza: apagado y más bajo
+            v = pb(v, 14) * 0.8
         mez(voz, v, p["voz0"], 10 ** (3 / 20))
-voz = reverb(voz, 0.9, 0.12)                                   # un poco de cuarto en la voz
+# (sin reverb en la voz: a Valentín no le gustó)
 env = pb(np.abs(voz), 0.08 * SR)
 if (env > 1e-4).any():
     env = env / (np.percentile(env[env > 1e-4], 95) + 1e-6)
