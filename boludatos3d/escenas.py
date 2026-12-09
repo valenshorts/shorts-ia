@@ -348,12 +348,12 @@ def figura(y, z0=0.0, x=1.9, cara=True):
             esfera((x + 0.06 + 0.14 * math.cos(ang), y - 0.155, 2.43 + z0 + 0.055 * math.sin(ang)),
                    0.006 + 0.004 * rr.random(), dientes, esc=(1, 1, 1.6 + rr.random()), seg=8)
 
-def celular(encendido, hora=True):
+def celular(encendido, hora=True, txt="3:00"):
     caja((-0.6, 1.8, 0.72), (0.18, 0.34, 0.02), mat("cel", (0.02, 0.02, 0.02), rug=0.2), bisel=0.01)
     if encendido:
         caja((-0.6, 1.8, 0.732), (0.16, 0.31, 0.002), mat("pant", (0.10, 0.12, 0.20), emis=2.5 * encendido))
         if hora:
-            t = texto("3:00", (-0.6, 1.83, 0.735), 0.055, mat("hora", (0.9, 0.95, 1.0), emis=12 * encendido), rot=(0, 0, 0))
+            t = texto(txt, (-0.6, 1.83, 0.735), 0.055, mat("hora", (0.9, 0.95, 1.0), emis=12 * encendido), rot=(0, 0, 0))
             t.data.extrude = 0.0005
         luz("POINT", (-0.6, 1.8, 0.95), 18 * encendido, (0.6, 0.75, 1.0))
 
@@ -519,10 +519,126 @@ def escena_consejo(plano, k, n):
             sandia((-1.2 + (i % 5) * 0.6, 1.3 - (i // 5) * 0.55, 0.32 + (i // 5) * 0.0), 0.3)
         camara((1.0 - 0.3 * fase, -3.4, 1.8), (0, 2.3, 0.8), 32)
 
-ESCENA = {"tardigrado_3d": escena_tardi, "terror_ab_01": escena_terror, "consejo_sillon_3d": escena_consejo}
+
+# ---------------------------------------------------------------- terror: el audio de tu vieja
+def vieja(loc, inclina=12, sonrisa=True):
+    """La 'madre': bata rosa gastada, pelo oscuro, cara pálida, sonrisa demasiado ancha, cabeza ladeada."""
+    x, y, z = loc
+    bata = ruido_mat("bata", (0.42, 0.28, 0.32), (0.55, 0.38, 0.42), 25, rug=0.95, bump=0.4)
+    piel = mat("piel_v", (0.80, 0.70, 0.64), rug=0.55, sss=0.2)
+    pelo = mat("pelo", (0.06, 0.04, 0.03), rug=0.7)
+    cil((x, y, z + 0.62), 0.33, 1.24, bata, r2=0.19)
+    caja((x, y - 0.17, z + 0.95), (0.42, 0.04, 0.05), mat("cinto", (0.35, 0.22, 0.26), rug=0.9), rot=(math.radians(-8), 0, 0))
+    for lado in (-1, 1):
+        cil((x + lado * 0.23, y, z + 0.92), 0.065, 0.78, bata, rot=(0, math.radians(2 * lado), 0))
+        esfera((x + lado * 0.24, y - 0.01, z + 0.5), 0.05, piel, esc=(0.8, 0.6, 1.3))
+    cil((x, y, z + 1.32), 0.05, 0.12, piel)
+    cab = bpy.data.objects.new("cabeza", None); bpy.context.collection.objects.link(cab)
+    cab.location = (x, y, z + 1.47); cab.rotation_euler = (0, math.radians(inclina), 0)
+    def hijo(o):
+        o.parent = cab; return o
+    hijo(esfera((0, 0, 0), 0.13, piel, esc=(0.92, 0.95, 1.18)))
+    hijo(esfera((0, 0.03, 0.04), 0.145, pelo, esc=(1.0, 1.0, 1.15)))
+    hijo(caja((0, 0.10, -0.12), (0.28, 0.08, 0.36), pelo, bisel=0.04))
+    oscuro = mat("ojo_v", (0.01, 0.01, 0.01), rug=0.2)
+    for dx in (-0.045, 0.045):
+        hijo(esfera((dx, -0.115, 0.03), 0.018, oscuro, seg=12))
+        hijo(esfera((dx + 0.005, -0.13, 0.036), 0.004, mat("glint", (1, 1, 1), emis=4), seg=8))
+    if sonrisa:
+        labio = mat("labio", (0.25, 0.05, 0.06), rug=0.5)
+        dient = mat("diente_v", (0.92, 0.9, 0.82), rug=0.4)
+        for j in range(15):
+            a = math.radians(200 + j * 10)
+            hijo(esfera((0.085 * math.cos(a), -0.118, -0.045 + 0.03 * math.sin(a)), 0.009, labio, seg=8))
+            if 3 <= j <= 11:
+                hijo(esfera((0.075 * math.cos(a), -0.122, -0.048 + 0.025 * math.sin(a) + 0.006), 0.007, dient, seg=8))
+
+def depto(pieza_ang=0.0, mano_en_puerta=False, flicker=1.0):
+    """Pasillo del departamento: puerta de entrada al fondo (y=6), puerta de la pieza a la derecha (x=1, y=2.5)."""
+    pared = ruido_mat("pared_d", (0.55, 0.52, 0.48), (0.66, 0.63, 0.58), 4, rug=0.9, bump=0.08)
+    piso = ruido_mat("piso_d", (0.20, 0.13, 0.08), (0.30, 0.20, 0.12), 14, rug=0.5)
+    caja((0, 2, -0.05), (2.2, 9, 0.1), piso)
+    caja((0, 2, 2.6), (2.2, 9, 0.1), pared)
+    caja((-1.05, 2, 1.3), (0.1, 9, 2.6), pared)
+    caja((1.05, 0.5, 1.3), (0.1, 3.1, 2.6), pared)       # pared derecha con hueco de la pieza (y 2.05-2.95)
+    caja((1.05, 4.5, 1.3), (0.1, 3.1, 2.6), pared)
+    caja((1.05, 2.5, 2.4), (0.1, 0.9, 0.4), pared)
+    caja((-0.75, 6.0, 1.3), (0.62, 0.1, 2.6), pared)      # pared del fondo con la puerta de entrada (x -0.45..0.45)
+    caja((0.74, 6.0, 1.3), (0.6, 0.1, 2.6), pared)
+    caja((0.0, 6.0, 2.4), (0.9, 0.1, 0.4), pared)
+    madera = ruido_mat("puerta_d", (0.30, 0.18, 0.10), (0.40, 0.25, 0.14), 6, rug=0.6)
+    caja((0.0, 6.0, 1.1), (0.92, 0.06, 2.12), madera)     # puerta de entrada (4 cm de luz abajo)
+    cil((0.0, 5.96, 1.55), 0.012, 0.03, mat("mirilla", (0.6, 0.55, 0.4), metal=1, rug=0.2), rot=(math.radians(90), 0, 0))
+    cil((0.33, 5.94, 1.0), 0.02, 0.1, mat("pomo", (0.7, 0.62, 0.4), metal=1, rug=0.25), rot=(math.radians(90), 0, 0))
+    # cuadros en la pared
+    for yy, c in ((0.8, (0.3, 0.35, 0.3)), (3.8, (0.35, 0.3, 0.25))):
+        caja((-0.99, yy, 1.5), (0.03, 0.5, 0.4), mat("cuadro", c, rug=0.6))
+    # pieza de la vieja: puerta que se abre hacia adentro, oscuridad total adentro
+    piv = bpy.data.objects.new("piv_p", None); bpy.context.collection.objects.link(piv)
+    piv.location = (1.08, 2.05, 0); piv.rotation_euler = (0, 0, math.radians(pieza_ang))
+    hoja = caja((0.0, 0.45, 1.03), (0.05, 0.9, 2.06), madera); hoja.parent = piv
+    caja((2.2, 2.5, 1.3), (2.2, 2.6, 2.6), mat("negro_p", (0.0, 0.0, 0.0), rug=1.0))
+    if mano_en_puerta:
+        piel = mat("piel_m", (0.82, 0.74, 0.68), rug=0.5, sss=0.2)
+        for j in range(4):
+            cil((1.12, 2.08 + 0.02 * j, 1.25 - 0.035 * j), 0.011, 0.11, piel, rot=(0, math.radians(90), 0))
+    # pasillo del edificio, afuera (y>6): tubo fluorescente frío
+    baldosa = ruido_mat("bald", (0.16, 0.17, 0.15), (0.26, 0.27, 0.24), 40, rug=0.4, bump=0.3)
+    sucia = ruido_mat("pared_e", (0.20, 0.23, 0.19), (0.32, 0.34, 0.28), 7, rug=0.95, bump=0.3)
+    caja((0, 8.0, -0.05), (4, 4, 0.1), baldosa)
+    caja((0, 10.0, 1.3), (4, 0.1, 2.6), sucia)
+    caja((-1.6, 8.0, 1.3), (0.1, 4, 2.6), sucia); caja((1.6, 8.0, 1.3), (0.1, 4, 2.6), sucia)
+    caja((0, 8.0, 2.6), (4, 4, 0.1), sucia)
+    caja((0, 7.6, 2.52), (0.12, 1.2, 0.05), mat("tubo", (0.75, 0.95, 0.8), emis=3 * flicker))
+    luz("AREA", (0, 7.6, 2.45), 45 * flicker, (0.7, 0.95, 0.75), 1.0, (0, 7.6, 0))
+
+def escena_vieja(plano, k, n):
+    sc = limpiar()
+    sc.view_settings.exposure = 0.7
+    sc.cycles.samples = max(MUESTRAS, 20)
+    fondo((0.0, 0.0, 0.01), 0.3)
+    f = k / max(1, n - 1)
+    flick = 1.0 if (k % 5) != 3 else 0.35
+    if plano == "celu":
+        cuarto(); puerta(4); celular(1.0, txt="3:10"); niebla(0.02)
+        luz("AREA", (-3.5, -1.0, 1.8), 40, (0.35, 0.45, 0.85), 1.2, (0, 1, 1))
+        camara((-0.95 + 0.12 * f, 1.15 + 0.2 * f, 1.30 - 0.12 * f), (-0.6, 1.8, 0.72), 40, dof=0.8 - 0.1 * f, fstop=1.4)
+        return
+    pieza = {"pieza_abre": 6 + 32 * f}.get(plano, 0.0)
+    depto(pieza_ang=pieza, mano_en_puerta=(plano == "pieza_abre" and k >= 2), flicker=flick)
+    luz("AREA", (-0.9, 1.0, 2.3), 18, (0.35, 0.45, 0.85), 1.5, (0, 1, 0))     # luna tenue
+    niebla(0.02)
+    if plano == "pieza_cerrada":
+        camara((-0.55, 0.3 + 0.25 * f, 1.45), (1.0, 2.5, 1.05), 30)
+    elif plano == "puerta_entrada":
+        vieja((0.0, 6.55, 0.0), sonrisa=False)               # está ahí: se le ven los pies por la luz de abajo
+        luz("POINT", (0.0, 6.9, 0.25), 25 * flick, (0.75, 0.95, 0.8))
+        camara((0.15, 2.4 + 1.2 * f, 0.55 - 0.1 * f), (0.0, 6.0, 0.25), 30)
+    elif plano in ("mirilla", "mirilla_cerca", "susto"):
+        # vista desde la mirilla: ojo de pez
+        caja((0.0, 6.0, 1.08), (0.9, 0.06, 2.12), mat("tapa", (0, 0, 0)))  # (la puerta no se ve desde adentro de la mirilla)
+        if plano == "mirilla":
+            vieja((0.05 * math.sin(f * 3), 7.35, 0.0), inclina=10 + 4 * f)
+        elif plano == "mirilla_cerca":
+            vieja((0.0, 7.3 - 0.55 * f, 0.0), inclina=14 + 6 * f)
+        else:
+            vieja((0.0, 6.42 - 0.04 * k, 0.12), inclina=24)
+        c = camara((0.0, 6.04, 1.55), (0.0, 8.0, 1.45), 20)
+        c.data.type = "PANO"
+        try:
+            c.data.panorama_type = "FISHEYE_EQUIDISTANT"; c.data.fisheye_fov = math.radians(165)
+        except Exception:
+            c.data.cycles.panorama_type = "FISHEYE_EQUIDISTANT"; c.data.cycles.fisheye_fov = math.radians(165)
+    elif plano == "pieza_abre":
+        camara((-0.75, -0.6 + 0.3 * f, 1.4), (1.05, 2.5, 1.1), 30 + 10 * f)
+    sc.frame_set(1)
+
+ESCENA = {"tardigrado_3d": escena_tardi, "terror_ab_01": escena_terror, "consejo_sillon_3d": escena_consejo,
+          "terror_vieja_01": escena_vieja}
 CUADROS = {"tardigrado_3d": {"default": 8, "gota": 12, "tonel": 4},
            "terror_ab_01": {"default": 6, "ojos": 3, "ventana": 2, "frazada": 2},
-           "consejo_sillon_3d": {"default": 4}}
+           "consejo_sillon_3d": {"default": 4},
+           "terror_vieja_01": {"default": 6, "pieza_cerrada": 4, "susto": 3}}
 
 if __name__ == "__main__":
     base = G["base"]
