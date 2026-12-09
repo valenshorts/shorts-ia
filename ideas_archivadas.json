@@ -646,5 +646,113 @@
    "una semana",
    "sed"
   ]
+ },
+ {
+  "id": "057",
+  "title": "El golpe del camarón mantis",
+  "narration": "El camarón mantis tiene el golpe más rápido del mundo animal. Sus brazos se doblan como un resorte y se sueltan a una velocidad parecida a la de una bala. Es tan rápido que el agua alrededor se rompe y forma burbujas que explotan con un destello de luz y muchísimo calor. Así rompe las conchas de cangrejos y caracoles. En los acuarios a veces tienen que usar vidrio especial, porque pueden romper el vidrio común de un golpe.",
+  "scenes": [
+   {
+    "image": "a colorful mantis shrimp on the sea floor among coral",
+    "motion": "the mantis shrimp moves its eyes and claws"
+   },
+   {
+    "image": "a mantis shrimp punching a snail shell, with a burst of bubbles",
+    "motion": "the claw strikes and bubbles burst"
+   },
+   {
+    "image": "a tiny glowing bubble exploding with a flash of light underwater, macro",
+    "motion": "the bubble collapses with a bright flash"
+   },
+   {
+    "image": "a cracked crab shell on the sea floor next to a mantis shrimp"
+   },
+   {
+    "image": "a mantis shrimp in an aquarium with a crack on the glass"
+   }
+  ],
+  "tags": [
+   "animales",
+   "mar",
+   "curiosidades"
+  ],
+  "yt_title": "Su golpe es tan rápido como una bala 🦐",
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "bala",
+   "vidrio"
+  ]
+ },
+ {
+  "id": "072",
+  "title": "Las mariposas saborean con las patas",
+  "narration": "Las mariposas sienten los sabores con las patas. Tienen sensores en los pies, y cuando se paran sobre una hoja o una flor, ya saben si es comida. Para las hembras es muy importante: antes de poner huevos, pisan la hoja para probarla. Si la hoja es buena para sus orugas, ponen los huevos ahí. Si no, se van a otra. O sea que una mariposa nunca necesita morder algo para saber a qué sabe. Le basta con pararse encima.",
+  "scenes": [
+   {
+    "image": "a colorful butterfly landing on a bright flower, macro",
+    "motion": "the butterfly lands gently and flutters its wings"
+   },
+   {
+    "image": "extreme macro of a butterfly's tiny feet touching a leaf",
+    "motion": "the feet tap the leaf surface"
+   },
+   {
+    "image": "a butterfly tapping on a green leaf with its legs",
+    "motion": "the butterfly steps on the leaf and moves its legs"
+   },
+   {
+    "image": "tiny butterfly eggs on a green leaf, macro"
+   },
+   {
+    "image": "a caterpillar eating a leaf happily"
+   }
+  ],
+  "tags": [
+   "animales",
+   "insectos",
+   "curiosidades"
+  ],
+  "yt_title": "Las mariposas saborean con los pies 🦋",
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "patas",
+   "pararse encima"
+  ]
+ },
+ {
+  "id": "085",
+  "title": "El chocolate es veneno para los perros",
+  "narration": "El chocolate es peligroso para los perros. Tiene una sustancia que a nosotros no nos hace nada, porque la eliminamos rápido. Pero el cuerpo del perro la elimina muy lento, y se le acumula. Le acelera el corazón, lo pone nervioso y, en cantidad, puede ser muy grave. El chocolate amargo es el peor, porque tiene mucho más de esa sustancia. Así que, aunque te mire con esos ojitos, el chocolate es solo para vos.",
+  "scenes": [
+   {
+    "image": "a cute puppy looking at a chocolate bar on a table",
+    "motion": "the puppy sniffs toward the chocolate"
+   },
+   {
+    "image": "a 3D illustration of a dog's body processing a substance slowly",
+    "motion": "glowing particles move slowly through the body"
+   },
+   {
+    "image": "a dog with a racing heart, stylized glowing heart",
+    "motion": "the heart beats fast"
+   },
+   {
+    "image": "dark chocolate and milk chocolate bars side by side"
+   },
+   {
+    "image": "a dog with puppy eyes begging at a person eating chocolate"
+   }
+  ],
+  "tags": [
+   "animales",
+   "perros",
+   "curiosidades"
+  ],
+  "yt_title": "Por qué el chocolate es peligroso para tu perro 🐶",
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "peligroso",
+   "amargo"
+  ]
  }
 ]
