@@ -69,11 +69,36 @@ Referencia: https://www.youtube.com/watch?v=-Poq4ho22Ek
 
 Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0): crédito siempre.
 
+## Para los próximos videos (Valentín, 09/12 tarde: el partido 2 quedó "perfecto para subir")
+**Mentiras y apuradas (que sea más divertido, pero sin abusar: un par de manos por partido):**
+- Mentir más con el envido: si el mano no canta, el pie puede cantar real envido o falta envido sin nada.
+- Apuradas en cadena: por ejemplo, GPT tiene 3 de envido y Claude 7; Claude tira sin cantar, GPT lo apura con
+  envido, y Claude, sin nada, le sube con envido otra vez, real envido o falta envido.
+- Apurar con truco o retruco en la última baza, tirando la última carta sin tener nada.
+- **Obligación de cantar:** si el rival está a un punto de ganar (ej. GPT 12 vs Claude 14), GPT TIENE que cantar truco
+  aunque no tenga nada: si Claude no quiere, GPT suma uno, y si quiere, Claude igual ganaba con cualquier mano.
+  (En el partido 2 no lo cantó: corregir esa lógica en el cerebro.)
+**Cantos más reales:**
+- Nada de vale cuatro con un 2 y un 3: es muy poco. Que la mano se vaya desarrollando (ver una o dos bazas) antes de
+  retrucar o pedir vale cuatro, salvo con cartas muy fuertes (ancho de espada, de basto, sietes bravos).
+**Visual:**
+- Anotador mejor, más lindo, como el del video de Santi Fiorino (pizarra o anotador de papel con fósforos/palitos
+  dibujados de verdad, que se tachan al sumar).
+- Tipografía más linda y **minimalista**: menos cosas en pantalla, menos contornos gruesos, una o dos fuentes como
+  mucho, jerarquía clara.
+**Partido "real" con 2 IAs de verdad (Valentín preguntó si se puede: SÍ):**
+- Un árbitro en Python reparte al azar y le pasa a cada IA SOLO lo que puede ver (sus 3 cartas, las de la mesa, el
+  marcador, lo cantado). Claude (API de Anthropic) y ChatGPT (API de OpenAI) deciden cada jugada por su cuenta y
+  devuelven la jugada + una frase para decir + un pensamiento. El árbitro valida que sea legal y registra todo en
+  `partidos/partidoN.json`; de ahí sale el guion y el video con el pipeline de siempre.
+- Necesita las claves de API (Anthropic y OpenAI) como secretos de GitHub y correr en un workflow. Cuesta centavos
+  por partido. Ventaja: "nadie arregló nada", el resultado es real (bueno para el título y para el canal).
+
 ## Pendiente
 - Que Valentín cree el canal de truco ("Truco de Máquinas" / "IA Truquera") y corra el workflow
   "Conectar canal de truco". Recomendación: partido largo + shorts en ese canal (el short enlaza al video largo
   solo dentro del mismo canal, y Boludatos tiene otro público).
-- Publicar partido 2 y sus 3 shorts cuando dé el OK.
+- Partido 2 y sus 3 shorts: OK de Valentín para publicar (09/12). Falta decidir dónde (canal de truco o Boludatos).
 - Ideas para mejorar los shorts: que duren 35-45 s (hoy 54-59), gancho todavía más fuerte, serie de revanchas a 30
   votadas en comentarios, sumar Gemini y Grok (torneo).
 - La final vieja 177 (cola del 31/12) tiene jugadas sin sentido: rehacer o sacar.
