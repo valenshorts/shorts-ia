@@ -495,7 +495,7 @@ def cuadro(n):
     elif tipo == "rebobina":
         k = tl / dur
         f = max(0, int((1 - k) * 8))
-        base = img(f"vuelo_{orden[0]}_{f}")
+        base = img(f"vuelo_{orden[0]}_{f}") if orden else zoom(img("wide_D0"), 1.0 + 0.1 * (1 - k))
         base = ImageChops.offset(base, int(random.uniform(-30, 30)), 0)
         a = np.asarray(base).astype(np.float32)
         a = a.mean(axis=2, keepdims=True).repeat(3, 2) * 0.8 + np.array([10, 20, 40])

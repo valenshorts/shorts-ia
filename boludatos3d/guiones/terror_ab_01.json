@@ -9,7 +9,8 @@
   },
   {
    "texto": "Un mensaje de tu propio número: no mires la puerta.",
-   "plano": "celu_msg"
+   "plano": "celu_msg",
+   "mensaje": "no mires la puerta"
   },
   {
    "texto": "Obvio que mirás la puerta, pelotudo.",
@@ -25,7 +26,8 @@
   },
   {
    "texto": "El celular vibra otra vez: si te movés, te ve.",
-   "plano": "figura_cerca"
+   "plano": "figura_cerca",
+   "mensaje": "si te movés, te ve"
   },
   {
    "texto": "A: saltás por la ventana. B: te tapás con la frazada y rezás.",
