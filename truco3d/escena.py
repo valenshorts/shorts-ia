@@ -100,61 +100,162 @@ def texto(cuerpo, loc, rot, size, m):
     o.data.materials.append(m)
     return o
 
-# ---------------------------------------------------------------- sala
-M_PISO = mat_madera("piso", (0.05, 0.025, 0.012), (0.11, 0.06, 0.03), 2.0, anillos=False)
-M_PARED = mat("pared", (0.06, 0.035, 0.025), 0.8)
-bpy.ops.mesh.primitive_plane_add(size=30)
-bpy.context.active_object.data.materials.append(M_PISO)
-caja((0, 4.0, 3), (14, 0.2, 6), M_PARED)
-caja((-4.5, 0, 3), (0.2, 14, 6), M_PARED)
-caja((4.5, 0, 3), (0.2, 14, 6), M_PARED)
-# repisa con botellas al fondo, apenas iluminada
-M_VIDRIO_V = mat("vidrio_verde", (0.05, 0.25, 0.08), 0.1, trans=0.6)
-M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
-caja((0, 3.8, 1.9), (5, 0.4, 0.06), mat_madera("repisa", (0.12, 0.06, 0.03), (0.2, 0.1, 0.05)))
-for i in range(11):
-    x = -2.3 + i * 0.46 + random.uniform(-0.05, 0.05)
-    h = random.uniform(0.35, 0.55)
-    cil((x, 3.75, 1.93 + h / 2), 0.07, h, M_VIDRIO_V if i % 3 else M_VIDRIO_A, v=16)
-# mesas del fondo con gente (siluetas) y una tele
-M_GENTE = mat("gente", (0.05, 0.04, 0.035), 0.8)
-M_TELE = mat("tele", (0.1, 0.2, 0.4), 0.3, emis=((0.25, 0.45, 1.0), 0.9))
-for gx, gy in ((-2.6, 2.4), (-1.9, 2.9), (2.4, 2.5), (3.0, 2.0), (1.6, 3.1)):
-    cil((gx, gy, 0.55), 0.17, 1.1, M_GENTE, v=16)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(gx, gy, 1.25))
-    bpy.context.active_object.data.materials.append(M_GENTE)
-cil((-2.25, 2.65, 0.72), 0.45, 0.04, M_GENTE, v=32)
-cil((2.7, 2.3, 0.72), 0.45, 0.04, M_GENTE, v=32)
-caja((2.6, 3.85, 2.6), (1.3, 0.06, 0.75), M_TELE)
-caja((2.6, 3.88, 2.6), (1.4, 0.04, 0.85), M_PANTALLA if "M_PANTALLA" in dir() else M_PARED)
-# cartel de neón cálido en la pared
-M_NEON = mat("neon", (1, 0.4, 0.2), 0.5, emis=((1.0, 0.35, 0.15), 6))
-t = texto("TRUCO", (0, 3.88, 3.3), (math.radians(90), 0, 0), 0.6, M_NEON)
 
-# ---------------------------------------------------------------- mesa
-M_MESA = mat_madera("mesa", (0.32, 0.12, 0.04), (0.55, 0.25, 0.08), 9.0)
-M_PATA = mat("pata", (0.08, 0.04, 0.02), 0.4)
-cil((0, 0, 0.74), 1.15, 0.06, M_MESA, v=96)
-cil((0, 0, 0.37), 0.08, 0.7, M_PATA, v=24)
-cil((0, 0, 0.03), 0.45, 0.06, M_PATA, v=32)
-# cervezas y botella
-M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.15))
-M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
-for x in (-0.55, 0.55):
-    cil((x, 0.62, 0.77 + 0.13), 0.075, 0.26, M_CERVEZA, v=24)
-    cil((x, 0.62, 0.77 + 0.27), 0.077, 0.03, M_ESPUMA, v=24)
-cil((0.12, 0.78, 0.77 + 0.22), 0.07, 0.44, M_VIDRIO_A, v=24)
-cil((0.12, 0.78, 0.77 + 0.5), 0.07, 0.12, M_VIDRIO_A, v=24, r2=0.025)
-# lámpara colgante
-M_PANTALLA = mat("pantalla", (0.05, 0.05, 0.05), 0.4, metal=0.6)
-M_FOCO = mat("foco", (1, 0.8, 0.5), 0.3, emis=((1.0, 0.72, 0.4), 30))
-cil((0, 0, 2.35), 0.42, 0.32, M_PANTALLA, v=48, r2=0.08)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(0, 0, 2.17))
-bpy.context.active_object.data.materials.append(M_FOCO)
-# (sin cable: tapaba el cartel)
+# ---------------------------------------------------------------- patio (estilo partido de truco después del asado)
+SET = G.get("set", "bar")
+PATIO = SET == "patio"
+if PATIO:
+    M_BALD = bpy.data.materials.new("baldosa")
+    nt = M_BALD.node_tree; b = nt.nodes["Principled BSDF"]
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    entrada(br, "Color1").default_value = (0.42, 0.16, 0.09, 1)
+    entrada(br, "Color2").default_value = (0.36, 0.13, 0.07, 1)
+    entrada(br, "Mortar").default_value = (0.55, 0.5, 0.45, 1)
+    entrada(br, "Scale").default_value = 1.6
+    entrada(br, "Mortar Size").default_value = 0.012
+    br.offset = 0.0
+    pos = nt.nodes.new("ShaderNodeNewGeometry")
+    nt.links.new(pos.outputs["Position"], entrada(br, "Vector"))
+    entrada(br, "Brick Width").default_value = 0.4
+    entrada(br, "Row Height").default_value = 0.4
+    entrada(br, "Scale").default_value = 1.0
+    entrada(b, "Roughness").default_value = 0.7
+    nt.links.new(br.outputs["Color"], entrada(b, "Base Color"))
+    bpy.ops.mesh.primitive_plane_add(size=30)
+    bpy.context.active_object.data.materials.append(M_BALD)
+    # pared de ladrillo visto al fondo y medianera blanca a la izquierda
+    def mat_ladrillo(nombre, rot):
+        m = bpy.data.materials.new(nombre)
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        entrada(br, "Color1").default_value = (0.55, 0.2, 0.1, 1)
+        entrada(br, "Color2").default_value = (0.42, 0.14, 0.07, 1)
+        entrada(br, "Mortar").default_value = (0.7, 0.66, 0.6, 1)
+        entrada(br, "Mortar Size").default_value = 0.012
+        entrada(br, "Brick Width").default_value = 0.25
+        entrada(br, "Row Height").default_value = 0.075
+        entrada(br, "Scale").default_value = 1.0
+        entrada(b, "Roughness").default_value = 0.85
+        pos = nt.nodes.new("ShaderNodeNewGeometry")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        entrada(mp, "Rotation").default_value = rot
+        nt.links.new(pos.outputs["Position"], entrada(mp, "Vector"))
+        nt.links.new(mp.outputs["Vector"], entrada(br, "Vector"))
+        nt.links.new(br.outputs["Color"], entrada(b, "Base Color"))
+        return m
+    M_LAD = mat_ladrillo("ladrillo", (math.radians(-90), 0, 0))
+    M_LAD_L = mat_ladrillo("ladrillo_lado", (math.radians(-90), 0, math.radians(-90)))
+    caja((0, 4.2, 1.4), (14, 0.25, 2.8), M_LAD)
+    M_MED = mat("medianera", (0.82, 0.8, 0.74), 0.9)
+    caja((-4.6, 0, 1.6), (0.25, 14, 3.2), M_MED)
+    caja((4.6, 0, 1.4), (0.25, 14, 2.8), M_LAD_L)
+    # parrilla de material con la chimenea, a la derecha del fondo
+    caja((0.0, 3.7, 0.45), (2.0, 0.8, 0.9), M_LAD)
+    caja((0.0, 3.9, 1.65), (2.0, 0.45, 1.5), M_LAD)
+    caja((0.0, 3.95, 2.9), (0.6, 0.35, 1.2), M_LAD)
+    M_FIERRO = mat("fierro", (0.03, 0.03, 0.03), 0.45, metal=0.8)
+    M_BRASA = mat("brasa", (0.3, 0.05, 0.0), 0.8, emis=((1.0, 0.25, 0.04), 2.5))
+    caja((0.0, 3.55, 0.92), (1.8, 0.6, 0.04), M_BRASA)
+    for i in range(14):
+        cil((-0.85 + i * 0.13, 3.55, 1.0), 0.008, 0.6, M_FIERRO, rot=(math.radians(90), 0, 0), v=8)
+    M_CHORI = mat("chori", (0.35, 0.1, 0.05), 0.45)
+    for i in range(4):
+        cil((-0.5 + i * 0.12, 3.5, 1.03), 0.025, 0.22, M_CHORI, rot=(math.radians(90), 0, 0), v=12)
+    # limonero en maceta y una soga con ropa, para que se sienta casa
+    M_TIERRA = mat("maceta", (0.45, 0.17, 0.08), 0.8)
+    M_TRONCO = mat("tronco", (0.18, 0.11, 0.06), 0.9)
+    M_HOJA = mat("hojas", (0.06, 0.28, 0.05), 0.7)
+    M_LIMON = mat("limon", (0.85, 0.75, 0.08), 0.5)
+    cil((2.9, 3.2, 0.3), 0.35, 0.6, M_TIERRA, r2=0.28)
+    cil((2.9, 3.2, 1.0), 0.06, 1.0, M_TRONCO)
+    for dx, dy, dz, r in ((0, 0, 1.75, 0.6), (-0.35, 0.1, 1.55, 0.45), (0.38, -0.1, 1.6, 0.45), (0.1, 0.2, 2.1, 0.4)):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(2.9 + dx, 3.2 + dy, dz))
+        bpy.context.active_object.data.materials.append(M_HOJA)
+    for dx, dz in ((-0.4, 1.4), (0.35, 1.5), (0.1, 1.95), (-0.15, 1.3), (0.5, 1.8)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(2.9 + dx, 2.85, dz))
+        bpy.context.active_object.data.materials.append(M_LIMON)
+    M_SOGA = mat("soga", (0.8, 0.78, 0.7), 0.8)
+    cil((-2.6, 3.6, 2.35), 0.006, 3.4, M_SOGA, rot=(0, math.radians(90), 0), v=6)
+    for i, c in enumerate(((0.15, 0.3, 0.75), (0.9, 0.9, 0.88), (0.75, 0.1, 0.1), (0.2, 0.55, 0.3))):
+        caja((-3.8 + i * 0.7, 3.6, 2.0), (0.42, 0.02, 0.62), mat(f"ropa{i}", c, 0.9))
+    # mesa de plástico roja (la de cervecería) con cerveza, vasos y sifón
+    M_ROJO = mat("plastico_rojo", (0.72, 0.03, 0.02), 0.35)
+    caja((0, 0, 0.745), (1.75, 1.15, 0.05), M_ROJO)
+    caja((0, -0.565, 0.71), (1.75, 0.03, 0.06), M_ROJO)
+    caja((0, 0.565, 0.71), (1.75, 0.03, 0.06), M_ROJO)
+    for dx in (-0.8, 0.8):
+        for dy in (-0.5, 0.5):
+            caja((dx, dy, 0.36), (0.06, 0.06, 0.72), M_ROJO)
+    M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
+    M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.1))
+    M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
+    M_VASO = mat("vaso", (0.9, 0.9, 0.9), 0.05, trans=0.9)
+    cil((0.6, 0.48, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
+    cil((0.6, 0.48, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
+    for x in (-0.42, 0.42):
+        cil((x, 0.42, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
+        cil((x, 0.42, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
+    M_SIFON = mat("sifon", (0.1, 0.3, 0.75), 0.08, trans=0.7)
+    M_CROMO = mat("cromo", (0.8, 0.8, 0.82), 0.15, metal=1.0)
+    cil((-0.6, 0.46, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
+    cil((-0.6, 0.46, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
+    caja((-0.55, 0.46, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
+else:
+    # ---------------------------------------------------------------- sala
+    M_PISO = mat_madera("piso", (0.05, 0.025, 0.012), (0.11, 0.06, 0.03), 2.0, anillos=False)
+    M_PARED = mat("pared", (0.06, 0.035, 0.025), 0.8)
+    bpy.ops.mesh.primitive_plane_add(size=30)
+    bpy.context.active_object.data.materials.append(M_PISO)
+    caja((0, 4.0, 3), (14, 0.2, 6), M_PARED)
+    caja((-4.5, 0, 3), (0.2, 14, 6), M_PARED)
+    caja((4.5, 0, 3), (0.2, 14, 6), M_PARED)
+    # repisa con botellas al fondo, apenas iluminada
+    M_VIDRIO_V = mat("vidrio_verde", (0.05, 0.25, 0.08), 0.1, trans=0.6)
+    M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
+    caja((0, 3.8, 1.9), (5, 0.4, 0.06), mat_madera("repisa", (0.12, 0.06, 0.03), (0.2, 0.1, 0.05)))
+    for i in range(11):
+        x = -2.3 + i * 0.46 + random.uniform(-0.05, 0.05)
+        h = random.uniform(0.35, 0.55)
+        cil((x, 3.75, 1.93 + h / 2), 0.07, h, M_VIDRIO_V if i % 3 else M_VIDRIO_A, v=16)
+    # mesas del fondo con gente (siluetas) y una tele
+    M_GENTE = mat("gente", (0.05, 0.04, 0.035), 0.8)
+    M_TELE = mat("tele", (0.1, 0.2, 0.4), 0.3, emis=((0.25, 0.45, 1.0), 0.9))
+    for gx, gy in ((-2.6, 2.4), (-1.9, 2.9), (2.4, 2.5), (3.0, 2.0), (1.6, 3.1)):
+        cil((gx, gy, 0.55), 0.17, 1.1, M_GENTE, v=16)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(gx, gy, 1.25))
+        bpy.context.active_object.data.materials.append(M_GENTE)
+    cil((-2.25, 2.65, 0.72), 0.45, 0.04, M_GENTE, v=32)
+    cil((2.7, 2.3, 0.72), 0.45, 0.04, M_GENTE, v=32)
+    caja((2.6, 3.85, 2.6), (1.3, 0.06, 0.75), M_TELE)
+    caja((2.6, 3.88, 2.6), (1.4, 0.04, 0.85), M_PANTALLA if "M_PANTALLA" in dir() else M_PARED)
+    # cartel de neón cálido en la pared
+    M_NEON = mat("neon", (1, 0.4, 0.2), 0.5, emis=((1.0, 0.35, 0.15), 6))
+    t = texto("TRUCO", (0, 3.88, 3.3), (math.radians(90), 0, 0), 0.6, M_NEON)
+
+    # ---------------------------------------------------------------- mesa
+    M_MESA = mat_madera("mesa", (0.32, 0.12, 0.04), (0.55, 0.25, 0.08), 9.0)
+    M_PATA = mat("pata", (0.08, 0.04, 0.02), 0.4)
+    cil((0, 0, 0.74), 1.15, 0.06, M_MESA, v=96)
+    cil((0, 0, 0.37), 0.08, 0.7, M_PATA, v=24)
+    cil((0, 0, 0.03), 0.45, 0.06, M_PATA, v=32)
+    # cervezas y botella
+    M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.15))
+    M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
+    for x in (-0.55, 0.55):
+        cil((x, 0.62, 0.77 + 0.13), 0.075, 0.26, M_CERVEZA, v=24)
+        cil((x, 0.62, 0.77 + 0.27), 0.077, 0.03, M_ESPUMA, v=24)
+    cil((0.12, 0.78, 0.77 + 0.22), 0.07, 0.44, M_VIDRIO_A, v=24)
+    cil((0.12, 0.78, 0.77 + 0.5), 0.07, 0.12, M_VIDRIO_A, v=24, r2=0.025)
+    # lámpara colgante
+    M_PANTALLA = mat("pantalla", (0.05, 0.05, 0.05), 0.4, metal=0.6)
+    M_FOCO = mat("foco", (1, 0.8, 0.5), 0.3, emis=((1.0, 0.72, 0.4), 30))
+    cil((0, 0, 2.35), 0.42, 0.32, M_PANTALLA, v=48, r2=0.08)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(0, 0, 2.17))
+    bpy.context.active_object.data.materials.append(M_FOCO)
+    # (sin cable: tapaba el cartel)
 
 # ---------------------------------------------------------------- sillas y jugadores (discos con cara)
-M_SILLA = mat_madera("silla", (0.15, 0.07, 0.03), (0.26, 0.13, 0.05), 5.0, anillos=False)
+M_SILLA = mat("silla_plastico", (0.88, 0.88, 0.86), 0.4) if PATIO else mat_madera("silla", (0.15, 0.07, 0.03), (0.26, 0.13, 0.05), 5.0, anillos=False)
 JUG = {"claude": {"x": -1.32, "color": (0.85, 0.24, 0.07), "aro": (0.98, 0.85, 0.75), "nombre": "CLAUDE"},
        "gpt": {"x": 1.32, "color": (0.02, 0.42, 0.28), "aro": (0.85, 1.0, 0.9), "nombre": "GPT"}}
 CARAS = {}
@@ -249,6 +350,7 @@ def carta_obj(nombre):
     return g
 
 MESA_Z = 0.775
+MAZO_Y = -0.3 if PATIO else -0.55
 CARTA = {}
 for k in ("claude", "gpt"):
     for n in MANOS[k]:
@@ -256,7 +358,7 @@ for k in ("claude", "gpt"):
 mazo = []
 for i in range(8):
     o = carta_obj("dorso")
-    o.location = (0.0, -0.55, MESA_Z + 0.004 * i)
+    o.location = (0.0, MAZO_Y, MESA_Z + 0.004 * i)
     o.rotation_euler = (math.pi, 0, math.radians(12))
     mazo.append(o)
 
@@ -273,22 +375,44 @@ def poner(o, pos, yaw, boca_arriba=True):
     o.rotation_euler = (0 if boca_arriba else math.pi, 0, yaw)
 
 # ---------------------------------------------------------------- luces y mundo
-w = bpy.data.worlds.new("w")
-sc.world = w
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.004, 0.003, 0.002, 1)
-ls = bpy.data.lights.new("lampara", "SPOT")
-ls.energy, ls.color, ls.spot_size, ls.spot_blend, ls.shadow_soft_size = 430, (1.0, 0.72, 0.42), math.radians(95), 0.8, 0.35
-o = bpy.data.objects.new("lampara", ls); col.objects.link(o); o.location = (0, 0, 2.15)
-lr = bpy.data.lights.new("relleno", "AREA")
-lr.energy, lr.color, lr.size = 120, (0.5, 0.6, 1.0), 4
-o = bpy.data.objects.new("relleno", lr); col.objects.link(o); o.location = (0, -3.5, 2.5)
-o.rotation_euler = (Vector((0, 0, 0.9)) - o.location).to_track_quat("-Z", "Y").to_euler()
-o.visible_glossy = False
-for k, j in JUG.items():
-    la = bpy.data.lights.new("rim_" + k, "POINT")
-    la.energy, la.color, la.shadow_soft_size = 60, j["color"], 0.3
-    o = bpy.data.objects.new("rim_" + k, la); col.objects.link(o)
-    o.location = (j["x"] * 1.25, 0.8, 1.6)
+if PATIO:
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    nt = w.node_tree
+    cielo = nt.nodes.new("ShaderNodeTexSky")
+    try:
+        cielo.sky_type = "NISHITA"; cielo.sun_elevation = math.radians(38); cielo.sun_rotation = math.radians(200)
+        cielo.sun_disc = False; cielo.air_density = 1.2
+    except Exception:
+        pass
+    nt.links.new(cielo.outputs["Color"], nt.nodes["Background"].inputs[0])
+    nt.nodes["Background"].inputs[1].default_value = 0.22
+    sol = bpy.data.lights.new("sol", "SUN")
+    sol.energy, sol.color, sol.angle = 2.6, (1.0, 0.9, 0.78), math.radians(3)
+    o = bpy.data.objects.new("sol", sol); col.objects.link(o)
+    o.rotation_euler = (math.radians(50), math.radians(-12), math.radians(-35))
+    lr = bpy.data.lights.new("relleno", "AREA")
+    lr.energy, lr.color, lr.size = 90, (0.85, 0.9, 1.0), 4
+    o = bpy.data.objects.new("relleno", lr); col.objects.link(o); o.location = (0, -3.5, 2.5)
+    o.rotation_euler = (Vector((0, 0, 0.9)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.visible_glossy = False
+else:
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.004, 0.003, 0.002, 1)
+    ls = bpy.data.lights.new("lampara", "SPOT")
+    ls.energy, ls.color, ls.spot_size, ls.spot_blend, ls.shadow_soft_size = 430, (1.0, 0.72, 0.42), math.radians(95), 0.8, 0.35
+    o = bpy.data.objects.new("lampara", ls); col.objects.link(o); o.location = (0, 0, 2.15)
+    lr = bpy.data.lights.new("relleno", "AREA")
+    lr.energy, lr.color, lr.size = 120, (0.5, 0.6, 1.0), 4
+    o = bpy.data.objects.new("relleno", lr); col.objects.link(o); o.location = (0, -3.5, 2.5)
+    o.rotation_euler = (Vector((0, 0, 0.9)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.visible_glossy = False
+    for k, j in JUG.items():
+        la = bpy.data.lights.new("rim_" + k, "POINT")
+        la.energy, la.color, la.shadow_soft_size = 60, j["color"], 0.3
+        o = bpy.data.objects.new("rim_" + k, la); col.objects.link(o)
+        o.location = (j["x"] * 1.25, 0.8, 1.6)
 
 # ---------------------------------------------------------------- cámaras
 cd = bpy.data.cameras.new("cam")
@@ -302,12 +426,23 @@ CAMS = {
     "MESA_BAJA": ((-0.8, -1.0, 1.22), (-0.3, -0.25, 0.78), 30),
     "CU_gpt": ((-0.35, -1.75, 1.28), (1.35, 0.1, 1.02), 40),
 }
+CAMS_H = {
+    "WIDE": ((0, -3.7, 1.85), (0, 0.25, 1.0), 27),
+    "MESA": ((0, -1.05, 2.05), (0, 0.02, 0.78), 26),
+    "CU_claude": ((0.55, -1.55, 1.3), (-1.32, 0.05, 1.12), 50),
+    "MESA_BAJA": ((-0.95, -1.05, 1.15), (-0.2, -0.15, 0.8), 34),
+    "CU_gpt": ((-0.55, -1.55, 1.3), (1.32, 0.05, 1.12), 50),
+    "POV_claude": ((-1.0, -0.42, 1.36), (1.32, 0.12, 1.05), 30),
+    "POV_gpt": ((1.0, -0.42, 1.36), (-1.32, 0.12, 1.05), 30),
+}
+if W > H:
+    CAMS = CAMS_H
 def poner_cam(nombre):
     loc, mira, lens = CAMS[nombre]
     cam.location = loc
     cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     cd.lens = lens
-    cd.dof.use_dof = nombre.startswith("CU") or nombre == "MESA_BAJA"
+    cd.dof.use_dof = nombre.startswith("CU") or nombre.startswith("POV") or nombre == "MESA_BAJA"
     cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
     cd.dof.aperture_fstop = 2.0
 
@@ -320,6 +455,8 @@ cy.device, cy.samples, cy.use_adaptive_sampling, cy.use_denoising = "CPU", MUEST
 cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 4, 2, 2, 4
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Punchy"
+if PATIO:
+    sc.view_settings.exposure = -0.25
 
 def ease(x):
     return x * x * (3 - 2 * x)
@@ -330,7 +467,7 @@ for tr in TRAB:
     rt = tr.get("reparto_t")
     # mazo: queda en la mesa
     for i, o in enumerate(mazo):
-        o.location = (0.0, -0.55, MESA_Z + 0.004 * i)
+        o.location = (0.0, MAZO_Y, MESA_Z + 0.004 * i)
     # cartas en mano (boca abajo frente a cada jugador) o jugadas
     cuenta = {"claude": 0, "gpt": 0}
     for k in ("claude", "gpt"):
@@ -346,7 +483,7 @@ for tr in TRAB:
                     if u <= 0:
                         o.location = (0, 0, -20)
                         continue
-                    ini = Vector((0.0, -0.55, MESA_Z + 0.04))
+                    ini = Vector((0.0, MAZO_Y, MESA_Z + 0.04))
                     e = ease(u)
                     pos = ini.lerp(pos, e) + Vector((0, 0, 0.25 * math.sin(math.pi * u)))
                     yaw = math.radians(12) + (yaw - math.radians(12)) * e + 6 * (1 - e)

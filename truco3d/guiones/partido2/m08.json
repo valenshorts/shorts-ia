@@ -1,0 +1,179 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "claude",
+ "base": "partido2_m08",
+ "titulo": "Truco en el patio, mano 8",
+ "titulo_mano": "MANO 8",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 13,
+  "gpt": 8
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "3c",
+   "2o",
+   "7b"
+  ],
+  "gpt": [
+   "6b",
+   "3b",
+   "3e"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Trece a ocho… reparto yo",
+   "accion": "repartir",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "un tres y un dos. Lo liquido acá"
+  },
+  {
+   "quien": "gpt",
+   "texto": "El envido está primero. ¡Real envido!",
+   "canto": "REAL ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "veintinueve otra vez. Y dos treses, la concha de la lora"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "siete de envido. Le regalo uno, no pasa nada"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Y al truco, quiero retruco!",
+   "canto": "RETRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "tension": 1
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "tengo un tres y un dos. No me voy a achicar"
+  },
+  {
+   "quien": "claude",
+   "texto": "Tres de copa",
+   "accion": "tirar",
+   "carta": "3c"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de basto",
+   "accion": "tirar",
+   "carta": "6b",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete de basto",
+   "accion": "tirar",
+   "carta": "7b",
+   "pensamiento_antes": "me guardo el dos para el final"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Tres de espada! Una y una",
+   "accion": "tirar",
+   "carta": "3e",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Y el tres de basto, querido",
+   "accion": "tirar",
+   "carta": "3b",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Dos de oro… no puede ser",
+   "accion": "tirar",
+   "carta": "2o",
+   "lenta": 1,
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 3
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Trece a doce! ¿Dónde está la cerveza ahora, eh?",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   70
+  ],
+  [
+   12,
+   54
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "13 A 12",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Cartas de partido2 (semilla 663323040), mano 8; jugadas revisadas a mano."
+}

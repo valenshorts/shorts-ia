@@ -25,9 +25,17 @@ def voces():
     carpeta = f"demo/truco/{PART}"
     os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
     lineas = []
+    G0 = json.load(open(GUIONES[0]))
     for gi, g in enumerate(GUIONES, 1):
         G = json.load(open(g))
-        lineas += [{"i": gi * 100 + i, "quien": e["quien"], "texto": e["texto"]} for i, e in enumerate(G["eventos"]) if "texto" in e]
+        # clave = mano*1000 + i; los pensamientos con voz van en i+300 (antes de la línea) e i+600 (después)
+        for i, e in enumerate(G["eventos"]):
+            if "texto" in e:
+                lineas.append({"i": gi * 1000 + i, "quien": e["quien"], "texto": e["texto"]})
+            if G.get("formato") == "h":
+                for off, k in ((300, "pensamiento_antes"), (600, "pensamiento")):
+                    if e.get(k):
+                        lineas.append({"i": gi * 1000 + off + i, "quien": e["quien"], "texto": e[k][0].upper() + e[k][1:]})
     json.dump(lineas, open(f"{REPO}/{carpeta}/lineas.json", "w"), ensure_ascii=False, indent=1)
     print(f"{len(lineas)} líneas, {sum(len(l['texto']) for l in lineas)} caracteres")
     sh("git", "-C", REPO, "add", f"{carpeta}/lineas.json")
@@ -38,6 +46,7 @@ def voces():
     time.sleep(3)
     sh("gh", "api", "-X", "POST", "repos/valenshorts/shorts-ia/actions/workflows/voces_truco.yml/dispatches",
        "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", "inputs[voz_gpt]=argentina",
+       "-f", f"inputs[voz_narrador]={G0.get('voz_narrador', '')}",
        "-f", f"inputs[estabilidad]={json.load(open(GUIONES[0])).get('estabilidad', 0.35)}", cwd=REPO)
     for _ in range(150):
         time.sleep(10)
@@ -57,8 +66,8 @@ def voces():
         shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
         mio = {}
         for k, v in t.items():
-            if int(k) // 100 == gi:
-                i = int(k) % 100
+            if int(k) // 1000 == gi:
+                i = int(k) % 1000
                 shutil.copy(f"{REPO}/{carpeta}/voces/{int(k):02d}.wav", f"{dst}/{i:02d}.wav")
                 mio[str(i)] = v
         json.dump(mio, open(f"{dst}/tiempos.json", "w"), ensure_ascii=False)

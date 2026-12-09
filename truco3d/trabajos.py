@@ -25,6 +25,11 @@ GEN = CU_DIR or O
 est = 0
 plan = []
 for i, e in enumerate(G["eventos"]):
+    if e.get("quien") == "narrador":
+        if e.get("rotulo"):
+            for bb in (0, 1):
+                cu(e["rotulo"]["q"], 0, {"sonrisa": 1}, bb)
+        continue
     if "texto" not in e:
         continue
     q, p = e["quien"], e.get("pose", {})
@@ -32,6 +37,9 @@ for i, e in enumerate(G["eventos"]):
         cu(q, est, p, b)
     if e.get("pensamiento_antes") or e.get("pensamiento"):
         cu(q, est, dict(p, mirada=1), 0)
+        if G.get("formato") == "h":      # punto de vista del que piensa: el rival enfrente y sus cartas en primer plano
+            for jj in sorted({est, est + (1 if e.get("accion") == "tirar" else 0)}):
+                add({"out": f"{O}/pov_{q}_J{jj}.png", "cam": f"POV_{q}", "jugadas": jug(jj), "repartido": True})
     if e.get("sena"):
         cu(q, est + 1, {"ceja": -1, "sonrisa": 1}, 0)
     if e.get("tension"):              # reacción del otro: transpira

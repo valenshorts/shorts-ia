@@ -64,7 +64,9 @@ def render():
         sh(sys.executable, "-m", "pip", "install", "-q", "bpy", "--break-system-packages")
     sh(sys.executable, f"{K}/trabajos.py", GUION, REND, TR)
     env = dict(os.environ, GUION=GUION)
-    for nombre, res in (("trab_alta.json", ("540", "960", "14")), ("trab_baja.json", ("432", "768", "7"))):
+    resol = (("trab_alta.json", ("960", "540", "14")), ("trab_baja.json", ("768", "432", "7"))) if G.get("formato") == "h" else \
+            (("trab_alta.json", ("540", "960", "14")), ("trab_baja.json", ("432", "768", "7")))
+    for nombre, res in resol:
         tr = [x for x in json.load(open(f"{TR}/{nombre}")) if not os.path.exists(x["out"])]
         if not tr:
             continue
@@ -84,14 +86,15 @@ def montar(final):
                PRESET="slow" if final else "veryfast", CRF="16" if final else "20")
     salida = f"{TR}/{BASE}{'' if final else '_prueba'}.mp4"
     shutil.rmtree(f"{TR}/control", ignore_errors=True)
-    sh(sys.executable, f"{K}/montaje.py", salida, VOC if os.path.exists(f"{VOC}/tiempos.json") else "", env=env)
+    sh(sys.executable, f"{K}/{'montaje_h.py' if G.get('formato') == 'h' else 'montaje.py'}", salida, VOC if os.path.exists(f"{VOC}/tiempos.json") else "", env=env)
     from PIL import Image
     fs = sorted(glob.glob(f"{TR}/control/*.jpg"))
-    ims = [Image.open(f).resize((180, 320)) for f in fs]
-    cols = 10
-    hoja = Image.new("RGB", (180 * cols, 320 * ((len(ims) + cols - 1) // cols)))
+    tw, th = (320, 180) if G.get("formato") == "h" else (180, 320)
+    ims = [Image.open(f).resize((tw, th)) for f in fs]
+    cols = 6 if G.get("formato") == "h" else 10
+    hoja = Image.new("RGB", (tw * cols, th * ((len(ims) + cols - 1) // cols)))
     for i, im in enumerate(ims):
-        hoja.paste(im, ((i % cols) * 180, (i // cols) * 320))
+        hoja.paste(im, ((i % cols) * tw, (i // cols) * th))
     hoja.save(f"{TR}/control/hoja.jpg")
     print("video:", salida, "· hoja:", f"{TR}/control/hoja.jpg")
 
