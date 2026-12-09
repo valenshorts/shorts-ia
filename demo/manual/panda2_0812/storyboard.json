@@ -1,0 +1,290 @@
+{
+  "id": "181",
+  "title": "El panda parte 2: hace la vertical para mear y China lo alquila",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.4,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Volvió el hijo de puta en blanco y negro, y tiene más secretos el muy pelotudo."
+    },
+    {
+      "key": "morfa",
+      "text": "Se morfa entre doce y treinta y ocho kilos de bambú por día. Y como casi no lo digiere, vive en modo ahorro, el vago de mierda."
+    },
+    {
+      "key": "energia",
+      "text": "Gasta tan poca energía que lo compararon con un perezoso. Un oso con batería baja, boludo."
+    },
+    {
+      "key": "pis",
+      "text": "Para marcar territorio, el macho se para de manos y mea lo más alto que puede en el árbol. Haciendo la vertical, el forro."
+    },
+    {
+      "key": "mellizos",
+      "text": "Si tiene mellizos, en la naturaleza casi siempre cría a uno solo y al otro lo deja. Madre del año, la concha de la lora."
+    },
+    {
+      "key": "china",
+      "text": "Y casi todos los pandas de los zoológicos son de China, que los alquila a un palo verde por año. Un garca de peluche."
+    },
+    {
+      "key": "cierre",
+      "text": "Vago, meón y carísimo. Y vos igual lo amás, gil. Por eso volvió el hijo de puta en blanco y negro."
+    }
+  ],
+  "keywords": [
+    "panda",
+    "blanco",
+    "negro",
+    "secretos",
+    "bambú",
+    "kilos",
+    "digiere",
+    "ahorro",
+    "energía",
+    "perezoso",
+    "batería",
+    "territorio",
+    "manos",
+    "árbol",
+    "vertical",
+    "mellizos",
+    "zoológicos",
+    "china",
+    "palo"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "volvió"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "perezoso"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "vertical"
+    },
+    {
+      "tipo": "campana",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "palo"
+    },
+    {
+      "tipo": "boom",
+      "escena": 6,
+      "gain": 0.4,
+      "palabra": "volvió"
+    }
+  ],
+  "idea": {
+    "title": "El panda parte 2: hace la vertical para mear y China lo alquila",
+    "yt_title": "El panda hace la vertical para mear 🐼",
+    "narration": "Se morfa entre doce y treinta y ocho kilos de bambú por día. Y como casi no lo digiere, vive en modo ahorro, el vago de mierda. Gasta tan poca energía que lo compararon con un perezoso. Un oso con batería baja, boludo. Para marcar territorio, el macho se para de manos y mea lo más alto que puede en el árbol. Haciendo la vertical, el forro. Si tiene mellizos, en la naturaleza casi siempre cría a uno solo y al otro lo deja. Madre del año, la concha de la lora. Y casi todos los pandas de los zoológicos son de China, que los alquila a un palo verde por año. Un garca de peluche. Vago, meón y carísimo. Y vos igual lo amás, gil. Por eso volvió el hijo de puta en blanco y negro.",
+    "scenes": [
+      {
+        "image": "cartoon el panda parte 2"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "panda",
+      "animales",
+      "osos"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "vertical",
+      "millón"
+    ],
+    "question": "¿Sabías que el panda hace la vertical para mear? 🐼",
+    "tiktok": "El bicho más hijo de puta #2: este bicho hace la vertical para mear más alto, cría a un solo mellizo y encima lo alquilan a un palo verde por año 🐼 ¿Qué bicho querés que putee? 👇 #panda #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-15"
+  },
+  "serie": 2,
+  "estrella": true
+}

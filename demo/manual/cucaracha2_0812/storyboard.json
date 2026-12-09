@@ -1,0 +1,292 @@
+{
+  "id": "180",
+  "title": "La cucaracha parte 2: aguanta un mes sin comer y la radiación",
+  "nota": "Creado con canal.py nuevo el 08/12.",
+  "pause": 0.12,
+  "tail": 0.4,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "¿Te acordás de la hija de puta sin cabeza? Volvió, boludo, y tiene más trucos."
+    },
+    {
+      "key": "hambre",
+      "text": "Aguanta un mes entero sin comer, la muy forra. Vos no aguantás dos horas sin abrir la heladera."
+    },
+    {
+      "key": "aplasta",
+      "text": "Se aplasta hasta quedar finita y se mete por una rendija de tres milímetros, la concha de la lora."
+    },
+    {
+      "key": "corre",
+      "text": "Corre cincuenta veces su largo por segundo. Si fueras vos, irías a más de trescientos kilómetros por hora, gordo."
+    },
+    {
+      "key": "come",
+      "text": "Come de todo: pegamento, jabón, pelo y el lomo de tus libros. Una aspiradora con patas, el sorete."
+    },
+    {
+      "key": "radiacion",
+      "text": "Y aguanta por lo menos seis veces la radiación que te mata a vos, la puta madre."
+    },
+    {
+      "key": "crias",
+      "text": "Encima a la hembra le alcanza con un solo polvo para largar crías casi toda la vida. La turra no para."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que si la pisás y se va caminando, no te hagas el sorprendido: es la hija de puta sin cabeza."
+    }
+  ],
+  "keywords": [
+    "cabeza",
+    "trucos",
+    "mes",
+    "comer",
+    "heladera",
+    "aplasta",
+    "rendija",
+    "milímetros",
+    "corre",
+    "trescientos",
+    "kilómetros",
+    "pegamento",
+    "jabón",
+    "libros",
+    "aspiradora",
+    "radiación",
+    "crías"
+  ],
+  "caption_replace": [
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.6,
+      "palabra": "volvió"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "aplasta"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "trescientos"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "radiación"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.4,
+      "palabra": "cabeza"
+    }
+  ],
+  "idea": {
+    "title": "La cucaracha parte 2: aguanta un mes sin comer y la radiación",
+    "yt_title": "La cucaracha volvió y es peor 🪳",
+    "narration": "Aguanta un mes entero sin comer, la muy forra. Vos no aguantás dos horas sin abrir la heladera. Se aplasta hasta quedar finita y se mete por una rendija de tres milímetros, la concha de la lora. Corre cincuenta veces su largo por segundo. Si fueras vos, irías a más de trescientos kilómetros por hora, gordo. Come de todo: pegamento, jabón, pelo y el lomo de tus libros. Una aspiradora con patas, el sorete. Y aguanta por lo menos seis veces la radiación que te mata a vos, la puta madre. Encima a la hembra le alcanza con un solo polvo para largar crías casi toda la vida. La turra no para. Así que si la pisás y se va caminando, no te hagas el sorprendido: es la hija de puta sin cabeza.",
+    "scenes": [
+      {
+        "image": "cartoon la cucaracha parte 2"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "cucaracha",
+      "animales",
+      "insectos"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "mes",
+      "radiación"
+    ],
+    "question": "¿Sabías que la cucaracha aguanta un mes sin comer? 🪳",
+    "tiktok": "El bicho más hijo de puta #1: este bicho aguanta un mes sin comer, se mete por una rendija de 3 mm y banca la radiación que te mata a vos 🪳 ¿Qué bicho querés que putee? 👇 #cucaracha #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-15"
+  },
+  "serie": 1,
+  "estrella": true
+}
