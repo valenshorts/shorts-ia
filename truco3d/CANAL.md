@@ -52,3 +52,11 @@ semana entera de contenido con UNA sola tanda de voces.
 3. **Crear la cuenta de TikTok** (otro mail) y pasar el usuario. Al principio se sube a mano (como Boludatos).
 4. Decidir qué pasa con los videos de truco que ya están en Boludatos (175-179): quedan ahí, o se resuben al canal
    nuevo como arranque (recomendado: el partido completo 178 como primer video largo).
+
+## Instagram de Proyecto Truco (09/12)
+- `truco3d/canal/instagram.py` (en el workflow "Canal de truco (subida diaria)", también a las 14:15 y 21:15 AR):
+  sube como Reel UN Short por corrida, solo los que ya salieron en YouTube (`subidos.json`) y nunca los `largo`.
+  Texto: campo `instagram` de la cola (si no, título + descripción) + crédito de las cartas. Anota en `ig_subidos.json`.
+- Token: secreto `IG_TOKEN_TRUCO` (API con inicio de sesión de Instagram, cuenta profesional). Se renueva solo cada
+  7 días y se guarda cifrado en `ig_token_truco.enc`. Sin token no hace nada.
+- Cola 09/12: P2 (partido 2 del patio, largo) y P2-M3/M8/M9 (Shorts) esperan sus mp4 en `truco3d/canal/videos/`.

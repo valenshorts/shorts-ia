@@ -13,6 +13,8 @@ def pose_key(p): return "_".join(f"{k}{v}" for k, v in sorted(p.items())) or "n"
 # partido completo: los primeros planos (y los planos generales sin cartas jugadas) se renderizan UNA vez en
 # CU_DIR y se comparten entre todas las manos (en los primeros planos no se ven las cartas de la mesa).
 CU_DIR = os.environ.get("CU_DIR")
+if G.get("set") == "patio":
+    CU_DIR = None     # en el patio los primeros planos muestran la mesa (y el mazo cambia de lado): van por mano y por jugada
 def cu(q, est, pose, boca):
     if CU_DIR:
         out = f"{CU_DIR}/cu_{q}_J0_{pose_key(pose)}_{boca}.png"

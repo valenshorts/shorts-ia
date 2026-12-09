@@ -9,7 +9,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CORTES = {
     3: {"cold": "VALE CUATRO", "sub": "VALE CUATRO EN EL PATIO", "etiqueta": "MANO 3"},
     8: {"cold": "RETRUCO", "sub": "LA REMONTADA", "etiqueta": "MANO 8"},
-    9: {"cold": "TRUCO", "sub": "LA ÚLTIMA MANO", "etiqueta": "14 A 12"},
+    9: {"cold": "ENVIDO", "sub": "LA ÚLTIMA MANO", "etiqueta": "13 A 12"},
 }
 for n, c in CORTES.items():
     g = json.load(open(os.path.join(AQUI, f"m{n:02d}.json")))
