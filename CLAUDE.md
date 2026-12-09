@@ -83,6 +83,11 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
 - **NUNCA texto que se salga de su caja** (orden de Valentín, 08/12, pasó en 167): globos de diálogo y carteles SOLO con
   `C.globo(ctx,t,t0,txt,x,y,{col,size})` / `C.cartel(ctx,t,t0,txt,x,y,{col,size})` (miden el texto y agrandan la caja).
   `validar` tira ERROR si un film.js arma su propio globo/cartel. Igual, mirar en la hoja que ningún texto toque el borde.
+- **NUNCA textos que se pisan** (Valentín, 09/12, pasó en el cierre de panda2: VAGO/MEÓN/CARÍSIMO en una fila).
+  Palabras sueltas: apiladas (una debajo de otra) o una por vez, nunca varias en la misma fila. Un texto grande
+  reemplaza al cartelito que estaba en ese lugar (no se suman). Ningún texto encima de la cara del bicho.
+  Contadores con unidad en plural ("6 VECES"): texto fijo con pop, no `C.count` (muestra "1 VECES").
+  `revisar` deja `denso_<c>.png` (1,5 cuadros por segundo): MIRARLO SIEMPRE antes de publicar.
 
 ## Prohibido
 - Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;

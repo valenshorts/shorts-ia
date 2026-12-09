@@ -692,6 +692,14 @@ def revisar(carpetas, manual=False, tt=False):
             hoja.paste(i, (0, y)); y += i.height
         hoja.save(f'{OUT}/hoja.png')
         print('hoja:', f'{OUT}/hoja.png', '(mirarla solo si algo dice MIRAR, o para chequear el dibujo una vez)')
+    # 09/12 (Valentín: "se superponen las palabras al final del panda"): hoja densa, 1,5 cuadros por segundo, para
+    # buscar textos que se pisan entre sí o tapan al bicho. MIRARLA SIEMPRE antes de publicar un video nuevo.
+    for c in carpetas:
+        mp4 = f'{REPO}/manual/{c}.mp4' if manual else f'{REPO}/demo/plugin/{c}/video.mp4'
+        if os.path.exists(mp4):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', 'fps=1.5,scale=216:-1,tile=10x7',
+                            '-frames:v', '1', f'{OUT}/denso_{c}.png'])
+            print(f'MIRAR {OUT}/denso_{c}.png: ningún texto pisando otro texto ni la cara del bicho')
 
 
 # ---------------------------------------------------------------- pedidos
