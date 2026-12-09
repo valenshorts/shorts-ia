@@ -12,3 +12,4 @@
 - 08/12 Cortos de YouTube hechos para 158-165 (manual/yt/). OJO rata_topo: el corte sacó cáncer y oxígeno (corto.py elige por cantidad de puteadas); si se quiere otro corte: "yt_saltear" en el storyboard y canal.py corto rata_topo
 - 08/12 170-174 (mosca, koala, estrella de mar, langosta, hormiga zombi) NO están en la cola de YouTube aunque una nota vieja decía que sí: preguntar a Valentín si los publica (no cumplen la regla del insulto primero).
 - 09/12 PENDIENTE (Valentín, 09/12): hacer un video de truco al estilo de https://www.youtube.com/watch?v=-Poq4ho22Ek (le pareció épico). No se pudo abrir el video desde el chat: verlo primero y copiar el formato.
+- 09/12 Terror nuevo 'El audio de tu vieja' (terror_vieja_01, 40 s) ARMADO, SIN publicar: Valentín lo mira. 178/179 reemplazados con diálogos más naturales (estabilidad 0.35). El terror_ab_01 (puerta/figura) quedó descartado por Valentín ('genérico').
