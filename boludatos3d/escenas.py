@@ -322,49 +322,103 @@ def puerta(abierta):
     caja((2.85, 6.0, 1.5), (0.1, 4, 3), pas)
     caja((1.9, 6.0, 3.0), (1.8, 4, 0.1), pas)
 
-def figura(y, z0=0.0, x=1.9):
-    negro = mat("sombra", (0.005, 0.005, 0.005), rug=1.0)
-    cil((x, y, 1.25 + z0), 0.22, 2.2, negro, r2=0.15)
-    esfera((x, y, 2.55 + z0), 0.24, negro, esc=(1, 1, 1.25))
-    for dx in (-0.08, 0.08):
-        esfera((x + dx, y - 0.2, 2.6 + z0), 0.035, mat("ojo", (1, 1, 0.9), emis=25))
-    for lado in (-1, 1):
-        cil((x + lado * 0.28, y, 1.0 + z0), 0.05, 1.9, negro, rot=(0, math.radians(8 * lado), 0))
+def figura(y, z0=0.0, x=1.9, cara=True):
+    """La criatura: flaca, más alta que la puerta, brazos que le llegan a las rodillas, cabeza ladeada."""
+    negro = mat("sombra", (0.004, 0.004, 0.004), rug=1.0)
+    for lado in (-1, 1):                                       # piernas
+        cil((x + lado * 0.1, y, 0.55 + z0), 0.045, 1.1, negro, rot=(0, math.radians(-3 * lado), 0))
+    cil((x, y, 1.45 + z0), 0.11, 0.9, negro, r2=0.2)          # torso (más ancho arriba)
+    esfera((x, y, 1.95 + z0), 0.24, negro, esc=(1.25, 0.6, 0.55))   # hombros
+    cil((x + 0.02, y, 2.2 + z0), 0.045, 0.3, negro)            # cuello largo
+    cabeza = esfera((x + 0.06, y, 2.48 + z0), 0.17, negro, esc=(0.85, 0.85, 1.25))
+    cabeza.rotation_euler = (0, math.radians(18), 0)
+    for lado in (-1, 1):                                       # brazos largos colgando
+        cil((x + lado * 0.32, y, 1.45 + z0), 0.035, 1.1, negro, rot=(0, math.radians(6 * lado), 0))
+        cil((x + lado * 0.36, y, 0.75 + z0), 0.028, 0.5, negro, rot=(0, math.radians(-4 * lado), 0))
+        for d in (-0.03, 0.0, 0.03):                           # dedos finos
+            cil((x + lado * 0.37 + d, y, 0.42 + z0), 0.008, 0.2, negro)
+    if cara:
+        brillo = mat("ojo", (1.0, 0.9, 0.7), emis=7)
+        esfera((x + 0.0, y - 0.15, 2.53 + z0), 0.011, brillo, seg=12)
+        esfera((x + 0.11, y - 0.14, 2.565 + z0), 0.008, brillo, seg=12)
+        dientes = mat("dientes", (0.85, 0.82, 0.7), emis=1.2)
+        rr = random.Random(3)
+        for j in range(15):                                    # sonrisa de oreja a oreja, dientes desparejos
+            ang = math.radians(200 + j * 10)
+            esfera((x + 0.06 + 0.14 * math.cos(ang), y - 0.155, 2.43 + z0 + 0.055 * math.sin(ang)),
+                   0.006 + 0.004 * rr.random(), dientes, esc=(1, 1, 1.6 + rr.random()), seg=8)
 
-def celular(encendido):
+def celular(encendido, hora=True):
     caja((-0.6, 1.8, 0.72), (0.18, 0.34, 0.02), mat("cel", (0.02, 0.02, 0.02), rug=0.2), bisel=0.01)
     if encendido:
-        caja((-0.6, 1.8, 0.732), (0.16, 0.31, 0.002), mat("pant", (0.6, 0.75, 1.0), emis=6))
-        luz("POINT", (-0.6, 1.8, 0.9), 15 * encendido, (0.6, 0.75, 1.0))
+        caja((-0.6, 1.8, 0.732), (0.16, 0.31, 0.002), mat("pant", (0.10, 0.12, 0.20), emis=2.5 * encendido))
+        if hora:
+            t = texto("3:00", (-0.6, 1.83, 0.735), 0.055, mat("hora", (0.9, 0.95, 1.0), emis=12 * encendido), rot=(0, 0, 0))
+            t.data.extrude = 0.0005
+        luz("POINT", (-0.6, 1.8, 0.95), 18 * encendido, (0.6, 0.75, 1.0))
+
+def niebla(densidad=0.035):
+    """Un volumen grande de niebla: la luz del pasillo hace haces."""
+    m = bpy.data.materials.new("niebla"); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+    v = nt.nodes.new("ShaderNodeVolumePrincipled"); v.inputs["Density"].default_value = densidad
+    v.inputs["Color"].default_value = (0.8, 0.85, 1.0, 1)
+    nt.links.new(v.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
+    caja((0.5, 2.5, 1.5), (8.5, 12, 3.1), m)
+    bpy.context.scene.cycles.volume_step_rate = 3.0
+    bpy.context.scene.cycles.volume_max_steps = 64
 
 def escena_terror(plano, k, n):
     sc = limpiar()
-    sc.view_settings.exposure = 0.6
+    sc.view_settings.exposure = 0.7
+    sc.cycles.samples = max(MUESTRAS, 20)
     fondo((0.0, 0.0, 0.01), 0.3)
     cuarto()
-    parpadeo = 0.7 + 0.3 * (k % 2)
-    luz("AREA", (-3.5, -1.0, 1.8), 45, (0.35, 0.45, 0.85), 1.2, (0, 1, 1))   # luz de luna por la ventana
-    if plano in ("celu", "celu_msg"):
-        puerta(8); celular(1.0)
-        camara((-0.9 + 0.05 * k, 1.2, 1.25), (-0.6, 1.8, 0.72), 40, dof=0.75, fstop=1.4)
-    elif plano in ("puerta", "puerta2"):
-        puerta(18 if plano == "puerta" else 35 + 6 * k)
-        celular(0.4)
-        luz("POINT", (1.9, 6.5, 2.2), 300 * parpadeo, (1.0, 0.85, 0.6))
-        camara((-1.5, -1.8, 1.3), (1.9, 3.9, 1.2), 32)
-    elif plano in ("figura", "figura_cerca"):
-        puerta(55)
-        luz("POINT", (1.9, 7.2, 2.2), 260 * parpadeo, (1.0, 0.85, 0.6))
-        if plano == "figura":
-            figura(5.6, x=2.3)
-        else:
-            figura(4.6 - 0.15 * k)
-        camara((-1.2, -1.5, 1.3), (1.9, 5.0, 1.8), 30 if plano == "figura" else 45)
-    elif plano == "opciones":
-        puerta(55); figura(4.4); celular(0.5)
-        caja((-3.95, -1.0, 1.6), (0.05, 1.2, 1.2), mat("ventana", (0.3, 0.4, 0.7), emis=1.5))
-        luz("POINT", (1.9, 7.2, 2.2), 260 * parpadeo, (1.0, 0.85, 0.6))
-        camara((0.5, -3.2, 1.6), (0, 2.0, 1.1), 24)
+    f = k / max(1, n - 1)                       # 0 → 1 a lo largo del plano
+    parpadeo = 0.8 + 0.2 * math.sin(k * 2.7)
+    luz("AREA", (-3.5, -1.0, 1.8), 45, (0.35, 0.45, 0.85), 1.2, (0, 1, 1))   # luna por la ventana
+    caja((-3.97, -1.0, 1.6), (0.03, 1.2, 1.2), mat("ventana", (0.18, 0.28, 0.6), emis=1.0))
+    marco_v = mat("marco_v", (0.12, 0.1, 0.08), rug=0.7)
+    for dz in (-0.62, 0.0, 0.62):
+        caja((-3.93, -1.0, 1.6 + dz), (0.06, 1.3, 0.05), marco_v)
+    for dy in (-0.62, 0.0, 0.62):
+        caja((-3.93, -1.0 + dy, 1.6), (0.06, 0.05, 1.3), marco_v)
+    cort = mat("cortina", (0.30, 0.10, 0.10), rug=0.95)
+    for dy in (-0.85, 0.85):
+        caja((-3.88, -1.0 + dy, 1.75), (0.05, 0.35, 1.9), cort, bisel=0.06)
+    pasillo = lambda e=1.0: luz("POINT", (1.9, 7.2, 2.2), 260 * parpadeo * e, (1.0, 0.82, 0.55))
+    if plano == "celu":
+        puerta(6); celular(1.0)
+        niebla(0.02)
+        camara((-0.95 + 0.12 * f, 1.15 + 0.2 * f, 1.30 - 0.12 * f), (-0.6, 1.8, 0.72), 40, dof=0.8 - 0.1 * f, fstop=1.4)
+    elif plano == "puerta":                       # giro lento de la cabeza hacia la puerta
+        puerta(16); celular(0.6, hora=False); pasillo(0.6); niebla()
+        camara((-1.5, -1.8, 1.3), (-0.6 + 2.5 * f, 3.0 + 0.9 * f, 1.0 + 0.2 * f), 32)
+    elif plano == "puerta2":                      # la puerta se abre sola
+        puerta(16 + 34 * f); celular(0.4, hora=False); pasillo(); niebla()
+        camara((-1.5 + 0.2 * f, -1.8 + 0.3 * f, 1.3), (1.9, 3.9, 1.2), 32 + 4 * f)
+    elif plano == "figura":
+        puerta(52); pasillo(); niebla()
+        figura(5.8, x=2.3)
+        camara((-1.2 + 0.25 * f, -1.5 + 0.5 * f, 1.3), (2.0, 5.0, 1.7), 32 + 6 * f)
+    elif plano == "figura_cerca":                 # se acerca a la puerta
+        puerta(52); pasillo(); niebla()
+        figura(5.4 - 1.1 * f, x=2.25 - 0.3 * f)
+        camara((-1.1, -1.4, 1.3), (1.9, 4.6, 1.8), 42 + 10 * f)
+    elif plano == "ojos":                         # el susto: la cara en la oscuridad
+        puerta(52); pasillo(0.7); niebla(0.03)
+        figura(3.7, x=1.9)
+        camara((1.95 - 0.02 * k, 2.4 + 0.15 * f, 2.5), (1.96, 3.7, 2.5), 55, dof=1.25, fstop=2.0)
+    elif plano == "ventana":
+        celular(0.3, hora=False); niebla(0.015)
+        luz("SPOT", (-5.5, -1.0, 2.2), 400, (0.5, 0.6, 1.0), mira=(0, -1, 0.5))
+        camara((-1.6, 0.6, 1.4), (-4.0, -1.0, 1.6), 30)
+    elif plano == "frazada":                       # asomado por arriba de la frazada: la cosa en la puerta
+        puerta(52); pasillo(0.9); figura(4.5, x=2.1); niebla(0.02)
+        tela = ruido_mat("frazada", (0.06, 0.06, 0.09), (0.14, 0.14, 0.2), 30, rug=1.0, bump=0.8)
+        caja((-1.75, -0.45, 0.62), (1.4, 0.05, 0.5), tela, rot=(math.radians(-8), 0, math.radians(35)), bisel=0.08)
+        camara((-2.3, -0.95, 0.95), (1.9, 4.2, 1.6), 30)
+    sc.frame_set(1)
 
 # ---------------------------------------------------------------- consejo absurdo
 def living():
@@ -467,7 +521,7 @@ def escena_consejo(plano, k, n):
 
 ESCENA = {"tardigrado_3d": escena_tardi, "terror_ab_01": escena_terror, "consejo_sillon_3d": escena_consejo}
 CUADROS = {"tardigrado_3d": {"default": 8, "gota": 12, "tonel": 4},
-           "terror_ab_01": {"default": 2, "figura_cerca": 3, "puerta2": 3},
+           "terror_ab_01": {"default": 6, "ojos": 3, "ventana": 2, "frazada": 2},
            "consejo_sillon_3d": {"default": 4}}
 
 if __name__ == "__main__":
@@ -476,6 +530,8 @@ if __name__ == "__main__":
     for l in G["lineas"]:
         if l["plano"] not in vistos:
             vistos.append(l["plano"])
+    vistos += [p for p in G.get("planos_extra", []) if p not in vistos]
+    vistos = [p for p in vistos if p != "opciones"]
     for plano in vistos:
         n = CUADROS[base].get(plano, CUADROS[base]["default"])
         for k in range(n):

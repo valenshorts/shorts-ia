@@ -1,7 +1,7 @@
 {
  "voz": "claude",
  "musica": "terror",
- "titulo": "ELEGÍ VOS · PARTE 1",
+ "titulo": "ELEGÍ VOS",
  "lineas": [
   {
    "texto": "Son las tres de la mañana y el celular se te prende solo.",
@@ -9,7 +9,7 @@
   },
   {
    "texto": "Un mensaje de tu propio número: no mires la puerta.",
-   "plano": "celu_msg",
+   "plano": "celu",
    "mensaje": "no mires la puerta"
   },
   {
@@ -27,7 +27,8 @@
   {
    "texto": "El celular vibra otra vez: si te movés, te ve.",
    "plano": "figura_cerca",
-   "mensaje": "si te movés, te ve"
+   "mensaje": "si te movés, te ve",
+   "susto": "ojos"
   },
   {
    "texto": "A: saltás por la ventana. B: te tapás con la frazada y rezás.",
@@ -43,10 +44,21 @@
   "opciones": [
    "A · LA VENTANA",
    "B · LA FRAZADA"
+  ],
+  "opciones_planos": [
+   "ventana",
+   "frazada"
   ]
  },
  "censura": {
   "pelotudo": "pel*tudo"
  },
- "base": "terror_ab_01"
+ "base": "terror_ab_01",
+ "planos_extra": [
+  "ojos",
+  "ventana",
+  "frazada"
+ ],
+ "gancho": "ojos",
+ "subtitulo_titulo": "PARTE 1"
 }
