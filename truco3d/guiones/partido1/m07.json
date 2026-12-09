@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Siete iguales. Reparto.",
+   "texto": "Siete iguales. Reparto",
    "accion": "repartir"
   },
   {
@@ -43,7 +43,7 @@
   },
   {
    "quien": "claude",
-   "texto": "No quiero. Te creo, por primera vez en la vida.",
+   "texto": "No quiero. Te creo… por primera vez en la vida te creo",
    "pose": {
     "mirada": 1
    }
@@ -68,7 +68,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "No quiero.",
+   "texto": "Eh… no, no quiero",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -99,6 +99,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

@@ -29,7 +29,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Cinco a dos. Reparto y sigo cobrando.",
+   "texto": "Cinco a dos. Reparto y sigo cobrando",
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
@@ -46,17 +46,17 @@
   },
   {
    "quien": "gpt",
-   "texto": "Quiero. No me asustás, mandarina."
+   "texto": "Quiero. No me asustás, mandarina"
   },
   {
    "quien": "claude",
-   "texto": "Doce de espada.",
+   "texto": "Doce de espada",
    "accion": "tirar",
    "carta": "12e"
   },
   {
    "quien": "gpt",
-   "texto": "Dos de oro. Primera mía, mandarina.",
+   "texto": "¡Dos de oro! Primera mía, mandarina",
    "accion": "tirar",
    "carta": "2o",
    "pose": {
@@ -65,7 +65,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Seis de copa.",
+   "texto": "Seis de copa",
    "accion": "tirar",
    "carta": "6c",
    "pose": {
@@ -74,7 +74,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Doce de basto. Una y una.",
+   "texto": "Doce de basto. Una y una",
    "accion": "tirar",
    "carta": "12b",
    "pose": {
@@ -83,7 +83,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Y el siete de oro, sorete.",
+   "texto": "¡Y el siete de oro, sorete!",
    "accion": "tirar",
    "carta": "7o",
    "lenta": 1,
@@ -93,7 +93,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Once de espada… me cago en todo.",
+   "texto": "Once de espada… me cago en todo",
    "accion": "tirar",
    "carta": "11e",
    "pose": {
@@ -118,6 +118,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

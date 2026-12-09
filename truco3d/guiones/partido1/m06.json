@@ -29,7 +29,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Siete a cinco. Reparto y te bajo los humos.",
+   "texto": "Siete a cinco. Dame que reparto y te bajo los humos",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -37,7 +37,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Once de basto.",
+   "texto": "Once de basto",
    "accion": "tirar",
    "carta": "11b"
   },
@@ -52,7 +52,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Quiero, cabeza de termo.",
+   "texto": "Quiero, cabeza de termo",
    "pose": {
     "ceja": 1
    },
@@ -60,7 +60,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Uno de copa. Primera mía.",
+   "texto": "Uno de copa. Primera mía",
    "accion": "tirar",
    "carta": "1c",
    "pose": {
@@ -69,13 +69,13 @@
   },
   {
    "quien": "gpt",
-   "texto": "Diez de basto.",
+   "texto": "Diez de basto",
    "accion": "tirar",
    "carta": "10b"
   },
   {
    "quien": "claude",
-   "texto": "Dos de oro. Una y una, gil.",
+   "texto": "¡Dos de oro! Una y una, gil",
    "accion": "tirar",
    "carta": "2o",
    "pose": {
@@ -84,7 +84,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Diez de oro… dale, decime que tenés basura.",
+   "texto": "Diez de oro… dale, decime que tenés basura",
    "accion": "tirar",
    "carta": "10o",
    "pose": {
@@ -94,7 +94,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Tres de oro. Basura tu vieja.",
+   "texto": "Tres de oro. Basura tu vieja",
    "accion": "tirar",
    "carta": "3o",
    "pose": {
@@ -106,7 +106,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Siete a siete. La puta madre.",
+   "texto": "Siete a siete… la puta madre",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -126,6 +126,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

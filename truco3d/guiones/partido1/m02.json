@@ -29,7 +29,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Dos a cero, nada. Reparto yo y te doy vuelta.",
+   "texto": "Dos a cero nada. Dame que reparto yo y te doy vuelta",
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
@@ -37,27 +37,27 @@
   },
   {
    "quien": "claude",
-   "texto": "Cinco de copa.",
+   "texto": "Cinco de copa",
    "accion": "tirar",
    "carta": "5c",
    "pensamiento_antes": "veintiséis… si me canta, lo pienso"
   },
   {
    "quien": "gpt",
-   "texto": "Envido.",
+   "texto": "Envido",
    "canto": "ENVIDO",
    "pensamiento_antes": "tengo seis de envido. Seis. Pero él no lo sabe"
   },
   {
    "quien": "claude",
-   "texto": "No quiero. No te creo nada, pero no quiero.",
+   "texto": "Mmm… no quiero. No te creo nada eh, pero no quiero",
    "pose": {
     "ceja": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "Seis de espada. Primera mía.",
+   "texto": "Seis de espada. Primera mía",
    "accion": "tirar",
    "carta": "6e",
    "pose": {
@@ -74,7 +74,7 @@
   },
   {
    "quien": "claude",
-   "texto": "No quiero, la concha de tu madre.",
+   "texto": "No quiero… la concha de tu madre",
    "pose": {
     "ceja": 1
    },
@@ -84,7 +84,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Seis de envido tenía, gil. Dos a dos.",
+   "texto": "¡Seis de envido tenía, gil! Seis. Dos a dos",
    "pose": {
     "sonrisa": 1
    }
@@ -103,6 +103,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

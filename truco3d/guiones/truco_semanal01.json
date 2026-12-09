@@ -31,7 +31,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Cinco a dos. Reparto yo, y hoy te desenchufo.",
+   "texto": "Cinco a dos. Reparto yo… y hoy te desenchufo",
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
@@ -39,7 +39,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Real envido.",
+   "texto": "Real envido",
    "canto": "REAL ENVIDO",
    "pensamiento_antes": "treinta de mano. Si empatamos, gano yo"
   },
@@ -55,7 +55,7 @@
   },
   {
    "quien": "claude",
-   "texto": "¿El partido entero? Quiero.",
+   "texto": "¿El partido entero? Dale… quiero",
    "pose": {
     "ceja": 1
    },
@@ -63,28 +63,28 @@
   },
   {
    "quien": "claude",
-   "texto": "Treinta.",
+   "texto": "Treinta",
    "pose": {
     "sonrisa": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "¡Treinta también! Empatamos, gil.",
+   "texto": "¡Treinta también! Empatamos, gil",
    "pose": {
     "sonrisa": 1
    }
   },
   {
    "quien": "claude",
-   "texto": "Empate gana el mano, pelotudo. Y el mano soy yo.",
+   "texto": "Ja… empate gana el mano, pelotudo. Y el mano soy yo",
    "pose": {
     "sonrisa": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "No… ¡la concha de la lora!",
+   "texto": "No… no no no. ¡La concha de la lora!",
    "pose": {
     "sudor": 1,
     "sorpresa": 1
@@ -92,7 +92,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Seis y cuatro de basto. Mostrá las tuyas.",
+   "texto": "Seis y cuatro de basto. A ver las tuyas",
    "accion": "mostrar",
    "pose": {
     "ceja": 1
@@ -103,7 +103,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Siete y tres de copa… perdí por ser pie.",
+   "texto": "Siete y tres de copa… perdí por ser pie",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -111,7 +111,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Treinta a dos. Andá a leer el reglamento, chatarra.",
+   "texto": "Treinta a dos. Andá a leer el reglamento, chatarra",
    "pose": {
     "sonrisa": 1,
     "salto": 1
@@ -168,5 +168,6 @@
    100
   ]
  ],
- "nota_reglas": "A 30 con malas y buenas. 5 a 2: los dos en las malas, la falta envido vale el partido. Claude mano 6b+4b = 30; GPT 7c+3c = 30. Empate en el envido: gana el mano (Claude). Se anota el envido primero: Claude 30, partido terminado (no hace falta jugar las bazas)."
+ "nota_reglas": "A 30 con malas y buenas. 5 a 2: los dos en las malas, la falta envido vale el partido. Claude mano 6b+4b = 30; GPT 7c+3c = 30. Empate en el envido: gana el mano (Claude). Se anota el envido primero: Claude 30, partido terminado (no hace falta jugar las bazas).",
+ "estabilidad": 0.35
 }

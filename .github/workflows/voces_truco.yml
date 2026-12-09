@@ -9,9 +9,13 @@ on:
         required: true
         default: "demo/truco/truco_revancha"
       voz_gpt:
-        description: "ID de voz de ElevenLabs para ChatGPT"
+        description: "ID de voz de ElevenLabs para ChatGPT (o argentina / argentina_mujer)"
         required: true
         default: "nPczCjzI2devNBz1zQrb"
+      estabilidad:
+        description: "Estabilidad de la voz (más baja = más expresiva y natural; 0.5 es la de siempre)"
+        required: false
+        default: "0.5"
 
 permissions:
   contents: write
@@ -31,6 +35,7 @@ jobs:
           VOZ_CLAUDE: ${{ secrets.ELEVEN_VOICE_ID }}
           VOZ_GPT: ${{ github.event.inputs.voz_gpt }}
           CARPETA: ${{ github.event.inputs.carpeta }}
+          ELEVEN_STAB: ${{ github.event.inputs.estabilidad || '0.5' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python - <<'PY'
@@ -42,7 +47,10 @@ jobs:
           out = base / "voces"; out.mkdir(parents=True, exist_ok=True)
           tiempos = {}
           # voz_gpt = "argentina": busca una voz masculina argentina en la librería pública de ElevenLabs y la suma a la cuenta
-          if os.environ["VOZ_GPT"].strip().lower() == "argentina":
+          pedido_voz = os.environ["VOZ_GPT"].strip().lower()
+          if pedido_voz in ("argentina", "argentina_mujer"):
+              genero = "female" if pedido_voz.endswith("mujer") else "male"
+              prefijo = "Truco MUJER AR" if genero == "female" else "Truco GPT AR"
               import urllib.request, urllib.parse
               H = {"xi-api-key": os.environ["ELEVEN_API_KEY"].strip(), "Content-Type": "application/json"}
               def api(path, data=None):
@@ -51,7 +59,7 @@ jobs:
               elegida = None
               try:
                   mias = api("/v1/voices").get("voices", [])
-                  elegida = next((v["voice_id"] for v in mias if v["name"].startswith("Truco GPT AR")), None)
+                  elegida = next((v["voice_id"] for v in mias if v["name"].startswith(prefijo)), None)
               except Exception as e:
                   print("no pude listar voces:", e)
               cands = []
@@ -59,7 +67,7 @@ jobs:
                   if elegida or cands:
                       break
                   try:
-                      r = api("/v1/shared-voices?" + urllib.parse.urlencode(dict(q, language="es", gender="male", page_size=30, sort="usage_character_count_1y")))
+                      r = api("/v1/shared-voices?" + urllib.parse.urlencode(dict(q, language="es", gender=genero, page_size=30, sort="usage_character_count_1y")))
                       cands = [v for v in r.get("voices", []) if not elegida]
                       print(q, "→", [(v["name"], v.get("accent")) for v in cands[:8]])
                   except Exception as e:
@@ -67,7 +75,7 @@ jobs:
               if not elegida and cands:
                   v = cands[0]
                   try:
-                      elegida = api(f"/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": "Truco GPT AR " + v["name"][:20]})["voice_id"]
+                      elegida = api(f"/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": prefijo + " " + v["name"][:20]})["voice_id"]
                       print("voz argentina sumada:", v["name"], v.get("accent"), elegida)
                   except Exception as e:
                       print("no pude sumar la voz, la uso directo:", e); elegida = v["voice_id"]

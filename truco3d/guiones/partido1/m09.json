@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Nueve a diez. Reparto y te alcanzo.",
+   "texto": "Nueve a diez. Reparto y te alcanzo",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -37,7 +37,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Envido.",
+   "texto": "Envido",
    "canto": "ENVIDO",
    "pose": {
     "sonrisa": 1
@@ -45,7 +45,7 @@
   },
   {
    "quien": "claude",
-   "texto": "No quiero.",
+   "texto": "No quiero",
    "pose": {
     "mirada": 1
    }
@@ -60,7 +60,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Quiero, pelandrún.",
+   "texto": "Quiero, pelandrún",
    "pose": {
     "ceja": 1
    },
@@ -68,13 +68,13 @@
   },
   {
    "quien": "gpt",
-   "texto": "Dos de espada.",
+   "texto": "Dos de espada",
    "accion": "tirar",
    "carta": "2e"
   },
   {
    "quien": "claude",
-   "texto": "Siete de espada, forro. Primera mía.",
+   "texto": "¡Siete de espada, forro! Primera mía",
    "accion": "tirar",
    "carta": "7e",
    "pose": {
@@ -83,13 +83,13 @@
   },
   {
    "quien": "claude",
-   "texto": "Once de copa.",
+   "texto": "Once de copa",
    "accion": "tirar",
    "carta": "11c"
   },
   {
    "quien": "gpt",
-   "texto": "¡Ancho de basto, la concha de tu madre! Una y una.",
+   "texto": "¡Ancho de basto, la concha de tu madre! Una y una",
    "accion": "tirar",
    "carta": "1b",
    "lenta": 1,
@@ -99,7 +99,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Me voy al mazo.",
+   "texto": "Ehh… me voy al mazo",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -132,6 +132,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

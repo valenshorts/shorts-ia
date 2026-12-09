@@ -38,7 +38,8 @@ def voces():
                            cwd=REPO, capture_output=True, text=True).stdout.strip()
     time.sleep(3)
     sh("gh", "api", "-X", "POST", "repos/valenshorts/shorts-ia/actions/workflows/voces_truco.yml/dispatches",
-       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", f"inputs[voz_gpt]={G.get('voz_gpt', 'nPczCjzI2devNBz1zQrb')}", cwd=REPO)
+       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", f"inputs[voz_gpt]={G.get('voz_gpt', 'nPczCjzI2devNBz1zQrb')}",
+       "-f", f"inputs[estabilidad]={G.get('estabilidad', 0.5)}", cwd=REPO)
     for _ in range(90):
         time.sleep(10)
         r = subprocess.run(["gh", "run", "list", "-w", "voces_truco.yml", "-L", "1", "--json", "databaseId,status,conclusion"],

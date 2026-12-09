@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Cuatro a cinco. Reparto, y agarrate.",
+   "texto": "Cuatro a cinco. Reparto, y agarrate",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -55,7 +55,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Quiero… creo.",
+   "texto": "Quiero… creo",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -63,13 +63,13 @@
   },
   {
    "quien": "gpt",
-   "texto": "Once de basto.",
+   "texto": "Once de basto",
    "accion": "tirar",
    "carta": "11b"
   },
   {
    "quien": "claude",
-   "texto": "Doce de espada. Primera mía.",
+   "texto": "Doce de espada. Primera mía",
    "accion": "tirar",
    "carta": "12e",
    "pose": {
@@ -78,7 +78,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Doce de copa, para que te ilusiones.",
+   "texto": "Doce de copa. Pa que te ilusiones",
    "accion": "tirar",
    "carta": "12c",
    "pose": {
@@ -87,7 +87,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "¡Dos de copa! Una y una, mandarina.",
+   "texto": "¡Dos de copa! Una y una, mandarina",
    "accion": "tirar",
    "carta": "2c",
    "pose": {
@@ -96,14 +96,14 @@
   },
   {
    "quien": "claude",
-   "texto": "Dale, tirá lo que te queda. Yo tengo el ancho.",
+   "texto": "Dale, tirá lo que tenés. Yo tengo el ancho eh",
    "pose": {
     "ceja": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "Me voy al mazo. Hijo de puta.",
+   "texto": "Me voy al mazo… hijo de puta",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -114,7 +114,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Siete a cinco. Ahí te quiero ver.",
+   "texto": "Siete a cinco. Ahí te quiero ver",
    "pose": {
     "sonrisa": 1
    }
@@ -133,6 +133,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

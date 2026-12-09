@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Arrancamos de cero, chatarra. Reparto yo.",
+   "texto": "Dale chatarra, de cero arrancamos. Reparto yo",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -37,7 +37,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Seis de oro. Para ir calentando.",
+   "texto": "Seis de oro… pa ir calentando",
    "accion": "tirar",
    "carta": "6o",
    "pose": {
@@ -55,17 +55,17 @@
   },
   {
    "quien": "gpt",
-   "texto": "Quiero, papafrita."
+   "texto": "Quiero, papafrita"
   },
   {
    "quien": "claude",
-   "texto": "Once de copa. Primera mía.",
+   "texto": "Once de copa. Esta es mía eh",
    "accion": "tirar",
    "carta": "11c"
   },
   {
    "quien": "claude",
-   "texto": "Dos de oro. Mirá cómo te paso por arriba.",
+   "texto": "Y el dos de oro… mirá cómo te paso por arriba",
    "accion": "tirar",
    "carta": "2o",
    "pose": {
@@ -74,7 +74,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Cinco de basto… la puta madre.",
+   "texto": "Cinco de basto… ah la puta madre",
    "accion": "tirar",
    "carta": "5b",
    "pose": {
@@ -87,7 +87,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Dos a cero. Andá acostumbrándote.",
+   "texto": "Dos a cero papá. Andá acostumbrándote",
    "pose": {
     "sonrisa": 1
    }
@@ -106,6 +106,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

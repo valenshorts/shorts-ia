@@ -29,7 +29,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Once a once. Reparto, y el que gana esta se agranda.",
+   "texto": "Once a once. El que gana esta se agranda. Reparto",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -46,14 +46,14 @@
   },
   {
    "quien": "gpt",
-   "texto": "¡Momento! El envido está primero.",
+   "texto": "¡Pará, pará! El envido está primero",
    "pose": {
     "ceja": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "Envido.",
+   "texto": "Envido",
    "canto": "ENVIDO",
    "pose": {
     "sonrisa": 1
@@ -61,18 +61,18 @@
   },
   {
    "quien": "claude",
-   "texto": "No quiero. Contestame el truco, cagón.",
+   "texto": "No quiero. Contestame el truco, cagón",
    "pose": {
     "ceja": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "Quiero."
+   "texto": "Quiero"
   },
   {
    "quien": "claude",
-   "texto": "Tres de copa.",
+   "texto": "Tres de copa",
    "accion": "tirar",
    "carta": "3c"
   },
@@ -87,14 +87,14 @@
   },
   {
    "quien": "claude",
-   "texto": "Quiero, mentiroso.",
+   "texto": "Quiero… mentiroso",
    "pose": {
     "ceja": 1
    }
   },
   {
    "quien": "gpt",
-   "texto": "Siete de copa.",
+   "texto": "Siete de copa…",
    "accion": "tirar",
    "carta": "7c",
    "pose": {
@@ -113,7 +113,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "No quiero. No quiero, la concha de la lora.",
+   "texto": "No quiero. No quiero… la concha de la lora",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -126,7 +126,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Catorce a doce. Me falta una, chatarra.",
+   "texto": "Catorce a doce. Me falta una, chatarra",
    "pose": {
     "sonrisa": 1
    }
@@ -145,6 +145,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

@@ -29,7 +29,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Dos a dos. Reparto y te rompo el orto.",
+   "texto": "Dos a dos. Dame que reparto y te rompo el orto",
    "accion": "repartir",
    "pose": {
     "ceja": 1
@@ -46,7 +46,7 @@
   },
   {
    "quien": "claude",
-   "texto": "No quiero. Con veinte no me suicido.",
+   "texto": "¿Falta? No no no, no quiero. Con veinte no me mato",
    "pose": {
     "mirada": 1
    }
@@ -61,7 +61,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Quiero, mamerto.",
+   "texto": "Quiero, mamerto",
    "pose": {
     "ceja": 1
    },
@@ -69,7 +69,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Siete de oro.",
+   "texto": "Siete de oro",
    "accion": "tirar",
    "carta": "7o",
    "pose": {
@@ -78,7 +78,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Seis de copa. Ni para el arranque.",
+   "texto": "Seis de copa… ni pa empezar sirve esto",
    "accion": "tirar",
    "carta": "6c",
    "pose": {
@@ -87,13 +87,13 @@
   },
   {
    "quien": "gpt",
-   "texto": "Seis de oro, para ver.",
+   "texto": "Seis de oro. A ver qué hacés",
    "accion": "tirar",
    "carta": "6o"
   },
   {
    "quien": "claude",
-   "texto": "Once de basto. Una y una, forro.",
+   "texto": "¡Once de basto! Una y una, forro",
    "accion": "tirar",
    "carta": "11b",
    "pose": {
@@ -102,7 +102,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Doce de basto. Dale, mostrá.",
+   "texto": "Doce de basto. Dale, mostrá",
    "accion": "tirar",
    "carta": "12b",
    "pose": {
@@ -111,7 +111,7 @@
   },
   {
    "quien": "gpt",
-   "texto": "Siete de espada, la concha de la lora.",
+   "texto": "¡Siete de espada, la concha de la lora!",
    "accion": "tirar",
    "carta": "7e",
    "lenta": 1,
@@ -124,7 +124,7 @@
   },
   {
    "quien": "claude",
-   "texto": "Cinco a dos… y encima tenía treinta y tres.",
+   "texto": "Cinco a dos… y encima tenía treinta y tres el hijo de puta",
    "pose": {
     "sudor": 1,
     "mirada": 1
@@ -144,6 +144,7 @@
   "forro": "f*rro"
  },
  "voz_gpt": "argentina",
+ "estabilidad": 0.35,
  "probabilidad": [
   [
    0,

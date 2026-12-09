@@ -12,7 +12,8 @@ for base in sys.argv[1:]:
     carpeta = f"demo/b3d/{base}"
     antes = ultimo().get("databaseId")
     sh("gh", "api", "-X", "POST", "repos/valenshorts/shorts-ia/actions/workflows/voces_truco.yml/dispatches",
-       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", "inputs[voz_gpt]=argentina")
+       "-f", "ref=main", "-f", f"inputs[carpeta]={carpeta}", "-f", f"inputs[voz_gpt]={json.load(open(f'{REPO}/boludatos3d/guiones/{base}.json')).get('voz_gpt', 'argentina')}",
+       "-f", f"inputs[estabilidad]={json.load(open(f'{REPO}/boludatos3d/guiones/{base}.json')).get('estabilidad', 0.5)}")
     for _ in range(120):
         time.sleep(10)
         u = ultimo()
