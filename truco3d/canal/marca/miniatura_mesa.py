@@ -34,5 +34,4 @@ im.convert("RGB").save(O + "nueva_B_mesa.jpg", quality=94)
 # C: plano bajo de la mesa, cartas en primer plano y GPT asustado
 im = base("/tmp/mini2/r/baja.png", 1.0)
 abanico(im, ["3o", "7e", "1e"], 230, 610, 430, [14, 2, -10], 115)
-lg = logo(200); pegar(im, lg, (30, 24), off=(0, 6), blur=10, op=170)
 im.convert("RGB").save(O + "nueva_C_mesa_baja.jpg", quality=94)

@@ -4,7 +4,7 @@ Uso (desde la raíz del repo):
   python3 truco3d/partido_video.py <partido> voces     # TODAS las líneas en una sola corrida del workflow, y se reparten
   python3 truco3d/partido_video.py <partido> render    # renderiza mano por mano (primeros planos compartidos en <partido>_cu)
   python3 truco3d/partido_video.py <partido> montaje   # un mp4 por mano (cada uno sirve como Short) + el largo
-  python3 truco3d/partido_video.py <partido> miniatura [ID] ["LÍNEA 1" "LÍNEA 2"]   # miniatura del largo para la cola
+  python3 truco3d/partido_video.py <partido> miniatura [ID]   # miniatura del largo (sin texto) para la cola
                                      # del canal (canal/miniaturas/<ID>.jpg; subir.py la carga sola). Va también en "todo".
   python3 truco3d/partido_video.py <partido> todo
 Trabaja en /home/claude/truco3d_trabajo/<base de cada mano>/ y deja el largo en /home/claude/truco3d_trabajo/<partido>_completo.mp4.
@@ -102,8 +102,5 @@ if PASO in ("montaje", "todo"):
 if PASO in ("miniatura", "todo"):
     sys.path.insert(0, f"{REPO}/truco3d/canal/marca")
     from largo import para_cola
-    ult = json.load(open(GUIONES[-1]))
     vid = sys.argv[3] if len(sys.argv) > 3 else PART.upper()
-    l1 = sys.argv[4] if len(sys.argv) > 4 else f"A {ult.get('a_cuantos', 30)} PUNTOS"
-    l2 = sys.argv[5] if len(sys.argv) > 5 else "¿QUIÉN GANA?"
-    print("miniatura:", para_cola(vid, GUIONES[-1], l1, l2))
+    print("miniatura:", para_cola(vid, GUIONES[-1]))  # sin texto, solo mesa y cartas (Valentín, 09/12)
