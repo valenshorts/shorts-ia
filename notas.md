@@ -11,3 +11,4 @@
 - 08/12 Partes 2 PUBLICADAS en YouTube (15/12, con corto automático): cucaracha2 (180, serie #1) y panda2 (181, serie #2). TikTok: las sube Valentín (sugerido cucaracha2 14/12 19:00 y panda2 15/12 19:00; 13/12 19:00 es del zorrino). Si las programa: canal.py tt marcar cucaracha2 14/12 19:00 panda2 15/12 19:00
 - 08/12 Cortos de YouTube hechos para 158-165 (manual/yt/). OJO rata_topo: el corte sacó cáncer y oxígeno (corto.py elige por cantidad de puteadas); si se quiere otro corte: "yt_saltear" en el storyboard y canal.py corto rata_topo
 - 08/12 170-174 (mosca, koala, estrella de mar, langosta, hormiga zombi) NO están en la cola de YouTube aunque una nota vieja decía que sí: preguntar a Valentín si los publica (no cumplen la regla del insulto primero).
+- 09/12 PENDIENTE (Valentín, 09/12): hacer un video de truco al estilo de https://www.youtube.com/watch?v=-Poq4ho22Ek (le pareció épico). No se pudo abrir el video desde el chat: verlo primero y copiar el formato.
