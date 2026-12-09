@@ -110,7 +110,7 @@
     font(ctx, 40, 800); ctx.fillStyle = TEAL; ctx.letterSpacing = '3px'; ctx.fillText(kick.toUpperCase(), CX, 214 + dy); ctx.letterSpacing = '0px';
     let hs = 96; font(ctx, hs, 900);
     { const longest = Math.max(...h1.toUpperCase().replace(/\*/g, '').split(' ').map((w) => ctx.measureText(w).width)); if (longest > 900) { hs = 96 * 900 / longest; font(ctx, hs, 900); } }
-    const words = h1.toUpperCase().split(' ').map((w) => ({ w: w.replace(/\*/g, ''), y: /\*/.test(w) }));
+    const words = h1.toUpperCase().split(' ').map((w) => ({ w: w.replace(/\*/g, '').replace(/#/g, '*'), y: /\*/.test(w) }));  // # = censura ("P#TA" se ve "P*TA")
     const lines = [[]]; let lw = 0; const sp = ctx.measureText(' ').width;
     for (const w of words) { const ww = ctx.measureText(w.w).width; if (lines[lines.length - 1].length && lw + sp + ww > 900) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...w, ww }); lw += (lw ? sp : 0) + ww; }
     lines.forEach((ln, li) => {

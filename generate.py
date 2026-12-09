@@ -478,6 +478,7 @@ def assemble(visuals, voice, subs, total, out, sfx=None, mascot=None):
 # ---------------------------------------------------------------- YouTube
 def youtube_title(idea):
     t = idea.get("yt_title") or idea["title"]
+    t = re.sub(r"\s*\((pedido|para) [^)]*\)", "", t).strip()  # 08/12: el nombre del seguidor no le dice nada a YouTube
     return f"{t} #shorts"[:100]
 
 
@@ -937,7 +938,10 @@ def make_idea(idea, done, slot, hechos):
         work.mkdir(parents=True, exist_ok=True)
         OUT.mkdir(exist_ok=True)
         out = OUT / f"short_{idea['id']}.mp4"
-        shutil.copy(manual_dir / f"{idea['id']}.mp4", out)
+        corto = manual_dir / "yt" / f"{idea['id']}.mp4"  # 08/12: versión YouTube de 25-32 s (corto.py), si hay
+        if corto.exists():
+            log("Versión corta para YouTube (manual/yt/)")
+        shutil.copy(corto if corto.exists() else manual_dir / f"{idea['id']}.mp4", out)
         return publish_ready(idea, done, slot, work, out, "manual")
     work = ROOT / "work" / idea["id"]
     # lo ya generado de esta idea (en un intento anterior) se reutiliza; lo de ideas viejas se borra

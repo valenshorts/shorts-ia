@@ -4,8 +4,12 @@ Arranque de cada chat: add_repo(valenshorts, shorts-ia, access="push"), clonar e
 `python3 canal.py estado`. canal.py vive en el repo: no hace falta copiarlo del proyecto.
 
 Video nuevo:
-  canal.py nuevo "tema" [--pedido Nombre] [--carpeta x]   arma carpeta, plugin.json, storyboard y film.js con
-                                    id libre, día libre, caption_replace y playlist; solo queda escribir (ESCRIBIR)
+  canal.py nuevo "tema" [--pedido Nombre] [--carpeta x] [--serie] [--estrella]   arma carpeta, plugin.json,
+                                    storyboard y film.js con id libre, día libre, caption_replace y playlist; solo
+                                    queda escribir (ESCRIBIR). --serie: "El bicho más hijo de puta #N" (numera solo,
+                                    y va a las 19:00 de TikTok). --estrella: el fuerte del día (19:00 de TikTok)
+  canal.py corto    carpetas…       versión YouTube de 25-32 s (sin saludo ni las escenas más flojas), CERO
+                                    ElevenLabs: recorta el video armado. publicar ya la hace sola (manual/yt/<id>.mp4)
   canal.py dibujos palabra…         busca dibujos ya hechos en los film.js (perro, mar, cerebro…) y los imprime
   canal.py dibujos                  catálogo: qué dibujos hay y en qué carpeta
   canal.py repetido "tema" …        ¿ya hay un video de esto?
@@ -62,6 +66,8 @@ INSULTOS = ('boludo boluda pelotudo pelotuda salame gil nabo tarado tarada otari
 VACIAS = set('de la el los las un una y o que en es se por con para del al su sus lo le más mas no si sí como '
              'cuando qué que porque por muy hay ser son está esta este eso esa todo todos tiene tienen pero sabías '
              'sabias sabés sabes así asi te tu tus vos mi me ya pedido pidio pidió'.split())
+TITULAR_INSULTO = (r"p.ta|p.to\b|f.rr|b.lud|pel.tud|c.ncha|s.rete|m.erda|\bgil|termo|salame|hdp|garca|chanta|"
+                   r"mamerto|pelandr|zapallo|papafrita|\borto|pajer|carajo|choto|cag[oó]n|mog.lic|turr|otario|tarad|nabo")
 FALTA = 'ESCRIBIR'          # marca que deja `nuevo`; validar no deja subir mientras quede alguna
 
 
@@ -245,7 +251,7 @@ FILM = '''// {titulo}. Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1
 '''
 
 
-def nuevo(tema, pedido=None, carpeta=None):
+def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
     pull()
     h = parecidos(tema)
     if h:
@@ -259,7 +265,11 @@ def nuevo(tema, pedido=None, carpeta=None):
     titulo = tema[:1].upper() + tema[1:] + (f' (pedido de {pedido})' if pedido else '')
     keys = ['hook', 'dato1', 'dato2', 'dato3', 'dato4', 'cierre']
     textos = {k: FALTA for k in keys}
-    textos['hook'] = f'Escuchame, forro: {FALTA}'
+    textos['hook'] = f'Este hijo de puta {FALTA}'   # el insulto ES el hook (cucaracha 1,9 M, panda 1,2 M)
+    nserie = None
+    if serie:
+        cfg = leer('config.json', {})
+        nserie = int(cfg.get('serie_bichos', 1))
     if pedido:
         textos['cierre'] = f'Este video lo pidió {pedido}, {FALTA}'
     sb = {
@@ -280,6 +290,12 @@ def nuevo(tema, pedido=None, carpeta=None):
     }
     if pedido:
         sb['pedido'] = pedido
+    if nserie:
+        sb['serie'] = nserie
+        sb['estrella'] = True
+        sb['idea']['tiktok'] = f'El bicho más hijo de puta #{nserie}: {FALTA} ¿Qué bicho querés que putee? 👇'
+    elif estrella:
+        sb['estrella'] = True
     os.makedirs(f'{REPO}/demo/manual/{base}', exist_ok=True)
     os.makedirs(f'{REPO}/demo/plugin/{c}', exist_ok=True)
     escribir(f'demo/manual/{base}/storyboard.json', sb)
@@ -288,11 +304,16 @@ def nuevo(tema, pedido=None, carpeta=None):
     esc = []
     for i, k in enumerate(keys):
         cuerpo = ("      C.bg(ctx, '#2A3A6A', '#0A1030');\n      // " + FALTA + ': dibujo que se mueve TODO el tiempo\n'
-                  f"      return ['{'Escuchame, forro:' if k == 'hook' else 'kicker'}', '*{FALTA}*'];")
+                  f"      return ['{('El bicho más hdp #' + str(nserie)) if (k == 'hook' and nserie) else 'kicker'}', "
+                  f"'{('Este hijo de p#ta *' + FALTA + '*') if k == 'hook' else '*' + FALTA + '*'}'];")
         esc.append(f'    function {k}(ctx, t, a, b, d) {{\n{cuerpo}\n    }},')
     with open(f'{REPO}/demo/plugin/{c}/film.js', 'w', encoding='utf-8') as f:
         f.write(FILM.format(titulo=titulo, cues=cues, escenas='\n'.join(esc)))
-    print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}')
+    if nserie:
+        cfg = leer('config.json', {}); cfg['serie_bichos'] = nserie + 1; escribir('config.json', cfg)
+    print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}' + (f'  serie #{nserie}' if nserie else ''))
+    print('  recordá: insulto en las primeras palabras Y en el titular de la escena 0 (censura con #: "p#ta"), '
+          'cierre que empalme con el arranque (loop) y "tiktok" que termine en pregunta')
     print(f'  guion:   demo/manual/{base}/storyboard.json  (completar todo lo que dice {FALTA}, keywords y sfx)')
     print(f'  dibujo:  demo/plugin/{c}/film.js')
     print(f'  después: python3 canal.py todo {c}')
@@ -406,6 +427,16 @@ def validar(carpetas, solo_guion=False):
                 if 'C.globo' not in linea and 'C.cartel' not in linea:
                     E(f'film.js arma su propio {m.group(1)} (línea {js[:m.start()].count(chr(10)) + 1}): globos y carteles '
                       'SOLO con C.globo / C.cartel, que agrandan la caja según el texto (si no, el texto se sale)')
+        armado = os.path.exists(f'{d}/video.mp4')
+        if not solo_guion and os.path.exists(f'{d}/film.js'):
+            # 08/12: la puteada también EN PANTALLA en el primer segundo (mucha gente mira sin sonido).
+            # En el titular se censura con # ("hija de p#ta"): el * marca la palabra amarilla.
+            m0 = re.search(r"return\s*\[\s*(['\"`])(.*?)\1\s*,\s*(['\"`])(.*?)\3", js)
+            if m0:
+                t0 = (m0.group(2) + ' ' + m0.group(4)).lower().replace('*', '')
+                if not re.search(TITULAR_INSULTO, t0):
+                    (A if armado else E)('el titular de la escena 0 no putea («' + (m0.group(2) + ' / ' + m0.group(4))[:60] +
+                      '»): el insulto también va en pantalla desde el primer segundo (ej. "Este hijo de p#ta / *vive sin cabeza*")')
         sbp = f'{REPO}/demo/manual/{pj["base"]}/storyboard.json'
         try:
             sb = json.load(open(sbp, encoding='utf-8'))
@@ -470,6 +501,10 @@ def validar(carpetas, solo_guion=False):
                 E('al bloque "idea" le falta: ' + ', '.join(falta))
             if not idea.get('tiktok'):
                 A('falta "tiktok" en el bloque idea (la descripción de TikTok)')
+            elif '?' not in idea['tiktok']:
+                A('"tiktok" sin pregunta: terminala con una (ej. "¿Qué bicho querés que putee?") para sumar comentarios')
+            if re.search(r'\(pedido', idea.get('yt_title', ''), re.I):
+                A('yt_title con "(pedido de …)": en YouTube nadie conoce al seguidor (igual se saca solo al subir)')
             if len(idea.get('yt_title', '')) > 100:
                 E(f'yt_title tiene {len(idea["yt_title"])} caracteres (YouTube corta en 100)')
             de = idea.get('desde', '')
@@ -768,8 +803,17 @@ def tt_plan(carpetas):
     if not listos:
         print('No hay videos listos para programar.'); return
     print('\nEn tiktokstudio/upload (una pestaña nueva por video), correr la línea "js". Después leer window.__st.')
+    # 08/12: todos los de +100 mil salieron a las 19:00 → los "estrella" (serie o --estrella) van primero a esa franja
+    estrellas = [c for c in listos if (storyboard(c) or {}).get('estrella')]
+    resto = [c for c in listos if c not in estrellas]
+    l19 = [t for t in libres if t.strftime('%H:%M') == '19:00']
+    lot = [t for t in libres if t.strftime('%H:%M') != '19:00']
+    pares = list(zip(estrellas, l19)) + list(zip(resto, lot + l19[len(estrellas):]))
+    sobran = [c for c in estrellas[len(l19):]]
+    pares += list(zip(sobran, [t for t in lot if t not in {x[1] for x in pares}]))
+    pares.sort(key=lambda x: x[1])
     marcar = []
-    for c, t in zip(listos, libres):
+    for c, t in pares:
         desc = tt_desc(c) or 'DESCRIPCIÓN'
         sha = sh('git', 'log', '-1', '--format=%H', '--', f'demo/plugin/{c}/video.mp4')
         url = f'{RAW}/{sha}/demo/plugin/{c}/video.mp4'
@@ -956,6 +1000,26 @@ def tt_ordenar(reg):
 NOTAS = 'notas.md'
 
 
+def corto(carpetas):
+    """Versión YouTube (25-32 s) con corto.py; si el video ya está publicado (manual/<id>.mp4), la deja en
+    manual/yt/<id>.mp4 y la sube: el diario usa esa para YouTube; TikTok e Instagram siguen con la completa."""
+    pull()
+    rutas = []
+    for c in carpetas:
+        pj = plugin(c) or {}
+        r = subprocess.run([sys.executable, os.path.join(REPO, 'corto.py'), c], capture_output=True, text=True, cwd=REPO)
+        print(f'{c}: ' + (r.stdout.strip() or r.stderr.strip()[-300:]))
+        y = f'{REPO}/demo/plugin/{c}/video_yt.mp4'
+        if r.stdout.startswith('OK') and pj.get('id') and os.path.exists(f'{REPO}/manual/{pj["id"]}.mp4'):
+            os.makedirs(f'{REPO}/manual/yt', exist_ok=True)
+            shutil.copy(y, f'{REPO}/manual/yt/{pj["id"]}.mp4')
+            rutas.append(f'manual/yt/{pj["id"]}.mp4')
+        if os.path.exists(y):
+            os.remove(y)   # no se versiona en demo/: la copia buena queda en manual/yt/
+    if rutas:
+        push(rutas, 'Corto para YouTube: ' + ', '.join(carpetas))
+
+
 def notas():
     p = f'{REPO}/{NOTAS}'
     if not os.path.exists(p):
@@ -1115,7 +1179,10 @@ if __name__ == '__main__':
         if esperar(rid): revisar(args)
     elif cmd == 'nuevo':
         ped, car = opcion(args, '--pedido'), opcion(args, '--carpeta')
-        nuevo(' '.join(args), ped, car)
+        ser, est = '--serie' in args, '--estrella' in args
+        args = [a for a in args if a not in ('--serie', '--estrella')]
+        nuevo(' '.join(args), ped, car, ser, est)
+    elif cmd == 'corto' and args: corto(args)
     elif cmd == 'dibujos': dibujos(args)
     elif cmd == 'repetido': repetido(args)
     elif cmd == 'id': print(proximo_id())

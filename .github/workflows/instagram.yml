@@ -88,6 +88,10 @@ jobs:
           found = {}
           for f in sorted(Path("dl").rglob("short_*.mp4"), key=lambda p: int(p.relative_to("dl").parts[0])):  # gana la corrida más nueva
               found[re.search(r"short_(\d+[a-z0-9]*)\.mp4", f.name).group(1)] = f  # con letra: 097b, 112b
+          # 08/12: a Instagram va el video COMPLETO del repo (manual/<id>.mp4): YouTube puede llevar el corto de
+          # manual/yt/, y además así no depende de los 14 días que GitHub guarda las corridas
+          for f in Path("manual").glob("*.mp4"):
+              found[f.stem] = f
           done = json.loads(Path("done.json").read_text(encoding="utf-8"))
           igp = Path("ig_done.json")
           ig = json.loads(igp.read_text(encoding="utf-8")) if igp.exists() else {}
@@ -110,8 +114,10 @@ jobs:
               shutil.copy(found[iid], out / found[iid].name)
               tags = " ".join("#" + norm(t) for t in idea.get("tags", []) if norm(t))
               first = re.split(r"(?<=[.!?])\s+", idea["narration"].strip())[0]
-              cap = (f"{idea.get('yt_title') or idea['title']}\n\n{first}\n\n"
-                     f"Seguinos para un dato nuevo cada día 🤯\n\n"
+              # 08/12: el texto estilo TikTok ("Este bicho…", con remate y pregunta) rinde más; si no hay, el de antes
+              cap = ((f"{idea['tiktok']}\n\n" if idea.get("tiktok") else
+                      f"{idea.get('yt_title') or idea['title']}\n\n{first}\n\n")
+                     + f"Seguinos para un dato nuevo cada día 🤯\n\n"
                      + (f"{idea['credito']}\n\n" if idea.get("credito") else "")
                      + f"{tags} #curiosidades #sabiasque #datoscuriosos")
               (out / "meta.json").write_text(json.dumps({"id": iid, "file": found[iid].name, "caption": cap},

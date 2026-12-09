@@ -72,7 +72,7 @@
   "music_code": true,
   "max_still_seconds": 2,
   "max_av_diff_seconds": 0.3,
-  "idea_focus": "El Porqué de Todo es de TODOS los temas: espacio, cuerpo humano, ciencia, historia, comida, tecnología, inventos, deportes, lugares, dinero, idiomas, psicología, animales, vida cotidiana. Mezclá temas distintos en cada tanda, sin repetir siempre los mismos. Tono: re zarpado y gracioso, puteando al espectador casi en cada frase con puteadas fuertes y variadas (la concha de la lora, la puta madre, la puta que te parió, forro de mierda, sorete, pelotudo, mogólico, pajero, cabeza de termo…) y chistes cancheros. Siempre un dato real; nada de videos random sin dato. Arrancá con un dato que sorprenda en la primera frase.",
+  "idea_focus": "Boludatos. Fórmula ganadora (cucaracha 1,9 M, panda 1,2 M): UN bicho/cosa con un dato extremo o asqueroso, tratado como personaje chanta. EL INSULTO ES EL HOOK: la primera frase arranca con el bicho + puteada en las primeras palabras ('La cucaracha es la hija de puta más indestructible…') y el dato pegado. 7-8 frases cortas, una puteada por frase, variadas (la concha de la lora, la puta madre, forro de mierda, sorete, cabeza de termo, gil de goma…). Datos reales. Rioplatense con voseo. Cierre que se da vuelta hacia el espectador y empalma con el arranque (loop).",
   "responder_pedidos": false,
   "respuesta_pedido": "Listo, {autor}, la concha de la lora: ya salió tu video de {tema}. Andá a verlo y comentá, salame 😂",
   "solo_manual": true,
@@ -83,5 +83,6 @@
     "116",
     "142",
     "119"
-  ]
+  ],
+  "serie_bichos": 1
 }
