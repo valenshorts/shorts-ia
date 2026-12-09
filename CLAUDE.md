@@ -6,14 +6,18 @@ Todo lo mecánico lo hace `canal.py` (está en este repo). **Primer comando de c
 No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual: el estado y las reglas viven acá.
 
 ## Hacer un video (pedido de Valentín o de un seguidor)
-1. `python3 canal.py nuevo "tema" [--pedido Nombre]` → arma carpeta, ids, día, censura y playlist.
+1. `python3 canal.py nuevo "tema" [--pedido Nombre] [--serie] [--estrella]` → arma carpeta, ids, día, censura y playlist.
+   `--serie`: "El bicho más hijo de puta #N" (numera solo con `serie_bichos` de config.json). Temas: `ideas_bichos.md`.
 2. Completar primero el `storyboard.json` (guion, keywords, sfx, idea) y correr `python3 canal.py guion <c>`:
    si dice RECORTAR, recortar ahí (35-55 s) ANTES de dibujar. Recién después el `film.js`.
    Antes de dibujar: `python3 canal.py dibujos <palabra>` (perro, dog, sea, brain…) para reusar dibujos hechos.
    En el film.js, solo la línea de abajo del titular admite `*resaltado*` (en la de arriba se ven los asteriscos).
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
-4. `python3 canal.py publicar <c>` (también marca hecho el pedido).
+4. `python3 canal.py publicar <c>` (también marca hecho el pedido). El workflow deja además la **versión corta para
+   YouTube** en `manual/yt/<id>.mp4` (corto.py: 25-32 s, sin el saludo ni las escenas más flojas, CERO ElevenLabs).
+   YouTube sube esa; TikTok e Instagram, el completo. Para forzar qué sale: `"yt_saltear": ["clave"]` en el storyboard.
+   A mano: `python3 canal.py corto <c>`.
 5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …`. Desde 04/12 sube el video ORIGINAL en calidad máxima,
    cortado en partes de 3,5 MB (file_upload no acepta más de ~3,8 MB). NUNCA volver a comprimir a 720p: se veía mal.
    Por video: pestaña nueva en tiktokstudio/upload → correr `js a` (crea inputs "parte N") → `find "parte N"` +
@@ -38,6 +42,21 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - 7-8 frases cortas, un dato por frase, cada una con remate. Humor escatológico/absurdo cuando el dato lo da (caga 40 veces por día).
 - Cierre que se da vuelta hacia el espectador ("y esta forra sigue acá, en tu cocina", "vos estás bien, gil").
 - El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.
+
+## Mejoras del 08/12 (Valentín: "hacelas todas"; detalle en claude/PROPUESTAS_08-12.md del proyecto)
+- **YouTube = corto.** Los números: en YouTube los de 25-30 s retienen 75-95% y rompen el piso de ~1.000 vistas; los
+  de 40-50 s quedan en 40-55%. Por eso YouTube lleva el corte de `corto.py` (automático al publicar).
+- **Insulto también EN PANTALLA desde el primer segundo:** el titular de la escena 0 putea (censura con `#`: "Este hijo
+  de p#ta / *vive sin cabeza*"; el `*` sigue siendo la palabra amarilla). `validar` da ERROR si no.
+- **Cierre en loop:** la última frase empalma con la primera ("…y por eso esta hija de puta—" y arranca de nuevo).
+- **`tiktok` termina en pregunta** (mejor si pide un bicho: "¿Qué bicho querés que putee? 👇"). `validar` avisa si no.
+- **Títulos de YouTube sin "(pedido de X)"** (generate.py los saca solo). El nombre va en el video de TikTok.
+- **Las 19:00 son para el fuerte del día:** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
+  los manda primero a esa franja. Pruebas y temas flojos: 13/16/21:30.
+- **Partes 2** de cualquiera que pase 300 mil en TikTok (cucaracha 2, panda 2): mismo personaje, datos nuevos,
+  arranque tipo "¿Te acordás de la hija de puta sin cabeza? Hay más."
+- **Guiño local** en 1 de cada 4 (el calamar de Platense hizo 383 mil).
+- **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
 
 ## Videos de truco 3D (Claude vs ChatGPT, serie)
 Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Blender + montaje
