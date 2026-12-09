@@ -65,13 +65,47 @@ def links(txt, subidos):
     return REF.sub(lambda m: f"https://youtu.be/{subidos[m.group(1)]['youtube_id']}", txt)
 
 
+def lista(yt, vid, nombre):
+    if not nombre:
+        return True
+    try:
+        r = yt.playlists().list(part='snippet', mine=True, maxResults=50).execute()
+        pid = next((p['id'] for p in r.get('items', []) if p['snippet']['title'] == nombre), None)
+        if not pid:
+            pid = yt.playlists().insert(part='snippet,status', body={'snippet': {'title': nombre},
+                                        'status': {'privacyStatus': 'public'}}).execute()['id']
+        yt.playlistItems().insert(part='snippet', body={'snippet': {'playlistId': pid, 'resourceId': {
+            'kind': 'youtube#video', 'videoId': vid}}}).execute()
+        return True
+    except Exception as e:
+        print(f'  sin lista ({str(e)[:160]})')
+        return False
+
+
+def comentar(yt, vid, texto):
+    try:
+        yt.commentThreads().insert(part='snippet', body={'snippet': {'videoId': vid, 'topLevelComment': {
+            'snippet': {'textOriginal': texto}}}}).execute()
+        return True
+    except Exception as e:
+        print(f'  sin comentario ({str(e)[:160]})')
+        return False
+
+
 def main():
     cola = json.loads((C / 'cola.json').read_text(encoding='utf-8'))
     sp = C / 'subidos.json'
     subidos = json.loads(sp.read_text(encoding='utf-8'))
     hoy = dt.datetime.now(AR).date().isoformat()
     pend = [x for x in cola if x['id'] not in subidos and x.get('desde', '') <= hoy and archivo(x)]
-    if not pend:
+    if os.environ.get('SOLO_ARREGLOS'):
+        pend = []
+    ahora_z = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    por_id = {x['id']: x for x in cola}
+    # lo que no se pudo con el video privado (comentario) o falló (lista): se reintenta cuando ya es público
+    arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
+                and (v.get('comentado') is False or v.get('en_lista') is False)]
+    if not pend and not arreglos:
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -82,6 +116,15 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
+    for k in arreglos:
+        v, x = subidos[k], por_id[k]
+        if v.get('en_lista') is False:
+            v['en_lista'] = lista(yt, v['youtube_id'], x.get('playlist'))
+        if v.get('comentado') is False:
+            com = x.get('comentario') or CFG.get('comentario')
+            v['comentado'] = comentar(yt, v['youtube_id'], links(com, subidos)) if com else True
+        print(f"Canal de truco: arreglos de {k}: lista {v['en_lista']}, comentario {v['comentado']}")
+        sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for x in pend[:int(os.environ.get('POR_CORRIDA') or CFG.get('por_corrida', 1))]:
         if not all(r in subidos for r in REF.findall(x.get('descripcion', '') + x.get('comentario', ''))):
             print(f"Canal de truco: {x['id']} espera a que se suba el video al que enlaza"); continue
@@ -101,26 +144,9 @@ def main():
             _, res = req.next_chunk()
         vid = res['id']
         print(f"Canal de truco: {x['id']} subido ({vid}), sale {pa}")
-        if x.get('playlist'):
-            try:
-                pid = None
-                r = yt.playlists().list(part='snippet', mine=True, maxResults=50).execute()
-                pid = next((p['id'] for p in r.get('items', []) if p['snippet']['title'] == x['playlist']), None)
-                if not pid:
-                    pid = yt.playlists().insert(part='snippet,status', body={'snippet': {'title': x['playlist']},
-                                                'status': {'privacyStatus': 'public'}}).execute()['id']
-                yt.playlistItems().insert(part='snippet', body={'snippet': {'playlistId': pid, 'resourceId': {
-                    'kind': 'youtube#video', 'videoId': vid}}}).execute()
-            except Exception as e:
-                print(f'  sin lista ({str(e)[:120]})')
-        com = x.get('comentario') or CFG.get('comentario')
-        if com:
-            try:
-                yt.commentThreads().insert(part='snippet', body={'snippet': {'videoId': vid, 'topLevelComment': {
-                    'snippet': {'textOriginal': links(com, subidos)}}}}).execute()
-            except Exception as e:
-                print(f'  sin comentario ({str(e)[:120]})')
-        subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo']}
+        en_lista = lista(yt, vid, x.get('playlist'))
+        subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo'],
+                            'en_lista': en_lista, 'comentado': False}
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
