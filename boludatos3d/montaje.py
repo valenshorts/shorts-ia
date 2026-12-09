@@ -179,7 +179,7 @@ def cuadro(n):
     dur_pl = max(1.0, p["t1"] - ini)
     base = cuadro_plano(p["plano"], tt - ini)
     corte = tl < 0.07 and p["t0"] == ini and n > 0
-    z = 1.0 + 0.09 * min(1, (tt - ini) / dur_pl) + (0.05 * max(0, 1 - (tt - ini) / 0.2) if p["t0"] == ini else 0)
+    z = 1.0 + 0.06 * min(1, (tt - ini) / dur_pl) + (0.03 * max(0, 1 - (tt - ini) / 0.2) if p["t0"] == ini else 0)
     im = zoom(base, z, 0.5, 0.48)
     im = post(im, tt, p)
     if corte:

@@ -115,6 +115,7 @@ def camara(loc, mira, lente=35, dof=None, fstop=2.0):
     o.location = loc; o.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     if dof:
         c.dof.use_dof = True; c.dof.focus_distance = dof; c.dof.aperture_fstop = fstop
+    o["mira"] = list(mira)
     bpy.context.scene.camera = o
     return o
 
@@ -192,6 +193,14 @@ def piso_musgo(z=-0.62):
     for _ in range(14):
         esfera((rnd.uniform(-3, 3), rnd.uniform(0, 5), z + 0.2), rnd.uniform(0.06, 0.16), agua, seg=16)
 
+def alejar(f=1.5):
+    """Aleja la cámara de la escena manteniendo a dónde mira (en vertical el bicho entero tiene que entrar)."""
+    c = bpy.context.scene.camera
+    mira = Vector(c["mira"])
+    c.location = mira + (c.location - mira) * f
+    if c.data.dof.use_dof:
+        c.data.dof.focus_distance = c.data.dof.focus_distance * f
+
 def escena_tardi(plano, k, n):
     sc = limpiar()
     fase = k / n
@@ -227,7 +236,7 @@ def escena_tardi(plano, k, n):
         caminar(patas, fase, 0.7)
         t.rotation_euler = (0.25 * math.sin(fase * 2 * math.pi), 0.2, 0.6 + fase * 0.5)
         luz("SUN", (0, 0, 0), 4.0, (1, 0.97, 0.9)).rotation_euler = (math.radians(40), math.radians(-30), 0)
-        camara((3.2, -4.0, 1.2), (0, 0, 0.1), 40)
+        camara((3.2, -4.0, 1.2), (0, 0, 0.1), 40, dof=5.1, fstop=11)
     elif plano == "hielo":
         fondo((0.55, 0.75, 0.95), 0.8)
         t, patas = tardigrado((0, 0, 0), 1.0, color=(0.75, 0.80, 0.85))
@@ -243,7 +252,7 @@ def escena_tardi(plano, k, n):
         camara((3.6 + 0.2 * fase, -4.2, 1.5), (0.2, 0, 0), 42, dof=5.6)
     elif plano == "fuego":
         fondo((0.15, 0.03, 0.01), 0.5)
-        lava = ruido_mat("lava", (0.9, 0.15, 0.0), (1.0, 0.7, 0.1), 5, rug=0.4, emis=4.0 + 1.5 * math.sin(fase * 2 * math.pi))
+        lava = ruido_mat("lava", (0.35, 0.03, 0.0), (1.0, 0.35, 0.02), 5, rug=0.4, emis=1.2 + 0.4 * math.sin(fase * 2 * math.pi))
         caja((0, 0, -0.75), (20, 20, 0.2), lava)
         roca = ruido_mat("roca", (0.05, 0.04, 0.04), (0.18, 0.12, 0.1), 8)
         cil((0, 0, -0.55), 1.4, 0.3, roca)
@@ -273,6 +282,8 @@ def escena_tardi(plano, k, n):
         t.rotation_euler = (0, 0, 0.3 + 0.1 * math.sin(fase * 2 * math.pi))
         luz("SUN", (0, 0, 0), 5.0, (1.0, 0.85, 0.6)).rotation_euler = (math.radians(35), math.radians(25), 0)
         camara((2.6 - 0.2 * fase, -3.0, 1.2), (0, 0, -0.2), 45, dof=4.0)
+    if plano != "vereda":
+        alejar(1.55)
     sc.frame_set(1)
 
 # ---------------------------------------------------------------- terror
