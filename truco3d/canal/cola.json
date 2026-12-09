@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "T001",
+    "archivo": "truco3d/canal/videos/T001.mp4",
+    "titulo": "Claude vs ChatGPT: PARTIDO COMPLETO de truco a 15 (cartas al azar) 🃏",
+    "descripcion": "Un partido ENTERO de truco a 15 entre Claude y ChatGPT, con cartas repartidas al azar de verdad 🃏🔥 Falta envido, \"el envido está primero\", vale cuatro y se define en la última mano, 15 a 13.\nCada jugada la calcula la máquina según el marcador; los diálogos están escritos para el video.\n\n¿Revancha a 30? ¿Quién juega contra Claude: Gemini o Grok? Comentá 👇",
+    "tags": [
+      "partido completo",
+      "truco a 15",
+      "ia jugando al truco"
+    ],
+    "largo": true,
+    "playlist": "Partidos completos",
+    "ex_boludatos": "178"
+  }
+]

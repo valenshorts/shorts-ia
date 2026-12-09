@@ -1,0 +1,225 @@
+{
+ "a": 30,
+ "semilla": 536745522,
+ "inicio": {
+  "claude": 27,
+  "gpt": 27
+ },
+ "final": {
+  "claude": 30,
+  "gpt": 28
+ },
+ "manos": [
+  {
+   "n": 1,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "5o",
+     "4b",
+     "5c"
+    ],
+    "gpt": [
+     "7o",
+     "6e",
+     "10c"
+    ]
+   },
+   "envido": {
+    "claude": 5,
+    "gpt": 7
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "4b",
+     "nombre": "4 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 28,
+      "gpt": 27
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "la mano",
+     "marcador": {
+      "claude": 28,
+      "gpt": 28
+     }
+    }
+   ],
+   "puntos_mano": {
+    "claude": 1,
+    "gpt": 1
+   },
+   "marcador": {
+    "claude": 28,
+    "gpt": 28
+   },
+   "picante": 3
+  },
+  {
+   "n": 2,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "12b",
+     "1c",
+     "2b"
+    ],
+    "claude": [
+     "5c",
+     "3c",
+     "1e"
+    ]
+   },
+   "envido": {
+    "claude": 28,
+    "gpt": 22
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false
+    },
+    {
+     "quien": "claude",
+     "tipo": "envido_primero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "FALTA ENVIDO"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "1c",
+     "nombre": "1 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "3c",
+     "nombre": "3 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1e",
+     "nombre": "ancho de espada",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 29,
+      "gpt": 28
+     }
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "truco",
+     "marcador": {
+      "claude": 30,
+      "gpt": 28
+     }
+    }
+   ],
+   "puntos_mano": {
+    "claude": 3,
+    "gpt": 0
+   },
+   "marcador": {
+    "claude": 30,
+    "gpt": 28
+   },
+   "picante": 8
+  }
+ ]
+}
