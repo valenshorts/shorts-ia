@@ -478,7 +478,7 @@ def cuadro(n):
                 base = zoom(img(nombre), 1.0 + 0.05 * min(1, ex))
                 if ex < 0.25:
                     shake = (22 if p.get("lenta") else 10) * (1 - ex / 0.25)
-                if 0.05 <= ex < 0.55:
+                if G.get("detalle_carta") and 0.05 <= ex < 0.55:   # Valentín (08/12): sin la carta grande, solo la mesa
                     detalle = (p["tira"], (ex - 0.05) / 0.5)
         elif p.get("tension") and tt > p["t1"] - 0.5 and tipo == "linea":
             otro = "gpt" if q == "claude" else "claude"

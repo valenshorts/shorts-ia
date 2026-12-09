@@ -77,7 +77,7 @@ manos caen en el texto de abajo y la mano de GPT bajo los botones.
 6. **Seña sin tapar la cara**: cartel arriba (y≈420) y flechas a las cejas; el disco se ve entero.
 7. **Encuadre**: bajar la cámara de los primeros planos para usar el tercio de abajo (hoy es piso oscuro vacío) y
    dejar el disco centrado en y≈45 %.
-8. **Cartas que se lean**: plano detalle de cada carta tirada (0,5 s) y cartas agrandadas x4 con mejor filtro.
+8. **Cartas que se lean**: cámara MESA más cerca. El plano detalle con la carta grande quedó APAGADO (Valentín, 08/12: "que se vea la carta en la mesa y listo"); se prende con `detalle_carta: true` en el guion.
 9. **Menos rojo, más contraste**: la tensión con viñeta y latido de luz, no con filtro rojo fuerte.
 10. **Audio**: bajar la música cuando hablan (ducking), limitador, voces 2-3 dB más arriba.
 11. **Ritmo**: pensamientos de 1,6-1,8 s, cortes en el beat; apuntar a 55-65 s (más de 60 s cuenta para Creator Rewards).
