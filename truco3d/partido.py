@@ -496,8 +496,17 @@ class ManoCerebro(Mano):
         """El rival quiere si a él le conviene, con la chance que él se da."""
         return p_el * self.V(el, vq) + (1 - p_el) * self.V(el, 0, vq) >= self.V(el, 0, vno)
 
+    def puede_subir(self, q):
+        """Retruco / vale cuatro: con una carta brava en la mano, o cuando la mano ya se fue desarrollando
+        (ya se jugó una baza y q no la perdió). Nada de vale cuatro con un 2 y un 3 de entrada."""
+        brava = any(c in ("1e", "1b", "7e", "7o") for c in self.quedan[q])
+        desarrollo = bool(self.bazas) and self.bazas[0]["gana"] != OTRO[q]
+        return brava or desarrollo
+
     def ronda_truco(self, quien):
         if self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != quien) or self.ganador:
+            return
+        if self.truco_nivel >= 1 and not self.puede_subir(quien):
             return
         v = self.truco_val
         el = OTRO[quien]
@@ -507,8 +516,9 @@ class ManoCerebro(Mano):
         ev_si = sum((self.V(quien, v + 1) if g else self.V(quien, 0, v + 1)) if self.acepta(el, pe, v + 1, v)
                     else self.V(quien, v) for _, g, pe in mu) / len(mu)
         farol = False
-        if ev_si <= ev_no + 0.003:
-            if not self.miente(quien, ev_no - ev_si):
+        obligado = self.truco_nivel == 0 and self.a - self.base()[el] <= 1   # el rival está a un punto: hay que cantar
+        if ev_si <= ev_no + 0.003 and not obligado:
+            if self.truco_nivel >= 1 or not self.miente(quien, ev_no - ev_si):
                 return
             farol = True
         nivel = self.truco_nivel
@@ -533,7 +543,7 @@ class ManoCerebro(Mano):
                 ev_sube = sum((self.V(resp, vq + 1) if g else self.V(resp, 0, vq + 1)) if self.acepta(quien, pe, vq + 1, vq)
                               else self.V(resp, vq) for _, g, pe in mu_r) / len(mu_r)
             sube_bien = ev_sube > max(ev_q, ev_n) + 0.01
-            if nivel < 2 and (sube_bien or (ev_q >= ev_n and self.miente(resp, max(0.0, ev_q - ev_sube)))):
+            if nivel < 2 and self.puede_subir(resp) and (sube_bien or (ev_q >= ev_n and self.miente(resp, max(0.0, ev_q - ev_sube)))):
                 self.ev(resp, "quiero")
                 nivel += 1
                 self.truco_val, self.truco_quiero, self.truco_nivel = nivel + 1, resp, nivel
