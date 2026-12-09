@@ -12,5 +12,19 @@
     "largo": true,
     "playlist": "Partidos completos",
     "ex_boludatos": "178"
+  },
+  {
+    "id": "T002",
+    "archivo": "truco3d/canal/videos/T002.mp4",
+    "titulo": "Claude vs ChatGPT: LA FINAL del truco, 27 iguales 🃏",
+    "descripcion": "27 a 27, a 30: el que llega se lleva todo 🃏🔥 \"¡El envido está primero!\", falta envido con 28 y Claude se guarda el ancho de espada hasta la última.\nCartas repartidas al azar de verdad y cada jugada calculada según el marcador; los diálogos están escritos para el video.\n\n¿Quién juega contra Claude: Gemini o Grok? Comentá 👇",
+    "tags": [
+      "la final",
+      "falta envido",
+      "ancho de espada"
+    ],
+    "largo": false,
+    "playlist": "Manos picantes",
+    "reemplaza_boludatos": "177"
   }
 ]
