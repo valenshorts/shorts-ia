@@ -1,0 +1,5942 @@
+[
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "hook",
+  "texto": "El pulpo es el hijo de puta más raro de todo el puto océano, boludo.",
+  "dur": 4.36,
+  "fuga": 0.04785,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "corazones",
+  "texto": "Tiene tres corazones. ¡Tres, la concha de su madre! Y vos con uno solo ya no das más.",
+  "dur": 5.26,
+  "fuga": 0.04136,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "nadar",
+  "texto": "Y cuando nada, el corazón principal se le para. Se le apaga, al muy pelotudo. Por eso prefiere caminar.",
+  "dur": 6.08,
+  "fuga": 0.02094,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "sangre",
+  "texto": "La sangre la tiene azul, como un puto rey, porque usa cobre en vez de hierro.",
+  "dur": 4.32,
+  "fuga": 0.02815,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "cerebros",
+  "texto": "Y encima tiene nueve cerebros, boludo: uno en la cabeza y uno en cada puto brazo.",
+  "dur": 5.12,
+  "fuga": 0.02428,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "brazos",
+  "texto": "Cada brazo piensa solo. Le cortás uno y se sigue moviendo y agarrando cosas, el hijo de remil puta.",
+  "dur": 5.86,
+  "fuga": 0.01231,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "112",
+  "carpeta": "pulpo",
+  "clave": "cierre",
+  "texto": "Nueve cerebros y tres corazones. Y vos no te acordás dónde dejaste las llaves, forro.",
+  "dur": 5.48,
+  "fuga": 0.02999,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "hook",
+  "texto": "La cucaracha es la hija de puta más indestructible del planeta, boludo.",
+  "dur": 4.26,
+  "fuga": 0.05404,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "cabeza",
+  "texto": "Le cortás la cabeza y la muy turra sigue viva una semana entera.",
+  "dur": 3.91,
+  "fuga": 0.04471,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "sed",
+  "texto": "¿Y sabés de qué se muere? De sed, la pelotuda. Porque sin cabeza no tiene boca para tomar agua.",
+  "dur": 6.03,
+  "fuga": 0.02029,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "respira",
+  "texto": "Respira por unos agujeritos que tiene en el cuerpo, así que la cabeza le chupa un huevo.",
+  "dur": 4.54,
+  "fuga": 0.02271,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "aire",
+  "texto": "Y puede aguantar la respiración cuarenta minutos, la concha de su madre.",
+  "dur": 4.18,
+  "fuga": 0.02038,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "dinos",
+  "texto": "Está en la Tierra hace trescientos millones de años. Vio pasar a los dinosaurios, boludo.",
+  "dur": 4.62,
+  "fuga": 0.02645,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "113",
+  "carpeta": "cucaracha",
+  "clave": "cierre",
+  "texto": "Los dinosaurios se murieron todos. Y esta forra sigue acá, en tu cocina.",
+  "dur": 5.1,
+  "fuga": 0.01321,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "hook",
+  "texto": "El perezoso es el hijo de puta más vago de toda la selva, boludo.",
+  "dur": 4.06,
+  "fuga": 0.05156,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "algas",
+  "texto": "Es tan lento que le crecen algas en el pelo. Literalmente se pone verde, el pelotudo.",
+  "dur": 5.42,
+  "fuga": 0.0397,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "digiere",
+  "texto": "Tarda casi un mes en digerir una hoja. ¡Un mes, la concha de su madre!",
+  "dur": 4.54,
+  "fuga": 0.02407,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "baja",
+  "texto": "Y baja del árbol una sola vez por semana. ¿Para qué? Para cagar.",
+  "dur": 4.42,
+  "fuga": 0.01778,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "peso",
+  "texto": "En una sola cagada puede perder un tercio de su peso, el muy hijo de puta.",
+  "dur": 4.21,
+  "fuga": 0.0107,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "nada",
+  "texto": "Y encima nada mejor de lo que camina: aguanta la respiración cuarenta minutos bajo el agua.",
+  "dur": 5.23,
+  "fuga": 0.02238,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "114",
+  "carpeta": "perezoso",
+  "clave": "cierre",
+  "texto": "Así que la próxima vez que te digan vago, deciles que sos un perezoso, forro.",
+  "dur": 4.84,
+  "fuga": 0.01959,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "hook",
+  "texto": "Agarrate, porque este gordito caga cubos. Cubos, boludo. Como dados.",
+  "dur": 5.44,
+  "fuga": 0.04572,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "quien",
+  "texto": "Se llama wombat, vive en Australia y tiene cara de no romper un plato, el muy chanta.",
+  "dur": 5.04,
+  "fuga": 0.08435,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "cuantas",
+  "texto": "Pero cada noche larga entre ochenta y cien caquitas cuadradas, el muy cagón.",
+  "dur": 4.88,
+  "fuga": 0.03044,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "porque",
+  "texto": "¿Y por qué cuadradas? Porque el final del intestino aprieta más fuerte en unas partes que en otras, y las va moldeando.",
+  "dur": 6.16,
+  "fuga": 0.0115,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "apila",
+  "texto": "Y no las tira en cualquier lado, eh: las apila arriba de las piedras para marcar territorio.",
+  "dur": 4.64,
+  "fuga": 0.01158,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "ruedan",
+  "texto": "Como son cuadradas, no ruedan. Ni en pedo se le caen, la reconcha de la lora.",
+  "dur": 4.92,
+  "fuga": 0.0065,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "115",
+  "carpeta": "wombat",
+  "clave": "cierre",
+  "texto": "O sea: el tipo inventó el Lego con el orto. Y vos no podés armar un mueble, gil.",
+  "dur": 5.8,
+  "fuga": 0.02477,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "avion",
+  "texto": "Si en el avión se te tapan los oídos, la culpa es de un tubito escondido en tu garganta.",
+  "dur": 5.08,
+  "fuga": 0.04019,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "camara",
+  "texto": "Detrás de cada oído hay una cámara de aire, conectada a ese tubito.",
+  "dur": 4.12,
+  "fuga": 0.10524,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "presion",
+  "texto": "Cuando el avión sube o baja, la presión de afuera cambia rápido, pero el aire de adentro tarda en igualarse.",
+  "dur": 6.32,
+  "fuga": 0.04871,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "timpano",
+  "texto": "Entonces el tímpano queda empujado y se te tapa el oído.",
+  "dur": 3.44,
+  "fuga": 0.0398,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "pop",
+  "texto": "Cuando tragás o bostezás, el tubito se abre y suena el famoso pop.",
+  "dur": 4.56,
+  "fuga": 0.03173,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "038",
+  "carpeta": "oidos",
+  "clave": "bebes",
+  "texto": "Por eso lloran tanto los bebés en los aviones: todavía no saben destaparse los oídos solos.",
+  "dur": 6.0,
+  "fuga": 0.01519,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "hook",
+  "texto": "Mirá a este salame. Parece un Pokémon trucho, pero es real, boludo.",
+  "dur": 4.08,
+  "fuga": 0.02779,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "quien",
+  "texto": "Es el ajolote, vive en México y tiene un superpoder que ni Marvel se animó a inventar.",
+  "dur": 5.08,
+  "fuga": 0.07813,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "pata",
+  "texto": "Le cortás una pata y le crece otra nueva. Entera, con huesos y todo, la concha de la lora.",
+  "dur": 5.92,
+  "fuga": 0.03026,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "organos",
+  "texto": "Y no solo patas: se arregla pedazos del corazón, de la médula y hasta del cerebro, el muy turro.",
+  "dur": 5.76,
+  "fuga": 0.03366,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "bebe",
+  "texto": "Encima nunca termina de crecer: se queda toda la vida con cara de bebé, como un nabo eterno.",
+  "dur": 5.44,
+  "fuga": 0.02043,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "peligro",
+  "texto": "¿Y sabés qué es lo peor? Está en peligro de extinción, porque le cagamos el lago donde vive.",
+  "dur": 5.2,
+  "fuga": 0.01675,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "116",
+  "carpeta": "ajolote",
+  "clave": "cierre",
+  "texto": "El bicho que se arregla solo, y nosotros lo estamos haciendo mierda. Qué pelotudos que somos.",
+  "dur": 6.12,
+  "fuga": 0.03192,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "hook",
+  "texto": "¿Viste cuando tomás tres cafés y quedás re manija? Bueno, el colibrí vive así todo el puto día.",
+  "dur": 6.14,
+  "fuga": 0.04394,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "corazon",
+  "texto": "El corazón le late más de mil veces por minuto. ¡Mil! El tuyo late setenta, tranqui, como un jubilado.",
+  "dur": 6.64,
+  "fuga": 0.05692,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "alas",
+  "texto": "Y mueve las alas unas cincuenta veces por segundo. Por eso zumban, los muy hijos de mil.",
+  "dur": 5.2,
+  "fuga": 0.02043,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "atras",
+  "texto": "Es el único pájaro que vuela para atrás. Marcha atrás, como un Fiat seiscientos, boludo.",
+  "dur": 5.32,
+  "fuga": 0.02961,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "come",
+  "texto": "Pero tanto quilombo le sale caro: tiene que comer cada diez minutos, el muy angurriento.",
+  "dur": 4.87,
+  "fuga": 0.01456,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "noche",
+  "texto": "Y a la noche, para no cagarse de hambre, se apaga: baja la temperatura y el corazón, como si se muriera un rato.",
+  "dur": 6.41,
+  "fuga": 0.01621,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "117",
+  "carpeta": "colibri",
+  "clave": "cierre",
+  "texto": "Al otro día se despierta y arranca de nuevo a mil. Un enfermo de mierda, te juro.",
+  "dur": 5.66,
+  "fuga": 0.03262,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "047",
+  "carpeta": "frutilla",
+  "clave": "baya",
+  "texto": "Para la ciencia, la frutilla no es una baya. Pero la banana sí.",
+  "dur": 4.28,
+  "fuga": 0.04164,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "047",
+  "carpeta": "frutilla",
+  "clave": "flor",
+  "texto": "Una baya es una fruta que sale de una sola flor y tiene las semillas adentro.",
+  "dur": 4.64,
+  "fuga": 0.0933,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "047",
+  "carpeta": "frutilla",
+  "clave": "regla",
+  "texto": "La banana, la uva y hasta el tomate cumplen la regla. La frutilla no.",
+  "dur": 4.92,
+  "fuga": 0.03685,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "047",
+  "carpeta": "frutilla",
+  "clave": "puntitos",
+  "texto": "Y lo más loco: esos puntitos que tiene por fuera no son semillas. Cada puntito es una fruta de verdad, con una semilla adentro.",
+  "dur": 8.16,
+  "fuga": 0.0166,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "047",
+  "carpeta": "frutilla",
+  "clave": "cientos",
+  "texto": "O sea, cuando comés una frutilla, te estás comiendo cientos de frutitas pegadas.",
+  "dur": 5.44,
+  "fuga": 0.02068,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "frio",
+  "texto": "Cuando tenés frío o te emocionás, se te pone la piel de gallina.",
+  "dur": 3.96,
+  "fuga": 0.03084,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "musculo",
+  "texto": "Cada pelito tiene un músculo diminuto en la base, y ese músculo lo levanta.",
+  "dur": 4.74,
+  "fuga": 0.08402,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "animales",
+  "texto": "En los animales con mucho pelo, eso sirve: el pelo parado atrapa aire caliente, o los hace ver más grandes cuando tienen miedo.",
+  "dur": 7.3,
+  "fuga": 0.0501,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "gato",
+  "texto": "Como cuando un gato se eriza.",
+  "dur": 1.74,
+  "fuga": 0.03314,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "pelo",
+  "texto": "Nosotros ya casi no tenemos pelo, pero el cuerpo sigue haciendo lo mismo.",
+  "dur": 4.26,
+  "fuga": 0.02679,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "050",
+  "carpeta": "gallina",
+  "clave": "boton",
+  "texto": "Es un botón que quedó de cuando éramos mucho más peludos.",
+  "dur": 4.0,
+  "fuga": 0.06183,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "hook",
+  "texto": "Ojo con esta forra de cuello largo, que es más rara que un perro verde, boludo.",
+  "dur": 4.2,
+  "fuga": 0.0336,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "vertebras",
+  "texto": "Tiene las mismas vértebras en el cuello que vos: siete. Lo que pasa es que cada una mide más de veinte centímetros, la muy turra.",
+  "dur": 7.64,
+  "fuga": 0.05247,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "lengua",
+  "texto": "La lengua le mide casi medio metro y es negra, para no quemarse con el sol, la hija de puta.",
+  "dur": 5.46,
+  "fuga": 0.04353,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "duerme",
+  "texto": "¿Y dormir? Duerme menos que vos en época de exámenes: a veces media hora por día, la pelotuda.",
+  "dur": 5.86,
+  "fuga": 0.02761,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "corazon",
+  "texto": "El corazón le pesa más de diez kilos, porque tiene que mandar sangre hasta allá arriba, el muy gil.",
+  "dur": 5.18,
+  "fuga": 0.02529,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "nace",
+  "texto": "Y cuando nace, se cae de casi dos metros de altura al piso. Bienvenida al mundo, nabo.",
+  "dur": 5.2,
+  "fuga": 0.01737,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "118",
+  "carpeta": "jirafa",
+  "clave": "cierre",
+  "texto": "Y aun así anda re cheta, mirándote desde arriba, como diciendo: ¿qué mirás, salame?",
+  "dur": 5.42,
+  "fuga": 0.01537,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "105b",
+  "carpeta": "monje",
+  "clave": "estatua",
+  "texto": "En 2015 escanearon una estatua de Buda de casi mil años y adentro había un monje momificado.",
+  "dur": 6.76,
+  "fuga": 0.04777,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "105b",
+  "carpeta": "monje",
+  "clave": "tomografo",
+  "texto": "Los médicos usaron un tomógrafo, como el de los hospitales, y vieron un esqueleto completo sentado en posición de meditación.",
+  "dur": 7.28,
+  "fuga": 0.04361,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "105b",
+  "carpeta": "monje",
+  "clave": "maestro",
+  "texto": "Se cree que era un maestro llamado Liuquan.",
+  "dur": 2.94,
+  "fuga": 0.01973,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "105b",
+  "carpeta": "monje",
+  "clave": "papeles",
+  "texto": "Lo más raro: donde deberían estar sus órganos, encontraron pedazos de papel con antiguas escrituras chinas.",
+  "dur": 6.5,
+  "fuga": 0.00663,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "105b",
+  "carpeta": "monje",
+  "clave": "rezos",
+  "texto": "Durante siglos la gente rezó frente a la estatua sin saber que había alguien adentro.",
+  "dur": 5.48,
+  "fuga": 0.01813,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "late",
+  "texto": "Tu corazón late unas cien mil veces por día.",
+  "dur": 3.08,
+  "fuga": 0.05208,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "descanso",
+  "texto": "Sin descanso, sin que se lo pidas.",
+  "dur": 2.32,
+  "fuga": 0.05418,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "vida",
+  "texto": "En toda una vida, son más de dos mil quinientos millones de latidos.",
+  "dur": 4.23,
+  "fuga": 0.05675,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "camino",
+  "texto": "Cada latido empuja sangre por un camino de vasos sanguíneos tan largo que, si los pusieras en fila, darían más de dos vueltas a la Tierra.",
+  "dur": 7.83,
+  "fuga": 0.04701,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "generador",
+  "texto": "Y lo más impresionante: el corazón tiene su propio generador eléctrico.",
+  "dur": 4.34,
+  "fuga": 0.03135,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "051",
+  "carpeta": "corazon",
+  "clave": "solo",
+  "texto": "Late solo, aunque lo saquen del cuerpo, mientras tenga oxígeno.",
+  "dur": 4.2,
+  "fuga": 0.0418,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "olor",
+  "texto": "El espacio tiene olor.",
+  "dur": 1.72,
+  "fuga": 0.06305,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "astronautas",
+  "texto": "Los astronautas lo cuentan después de hacer caminatas afuera de la estación.",
+  "dur": 4.24,
+  "fuga": 0.04201,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "trajes",
+  "texto": "Cuando vuelven a entrar y se sacan el casco, sus trajes huelen raro.",
+  "dur": 4.04,
+  "fuga": 0.01995,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "carne",
+  "texto": "Unos dicen que a carne asada.",
+  "dur": 2.0,
+  "fuga": 0.01127,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "otros",
+  "texto": "Otros, a pólvora o a metal caliente.",
+  "dur": 3.0,
+  "fuga": 0.01696,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "estrellas",
+  "texto": "Los científicos creen que ese olor viene de partículas que se forman cuando mueren las estrellas, y que se pegan a los trajes.",
+  "dur": 7.25,
+  "fuga": 0.0384,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "055",
+  "carpeta": "olor",
+  "clave": "restos",
+  "texto": "O sea que, cuando un astronauta huele su traje, está oliendo restos de estrellas.",
+  "dur": 5.67,
+  "fuga": 0.02151,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "hook",
+  "texto": "Escuchame una cosa, chabón: este baboso tiene más dientes que toda tu familia junta.",
+  "dur": 5.16,
+  "fuga": 0.03171,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "dientes",
+  "texto": "El caracol tiene miles de dientitos en la lengua, en filas, como un rallador, el muy forro.",
+  "dur": 5.12,
+  "fuga": 0.04921,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "crecen",
+  "texto": "Y los va gastando y le crecen nuevos todo el tiempo. Ni el dentista le cobra, la reconcha de su madre.",
+  "dur": 5.92,
+  "fuga": 0.03186,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "lento",
+  "texto": "Encima es lentísimo: tarda como un cuarto de hora en hacer un metro, el muy pelotudo.",
+  "dur": 4.88,
+  "fuga": 0.02797,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "duerme",
+  "texto": "¿Y si hace mucho calor? Se encierra en la casita y se tira a dormir. Meses, boludo. Algunos, hasta años.",
+  "dur": 6.32,
+  "fuga": 0.01428,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "baba",
+  "texto": "Y camina sobre su propia baba, que lo protege tanto que puede pasar por el filo de una navaja sin cortarse, el hijo de mil.",
+  "dur": 6.84,
+  "fuga": 0.01114,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "119",
+  "carpeta": "caracol",
+  "clave": "cierre",
+  "texto": "Así que la próxima vez que te digan baboso, agradecé, gil. Es un elogio, la puta madre.",
+  "dur": 6.4,
+  "fuga": 0.03884,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "hook",
+  "texto": "Atenti, porque este bicho nació antes que tu bisabuelo y sigue nadando, el muy ortiva.",
+  "dur": 5.46,
+  "fuga": 0.03758,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "edad",
+  "texto": "El tiburón de Groenlandia puede vivir unos cuatrocientos años. ¡Cuatrocientos, la concha de la lora!",
+  "dur": 6.34,
+  "fuga": 0.06885,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "crece",
+  "texto": "Crece un centímetro por año, el muy rata, y recién tiene crías pasados los cien años.",
+  "dur": 5.1,
+  "fuga": 0.03164,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "lento",
+  "texto": "Y nada más lento que un jubilado en la cola del banco: como un kilómetro por hora, el pelotudo.",
+  "dur": 5.16,
+  "fuga": 0.02163,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "ojo",
+  "texto": "Encima muchos tienen un parásito colgando del ojo y casi no ven nada, los pobres giles.",
+  "dur": 4.83,
+  "fuga": 0.01845,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "carne",
+  "texto": "¿Y comerlo? Su carne cruda es tóxica. En Islandia la dejan pudrir meses y se la morfan igual, los muy enfermos.",
+  "dur": 7.15,
+  "fuga": 0.01446,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "120",
+  "carpeta": "tiburon",
+  "clave": "cierre",
+  "texto": "Cuatro siglos de vida, medio ciego y lento como la mierda. Y aun así te va a enterrar, salame.",
+  "dur": 6.68,
+  "fuga": 0.02322,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "picante",
+  "texto": "El ají picante no está caliente.",
+  "dur": 2.3,
+  "fuga": 0.05433,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "engania",
+  "texto": "Engaña a tu cerebro.",
+  "dur": 1.58,
+  "fuga": 0.03902,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "sensores",
+  "texto": "Tiene una sustancia que se pega a los mismos sensores de tu lengua que detectan el calor.",
+  "dur": 4.8,
+  "fuga": 0.07561,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "quemando",
+  "texto": "Tu cerebro recibe la señal y cree que te estás quemando.",
+  "dur": 3.38,
+  "fuga": 0.03479,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "sudas",
+  "texto": "Por eso sudás y te ponés rojo.",
+  "dur": 1.98,
+  "fuga": 0.03227,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "pajaros",
+  "texto": "Pero lo más curioso: los pájaros no sienten nada. Se comen los ajíes sin problema y reparten las semillas lejos.",
+  "dur": 7.36,
+  "fuga": 0.02164,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "056",
+  "carpeta": "aji",
+  "clave": "planta",
+  "texto": "La planta inventó el picante para alejar a los mamíferos y dejar comer solo a los pájaros.",
+  "dur": 5.88,
+  "fuga": 0.03002,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "dinosaurios",
+  "texto": "En la época de los dinosaurios, el día duraba menos de veinticuatro horas.",
+  "dur": 4.34,
+  "fuga": 0.0334,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "hace",
+  "texto": "Hace setenta millones de años, un día duraba más o menos veintitrés horas y media.",
+  "dur": 5.2,
+  "fuga": 0.05687,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "luna",
+  "texto": "La razón es la Luna.",
+  "dur": 1.68,
+  "fuga": 0.03371,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "freno",
+  "texto": "Su fuerza tira del mar y frena a la Tierra muy despacito, como un freno de mano.",
+  "dur": 5.21,
+  "fuga": 0.05811,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "siglo",
+  "texto": "Cada siglo, el día se alarga un poquito.",
+  "dur": 2.63,
+  "fuga": 0.02877,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "060",
+  "carpeta": "dias",
+  "clave": "futuro",
+  "texto": "Y no se detiene: dentro de millones de años, el día va a durar más de veinticinco horas.",
+  "dur": 6.06,
+  "fuga": 0.04514,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "escuchaste",
+  "texto": "Escuchame, pedazo de salamín: seguro escuchaste que la Gran Muralla China se ve desde el espacio.",
+  "dur": 5.34,
+  "fuga": 0.03323,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "mentira",
+  "texto": "Es mentira, la concha de la lora. Te mintieron toda la vida, gil de goma.",
+  "dur": 4.56,
+  "fuga": 0.04301,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "angosta",
+  "texto": "Es larguísima, pero muy angosta, y es del mismo color que la tierra que la rodea. Camuflada como tu ex, pelotudo.",
+  "dur": 6.96,
+  "fuga": 0.02408,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "astronautas",
+  "texto": "Los astronautas lo dicen: a simple vista no se distingue un carajo, cabeza de termo.",
+  "dur": 4.86,
+  "fuga": 0.01415,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "cabello",
+  "texto": "Es como intentar ver un cabello a varios metros de distancia. Y vos no ves ni el control de la tele, forro.",
+  "dur": 5.9,
+  "fuga": 0.02112,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "063",
+  "carpeta": "muralla",
+  "clave": "luces",
+  "texto": "Lo que sí se ve de noche desde el espacio son las luces de las ciudades, las carreteras iluminadas y hasta los barcos de pesca en el mar. Así que dejá de repetir boludeces, la puta madre.",
+  "dur": 10.2,
+  "fuga": 0.01104,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "hook",
+  "texto": "¿Ves esta mierdita? Es más chica que una lenteja y salta como un atleta olímpico, la hija de remil.",
+  "dur": 5.84,
+  "fuga": 0.05927,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "salto",
+  "texto": "La pulga puede saltar unas cien veces su tamaño, la reconcha de su madre.",
+  "dur": 4.36,
+  "fuga": 0.04046,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "vos",
+  "texto": "Si vos saltaras así, pasarías por arriba de un edificio de cincuenta pisos, boludo.",
+  "dur": 4.56,
+  "fuga": 0.0,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "resorte",
+  "texto": "Y no salta solo con músculos: tiene un resorte de goma en el cuerpo que carga y suelta de golpe, la muy turra.",
+  "dur": 6.28,
+  "fuga": 0.01138,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "espera",
+  "texto": "Encima puede aguantar meses sin comer, esperando que pases vos, gil, para chuparte la sangre.",
+  "dur": 5.28,
+  "fuga": 0.0,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "huevos",
+  "texto": "Y una hembra pone hasta cincuenta huevos por día. Te descuidás y tenés un ejército, pelotudo.",
+  "dur": 5.64,
+  "fuga": 0.01706,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "121",
+  "carpeta": "pulga",
+  "clave": "cierre",
+  "texto": "Así que si tu perro se rasca, no es joda: tenés una banda de atletas forros viviendo en tu casa.",
+  "dur": 6.2,
+  "fuga": 0.03925,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "hook",
+  "texto": "Este gordo parece un peluche, pero es de los bichos más peligrosos de África, el muy hijo de puta.",
+  "dur": 6.02,
+  "fuga": 0.04167,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "nada",
+  "texto": "El hipopótamo no sabe nadar. Ni un poco. Camina por el fondo del río, el muy pelotudo, y sale a respirar.",
+  "dur": 7.26,
+  "fuga": 0.04437,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "duerme",
+  "texto": "Aguanta unos cinco minutos abajo del agua, y sale a respirar hasta dormido, sin despertarse, el muy turro.",
+  "dur": 6.68,
+  "fuga": 0.0187,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "sudor",
+  "texto": "Y transpira un líquido rojo que le hace de protector solar y de antibiótico. Protector propio, la concha de la lora.",
+  "dur": 6.8,
+  "fuga": 0.02822,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "corre",
+  "texto": "Pesa como dos autos, pero corre más rápido que vos, gil: unos treinta kilómetros por hora.",
+  "dur": 5.52,
+  "fuga": 0.02716,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "caca",
+  "texto": "Y para marcar territorio caga mientras mueve la cola como un ventilador. Lo tira para todos lados, el muy cerdo.",
+  "dur": 6.72,
+  "fuga": 0.01468,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "122",
+  "carpeta": "hipopotamo",
+  "clave": "cierre",
+  "texto": "Así que si ves uno en un safari, no te acerques a sacarle una foto, nabo. Corré, la puta madre.",
+  "dur": 6.52,
+  "fuga": 0.01605,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "salvaron",
+  "texto": "Agarrate, papafrita: la Torre de Pisa estuvo a punto de caerse, y la salvaron sacándole tierra.",
+  "dur": 6.4,
+  "fuga": 0.03138,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "inclinarse",
+  "texto": "La Torre de Pisa empezó a inclinarse cuando todavía la estaban construyendo, hace más de ochocientos años. Una obra bien argentina, la reconcha de la lora.",
+  "dur": 9.44,
+  "fuga": 0.033,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "suelo",
+  "texto": "El suelo debajo es blando, como arena mojada, y un lado se hundió más que el otro. Como tu autoestima, zapallo.",
+  "dur": 7.04,
+  "fuga": 0.02269,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "siglos",
+  "texto": "Durante siglos se fue inclinando cada vez más, y nadie hizo una mierda.",
+  "dur": 4.52,
+  "fuga": 0.01887,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "ingenieros",
+  "texto": "Entonces los ingenieros sacaron tierra con mucho cuidado de debajo del lado alto. Genios. No como vos, pedazo de gil.",
+  "dur": 7.96,
+  "fuga": 0.00928,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "068",
+  "carpeta": "pisa",
+  "clave": "enderezo",
+  "texto": "La torre se enderezó unos cuarenta centímetros, y hoy es más segura que nunca. Más derecha que vos después del boliche, pelotudo.",
+  "dur": 7.66,
+  "fuga": 0.01918,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "suenan",
+  "texto": "Escuchame, sorete: las tripas te suenan todo el tiempo, no solo cuando tenés hambre.",
+  "dur": 5.54,
+  "fuga": 0.02234,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "ondas",
+  "texto": "Tu intestino se aprieta en ondas para empujar la comida, el líquido y el aire. Una licuadora con patas, eso sos, boludo.",
+  "dur": 7.36,
+  "fuga": 0.06313,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "lleno",
+  "texto": "Cuando está lleno, la comida amortigua el ruido, gil.",
+  "dur": 3.12,
+  "fuga": 0.02872,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "vacio",
+  "texto": "Pero cuando está vacío, solo quedan aire y jugos, y suena mucho más fuerte. Como un camión, la puta que te parió.",
+  "dur": 7.04,
+  "fuga": 0.01708,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "limpieza",
+  "texto": "Y hay algo más, cabeza de termo: unas dos horas después de comer, el intestino hace una limpieza con ondas fuertes.",
+  "dur": 6.49,
+  "fuga": 0.02229,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "rugido",
+  "texto": "Ese rugido no siempre es hambre, mamerto.",
+  "dur": 2.71,
+  "fuga": 0.03052,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "071",
+  "carpeta": "tripas",
+  "clave": "barriendo",
+  "texto": "A veces es tu cuerpo barriendo la mugre. Como deberías hacer vos con tu pieza, forro de mierda.",
+  "dur": 5.64,
+  "fuga": 0.05184,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "derrite",
+  "texto": "Escuchame, salame: cuando echás sal sobre el hielo, el hielo se derrite aunque haga un frío de locos, gil.",
+  "dur": 6.26,
+  "fuga": 0.02803,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "mezcla",
+  "texto": "La sal se mezcla con el agua y le hace mucho más difícil congelarse. Química básica, nabo.",
+  "dur": 5.46,
+  "fuga": 0.06426,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "cero",
+  "texto": "El agua pura se congela a cero grados, pero el agua salada necesita mucho más frío. ¿Me seguís, tarado?",
+  "dur": 6.16,
+  "fuga": 0.04234,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "ciudades",
+  "texto": "Por eso en las ciudades con nieve tiran sal en las calles. No es para condimentar la vereda, boludo.",
+  "dur": 5.17,
+  "fuga": 0.00637,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "limite",
+  "texto": "Pero hay un límite, papafrita: si hace más de unos veintiún grados bajo cero, ni la sal sirve.",
+  "dur": 5.39,
+  "fuga": 0.01407,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "074",
+  "carpeta": "sal",
+  "clave": "congela",
+  "texto": "Ahí el agua salada también se congela. Y vos también, pelotudo. Abrigate.",
+  "dur": 5.14,
+  "fuga": 0.0153,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "hook",
+  "texto": "Este hijo de puta en blanco y negro tiene dientes y tripas de carnívoro, y el muy pelotudo decidió comer pasto. Bambú, para ser exactos.",
+  "dur": 8.38,
+  "fuga": 0.0386,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "digiere",
+  "texto": "Y de todo el bambú que traga, digiere apenas un veinte por ciento. El resto lo caga entero, la concha de su madre.",
+  "dur": 6.94,
+  "fuga": 0.03119,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "come",
+  "texto": "Así que se la pasa morfando hasta dieciséis horas por día, como un boludo, para no cagarse de hambre.",
+  "dur": 5.36,
+  "fuga": 0.02947,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "caca",
+  "texto": "Y caga unas cuarenta veces por día. Cuarenta. Es una fábrica de soretes con cara de peluche.",
+  "dur": 6.22,
+  "fuga": 0.02101,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "pulgar",
+  "texto": "Para agarrar las cañas tiene un pulgar trucho: un hueso de la muñeca que le creció de más. Hasta el dedo es chanta, el forro.",
+  "dur": 6.96,
+  "fuga": 0.01682,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "celo",
+  "texto": "La hembra puede quedar preñada apenas dos o tres días al año. Y el macho se los pierde por estar comiendo, el muy gil.",
+  "dur": 6.44,
+  "fuga": 0.01312,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "cria",
+  "texto": "Encima la cría nace pesando unos cien gramos, novecientas veces menos que la madre. Parece un chorizo rosado, pobre mierdita.",
+  "dur": 7.4,
+  "fuga": 0.00913,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "123",
+  "carpeta": "panda",
+  "clave": "cierre",
+  "texto": "Y aun así, medio mundo lo ama. ¿Por qué? Porque es lindo. Ser lindo te salva de todo, la puta madre.",
+  "dur": 7.58,
+  "fuga": 0.0243,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "hook",
+  "texto": "Al ornitorrinco lo armaron con las sobras de otros bichos, y se nota, la puta madre.",
+  "dur": 5.08,
+  "fuga": 0.01695,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "partes",
+  "texto": "Pico de pato, cola de castor y patas de nutria. Un rejunte de mierda que encima funciona, el hijo de puta.",
+  "dur": 6.88,
+  "fuga": 0.03725,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "huevos",
+  "texto": "Es un mamífero, pero pone huevos, el muy forro. Y como no tiene pezones, la leche la transpira por la panza. Un asco, boludo.",
+  "dur": 7.6,
+  "fuga": 0.02742,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "veneno",
+  "texto": "El macho tiene espolones con veneno en las patas de atrás. No te mata, pero el dolor te dura semanas, la concha de la lora.",
+  "dur": 6.68,
+  "fuga": 0.01158,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "estomago",
+  "texto": "Y no tiene estómago. La comida le va directo del esófago al intestino, sin escalas, el muy turro.",
+  "dur": 5.72,
+  "fuga": 0.01133,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "electro",
+  "texto": "Caza con los ojos cerrados: el pico detecta la electricidad de los músculos de sus presas. Un detector con patas, el pelotudo.",
+  "dur": 7.36,
+  "fuga": 0.01049,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "brilla",
+  "texto": "Y con luz ultravioleta brilla de color verde azulado. Como si no fuera lo bastante raro, el boludo encima es fluorescente.",
+  "dur": 6.92,
+  "fuga": 0.01122,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "124",
+  "carpeta": "ornitorrinco",
+  "clave": "cierre",
+  "texto": "Así que la próxima vez que te sientas raro, acordate: hay un pato venenoso que pone huevos y brilla. Vos estás bien, gil.",
+  "dur": 8.24,
+  "fuga": 0.01823,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "trata",
+  "texto": "A ver, gil: tratá de hacerte cosquillas a vos mismo. Dale, probá.",
+  "dur": 4.2,
+  "fuga": 0.03552,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "nofunciona",
+  "texto": "No funciona, ¿no, salame? Ni ahí.",
+  "dur": 2.8,
+  "fuga": 0.06135,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "predice",
+  "texto": "Tu cerebro tiene una parte que predice cada movimiento que hacés antes de que pase. Sí, aunque no parezca, tenés cerebro, nabo.",
+  "dur": 7.68,
+  "fuga": 0.04722,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "volumen",
+  "texto": "Como sabe exactamente dónde y cuándo vas a tocar, no se sorprende, y le baja el volumen a la sensación. Te conoce de memoria, tarado.",
+  "dur": 7.98,
+  "fuga": 0.02812,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "sorpresa",
+  "texto": "Las cosquillas necesitan sorpresa, otario.",
+  "dur": 2.74,
+  "fuga": 0.01813,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "otra",
+  "texto": "Por eso, cuando otra persona te toca sin avisar, te morís de risa como un boludo.",
+  "dur": 4.54,
+  "fuga": 0.00449,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "075",
+  "carpeta": "cosquillas",
+  "clave": "robot",
+  "texto": "Y en experimentos con un robot que tardaba un poquito en reaccionar, las cosquillas sí se sentían. Un robot te hace cosquillas y vos solo no podés, pelotudo.",
+  "dur": 8.68,
+  "fuga": 0.02112,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "come",
+  "texto": "Agarrate, salame: cuando comés ananá, el ananá también te come a vos.",
+  "dur": 4.7,
+  "fuga": 0.02418,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "proteinas",
+  "texto": "Tiene una sustancia que deshace proteínas, y tu lengua está hecha de proteínas, gil.",
+  "dur": 5.0,
+  "fuga": 0.07845,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "hormigueo",
+  "texto": "Por eso, si comés mucho, sentís un hormigueo y la lengua medio lastimada. Te lo buscaste, nabo.",
+  "dur": 5.66,
+  "fuga": 0.03679,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "repara",
+  "texto": "Tranqui, tarado: tu boca se repara rápido, y el ácido del estómago desactiva la sustancia.",
+  "dur": 5.66,
+  "fuga": 0.04271,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "ablandar",
+  "texto": "Es tan bestia deshaciendo proteínas que se usa para ablandar carne, otario.",
+  "dur": 4.38,
+  "fuga": 0.03638,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "079",
+  "carpeta": "anana",
+  "clave": "pizzas",
+  "texto": "Por eso el ananá cocido, como en las pizzas, ya no pica. Así que dejá de llorar por la pizza con ananá, pelotudo.",
+  "dur": 6.42,
+  "fuga": 0.02413,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "081",
+  "carpeta": "cerebro",
+  "clave": "pesa",
+  "texto": "Mirá vos, salame: tu cerebro pesa más o menos el dos por ciento de tu cuerpo. El tuyo, capaz menos.",
+  "dur": 6.98,
+  "fuga": 0.03775,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "081",
+  "carpeta": "cerebro",
+  "clave": "gasta",
+  "texto": "Pero gasta cerca del veinte por ciento de toda tu energía, gil.",
+  "dur": 3.94,
+  "fuga": 0.07189,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "081",
+  "carpeta": "cerebro",
+  "clave": "sillon",
+  "texto": "Incluso cuando estás tirado en el sillón sin hacer nada, como siempre, nabo, tu cerebro sigue trabajando a toda máquina: controla tu respiración, tu corazón, ordena recuerdos y mantiene todo funcionando.",
+  "dur": 12.22,
+  "fuga": 0.03728,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "081",
+  "carpeta": "cerebro",
+  "clave": "cansa",
+  "texto": "Por eso pensar mucho cansa de verdad. Vos no corrés ese riesgo, tarado.",
+  "dur": 4.79,
+  "fuga": 0.0191,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "081",
+  "carpeta": "cerebro",
+  "clave": "dormir",
+  "texto": "Y por eso, cuando no dormís bien, lo primero que se te apaga es la cabeza. Andá a dormir, pelotudo.",
+  "dur": 6.29,
+  "fuga": 0.02647,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "hook",
+  "texto": "Escuchame, pedazo de pelotudo: tu cuerpo es una máquina de hacer boludeces y vos ni te enterás, la concha de tu madre.",
+  "dur": 7.22,
+  "fuga": 0.05078,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "altura",
+  "texto": "A la mañana medís un centímetro más que a la noche: en el día se te aplasta la columna y terminás más petiso, forro.",
+  "dur": 6.48,
+  "fuga": 0.03378,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "huesos",
+  "texto": "Naciste con trescientos huesos y ahora tenés doscientos seis. Se te fueron soldando. Perdiste casi cien, hijo de puta, y ni un velorio les hiciste.",
+  "dur": 8.72,
+  "fuga": 0.01524,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "pedos",
+  "texto": "Te tirás unos quince pedos por día. Y no me digas que vos no, mentiroso de mierda, que hasta dormido largás, cochino del orto.",
+  "dur": 6.9,
+  "fuga": 0.01169,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "ojos",
+  "texto": "Parpadeás tanto que pasás como el diez por ciento del día con los ojos cerrados, sin ver un carajo, pelotudo.",
+  "dur": 5.98,
+  "fuga": 0.01227,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "125",
+  "carpeta": "cuerpo",
+  "clave": "cierre",
+  "texto": "Y tu cerebro pesa el dos por ciento del cuerpo, pero se morfa el veinte por ciento de la energía. Todo para que lo uses mirando videos de mierda como este. Seguí, boludo, seguí.",
+  "dur": 9.96,
+  "fuga": 0.04196,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "verde",
+  "texto": "Escuchame, gil: la Estatua de la Libertad no siempre fue verde.",
+  "dur": 4.06,
+  "fuga": 0.03622,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "cobre",
+  "texto": "Cuando la armaron en 1886, era del color de una moneda nueva de cobre: marrón y brillante, salame.",
+  "dur": 7.34,
+  "fuga": 0.05619,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "capa",
+  "texto": "Está hecha de una capa de cobre muy finita. Más finita que tu paciencia, nabo.",
+  "dur": 4.78,
+  "fuga": 0.03745,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "oxidando",
+  "texto": "Con los años, la lluvia, el aire y la sal del mar la fueron oxidando, y se formó una capa verde por encima. Como el pan que te olvidás en la alacena, tarado.",
+  "dur": 9.28,
+  "fuga": 0.01784,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "protege",
+  "texto": "Esa capa no la arruina, boludo. Al contrario: la protege.",
+  "dur": 3.92,
+  "fuga": 0.02572,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "083",
+  "carpeta": "libertad",
+  "clave": "pintarla",
+  "texto": "Por eso decidieron no pintarla nunca. Así que si la querés marrón, pintala vos, pelotudo.",
+  "dur": 5.32,
+  "fuga": 0.01737,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "acido",
+  "texto": "Agarrate, salame: el ácido de tu estómago es tan fuerte que puede deshacer la carne.",
+  "dur": 5.16,
+  "fuga": 0.03619,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "porque",
+  "texto": "Entonces, ¿por qué no se deshace el estómago, gil? Buena pregunta para alguien como vos.",
+  "dur": 5.42,
+  "fuga": 0.04093,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "formas",
+  "texto": "Porque se protege de dos formas, nabo.",
+  "dur": 2.34,
+  "fuga": 0.02306,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "moco",
+  "texto": "Primero, fabrica una capa de moco espeso que lo cubre por dentro. Sí, moco. No pongas esa cara, tarado.",
+  "dur": 6.86,
+  "fuga": 0.02535,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "renueva",
+  "texto": "Y segundo, se renueva todo el tiempo: las células del revestimiento se reemplazan cada pocos días, otario.",
+  "dur": 6.32,
+  "fuga": 0.03716,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "danio",
+  "texto": "Si el ácido daña algunas, ya hay otras nuevas listas. Un equipo que labura más que vos, boludo.",
+  "dur": 5.28,
+  "fuga": 0.02493,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "086",
+  "carpeta": "estomago",
+  "clave": "nuevo",
+  "texto": "Tu estómago, por dentro, es nuevo casi cada semana. Tu cabeza, en cambio, sigue igual de vacía, pelotudo.",
+  "dur": 7.0,
+  "fuga": 0.03899,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "088",
+  "carpeta": "jupiter",
+  "clave": "jupiter",
+  "texto": "Mirá esto, salame: en Júpiter hay una tormenta más grande que la Tierra entera.",
+  "dur": 5.3,
+  "fuga": 0.04467,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "088",
+  "carpeta": "jupiter",
+  "clave": "mancha",
+  "texto": "Se llama la Gran Mancha Roja, gil. Re original el nombre.",
+  "dur": 3.94,
+  "fuga": 0.05162,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "088",
+  "carpeta": "jupiter",
+  "clave": "huracan",
+  "texto": "Es un huracán gigante, con vientos de cientos de kilómetros por hora, que lleva girando por lo menos ciento cincuenta años, y quizás mucho más. Más años que tu tía haciendo dieta, nabo.",
+  "dur": 11.1,
+  "fuga": 0.0336,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "088",
+  "carpeta": "jupiter",
+  "clave": "achicando",
+  "texto": "Y en las últimas décadas se está achicando, tarado.",
+  "dur": 3.0,
+  "fuga": 0.01496,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "088",
+  "carpeta": "jupiter",
+  "clave": "desaparecer",
+  "texto": "Algún día, esa tormenta que vieron nuestros tatarabuelos podría desaparecer. Como vos cuando hay que lavar los platos, pelotudo.",
+  "dur": 6.96,
+  "fuga": 0.01628,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "hook",
+  "texto": "Escuchame, salame: en Venus un día dura más que un año. Sí, leíste bien, gil.",
+  "dur": 5.94,
+  "fuga": 0.04458,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "dia",
+  "texto": "Venus tarda doscientos cuarenta y tres días en dar una vuelta sobre sí mismo. Más lento que vos un lunes, nabo.",
+  "dur": 6.4,
+  "fuga": 0.03908,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "anio",
+  "texto": "Pero da la vuelta al Sol en doscientos veinticinco. O sea, el año se termina antes que el día, pelotudo.",
+  "dur": 6.47,
+  "fuga": 0.02329,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "reves",
+  "texto": "Y encima gira al revés: allá el Sol sale por el oeste. Planeta contrera, como tu tío en Navidad.",
+  "dur": 6.49,
+  "fuga": 0.03003,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "calor",
+  "texto": "Hace unos cuatrocientos sesenta y cinco grados. Más caliente que Mercurio, que está más cerca del Sol. Un horno, boludo.",
+  "dur": 7.06,
+  "fuga": 0.03665,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "126",
+  "carpeta": "venus",
+  "clave": "cierre",
+  "texto": "Así que si te quejás de que el día no te alcanza, mudate a Venus, tarado. Ah, no, te cocinás.",
+  "dur": 5.78,
+  "fuga": 0.06383,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "hook",
+  "texto": "Agarrate, bobo: Cleopatra vivió más cerca de vos que de las pirámides de Egipto.",
+  "dur": 4.9,
+  "fuga": 0.03535,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "piramide",
+  "texto": "La Gran Pirámide se terminó hace unos cuatro mil quinientos años. Cleopatra nació unos dos mil quinientos años después. Una banda, gil.",
+  "dur": 8.24,
+  "fuga": 0.03658,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "hoy",
+  "texto": "Y de Cleopatra a hoy pasaron unos dos mil cien años. O sea, para ella las pirámides ya eran re viejas, salame.",
+  "dur": 7.06,
+  "fuga": 0.01225,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "turistas",
+  "texto": "Las pirámides ya eran una atracción turística para los griegos y los romanos. Turistas mirando piedras, los muy nabos.",
+  "dur": 6.46,
+  "fuga": 0.02701,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "idioma",
+  "texto": "Y Cleopatra era de una familia de origen griego que gobernó casi trescientos años. Ella fue la primera en aprender egipcio. Trescientos años sin aprender el idioma, los muy vagos.",
+  "dur": 10.82,
+  "fuga": 0.01956,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "127",
+  "carpeta": "cleopatra",
+  "clave": "cierre",
+  "texto": "Así que la próxima vez que digas que algo es viejísimo, acordate de esto, pelotudo.",
+  "dur": 4.5,
+  "fuga": 0.0412,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "044",
+  "carpeta": "tardigrado",
+  "clave": "animal",
+  "texto": "Escuchame, gil: hay un bicho que sobrevivió en el espacio sin ninguna protección: el tardígrado, también llamado osito de agua.",
+  "dur": 8.08,
+  "fuga": 0.04694,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "044",
+  "carpeta": "tardigrado",
+  "clave": "mide",
+  "texto": "Mide menos de un milímetro y vive en el musgo. Chiquito y más guapo que vos, salame.",
+  "dur": 5.04,
+  "fuga": 0.07306,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "044",
+  "carpeta": "tardigrado",
+  "clave": "nave",
+  "texto": "En 2007 lo mandaron afuera de una nave, expuesto al vacío y a la radiación. Muchos volvieron vivos, nabo. Vos no aguantás un día sin wifi.",
+  "dur": 8.68,
+  "fuga": 0.02685,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "044",
+  "carpeta": "tardigrado",
+  "clave": "truco",
+  "texto": "Su truco es secarse por completo, encogerse como una pelotita y apagarse casi del todo. Así puede aguantar años, tarado.",
+  "dur": 8.38,
+  "fuga": 0.02196,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "044",
+  "carpeta": "tardigrado",
+  "clave": "agua",
+  "texto": "Le ponés una gota de agua, y en un rato vuelve a caminar. Más rápido que vos un lunes, pelotudo.",
+  "dur": 5.4,
+  "fuga": 0.01491,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "pies",
+  "texto": "Atención, salame: los elefantes pueden escuchar con los pies.",
+  "dur": 4.36,
+  "fuga": 0.02333,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "grave",
+  "texto": "Cuando un elefante hace un sonido muy grave, la vibración no solo viaja por el aire, gil.",
+  "dur": 5.14,
+  "fuga": 0.01652,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "suelo",
+  "texto": "También viaja por el suelo, a varios kilómetros. Y vos no escuchás a tu vieja desde la otra pieza, nabo.",
+  "dur": 6.06,
+  "fuga": 0.01021,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "patas",
+  "texto": "Otros elefantes la sienten a través de sus patas, que tienen sensores especiales, tarado.",
+  "dur": 5.04,
+  "fuga": 0.00436,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "quietos",
+  "texto": "A veces se quedan quietos, con una pata levantada, como si escucharan atentos. Más atentos que vos en clase, boludo.",
+  "dur": 7.28,
+  "fuga": 0.00618,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "058",
+  "carpeta": "elefantes",
+  "clave": "avisan",
+  "texto": "Así se avisan de peligros o se encuentran con su manada, sin verse ni oírse por el aire. Ellos sí tienen grupo, pelotudo.",
+  "dur": 7.78,
+  "fuga": 0.00605,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "pican",
+  "texto": "Escuchame, salame: si los mosquitos siempre te pican a vos, no es mala suerte.",
+  "dur": 4.82,
+  "fuga": 0.0377,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "eligen",
+  "texto": "Te eligen, gil. A vos.",
+  "dur": 2.16,
+  "fuga": 0.03392,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "encuentran",
+  "texto": "Los mosquitos encuentran a las personas por el aire que exhalan, por el calor del cuerpo y, sobre todo, por el olor de la piel. Sí, nabo: para ellos olés rico.",
+  "dur": 9.6,
+  "fuga": 0.02621,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "estudio",
+  "texto": "Un estudio de 2022 descubrió que las personas que más atraen a los mosquitos tienen en la piel más cantidad de ciertos ácidos, tarado.",
+  "dur": 7.75,
+  "fuga": 0.02167,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "injusto",
+  "texto": "Y lo más injusto, otario: ese olor no cambia.",
+  "dur": 3.29,
+  "fuga": 0.01726,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "061",
+  "carpeta": "mosquitos",
+  "clave": "iman",
+  "texto": "Si hoy sos un imán de mosquitos, lo vas a seguir siendo. Comprate un espiral, pelotudo.",
+  "dur": 4.92,
+  "fuga": 0.01734,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "hook",
+  "texto": "Mirá vos, otario: la miel no se pudre nunca. Nunca, boludo.",
+  "dur": 4.84,
+  "fuga": 0.03778,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "tumba",
+  "texto": "En tumbas de Egipto encontraron miel de unos tres mil años. Y seguía comible. Más que lo que tenés en la heladera, nabo.",
+  "dur": 6.63,
+  "fuga": 0.04555,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "bacterias",
+  "texto": "Tiene tan poquita agua y es tan ácida que las bacterias se mueren ahí adentro. Entran y fueron, las muy giles.",
+  "dur": 6.75,
+  "fuga": 0.02619,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "enzima",
+  "texto": "Encima las abejas le meten una enzima que fabrica un poquito de agua oxigenada. Desinfectante natural, tarado.",
+  "dur": 6.54,
+  "fuga": 0.03879,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "flores",
+  "texto": "Para juntar medio kilo, las abejas visitan unos dos millones de flores. Y vos no podés ni ir al súper, salame.",
+  "dur": 6.64,
+  "fuga": 0.04627,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "128",
+  "carpeta": "miel",
+  "clave": "cierre",
+  "texto": "Y si se te pone dura, no está podrida: cristalizó. La calentás un poco y listo. No la tires, pelotudo.",
+  "dur": 6.74,
+  "fuga": 0.03705,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "hook",
+  "texto": "Atención, gil: hay cosas que te creíste toda la vida y son mentira. Vamos una por una.",
+  "dur": 6.2,
+  "fuga": 0.03494,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "cerebro",
+  "texto": "No usás solo el diez por ciento del cerebro. Usás todo, aunque no parezca, salame.",
+  "dur": 5.1,
+  "fuga": 0.02534,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "chicle",
+  "texto": "Si te tragás un chicle, no se queda siete años en la panza. Sale en unos días, como todo, boludo.",
+  "dur": 5.78,
+  "fuga": 0.02344,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "murcielago",
+  "texto": "Los murciélagos no son ciegos. Ven, y encima usan el eco para ubicarse. Ven mejor que vos sin anteojos, nabo.",
+  "dur": 7.02,
+  "fuga": 0.01874,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "rayo",
+  "texto": "Y el rayo sí cae dos veces en el mismo lugar. Al Empire State le caen unos veinte por año, tarado.",
+  "dur": 5.86,
+  "fuga": 0.01565,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "129",
+  "carpeta": "mitos",
+  "clave": "cierre",
+  "texto": "Así que dejá de repetir giladas en la mesa, pelotudo. Mandáselo al que se las sabe todas.",
+  "dur": 4.98,
+  "fuga": 0.04628,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "hook",
+  "texto": "Escuchame, forro: el capibara, que acá le decimos carpincho, es el roedor más grande del mundo, la puta madre.",
+  "dur": 7.16,
+  "fuga": 0.02523,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "dato1",
+  "texto": "Puede pesar más de sesenta kilos. Es una rata del tamaño de un perro grande, y encima tiene más vida social que vos, cabeza de termo.",
+  "dur": 7.76,
+  "fuga": 0.01832,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "dato2",
+  "texto": "Tiene membranas entre los dedos y aguanta hasta cinco minutos abajo del agua. Vos te ahogás con la sopa, papafrita.",
+  "dur": 6.52,
+  "fuga": 0.01403,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "dato3",
+  "texto": "A la mañana se come su propia caca para digerir mejor el pasto. Y aun así come más sano que vos a las cuatro de la mañana, gil de goma.",
+  "dur": 7.68,
+  "fuga": 0.00014,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "dato4",
+  "texto": "Y es tan tranqui que los pájaros y hasta los monos se le suben arriba, y ni se mosquea. Vos te calentás si te tocan bocina, pelandrún.",
+  "dur": 7.68,
+  "fuga": 0.00477,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "142",
+  "carpeta": "capibara",
+  "clave": "cierre",
+  "texto": "Este video lo pidió Renata, que tiene re buen gusto. No como yo, que me paso la noche hablando de carpinchos con un sorete como vos.",
+  "dur": 7.66,
+  "fuga": 0.00768,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "hook",
+  "texto": "Escuchame, forro: esta forra de Caro, que se llama igual que mi ex, me pidió un video de erizos. Vamos, la concha de la lora.",
+  "dur": 7.72,
+  "fuga": 0.05097,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "puas",
+  "texto": "El erizo tiene entre cinco mil y siete mil púas, y son pelos duros, no tienen veneno. Más pinchudo que vos un lunes a la mañana, cabeza de termo.",
+  "dur": 8.48,
+  "fuga": 0.04466,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "bola",
+  "texto": "Cuando se asusta se hace una bola de pinches y no hay forma de agarrarlo. Igual que mi ex cuando le pedía explicaciones, la puta madre.",
+  "dur": 7.46,
+  "fuga": 0.0169,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "veneno",
+  "texto": "El erizo europeo aguanta bastante el veneno de víbora: lo muerden y sigue como si nada. A vos te pica un mosquito y llamás a la ambulancia, papafrita.",
+  "dur": 8.08,
+  "fuga": 0.0215,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "baba",
+  "texto": "Y cuando huele algo nuevo, lo chupa, hace espuma por la boca y se unta las púas con la baba. Ni los científicos saben por qué, mamerto.",
+  "dur": 7.88,
+  "fuga": 0.00818,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "143",
+  "carpeta": "erizos",
+  "clave": "cierre",
+  "texto": "Este video lo pidió Caro. Y no, no le escribí a mi ex. Bueno, un poquito. Soy un sorete.",
+  "dur": 6.2,
+  "fuga": 0.01438,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "hook",
+  "texto": "Pará de scrollear, sorete: hoy hablamos de la foca, la concha de la lora.",
+  "dur": 4.82,
+  "fuga": 0.01368,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "lobo",
+  "texto": "Primero: el bicho de Mar del Plata no es una foca, es un lobo marino. La foca no tiene orejitas y en tierra se arrastra con la panza, como vos después del asado, mamerto.",
+  "dur": 10.48,
+  "fuga": 0.01717,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "bigotes",
+  "texto": "Con los bigotes siente el rastro que deja un pez al nadar, aunque esté todo oscuro. Vos no encontrás las llaves con la luz prendida, pelandrún.",
+  "dur": 7.14,
+  "fuga": 0.02611,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "buceo",
+  "texto": "El elefante marino, que es una foca gigante, baja a más de dos kilómetros de profundidad y aguanta casi dos horas sin respirar. Vos subís una escalera y te morís, papafrita.",
+  "dur": 9.9,
+  "fuga": 0.001,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "siesta",
+  "texto": "Y en esos buceos se echa una siesta mientras se hunde, girando en espiral como una hoja. Vos no podés dormir sin el ventilador, chanta.",
+  "dur": 7.56,
+  "fuga": 0.00912,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "144",
+  "carpeta": "foca",
+  "clave": "cierre",
+  "texto": "Este video lo pidió el hijo de Vane. ¡Un saludo, campeón! Y perdón por las puteadas: el maleducado acá soy yo, que soy un gil de goma.",
+  "dur": 7.84,
+  "fuga": 0.05197,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "hook",
+  "texto": "Escuchame, nabo: la Luna se está yendo. Se aleja de la Tierra todos los años, la muy ortiva.",
+  "dur": 5.94,
+  "fuga": 0.0457,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "cm",
+  "texto": "Se aleja unos cuatro centímetros por año. Más o menos lo que te crecen las uñas, boludo.",
+  "dur": 4.88,
+  "fuga": 0.0457,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "laser",
+  "texto": "Lo sabemos porque los astronautas dejaron espejos allá arriba, y les tiramos un láser. Ciencia de verdad, gil.",
+  "dur": 6.48,
+  "fuga": 0.02201,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "dias",
+  "texto": "Y como se aleja, los días se alargan de a poquito. Cuando había dinosaurios, el día duraba menos, salame.",
+  "dur": 6.1,
+  "fuga": 0.02872,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "cara",
+  "texto": "Y siempre te muestra la misma cara: el lado de atrás no lo ves nunca. Tímida, como vos en un boliche, tarado.",
+  "dur": 6.78,
+  "fuga": 0.02767,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "130",
+  "carpeta": "luna",
+  "clave": "cierre",
+  "texto": "Tranqui, que para que se note falta muchísimo. Igual que para que ordenes tu pieza, pelotudo.",
+  "dur": 5.32,
+  "fuga": 0.03975,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "hook",
+  "texto": "Pensá esto, salame: te vas a pasar un tercio de tu vida durmiendo. Unos veinticinco años en la cama, boludo.",
+  "dur": 6.98,
+  "fuga": 0.0365,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "suenios",
+  "texto": "Y unos seis de esos años los pasás soñando. Seis años de películas que te olvidás al toque, nabo.",
+  "dur": 5.86,
+  "fuga": 0.03473,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "limpia",
+  "texto": "Mientras dormís, el cerebro limpia la basura que juntó en el día. Literal: lava, gil.",
+  "dur": 5.34,
+  "fuga": 0.03677,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "sin",
+  "texto": "Si no dormís, a los pocos días empezás a ver cosas que no existen. Como tu sueldo, tarado.",
+  "dur": 5.36,
+  "fuga": 0.01644,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "tiron",
+  "texto": "Y ese tirón que sentís cuando te estás por dormir, como que te caés, tiene nombre: espasmo hípnico. Le pasa a casi todos, otario.",
+  "dur": 7.54,
+  "fuga": 0.0226,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "131",
+  "carpeta": "dormir",
+  "clave": "cierre",
+  "texto": "Así que andá a dormir, pelotudo. Pero después de ver otro video.",
+  "dur": 3.62,
+  "fuga": 0.0407,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "hook",
+  "texto": "Escuchame, forro: Francisco Araña me pidió el pez luna. Araña de apellido. O sea, el Spider-Man de Temu, la concha de la lora.",
+  "dur": 8.44,
+  "fuga": 0.0454,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "cola",
+  "texto": "El pez luna parece una cabeza que se olvidó el cuerpo: no tiene cola, tiene un volante de carne atrás. Como vos, que atrás de esa cara no tenés nada, zapallo.",
+  "dur": 8.76,
+  "fuga": 0.04763,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "peso",
+  "texto": "Es el pez con huesos más pesado del mundo: puede pasar las dos toneladas. Pesa más que un auto, y aun así es menos pesado que vos, papafrita.",
+  "dur": 8.44,
+  "fuga": 0.02158,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "huevos",
+  "texto": "Una hembra puede poner trescientos millones de huevos, más que cualquier otro vertebrado. Y vos no podés mantener viva ni una planta, gil de goma.",
+  "dur": 8.36,
+  "fuga": 0.01848,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "sol",
+  "texto": "Y se tira de costado en la superficie a tomar sol, mientras los pájaros le comen los bichos de encima. Tremendo spa, chanta.",
+  "dur": 6.62,
+  "fuga": 0.008,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "145",
+  "carpeta": "pez_luna",
+  "clave": "cierre",
+  "texto": "Francisco, si te pica una araña radioactiva, avisá. Mientras tanto, seguís siendo el Spider-Man de Temu, y yo el boludo que te hace los videos.",
+  "dur": 8.64,
+  "fuga": 0.04934,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "hook",
+  "texto": "Escuchame, forro: Galo me preguntó qué pasa si un animal tiene síndrome de Down. Y la respuesta te va a romper la cabeza, salame.",
+  "dur": 7.72,
+  "fuga": 0.03729,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "cromosoma",
+  "texto": "El síndrome de Down es tener una copia de más del cromosoma veintiuno humano. Y los animales no tienen nuestros cromosomas, así que Down, Down, no pueden tener, papafrita.",
+  "dur": 9.68,
+  "fuga": 0.02247,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "kanako",
+  "texto": "Pero hay casos parecidos: en Japón, una chimpancé llamada Kanako nació con una copia de más del cromosoma veintidós, que en ellos es el equivalente al nuestro.",
+  "dur": 8.98,
+  "fuga": 0.00543,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "kenny",
+  "texto": "¿Y el tigre blanco Kenny, el viral? Mentira: no tenía Down. Tenía la cara así por cruzar tigres parientes para sacarlos blancos. Te comiste el verso, cabeza de termo.",
+  "dur": 9.5,
+  "fuga": 0.01089,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "internet",
+  "texto": "Y los perros y gatos con Down de internet casi siempre tienen otra cosa, como problemas de tiroides. Antes de compartir, chequeá, gil de goma.",
+  "dur": 8.08,
+  "fuga": 0.03915,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "147",
+  "carpeta": "animales_con_sindrome_de",
+  "clave": "cierre",
+  "texto": "Este video lo pidió Galo. Ya sabés más que yo hace una hora, que me creía lo de los perros con Down. Soy un mamerto.",
+  "dur": 6.82,
+  "fuga": 0.07321,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "hook",
+  "texto": "Escuchame, cabeza de termo: Frost me pidió el loro de frente azul, el loro hablador. La concha de la lora, en serio.",
+  "dur": 7.32,
+  "fuga": 0.05477,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "habla",
+  "texto": "Imita voces humanas, timbres y silbidos. Repite todo, así que si en tu casa se putea, sale más mal hablado que vos, gil de goma.",
+  "dur": 7.83,
+  "fuga": 0.03766,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "vive",
+  "texto": "Pesa unos cuatrocientos gramos y vive sesenta años, y hasta ochenta. Te ve nacer, casarte y quedarte pelado, mamerto.",
+  "dur": 7.59,
+  "fuga": 0.02383,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "trafico",
+  "texto": "Se llevaron millones de la selva para venderlos de mascota, y en el Chaco les roban los pichones del nido. La puta madre, forro.",
+  "dur": 7.2,
+  "fuga": 0.01199,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "ciudad",
+  "texto": "De tanto escaparse de las jaulas, hoy hay bandadas libres en plena Buenos Aires, durmiendo juntas en los árboles. Más vida social que vos, pelandrún.",
+  "dur": 8.4,
+  "fuga": 0.0193,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "149",
+  "carpeta": "loro_amazonas_frente_azu",
+  "clave": "cierre",
+  "texto": "Frost, pedidazo. Yo me voy a la mierda, que el loro aprendió a decir sorete y me lo grita cada vez que paso.",
+  "dur": 6.44,
+  "fuga": 0.03133,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "hook",
+  "texto": "El pelotudo de Subaru me pidió un video de esta morsa gorda. No es una morsa, salame: es un cachalote. Ahí va, Subaru.",
+  "dur": 7.56,
+  "fuga": 0.04153,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "cerebro",
+  "texto": "Tiene el cerebro más grande de todos los animales: unos ocho kilos. El tuyo pesa como un alfajor, gil.",
+  "dur": 6.42,
+  "fuga": 0.05524,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "buceo",
+  "texto": "Baja a más de dos mil metros de profundidad y aguanta la respiración más de una hora. Vos te ahogás subiendo una escalera, nabo.",
+  "dur": 6.78,
+  "fuga": 0.0229,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "grito",
+  "texto": "Y es el animal más ruidoso del planeta: sus clics suenan más fuerte que un avión despegando. Como tu vieja llamándote a comer, boludo.",
+  "dur": 7.56,
+  "fuga": 0.01989,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "calamar",
+  "texto": "Allá abajo se morfa calamares gigantes, y tiene la cara llena de marcas de ventosas de las peleas. Un guerrero. No como vos, otario.",
+  "dur": 7.98,
+  "fuga": 0.02466,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "132",
+  "carpeta": "cachalote",
+  "clave": "cierre",
+  "texto": "Listo, Subaru, ahí tenés tu morsa gorda. Ahora dejá de cagarte de risa en los comentarios y compartilo, pelotudo.",
+  "dur": 6.48,
+  "fuga": 0.04726,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "hook",
+  "texto": "Uma me pidió un video de perros. Uma, esto es para vos. Los demás, atención, giles.",
+  "dur": 6.12,
+  "fuga": 0.03767,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "nariz",
+  "texto": "La nariz de tu perro es única, como una huella digital. No hay dos iguales, salame.",
+  "dur": 5.52,
+  "fuga": 0.07004,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "olfato",
+  "texto": "Huele decenas de miles de veces mejor que vos. Sabe lo que comiste ayer y dónde lo escondiste, nabo.",
+  "dur": 5.9,
+  "fuga": 0.03818,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "colores",
+  "texto": "Y no ve en blanco y negro, eso es un mito: ve azules y amarillos. Vos ves todo gris porque es lunes, tarado.",
+  "dur": 6.56,
+  "fuga": 0.01106,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "palabras",
+  "texto": "Un perro promedio entiende unas ciento sesenta y cinco palabras. Más que algunos que conozco, otario.",
+  "dur": 5.76,
+  "fuga": 0.02069,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "caca",
+  "texto": "Y un estudio encontró que muchos se acomodan mirando al norte o al sur para hacer caca. Tu perro tiene brújula y vos te perdés en el shopping, boludo.",
+  "dur": 8.02,
+  "fuga": 0.01931,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "133",
+  "carpeta": "perros",
+  "clave": "cierre",
+  "texto": "Así que tu perro es más inteligente de lo que pensás. Y vos, bastante menos. Uma, de nada.",
+  "dur": 6.66,
+  "fuga": 0.04143,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "hook",
+  "texto": "Pará de scrollear, gil de goma: loncho me pidió la gallina y Agustín, fútbol. Las dos gallinas, la puta madre.",
+  "dur": 8.02,
+  "fuga": 0.04988,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": true,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "dino",
+  "texto": "La gallina es un dinosaurio con plumas: sus proteínas se parecen a las de un tiranosaurio. Te comés nuggets de T-rex, papafrita.",
+  "dur": 7.6,
+  "fuga": 0.05355,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "huevo",
+  "texto": "Y pone huevos sin gallo, pero no nace ningún pollito. Como tus proyectos, zapallo.",
+  "dur": 5.37,
+  "fuga": 0.01752,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "apodo",
+  "texto": "¿Por qué a River le dicen gallina? En la final de la Libertadores del sesenta y seis perdió cuatro a dos con Peñarol, y los de Banfield le tiraron una gallina a la cancha. La concha de la lora.",
+  "dur": 10.64,
+  "fuga": 0.02169,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": true,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "cinco",
+  "texto": "Pero la gallina se vengó: con Gallardo eliminó a Boca cinco veces seguidas. Cinco, mamerto, contalas con la mano.",
+  "dur": 6.71,
+  "fuga": 0.00991,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "madrid",
+  "texto": "Y la más pesada: la final de la Libertadores en Madrid. Tres a uno en el Bernabéu, el superclásico más importante de la historia, chanta.",
+  "dur": 8.16,
+  "fuga": 0.03063,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "150",
+  "carpeta": "gallina_river_boca",
+  "clave": "cierre",
+  "texto": "Y en mano a mano, River le gana el historial trece a ocho. Eso es paternidad, bosteros. Agustín, loncho, cumplido. Me voy, que me putean.",
+  "dur": 9.08,
+  "fuga": 0.03675,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": true,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "hook",
+  "texto": "Escuchame, forro: el dengue no te lo pega un mosquito cualquiera, la concha de la lora. Te lo pega una mina.",
+  "dur": 6.14,
+  "fuga": 0.04443,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "dato1",
+  "texto": "Solo pica la hembra del Aedes aegypti, porque necesita tu sangre para hacer los huevos. Sos el delivery de una embarazada, pelandrún.",
+  "dur": 7.32,
+  "fuga": 0.06427,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "dato2",
+  "texto": "Y pica de día, papafrita. Vos con el espiral toda la noche, y ella te espera a la tarde.",
+  "dur": 5.46,
+  "fuga": 0.02902,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "dato3",
+  "texto": "Sus huevos aguantan hasta un año secos en un balde, y con un poco de lluvia nacen. Al mosquito lo criaste vos en tu patio, cabeza de termo.",
+  "dur": 8.02,
+  "fuga": 0.03269,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "dato4",
+  "texto": "Argentina tuvo más de quinientos ochenta mil casos en una sola temporada, récord histórico. Le dicen fiebre quebrantahuesos porque te duele todo, la puta madre.",
+  "dur": 9.15,
+  "fuga": 0.05385,
+  "rasgos": {
+   "numero": true,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "154",
+  "carpeta": "dengue",
+  "clave": "cierre",
+  "texto": "Me lo pidió Juan Cruz, que es un salame.",
+  "dur": 2.53,
+  "fuga": 0.0,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": true,
+   "primera": false,
+   "ultima": true
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "calienta",
+  "texto": "Mirá vos, salame: la luz de una luciérnaga casi no calienta.",
+  "dur": 4.28,
+  "fuga": 0.02421,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": true,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "reaccion",
+  "texto": "Una luciérnaga hace luz con una reacción química dentro de su cuerpo. Mezcla una sustancia con oxígeno, y sale luz. Magia no es, gil.",
+  "dur": 8.7,
+  "fuga": 0.05795,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "especial",
+  "texto": "Y es una luz especial: casi no produce calor, nabo.",
+  "dur": 3.62,
+  "fuga": 0.05178,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "bombilla",
+  "texto": "Una bombilla común pierde mucha energía calentándose. La luciérnaga no. Más eficiente que vos, tarado.",
+  "dur": 6.38,
+  "fuga": 0.0241,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "fria",
+  "texto": "Por eso se llama luz fría, boludo.",
+  "dur": 2.42,
+  "fuga": 0.03765,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": true,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "codigo",
+  "texto": "Cada especie tiene su propio código de destellos, como un idioma. Los machos parpadean de una forma, y las hembras responden. Ellas sí contestan, otario.",
+  "dur": 9.46,
+  "fuga": 0.02114,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": true,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": false
+  }
+ },
+ {
+  "video": "078",
+  "carpeta": "luciernagas",
+  "clave": "conversacion",
+  "texto": "Es una conversación hecha de luces. Más charla que la que tenés vos, pelotudo.",
+  "dur": 4.72,
+  "fuga": 0.0,
+  "rasgos": {
+   "numero": false,
+   "sin_puteada": false,
+   "varias_puteadas": false,
+   "larga": false,
+   "pregunta": false,
+   "saludo": false,
+   "primera": false,
+   "ultima": true
+  }
+ }
+]
