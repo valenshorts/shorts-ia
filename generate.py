@@ -905,6 +905,7 @@ def make_one(ideas, done, slot):
     """Avanza el próximo video. Devuelve "uploaded", "wait" (le falta algo; sigue en otro intento) o "noideas"."""
     manual_dir = ROOT / "manual"  # videos hechos a mano (en tandas): si hay uno listo, pasa primero
     hechos = {p.stem for p in manual_dir.glob("*.mp4")} if manual_dir.exists() else set()
+    hechos |= {i["id"] for i in ideas if i.get("recopilado")}  # 09/12: los recopilados largos se arman al subirlos
     resub = load_resubidos()
     rehacer = [k for k, r in resub.items() if r.get("estado") == "rehacer" and k in done]
     if CFG.get("solo_manual"):  # 08/12 Valentín: nada de videos con el motor viejo (gastan ElevenLabs al pedo)
@@ -934,6 +935,12 @@ def make_one(ideas, done, slot):
 def make_idea(idea, done, slot, hechos):
     """Arma y sube el video de una idea (hecho a mano si está en manual/, si no se genera)."""
     manual_dir = ROOT / "manual"
+    if idea.get("recopilado") and not (manual_dir / f"{idea['id']}.mp4").exists():
+        # 09/12: recopilado largo (recopilado.py): en el repo solo está la receta (pesa ~400 MB, GitHub no deja
+        # archivos de más de 100 MB); se arma acá con los videos que ya están en demo/plugin/
+        log(f"Armando el recopilado {idea['id']} ({len(idea['recopilado'])} videos)")
+        subprocess.run([sys.executable, str(ROOT / "recopilado.py"), str(manual_dir / f"{idea['id']}.mp4")]
+                       + idea["recopilado"], check=True, cwd=ROOT)
     if idea["id"] in hechos:  # video hecho a mano: se publica tal cual (después de la misma revisión)
         log("Estilo de este video: hecho a mano")
         work = ROOT / "work" / f"manual_{idea['id']}"  # carpeta aparte: no borra lo empezado de otra idea

@@ -22,7 +22,7 @@ TOP = [('hipopotamo', 'EL HIPOPÓTAMO'), ('caracol', 'EL CARACOL'), ('capibara',
        ('perezoso', 'EL PEREZOSO'), ('calamar', 'EL CALAMAR'), ('panda', 'EL PANDA'), ('cucaracha', 'LA CUCARACHA')]
 W, H, FPS = 1080, 1920, 30
 YEL, NAVY = (255, 210, 46), (10, 16, 48)
-ENC = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', str(FPS),
+ENC = ['-c:v', 'libx264', '-preset', os.environ.get('RECOP_PRESET', 'medium'), '-crf', '16', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', str(FPS),
        '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2']
 
 

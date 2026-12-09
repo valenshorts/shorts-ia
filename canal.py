@@ -1148,24 +1148,27 @@ def tt_semana(args):
 
 
 def recopilado(carpetas):
-    """Video largo "Los 10 bichos más hijos de puta" (recopilado.py) a la cola de YouTube, sin #shorts."""
+    """Video largo "Los 10 bichos más hijos de puta" a la cola de YouTube, sin #shorts. Pesa ~400 MB (GitHub no deja
+    más de 100 MB por archivo): en ideas.json va solo la RECETA ("recopilado": carpetas) y generate.py lo arma con
+    recopilado.py en el momento de subirlo. Para verlo antes: python3 recopilado.py /tmp/x.mp4 [carpetas…]"""
     pull()
+    import recopilado as R
+    carpetas = carpetas or [c for c, _ in R.TOP]
+    faltan = [c for c in carpetas if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4')]
+    if faltan:
+        sys.exit('recopilado: no están armados: ' + ', '.join(faltan))
     cid = str(proximo_id())
-    out = f'{REPO}/manual/{cid}.mp4'
-    r = subprocess.run([sys.executable, os.path.join(REPO, 'recopilado.py'), out] + carpetas, cwd=REPO)
-    if r.returncode or not os.path.exists(out):
-        sys.exit('recopilado: falló')
     ideas = leer('ideas.json', [])
     ideas.append({'id': cid, 'title': 'Los 10 bichos más hijos de puta del planeta (recopilado)',
                   'yt_title': 'Los 10 bichos más hijos de p*ta del planeta 🤬🪳',
                   'narration': 'Cuenta regresiva de los 10 bichos más hijos de puta de Boludatos: la cucaracha que vive '
                                'sin cabeza, el panda carnívoro que come pasto, el calamar, el perezoso y más.',
                   'scenes': [{'image': 'recopilado'}], 'tags': ['curiosidades', 'animales', 'bichos', 'recopilado'],
-                  'playlist': SERIE_PLAYLIST, 'highlight': [], 'question': '¿Cuál bicho faltó? Comentalo 👇',
-                  'largo': True, 'desde': dia_libre()})
+                  'playlist': SERIE_PLAYLIST, 'highlight': [], 'question': '¿Qué bicho faltó en el top? Comentalo 👇',
+                  'largo': True, 'recopilado': carpetas, 'desde': dia_libre()})
     escribir('ideas.json', ideas)
-    push([f'manual/{cid}.mp4', 'ideas.json'], f'Recopilado largo {cid}')
-    print(f'recopilado: {cid} en la cola de YouTube desde {ideas[-1]["desde"]}')
+    push(['ideas.json'], f'Recopilado largo {cid} (receta)')
+    print(f'recopilado: {cid} en la cola de YouTube desde {ideas[-1]["desde"]} (se arma al subirlo)')
 
 
 def gancho(c, texto):
@@ -1290,6 +1293,8 @@ def estado(imprimir=True):
         resto = el['limite'] - el.get('usados', 0)
         L.append(f'ElevenLabs: quedan {resto:,} de {el["limite"]:,} caracteres (~{resto // 650} videos) hasta el '
                  f'{el.get("renueva", "?")}  (leído {el.get("leido", "?")})' + ('  ⚠️ queda poco' if resto < 3000 else ''))
+    elif el.get('error'):
+        L.append(f'ElevenLabs: no se pudo leer el saldo ({el["error"]})')
     rk = ranking_pedidos()
     if rk:
         L.append('Más pedidos por los seguidores: ' + ', '.join(f'{b} ({n})' for b, n in rk[:5]) + '  (ranking_pedidos)')

@@ -25,17 +25,23 @@ jobs:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
         run: |
           python3 - <<'PY'
-          import datetime as dt, json, os, urllib.request
+          import datetime as dt, json, os, urllib.error, urllib.request
           req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription",
                                        headers={"xi-api-key": os.environ["ELEVEN_API_KEY"]})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              s = json.loads(r.read())
           ar = dt.timezone(dt.timedelta(hours=-3))
+          os.makedirs("stats", exist_ok=True)
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  s = json.loads(r.read())
+          except urllib.error.HTTPError as e:  # 401: la clave no tiene permiso para leer el saldo
+              json.dump({"error": f"{e.code}: la clave de ElevenLabs no puede leer el saldo (darle permiso 'User: Read')",
+                         "leido": dt.datetime.now(ar).strftime("%d/%m %H:%M")}, open("stats/eleven.json", "w"), indent=2)
+              print("::warning::ElevenLabs", e.code, "- la clave no tiene permiso de leer el saldo (User: Read)")
+              raise SystemExit(0)
           reset = s.get("next_character_count_reset_unix")
           out = {"usados": s.get("character_count", 0), "limite": s.get("character_limit", 0), "plan": s.get("tier"),
                  "renueva": dt.datetime.fromtimestamp(reset, ar).strftime("%d/%m") if reset else None,
                  "leido": dt.datetime.now(ar).strftime("%d/%m %H:%M")}
-          os.makedirs("stats", exist_ok=True)
           json.dump(out, open("stats/eleven.json", "w"), indent=2)
           print("ElevenLabs:", out["limite"] - out["usados"], "caracteres libres de", out["limite"], "· renueva", out["renueva"])
           PY
