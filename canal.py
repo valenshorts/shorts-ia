@@ -1088,12 +1088,12 @@ def portada(carpetas, destino=None):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2.6', '-i', mp4, '-frames:v', '1', png], check=True)
         if sb.get('serie'):
             im = Image.open(png).convert('RGB'); d = ImageDraw.Draw(im)
-            f = ImageFont.truetype(f'{REPO}/demo/plugin/hipopotamo/assets/Montserrat.ttf', 300)
+            f = ImageFont.truetype(f'{REPO}/demo/plugin/hipopotamo/assets/Montserrat.ttf', 260)
             try:
                 f.set_variation_by_axes([900])
             except Exception:
                 pass
-            d.text((540, 1180), f'#{sb["serie"]}', font=f, fill=(255, 210, 46), anchor='mm', stroke_width=18,
+            d.text((540, 1600), f'#{sb["serie"]}', font=f, fill=(255, 210, 46), anchor='mm', stroke_width=18,
                    stroke_fill=(10, 16, 48))
             im.save(png)
         hechas.append(png)
