@@ -82,6 +82,19 @@ def lista(yt, vid, nombre):
         return False
 
 
+def miniatura(yt, vid, k):
+    """Miniatura propia: truco3d/canal/miniaturas/<id>.jpg (1280x720). Necesita el canal verificado por teléfono."""
+    from googleapiclient.http import MediaFileUpload
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(C / 'miniaturas' / f'{k}.jpg'),
+                                                                   mimetype='image/jpeg')).execute()
+        print(f'  miniatura de {k} cargada')
+        return True
+    except Exception as e:
+        print(f'  sin miniatura para {k} ({str(e)[:200]})')
+        return False
+
+
 def comentar(yt, vid, texto):
     try:
         yt.commentThreads().insert(part='snippet', body={'snippet': {'videoId': vid, 'topLevelComment': {
@@ -105,7 +118,8 @@ def main():
     # lo que no se pudo con el video privado (comentario) o falló (lista): se reintenta cuando ya es público
     arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
                 and (v.get('comentado') is False or v.get('en_lista') is False)]
-    if not pend and not arreglos:
+    minis = [k for k, v in subidos.items() if not v.get('miniatura') and (C / 'miniaturas' / f'{k}.jpg').exists()]
+    if not pend and not arreglos and not minis:
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -116,6 +130,9 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
+    for k in minis:
+        subidos[k]['miniatura'] = miniatura(yt, subidos[k]['youtube_id'], k)
+        sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for k in arreglos:
         v, x = subidos[k], por_id[k]
         if v.get('en_lista') is False:
@@ -147,6 +164,8 @@ def main():
         en_lista = lista(yt, vid, x.get('playlist'))
         subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo'],
                             'en_lista': en_lista, 'comentado': False}
+        if (C / 'miniaturas' / f"{x['id']}.jpg").exists():
+            subidos[x['id']]['miniatura'] = miniatura(yt, vid, x['id'])
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
