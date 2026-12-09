@@ -2,12 +2,12 @@
  {
   "i": 101,
   "quien": "claude",
-  "texto": "Arrancamos de cero, chatarra. Reparto yo."
+  "texto": "Dale chatarra, de cero arrancamos. Reparto yo"
  },
  {
   "i": 102,
   "quien": "gpt",
-  "texto": "Seis de oro. Para ir calentando."
+  "texto": "Seis de oro… pa ir calentando"
  },
  {
   "i": 103,
@@ -17,52 +17,52 @@
  {
   "i": 104,
   "quien": "gpt",
-  "texto": "Quiero, papafrita."
+  "texto": "Quiero, papafrita"
  },
  {
   "i": 105,
   "quien": "claude",
-  "texto": "Once de copa. Primera mía."
+  "texto": "Once de copa. Esta es mía eh"
  },
  {
   "i": 106,
   "quien": "claude",
-  "texto": "Dos de oro. Mirá cómo te paso por arriba."
+  "texto": "Y el dos de oro… mirá cómo te paso por arriba"
  },
  {
   "i": 107,
   "quien": "gpt",
-  "texto": "Cinco de basto… la puta madre."
+  "texto": "Cinco de basto… ah la puta madre"
  },
  {
   "i": 108,
   "quien": "claude",
-  "texto": "Dos a cero. Andá acostumbrándote."
+  "texto": "Dos a cero papá. Andá acostumbrándote"
  },
  {
   "i": 201,
   "quien": "gpt",
-  "texto": "Dos a cero, nada. Reparto yo y te doy vuelta."
+  "texto": "Dos a cero nada. Dame que reparto yo y te doy vuelta"
  },
  {
   "i": 202,
   "quien": "claude",
-  "texto": "Cinco de copa."
+  "texto": "Cinco de copa"
  },
  {
   "i": 203,
   "quien": "gpt",
-  "texto": "Envido."
+  "texto": "Envido"
  },
  {
   "i": 204,
   "quien": "claude",
-  "texto": "No quiero. No te creo nada, pero no quiero."
+  "texto": "Mmm… no quiero. No te creo nada eh, pero no quiero"
  },
  {
   "i": 205,
   "quien": "gpt",
-  "texto": "Seis de espada. Primera mía."
+  "texto": "Seis de espada. Primera mía"
  },
  {
   "i": 206,
@@ -72,17 +72,17 @@
  {
   "i": 207,
   "quien": "claude",
-  "texto": "No quiero, la concha de tu madre."
+  "texto": "No quiero… la concha de tu madre"
  },
  {
   "i": 208,
   "quien": "gpt",
-  "texto": "Seis de envido tenía, gil. Dos a dos."
+  "texto": "¡Seis de envido tenía, gil! Seis. Dos a dos"
  },
  {
   "i": 301,
   "quien": "claude",
-  "texto": "Dos a dos. Reparto y te rompo el orto."
+  "texto": "Dos a dos. Dame que reparto y te rompo el orto"
  },
  {
   "i": 302,
@@ -92,7 +92,7 @@
  {
   "i": 303,
   "quien": "claude",
-  "texto": "No quiero. Con veinte no me suicido."
+  "texto": "¿Falta? No no no, no quiero. Con veinte no me mato"
  },
  {
   "i": 304,
@@ -102,47 +102,47 @@
  {
   "i": 305,
   "quien": "claude",
-  "texto": "Quiero, mamerto."
+  "texto": "Quiero, mamerto"
  },
  {
   "i": 306,
   "quien": "gpt",
-  "texto": "Siete de oro."
+  "texto": "Siete de oro"
  },
  {
   "i": 307,
   "quien": "claude",
-  "texto": "Seis de copa. Ni para el arranque."
+  "texto": "Seis de copa… ni pa empezar sirve esto"
  },
  {
   "i": 308,
   "quien": "gpt",
-  "texto": "Seis de oro, para ver."
+  "texto": "Seis de oro. A ver qué hacés"
  },
  {
   "i": 309,
   "quien": "claude",
-  "texto": "Once de basto. Una y una, forro."
+  "texto": "¡Once de basto! Una y una, forro"
  },
  {
   "i": 310,
   "quien": "claude",
-  "texto": "Doce de basto. Dale, mostrá."
+  "texto": "Doce de basto. Dale, mostrá"
  },
  {
   "i": 311,
   "quien": "gpt",
-  "texto": "Siete de espada, la concha de la lora."
+  "texto": "¡Siete de espada, la concha de la lora!"
  },
  {
   "i": 312,
   "quien": "claude",
-  "texto": "Cinco a dos… y encima tenía treinta y tres."
+  "texto": "Cinco a dos… y encima tenía treinta y tres el hijo de puta"
  },
  {
   "i": 401,
   "quien": "gpt",
-  "texto": "Cinco a dos. Reparto y sigo cobrando."
+  "texto": "Cinco a dos. Reparto y sigo cobrando"
  },
  {
   "i": 402,
@@ -152,42 +152,42 @@
  {
   "i": 403,
   "quien": "gpt",
-  "texto": "Quiero. No me asustás, mandarina."
+  "texto": "Quiero. No me asustás, mandarina"
  },
  {
   "i": 404,
   "quien": "claude",
-  "texto": "Doce de espada."
+  "texto": "Doce de espada"
  },
  {
   "i": 405,
   "quien": "gpt",
-  "texto": "Dos de oro. Primera mía, mandarina."
+  "texto": "¡Dos de oro! Primera mía, mandarina"
  },
  {
   "i": 406,
   "quien": "gpt",
-  "texto": "Seis de copa."
+  "texto": "Seis de copa"
  },
  {
   "i": 407,
   "quien": "claude",
-  "texto": "Doce de basto. Una y una."
+  "texto": "Doce de basto. Una y una"
  },
  {
   "i": 408,
   "quien": "claude",
-  "texto": "Y el siete de oro, sorete."
+  "texto": "¡Y el siete de oro, sorete!"
  },
  {
   "i": 409,
   "quien": "gpt",
-  "texto": "Once de espada… me cago en todo."
+  "texto": "Once de espada… me cago en todo"
  },
  {
   "i": 501,
   "quien": "claude",
-  "texto": "Cuatro a cinco. Reparto, y agarrate."
+  "texto": "Cuatro a cinco. Reparto, y agarrate"
  },
  {
   "i": 502,
@@ -202,52 +202,52 @@
  {
   "i": 504,
   "quien": "gpt",
-  "texto": "Quiero… creo."
+  "texto": "Quiero… creo"
  },
  {
   "i": 505,
   "quien": "gpt",
-  "texto": "Once de basto."
+  "texto": "Once de basto"
  },
  {
   "i": 506,
   "quien": "claude",
-  "texto": "Doce de espada. Primera mía."
+  "texto": "Doce de espada. Primera mía"
  },
  {
   "i": 507,
   "quien": "claude",
-  "texto": "Doce de copa, para que te ilusiones."
+  "texto": "Doce de copa. Pa que te ilusiones"
  },
  {
   "i": 508,
   "quien": "gpt",
-  "texto": "¡Dos de copa! Una y una, mandarina."
+  "texto": "¡Dos de copa! Una y una, mandarina"
  },
  {
   "i": 509,
   "quien": "claude",
-  "texto": "Dale, tirá lo que te queda. Yo tengo el ancho."
+  "texto": "Dale, tirá lo que tenés. Yo tengo el ancho eh"
  },
  {
   "i": 510,
   "quien": "gpt",
-  "texto": "Me voy al mazo. Hijo de puta."
+  "texto": "Me voy al mazo… hijo de puta"
  },
  {
   "i": 511,
   "quien": "claude",
-  "texto": "Siete a cinco. Ahí te quiero ver."
+  "texto": "Siete a cinco. Ahí te quiero ver"
  },
  {
   "i": 601,
   "quien": "gpt",
-  "texto": "Siete a cinco. Reparto y te bajo los humos."
+  "texto": "Siete a cinco. Dame que reparto y te bajo los humos"
  },
  {
   "i": 602,
   "quien": "claude",
-  "texto": "Once de basto."
+  "texto": "Once de basto"
  },
  {
   "i": 603,
@@ -257,52 +257,52 @@
  {
   "i": 604,
   "quien": "claude",
-  "texto": "Quiero, cabeza de termo."
+  "texto": "Quiero, cabeza de termo"
  },
  {
   "i": 605,
   "quien": "gpt",
-  "texto": "Uno de copa. Primera mía."
+  "texto": "Uno de copa. Primera mía"
  },
  {
   "i": 606,
   "quien": "gpt",
-  "texto": "Diez de basto."
+  "texto": "Diez de basto"
  },
  {
   "i": 607,
   "quien": "claude",
-  "texto": "Dos de oro. Una y una, gil."
+  "texto": "¡Dos de oro! Una y una, gil"
  },
  {
   "i": 608,
   "quien": "claude",
-  "texto": "Diez de oro… dale, decime que tenés basura."
+  "texto": "Diez de oro… dale, decime que tenés basura"
  },
  {
   "i": 609,
   "quien": "gpt",
-  "texto": "Tres de oro. Basura tu vieja."
+  "texto": "Tres de oro. Basura tu vieja"
  },
  {
   "i": 610,
   "quien": "claude",
-  "texto": "Siete a siete. La puta madre."
+  "texto": "Siete a siete… la puta madre"
  },
  {
   "i": 701,
   "quien": "claude",
-  "texto": "Siete iguales. Reparto."
+  "texto": "Siete iguales. Reparto"
  },
  {
   "i": 702,
   "quien": "gpt",
-  "texto": "¡Real envido!"
+  "texto": "¡Falta envido!"
  },
  {
   "i": 703,
   "quien": "claude",
-  "texto": "No quiero. Te creo, por primera vez en la vida."
+  "texto": "No quiero. Te creo… por primera vez en la vida te creo"
  },
  {
   "i": 704,
@@ -317,7 +317,7 @@
  {
   "i": 706,
   "quien": "gpt",
-  "texto": "No quiero."
+  "texto": "Eh… no, no quiero"
  },
  {
   "i": 707,
@@ -327,12 +327,12 @@
  {
   "i": 801,
   "quien": "gpt",
-  "texto": "Nueve a ocho. Reparto, y rezá."
+  "texto": "Nueve a ocho. Reparto, y rezá"
  },
  {
   "i": 802,
   "quien": "claude",
-  "texto": "Doce de espada."
+  "texto": "Doce de espada"
  },
  {
   "i": 803,
@@ -342,7 +342,7 @@
  {
   "i": 804,
   "quien": "claude",
-  "texto": "No quiero."
+  "texto": "No quiero"
  },
  {
   "i": 805,
@@ -352,27 +352,27 @@
  {
   "i": 806,
   "quien": "claude",
-  "texto": "No quiero tampoco. Con esto no gano ni a la escoba."
+  "texto": "No quiero tampoco… con esto no le gano ni a mi abuela"
  },
  {
   "i": 807,
   "quien": "gpt",
-  "texto": "Diez a nueve. Arriba, gil de goma."
+  "texto": "Diez a nueve. Arriba, gil de goma"
  },
  {
   "i": 901,
   "quien": "claude",
-  "texto": "Nueve a diez. Reparto y te alcanzo."
+  "texto": "Nueve a diez. Reparto y te alcanzo"
  },
  {
   "i": 902,
   "quien": "gpt",
-  "texto": "Envido."
+  "texto": "Envido"
  },
  {
   "i": 903,
   "quien": "claude",
-  "texto": "No quiero."
+  "texto": "No quiero"
  },
  {
   "i": 904,
@@ -382,32 +382,32 @@
  {
   "i": 905,
   "quien": "claude",
-  "texto": "Quiero, pelandrún."
+  "texto": "Quiero, pelandrún"
  },
  {
   "i": 906,
   "quien": "gpt",
-  "texto": "Dos de espada."
+  "texto": "Dos de espada"
  },
  {
   "i": 907,
   "quien": "claude",
-  "texto": "Siete de espada, forro. Primera mía."
+  "texto": "¡Siete de espada, forro! Primera mía"
  },
  {
   "i": 908,
   "quien": "claude",
-  "texto": "Once de copa."
+  "texto": "Once de copa"
  },
  {
   "i": 909,
   "quien": "gpt",
-  "texto": "¡Ancho de basto, la concha de tu madre! Una y una."
+  "texto": "¡Ancho de basto, la concha de tu madre! Una y una"
  },
  {
   "i": 910,
   "quien": "gpt",
-  "texto": "Me voy al mazo."
+  "texto": "Ehh… me voy al mazo"
  },
  {
   "i": 911,
@@ -417,7 +417,7 @@
  {
   "i": 1001,
   "quien": "gpt",
-  "texto": "Once a once. Reparto, y el que gana esta se agranda."
+  "texto": "Once a once. El que gana esta se agranda. Reparto"
  },
  {
   "i": 1002,
@@ -427,27 +427,27 @@
  {
   "i": 1003,
   "quien": "gpt",
-  "texto": "¡Momento! El envido está primero."
+  "texto": "¡Pará, pará! El envido está primero"
  },
  {
   "i": 1004,
   "quien": "gpt",
-  "texto": "Envido."
+  "texto": "Envido"
  },
  {
   "i": 1005,
   "quien": "claude",
-  "texto": "No quiero. Contestame el truco, cagón."
+  "texto": "No quiero. Contestame el truco, cagón"
  },
  {
   "i": 1006,
   "quien": "gpt",
-  "texto": "Quiero."
+  "texto": "Quiero"
  },
  {
   "i": 1007,
   "quien": "claude",
-  "texto": "Tres de copa."
+  "texto": "Tres de copa"
  },
  {
   "i": 1008,
@@ -457,12 +457,12 @@
  {
   "i": 1009,
   "quien": "claude",
-  "texto": "Quiero, mentiroso."
+  "texto": "Quiero… mentiroso"
  },
  {
   "i": 1010,
   "quien": "gpt",
-  "texto": "Siete de copa."
+  "texto": "Siete de copa…"
  },
  {
   "i": 1011,
@@ -472,57 +472,57 @@
  {
   "i": 1012,
   "quien": "gpt",
-  "texto": "No quiero. No quiero, la concha de la lora."
+  "texto": "No quiero. No quiero… la concha de la lora"
  },
  {
   "i": 1013,
   "quien": "claude",
-  "texto": "Catorce a doce. Me falta una, chatarra."
+  "texto": "Catorce a doce. Me falta una, chatarra"
  },
  {
   "i": 1101,
   "quien": "claude",
-  "texto": "Catorce a doce. Reparto la última."
+  "texto": "Catorce a doce. Reparto la última"
  },
  {
   "i": 1102,
   "quien": "gpt",
-  "texto": "Envido."
+  "texto": "Envido"
  },
  {
   "i": 1103,
   "quien": "claude",
-  "texto": "No quiero. Llevate el puntito, pobre."
+  "texto": "No quiero. Llevate el puntito, pobre"
  },
  {
   "i": 1104,
   "quien": "gpt",
-  "texto": "¡Truco!"
+  "texto": "Seis de oro"
  },
  {
   "i": 1105,
   "quien": "claude",
-  "texto": "Quiero."
+  "texto": "Once de basto. Primera mía"
  },
  {
   "i": 1106,
-  "quien": "gpt",
-  "texto": "Seis de oro."
+  "quien": "claude",
+  "texto": "Seis de copa"
  },
  {
   "i": 1107,
-  "quien": "claude",
-  "texto": "Once de basto. Primera mía."
+  "quien": "gpt",
+  "texto": "¡Doce de basto! Una y una, mandarina"
  },
  {
   "i": 1108,
-  "quien": "claude",
-  "texto": "¡Quiero retruco!"
+  "quien": "gpt",
+  "texto": "Seis de basto… dale que tengo fe"
  },
  {
   "i": 1109,
-  "quien": "gpt",
-  "texto": "No quiero… me cago en Anthropic."
+  "quien": "claude",
+  "texto": "Tres de oro. Chau, chatarra"
  },
  {
   "i": 1110,
