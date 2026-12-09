@@ -112,12 +112,12 @@
     },
     function energia(ctx, t, a) {
       C.bg(ctx, '#C8D8F0', '#EEF2FA');
-      for (let i = 0; i < 5; i++) { const p = ((t - a) * 0.4 + i / 5) % 1; C.text(ctx, 'z', 640 + i * 30 + Math.sin(t * 2 + i) * 20, 1000 - p * 400, { size: 60 + p * 40, color: '#5A6A9A', shadow: false }); }
+      for (let i = 0; i < 5; i++) { const p = ((t - a) * 0.4 + i / 5) % 1; C.text(ctx, 'z', 520 + i * 20 + Math.sin(t * 2 + i) * 14, 980 - p * 300, { size: 60 + p * 40, color: '#5A6A9A', shadow: false }); }
       G.poly(ctx, [[-60, 1300], [1140, 1290], [1140, 2000], [-60, 2000]], { fill: '#9CC6E8', lw: 6, seed: 1110 });
       panda(ctx, 380, 1180, 0.85 * pop(t, a, 0.5), t, { mood: 'dumb', look: Math.sin(t) });
-      bateria(ctx, 790, 760, Math.max(0.05, 1 - out(t, ev.energia, 2.2)), t);
-      C.pill(ctx, t, ev.perezoso, 'como un perezoso', 790, 900, '#5A6A9A');
-      BIG(ctx, t, ev.bateria, 'BATERÍA BAJA', 760, 1080, '#E8324A', 80);
+      bateria(ctx, 800, 720, Math.max(0.05, 1 - out(t, ev.energia, 2.2)), t);
+      if (t < ev.bateria) C.pill(ctx, t, ev.perezoso, 'como un perezoso', 800, 860, '#5A6A9A');
+      else C.text(ctx, 'BATERÍA', 800, 880, { size: 64 * pop(t, ev.bateria, 0.35), color: '#E8324A', stroke: '#fff', strokeW: 10 }), C.text(ctx, 'BAJA', 800, 950, { size: 64 * pop(t, ev.bateria, 0.35), color: '#E8324A', stroke: '#fff', strokeW: 10 });
       return ['Gasta tan poco', 'como un *perezoso*'];
     },
     function pis(ctx, t, a) {
@@ -139,8 +139,8 @@
       const sep = out(t, ev.deja - 0.2, 0.9);
       bebe(ctx, lerp(560, 330, out(t, ev.uno, 0.6)), lerp(1250, 1080, out(t, ev.uno, 0.6)), 0.9 * pop(t, ev.mellizos, 0.4), t, 1150, false);
       bebe(ctx, lerp(700, 880, sep), 1260, 0.9 * pop(t, ev.mellizos + 0.15, 0.4), t, 1160, t > ev.deja);
-      if (t > ev.mellizos) C.pill(ctx, t, ev.mellizos, 'mellizos', CX, 700, '#FF8AB0');
-      BIG(ctx, t, ev.madre, 'MADRE DEL AÑO', CX, 820, '#FFD22E', 90);
+      if (t > ev.mellizos && t < ev.madre - 0.1) C.pill(ctx, t, ev.mellizos, 'mellizos', CX, 680, '#FF8AB0');
+      BIG(ctx, t, ev.madre, 'MADRE DEL AÑO', CX, 680, '#FFD22E', 90);
       return ['Si tiene mellizos,', 'cría a *uno solo*'];
     },
     function china(ctx, t, a) {
@@ -151,7 +151,7 @@
       panda(ctx, 360, 1180, 0.85 * pop(t, a, 0.5), t, { mood: 'happy', wink: Math.sin(t * 2) > 0.7 });
       if (t > ev.palo - 0.3) C.count(ctx, t, ev.palo - 0.3, 1, 780, 900, { pre: 'USD ', suf: ' M', size: 110 });
       C.pill(ctx, t, ev.alquila, 'en alquiler', 780, 760, '#FFD22E');
-      BIG(ctx, t, ev.garca, 'GARCA DE PELUCHE', CX, 1080, '#FFD22E', 80);
+      BIG(ctx, t, ev.garca, 'GARCA', 780, 1040, '#FFD22E', 80); BIG(ctx, t, ev.garca, 'DE PELUCHE', 780, 1120, '#FFD22E', 64);
       return ['China los alquila a', '*un palo* por año'];
     },
     function cierre(ctx, t, a) {
@@ -159,10 +159,11 @@
       for (let i = 0; i < 14; i++) { const p = ((t - a) * 0.25 + i / 14) % 1; G.heart(ctx, (i * 151) % 1080, 500 + p * 1400, 1 + (i % 3) * 0.4, { fill: i % 2 ? '#FF6A8A' : '#FF9AB4', seed: 1190 + i }); }
       const [sx, sy] = shake(t, ev.volvio2, 26);
       ctx.save(); ctx.translate(sx, sy);
-      panda(ctx, CX + Math.sin(t * 1.4) * 30, 1180, 0.95 * pop(t, a, 0.5), t, { mood: 'happy', blush: true, chew: t > ev.amas });
+      panda(ctx, (t < ev.amas ? 360 : CX) + Math.sin(t * 1.4) * 30, 1180, 0.95 * pop(t, a, 0.5), t, { mood: 'happy', blush: true, chew: t > ev.amas });
       ctx.restore();
-      const pal = [[ev.vago, 'VAGO', 260], [ev.meon, 'MEÓN', 540], [ev.carisimo, 'CARÍSIMO', 820]];
-      for (const [t0, s, x] of pal) if (t > t0 - 0.1 && t < ev.amas) C.text(ctx, s, x, 720, { size: 74 * pop(t, t0 - 0.1, 0.3), color: '#E8324A', stroke: '#fff', strokeW: 10 });
+      // apiladas (una debajo de la otra) para que nunca se pisen
+      const pal = [[ev.vago, 'VAGO', 610], [ev.meon, 'MEÓN', 690], [ev.carisimo, 'CARÍSIMO', 770]];
+      for (const [t0, s, y] of pal) if (t > t0 - 0.1 && t < ev.amas) C.text(ctx, s, 820, y, { size: 64 * pop(t, t0 - 0.1, 0.3), color: '#E8324A', stroke: '#fff', strokeW: 10 });
       return ['Vago, meón y carísimo:', 'el hijo de p#ta *volvió*'];
     },
   ]);

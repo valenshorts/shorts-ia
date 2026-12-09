@@ -72,9 +72,9 @@
       ctx.save(); ctx.translate(sx, sy);
       if (t > ev.volvio - 0.05) G.rays(ctx, CX, 1060, { n: 18, r0: 360, r1: 1300, color: '#FF6A3A', lw: 10, alpha: 0.28, spin: t * 0.4 });
       const ent = out(t, a, 0.8);
-      cuca(ctx, lerp(-200, CX, ent) + Math.sin(t * 1.4) * 30, 1090, 1.35, t, { walk: ent < 1 || Math.sin(t) > 0 });
+      cuca(ctx, lerp(-200, CX, ent) + Math.sin(t * 1.4) * 30, 1150, 1.2, t, { walk: ent < 1 || Math.sin(t) > 0 });
       ctx.restore();
-      BIG(ctx, t, ev.volvio, '¡VOLVIÓ!', CX, 700, '#FFD22E', 130);
+      BIG(ctx, t, ev.volvio, '¡VOLVIÓ!', CX, 610, '#FFD22E', 120);
       return ['El bicho más hdp #1', 'La hija de p#ta *volvió*'];
     },
     function hambre(ctx, t, a) {
@@ -144,18 +144,18 @@
       trebol(ctx, 800, 780, 150 * pop(t, ev.radiacion - 0.4, 0.4), t * 0.8);
       cuca(ctx, 360, 1130 + Math.sin(t * 1.5) * 15, 0.95 * pop(t, a, 0.5), t, { glow: true, walk: false, rot: Math.sin(t) * 0.1 });
       ctx.restore();
-      if (t > ev.seis - 0.2) C.count(ctx, t, ev.seis - 0.2, 6, 800, 1070, { suf: ' VECES', size: 100 });
+      if (t > ev.seis - 0.2) C.text(ctx, '6 VECES', 800, 1070, { size: 100 * pop(t, ev.seis - 0.2, 0.35), color: '#FFD22E', stroke: '#0b1030', strokeW: 12 });
       C.pill(ctx, t, ev.radiacion + 0.3, 'la que te mata a vos', 800, 1180, '#9CFF6A');
       return ['Aguanta la radiación', '*6 veces* más que vos'];
     },
     function crias(ctx, t, a) {
       kitchen(ctx, t, true);
-      cuca(ctx, CX, 1060, 0.9 * pop(t, a, 0.5), t, { walk: false, cheeks: t > ev.polvo });
+      cuca(ctx, CX, 1110, 0.8 * pop(t, a, 0.5), t, { walk: false, cheeks: t > ev.polvo });
       const n = t < ev.crias ? 0 : Math.min(16, Math.floor((t - ev.crias) * 9));
-      for (let i = 0; i < n; i++) { const ang = i * 0.785 + (i > 7 ? 0.39 : 0), r = i > 7 ? 420 : 300;
-        cuca(ctx, CX + Math.cos(ang + t * 0.4) * r, 1040 + Math.sin(ang + t * 0.4) * r * 0.6, 0.22 * pop(t, ev.crias + i / 9, 0.3), t + i, { rot: ang + t * 0.4 + 1.57 }); }
-      if (t > ev.polvo) C.pill(ctx, t, ev.polvo, 'un solo polvo', CX, 660, '#FF5FA8');
-      BIG(ctx, t, ev.turra, '¡NO PARA!', CX, 760, '#FF5FA8', 100);
+      for (let i = 0; i < n; i++) { const ang = i * 0.785 + (i > 7 ? 0.39 : 0), r = i > 7 ? 400 : 290;
+        cuca(ctx, CX + Math.cos(ang + t * 0.4) * r, 1110 + Math.sin(ang + t * 0.4) * r * 0.45, 0.22 * pop(t, ev.crias + i / 9, 0.3), t + i, { rot: ang + t * 0.4 + 1.57 }); }
+      if (t > ev.polvo && t < ev.turra - 0.1) C.pill(ctx, t, ev.polvo, 'un solo polvo', CX, 600, '#FF5FA8');
+      BIG(ctx, t, ev.turra, '¡NO PARA!', CX, 600, '#FF5FA8', 100);
       return ['Con un solo polvo,', 'crías *toda la vida*'];
     },
     function cierre(ctx, t, a) {
