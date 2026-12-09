@@ -9,6 +9,7 @@ on:
     - cron: "15 17 * * *"   # 14:15 AR: solo Instagram (el Short de las 13:00 ya salió en YouTube)
     - cron: "15 0 * * *"    # 21:15 AR: solo Instagram (el de las 20:30)
     - cron: "15 1 * * *"    # 22:15 AR: solo Instagram
+    - cron: "15 2 * * *"    # 23:15 AR: solo Instagram
   workflow_dispatch:
     inputs:
       cuantos:
@@ -42,7 +43,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           POR_CORRIDA: ${{ github.event.inputs.cuantos }}
           # en las corridas de solo Instagram no se sube nada nuevo a YouTube: solo comentarios/listas pendientes
-          SOLO_ARREGLOS: ${{ (github.event.schedule == '15 17 * * *' || github.event.schedule == '15 0 * * *' || github.event.schedule == '15 1 * * *') && '1' || '' }}
+          SOLO_ARREGLOS: ${{ (github.event.schedule == '15 17 * * *' || github.event.schedule == '15 0 * * *' || github.event.schedule == '15 1 * * *' || github.event.schedule == '15 2 * * *') && '1' || '' }}
         run: |
           pip install -q google-api-python-client google-auth
           python truco3d/canal/subir.py
