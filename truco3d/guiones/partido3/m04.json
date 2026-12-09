@@ -1,0 +1,150 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "base": "partido3_m04",
+ "titulo": "Truco en el patio, mano 4",
+ "titulo_mano": "MANO 4",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 4,
+  "gpt": 4
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "3o",
+   "12c",
+   "3b"
+  ],
+  "claude": [
+   "1o",
+   "5o",
+   "11b"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Cuatro a cuatro. Reparto yo",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "dos treses. Esto lo canto de entrada"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "un ancho falso, un cinco y un once. Algo hay. Vamos a ver qué tiene"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Tres de basto",
+   "accion": "tirar",
+   "carta": "3b",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco de oro. Llevátela",
+   "accion": "tirar",
+   "carta": "5o",
+   "pensamiento_antes": "con el tres no puedo. Le regalo el cinco y guardo el ancho"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Doce de copa",
+   "accion": "tirar",
+   "carta": "12c"
+  },
+  {
+   "quien": "claude",
+   "texto": "Uno de oro. Una y una",
+   "accion": "tirar",
+   "carta": "1o",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Once de basto…",
+   "accion": "tirar",
+   "carta": "11b",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Y el otro tres. Gracias, vuelva prontos",
+   "accion": "tirar",
+   "carta": "3o",
+   "lenta": 1,
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Seis a cuatro. Dos treses tenía, la puta madre",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   9,
+   42
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "6 A 4",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido3 (semilla 400293484), mano 4: jugadas del cerebro sin tocar."
+}

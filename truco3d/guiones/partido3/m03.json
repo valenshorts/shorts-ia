@@ -1,0 +1,135 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "base": "partido3_m03",
+ "titulo": "Truco en el patio, mano 3",
+ "titulo_mano": "MANO 3",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 4,
+  "gpt": 1
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "5b",
+   "5c",
+   "1e"
+  ],
+  "gpt": [
+   "3o",
+   "7c",
+   "4c"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cuatro a uno… dame que reparto",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "cinco de envido. Pero tengo el ancho de espada. Le meto miedo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Envido!",
+   "canto": "ENVIDO ENVIDO",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "treinta y uno. ¿Me cantás envido a mí? Vení"
+  },
+  {
+   "quien": "claude",
+   "texto": "No, no quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 2
+   },
+   "pensamiento_antes": "si me lo devuelve así, tiene treinta y pico. Me bajo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco de basto",
+   "accion": "tirar",
+   "carta": "5b"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un tres, un siete de copa y un cuatro. Lo apuro igual"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "tengo el ancho… pero el otro es un cinco. Si tiene un tres y algo, me gana. Me voy"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Cuatro a cuatro! Y vos con el ancho guardado, ¿no?",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   62
+  ],
+  [
+   7,
+   50
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "4 A 4",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido3 (semilla 400293484), mano 3: jugadas del cerebro sin tocar."
+}

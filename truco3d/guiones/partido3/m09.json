@@ -1,0 +1,134 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "base": "partido3_m09",
+ "titulo": "Truco en el patio, mano 9",
+ "titulo_mano": "MANO 9",
+ "dur_titulo": 1.1,
+ "subtitulo": "LA ÚLTIMA",
+ "puntos_inicio": {
+  "claude": 8,
+  "gpt": 13
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "11o",
+   "7b",
+   "3c"
+  ],
+  "gpt": [
+   "4c",
+   "5o",
+   "4o"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Trece a ocho. Reparto. Andá rezando",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Once de oro",
+   "accion": "tirar",
+   "carta": "11o",
+   "pensamiento_antes": "siete de envido y un tres. Callado, como si nada"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Falta envido!",
+   "canto": "FALTA ENVIDO",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "veintinueve. Me faltan dos y la falta vale dos. Se terminó"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "me apura después de que tiré… este miente siempre. Si no la quiero, queda a uno igual"
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintinueve, papá. ¡Quince!",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "No puede ser. La única vez que dice la verdad…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quince a ocho. Abrí la cerveza, que la pagás vos",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  },
+  {
+   "tipo": "cierre"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   30
+  ],
+  [
+   8,
+   22
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "15 A 8",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido3 (semilla 400293484), mano 9: jugadas del cerebro sin tocar."
+}

@@ -1,0 +1,602 @@
+[
+ {
+  "i": 1000,
+  "quien": "narrador",
+  "texto": "Domingo a la tarde, patio de una casa en Ramos Mejía. Terminó el asado y quedaron dos en la mesa."
+ },
+ {
+  "i": 1001,
+  "quien": "narrador",
+  "texto": "De este lado, Claude. Juega tranquilo, cuenta todas las cartas, y cuando miente, miente poquito."
+ },
+ {
+  "i": 1002,
+  "quien": "narrador",
+  "texto": "Y enfrente, ChatGPT. Habla mucho, canta todo, y si le creés, te come vivo."
+ },
+ {
+  "i": 1003,
+  "quien": "narrador",
+  "texto": "Truco a quince, sin flor. Esta vez nadie arregló nada: cartas al azar y cada uno juega lo que quiere."
+ },
+ {
+  "i": 2001,
+  "quien": "gpt",
+  "texto": "Cortá. Reparto yo"
+ },
+ {
+  "i": 2002,
+  "quien": "claude",
+  "texto": "Envido"
+ },
+ {
+  "i": 2302,
+  "quien": "claude",
+  "texto": "Veintiséis de entrada. Para arrancar, alcanza"
+ },
+ {
+  "i": 2003,
+  "quien": "gpt",
+  "texto": "No quiero. Tomá, ahí tenés uno"
+ },
+ {
+  "i": 2303,
+  "quien": "gpt",
+  "texto": "Siete de envido. Ni en pedo"
+ },
+ {
+  "i": 2004,
+  "quien": "claude",
+  "texto": "Diez de copa"
+ },
+ {
+  "i": 2005,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2305,
+  "quien": "gpt",
+  "texto": "Un cinco, un siete de copa y un cuatro. No tengo nada. Justamente por eso"
+ },
+ {
+  "i": 2006,
+  "quien": "claude",
+  "texto": "No quiero"
+ },
+ {
+  "i": 2306,
+  "quien": "claude",
+  "texto": "Me queda un seis y un dos. No me da para bancarlo"
+ },
+ {
+  "i": 2007,
+  "quien": "gpt",
+  "texto": "Uno a uno. Andá acostumbrándote"
+ },
+ {
+  "i": 3001,
+  "quien": "claude",
+  "texto": "Uno a uno. Reparto"
+ },
+ {
+  "i": 3002,
+  "quien": "gpt",
+  "texto": "Envido"
+ },
+ {
+  "i": 3302,
+  "quien": "gpt",
+  "texto": "Tengo seis. Pero si lo canto seguro, se achica"
+ },
+ {
+  "i": 3003,
+  "quien": "claude",
+  "texto": "Quiero"
+ },
+ {
+  "i": 3303,
+  "quien": "claude",
+  "texto": "Veintiséis. Este canta envido hasta con la boleta de la luz"
+ },
+ {
+  "i": 3004,
+  "quien": "gpt",
+  "texto": "Seis…"
+ },
+ {
+  "i": 3005,
+  "quien": "claude",
+  "texto": "Veintiséis. ¿Con seis me cantás envido?"
+ },
+ {
+  "i": 3006,
+  "quien": "gpt",
+  "texto": "Doce de copa"
+ },
+ {
+  "i": 3007,
+  "quien": "claude",
+  "texto": "Truco"
+ },
+ {
+  "i": 3307,
+  "quien": "claude",
+  "texto": "Tengo un tres y un doce de espada. Le gano el doce y me sobra"
+ },
+ {
+  "i": 3008,
+  "quien": "gpt",
+  "texto": "No quiero, no quiero"
+ },
+ {
+  "i": 3308,
+  "quien": "gpt",
+  "texto": "Un seis y un once. Me tiene de hijo"
+ },
+ {
+  "i": 3009,
+  "quien": "claude",
+  "texto": "Cuatro a uno. Seguí mintiendo, que me hace bien"
+ },
+ {
+  "i": 4001,
+  "quien": "gpt",
+  "texto": "Cuatro a uno… dame que reparto"
+ },
+ {
+  "i": 4002,
+  "quien": "claude",
+  "texto": "Envido"
+ },
+ {
+  "i": 4302,
+  "quien": "claude",
+  "texto": "Cinco de envido. Pero tengo el ancho de espada. Le meto miedo"
+ },
+ {
+  "i": 4003,
+  "quien": "gpt",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 4303,
+  "quien": "gpt",
+  "texto": "Treinta y uno. ¿Me cantás envido a mí? Vení"
+ },
+ {
+  "i": 4004,
+  "quien": "claude",
+  "texto": "No, no quiero"
+ },
+ {
+  "i": 4304,
+  "quien": "claude",
+  "texto": "Si me lo devuelve así, tiene treinta y pico. Me bajo"
+ },
+ {
+  "i": 4005,
+  "quien": "claude",
+  "texto": "Cinco de basto"
+ },
+ {
+  "i": 4006,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 4306,
+  "quien": "gpt",
+  "texto": "Un tres, un siete de copa y un cuatro. Lo apuro igual"
+ },
+ {
+  "i": 4007,
+  "quien": "claude",
+  "texto": "No quiero"
+ },
+ {
+  "i": 4307,
+  "quien": "claude",
+  "texto": "Tengo el ancho… pero el otro es un cinco. Si tiene un tres y algo, me gana. Me voy"
+ },
+ {
+  "i": 4008,
+  "quien": "gpt",
+  "texto": "¡Cuatro a cuatro! Y vos con el ancho guardado, ¿no?"
+ },
+ {
+  "i": 5001,
+  "quien": "claude",
+  "texto": "Cuatro a cuatro. Reparto yo"
+ },
+ {
+  "i": 5002,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 5302,
+  "quien": "gpt",
+  "texto": "Dos treses. Esto lo canto de entrada"
+ },
+ {
+  "i": 5003,
+  "quien": "claude",
+  "texto": "Quiero"
+ },
+ {
+  "i": 5303,
+  "quien": "claude",
+  "texto": "Un ancho falso, un cinco y un once. Algo hay. Vamos a ver qué tiene"
+ },
+ {
+  "i": 5004,
+  "quien": "gpt",
+  "texto": "Tres de basto"
+ },
+ {
+  "i": 5005,
+  "quien": "claude",
+  "texto": "Cinco de oro. Llevátela"
+ },
+ {
+  "i": 5305,
+  "quien": "claude",
+  "texto": "Con el tres no puedo. Le regalo el cinco y guardo el ancho"
+ },
+ {
+  "i": 5006,
+  "quien": "gpt",
+  "texto": "Doce de copa"
+ },
+ {
+  "i": 5007,
+  "quien": "claude",
+  "texto": "Uno de oro. Una y una"
+ },
+ {
+  "i": 5008,
+  "quien": "claude",
+  "texto": "Once de basto…"
+ },
+ {
+  "i": 5009,
+  "quien": "gpt",
+  "texto": "Y el otro tres. Gracias, vuelva prontos"
+ },
+ {
+  "i": 5010,
+  "quien": "claude",
+  "texto": "Seis a cuatro. Dos treses tenía, la puta madre"
+ },
+ {
+  "i": 6001,
+  "quien": "gpt",
+  "texto": "Seis a cuatro. Reparto, campeón"
+ },
+ {
+  "i": 6002,
+  "quien": "claude",
+  "texto": "Envido"
+ },
+ {
+  "i": 6302,
+  "quien": "claude",
+  "texto": "Veintiséis otra vez. Lo canto"
+ },
+ {
+  "i": 6003,
+  "quien": "gpt",
+  "texto": "No quiero"
+ },
+ {
+  "i": 6303,
+  "quien": "gpt",
+  "texto": "Siete. No me hago el loco"
+ },
+ {
+  "i": 6004,
+  "quien": "claude",
+  "texto": "Cuatro de basto"
+ },
+ {
+  "i": 6005,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 6305,
+  "quien": "gpt",
+  "texto": "Tengo el ancho de basto. Ahora sí canto con algo"
+ },
+ {
+  "i": 6006,
+  "quien": "claude",
+  "texto": "No quiero"
+ },
+ {
+  "i": 6306,
+  "quien": "claude",
+  "texto": "Un dos y un cuatro. Ya me comí uno de estos. Me voy"
+ },
+ {
+  "i": 6007,
+  "quien": "gpt",
+  "texto": "Siete a cinco. Esta vez tenía, eh. Por si te quedaba la duda"
+ },
+ {
+  "i": 7001,
+  "quien": "claude",
+  "texto": "Siete a cinco. Reparto"
+ },
+ {
+  "i": 7002,
+  "quien": "gpt",
+  "texto": "Envido"
+ },
+ {
+  "i": 7302,
+  "quien": "gpt",
+  "texto": "Veintiocho de oro. Este envido es de verdad"
+ },
+ {
+  "i": 7003,
+  "quien": "claude",
+  "texto": "No quiero"
+ },
+ {
+  "i": 7303,
+  "quien": "claude",
+  "texto": "Seis de envido. No le creo, pero no tengo con qué"
+ },
+ {
+  "i": 7004,
+  "quien": "gpt",
+  "texto": "Cinco de oro"
+ },
+ {
+  "i": 7005,
+  "quien": "claude",
+  "texto": "Seis de copa"
+ },
+ {
+  "i": 7006,
+  "quien": "claude",
+  "texto": "Truco"
+ },
+ {
+  "i": 7306,
+  "quien": "claude",
+  "texto": "Primera mía, y me queda un tres y un ancho falso. Ahora sí"
+ },
+ {
+  "i": 7007,
+  "quien": "gpt",
+  "texto": "No quiero"
+ },
+ {
+  "i": 7307,
+  "quien": "gpt",
+  "texto": "Un diez y un tres. Si tiene un tres también, me pasa por arriba"
+ },
+ {
+  "i": 7008,
+  "quien": "claude",
+  "texto": "Seis a ocho. Te sigo de cerca"
+ },
+ {
+  "i": 8001,
+  "quien": "gpt",
+  "texto": "Ocho a seis. Reparto, y prestá atención"
+ },
+ {
+  "i": 8002,
+  "quien": "claude",
+  "texto": "Falta envido"
+ },
+ {
+  "i": 8302,
+  "quien": "claude",
+  "texto": "Treinta de envido. Si me la quiere, me pongo arriba. Va la falta"
+ },
+ {
+  "i": 8003,
+  "quien": "gpt",
+  "texto": "No… no quiero"
+ },
+ {
+  "i": 8303,
+  "quien": "gpt",
+  "texto": "Veintiocho. Contra una falta de entrada, no da"
+ },
+ {
+  "i": 8004,
+  "quien": "claude",
+  "texto": "Y truco"
+ },
+ {
+  "i": 8304,
+  "quien": "claude",
+  "texto": "Un tres, un ancho falso y un siete. Lo apuro"
+ },
+ {
+  "i": 8005,
+  "quien": "gpt",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 8305,
+  "quien": "gpt",
+  "texto": "El ancho de espada y el siete de espada. Me cantaste truco a mí, papá"
+ },
+ {
+  "i": 8006,
+  "quien": "claude",
+  "texto": "Quiero"
+ },
+ {
+  "i": 8306,
+  "quien": "claude",
+  "texto": "Si retruca, algo tiene. Pero yo tengo el tres. Vamos"
+ },
+ {
+  "i": 8007,
+  "quien": "claude",
+  "texto": "Uno de oro"
+ },
+ {
+  "i": 8008,
+  "quien": "gpt",
+  "texto": "Once de oro. Llevátela"
+ },
+ {
+  "i": 8308,
+  "quien": "gpt",
+  "texto": "Le regalo la primera. Me guardo las dos bravas"
+ },
+ {
+  "i": 8009,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 8309,
+  "quien": "claude",
+  "texto": "Primera mía y me queda el tres. Si no tiene las dos bravas, es mía"
+ },
+ {
+  "i": 8010,
+  "quien": "gpt",
+  "texto": "Quiero. Tirá"
+ },
+ {
+  "i": 8011,
+  "quien": "claude",
+  "texto": "Siete de basto"
+ },
+ {
+  "i": 8012,
+  "quien": "gpt",
+  "texto": "Siete de espada"
+ },
+ {
+  "i": 8013,
+  "quien": "gpt",
+  "texto": "Y el ancho de espada. Cuatro puntitos"
+ },
+ {
+  "i": 8014,
+  "quien": "claude",
+  "texto": "Tres de basto… para nada"
+ },
+ {
+  "i": 8015,
+  "quien": "claude",
+  "texto": "Doce a siete. Tenía las dos bravas, la concha de la lora"
+ },
+ {
+  "i": 9001,
+  "quien": "claude",
+  "texto": "Doce a siete. Reparto"
+ },
+ {
+  "i": 9002,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 9302,
+  "quien": "gpt",
+  "texto": "El siete de oro y un tres. Estoy a tres de ganar: lo apuro"
+ },
+ {
+  "i": 9003,
+  "quien": "claude",
+  "texto": "Pará, pará. El envido está primero. ¡Falta envido!"
+ },
+ {
+  "i": 9303,
+  "quien": "claude",
+  "texto": "Treinta y uno. Si me la quiere, la gano y quedo arriba"
+ },
+ {
+  "i": 9004,
+  "quien": "gpt",
+  "texto": "No quiero"
+ },
+ {
+  "i": 9304,
+  "quien": "gpt",
+  "texto": "Veintitrés. Contra una falta, ni loco"
+ },
+ {
+  "i": 9005,
+  "quien": "claude",
+  "texto": "Y al truco… no quiero"
+ },
+ {
+  "i": 9305,
+  "quien": "claude",
+  "texto": "Un cinco, un seis y un cuatro. No tengo nada para el truco"
+ },
+ {
+  "i": 9006,
+  "quien": "gpt",
+  "texto": "Trece a ocho. Me faltan dos, maestro"
+ },
+ {
+  "i": 10001,
+  "quien": "gpt",
+  "texto": "Trece a ocho. Reparto. Andá rezando"
+ },
+ {
+  "i": 10002,
+  "quien": "claude",
+  "texto": "Once de oro"
+ },
+ {
+  "i": 10302,
+  "quien": "claude",
+  "texto": "Siete de envido y un tres. Callado, como si nada"
+ },
+ {
+  "i": 10003,
+  "quien": "gpt",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 10303,
+  "quien": "gpt",
+  "texto": "Veintinueve. Me faltan dos y la falta vale dos. Se terminó"
+ },
+ {
+  "i": 10004,
+  "quien": "claude",
+  "texto": "Quiero"
+ },
+ {
+  "i": 10304,
+  "quien": "claude",
+  "texto": "Me apura después de que tiré… este miente siempre. Si no la quiero, queda a uno igual"
+ },
+ {
+  "i": 10005,
+  "quien": "claude",
+  "texto": "Siete…"
+ },
+ {
+  "i": 10006,
+  "quien": "gpt",
+  "texto": "Veintinueve, papá. ¡Quince!"
+ },
+ {
+  "i": 10007,
+  "quien": "claude",
+  "texto": "No puede ser. La única vez que dice la verdad…"
+ },
+ {
+  "i": 10008,
+  "quien": "gpt",
+  "texto": "Quince a ocho. Abrí la cerveza, que la pagás vos"
+ }
+]

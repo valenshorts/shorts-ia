@@ -1,0 +1,143 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "base": "partido3_m02",
+ "titulo": "Truco en el patio, mano 2",
+ "titulo_mano": "MANO 2",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 1,
+  "gpt": 1
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "6b",
+   "11o",
+   "12c"
+  ],
+  "claude": [
+   "12e",
+   "3c",
+   "6e"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Uno a uno. Reparto",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "tengo seis. Pero si lo canto seguro, se achica"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "veintiséis. Este canta envido hasta con la boleta de la luz"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Veintiséis. ¿Con seis me cantás envido?",
+   "pose": {
+    "sonrisa": 1
+   },
+   "puntos": {
+    "claude": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Doce de copa",
+   "accion": "tirar",
+   "carta": "12c",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Truco",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "tengo un tres y un doce de espada. Le gano el doce y me sobra"
+  },
+  {
+   "quien": "gpt",
+   "texto": "No quiero, no quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "claude": 1
+   },
+   "pensamiento_antes": "un seis y un once. Me tiene de hijo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Cuatro a uno. Seguí mintiendo, que me hace bien",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   8,
+   62
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "1 A 4",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido3 (semilla 400293484), mano 2: jugadas del cerebro sin tocar."
+}

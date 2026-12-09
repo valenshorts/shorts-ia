@@ -1,0 +1,77 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "base": "partido3_m00",
+ "titulo": "Truco en el patio: Claude vs ChatGPT",
+ "intro": true,
+ "puntos_inicio": {
+  "claude": 0,
+  "gpt": 0
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "10c",
+   "6c",
+   "2b"
+  ],
+  "gpt": [
+   "5e",
+   "7c",
+   "4o"
+  ]
+ },
+ "eventos": [
+  {
+   "quien": "narrador",
+   "texto": "Domingo a la tarde, patio de una casa en Ramos Mejía. Terminó el asado y quedaron dos en la mesa.",
+   "plano": "wide_pre"
+  },
+  {
+   "quien": "narrador",
+   "texto": "De este lado, Claude. Juega tranquilo, cuenta todas las cartas, y cuando miente, miente poquito.",
+   "plano": "cu_claude",
+   "rotulo": {
+    "q": "claude",
+    "l1": "CLAUDE",
+    "l2": "Cuenta todo. Miente poco."
+   }
+  },
+  {
+   "quien": "narrador",
+   "texto": "Y enfrente, ChatGPT. Habla mucho, canta todo, y si le creés, te come vivo.",
+   "plano": "cu_gpt",
+   "rotulo": {
+    "q": "gpt",
+    "l1": "CHATGPT",
+    "l2": "Canta todo. Miente mucho."
+   }
+  },
+  {
+   "quien": "narrador",
+   "texto": "Truco a quince, sin flor. Esta vez nadie arregló nada: cartas al azar y cada uno juega lo que quiere.",
+   "plano": "mesa"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ]
+ ]
+}
