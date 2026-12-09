@@ -1,0 +1,52 @@
+name: Retención por escena
+
+# Los lunes baja la curva de retención de cada video hecho a mano que salió completo en YouTube y la cruza con las
+# escenas (retencion.py → stats/escenas.json + stats/retencion.md). corto.py lo usa para elegir qué sacar.
+on:
+  schedule:
+    - cron: "40 11 * * 1"   # lunes 08:40 AR (después de las estadísticas semanales)
+  push:
+    branches: [main]
+    paths: [".github/workflows/retencion.yml", "retencion.py"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retencion
+  cancel-in-progress: false
+
+jobs:
+  retencion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/*/
+            /stats/
+            /demo/plugin/*/plugin.json
+            /demo/manual/*/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Curvas de retención
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python retencion.py
+      - name: Guardar
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add stats/escenas.json stats/retencion.md
+          git commit -qm "Retención por escena" || exit 0
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
+          exit 1

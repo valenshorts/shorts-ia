@@ -58,6 +58,25 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - **Guiño local** en 1 de cada 4 (el calamar de Platense hizo 383 mil).
 - **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
 
+## Mejoras del 09/12
+- **Recopilado largo** (`canal.py recopilado`): "Los 10 bichos más hijos de puta", #10→#1 con placas animadas, sin voz
+  nueva, a la cola de YouTube sin #shorts (`largo: true`). Uno por mes, con los que más anduvieron (TOP en recopilado.py).
+- **Serie:** playlist propia "El bicho más hijo de puta" (sola con `--serie`), y el texto de TikTok y el comentario
+  dicen que el próximo número lo eligen los subs (beneficio "Elegís el tema" de Forro de Oro).
+- **Portadas** (`canal.py portada <c>`): cuadro del gancho + "#N" enorme si es de la serie. Van en el paquete semanal.
+- **Paquete semanal de TikTok** (`canal.py tt semana [N]`): video original + portada + semana.txt con descripción y
+  horario (los "estrella" a las 19:00). Valentín programa todo de una sentada; después `tt marcar`.
+- **Corte de YouTube con datos reales:** `retencion.py` (workflow "Retención por escena", los lunes) cruza la curva de
+  retención de YouTube con las escenas → `stats/escenas.json` y `stats/retencion.md` (qué rasgo espanta: sin puteada,
+  escena larga, número, pregunta…). `corto.py` usa ese modelo cuando hay 40+ escenas; si no, cuenta puteadas.
+- **Prueba de ganchos** (`canal.py gancho <c> "arranque nuevo"`): copia con otra primera frase; al publicarla, su corto
+  reemplaza el de YouTube y TikTok/IG siguen con el original. Gasta la voz ENTERA (la voz se genera de una para que
+  suene natural): usar de a una, con OK de Valentín.
+- **Saldo de ElevenLabs** en `canal.py estado` (workflow "Saldo de ElevenLabs", todos los días → stats/eleven.json).
+- **Ranking de pedidos** en `canal.py estado`: qué bichos piden más en los comentarios.
+- **Canal aparte de truco:** todo en `truco3d/CANAL.md` (cola propia en truco3d/canal/, workflows "Conectar canal de
+  truco" y "Canal de truco (subida diaria)"). No toca Boludatos.
+
 ## Videos de truco 3D (Claude vs ChatGPT, serie)
 Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Blender + montaje
 (`python3 truco3d/hacer.py truco3d/guiones/<base>.json todo`). Ya salieron 175 y 176. Lo próximo: la final con el

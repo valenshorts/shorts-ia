@@ -8,6 +8,11 @@ Video nuevo:
                                     storyboard y film.js con id libre, día libre, caption_replace y playlist; solo
                                     queda escribir (ESCRIBIR). --serie: "El bicho más hijo de puta #N" (numera solo,
                                     y va a las 19:00 de TikTok). --estrella: el fuerte del día (19:00 de TikTok)
+  canal.py portada  carpetas…       portada para TikTok (cuadro del gancho + "#N" grande si es de la serie)
+  canal.py recopilado [carpetas…]   video largo "Los 10 bichos más hijos de puta" con los ya hechos (#10→#1),
+                                    sin voz nueva; lo deja en la cola de YouTube (sin #shorts)
+  canal.py gancho   c "arranque nuevo"   prueba de ganchos: copia el video con otra primera frase (base nueva:
+                                    gasta la voz entera en ElevenLabs) y esa versión va al corto de YouTube
   canal.py corto    carpetas…       versión YouTube de 25-32 s (sin saludo ni las escenas más flojas), CERO
                                     ElevenLabs: recorta el video armado. publicar ya la hace sola (manual/yt/<id>.mp4)
   canal.py dibujos palabra…         busca dibujos ya hechos en los film.js (perro, mar, cerebro…) y los imprime
@@ -39,6 +44,8 @@ TikTok (registro en tiktok_programados.json del repo):
   canal.py tt archivo c [DD/MM HH:MM] [c2 …]   corta el video ORIGINAL en partes de 3,5 MB (calidad intacta),
                                     imprime js a (inputs), las partes para file_upload, js c (pega y programa) y el
                                     tt marcar. Acepta cualquier horario (ej. hoy). Ya no se comprime a 720p.
+  canal.py tt semana [N]            paquete semanal para subir a mano: los N próximos (los "estrella" a las 19:00),
+                                    cada uno con video original + portada + descripción y horario en semana.txt
   canal.py tt manual c [c2 …]       copia el video original a outputs + descripción, para que Valentín suba a mano
   canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
   canal.py tt borrar DD/MM HH:MM    saca un programado del registro
@@ -68,6 +75,7 @@ VACIAS = set('de la el los las un una y o que en es se por con para del al su su
              'sabias sabés sabes así asi te tu tus vos mi me ya pedido pidio pidió'.split())
 TITULAR_INSULTO = (r"p.ta|p.to\b|f.rr|b.lud|pel.tud|c.ncha|s.rete|m.erda|\bgil|termo|salame|hdp|garca|chanta|"
                    r"mamerto|pelandr|zapallo|papafrita|\borto|pajer|carajo|choto|cag[oó]n|mog.lic|turr|otario|tarad|nabo")
+SERIE_PLAYLIST = 'El bicho más hijo de puta'
 FALTA = 'ESCRIBIR'          # marca que deja `nuevo`; validar no deja subir mientras quede alguna
 
 
@@ -218,6 +226,14 @@ def dia_libre():
     for x in ideas:
         if str(x['id']) not in done and x.get('desde'):
             usados[x['desde']] = usados.get(x['desde'], 0) + 1
+    for v in done.values():   # 09/12: lo ya subido y programado también ocupa el día (antes daba "libre" un día lleno)
+        pa = v.get('publish_at')
+        if pa:
+            try:
+                dia = (dt.datetime.fromisoformat(pa.replace('Z', '+00:00')).astimezone(AR)).date().isoformat()
+                usados[dia] = usados.get(dia, 0) + 1
+            except ValueError:
+                pass
     d = ahora().date() + dt.timedelta(days=1)
     while usados.get(d.isoformat(), 0) >= YT_POR_DIA:
         d += dt.timedelta(days=1)
@@ -293,7 +309,10 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
     if nserie:
         sb['serie'] = nserie
         sb['estrella'] = True
-        sb['idea']['tiktok'] = f'El bicho más hijo de puta #{nserie}: {FALTA} ¿Qué bicho querés que putee? 👇'
+        sb['idea']['tiktok'] = (f'El bicho más hijo de puta #{nserie}: {FALTA} ¿Qué bicho querés que putee? 👇 '
+                                f'El #{nserie + 1} lo eligen los subs 👑')
+        sb['idea']['playlist'] = SERIE_PLAYLIST
+        sb['idea']['question'] = f'¿Qué bicho querés que putee en el #{nserie + 1}? 👇'
     elif estrella:
         sb['estrella'] = True
     os.makedirs(f'{REPO}/demo/manual/{base}', exist_ok=True)
@@ -1028,6 +1047,149 @@ def corto(carpetas):
         push(rutas, 'Corto para YouTube: ' + ', '.join(carpetas))
 
 
+BICHOS = ('ornitorrinco cucaracha panda calamar pulpo perezoso jirafa ajolote carpincho capibara caracol hipopotamo '
+          'mosquito mosca cocodrilo yacare tiburon ballena orca delfin foca pinguino oso koala canguro wombat murcielago '
+          'rata raton topo erizo zorrino mapache hiena leon tigre guepardo elefante rinoceronte gorila mono chimpance '
+          'loro cotorra buho aguila condor buitre gallina pollo pato ganso flamenco avestruz pavo colibri pajaro '
+          'serpiente vibora cobra boa iguana lagarto camaleon gecko tortuga sapo rana salamandra medusa estrella '
+          'cangrejo langosta camaron gamba almeja ostra caracol babosa gusano lombriz sanguijuela araña escorpion '
+          'alacran hormiga abeja avispa mariposa polilla escarabajo grillo cucaracha pulga piojo garrapata acaro '
+          'termita libelula mantis cigarra luciernaga caballo burro vaca toro cerdo chancho oveja cabra perro gato '
+          'conejo hamster cuis carpa piraña anguila pez tardigrado nutria castor ardilla tejon armadillo mulita '
+          'tatu oso hormiguero llama alpaca guanaco vicuña puma yaguarete jaguar zorro lobo coyote ciervo alce '
+          'reno jabali camello dromedario morsa manati narval cachalote kraken axolotl equidna hipocampo caballito').split()
+
+
+def ranking_pedidos():
+    """09/12: cuenta qué bichos se piden más en los comentarios (pedidos.json, los que no están hechos)."""
+    cuenta = {}
+    for p in leer('pedidos.json', {}).get('pedidos', []):
+        if p.get('hecho'):
+            continue
+        t = norm(p.get('texto', ''))
+        for b in set(BICHOS):
+            if re.search(r'\b' + b + r'(s|es)?\b', t):
+                cuenta[b] = cuenta.get(b, 0) + 1
+    return sorted(cuenta.items(), key=lambda x: -x[1])
+
+
+def portada(carpetas, destino=None):
+    """Portada para TikTok: un cuadro del gancho (titular con la puteada) y, si es de la serie, un "#N" enorme."""
+    from PIL import Image, ImageDraw, ImageFont
+    destino = destino or OUT
+    os.makedirs(destino, exist_ok=True)
+    hechas = []
+    for c in carpetas:
+        mp4 = f'{REPO}/demo/plugin/{c}/video.mp4'
+        if not os.path.exists(mp4):
+            print(f'{c}: no está armado'); continue
+        sb = storyboard(c) or {}
+        png = f'{destino}/portada_{c}.png'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2.6', '-i', mp4, '-frames:v', '1', png], check=True)
+        if sb.get('serie'):
+            im = Image.open(png).convert('RGB'); d = ImageDraw.Draw(im)
+            f = ImageFont.truetype(f'{REPO}/demo/plugin/hipopotamo/assets/Montserrat.ttf', 300)
+            try:
+                f.set_variation_by_axes([900])
+            except Exception:
+                pass
+            d.text((540, 1180), f'#{sb["serie"]}', font=f, fill=(255, 210, 46), anchor='mm', stroke_width=18,
+                   stroke_fill=(10, 16, 48))
+            im.save(png)
+        hechas.append(png)
+        print(f'{c}: portada {png}')
+    return hechas
+
+
+def tt_pares(listos):
+    """Reparte videos en los huecos de TikTok: los "estrella" primero a las 19:00 (como tt plan)."""
+    reg = tt_reg()
+    ocupados = {p['cuando'] for p in reg['programados']}
+    libres = [t for t in tt_slots() if t.strftime('%d/%m %H:%M') not in ocupados]
+    estrellas = [c for c in listos if (storyboard(c) or {}).get('estrella')]
+    resto = [c for c in listos if c not in estrellas]
+    l19 = [t for t in libres if t.strftime('%H:%M') == '19:00']
+    lot = [t for t in libres if t.strftime('%H:%M') != '19:00']
+    pares = list(zip(estrellas, l19)) + list(zip(resto, lot + l19[len(estrellas):]))
+    usados = {x[1] for x in pares}
+    pares += list(zip(estrellas[len(l19):], [t for t in lot if t not in usados]))
+    return sorted(pares, key=lambda x: x[1])
+
+
+def tt_semana(args):
+    """Paquete para que Valentín programe la semana de TikTok de una sentada: video original + portada + texto."""
+    pull()
+    n = int(args[0]) if args else 8
+    reg = tt_reg()
+    hechos = {p['carpeta'] for p in reg['programados']}
+    tope = max([num((plugin(p['carpeta']) or {}).get('id', -1)) for p in reg['programados']] + [0])
+    listos = []
+    for c in sorted(carpetas_plugin(), key=lambda c: num((plugin(c) or {}).get('id'))):
+        pj = plugin(c) or {}
+        qa = f'{REPO}/demo/plugin/{c}/qa.txt'
+        if (c in hechos or num(pj.get('id')) <= tope or str(pj.get('id')) in map(str, reg['no_publicar'])
+                or not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4') or (os.path.exists(qa) and open(qa).read().strip())):
+            continue
+        listos.append(c)
+    pares = tt_pares(listos[:n])
+    dst = '/mnt/user-data/outputs/semana_tiktok'
+    shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+    L, marcar = ['SEMANA DE TIKTOK (programar en este orden; cada video con su portada)', ''], []
+    for i, (c, t) in enumerate(pares, 1):
+        nombre = f'{i:02d}_{t:%d-%m_%H%M}_{c}'
+        shutil.copy(f'{REPO}/demo/plugin/{c}/video.mp4', f'{dst}/{nombre}.mp4')
+        for png in portada([c], dst):
+            os.replace(png, f'{dst}/{nombre}_portada.png')
+        L += [f'{i:02d}. {t:%d/%m %H:%M}  →  {nombre}.mp4', f'    {tt_desc(c) or "(sin descripción)"}', '']
+        marcar.append(f'{c} {t:%d/%m %H:%M}')
+    L += ['Cuando estén programados, decile a Claude: canal.py tt marcar ' + ' '.join(marcar)]
+    open(f'{dst}/semana.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L)); print(f'\npaquete: {dst}')
+
+
+def recopilado(carpetas):
+    """Video largo "Los 10 bichos más hijos de puta" (recopilado.py) a la cola de YouTube, sin #shorts."""
+    pull()
+    cid = str(proximo_id())
+    out = f'{REPO}/manual/{cid}.mp4'
+    r = subprocess.run([sys.executable, os.path.join(REPO, 'recopilado.py'), out] + carpetas, cwd=REPO)
+    if r.returncode or not os.path.exists(out):
+        sys.exit('recopilado: falló')
+    ideas = leer('ideas.json', [])
+    ideas.append({'id': cid, 'title': 'Los 10 bichos más hijos de puta del planeta (recopilado)',
+                  'yt_title': 'Los 10 bichos más hijos de p*ta del planeta 🤬🪳',
+                  'narration': 'Cuenta regresiva de los 10 bichos más hijos de puta de Boludatos: la cucaracha que vive '
+                               'sin cabeza, el panda carnívoro que come pasto, el calamar, el perezoso y más.',
+                  'scenes': [{'image': 'recopilado'}], 'tags': ['curiosidades', 'animales', 'bichos', 'recopilado'],
+                  'playlist': SERIE_PLAYLIST, 'highlight': [], 'question': '¿Cuál bicho faltó? Comentalo 👇',
+                  'largo': True, 'desde': dia_libre()})
+    escribir('ideas.json', ideas)
+    push([f'manual/{cid}.mp4', 'ideas.json'], f'Recopilado largo {cid}')
+    print(f'recopilado: {cid} en la cola de YouTube desde {ideas[-1]["desde"]}')
+
+
+def gancho(c, texto):
+    """Prueba de ganchos: <c>_g con la primera frase cambiada. Al publicarla, su corto reemplaza al de YouTube de <c>."""
+    pull()
+    pj = plugin(c)
+    if not pj:
+        sys.exit(f'gancho: no existe {c}')
+    sb = storyboard(c)
+    nc, nb = f'{c}_g', f'{pj["base"]}_g'
+    if os.path.exists(f'{REPO}/demo/plugin/{nc}'):
+        sys.exit(f'gancho: ya existe {nc}')
+    shutil.copytree(f'{REPO}/demo/plugin/{c}', f'{REPO}/demo/plugin/{nc}',
+                    ignore=shutil.ignore_patterns('video.mp4', 'video_yt.mp4', 'qa.txt'))
+    sb['scenes'][0]['text'] = texto
+    sb['gancho_de'] = pj['id']
+    sb.pop('idea', None)
+    os.makedirs(f'{REPO}/demo/manual/{nb}', exist_ok=True)
+    escribir(f'demo/manual/{nb}/storyboard.json', sb)
+    escribir(f'demo/plugin/{nc}/plugin.json', {'base': nb, 'id': f'{pj["id"]}g', 'yt_de': pj['id']})
+    print(f'gancho: {nc} (arranque: «{texto}»). Ojo: el film.js usa cue(0, …) de la frase vieja: revisar la escena 0.')
+    print(f'  después: canal.py todo {nc} y canal.py publicar {nc} (va solo al corto de YouTube del {pj["id"]})')
+
+
 def notas():
     p = f'{REPO}/{NOTAS}'
     if not os.path.exists(p):
@@ -1123,6 +1285,14 @@ def estado(imprimir=True):
     if ttr:  # resubida mensual de los mejores (mejores.py): falta programarlos en TikTok
         L.append(f'Resubir en TikTok (los mejores del mes, mejores.py): {len(ttr)} → ' +
                  ', '.join(x['carpeta'] for x in ttr) + '  (tt archivo …; al terminar, vaciar tt_resubir.json)')
+    el = leer('stats/eleven.json', {})
+    if el.get('limite'):
+        resto = el['limite'] - el.get('usados', 0)
+        L.append(f'ElevenLabs: quedan {resto:,} de {el["limite"]:,} caracteres (~{resto // 650} videos) hasta el '
+                 f'{el.get("renueva", "?")}  (leído {el.get("leido", "?")})' + ('  ⚠️ queda poco' if resto < 3000 else ''))
+    rk = ranking_pedidos()
+    if rk:
+        L.append('Más pedidos por los seguidores: ' + ', '.join(f'{b} ({n})' for b, n in rk[:5]) + '  (ranking_pedidos)')
     ped = [p for p in leer('pedidos.json', {}).get('pedidos', []) if not p.get('hecho')]
     L.append(f'Pedidos de seguidores sin hacer: {len(ped)}' +
              (' → ' + '; '.join(f'{p["autor"]}: {p["texto"][:50]}' for p in ped[:5]) if ped else ''))
@@ -1191,6 +1361,10 @@ if __name__ == '__main__':
         args = [a for a in args if a not in ('--serie', '--estrella')]
         nuevo(' '.join(args), ped, car, ser, est)
     elif cmd == 'corto' and args: corto(args)
+    elif cmd == 'portada' and args: portada(args, '/mnt/user-data/outputs')
+    elif cmd == 'recopilado': recopilado(args)
+    elif cmd == 'gancho' and len(args) >= 2: gancho(args[0], ' '.join(args[1:]))
+    elif cmd == 'tt' and args[:1] == ['semana']: tt_semana(args[1:])
     elif cmd == 'dibujos': dibujos(args)
     elif cmd == 'repetido': repetido(args)
     elif cmd == 'id': print(proximo_id())

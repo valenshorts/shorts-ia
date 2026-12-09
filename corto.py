@@ -6,6 +6,7 @@ TikTok e Instagram siguen con el video completo. Este script NO genera voz nueva
 ya armado por escenas usando demo/manual/<base>/timeline.json.
 
 Qué saca, en orden, hasta quedar en el máximo (32 s por defecto):
+  (desde el 09/12, si stats/escenas.json tiene datos de retención real, el paso 2 usa ese modelo: ver retencion.py)
   1. El cierre si es un saludo/pedido ("me lo pidió", "pedido de", el nombre del seguidor): en YouTube nadie lo conoce.
   2. Las escenas del medio con menos puteadas (a igualdad, la más larga). El gancho (escena 0) no se toca nunca.
 El storyboard puede forzarlo: "yt_saltear": ["clave", …] (escenas a sacar sí o sí) y "yt_max": 30.
@@ -39,6 +40,26 @@ def puteadas(txt):
     return sum(t.count(p) for p in PUTEADAS)
 
 
+def modelo():
+    """09/12: lo que aprendió retencion.py de las curvas reales de YouTube: cuánto suma o resta cada rasgo a la fuga.
+    Devuelve (media, {rasgo: delta}) o None si todavía hay pocos datos (menos de 40 escenas)."""
+    p = os.path.join(REPO, 'stats', 'escenas.json')
+    try:
+        filas = leer(p)
+    except Exception:
+        return None
+    if len(filas) < 40:
+        return None
+    media = sum(f['fuga'] for f in filas) / len(filas)
+    deltas = {}
+    for r in filas[0]['rasgos']:
+        con = [f['fuga'] for f in filas if f['rasgos'].get(r)]
+        sin = [f['fuga'] for f in filas if not f['rasgos'].get(r)]
+        if len(con) >= 5 and sin:
+            deltas[r] = sum(con) / len(con) - sum(sin) / len(sin)
+    return media, deltas
+
+
 def elegir(escenas, textos, maximo, forzar=()):
     """Devuelve los índices de las escenas que quedan."""
     quedan = [i for i in range(len(escenas)) if escenas[i]["key"] not in forzar or i == 0]
@@ -50,7 +71,14 @@ def elegir(escenas, textos, maximo, forzar=()):
         medio = [i for i in quedan[1:-1]]
         if not medio:
             break
-        peor = min(medio, key=lambda i: (puteadas(textos[i]), -(escenas[i]["b"] - escenas[i]["a"])))
+        m = modelo()
+        if m:  # con datos reales: sale la que el modelo dice que más gente espanta
+            import retencion
+            pred = lambda i: m[0] + sum(d for r, d in m[1].items()
+                                        if retencion.rasgos(textos[i], escenas[i]["b"] - escenas[i]["a"], i, len(escenas))[r])
+            peor = max(medio, key=lambda i: (pred(i), -puteadas(textos[i])))
+        else:   # sin datos todavía: la de menos puteadas (a igualdad, la más larga)
+            peor = min(medio, key=lambda i: (puteadas(textos[i]), -(escenas[i]["b"] - escenas[i]["a"])))
         quedan.remove(peor)
     return quedan
 

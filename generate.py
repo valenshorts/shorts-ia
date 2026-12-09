@@ -479,6 +479,8 @@ def assemble(visuals, voice, subs, total, out, sfx=None, mascot=None):
 def youtube_title(idea):
     t = idea.get("yt_title") or idea["title"]
     t = re.sub(r"\s*\((pedido|para) [^)]*\)", "", t).strip()  # 08/12: el nombre del seguidor no le dice nada a YouTube
+    if idea.get("largo"):  # 09/12: recopilados largos (recopilado.py) no llevan #shorts
+        return t[:100]
     return f"{t} #shorts"[:100]
 
 
