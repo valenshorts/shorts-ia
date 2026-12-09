@@ -410,14 +410,20 @@ class ManoCerebro(Mano):
             q_acc = sum(1 for m in muestras if CB.envido(m) >= thr) / len(muestras)
             pw = CB.p_envido(self.rng, self.cartas[quien], self.vistas(quien), mano, lambda m, t=thr: CB.envido(m) >= t)
             opciones[canto] = q_acc * (pw * self.V(quien, val) + (1 - pw) * self.V(quien, 0, val)) + (1 - q_acc) * self.V(quien, 1)
+        e_mio = CB.envido(self.cartas[quien])
+        # como juega una persona: la falta solo con mucho tanto (o si vale poco), el real con algo; los faroles, con envido
+        if not (e_mio >= 28 or self.valor_envido(["falta envido"]) <= 3):
+            opciones.pop("falta envido")
+        if not (e_mio >= 26):
+            opciones.pop("real envido")
         mejor = max(opciones, key=opciones.get)
-        if opciones["falta envido"] >= opciones[mejor] - 0.01:
+        if "falta envido" in opciones and opciones["falta envido"] >= opciones[mejor] - 0.01:
             mejor = "falta envido"            # a (casi) igual valor, la falta: es lo que canta cualquiera
         canto = None
-        if opciones[mejor] > no_canto + 0.002:
+        if opciones[mejor] > no_canto + 0.002 and (e_mio >= 24 or mejor == "envido" and opciones[mejor] > no_canto + 0.02):
             canto = mejor
         elif self.miente(quien, max(0.0, no_canto - opciones["envido"])):
-            canto = "envido" if self.rng.random() < 0.7 else "real envido"
+            canto = "envido"
         if not canto:
             return
         self.env_cantado = True

@@ -101,7 +101,7 @@ def p_envido(rng, mias, vistas, soy_mano, filtro=None):
 
 def filtro_canto(canto, mentiroso):
     """Qué envido es creíble que tenga el que cantó (con un poco de margen para la mentira)."""
-    piso = {"ENVIDO": 24, "ENVIDO ENVIDO": 27, "REAL ENVIDO": 27, "FALTA ENVIDO": 29}.get(canto, 0)
+    piso = {"ENVIDO": 24, "ENVIDO ENVIDO": 27, "REAL ENVIDO": 26, "FALTA ENVIDO": 28}.get(canto, 0)
     rnd = random.Random(hash((canto, mentiroso)) & 0xffff)
     return lambda m: envido(m) >= piso or rnd.random() < mentiroso
 
