@@ -36,6 +36,29 @@
     const cx = clamp(sx, SAFE + half, W - SAFE - half);
     return { x: (cx - m.c * y - m.e) / m.a, shrink };
   };
+  // ---------- acomodador automático (09/12, Valentín: "que nunca pase que se pisen los textos")
+  // Cada texto/pill que se dibuja en el cuadro anota su caja (en pantalla). Si uno nuevo va a pisar a otro ya dibujado,
+  // se corre solo arriba o abajo al primer lugar libre dentro de la zona útil (entre el titular y los subtítulos) y se
+  // queda ahí (memoria por escena + texto, para que no salte de un cuadro a otro). Los adornos chicos (1 letra o
+  // letra < 40 px: zetas, signos $) no se acomodan. Para excluir uno a propósito: o.libre = false.
+  const GAP = 16, ZT = 520, ZB = 1370;
+  C._boxes = []; C._mem = {}; C._scene = 0;
+  C.lugar = (ctx, key, x, cy, w, h) => {
+    const m = C._base ? C._base.inverse().multiply(ctx.getTransform()) : ctx.getTransform();
+    const kx = Math.hypot(m.a, m.b) || 1, ky = Math.hypot(m.c, m.d) || 1;
+    const sx = m.a * x + m.c * cy + m.e, sy = m.b * x + m.d * cy + m.f, sw = w * kx, sh = h * ky;
+    const choca = (yy) => C._boxes.some((b) => Math.abs(b.x - sx) < (b.w + sw) / 2 + GAP && Math.abs(b.y - yy) < (b.h + sh) / 2 + GAP);
+    const enZona = (yy) => (sy - sh / 2 < ZT || sy + sh / 2 > ZB) || (yy - sh / 2 >= ZT && yy + sh / 2 <= ZB);
+    const k = C._scene + '|' + key;
+    let d = C._mem[k] || 0;
+    if (choca(sy + d)) {
+      let ok = null; const paso = (sh + GAP) / 2;
+      for (let n = 1; n <= 16 && ok === null; n++) for (const sg of [1, -1]) { const dd = sg * n * paso; if (!choca(sy + dd) && enZona(sy + dd)) { ok = dd; break; } }
+      if (ok !== null) { d = ok; C._mem[k] = d; }
+    }
+    C._boxes.push({ x: sx, y: sy + d, w: sw, h: sh });
+    return d / (m.d || 1);
+  };
   C.text = (ctx, str, x, y, o = {}) => {
     ctx.save(); let size = o.size || 60; font(ctx, size, o.w || 900); ctx.fillStyle = o.color || '#fff';
     const align = o.align || 'center'; ctx.textAlign = align;
@@ -48,6 +71,10 @@
     let f = fitX(ctx, x + off, y, w);
     if (f.shrink < 1) { size *= f.shrink; font(ctx, size, o.w || 900); w = ctx.measureText(str).width + pad; }
     x = f.x - (align === 'center' ? 0 : align === 'left' ? w / 2 : -w / 2);
+    if (o.libre !== false && String(str).length > 1 && size >= 40) {
+      const base = o.base || 'alphabetic', cy = base === 'middle' ? y : base === 'top' ? y + size * 0.5 : y - size * 0.32;
+      y += C.lugar(ctx, 't|' + str, x + (align === 'center' ? 0 : align === 'left' ? w / 2 : -w / 2), cy, w, size * 1.05);
+    }
     if (o.shadow !== false) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4; }
     if (o.stroke) { ctx.lineWidth = o.strokeW || 10; ctx.strokeStyle = o.stroke; ctx.lineJoin = 'round'; ctx.strokeText(str, x, y); }
     ctx.fillText(str, x, y); ctx.restore();
@@ -59,6 +86,7 @@
     const s = text.toUpperCase(); let w = ctx.measureText(s).width + 44; const h = 54;
     const f = fitX(ctx, x, y, w); if (f.shrink < 1) { font(ctx, 32 * f.shrink, 800); w = ctx.measureText(s).width + 44 * f.shrink; }
     x = f.x;
+    y += C.lugar(ctx, 'p|' + s, x, y, w, h);
     ctx.translate(x, y); ctx.scale(0.8 + 0.2 * ease.outBack(p, 2), 0.8 + 0.2 * ease.outBack(p, 2));
     ctx.fillStyle = 'rgba(8,13,43,0.85)'; ctx.strokeStyle = border || TEAL; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 27); ctx.fill(); ctx.stroke();
@@ -140,6 +168,7 @@
       draw(ctx, t) {
         C._base = ctx.getTransform();
         let i = 0; for (let k = 0; k < sc.length; k++) if (t >= sc[k].a) i = k;
+        C._boxes = []; C._scene = i;
         const s = sc[i], d = clamp((t - s.a) / (s.b - s.a)), z = 1 + (opts.zoom ?? 0.06) * ease.inOutQuad(d);
         ctx.save();
         ctx.translate(CX + Math.sin(t * 1.1) * 9, H * 0.5 + Math.cos(t * 0.8) * 7); ctx.scale(z, z); ctx.translate(-CX, -H * 0.5);
@@ -174,10 +203,11 @@
     const { size, w } = cajaTexto(ctx, txt, o.size || 48, 44, W - 2 * SAFE);
     const bw = Math.max(o.min || 0, w), h = size * 1.9 + 20, col = o.col || '#fff', cola = o.cola || -1;
     x = clamp(x, SAFE + bw / 2, W - SAFE - bw / 2);
+    y += C.lugar(ctx, 'g|' + txt, x, y, bw * k, (h + 46) * k);
     ctx.save(); ctx.translate(x, y + Math.sin(t * 3) * 6); ctx.scale(k, k);
     G.rrect(ctx, -bw / 2, -h / 2, bw, h, Math.min(40, h / 2), { fill: col, lw: 6, seed: 470 });
     G.poly(ctx, [[cola * 30, h / 2 - 4], [cola * 60, h / 2 + 46], [cola * -10, h / 2 - 4]], { fill: col, lw: 6, seed: 471 });
-    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#0b1030', shadow: false }); ctx.restore();
+    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#0b1030', shadow: false, libre: false }); ctx.restore();
   };
   // cartel inclinado que aparece de golpe. o: { col, size, min }
   C.cartel = (ctx, t, t0, txt, x, y, o = {}) => {
@@ -185,9 +215,10 @@
     const { size, w } = cajaTexto(ctx, txt, o.size || 56, 40, W - 2 * SAFE - 40);
     const bw = Math.max(o.min || 0, w), h = size * 1.7 + 30;
     x = clamp(x, SAFE + bw / 2 + 20, W - SAFE - bw / 2 - 20);
+    y += C.lugar(ctx, 'c|' + txt, x, y, bw * k, h * k);
     ctx.save(); ctx.translate(x, y); ctx.rotate(-0.06 + Math.sin(t * 4) * 0.03); ctx.scale(k, k);
     G.rrect(ctx, -bw / 2, -h / 2, bw, h, 20, { fill: o.col || '#D8303A', lw: 7, seed: 890 });
-    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#fff', shadow: false }); ctx.restore();
+    C.text(ctx, txt, 0, size * 0.36, { size, color: o.color || '#fff', shadow: false, libre: false }); ctx.restore();
   };
   globalThis.C = C;
 })();

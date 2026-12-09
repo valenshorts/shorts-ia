@@ -87,7 +87,11 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
   Palabras sueltas: apiladas (una debajo de otra) o una por vez, nunca varias en la misma fila. Un texto grande
   reemplaza al cartelito que estaba en ese lugar (no se suman). Ningún texto encima de la cara del bicho.
   Contadores con unidad en plural ("6 VECES"): texto fijo con pop, no `C.count` (muestra "1 VECES").
-  `revisar` deja `denso_<c>.png` (1,5 cuadros por segundo): MIRARLO SIEMPRE antes de publicar.
+  **El motor ya lo impide solo** (09/12, `C.lugar` en demo/plugin/_base/canal.js): cada C.text / C.pill / C.globo /
+  C.cartel anota su caja y, si va a pisar a otro texto del mismo cuadro o se sale de la pantalla, se corre solo al
+  primer lugar libre entre el titular y los subtítulos (y se queda ahí, sin saltar). Los adornos de 1 letra o < 40 px
+  no se acomodan; para excluir uno a propósito: `{ libre: false }`. Lo que el motor NO sabe es dónde está la cara del
+  bicho: eso sigue siendo cosa del film.js. `revisar` igual deja `denso_<c>.png` (1,5 cuadros por segundo).
 
 ## Prohibido
 - Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
