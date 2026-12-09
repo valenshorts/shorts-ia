@@ -1,0 +1,53 @@
+name: Truco real entre IAs (Claude vs ChatGPT)
+# Partido de verdad: el árbitro (truco3d/ia/arbitro.py) le pasa a cada IA solo lo que ve y ellas deciden por API.
+# Se dispara solo al pushear truco3d/ia/correr.json en una rama claude/** (o a mano). Deja el resultado en
+# truco3d/partidos/<nombre>.json y .txt y lo commitea en la misma rama.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["truco3d/ia/correr.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truco-real-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  partido:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chequear claves
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          falta=""
+          [ -z "$ANTHROPIC_API_KEY" ] && falta="$falta ANTHROPIC_API_KEY"
+          [ -z "$OPENAI_API_KEY" ] && falta="$falta OPENAI_API_KEY"
+          if [ -n "$falta" ]; then echo "::error::Faltan los secretos:$falta"; exit 1; fi
+      - name: Jugar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          pip install -q anthropic openai
+          NOMBRE=$(python3 -c "import json;print(json.load(open('truco3d/ia/correr.json')).get('nombre','real1'))")
+          SEM=$(python3 -c "import json;s=json.load(open('truco3d/ia/correr.json')).get('semilla');print(s if s is not None else '')")
+          A=$(python3 -c "import json;print(json.load(open('truco3d/ia/correr.json')).get('a',15))")
+          python3 truco3d/ia/arbitro.py --nombre "$NOMBRE" --a "$A" ${SEM:+--semilla $SEM} 2>&1 | tee "truco3d/partidos/${NOMBRE}.log"
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add truco3d/partidos/ || true
+          git commit -m "Truco real: resultado del partido" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
