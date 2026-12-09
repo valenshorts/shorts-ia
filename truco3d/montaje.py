@@ -92,9 +92,10 @@ for i, e in enumerate(EV):
     q = e["quien"]
     pr = prob_en(i)
     if e.get("pensamiento_antes"):
-        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento_antes"], "t0": t, "t1": t + 1.7,
-                     "est": est, "pose": dict(e.get("pose", {}), mirada=1), "puntos": dict(puntos), "prob": pr})
-        t += 1.7
+        dp = tiempos[str(300 + i)]["dur"] + 0.55 if str(300 + i) in tiempos else 1.7     # con voz si la hay (estilo patio)
+        plan.append({"tipo": "pensamiento", "quien": q, "texto": e["pensamiento_antes"], "t0": t, "t1": t + dp, "i": 300 + i,
+                     "voz0": t + 0.25, "est": est, "pose": dict(e.get("pose", {}), mirada=1), "puntos": dict(puntos), "prob": pr})
+        t += dp
     d = dur_voz(i, e["texto"])
     p = {"tipo": "linea", "i": i, "quien": q, "texto": e["texto"], "t0": t, "voz0": t + 0.05, "est": est,
          "pose": e.get("pose", {}), "canto": e.get("canto"), "puntos": dict(puntos), "env": envolvente(i), "prob": pr,
@@ -727,7 +728,14 @@ for p in plan:
             mezclar(pista, whoosh(0.18) * 0.35, p["t0"] + k * 0.2)
             mezclar(pista, golpe_carta() * 0.3, p["t0"] + k * 0.2 + 0.15)
     if p["tipo"] == "pensamiento":
-        mezclar(pista, tecleo(1.8) * 0.22, p["t0"] + 0.25)
+        ruta = f"{VOCES}/{p.get('i', -1):02d}.wav" if VOCES else ""
+        if ruta and os.path.exists(ruta):
+            with wave.open(ruta) as w:
+                v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+            v = pb(v, 3) * 0.75 + v * 0.25
+            mezclar(voz, v * 0.9, p["voz0"], 10 ** (2.5 / 20))
+        else:
+            mezclar(pista, tecleo(1.8) * 0.22, p["t0"] + 0.25)
     if p["tipo"] == "sena":
         mezclar(pista, ding(1760) * 0.4, p["t0"] + 0.1)
     if p["tipo"] == "cierre":

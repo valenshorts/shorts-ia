@@ -83,6 +83,22 @@ manos caen en el texto de abajo y la mano de GPT bajo los botones.
 11. **Ritmo**: pensamientos de 1,6-1,8 s, cortes en el beat; apuntar a 55-65 s (más de 60 s cuenta para Creator Rewards).
 12. **Portada**: primer cuadro con el canto más fuerte y los dos discos, para la miniatura de TikTok.
 
+## Truco en el patio — horizontal 16:9 (09/12, referencia de Valentín: el video de Santi Fiorino)
+- Guion con `"formato": "h"` y `"set": "patio"` → `escena.py` arma el patio de día (parrilla de ladrillo, mesa de plástico
+  roja, cerveza, sifón, limonero, sillas blancas) y usa `CAMS_H` (WIDE, MESA, CU_*, POV_*); `hacer.py` renderiza 960x540
+  y monta con `montaje_h.py` (1920x1080): paneles a los costados con las 3 cartas de cada uno, anotador con palitos arriba,
+  subtítulos abajo, cantos grandes.
+- **Pensamientos con voz**: `pensamiento_antes` / `pensamiento` se mandan al workflow como líneas `i+300` / `i+600`
+  (`partido_video.py`), se ven en plano punto de vista (`pov_<q>_J<n>.png`: el rival enfrente y las cartas propias en
+  primer plano) con el globo del lado del que piensa. La voz va un poco apagada, sin reverb. `montaje.py` (vertical)
+  también los usa si existen.
+- **Relator**: líneas con `quien: "narrador"` (+ `plano`: wide_pre / cu_claude / cu_gpt / mesa, y `rotulo` opcional).
+  Voz: input `voz_narrador` del workflow (`argentina_relator` = segunda voz argentina, distinta de la de GPT).
+- Partido 2: `guiones/partido2/armar.py` (m00 presentación + m01…m09; cartas de la simulación, jugadas revisadas a
+  mano) y `cortes.py` (v03, v08, v09 = Shorts verticales con cold open, mismas voces y mismo set).
+- Correr: `python3 truco3d/partido_video.py partido2 voces|render|montaje`. Los cortes: copiar `voces/` de la mano y
+  `CU_DIR=…/partido2v_cu python3 truco3d/hacer.py truco3d/guiones/partido2/vNN.json render` + `final`.
+
 ## Publicar (como 175 y 176)
 - Carpeta `demo/plugin/<base>/` con `video.mp4`, `plugin.json` ({"base","id"}) y `qa.txt` vacío; `demo/manual/<base>/storyboard.json`
   con el bloque `idea` (incluido `credito`); `manual/<id>.mp4`; entrada en `ideas.json` con `desde` (indent 2) después

@@ -317,21 +317,22 @@ def canto(lz, p, t):
     d.text((960 - tw / 2, 900 - fs * 0.9), txt, font=f, fill=COL[p["quien"]] + (int(255 * min(1, k * 2)),), stroke_width=12, stroke_fill=(0, 0, 0))
 
 def globo(lz, p, t):
-    """Globo de pensamiento arriba al centro; el texto aparece al ritmo de la voz."""
+    """Globo de pensamiento del lado del que piensa (sin tapar la cara del rival); el texto aparece al ritmo de la voz."""
     q, texto = p["quien"], p["texto"]
+    texto = texto[0].upper() + texto[1:]
     k = min((t - p["t0"]) / 0.2, 1)
     d = ImageDraw.Draw(lz)
     f = fz(F_MONT, 40, 700)
     pal = texto.split()
-    lineas = cortar_lineas(d, pal, f, 860)
-    x0, x1 = 480, 1440
-    y0 = 236
+    x0, x1 = (60, 740) if q == "claude" else (1180, 1860)
+    lineas = cortar_lineas(d, pal, f, x1 - x0 - 80)
+    y0 = 250
     y1 = y0 + 78 + len(lineas) * 52
-    lado = -1 if q == "claude" else 1
-    for j, (cx, cy, r) in enumerate(((960 + lado * 380, y1 + 30, 20), (960 + lado * 430, y1 + 70, 12))):
+    cxp = x1 - 120 if q == "claude" else x0 + 120
+    for cx, cy, r in ((cxp, y1 + 32, 20), (cxp + (40 if q == "claude" else -40), y1 + 74, 12)):
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(250, 250, 248, int(235 * k)))
-    caja(lz, (x0, y0, x1, y1), (250, 250, 248, int(238 * k)), r=56, outline=COL[q] + (int(255 * k),), w=4)
-    d.text((x0 + 46, y0 + 18), ("CLAUDE" if q == "claude" else "CHATGPT") + " piensa…", font=fz(F_ARCH, 26), fill=COL[q] + (int(255 * k),))
+    caja(lz, (x0, y0, x1, y1), (250, 250, 248, int(238 * k)), r=50, outline=COL[q] + (int(255 * k),), w=4)
+    d.text((x0 + 40, y0 + 18), ("CLAUDE" if q == "claude" else "CHATGPT") + " piensa…", font=fz(F_ARCH, 26), fill=COL[q] + (int(255 * k),))
     tl = t - p["voz0"]
     if str(p["i"]) in tiempos:
         ws = tiempos[str(p["i"])]["palabras"]
@@ -339,7 +340,7 @@ def globo(lz, p, t):
     else:
         n = int(max(0, tl) / 0.28) + 1
     for li, ln in enumerate(lineas):
-        x = (x0 + x1) / 2 - d.textlength(" ".join(pal[j] for j in ln), font=f) / 2
+        x = x0 + 40
         for j in ln:
             a = 255 if j < n else 70
             d.text((x, y0 + 64 + li * 52), pal[j], font=f, fill=(30, 30, 35, int(a * k)))
@@ -368,8 +369,8 @@ def rotulo(lz, r, tl):
     q = r["q"]
     f1, f2 = fz(F_ANTON, 110), fz(F_MONT, 40, 800)
     w = max(d.textlength(r["l1"], font=f1), d.textlength(r["l2"], font=f2)) + 80
-    x0 = 70 if q == "claude" else 1920 - 70 - w
-    x0 += (-1 if q == "claude" else 1) * (1 - e) * 500
+    x0 = 1920 - 90 - w if q == "claude" else 90          # del lado contrario a la cara
+    x0 += (1 if q == "claude" else -1) * (1 - e) * 500
     caja(lz, (x0, 640, x0 + w, 840), (12, 12, 14, int(215 * k)), r=22)
     caja(lz, (x0, 640, x0 + 16, 840), COL[q] + (int(255 * k),), r=6)
     d.text((x0 + 44, 640), r["l1"], font=f1, fill=COL[q] + (int(255 * k),))
@@ -516,9 +517,9 @@ def cuadro(n):
     elif tipo == "portada":
         k = min(tl / 0.35, 1)
         texto_c(d, 960, 250 + (1 - k) * 60, "TRUCO EN EL PATIO", fz(F_ANTON, 190), (255, 255, 255, int(255 * k)), 12)
-        texto_c(d, 760, 500, "CLAUDE", fz(F_ANTON, 120), COL["claude"] + (int(255 * k),), 9)
+        texto_c(d, 650, 500, "CLAUDE", fz(F_ANTON, 120), COL["claude"] + (int(255 * k),), 9)
         texto_c(d, 960, 520, "vs", fz(F_ANTON, 80), (255, 255, 255, int(255 * k)), 7)
-        texto_c(d, 1180, 500, "CHATGPT", fz(F_ANTON, 120), COL["gpt"] + (int(255 * k),), 9)
+        texto_c(d, 1290, 500, "CHATGPT", fz(F_ANTON, 120), COL["gpt"] + (int(255 * k),), 9)
         texto_c(d, 960, 690, "A 15 · SIN FLOR · CARTAS REALES AL AZAR", fz(F_ARCH, 44), AMARILLO + (int(255 * k),), 5)
     elif tipo == "cierre":
         k = min(tl / 0.3, 1)

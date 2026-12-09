@@ -1,0 +1,171 @@
+{
+ "set": "patio",
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": 5,
+ "ganador": "claude",
+ "base": "partido2_v09",
+ "titulo": "Truco en el patio, mano 9",
+ "titulo_mano": "MANO 9",
+ "dur_titulo": 1.2,
+ "subtitulo": "LA ÚLTIMA MANO",
+ "puntos_inicio": {
+  "claude": 13,
+  "gpt": 12
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "10o",
+   "4b",
+   "11c"
+  ],
+  "claude": [
+   "10e",
+   "6b",
+   "3e"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Trece a doce. Reparto. La última, si me dejás",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Once de copa",
+   "accion": "tirar",
+   "carta": "11c",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "cuatro de envido y un desastre. Callado, como si nada"
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "me faltan dos. Con veintitrés no es mucho, pero canto"
+  },
+  {
+   "quien": "gpt",
+   "texto": "No quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "claude": 1
+   },
+   "pensamiento_antes": "si lo quiero y pierdo, gana. Si no lo quiero, me quedo a una"
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "catorce. Me falta una sola. Truco, y que decida él"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero. ¿Qué voy a hacer? Si no quiero, perdí",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "pensamiento_antes": "no quiero y gana. Quiero y… rezo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Tres de espada",
+   "accion": "tirar",
+   "carta": "3e",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Diez de espada",
+   "accion": "tirar",
+   "carta": "10e",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Diez de oro… parda",
+   "accion": "tirar",
+   "carta": "10o",
+   "lenta": 1,
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Parda, y la primera es mía. ¡Quince! Andá abriendo la cerveza",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "claude": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Revancha. Ya. Reparto yo",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "tipo": "cierre"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   54
+  ],
+  [
+   11,
+   62
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 12",
+  "pregunta": "¿Revancha a 30? Comentá"
+ },
+ "nota_reglas": "Cartas de partido2 (semilla 663323040), mano 9; jugadas revisadas a mano.",
+ "etiqueta_cold": "14 A 12",
+ "voces_de": "partido2_m09"
+}
