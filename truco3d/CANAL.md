@@ -72,3 +72,9 @@ semana entera de contenido con UNA sola tanda de voces.
   config.json (`comentario_largo`, `comentario_short` con `{link:partido}` = link al largo del campo `partido`,
   `comentario_short_sin_partido`). Fijarlo arriba es a mano (la API no deja).
 - Instagram: al publicar el Reel comenta `instagram_comentario` (o `comentario_ig` de config.json).
+
+## TikTok de Proyecto Truco (preparado 09/12, apagado hasta que exista la cuenta)
+- `truco3d/canal/tiktok.py` (en "Canal de truco (subida diaria)"): un Short por corrida, después de que sale en
+  YouTube, en PRIVADO ("Solo yo") con descripción y link al largo. Valentín lo pasa a público a mano. Si el token no
+  tiene `video.publish`, va a borradores. TikTok no tiene API de comentarios.
+- Conectar: workflow "Conectar TikTok de truco" con el código de autorización (misma app que Boludatos, otra cuenta).

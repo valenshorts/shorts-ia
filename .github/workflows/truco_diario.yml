@@ -53,11 +53,16 @@ jobs:
           IG_TOKEN_TRUCO: ${{ secrets.IG_TOKEN_TRUCO }}
           GH_TOKEN: ${{ github.token }}
         run: python truco3d/canal/instagram.py
+      - name: TikTok (solo Shorts, en privado; apagado hasta conectar la cuenta)
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: python truco3d/canal/tiktok.py
       - name: Guardar
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          for f in truco3d/canal/subidos.json truco3d/canal/ig_subidos.json truco3d/canal/ig_token_truco.enc; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in truco3d/canal/subidos.json truco3d/canal/ig_subidos.json truco3d/canal/ig_token_truco.enc truco3d/canal/tt_subidos.json truco3d/canal/tt_token_truco.enc; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -qm "Canal de truco: subido" || exit 0
           for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
           exit 1
