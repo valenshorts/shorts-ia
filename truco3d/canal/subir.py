@@ -61,8 +61,19 @@ def archivo(x):
     return out
 
 
-def links(txt, subidos):
+def links(txt, subidos, x=None):
+    if x and x.get('partido'):
+        txt = txt.replace('{link:partido}', '{link:' + x['partido'] + '}')
     return REF.sub(lambda m: f"https://youtu.be/{subidos[m.group(1)]['youtube_id']}", txt)
+
+
+def comentario(x):
+    """El comentario del canal: el propio del video, o el de su formato (largo / short con o sin partido)."""
+    if x.get('comentario'):
+        return x['comentario']
+    if x.get('largo'):
+        return CFG.get('comentario_largo')
+    return CFG.get('comentario_short') if x.get('partido') else CFG.get('comentario_short_sin_partido')
 
 
 def lista(yt, vid, nombre):
@@ -157,19 +168,20 @@ def main():
         if v.get('en_lista') is False:
             v['en_lista'] = lista(yt, v['youtube_id'], x.get('playlist'))
         if v.get('comentado') is False:
-            com = x.get('comentario') or CFG.get('comentario')
-            v['comentado'] = comentar(yt, v['youtube_id'], links(com, subidos)) if com else True
+            com = comentario(x)
+            v['comentado'] = comentar(yt, v['youtube_id'], links(com, subidos, x)) if com else True
         print(f"Canal de truco: arreglos de {k}: lista {v['en_lista']}, comentario {v['comentado']}")
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for x in pend[:int(os.environ.get('POR_CORRIDA') or CFG.get('por_corrida', 1))]:
-        if not all(r in subidos for r in REF.findall(x.get('descripcion', '') + x.get('comentario', ''))):
+        refs = (x.get('descripcion', '') + (comentario(x) or '')).replace('{link:partido}', '{link:' + x.get('partido', '') + '}')
+        if not all(r in subidos for r in REF.findall(refs)):
             print(f"Canal de truco: {x['id']} espera a que se suba el video al que enlaza"); continue
         pa = x.get('publish_at') if x.get('publish_at', '') > dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') else None
         pa = pa or proximo_horario(subidos)
         if not pa:
             print('Canal de truco: no hay horario libre en los próximos días'); break
         titulo = x['titulo'] if x.get('largo') else f"{x['titulo']} #shorts"
-        desc = links(f"{x.get('descripcion', '')}\n\n{CFG['credito_cartas']}", subidos)
+        desc = links(f"{x.get('descripcion', '')}\n\n{CFG['credito_cartas']}", subidos, x)
         body = {'snippet': {'title': titulo[:100], 'description': desc[:4900], 'categoryId': '20',
                             'tags': (CFG['tags_base'] + x.get('tags', []))[:30], 'defaultLanguage': 'es'},
                 'status': {'privacyStatus': 'private', 'publishAt': pa, 'selfDeclaredMadeForKids': False}}

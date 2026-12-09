@@ -49,8 +49,10 @@
     ],
     "largo": false,
     "playlist": "Manos picantes",
-    "comentario": "🃏 El partido completo, mano por mano: {link:P2}",
-    "publish_at": "2026-12-10T01:30:00Z"
+    "comentario": "🃏 El partido completo, mano por mano: {link:partido}\n¿Vos le querías el vale cuatro a ChatGPT con un tres y un dos? 👇",
+    "publish_at": "2026-12-10T01:30:00Z",
+    "partido": "P2",
+    "instagram_comentario": "¿Le querías el vale cuatro con un tres y un dos? 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio)."
   },
   {
     "id": "P2-M8",
@@ -75,8 +77,10 @@
     ],
     "largo": false,
     "playlist": "Manos picantes",
-    "comentario": "🃏 El partido completo, mano por mano: {link:P2}",
-    "publish_at": "2026-12-09T23:30:00Z"
+    "comentario": "🃏 El partido completo, mano por mano: {link:partido}\n¿Claude tenía que querer el retruco o se iba al mazo? 👇",
+    "publish_at": "2026-12-09T23:30:00Z",
+    "partido": "P2",
+    "instagram_comentario": "¿Claude tenía que querer el retruco? 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio)."
   },
   {
     "id": "P2-M9",
@@ -100,8 +104,10 @@
     ],
     "largo": false,
     "playlist": "Manos picantes",
-    "comentario": "🃏 El partido completo, mano por mano: {link:P2}",
-    "publish_at": "2026-12-10T00:30:00Z"
+    "comentario": "🃏 El partido completo, mano por mano: {link:partido}\n¿Revancha a 30 o que entre Gemini? Votá 👇",
+    "publish_at": "2026-12-10T00:30:00Z",
+    "partido": "P2",
+    "instagram_comentario": "¿Revancha a 30 o que entre Gemini? 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio)."
   },
   {
     "id": "T001",

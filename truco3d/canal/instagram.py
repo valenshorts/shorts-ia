@@ -110,6 +110,15 @@ def subir(x, uid, tok, done, ahora):
         res = http(f"{API}/{uid['user_id']}/media_publish", {"creation_id": cid, "access_token": tok})
         done[x["id"]] = {"ig_id": res.get("id"), "fecha": ahora}
         print(f"[ig] publicado {x['id']}: {res.get('id')}")
+        com = x.get("instagram_comentario") or CFG.get("comentario_ig")
+        if com and res.get("id"):   # comentario del propio perfil (necesita el permiso instagram_business_manage_comments)
+            try:
+                http(f"{API}/{res['id']}/comments", {"message": com, "access_token": tok})
+                done[x["id"]]["comentado"] = True
+                print("[ig] comentario puesto")
+            except Exception as e:
+                done[x["id"]]["comentado"] = False
+                print(f"::warning::Instagram de truco: no pude comentar ({e})")
     except Exception as e:
         done.setdefault("_fallas", {})[x["id"]] = done.get("_fallas", {}).get(x["id"], 0) + 1
         print(f"::error::Instagram de truco: {x['id']} falló ({e})")

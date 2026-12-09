@@ -16,5 +16,8 @@
     "cartas españolas"
   ],
   "credito_cartas": "Cartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).",
-  "comentario": "¿Quién gana el próximo? Comentá 👇"
+  "comentario_largo": "¿Quién juega mejor al truco, Claude o ChatGPT? 🃏 Comentá quién querés que juegue el próximo partido: ¿revancha, Gemini o Grok? 👇",
+  "comentario_short": "🃏 El partido completo, mano por mano: {link:partido}\n¿Vos qué hacías en esta mano? 👇",
+  "comentario_short_sin_partido": "¿Vos qué hacías en esta mano? 🃏 Comentá 👇 y seguí el canal: partido nuevo cada semana.",
+  "comentario_ig": "¿Vos qué hacías en esta mano? 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio)."
 }

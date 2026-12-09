@@ -65,3 +65,10 @@ semana entera de contenido con UNA sola tanda de voces.
 - Siempre arrancan con "TRUCO!" y son cortos: "TRUCO! Claude vs ChatGPT en el patio" (largo),
   "TRUCO! El vale cuatro de ChatGPT" (Short; subir.py le suma " #shorts"). Máximo ~45 caracteres.
 - Si se cambia `titulo` en cola.json de un video ya subido, la próxima corrida lo actualiza en YouTube.
+
+## Comentario automático (Valentín, 09/12)
+- YouTube: cada video lleva un comentario del canal cuando ya es público (si es privado/programado, YouTube no deja:
+  se reintenta en cada corrida). Texto: campo `comentario` del video en cola.json; si no hay, el de su formato en
+  config.json (`comentario_largo`, `comentario_short` con `{link:partido}` = link al largo del campo `partido`,
+  `comentario_short_sin_partido`). Fijarlo arriba es a mano (la API no deja).
+- Instagram: al publicar el Reel comenta `instagram_comentario` (o `comentario_ig` de config.json).
