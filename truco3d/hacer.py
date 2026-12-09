@@ -25,12 +25,12 @@ def sh(*c, **kw):
     return subprocess.run(list(map(str, c)), check=True, **kw)
 
 def voces():
+    sh("git", "-C", REPO, "pull", "-q", "--rebase")       # primero traer lo nuevo, después escribir
     carpeta = f"demo/truco/{BASE}"
     os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
     lineas = [{"i": i, "quien": e["quien"], "texto": e["texto"]} for i, e in enumerate(G["eventos"]) if "texto" in e]
     json.dump(lineas, open(f"{REPO}/{carpeta}/lineas.json", "w"), ensure_ascii=False, indent=1)
     print(f"{len(lineas)} líneas, {sum(len(l['texto']) for l in lineas)} caracteres (~créditos de ElevenLabs)")
-    sh("git", "-C", REPO, "pull", "-q", "--rebase")
     sh("git", "-C", REPO, "add", f"{carpeta}/lineas.json")
     subprocess.run(["git", "-C", REPO, "commit", "-qm", f"Truco 3D: líneas de {BASE}"])
     sh("git", "-C", REPO, "-c", "push.negotiate=true", "push", "-q", "origin", "main")
