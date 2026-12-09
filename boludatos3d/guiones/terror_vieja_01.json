@@ -1,0 +1,81 @@
+{
+ "base": "terror_vieja_01",
+ "voz": "claude",
+ "voz_gpt": "argentina_mujer",
+ "estabilidad": 0.45,
+ "musica": "terror",
+ "lineas": [
+  {
+   "quien": "claude",
+   "texto": "Son las tres y diez. Te llega un audio de tu vieja.",
+   "plano": "celu",
+   "whatsapp": "aviso"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Nene, abrime que me olvidé las llaves. Estoy en la puerta.",
+   "plano": "celu",
+   "whatsapp": "audio"
+  },
+  {
+   "quien": "claude",
+   "texto": "Raro. Porque tu vieja está en su pieza. La escuchás roncar.",
+   "plano": "pieza_cerrada",
+   "sfx": "ronquido"
+  },
+  {
+   "quien": "claude",
+   "texto": "Tocan la puerta. Tres veces. Despacito.",
+   "plano": "puerta_entrada",
+   "sfx": "toc"
+  },
+  {
+   "quien": "claude",
+   "texto": "Mirás por la mirilla. Es ella. La misma bata, el mismo pelo.",
+   "plano": "mirilla"
+  },
+  {
+   "quien": "claude",
+   "texto": "Pero está sonriendo. Y no parpadea.",
+   "plano": "mirilla_cerca"
+  },
+  {
+   "quien": "claude",
+   "texto": "Y de golpe… los ronquidos se cortan.",
+   "plano": "pieza_abre",
+   "sfx": "corte_ronquido"
+  },
+  {
+   "quien": "gpt",
+   "texto": "No le abras. Esa no soy yo.",
+   "plano": "pieza_abre",
+   "susurro": true,
+   "susto": "susto"
+  },
+  {
+   "quien": "claude",
+   "texto": "A: le abrís la puerta. B: entrás a la pieza de tu vieja.",
+   "plano": "opciones"
+  },
+  {
+   "quien": "claude",
+   "texto": "¿Cuál de las dos es tu vieja? Comentá A o B.",
+   "plano": "opciones"
+  }
+ ],
+ "planos_extra": [
+  "susto"
+ ],
+ "final": {
+  "pregunta": "¿A o B?",
+  "opciones": [
+   "A · LA PUERTA",
+   "B · LA PIEZA"
+  ],
+  "opciones_planos": [
+   "puerta_entrada",
+   "pieza_abre"
+  ]
+ },
+ "censura": {}
+}

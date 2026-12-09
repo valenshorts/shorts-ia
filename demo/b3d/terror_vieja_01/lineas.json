@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "claude",
+  "texto": "Son las tres y diez. Te llega un audio de tu vieja."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Nene, abrime que me olvidé las llaves. Estoy en la puerta."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Raro. Porque tu vieja está en su pieza. La escuchás roncar."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tocan la puerta. Tres veces. Despacito."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Mirás por la mirilla. Es ella. La misma bata, el mismo pelo."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Pero está sonriendo. Y no parpadea."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Y de golpe… los ronquidos se cortan."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "No le abras. Esa no soy yo."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "A: le abrís la puerta. B: entrás a la pieza de tu vieja."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "¿Cuál de las dos es tu vieja? Comentá A o B."
+ }
+]
