@@ -74,7 +74,7 @@ _yy, _xx = np.mgrid[0:H, 0:W]
 VIN = np.clip((np.sqrt(((_xx - W / 2) / (W * 0.6)) ** 2 + ((_yy - H / 2) / (H * 0.6)) ** 2) - 0.5) / 0.6, 0, 1)[..., None].astype(np.float32)
 del _yy, _xx
 rng = np.random.default_rng(3)
-GRANO = [(rng.normal(0, 1, (H // 2, W // 2)) * 14).astype(np.float32) for _ in range(6)]
+GRANO = [(rng.normal(0, 1, (H // 4, W // 4)) * 5).astype(np.float32) for _ in range(6)]   # grano suave y grueso: con mucho grano el mp4 pesa 300 MB
 
 def post(im, tt, p):
     a = np.asarray(im).astype(np.float32)
@@ -82,7 +82,7 @@ def post(im, tt, p):
         parp = 1.0 - (0.35 if (int(tt * 30) % 47 in (0, 1, 2)) else 0.0)       # parpadeo de luz
         a = a * (1 - 0.8 * VIN) * parp
         g = GRANO[int(tt * 24) % 6]
-        a += np.repeat(np.repeat(g, 2, 0), 2, 1)[..., None]
+        a += np.repeat(np.repeat(g, 4, 0), 4, 1)[..., None]
         a = (a - 128) * 1.1 + 128
     elif MOOD == "comedia":
         a = a * (1 - 0.25 * VIN) * 1.03
