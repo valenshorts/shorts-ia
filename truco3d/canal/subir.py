@@ -118,8 +118,9 @@ def main():
     # lo que no se pudo con el video privado (comentario) o falló (lista): se reintenta cuando ya es público
     arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
                 and (v.get('comentado') is False or v.get('en_lista') is False)]
+    retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
     minis = [k for k, v in subidos.items() if not v.get('miniatura') and (C / 'miniaturas' / f'{k}.jpg').exists()]
-    if not pend and not arreglos and not minis:
+    if not pend and not arreglos and not minis and not retit:
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -130,6 +131,18 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
+    for k in retit:  # cambió el título en la cola: se actualiza en YouTube (sin tocar descripción ni etiquetas)
+        x = por_id[k]
+        try:
+            sn = yt.videos().list(part='snippet', id=subidos[k]['youtube_id']).execute()['items'][0]['snippet']
+            sn['title'] = (x['titulo'] if x.get('largo') else f"{x['titulo']} #shorts")[:100]
+            yt.videos().update(part='snippet', body={'id': subidos[k]['youtube_id'], 'snippet': {
+                k2: sn[k2] for k2 in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage') if k2 in sn}}).execute()
+            subidos[k]['titulo'] = x['titulo']
+            print(f"  título de {k}: {sn['title']}")
+        except Exception as e:
+            print(f'  no pude cambiar el título de {k} ({str(e)[:200]})')
+        sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for k in minis:
         subidos[k]['miniatura'] = miniatura(yt, subidos[k]['youtube_id'], k)
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

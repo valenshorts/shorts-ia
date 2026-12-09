@@ -60,3 +60,8 @@ semana entera de contenido con UNA sola tanda de voces.
 - Token: secreto `IG_TOKEN_TRUCO` (API con inicio de sesión de Instagram, cuenta profesional). Se renueva solo cada
   7 días y se guarda cifrado en `ig_token_truco.enc`. Sin token no hace nada.
 - Cola 09/12: P2 (partido 2 del patio, largo) y P2-M3/M8/M9 (Shorts) esperan sus mp4 en `truco3d/canal/videos/`.
+
+## Títulos (Valentín, 09/12, estilo Santi Fiorino)
+- Siempre arrancan con "TRUCO!" y son cortos: "TRUCO! Claude vs ChatGPT en el patio" (largo),
+  "TRUCO! El vale cuatro de ChatGPT" (Short; subir.py le suma " #shorts"). Máximo ~45 caracteres.
+- Si se cambia `titulo` en cola.json de un video ya subido, la próxima corrida lo actualiza en YouTube.
