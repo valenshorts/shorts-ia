@@ -12,6 +12,6 @@ for sub in ("perfil", "banner", "miniaturas"):
     os.makedirs(os.path.join(out, sub), exist_ok=True)
 py = sys.executable
 subprocess.run([py, os.path.join(AQUI, "perfiles.py"), os.path.join(out, "perfil")], check=True)
-subprocess.run([py, os.path.join(AQUI, "banners.py"), os.path.join(out, "banner"), os.path.join(R, "wide.jpg")], check=True)
+subprocess.run([py, os.path.join(AQUI, "banners.py"), os.path.join(out, "banner")], check=True)
 subprocess.run([py, os.path.join(AQUI, "miniaturas.py"), os.path.join(out, "miniaturas"), R], check=True)
 print("OK", out)

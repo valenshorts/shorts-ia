@@ -123,6 +123,11 @@ def marca_de_agua(salida, tam=300, tipo="discos"):
     elif tipo == "logo":
         lg = logo(int(S * 0.95))
         im.alpha_composite(lg, (S // 2 - lg.width // 2, S // 2 - lg.height // 2))
+    elif tipo == "perfil":
+        p = Image.open(os.path.join(AQUI, "renders", "perfil_versus.jpg")).convert("RGBA").resize((S, S), Image.LANCZOS)
+        m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).ellipse((S * 0.03, S * 0.03, S * 0.97, S * 0.97), fill=255)
+        im.paste(p, (0, 0), m)
+        ImageDraw.Draw(im).ellipse((S * 0.03, S * 0.03, S * 0.97, S * 0.97), outline=AMARILLO + (255,), width=int(S * 0.03))
     elif tipo == "suscribite":
         d = ImageDraw.Draw(im)
         d.ellipse((S * 0.04, S * 0.04, S * 0.96, S * 0.96), fill=(15, 12, 10, 230), outline=AMARILLO + (255,), width=int(S * 0.03))
@@ -166,5 +171,5 @@ if __name__ == "__main__":
     portada_short(f"{out}/portada_short_ejemplo.jpg", fondo=rf("mesa.jpg"))
     portada_short(f"{out}/portada_short_ejemplo2.jpg", canto="¡QUIERO!", arriba="GPT MINTIÓ", abajo="Y LO CAZARON", a=("gpt", "sweat"), b=("claude", "smug"), fondo=rf("wide.jpg"))
     pantalla_final(f"{out}/pantalla_final.jpg", fondo=rf("wide.jpg"))
-    for t in ("discos", "logo", "suscribite"):
+    for t in ("perfil", "logo", "discos", "suscribite"):
         marca_de_agua(f"{out}/marca_de_agua_{t}.png", 300, t)

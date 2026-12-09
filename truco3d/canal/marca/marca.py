@@ -1,4 +1,4 @@
-"""Kit de dibujo de la marca del canal de truco "Truco de Máquinas" (PIL).
+"""Kit de dibujo de la marca del canal de truco "Proyecto Truco" (PIL).
 Discos-personaje planos iguales a los del 3D, cartas reales (Basquetteur, CC BY-SA 3.0), logo y paleta.
 Generar todo: python3 truco3d/canal/marca/hacer_todo.py <carpeta_salida>"""
 import math, random
@@ -14,7 +14,8 @@ CREMA = (242, 232, 212)
 AMARILLO = (255, 214, 10)
 ROJO = (220, 35, 35)
 COL = {"claude": (232, 110, 60), "gpt": (30, 170, 120), "gemini": (70, 110, 230), "grok": (40, 40, 46)}
-NOMBRE = ("TRUCO", "DE MÁQUINAS")  # logo: línea grande y pastilla amarilla
+NOMBRE = ("TRUCO", "PROYECTO")  # logo: línea grande y pastilla amarilla (la pastilla va arriba)
+LOGO_3D = os.path.join(AQUI, "renders", "logo_3d.png")  # logo renderizado en Blender (marca3d.py logosolo)
 NOM = {"claude": "CLAUDE", "gpt": "GPT", "gemini": "GEMINI", "grok": "GROK"}
 
 def fnt(n, s):
@@ -173,7 +174,11 @@ def vineta(im, fuerza=0.75):
     return Image.composite(neg, im.convert("RGB"), m)
 
 def logo(ancho, variante="apilado", nombre=None, col_arriba=CREMA):
-    """Logo de texto. Devuelve RGBA recortado."""
+    """Logo del canal. Usa el render 3D (renders/logo_3d.png) si existe; si no, lo dibuja plano."""
+    if nombre is None and os.path.exists(LOGO_3D):
+        im = Image.open(LOGO_3D).convert("RGBA")
+        im = im.crop(im.getbbox())
+        return im.resize((int(ancho), int(ancho * im.height / im.width)), Image.LANCZOS)
     S = 3
     W = ancho * S
     im = Image.new("RGBA", (W, int(W * 0.9)), (0, 0, 0, 0))
@@ -183,14 +188,14 @@ def logo(ancho, variante="apilado", nombre=None, col_arriba=CREMA):
     tw, th = caja_texto(d, f1, a)
     if tw > W * 0.96:
         f1 = fnt("Anton", W * 0.36 * W * 0.96 / tw * (5 / max(5, len(a)))); tw, th = caja_texto(d, f1, a)
-    y1 = W * 0.03 + th * 0.62
-    texto(im, (W / 2, y1), a, f1, col_arriba, stroke=int(W * 0.018), sfill=(20, 14, 10), sh=int(W * 0.02))
     f2 = fnt("ArchivoBlack", W * 0.085)
     tw2, th2 = caja_texto(d, f2, b)
     if tw2 > W * 0.8:
         f2 = fnt("ArchivoBlack", W * 0.085 * W * 0.8 / tw2)
-    y2 = y1 + th * 0.62 + W * 0.075
+    y2 = W * 0.03 + th2 + W * 0.03
     pildora(im, W / 2, y2, b, f2, AMARILLO + (255,), (20, 14, 10, 255), sh=int(W * 0.012))
+    y1 = y2 + th2 + W * 0.05 + th * 0.62
+    texto(im, (W / 2, y1), a, f1, col_arriba, stroke=int(W * 0.018), sfill=(20, 14, 10), sh=int(W * 0.02))
     # dos puntitos de color: naranja y verde (las dos IAs)
     bb = im.getbbox()
     im = im.crop(bb)

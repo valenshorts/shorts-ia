@@ -1,4 +1,4 @@
-# Marca del canal de truco (Truco de Máquinas)
+# Marca del canal de truco (Proyecto Truco)
 
 Todo el paquete visual sale de acá, por código (PIL), con la misma estética de los videos.
 
@@ -26,3 +26,9 @@ python3 truco3d/canal/marca/hacer_todo.py /tmp/marca   # perfil/, banner/, minia
 - `fuentes/`: Anton, Archivo Black, Montserrat (Google Fonts, OFL).
 
 Reglas: ningún texto encima de otro ni de una cara; máximo 2 líneas de 4 palabras en miniaturas; sin logos reales.
+
+## Proyecto Truco en 3D (09/12)
+El canal se llama **Proyecto Truco**. Logo, fotos de perfil y banners salen de renders de Blender (`marca3d.py`):
+`python3 marca3d.py <logo|versus|pt|logosolo|torneo|banner> <salida.png> <ancho> <alto> <muestras>`.
+Los renders quedan en `renders/` y `perfiles.py` / `banners.py` / `miniaturas.py` los usan. `marca.logo()` devuelve
+`renders/logo_3d.png` si existe (si cambia el nombre, re-renderizar con `logosolo`).
