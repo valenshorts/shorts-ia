@@ -1,0 +1,34 @@
+{
+ "base": "truco_semanal01",
+ "estilo": "blender3d",
+ "nota": "Truco 3D (Blender + montaje v3). No re-armar con plugin.yml.",
+ "idea": {
+  "id": "179",
+  "title": "Claude vs ChatGPT: la falta envido del empate",
+  "yt_title": "Claude vs ChatGPT: cantó falta envido con 30… y empataron 🃏",
+  "narration": "ChatGPT cantó falta envido con 30 de pie y se olvidó de un detalle: el empate lo gana el mano 🃏💀 Truco a 30, cartas repartidas al azar. ¿Vos cantabas la falta? Recreación con diálogos escritos para el video.",
+  "scenes": [
+   {
+    "image": "mesa de truco 3d claude vs chatgpt"
+   }
+  ],
+  "tags": [
+   "truco",
+   "claude",
+   "chatgpt",
+   "ia",
+   "inteligencia artificial",
+   "argentina",
+   "boludatos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "truco",
+   "falta envido"
+  ],
+  "question": "¿Vos cantabas la falta con 30 de pie? Comentá 👇",
+  "tiktok": "Cantó falta envido con 30 de pie y se olvidó de un detalle: el empate lo gana el mano 🃏💀 ¿Vos cantabas la falta? Comentá 👇 Recreación: diálogos escritos para el video. Cartas: \"Baraja española completa\" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0). #truco #claude #chatgpt #ia #inteligenciaartificial #boludatos #argentina",
+  "credito": "Recreación: diálogos escritos para el video, cartas repartidas al azar.\nCartas: \"Baraja española completa\" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).",
+  "desde": "2026-12-13"
+ }
+}
