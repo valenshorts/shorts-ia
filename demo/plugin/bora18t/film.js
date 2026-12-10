@@ -228,7 +228,7 @@
       punch(ctx, t, [ev.dubai]);
       const db = t > ev.dubai;
       C.bg(ctx, db ? '#F4C060' : '#4A4A5A', db ? '#C86A2A' : '#1A1A24');
-      if (db) { rays(ctx, t, '#FFF2B0', 0.25, 1000); G.ellipse(ctx, CX, 760, 120, 120, { fill: '#FFE07A', lw: 6, seed: 900 });
+      if (db) { rays(ctx, t, '#FFF2B0', 0.25, 1000); G.ellipse(ctx, CX, 830, 110, 110, { fill: '#FFE07A', lw: 6, seed: 900 });
         for (const px of [130, 950]) { G.limb(ctx, [[px, 1260], [px + 10, 1100], [px - 5, 960]], { color: '#8A5A2A', lw: 30, ink: INK, outline: 4, seed: 901 + px });
           for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k - 2) * 0.6 + Math.sin(t * 2 + k) * 0.05; G.limb(ctx, [[px - 5, 960], [px - 5 + Math.cos(a) * 80, 960 + Math.sin(a) * 50], [px - 5 + Math.cos(a) * 140, 960 + Math.sin(a) * 30 + 40]], { color: '#3A8A3A', lw: 16, ink: INK, outline: 3, seed: 910 + k + px }); } } }
       // pedestal con alfombra roja
@@ -237,10 +237,10 @@
       bora(ctx, 0, 0, 0.92, t, { vel: 0.3, ojo: db ? 'lentes' : 'chanta' });
       ctx.restore();
       for (let i = 0; i < 5; i++) { const p = (t * 0.8 + i / 5) % 1; G.star(ctx, CX - 300 + i * 150, 1000 - p * 120, 14 + 8 * Math.sin(t * 6 + i), { fill: '#FFF6C0', rot: t * 3 + i }); }
-      C.pill(ctx, t, ev.catorce, 'se dejó de vender en 2014', CX, 640, '#9AA0AA');
-      C.pill(ctx, t, ev.kilometros, 'pocos kilómetros', CX, 760, '#19B8B2');
+      if (!db) { C.pill(ctx, t, ev.catorce, 'se dejó de vender en 2014', CX, 640, '#9AA0AA');
+        C.pill(ctx, t, ev.kilometros, 'pocos kilómetros', CX, 760, '#19B8B2'); }
       confeti(ctx, t, ev.dubai);
-      C.cartel(ctx, t, ev.dubai, 'BORA DE DUBÁI', CX, 880, { col: '#C8961E', size: 64 });
+      C.cartel(ctx, t, ev.dubai, 'BORA DE DUBÁI', CX, 640, { col: '#C8961E', size: 64 });
       return ['Los usados', 'el *Bora de Dubái*'];
     },
     function cierre(ctx, t) {
