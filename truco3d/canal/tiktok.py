@@ -65,7 +65,8 @@ def caption(x, subidos):
     largo = subidos.get(x.get("partido", ""), {}).get("youtube_id")
     base = x.get("tiktok") or x.get("instagram") or x["titulo"]
     extra = "\nPartido completo en YouTube: Proyecto Truco" + (f" (youtu.be/{largo})" if largo else "")
-    return f"{base}{extra}\n\n{CFG['credito_cartas']}"[:2200]
+    tags = CFG.get("hashtags_tiktok", "#truco #trucoargentino #ia #claudevschatgpt #chatgpt #claude")
+    return f"{base}{extra}\n\n{tags}\n\n{CFG['credito_cartas']}"[:2200]
 
 
 def main():
