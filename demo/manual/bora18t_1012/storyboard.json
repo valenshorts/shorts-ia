@@ -259,7 +259,9 @@
    "tipo": "clics",
    "escena": 2,
    "gain": 0.5,
-   "palabra": "válvulas"
+   "palabra": "válvulas",
+   "hasta": "cilindro",
+   "n": 5
   },
   {
    "tipo": "whoosh",
