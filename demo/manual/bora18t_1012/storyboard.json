@@ -1,0 +1,322 @@
+{
+ "id": "184",
+ "title": "El Bora 1.8T: 180 caballos con cara de auto de contador",
+ "nota": "Creado con canal.py nuevo el 10/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este hijo de puta con cara de auto de contador es el Bora uno ocho te, y esconde un turbo abajo del capó."
+  },
+  {
+   "key": "caballos",
+   "text": "Ciento ochenta caballos, la concha de la lora. Los otros sedanes de su clase no pasaban de ciento cincuenta."
+  },
+  {
+   "key": "valvulas",
+   "text": "Veinte válvulas, cinco por cilindro, porque cuatro le parecían de pobre al muy cheto."
+  },
+  {
+   "key": "velocidad",
+   "text": "Hace de cero a cien en menos de nueve segundos y llega a doscientos. Ahí lo corta la computadora, si no se va a la mierda."
+  },
+  {
+   "key": "bobinas",
+   "text": "Pero las bobinas le fallaban tanto, boludo, que solo en Estados Unidos las cambiaron en quinientos treinta mil autos."
+  },
+  {
+   "key": "viento",
+   "text": "Se llama Bora por un viento helado del mar Adriático. Pero lo fabricaban en México, el chanta."
+  },
+  {
+   "key": "dubai",
+   "text": "Acá dejó de venderse en dos mil catorce, y si aparece uno con pocos kilómetros todos comentan: Bora de Dubái."
+  },
+  {
+   "key": "cierre",
+   "text": "Y vos lo querés igual, cabeza de termo, aunque funda una bobina por mes. Porque este hijo de puta..."
+  }
+ ],
+ "keywords": [
+  "bora",
+  "turbo",
+  "capó",
+  "caballos",
+  "ochenta",
+  "cincuenta",
+  "válvulas",
+  "veinte",
+  "cilindro",
+  "pobre",
+  "cien",
+  "nueve",
+  "doscientos",
+  "computadora",
+  "bobinas",
+  "quinientos",
+  "treinta",
+  "viento",
+  "adriático",
+  "méxico",
+  "catorce",
+  "kilómetros",
+  "dubái",
+  "bobina"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "boom",
+   "escena": 0,
+   "gain": 0.6,
+   "palabra": "turbo"
+  },
+  {
+   "tipo": "boom_grande",
+   "escena": 1,
+   "gain": 0.5,
+   "palabra": "ochenta"
+  },
+  {
+   "tipo": "clics",
+   "escena": 2,
+   "gain": 0.5,
+   "palabra": "válvulas"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 3,
+   "gain": 0.6,
+   "palabra": "cien"
+  },
+  {
+   "tipo": "bajada",
+   "escena": 4,
+   "gain": 0.5,
+   "palabra": "bobinas"
+  },
+  {
+   "tipo": "whoosh",
+   "escena": 5,
+   "gain": 0.5,
+   "palabra": "viento"
+  },
+  {
+   "tipo": "brillo",
+   "escena": 6,
+   "gain": 0.5,
+   "palabra": "Dubái"
+  },
+  {
+   "tipo": "campana",
+   "escena": 7,
+   "gain": 0.5,
+   "palabra": "termo"
+  }
+ ],
+ "idea": {
+  "title": "El Bora 1.8T: 180 caballos con cara de auto de contador",
+  "yt_title": "El Bora 1.8T es un chanta con turbo 🚗💨",
+  "narration": "El VW Bora 1.8T vendido en Argentina tenía un motor 1.8 turbo de cuatro cilindros y 20 válvulas (cinco por cilindro) con intercooler, de 180 CV; otros sedanes del segmento rondaban los 150 CV. Hacía 0-100 km/h en 8,9 s y su velocidad máxima de 200 km/h estaba limitada electrónicamente. En 2003 VW y Audi hicieron un recall de unos 530.000 autos en EE.UU. por bobinas de encendido defectuosas, principalmente con el motor 1.8T. El nombre Bora viene de un viento del Adriático; se fabricaba en México y dejó de venderse en Argentina en 2014.",
+  "scenes": [
+   {
+    "image": "cartoon el bora 1 8t"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "autos",
+   "volkswagen",
+   "bora",
+   "bora 1.8t",
+   "fierros",
+   "argentina"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "turbo",
+   "bobinas"
+  ],
+  "question": "¿Sabías que el Bora 1.8T venía con 180 caballos? 🚗",
+  "tiktok": "Este auto tiene cara de llevar a tu tío a la escribanía… y esconde 180 caballos y unas bobinas que se funden si las mirás 🤡💨 ¿Qué auto querés que putee ahora? 👇 #bora18t #volkswagen #fierros #boludatos #argentina",
+  "desde": "2026-12-16"
+ }
+}
