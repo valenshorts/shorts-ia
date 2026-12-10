@@ -11,21 +11,21 @@
     "youtube_id": "cV_UUrscesM",
     "publish_at": "2026-12-09T23:30:00Z",
     "titulo": "TRUCO! La remontada de ChatGPT",
-    "en_lista": false,
-    "comentado": false
+    "en_lista": true,
+    "comentado": true
   },
   "P2-M9": {
     "youtube_id": "01h7Zb8cQHQ",
     "publish_at": "2026-12-10T00:30:00Z",
     "titulo": "TRUCO! La última mano, a una parda",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P2-M3": {
     "youtube_id": "7jL_X3lFyKw",
     "publish_at": "2026-12-10T01:30:00Z",
     "titulo": "TRUCO! El vale cuatro de ChatGPT",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   }
 }
