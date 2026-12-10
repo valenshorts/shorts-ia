@@ -1,4 +1,4 @@
-# Estado automático (10/12 01:06)
+# Estado automático (10/12 01:15)
 
 **Próximo id libre: 185**  ·  próximo día libre en YouTube: 2026-12-16
 
@@ -48,3 +48,4 @@ Fallaron: Truco real entre IAs (Claude vs ChatGPT) (12-09T22:17)
 15. 09/12 Truco en el patio (estilo Fiorino) HECHO: horizontal 6:51 (partido2, gana Claude 15-12) + 3 verticales (v03 vale cuatro, v08 remontada, v09 última). Esperan el OK de Valentín para publicar (formato nuevo). Archivos en /home/claude/truco3d_trabajo/partido2_*.
 16. 09/12 Truco patio v2 (09/12 tarde): corregido lo de Valentín (cartas lejos del sifón, mazo a la derecha del que reparte, CU por jugada sin cartas que desaparecen, cuerpos, mano canta primero el tanto, real envido coherente, sin truco a 14 = +1). Terror 183 en cola YT desde 10/12; TikTok lo sube Valentín (outputs/terror_vieja_01.mp4). Falta decidir: canal de truco aparte vs Boludatos.
 17. 10/12 10/12: Instagram tenía 14 atrasados (GitHub se salteó 4 turnos el 09/12). Se sumó turno de respaldo cada hora 10:52-00:52 AR: sube 1 si la cola pasa de 5 o si van 4 h sin subir, nunca a menos de 1 h del último. ig_done.json ahora guarda ts. Chequear que la cola baje.
+18. 10/12 10/12 bora18t (id 184, Bora 1.8T, 48 s) ARMADO sin publicar, sin nombrar a nadie: Valentín lo mira. Si da OK: canal.py publicar bora18t + TikTok (outputs/bora18t.mp4).
