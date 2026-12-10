@@ -47,7 +47,10 @@ def _token(body):
 
 
 def conectar(code):
+    if code == "evento":
+        code = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["inputs"]["code"]
     code = urllib.parse.unquote(code.strip())
+    print(f"::add-mask::{code}")
     if "code=" in code:   # pegaron el link entero
         code = urllib.parse.parse_qs(urllib.parse.urlparse(code).query).get("code", [""])[0]
     t = _token({"client_key": os.environ["TIKTOK_CLIENT_KEY"], "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],

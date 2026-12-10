@@ -23,12 +23,11 @@ jobs:
           python-version: "3.12"
       - name: Canjear
         env:
-          CODE: ${{ github.event.inputs.code }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
         run: |
-          echo "::add-mask::$CODE"
-          python truco3d/canal/tiktok.py --conectar "$CODE"
+          # el código se lee del evento (no por env, que el log muestra antes de enmascarar)
+          python truco3d/canal/tiktok.py --conectar evento
       - name: Guardar
         run: |
           git config user.name "shorts-bot"
