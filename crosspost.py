@@ -138,7 +138,8 @@ def instagram():
         raise RuntimeError("Instagram: no se pudo subir por ningún método")
     res = http(f"{IG_API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
     log("Instagram: publicado", res.get("id"))
-    _ig_mark("ig_done.json", lambda v: {"ig_id": res.get("id"), "date": time.strftime("%Y-%m-%d")})
+    _ig_mark("ig_done.json", lambda v: {"ig_id": res.get("id"), "date": time.strftime("%Y-%m-%d"),
+                                         "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     _ig_mark("ig_fail.json", None)
 
 

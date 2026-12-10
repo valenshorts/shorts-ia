@@ -12,6 +12,9 @@ on:
     - cron: "48 19 * * *"   # ~16:48-17:30 AR
     - cron: "23 22 * * *"   # ~19:23-20:10 AR
     - cron: "6 1 * * *"     # ~22:06-22:50 AR
+    # 10/12: RESPALDO cada hora (10:52 a 00:52 AR). GitHub a veces se saltea turnos (el 09/12 se comió 4 seguidos).
+    # Solo sube si la cola está atrasada (más de 5) o si pasaron 4 h sin subir nada, y nunca a menos de 1 h del último.
+    - cron: "52 13-23,0-3 * * *"
   workflow_dispatch:
     inputs:
       videos:
@@ -35,9 +38,12 @@ jobs:
       - name: Espera al azar (horario variado)
         if: github.event_name == 'schedule'
         run: |
-          s=$(( RANDOM % 2700 )); echo "Espero $((s/60)) min"; sleep $s
+          if [ "${{ github.event.schedule }}" = "52 13-23,0-3 * * *" ]; then s=$(( RANDOM % 900 )); else s=$(( RANDOM % 2700 )); fi
+          echo "Espero $((s/60)) min"; sleep $s
 
       - uses: actions/checkout@v4
+        with:
+          ref: main  # lo más nuevo DESPUÉS de la espera (si no, ig_done.json puede estar viejo y repetir un video)
 
       - uses: actions/setup-python@v5
         with:
@@ -47,9 +53,10 @@ jobs:
         id: cola
         env:
           VIDEOS: ${{ github.event.inputs.videos }}
+          SCHED: ${{ github.event.schedule }}
         run: |
           python - <<'PY'
-          import json, os, time
+          import json, os, time, calendar
           from pathlib import Path
           now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
           done = json.loads(Path("done.json").read_text(encoding="utf-8"))
@@ -57,9 +64,22 @@ jobs:
           fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
           pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
           manual = os.environ.get("VIDEOS", "").strip()
-          print(f"[ig] Pendientes en la cola: {pend or 'ninguno'}")
+          largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo")}
+          pend = [k for k in pend if k not in largos]
+          print(f"[ig] Pendientes en la cola ({len(pend)}): {pend or 'ninguno'}")
+          # Minutos desde la última subida (ts lo anota crosspost.py desde el 10/12; los viejos no tienen y cuentan como viejos)
+          ts = [calendar.timegm(time.strptime(v["ts"], "%Y-%m-%dT%H:%M:%SZ")) for v in ig.values() if v.get("ts")]
+          mins = (time.time() - max(ts)) / 60 if ts else 9999
+          print(f"[ig] Última subida hace {mins:.0f} min")
+          sched = os.environ.get("SCHED", "")
+          ok = bool(pend)
+          if sched == "52 13-23,0-3 * * *":  # respaldo: solo si hay atraso, y a más de 1 h de la última
+              ok = ok and (len(pend) > 5 or mins >= 240) and mins >= 60
+              print(f"[ig] Turno de respaldo: {'subo' if ok else 'no hace falta'}")
+          elif sched:  # turno normal: no pegado a una subida de respaldo
+              ok = ok and mins >= 40
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"hay={'1' if (pend or manual) else ''}\n")
+              f.write(f"hay={'1' if (ok or manual) else ''}\n")
           PY
 
       - name: Bajar los videos
