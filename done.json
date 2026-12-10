@@ -861,5 +861,29 @@
     "date": "2026-12-09",
     "style": "manual",
     "publish_at": "2026-12-09T21:00:00Z"
+  },
+  "158": {
+    "title": "El cocodrilo muerde como una tonelada y no puede sacar la lengua (pedido de Andrés Marote)",
+    "youtube_id": "eKMwBtvi8OM",
+    "date": "2026-12-10",
+    "style": "manual",
+    "publish_at": "2026-12-10T12:30:00Z",
+    "comment_pending": true
+  },
+  "159": {
+    "title": "El pepino de mar te tira las tripas por el culo para defenderse",
+    "youtube_id": "GAozif0LlMo",
+    "date": "2026-12-10",
+    "style": "manual",
+    "publish_at": "2026-12-10T15:00:00Z",
+    "comment_pending": true
+  },
+  "176": {
+    "title": "Claude vs ChatGPT: la revancha del truco",
+    "youtube_id": "K7nRP1e3UNk",
+    "date": "2026-12-10",
+    "style": "manual",
+    "publish_at": "2026-12-10T17:30:00Z",
+    "comment_pending": true
   }
 }
