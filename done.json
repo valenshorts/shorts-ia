@@ -917,5 +917,29 @@
     "date": "2026-12-12",
     "style": "manual",
     "publish_at": "2026-12-12T15:00:00Z"
+  },
+  "164": {
+    "title": "El lagarto cornudo dispara sangre por los ojos",
+    "youtube_id": "3EC6n3_ly9A",
+    "date": "2026-12-13",
+    "style": "manual",
+    "publish_at": "2026-12-13T12:30:00Z",
+    "comment_pending": true
+  },
+  "165": {
+    "title": "El zorrino avisa antes de tirarte el chorro (y el jugo de tomate no sirve)",
+    "youtube_id": "SNZCLwUoquc",
+    "date": "2026-12-13",
+    "style": "manual",
+    "publish_at": "2026-12-13T15:00:00Z",
+    "comment_pending": true
+  },
+  "179": {
+    "title": "Claude vs ChatGPT: la falta envido del empate",
+    "youtube_id": "NL3un9UsF-o",
+    "date": "2026-12-13",
+    "style": "manual",
+    "publish_at": "2026-12-13T17:30:00Z",
+    "comment_pending": true
   }
 }
