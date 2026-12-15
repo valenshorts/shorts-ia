@@ -959,5 +959,21 @@
     "date": "2026-12-14",
     "style": "manual",
     "publish_at": "2026-12-14T15:00:00Z"
+  },
+  "180": {
+    "title": "La cucaracha parte 2: aguanta un mes sin comer y la radiación",
+    "youtube_id": "ksExL6UbRoM",
+    "date": "2026-12-15",
+    "style": "manual",
+    "publish_at": "2026-12-15T12:30:00Z",
+    "comment_pending": true
+  },
+  "181": {
+    "title": "El panda parte 2: hace la vertical para mear y China lo alquila",
+    "youtube_id": "AlV5NATq3CE",
+    "date": "2026-12-15",
+    "style": "manual",
+    "publish_at": "2026-12-15T15:00:00Z",
+    "comment_pending": true
   }
 }
