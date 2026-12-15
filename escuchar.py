@@ -44,8 +44,12 @@ r['timeline'] = seguro('timeline', lambda: api.timeline(str(video), cues=cues or
 r['critique'] = seguro('critique', lambda: api.critique(str(video)))
 for fx, t in efectos:
     nombre = fx.get('archivo', fx['tipo'])
-    d = seguro('describe ' + nombre, lambda: api.describe(str(video), start=max(0.0, t - 0.15), end=t + 0.6, top=5))
-    r['efectos'].append({'efecto': nombre, 'palabra': fx['palabra'], 't': round(t, 2), 'describe': d})
+    # solo: el archivo del efecto sin voz ni música (en la mezcla la voz tapa la lectura: earshot pide escuchar "stems")
+    solo = seguro('solo ' + nombre, lambda: api.describe(str(B / fx['archivo']), top=5)) if fx.get('archivo') else None
+    mez = seguro('mezcla ' + nombre, lambda: api.measure(str(video), start=max(0.0, t - 0.15), end=t + 0.6)) \
+        if 'start' in str(getattr(api, 'measure', '')) else None
+    r['efectos'].append({'efecto': nombre, 'palabra': fx['palabra'], 't': round(t, 2), 'solo': solo,
+                         'en_la_mezcla': seguro('describe ' + nombre, lambda: api.describe(str(video), start=max(0.0, t - 0.15), end=t + 0.6, top=5))})
 (D / 'escucha.json').write_text(json.dumps(r, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
 
 
@@ -58,11 +62,20 @@ def corto(x, n=900):
     return s if len(s) <= n else s[:n] + '…'
 
 
+def mezcla(m):
+    if not isinstance(m, dict) or 'lufs' not in m:
+        return corto(m)
+    return (f"{m.get('lufs')} LUFS, pico {m.get('true_peak_dbtp')} dBTP, rango {m.get('lra_lu')} LU, "
+            f"recortes: {m.get('clipped_samples')}, estéreo: {'NO (mono)' if (m.get('side_to_mid_db') or 0) < -40 else 'sí'}")
+
+
 md = [f'# Escucha de earshot: {c} (id {pj["id"]})', '',
       'Lo que reconocen los modelos de earshot (no es gusto: el chiste lo juzga Valentín).', '',
-      '## Mezcla', corto(r['measure']), '', '## Sincronía y eventos (timeline)', corto(r['timeline'], 2500), '',
+      '## Mezcla', mezcla(r['measure']), '', '## Sincronía y eventos (timeline)', corto(r['timeline'], 2500), '',
       '## Puntaje general (critique)', corto(r['critique'], 2500), '', '## Cada efecto', '']
 for e in r['efectos']:
-    md.append(f'- **{e["efecto"]}** en «{e["palabra"]}» ({e["t"]} s): {corto(e["describe"], 400)}')
+    md.append(f'- **{e["efecto"]}** en «{e["palabra"]}» ({e["t"]} s)')
+    md.append(f'  - solo: {corto(e["solo"], 350)}')
+    md.append(f'  - en la mezcla: {corto(e["en_la_mezcla"], 250)}')
 (D / 'escucha.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
 print('\n'.join(md))
