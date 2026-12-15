@@ -593,6 +593,14 @@ def subir(carpetas, forzar=False):
         sys.exit('subir: no subo nada hasta arreglar los errores (o usar --forzar)')
     rutas = []
     for c in carpetas:
+        # (15/12) si cambió el dibujo, el guion, la voz o los tiempos, el video armado quedó viejo: se borra para que
+        # publicar lo vuelva a filmar (pasó con los ácaros: publicar copió la versión con loop)
+        pj0 = plugin(c)
+        vid = f'demo/plugin/{c}/video.mp4'
+        cambios = sh('git', 'status', '--porcelain', '--', f'demo/plugin/{c}', *( [f'demo/manual/{pj0["base"]}'] if pj0 else []))
+        if os.path.exists(f'{REPO}/{vid}') and any(l and not l.endswith(('video.mp4', 'qa.txt')) for l in cambios.splitlines()):
+            sh('git', 'rm', '-q', '--cached', '--ignore-unmatch', vid); os.remove(f'{REPO}/{vid}')
+            print(f'subir: {c} cambió → borro el video.mp4 viejo (armar/publicar lo filma de nuevo)')
         rutas.append(f'demo/plugin/{c}')
         pj = plugin(c)
         if pj and os.path.isdir(f'{REPO}/demo/manual/{pj["base"]}'):

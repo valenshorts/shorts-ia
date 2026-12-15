@@ -19,10 +19,10 @@ on:
 permissions:
   contents: write
 
-# (15/12) una fila por video: dos chats armando videos distintos ya no se cancelan entre sí
-# (GitHub deja una sola corrida en espera por grupo y cancela la anterior)
+# (15/12) armar: una fila por video (dos chats armando videos distintos no se cancelan entre sí).
+# publicar: todos en una sola fila, porque tocan la misma cola (ideas.json) y en paralelo chocan al guardar.
 concurrency:
-  group: demo-${{ github.event.inputs.carpeta }}
+  group: ${{ github.event.inputs.accion == 'publicar' && 'demo-publicar' || format('demo-{0}', github.event.inputs.carpeta) }}
   cancel-in-progress: false
 
 jobs:
