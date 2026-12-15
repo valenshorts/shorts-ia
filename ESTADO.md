@@ -1,4 +1,4 @@
-# Estado automático (15/12 15:57)
+# Estado automático (15/12 16:02)
 
 **Próximo id libre: 199**  ·  próximo día libre en YouTube: 2026-12-17
 
@@ -6,7 +6,7 @@
 Programados: ninguno
 En cola sin subir: 14 (16/12: 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196; 17/12: 197; 31/12: 177)
 Hay material hasta el 31/12 (26679 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184), bagre (198)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
@@ -50,3 +50,4 @@ Todo OK
 18. 10/12 10/12 bora18t (id 184, Bora 1.8T, 48 s) ARMADO sin publicar, sin nombrar a nadie: Valentín lo mira. Si da OK: canal.py publicar bora18t + TikTok (outputs/bora18t.mp4).
 19. 15/12 15/12 Tanda 185-196 (medusa, payaso, pollo, cymothoa, escarabajo, tiburón, sapo, murciélago, ura, pez gota, anguila, mantis): TODOS en cola YT/IG. TikTok programados: pez_gota 15/12 13:00, cymothoa 15/12 19:00, mantis 15/12 21:30, pez_payaso 16/12 13:00 (LOOP). FALTAN en TikTok (Chrome se desconectó): medusa 16/12 19:00 (LOOP, esperar decisión), sapo 16/12 21:30, anguila 17/12 13:00, pollo 17/12 19:00, murcielago 17/12 21:30, tiburon 18/12 13:00, escarabajo 18/12 19:00, moscardon 18/12 21:30. Partes en /home/claude/tt (se rehacen con tt archivo). Valentín dijo que el loop no lo convenció: preguntar si recortar el final de medusa/payaso (sin ElevenLabs) o dejarlos.
 20. 15/12 15/12 ácaros 197 (serie #4) LISTO en todo: YouTube 17/12 (corto), Instagram sale solo después, TikTok programado 17/12 19:00. Primer video con earshot + titular GSAP: a Valentín le encantó; el loop final NO (regla cambiada en CLAUDE.md).
+21. 15/12 15/12 bagre (id 198, serie #4, pedido de tinchoo, 42,9 s) ARMADO sin publicar: termina en 'no mees, pelandrún' (sin loop; voz recortada y remezclada sin ElevenLabs). Si Valentín da OK: canal.py publicar bagre + TikTok a las 19:00 (outputs/bagre.mp4).
