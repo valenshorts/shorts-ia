@@ -1,0 +1,388 @@
+{
+  "id": "198",
+  "pause": 0.12,
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ]
+  ],
+  "pedido": "tinchoo",
+  "estrella": true,
+  "title": "El bagre: el bigote es una lengua, saborea con el orto y es un hotel de parásitos",
+  "nota": "v2 15/12: guion nuevo + earshot + titular GSAP.",
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "El bagre es el hijo de puta más asqueroso del río, con bigote de cana de los ochenta."
+    },
+    {
+      "key": "bigote",
+      "text": "Y ese bigote de mierda no es facha, boludo: es una lengua para saborear el barro."
+    },
+    {
+      "key": "papilas",
+      "text": "Tiene cien mil papilas gustativas. Vos tenés diez mil. Es una lengua con aletas, el sorete."
+    },
+    {
+      "key": "orto",
+      "text": "Las tiene hasta en la cola: si se sienta en una pizza, la saborea con el orto."
+    },
+    {
+      "key": "hotel",
+      "text": "Y es un hotel de parásitos: en bagres del Paraná encontraron casi cincuenta tipos, la concha de la lora."
+    },
+    {
+      "key": "bichos",
+      "text": "Gusanos en la panza, piojos en las agallas, y el papafrita ni se mosquea."
+    },
+    {
+      "key": "candiru",
+      "text": "Su primo, el candirú, se mete en las agallas de otros peces y les chupa la sangre, el vampiro de cuarta."
+    },
+    {
+      "key": "pito",
+      "text": "Dicen que se te mete por el pito si meás en el río. Casi seguro es verso, pelandrún."
+    },
+    {
+      "key": "cierre",
+      "text": "Y si lo agarrás, te saborea la mano. El asqueroso sos vos, gil de goma. Y vos también, tinchoo."
+    }
+  ],
+  "keywords": [
+    "bagre",
+    "bigote",
+    "lengua",
+    "barro",
+    "papilas",
+    "cien",
+    "diez",
+    "aletas",
+    "cola",
+    "pizza",
+    "orto",
+    "parásitos",
+    "paraná",
+    "cincuenta",
+    "gusanos",
+    "piojos",
+    "agallas",
+    "candirú",
+    "sangre",
+    "vampiro",
+    "pito",
+    "río",
+    "verso",
+    "mano",
+    "tinchoo"
+  ],
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/barro.wav",
+      "escena": 0,
+      "palabra": "asqueroso",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/lengua.wav",
+      "escena": 1,
+      "palabra": "lengua",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ticks.wav",
+      "escena": 2,
+      "palabra": "cien",
+      "gain": 0.35
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pedito.wav",
+      "escena": 3,
+      "palabra": "orto",
+      "gain": 0.6
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 4,
+      "palabra": "hotel",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/gusanos.wav",
+      "escena": 5,
+      "palabra": "gusanos",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/mosca.wav",
+      "escena": 5,
+      "palabra": "mosquea",
+      "gain": 0.4
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/chupa.wav",
+      "escena": 6,
+      "palabra": "chupa",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/sting.wav",
+      "escena": 6,
+      "palabra": "vampiro",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pis.wav",
+      "escena": 7,
+      "palabra": "meás",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/scratch.wav",
+      "escena": 7,
+      "palabra": "verso",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/lengua.wav",
+      "escena": 8,
+      "palabra": "mano",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/slap.wav",
+      "escena": 8,
+      "palabra": "asqueroso",
+      "gain": 0.6
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/logo.wav",
+      "escena": 8,
+      "palabra": "tinchoo",
+      "gain": 0.55
+    }
+  ],
+  "serie": 5,
+  "idea": {
+    "title": "El bagre: el bigote es una lengua, saborea con el orto y es un hotel de parásitos",
+    "yt_title": "Este pez saborea con el orto 🐟",
+    "narration": "Y ese bigote de mierda no es facha, boludo: es una lengua para saborear el barro. Tiene cien mil papilas gustativas. Vos tenés diez mil. Es una lengua con aletas, el sorete. Las tiene hasta en la cola: si se sienta en una pizza, la saborea con el orto. Y es un hotel de parásitos: en bagres del Paraná encontraron casi cincuenta tipos, la concha de la lora. Gusanos en la panza, piojos en las agallas, y el papafrita ni se mosquea. Su primo, el candirú, se mete en las agallas de otros peces y les chupa la sangre, el vampiro de cuarta. Dicen que se te mete por el pito si meás en el río. Casi seguro es verso, pelandrún. Y si lo agarrás, te saborea la mano. El asqueroso sos vos, gil de goma. Y vos también, tinchoo.",
+    "scenes": [
+      {
+        "image": "cartoon bagre"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "bagre",
+      "candiru",
+      "peces",
+      "parásitos",
+      "animales",
+      "río paraná"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "lengua",
+      "parásitos"
+    ],
+    "question": "¿Qué bicho querés que putee en el #6? 👇",
+    "tiktok": "Este bicho tiene la lengua en el bigote, saborea con el orto y anda con casi 50 tipos de parásitos encima como si nada 🐟 Y si lo agarrás, te está saboreando la mano. El bicho más hijo de puta #5, pedido de tinchoo. ¿Qué bicho querés que putee en el #6? 👇 El #6 lo eligen los subs 👑 #bagre #pesca #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-18"
+  }
+}
