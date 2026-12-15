@@ -165,11 +165,13 @@ def pill(lz, x, y, txt, col, alinear, hab, t):
     if hab:
         parlante(d, int(x0 + 58 + tw + 6), y + 10, (255, 255, 255), t)
 
+CW_PANEL = 150     # cartas de los costados grandes, como Santi (Valentín 15/12: se veían chiquitas)
+
 def panel(lz, k, x, y, alinear, jugadas, hab, t, alfa):
     pill(lz, x, y, APODO[k], COL[k], alinear, hab, t)
     if alfa <= 0:
         return
-    cw, gap = 96, 10
+    cw, gap = CW_PANEL, 12
     x0 = x if alinear == "izq" else x - (3 * cw + 2 * gap)
     for i, n in enumerate(G["manos"][k]):
         c = carta(n, cw)
@@ -400,8 +402,8 @@ def cuadro(nf):
         jug = jugadas_en(s, t)
         q_h = habla(t)
         al = alfa_cartas(t)
-        panel(capa, "claude", 34, 400, "izq", jug, q_h == "claude", t, al)
-        panel(capa, "gpt", W - 34, 400, "der", jug, q_h == "gpt", t, al)
+        panel(capa, "claude", 34, 360, "izq", jug, q_h == "claude", t, al)
+        panel(capa, "gpt", W - 34, 360, "der", jug, q_h == "gpt", t, al)
         pts = s.get("puntos_nuevos") if s.get("puntos_nuevos") and t > s["t1"] - 0.9 else s["puntos"]
         sombra(capa, (W - 34 - 230, 34, W - 34, 334), r=10, a=110, blur=12)
         capa.alpha_composite(anotador(pts), (W - 34 - 230, 34))
