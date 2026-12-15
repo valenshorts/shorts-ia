@@ -33,7 +33,12 @@ jobs:
               try:
                   out.write_bytes(urllib.request.urlopen(req, timeout=600).read()); print("ok", out, out.stat().st_size)
               except urllib.error.HTTPError as e:
-                  print("ERROR", t["nombre"], e.code, e.read()[:500]); raise SystemExit(1)
+                  msg = e.read()[:500]
+                  print("ERROR", t["nombre"], e.code, msg)
+                  if b"music_generation" in msg:
+                      print("::warning::La API key de ElevenLabs no tiene el permiso music_generation. Activarlo en elevenlabs.io > API Keys y volver a correr.")
+                      raise SystemExit(0)
+                  raise SystemExit(1)
           PY
       - name: Guardar
         run: |

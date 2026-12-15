@@ -2,7 +2,7 @@
 // Los navegadores no dejan sonar nada hasta el primer toque del usuario: se desbloquea solo en ese momento.
 const Sonido = (() => {
   const CLAVE = 'proyecto_truco_sonido';
-  const cfg = Object.assign({ musica: 0.35, efectos: 0.8, voces: 0.95, mudo: false, miVoz: 'vos' },
+  const cfg = Object.assign({ musica: 0.3, efectos: 0.8, voces: 0.95, mudo: false, miVoz: 'vos', charla: 'poca' },
     (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } })());
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(cfg)); } catch {} };
 
@@ -119,9 +119,10 @@ const Sonido = (() => {
 
 // Personajes rivales: cada uno con su voz y su forma de jugar
 const PERSONAJES = {
-  tano: { nombre: 'El Tano', voz: 'tano', color: '#e5484d', emoji: '🧔', frase: 'Canta todo. Miente más de lo que juega.', pers: { bluff: 1.8, envido: 1 } },
-  pepa: { nombre: 'La Pepa', voz: 'pepa', color: '#c77dff', emoji: '👩', frase: 'Te lee la cara. Con el envido no perdona.', pers: { bluff: 0.9, envido: 3 } },
-  ramon: { nombre: 'Don Ramón', voz: 'ramon', color: '#4c8dff', emoji: '👴', frase: '40 años de club. Juega seguro y no regala nada.', pers: { bluff: 0.4, envido: -1 } },
-  gringo: { nombre: 'El Gringo', voz: 'gringo', color: '#22a061', emoji: '🤠', frase: 'Recién aprende. A veces le sale cualquiera… y gana.', pers: { bluff: 2.4, envido: 0 } },
+  tano: { nombre: 'El Tano', voz: 'tano', color: '#e5484d', ini: 'T', frase: 'Canta todo y miente más de lo que juega.', pers: { bluff: 1.8, envido: 1 } },
+  pepa: { nombre: 'La Pepa', voz: 'pepa', color: '#a46bff', ini: 'P', frase: 'Te lee la cara. Con el envido no perdona.', pers: { bluff: 0.9, envido: 3 } },
+  ramon: { nombre: 'Don Ramón', voz: 'ramon', color: '#3d7bff', ini: 'R', frase: '40 años de club. Juega seguro.', pers: { bluff: 0.4, envido: -1 } },
+  gringo: { nombre: 'El Gringo', voz: 'gringo', color: '#22a061', ini: 'G', frase: 'Recién aprende. Le sale cualquiera… y gana.', pers: { bluff: 2.4, envido: 0 } },
 };
 const VOCES_JUGADOR = { vos: 'Voz de Proyecto Truco', tano: 'El Tano', pepa: 'La Pepa', ramon: 'Don Ramón', gringo: 'El Gringo', no: 'Sin voz' };
+const CHARLA = { nada: 'Solo los cantos', poca: 'Poca (recomendado)', mucha: 'Mucha (chicanas y relator)' };

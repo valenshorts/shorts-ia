@@ -4,38 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Proyecto Truco · Torneos de truco online</title>
-<meta name="claude:search" content="Prototipo de un sitio para jugar truco argentino online contra rivales con voz propia y anotarse en copas de 8, 16 y 32 con fase de grupos, un mundial de 64 con tercer puesto y torneos privados con código. Tiene mesa con cartas españolas sobre paño verde, música de milonga, voces que cantan truco y envido, bono diario, ranking y tienda de monedas simulada. Estilo oscuro con amarillo, parecido a un lobby de juegos de cartas online.">
-<meta name="theme-color" content="#0b0d12">
+<meta name="claude:search" content="Prototipo de un sitio para jugar truco argentino online contra cuatro rivales con voz propia y anotarse en copas de 8, 16 y 32 con fase de grupos, un mundial de 64 con tercer puesto y torneos privados con código. Mesa con cartas españolas sobre paño verde, música de acordeón, voces que cantan truco y envido, bono diario, misiones, ranking, foto de perfil y tienda de monedas con packs, oferta del día, pack de arranque y pase VIP (pago simulado, preparado para Mercado Pago). Estilo oscuro, limpio, con amarillo.">
+<meta name="theme-color" content="#0c0f14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-jugar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="15" rx="2"/><path d="M15.5 6.5 20 8l-4 13-3.5-1.1"/></symbol>
+  <symbol id="i-copas" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.5a2.5 2.5 0 0 0 2.6 3.9M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9M12 13v4M8.5 20.5h7M10 17h4"/></symbol>
+  <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
+  <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+</svg>
 <header class="barra">
-  <a href="#/"><img class="logo" src="img/logo.webp" alt="Proyecto Truco"></a>
+  <a href="#/" class="logo-link"><img class="logo" src="img/logo.webp" alt="Proyecto Truco"></a>
   <nav>
     <a href="#/" data-r="">Inicio</a>
     <a href="#/jugar" data-r="jugar">Jugar</a>
     <a href="#/copas" data-r="copas">Copas</a>
     <a href="#/ranking" data-r="ranking">Ranking</a>
     <a href="#/tienda" data-r="tienda">Tienda</a>
-    <a href="#/perfil" data-r="perfil">Perfil</a>
   </nav>
-  <button class="sonido" id="sonido" aria-label="Sonido">🔊</button>
-  <div class="monedas"><span id="monedas"></span><a class="mas" href="#/tienda" aria-label="Comprar monedas">+</a></div>
+  <a class="monedas" href="#/tienda" aria-label="Tus monedas, comprar más"><span id="monedas"></span><span class="mas">+</span></a>
+  <a class="yo-btn" href="#/perfil" id="yoBtn" aria-label="Tu perfil"></a>
 </header>
 <main id="app"></main>
 <nav class="pestañas">
-  <a href="#/" data-r=""><span>🏠</span>Inicio</a>
-  <a href="#/jugar" data-r="jugar"><span>🃏</span>Jugar</a>
-  <a href="#/copas" data-r="copas"><span>🏆</span>Copas</a>
-  <a href="#/ranking" data-r="ranking"><span>🏅</span>Ranking</a>
-  <a href="#/tienda" data-r="tienda"><span>🪙</span>Tienda</a>
-  <a href="#/perfil" data-r="perfil"><span>👤</span>Perfil</a>
+  <a href="#/" data-r=""><svg><use href="#i-inicio"/></svg>Inicio</a>
+  <a href="#/jugar" data-r="jugar"><svg><use href="#i-jugar"/></svg>Jugar</a>
+  <a href="#/copas" data-r="copas"><svg><use href="#i-copas"/></svg>Copas</a>
+  <a href="#/ranking" data-r="ranking"><svg><use href="#i-ranking"/></svg>Ranking</a>
+  <a href="#/tienda" data-r="tienda"><svg><use href="#i-tienda"/></svg>Tienda</a>
 </nav>
 <script src="audio.js"></script>
 <script src="motor.js"></script>
 <script src="torneos.js"></script>
+<script src="pagos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

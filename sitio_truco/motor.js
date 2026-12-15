@@ -187,7 +187,9 @@ const Truco = (() => {
         const gana = a > b ? 0 : b > a ? 1 : this.manoDe;
         // falta envido a 30 con el que va ganando en las malas: se lleva el partido
         if (cadena.includes('falta') && this.meta === 30 && Math.max(...this.pts) < 15) q = this.meta - this.pts[gana];
-        this.anotar(`Envido: ${this.nombres[0]} ${a}, ${this.nombres[1]} ${b}. Gana ${this.nombres[gana]} (+${q}).`);
+        // se dicen los tantos como en la mesa: el mano dice los suyos; el otro solo si le gana, si no "son buenas"
+        const m = this.manoDe, o = 1 - m, t = this.envidoTengo;
+        this.anotar(`Envido: ${this.nombres[m]} ${t[m]}, ${this.nombres[o]} ${gana === o ? t[o] : 'son buenas'}. Gana ${this.nombres[gana]} (+${q}).`);
         this.emitir({ tipo: 'envido', tantos: [a, b], gana, q });
         this.sumar(gana, q);
       }

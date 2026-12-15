@@ -1,8 +1,8 @@
 """Música de fondo del sitio (sin IA ni licencias: se sintetiza acá).
 
-Dos loops en La menor:
-  - lobby.mp3: milonga tranquila (guitarra criolla punteada + bajo + bandoneón sintetizado), ~70 s.
-  - mesa.mp3:  la misma milonga más despojada y suave para jugar sin que moleste, ~70 s.
+Tres loops en La menor con ACORDEÓN (musette sintetizado: tres lengüetas que tiemblan):
+  - lobby.mp3: vals criollo / chamamé en 3/4, acordeón a dúo en terceras + guitarra + bajo, ~55 s.
+  - mesa.mp3:  milonga despojada y suave para jugar sin que moleste, ~80 s.
   - final.mp3: versión con más empuje para las finales de torneo.
 
 Uso: python3 sitio_truco/herramientas/musica.py sitio_truco/audio/musica
@@ -63,6 +63,46 @@ def bandoneon(f, dur, vol=1.0):
     salida = np.minimum(1, (dur - t) / 0.12).clip(0, 1)
     fuelle = 0.85 + 0.15 * np.sin(np.pi * np.minimum(1, t / max(dur, 0.01)))
     return s * ataque * salida * fuelle * vol * 0.22
+
+
+def acordeon(f, dur, vol=1.0, musette=True):
+    """Acordeón: tres lengüetas (una afinada, una +14 y otra -12 cents: el 'musette' que tiembla),
+    onda de lengüeta (pulso angosto + sierra), formantes de la caja y fuelle que respira."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    det = [1.0, 2 ** (14 / 1200), 2 ** (-12 / 1200)] if musette else [1.0, 2 ** (5 / 1200)]
+    s = np.zeros(n)
+    for k, d in enumerate(det):
+        ph = (np.cumsum(np.full(n, f * d)) / SR + rng.uniform()) % 1
+        pulso = np.where(ph < 0.18, 1.0, -0.22)
+        sierra = 2 * ph - 1
+        s += (0.55 * pulso + 0.45 * sierra) * (1.0 if k == 0 else 0.8)
+    s -= s.mean()
+    # caja: realce de formantes y corte de agudos
+    b1 = sosfilt(butter(2, [900, 1700], 'band', fs=SR, output='sos'), s)
+    b2 = sosfilt(butter(2, [2200, 3400], 'band', fs=SR, output='sos'), s)
+    s = sosfilt(butter(2, min(5200, f * 9), 'low', fs=SR, output='sos'), s) + 0.6 * b1 + 0.3 * b2
+    ataque = np.minimum(1, t / 0.035) ** 1.5
+    salida = np.clip((dur - t) / 0.07, 0, 1)
+    fuelle = 0.9 + 0.1 * np.sin(2 * np.pi * 0.9 * t + rng.uniform(0, 6))
+    return s * ataque * salida * fuelle * vol * 0.16
+
+
+ESCALA = ['A', 'B', 'C', 'D', 'E', 'F', 'G#']
+
+
+def tercera_abajo(nota):
+    """Nota diatónica una tercera abajo (La menor armónica): el dúo de chamamé/vals."""
+    nombre = nota[:-1]; o = int(nota[-1])
+    i = ESCALA.index('G#' if nombre == 'G' else nombre)
+    nueva = ESCALA[(i - 2) % 7]
+    if nombre in ('C', 'D', 'F', 'G', 'A') and nueva == 'G#': nueva = 'G'   # en los pasajes de Do/Sol, sol natural
+    # la octava cambia al pasar por C
+    orden = lambda n_, o_: o_ * 12 + {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'G#': 8, 'A': 9, 'B': 11}[n_]
+    o2 = o
+    while orden(nueva, o2) >= orden(nombre, o): o2 -= 1
+    while orden(nueva, o2) < orden(nombre, o) - 5: o2 += 1
+    return f"{nueva}{o2}"
 
 
 def bombo(dur=0.35):
@@ -149,6 +189,8 @@ def pista(modo):
                 for m, nt in enumerate(arriba):  # rasguido: cuerdas apenas desfasadas
                     poner(guit, c(hz(nt), 0.9, 0.55, 0.9965), t0 + pos * SEMI + m * 0.012, 0.35 * acento)
             if modo == 'final':
+                for p in (3, 6):
+                    for nt in notas[2:5]: poner(mel, acordeon(hz(nt), SEMI * 1.2, 0.28, musette=False), t0 + p * SEMI)
                 poner(perc, bombo(), t0, 0.8); poner(perc, bombo(), t0 + 3 * SEMI, 0.45); poner(perc, bombo(), t0 + 6 * SEMI, 0.6)
                 for p in (2, 4, 7): poner(perc, escobilla(), t0 + p * SEMI, 0.35)
             elif modo == 'lobby':
@@ -161,7 +203,9 @@ def pista(modo):
                 d = dur * SEMI
                 if nota != '-':
                     f = hz(nota) * (0.5 if modo == 'mesa' else 1)
-                    poner(mel, bandoneon(f, d * 0.95, 0.6 if modo == 'mesa' else 1.0), tt)
+                    poner(mel, acordeon(f, d * 0.95, 0.55 if modo == 'mesa' else 1.0, musette=modo != 'mesa'), tt)
+                    if modo == 'final':  # dúo en terceras
+                        poner(mel, acordeon(hz(tercera_abajo(nota)), d * 0.95, 0.6), tt)
                 tt += d
 
     lp = lambda x, f: sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
@@ -179,6 +223,73 @@ def pista(modo):
     return (mezcla * 0.89).astype(np.float32)
 
 
+# ===== Lobby: vals criollo / chamamé en 3/4, acordeón a dúo en terceras =====
+PROG_V = ['Am', 'Am', 'E7', 'E7', 'E7', 'E7', 'Am', 'Am', 'Am', 'Am', 'Dm', 'Dm', 'E7', 'E7', 'Am', 'Am',
+          'C', 'C', 'G7', 'G7', 'G7', 'G7', 'C', 'C', 'F', 'F', 'Am', 'Am', 'E7', 'E7', 'Am', 'Am']
+# corcheas por compás (6)
+MEL_V = [
+    [('E5', 2), ('A5', 2), ('G#5', 1), ('A5', 1)], [('B5', 3), ('A5', 1), ('E5', 2)],
+    [('D5', 2), ('G#5', 2), ('F5', 1), ('E5', 1)], [('D5', 4), ('-', 2)],
+    [('B4', 2), ('E5', 2), ('D5', 1), ('C5', 1)], [('B4', 3), ('C5', 1), ('D5', 2)],
+    [('C5', 2), ('B4', 2), ('A4', 2)], [('A4', 4), ('-', 2)],
+    [('A4', 2), ('C5', 2), ('E5', 2)], [('A5', 3), ('G#5', 1), ('A5', 2)],
+    [('F5', 2), ('E5', 2), ('D5', 2)], [('A5', 4), ('F5', 2)],
+    [('E5', 2), ('D5', 2), ('C5', 1), ('B4', 1)], [('G#4', 2), ('B4', 2), ('E5', 2)],
+    [('A4', 6)], [('-', 2), ('E5', 2), ('G#4', 2)],
+    [('G5', 2), ('E5', 2), ('C5', 2)], [('E5', 3), ('D5', 1), ('C5', 2)],
+    [('D5', 2), ('F5', 2), ('B4', 2)], [('D5', 4), ('-', 2)],
+    [('F5', 2), ('D5', 2), ('B4', 1), ('G5', 1)], [('F5', 3), ('E5', 1), ('D5', 2)],
+    [('E5', 2), ('C5', 2), ('G5', 2)], [('E5', 4), ('-', 2)],
+    [('A5', 2), ('F5', 2), ('C5', 2)], [('A5', 3), ('G#5', 1), ('F5', 2)],
+    [('E5', 2), ('C5', 2), ('A4', 2)], [('C5', 3), ('D5', 1), ('E5', 2)],
+    [('D5', 2), ('B4', 2), ('G#4', 2)], [('B4', 3), ('C5', 1), ('D5', 2)],
+    [('C5', 2), ('B4', 2), ('A4', 2)], [('A4', 6)],
+]
+BPM_V = 138
+
+
+def vals():
+    corchea = 60 / BPM_V / 2
+    compases = len(PROG_V); vueltas = 2
+    largo = int(SR * corchea * 6 * compases * vueltas) + SR * 2
+    guit = np.zeros(largo); bajo = np.zeros(largo); mel = np.zeros(largo); izq = np.zeros(largo)
+
+    def poner(dest, señal, t0, vol=1.0):
+        i = int(t0 * SR); j = min(len(dest), i + len(señal)); dest[i:j] += señal[: j - i] * vol
+
+    cache = {}
+    def c(f, d, br, am):
+        k = (round(f, 2), round(d, 2), br, am)
+        if k not in cache: cache[k] = cuerda(f, d, br, am)
+        return cache[k]
+
+    for v in range(vueltas):
+        for k, ac in enumerate(PROG_V):
+            t0 = (v * compases + k) * corchea * 6
+            notas = ACORDES[ac]
+            # bajo en el 1 (alterna fundamental y quinta), acordes del acordeón y rasguido en el 2 y el 3
+            poner(bajo, c(hz(notas[0] if k % 2 == 0 else notas[1]), 1.0, 0.3, 0.9975), t0, 0.9)
+            for p in (2, 4):
+                for nt in notas[2:5]: poner(izq, acordeon(hz(nt), corchea * 1.1, 0.3, musette=False), t0 + p * corchea)
+                for m, nt in enumerate(notas[1:]): poner(guit, c(hz(nt), 0.6, 0.5, 0.996), t0 + p * corchea + m * 0.01, 0.22)
+            tt = t0
+            for nota, dur in MEL_V[k]:
+                d = dur * corchea
+                if nota != '-' and not (v == 0 and k < 2 and False):
+                    poner(mel, acordeon(hz(nota), d * 0.93, 1.0), tt)
+                    if v == 1 or k >= 16:  # la segunda parte y la segunda vuelta, a dúo
+                        poner(mel, acordeon(hz(tercera_abajo(nota)), d * 0.93, 0.62), tt)
+                tt += d
+    lp = lambda x, f: sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
+    mezcla = lp(guit, 3800) * 0.45 + lp(bajo, 900) * 0.6 + mel * 0.85 + izq * 0.55
+    mezcla = sosfilt(butter(1, 40, 'high', fs=SR, output='sos'), lp(mezcla, 9000))
+    mezcla = reverb(mezcla, mezcla=0.2)
+    fin = int(SR * corchea * 6 * compases * vueltas)
+    cola = mezcla[fin:fin + SR]; mezcla = mezcla[:fin].copy(); mezcla[: len(cola)] += cola
+    mezcla /= np.abs(mezcla).max() + 1e-9
+    return (mezcla * 0.89).astype(np.float32)
+
+
 def guardar(x, ruta):
     tmp = ruta.with_suffix('.raw')
     tmp.write_bytes(x.tobytes())
@@ -190,6 +301,7 @@ def guardar(x, ruta):
 if __name__ == '__main__':
     out = Path(sys.argv[1] if len(sys.argv) > 1 else 'sitio_truco/audio/musica')
     out.mkdir(parents=True, exist_ok=True)
-    for modo in ('lobby', 'mesa', 'final'):
+    guardar(vals(), out / 'lobby.mp3'); print('ok lobby')
+    for modo in ('mesa', 'final'):
         guardar(pista(modo), out / f'{modo}.mp3')
         print('ok', modo)
