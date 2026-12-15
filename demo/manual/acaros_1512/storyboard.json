@@ -1,0 +1,355 @@
+{
+ "id": "197",
+ "title": "Ácaros de la cara",
+ "nota": "Creado con canal.py nuevo el 15/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Estos hijos de puta viven en tu cara, y ahora mismo están cogiendo, boludo."
+  },
+  {
+   "key": "poros",
+   "text": "Miden un tercio de milímetro y viven metidos en los poros de tu nariz, la concha de la lora."
+  },
+  {
+   "key": "grasa",
+   "text": "Se morfan la grasa de tu piel: sos el tenedor libre de estos soretes."
+  },
+  {
+   "key": "vieja",
+   "text": "Y no te hagas el limpito: te los pasó tu vieja cuando naciste, gil de goma."
+  },
+  {
+   "key": "noche",
+   "text": "De día no aguantan la luz. A la noche salen del poro a buscar con quién garchar, los degenerados."
+  },
+  {
+   "key": "melatonina",
+   "text": "Y la pila la sacan de tu melatonina: vos te dormís y ellos se ponen de joda, los chantas."
+  },
+  {
+   "key": "orto",
+   "text": "Decían que no tenían orto. En 2022, con científicos de San Juan, descubrieron que sí. O sea: te cagan en la cara, la puta madre."
+  },
+  {
+   "key": "cierre",
+   "text": "Hay más acción en tu cara que en tu vida, pelotudo."
+  }
+ ],
+ "keywords": [
+  "cara",
+  "cogiendo",
+  "milímetro",
+  "poros",
+  "nariz",
+  "grasa",
+  "tenedor",
+  "vieja",
+  "naciste",
+  "luz",
+  "garchar",
+  "melatonina",
+  "2022",
+  "San Juan",
+  "orto",
+  "cagan",
+  "acción",
+  "vida",
+  "joda"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "wav",
+   "archivo": "sfx/slap.wav",
+   "escena": 0,
+   "palabra": "cara",
+   "gain": 0.55
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/poro.wav",
+   "escena": 1,
+   "palabra": "poros",
+   "gain": 0.6
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/pasitos.wav",
+   "escena": 1,
+   "palabra": "nariz",
+   "gain": 0.35
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/swish.wav",
+   "escena": 2,
+   "palabra": "tenedor",
+   "gain": 0.45
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/golpe.wav",
+   "escena": 3,
+   "palabra": "vieja",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/grillos.wav",
+   "escena": 4,
+   "palabra": "noche",
+   "gain": 0.6
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/pasitos.wav",
+   "escena": 4,
+   "palabra": "salen",
+   "gain": 0.4
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/lata.wav",
+   "escena": 5,
+   "palabra": "joda",
+   "gain": 0.55
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/sting.wav",
+   "escena": 6,
+   "palabra": "descubrieron",
+   "gain": 0.45
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/pedito.wav",
+   "escena": 6,
+   "palabra": "cagan",
+   "gain": 0.6
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/logo.wav",
+   "escena": 7,
+   "palabra": "pelotudo",
+   "gain": 0.55
+  }
+ ],
+ "idea": {
+  "title": "Ácaros de la cara",
+  "yt_title": "Ahora mismo hay bichos garchando en tu cara 🦠",
+  "narration": "Miden un tercio de milímetro y viven metidos en los poros de tu nariz, la concha de la lora. Se morfan la grasa de tu piel: sos el tenedor libre de estos soretes. Y no te hagas el limpito: te los pasó tu vieja cuando naciste, gil de goma. De día no aguantan la luz. A la noche salen del poro a buscar con quién garchar, los degenerados. Y la pila la sacan de tu melatonina: vos te dormís y ellos se ponen de joda, los chantas. Decían que no tenían orto. En 2022, con científicos de San Juan, descubrieron que sí. O sea: te cagan en la cara, la puta madre. Hay más acción en tu cara que en tu vida, pelotudo.",
+  "scenes": [
+   {
+    "image": "cartoon acaros de la cara"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "acaros",
+   "demodex",
+   "piel",
+   "bichos",
+   "animales"
+  ],
+  "playlist": "El bicho más hijo de puta",
+  "highlight": [
+   "tu cara",
+   "garchar"
+  ],
+  "question": "¿Qué bicho querés que putee en el #5? 👇",
+  "tiktok": "El bicho más hijo de puta #4: viven en tus poros, de noche salen a garchar por tu cara y encima te cagan encima 🦠 No te laves la cara que no sirve de nada. ¿Qué bicho querés que putee en el #5? 👇 El #5 lo eligen los subs 👑 #acaros #demodex #bichos #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-17"
+ },
+ "serie": 4,
+ "estrella": true
+}

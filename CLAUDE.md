@@ -12,6 +12,14 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
    si dice RECORTAR, recortar ahí (35-55 s) ANTES de dibujar. Recién después el `film.js`.
    Antes de dibujar: `python3 canal.py dibujos <palabra>` (perro, dog, sea, brain…) para reusar dibujos hechos.
    En el film.js, solo la línea de abajo del titular admite `*resaltado*` (en la de arriba se ven los asteriscos).
+2b. **Sonido con earshot (estándar desde los ácaros, 15/12; a Valentín le encantó):** un efecto por escena, fabricado
+   para ESA palabra (cachetada, plop, patitas, grillos, lata, pedito…), mono 48 kHz en `demo/manual/<base>/sfx/` y en
+   el storyboard `{"tipo": "wav", "archivo": "sfx/x.wav", "escena": N, "palabra": "…", "gain": 0.5}` (el pico cae en la
+   palabra solo). `earshot make "…" -o x.wav`; si dice "makes no X", receta (`earshot make --recipe x.json`). Referencia:
+   `demo/manual/acaros_1512/storyboard.json`. Después de armar: `earshot measure` del `voz.m4a` (pico ≤ -1 dBTP) y
+   chequear que cada efecto quede 6-13 dB sobre la música. El titular con curvas GSAP ya viene prendido en la plantilla
+   (`C.film([...], { titular: 'gsap' })`). Antes de gastar una corrida, filmar cuadros en el chat con el motor
+   (`/tmp/as`, `node engine/render.js sheet`) y una voz `--fake` para corregir el dibujo.
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
 4. `python3 canal.py publicar <c>` (también marca hecho el pedido). El workflow deja además la **versión corta para
@@ -48,7 +56,8 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
   de 40-50 s quedan en 40-55%. Por eso YouTube lleva el corte de `corto.py` (automático al publicar).
 - **Insulto también EN PANTALLA desde el primer segundo:** el titular de la escena 0 putea (censura con `#`: "Este hijo
   de p#ta / *vive sin cabeza*"; el `*` sigue siendo la palabra amarilla). `validar` da ERROR si no.
-- **Cierre en loop:** la última frase empalma con la primera ("…y por eso esta hija de puta—" y arranca de nuevo).
+- **Cierre: remate gracioso y punto** (Valentín 15/12: el loop NO lo convenció). Nada de empalmar con el arranque ni
+  "y mientras tanto…": la última frase es el chiste que se da vuelta hacia el espectador, y ahí termina.
 - **`tiktok` termina en pregunta** (mejor si pide un bicho: "¿Qué bicho querés que putee? 👇"). `validar` avisa si no.
 - **Títulos de YouTube sin "(pedido de X)"** (generate.py los saca solo). El nombre va en el video de TikTok.
 - **Las 19:00 son para el fuerte del día:** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
@@ -112,8 +121,18 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
   no se acomodan; para excluir uno a propósito: `{ libre: false }`. Lo que el motor NO sabe es dónde está la cara del
   bicho: eso sigue siendo cosa del film.js. `revisar` igual deja `denso_<c>.png` (1,5 cuadros por segundo).
 
+## Voz de ElevenLabs: nunca pagarla dos veces (Valentín 15/12)
+- El workflow guarda `voz.m4a` + `voz_sola.m4a` + `timeline.json` en el repo APENAS se genera la voz (commit "Voz: …"),
+  antes de filmar: si la corrida se corta o se cancela, la próxima la reusa.
+- `canal.py subir` sube SIEMPRE los cambios del motor (render.py, _base/, canal.py, workflows…) junto con el video:
+  nunca lanzar `armar` con cambios del motor sin subir (la corrida usaría el código viejo).
+- Cada video tiene su propia fila en GitHub (concurrency por carpeta): otro chat armando otro video ya no cancela el tuyo.
+- Para cambiar sonido/música/efectos sin voz nueva: remezclar desde `voz_sola.m4a`. Para cortar el final, recortar la
+  voz y el timeline (como se hizo con los ácaros), no regenerarla.
+
 ## Prohibido
-- Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
+- Tocar secretos/tokens; hacer videos con IA de Hugging Face (bajar de ahí los modelos de ESCUCHA de earshot sí está
+  permitido: Valentín 15/12); "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
   publicar videos congelados; arrancar tandas sin que las pida; publicar 135, 136 ni 140 (exclusivo de suscriptores).
 
 ## Cómo hablarle
@@ -135,10 +154,15 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
   falte (`earshot make "…"`, `earshot sfx` / `earshot kit`, sin red ni modelos). Instalar: `pip install --break-system-packages
   "earshot @ git+https://github.com/Leonxlnx/earshot"`. Openverse (efectos con licencia libre) anda en GitHub Actions
   y en la compu; en la nube de Claude suele estar bloqueado. Efectos `by`: crédito en la descripción.
-- **gsap / hyperframes**: disponibles para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del
-  canal SIGUE siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
+- **Escucha automática** (15/12): `canal.py escuchar <c>` lanza el workflow `escuchar.yml` (GitHub sí llega a
+  huggingface.co) y deja `demo/plugin/<c>/escucha.md`: qué suena en cada efecto, si cae sobre su palabra, volumen y
+  puntaje general. `canal.py todo` la corre sola al final. Leerla antes de publicar; si un efecto suena a otra cosa o
+  queda tapado, cambiarlo. En el chat también anda si Valentín habilitó huggingface.co y download.pytorch.org
+  (Configuración → Capacidades de claude.ai): `pip install "earshot[listen] @ git+…"` + torch CPU.
+- **gsap**: ya integrado al motor del canal (titular `{ titular: 'gsap' }`, en la plantilla de `nuevo`).
+- **hyperframes**: para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del canal SIGUE
+  siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
 - **rea-video** (skill): desarma un video de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
   y arma el plan para replicarlo. Usarla cuando Valentín pase un video para copiar el estilo (ej. el truco estilo
   Fiorino de la nota del 09/12). Aprender la técnica, no copiar imágenes ni música ajenas.
-- **Próximo chat (pedido 15/12):** antes de arrancar, proponerle a Valentín qué mejorar en el PRÓXIMO video con estas
-  cuatro herramientas (ver la nota en notas.md) y borrar la nota cuando lo haya visto.
+- (15/12) Ya probado con los ácaros (197) y aprobado por Valentín: earshot + titular GSAP son el estándar de todos los videos nuevos.

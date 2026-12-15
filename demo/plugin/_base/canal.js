@@ -131,20 +131,49 @@
       if (o.face) o.face(ctx); }
     ctx.restore();
   };
-  function head(ctx, t, kick, h1, a) {
-    const p = clamp((t - a) / 0.3), e = ease.outCubic(p), dy = (1 - e) * 24;
+  // curvas de GSAP (15/12): back.out y elastic.out, para los titulares que entran por letra o por palabra
+  const backOut = (p, k = 1.70158) => { const q = p - 1; return 1 + (k + 1) * q * q * q + k * q * q; };
+  const elasticOut = (p, per = 0.32) => (p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p - per / 4) * 2 * Math.PI / per) + 1);
+  // modo: null (como siempre) | 'letras' (cada letra cae con back.out y stagger, la amarilla rebota con elastic.out)
+  //       | 'palabras' (cada palabra sube con back.out, 70 ms entre una y otra). Lo prende C.film(..., { titular: 'gsap' }).
+  function head(ctx, t, kick, h1, a, modo) {
+    const p = clamp((t - a) / 0.3), e = ease.outCubic(p), dy = modo ? 0 : (1 - e) * 24;
     if (p <= 0) return;
     ctx.save(); ctx.globalAlpha = p; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    font(ctx, 40, 800); ctx.fillStyle = TEAL; ctx.letterSpacing = '3px'; ctx.fillText(kick.toUpperCase(), CX, 214 + dy); ctx.letterSpacing = '0px';
+    font(ctx, 40, 800); ctx.fillStyle = TEAL; ctx.letterSpacing = '3px';
+    { const K = kick.toUpperCase(); const n = modo ? Math.min(K.length, Math.floor((t - a) / 0.022) + 1) : K.length; ctx.fillText(K.slice(0, n), CX, 214 + dy); }
+    ctx.letterSpacing = '0px'; ctx.globalAlpha = 1;
     let hs = 96; font(ctx, hs, 900);
     { const longest = Math.max(...h1.toUpperCase().replace(/\*/g, '').split(' ').map((w) => ctx.measureText(w).width)); if (longest > 900) { hs = 96 * 900 / longest; font(ctx, hs, 900); } }
     const words = h1.toUpperCase().split(' ').map((w) => ({ w: w.replace(/\*/g, '').replace(/#/g, '*'), y: /\*/.test(w) }));  // # = censura ("P#TA" se ve "P*TA")
     const lines = [[]]; let lw = 0; const sp = ctx.measureText(' ').width;
     for (const w of words) { const ww = ctx.measureText(w.w).width; if (lines[lines.length - 1].length && lw + sp + ww > 900) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...w, ww }); lw += (lw ? sp : 0) + ww; }
+    let n = 0, wi = 0;  // contador de letras y de palabras (para el stagger)
     lines.forEach((ln, li) => {
       const tw = ln.reduce((s, w) => s + w.ww, 0) + sp * (ln.length - 1); let x = CX - tw / 2; const y = 308 + li * 94 + dy;
       ctx.textAlign = 'left'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
-      for (const w of ln) { ctx.fillStyle = w.y ? YEL : '#FFFFFF'; ctx.fillText(w.w, x, y); x += w.ww + sp; }
+      for (const w of ln) {
+        ctx.fillStyle = w.y ? YEL : '#FFFFFF';
+        if (!modo) ctx.fillText(w.w, x, y);
+        else if (modo === 'palabras') {
+          const q = clamp((t - a - wi * 0.07) / 0.42); if (q > 0) {
+            const k = w.y ? elasticOut(q) : backOut(q, 2.2);
+            ctx.save(); ctx.globalAlpha = clamp(q * 3); ctx.translate(x + w.ww / 2, y - hs * 0.35 + (1 - k) * 60); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+            ctx.textAlign = 'center'; ctx.fillText(w.w, 0, hs * 0.35); ctx.restore(); }
+        } else {  // letras
+          let cx = x;
+          for (const ch of w.w) {
+            const cw = ctx.measureText(ch).width, q = clamp((t - a - n * 0.028) / (w.y ? 0.6 : 0.38));
+            if (q > 0) {
+              const k = w.y ? elasticOut(q) : backOut(q, 2.6), r = (1 - k) * (n % 2 ? 0.5 : -0.5);
+              ctx.save(); ctx.globalAlpha = clamp(q * 4); ctx.translate(cx + cw / 2, y - hs * 0.35 - (1 - k) * 140); ctx.rotate(r); ctx.scale(2.2 - 1.2 * k, 2.2 - 1.2 * k);
+              ctx.textAlign = 'center'; ctx.fillText(ch, 0, hs * 0.35); ctx.restore();
+            }
+            cx += cw; n++;
+          }
+        }
+        x += w.ww + sp; wi++; n++;
+      }
     });
     ctx.restore();
   }
@@ -185,7 +214,7 @@
         if (hd) { // franja oscura arriba para que el titular se lea sobre cualquier fondo
           const g = ctx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(8,13,43,0.88)'); g.addColorStop(0.7, 'rgba(8,13,43,0.5)'); g.addColorStop(1, 'rgba(8,13,43,0)');
           ctx.fillStyle = g; ctx.fillRect(0, 0, W, 560);
-          head(ctx, t, hd[0], hd[1], hd[2] === undefined ? s.a + 0.05 : hd[2]);
+          head(ctx, t, hd[0], hd[1], hd[2] === undefined ? s.a + 0.05 : hd[2], opts.titular === 'gsap' ? (i === 0 ? 'letras' : 'palabras') : null);
         }
         captions(ctx, t);
         G.decor(() => { ctx.save(); font(ctx, 28, 700); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.textAlign = 'center'; ctx.letterSpacing = '3.4px'; ctx.fillText('BOLUDATOS', CX, 124); ctx.restore(); });

@@ -28,7 +28,8 @@ Tandas:
   canal.py esperar  [id]            espera la corrida y dice si salió bien (si falla, muestra el error)
   canal.py revisar  carpetas…       duración, control, movimiento por escena y hoja chica (un cuadro por escena)
                                     (--tt: además versión TikTok < 3,7 MB para file_upload; --manual 125)
-  canal.py todo     carpetas…       subir + armar + esperar + revisar
+  canal.py todo     carpetas…       subir + armar + esperar + revisar + escuchar
+  canal.py escuchar carpetas…       earshot escucha el video en GitHub → demo/plugin/<c>/escucha.md (efectos, sync, volumen)
 Estado:
   canal.py estado                   cola de YouTube, ids, armados sin publicar, TikTok, pedidos, corridas, notas
   canal.py nota "texto"             agrega una nota a notas.md (lo que antes se escribía a mano en 03_ESTADO)
@@ -65,7 +66,8 @@ TT_HORAS = ['13:00', '19:00', '21:30']  # 15/12: Valentín pidió 3 por día
 YT_POR_DIA = 2              # videos nuevos por día en la cola de YouTube (campo "desde")
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre',
          'Noviembre', 'Diciembre']
-SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh'}
+SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh', 'wav'}
+# 'wav' (15/12): efecto fabricado con earshot, guardado en demo/manual/<base>/sfx/ (mono 48 kHz 16 bit): {"tipo": "wav", "archivo": "sfx/x.wav", ...}
 INSULTOS = ('boludo boluda pelotudo pelotuda salame gil nabo tarado tarada otario bobo boba ortiva forro forra '
             'sorete puta puto concha mierda termo salamín salamin pajero pajera tarúpido tarupido mogólico '
             'mogolico idiota imbécil imbecil gordo garca chanta logi pavote pava zapallo papafrita mamerto '
@@ -260,9 +262,10 @@ FILM = '''// {titulo}. Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1
 {cues}
   }};
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => {{ if (t > t0) C.text(ctx, s, x, y, {{ size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }}); }};
+  // titular con curvas GSAP (15/12, estándar desde los ácaros): el gancho cae letra por letra, el resto palabra por palabra
   C.film([
 {escenas}
-  ]);
+  ], {{ titular: 'gsap' }});
 }})();
 '''
 
@@ -294,7 +297,8 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
         'scenes': [{'key': k, 'text': textos[k]} for k in keys],
         'keywords': [],
         'caption_replace': ref.get('caption_replace', []),
-        'sfx': [{'tipo': 'whoosh', 'escena': 0, 'gain': 0.5, 'palabra': FALTA}],
+        # efectos hechos con earshot (15/12, estándar desde los ácaros): uno por escena, archivos en demo/manual/<base>/sfx/
+        'sfx': [{'tipo': 'wav', 'archivo': 'sfx/' + FALTA + '.wav', 'escena': 0, 'gain': 0.55, 'palabra': FALTA}],
         'idea': {
             'title': titulo, 'yt_title': FALTA, 'narration': '(la completa subir con el guion)',
             'scenes': [{'image': f'cartoon {slug(tema).replace("_", " ")}'}],
@@ -332,7 +336,7 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
         cfg = leer('config.json', {}); cfg['serie_bichos'] = nserie + 1; escribir('config.json', cfg)
     print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}' + (f'  serie #{nserie}' if nserie else ''))
     print('  recordá: insulto en las primeras palabras Y en el titular de la escena 0 (censura con #: "p#ta"), '
-          'cierre que empalme con el arranque (loop) y "tiktok" que termine en pregunta')
+          'cierre con remate gracioso y punto (sin loop) y "tiktok" que termine en pregunta')
     print(f'  guion:   demo/manual/{base}/storyboard.json  (completar todo lo que dice {FALTA}, keywords y sfx)')
     print(f'  dibujo:  demo/plugin/{c}/film.js')
     print(f'  después: python3 canal.py todo {c}')
@@ -506,6 +510,8 @@ def validar(carpetas, solo_guion=False):
         for fx in sb.get('sfx', []):
             if fx.get('tipo') not in SFX_TIPOS:
                 E(f'efecto "{fx.get("tipo")}" no existe ({", ".join(sorted(SFX_TIPOS))})')
+            elif fx.get('tipo') == 'wav' and not os.path.isfile(os.path.join(os.path.dirname(sbp), fx.get('archivo', '-'))):
+                E(f'efecto wav: no está el archivo {fx.get("archivo")} en demo/manual/{pj["base"]}/')
             i = fx.get('escena', 0)
             if not isinstance(i, int) or not 0 <= i < len(esc):
                 E(f'efecto en la escena {i}, pero hay {len(esc)}')
@@ -578,6 +584,10 @@ def completar(c):
 
 
 # ---------------------------------------------------------------- subir / lanzar / esperar / revisar
+MOTOR = ['canal.py', 'demo/manual/render.py', 'demo/plugin/_base', 'demo/plugin/preparar.py', 'corto.py', 'music.py',
+         'generate.py', 'escuchar.py', '.github/workflows/plugin.yml', '.github/workflows/escuchar.yml']
+
+
 def subir(carpetas, forzar=False):
     pull()
     for c in carpetas:
@@ -586,18 +596,32 @@ def subir(carpetas, forzar=False):
         sys.exit('subir: no subo nada hasta arreglar los errores (o usar --forzar)')
     rutas = []
     for c in carpetas:
+        # (15/12) si cambió el dibujo, el guion, la voz o los tiempos, el video armado quedó viejo: se borra para que
+        # publicar lo vuelva a filmar (pasó con los ácaros: publicar copió la versión con loop)
+        pj0 = plugin(c)
+        vid = f'demo/plugin/{c}/video.mp4'
+        cambios = sh('git', 'status', '--porcelain', '--', f'demo/plugin/{c}', *( [f'demo/manual/{pj0["base"]}'] if pj0 else []))
+        if os.path.exists(f'{REPO}/{vid}') and any(l and not l.endswith(('video.mp4', 'qa.txt')) for l in cambios.splitlines()):
+            sh('git', 'rm', '-q', '--cached', '--ignore-unmatch', vid); os.remove(f'{REPO}/{vid}')
+            print(f'subir: {c} cambió → borro el video.mp4 viejo (armar/publicar lo filma de nuevo)')
         rutas.append(f'demo/plugin/{c}')
         pj = plugin(c)
         if pj and os.path.isdir(f'{REPO}/demo/manual/{pj["base"]}'):
             rutas.append(f'demo/manual/{pj["base"]}')
+    # (15/12) los cambios del motor viajan SIEMPRE con el video: si no, la corrida arranca con el código viejo
+    # (pasó con los ácaros: la voz se pagó dos veces)
+    motor = [r for r in MOTOR if sh('git', 'status', '--porcelain', '--', r)]
+    if motor:
+        print('subir: también subo cambios del motor:', ' '.join(motor))
+        rutas += motor
     if push(rutas, f'Tanda: {" ".join(carpetas)}'):
         print('subir: OK', sh('git', 'rev-parse', '--short', 'HEAD'))
     else:
         print('subir: nada nuevo')
 
 
-def ultima_corrida():
-    return sh('gh', 'run', 'list', '-w', 'plugin.yml', '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
+def ultima_corrida(wf='plugin.yml'):
+    return sh('gh', 'run', 'list', '-w', wf, '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
 
 
 def lanzar(carpetas, accion):
@@ -637,6 +661,29 @@ def esperar(run_id=None):
         print('  aviso:', a)
     if not ok:
         print(sh('gh', 'run', 'view', str(run_id), '--log-failed', check=False)[-3000:])
+    return ok
+
+
+def escuchar(carpetas):
+    """(15/12) earshot escucha el video armado en GitHub (escuchar.yml: ahí sí llega a huggingface.co) y deja
+    demo/plugin/<c>/escucha.md: qué suena en cada efecto, si cae en su palabra, volumen y puntaje general."""
+    antes = ultima_corrida('escuchar.yml')
+    r = subprocess.run(['gh', 'api', '-X', 'POST', 'repos/valenshorts/shorts-ia/actions/workflows/escuchar.yml/dispatches',
+                        '-f', 'ref=main', '-f', f'inputs[carpeta]={" ".join(carpetas)}'], cwd=REPO, capture_output=True, text=True)
+    if r.returncode:
+        print('escuchar: no se pudo lanzar', r.stderr.strip()); return False
+    rid = None
+    for _ in range(30):
+        time.sleep(2)
+        rid = ultima_corrida('escuchar.yml')
+        if rid != antes:
+            break
+    print(f'escuchar: lanzado (corrida {rid}); tarda ~5-10 min la primera vez (baja los modelos)')
+    ok = esperar(rid)
+    pull()
+    for c in carpetas:
+        f = f'{REPO}/demo/plugin/{c}/escucha.md'
+        print(open(f, encoding='utf-8').read() if os.path.exists(f) else f'{c}: sin escucha.md')
     return ok
 
 
@@ -1359,7 +1406,10 @@ if __name__ == '__main__':
     elif cmd == 'todo':
         subir(args, forzar)
         rid = lanzar(args, 'armar')
-        if esperar(rid): revisar(args)
+        if esperar(rid):
+            revisar(args)
+            escuchar(args)
+    elif cmd == 'escuchar' and args: escuchar(args)
     elif cmd == 'nuevo':
         ped, car = opcion(args, '--pedido'), opcion(args, '--carpeta')
         ser, est = '--serie' in args, '--estrella' in args
