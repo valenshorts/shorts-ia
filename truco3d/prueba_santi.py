@@ -95,10 +95,11 @@ def cuadro(f):
     if f < CORTE:
         # A) presentación: acercamiento lento a GPT
         u = ease(f / (CORTE - 1))
-        ini, fin = Vector((-0.15, -2.35, 1.52)), Vector((0.55, -1.2, 1.42))
+        ini, fin = Vector((-0.15, -2.45, 1.52)), Vector((0.3, -1.75, 1.45))
         loc = ini.lerp(fin, u)
-        mira = Vector((1.32, 0.05, 1.3))
-        mirar(loc, mira, 38, foco=(mira - loc).length, fstop=2.2)
+        cara = Vector((1.32, 0.05, 1.3))
+        mira = Vector((0.92 + 0.1 * u, 0.05, 1.22))       # GPT en el tercio derecho: a la izquierda va el apodo
+        mirar(loc, mira, 38, foco=(cara - loc).length, fstop=2.2)
         CARAS["gpt"]["grupo"].rotation_euler.z = GPT_YAW0
         cartas_en_mano(t, False)
         parpadeo = 0

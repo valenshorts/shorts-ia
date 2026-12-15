@@ -187,10 +187,10 @@ def rotulo(lz, t):
     d = ImageDraw.Draw(capa)
     x = 90 - 60 * (1 - a)
     y = 640
-    d.rectangle((x, y, x + 10, y + 168), fill=VERDE)
-    d.text((x + 34, y - 6), "EL CHAMUYERO", font=fuente(96, 900), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
+    d.rectangle((x, y, x + 10, y + 152), fill=VERDE)
+    d.text((x + 34, y - 6), "EL CHAMUYERO", font=fuente(84, 900), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
     b = ease((t - 1.6) / 0.45) * sal
-    d.text((x + 38, y + 112), "ChatGPT  ·  Canta todo. Miente mucho.", font=fuente(38, 700),
+    d.text((x + 38, y + 100), "ChatGPT  ·  Canta todo. Miente mucho.", font=fuente(38, 700),
            fill=(235, 235, 235, int(255 * b)), stroke_width=2, stroke_fill=(0, 0, 0, int(255 * b)))
     sombra(lz, (x + 20, y + 10, x + 860, y + 170), r=30, a=int(70 * a), blur=30)
     al = np.array(capa); al[..., 3] = (al[..., 3] * a).astype(np.uint8)
@@ -238,7 +238,11 @@ def cuadro(n):
     ruta = f"{CUAD}/f{n:04d}.png"
     if not os.path.exists(ruta):          # cuadro impar de la toma A: interpolado (ver interpolar())
         ruta = f"{CUAD}/interp/f{n:04d}.png"
-    im = Image.open(ruta).convert("RGBA")
+    if os.path.exists(ruta):
+        im = Image.open(ruta).convert("RGBA")
+    else:                                 # el último impar: mezcla de los vecinos
+        im = Image.blend(Image.open(f"{CUAD}/f{n - 1:04d}.png").convert("RGBA"),
+                         Image.open(f"{CUAD}/f{n + 1:04d}.png").convert("RGBA"), 0.5)
     if im.size != (W, H):
         im = im.resize((W, H), Image.LANCZOS)
     lz = im
