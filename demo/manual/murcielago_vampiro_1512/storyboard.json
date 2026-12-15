@@ -1,0 +1,313 @@
+{
+  "id": "192",
+  "title": "El murciélago vampiro le vomita sangre a los amigos para salvarlos",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Este hijo de puta le convida la cena a los amigos vomitándoles sangre en la boca, boludo."
+    },
+    {
+      "key": "argentina",
+      "text": "El vampiro común vive en Latinoamérica, también en el norte de Argentina, y toma sangre de vacas y caballos, el forro."
+    },
+    {
+      "key": "nariz",
+      "text": "Tiene un sensor de calor en la nariz para encontrar dónde está la sangre, el turro."
+    },
+    {
+      "key": "corte",
+      "text": "Te hace un cortecito con los dientes y la saliva no deja que la sangre se corte. Toma como un gato con la leche."
+    },
+    {
+      "key": "mea",
+      "text": "Toma tanta que casi no puede volar, así que mea mientras come para alivianarse, la concha de la lora."
+    },
+    {
+      "key": "muere",
+      "text": "Y si pasa dos o tres noches sin comer, se muere, el pobre pelotudo."
+    },
+    {
+      "key": "vomita",
+      "text": "Entonces los compañeros que comieron le vomitan sangre en la boca para salvarlo. Y se acuerdan de quién los ayudó, los chantas."
+    },
+    {
+      "key": "cierre",
+      "text": "O sea, un murciélago tiene más códigos que tus amigos, que no te devuelven ni el táper, gil."
+    }
+  ],
+  "keywords": [
+    "vampiro",
+    "sangre",
+    "amigos",
+    "argentina",
+    "vacas",
+    "caballos",
+    "sensor",
+    "calor",
+    "nariz",
+    "dientes",
+    "saliva",
+    "gato",
+    "volar",
+    "noches",
+    "compañeros",
+    "códigos",
+    "táper"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "sangre"
+    },
+    {
+      "tipo": "campana",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "argentina"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "calor"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "cortecito"
+    },
+    {
+      "tipo": "grave",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "mea"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "muere"
+    },
+    {
+      "tipo": "subida",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "salvarlo"
+    },
+    {
+      "tipo": "boom",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "táper"
+    }
+  ],
+  "idea": {
+    "title": "El murciélago vampiro le vomita sangre a los amigos para salvarlos",
+    "yt_title": "El murciélago que le vomita sangre a sus amigos 🦇",
+    "narration": "El vampiro común vive en Latinoamérica, también en el norte de Argentina, y toma sangre de vacas y caballos, el forro. Tiene un sensor de calor en la nariz para encontrar dónde está la sangre, el turro. Te hace un cortecito con los dientes y la saliva no deja que la sangre se corte. Toma como un gato con la leche. Toma tanta que casi no puede volar, así que mea mientras come para alivianarse, la concha de la lora. Y si pasa dos o tres noches sin comer, se muere, el pobre pelotudo. Entonces los compañeros que comieron le vomitan sangre en la boca para salvarlo. Y se acuerdan de quién los ayudó, los chantas. O sea, un murciélago tiene más códigos que tus amigos, que no te devuelven ni el táper, gil.",
+    "scenes": [
+      {
+        "image": "cartoon el murcielago vampiro"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "murcielago vampiro",
+      "murcielagos",
+      "animales",
+      "argentina"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "sangre",
+      "vomitan"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho vive en el norte argentino, toma sangre de vaca y si un amigo no comió le VOMITA sangre en la boca para salvarlo 🦇 ¿Tus amigos harían eso por vos? 👇 #murcielago #vampiro #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}

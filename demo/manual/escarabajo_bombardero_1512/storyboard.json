@@ -1,0 +1,317 @@
+{
+  "id": "189",
+  "title": "El escarabajo bombardero tira chorros hirviendo con la cola",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Este sorete te tira un chorro hirviendo con el orto, boludo."
+    },
+    {
+      "key": "quimicos",
+      "text": "Guarda dos químicos separados en la cola, y cuando lo molestás los mezcla, el forro."
+    },
+    {
+      "key": "cien",
+      "text": "La mezcla explota y sale a casi cien grados, como una pava hirviendo, la concha de la lora."
+    },
+    {
+      "key": "ametralladora",
+      "text": "Y no es un chorro: son cientos de explosiones por segundo, como una ametralladora de pedos."
+    },
+    {
+      "key": "apunta",
+      "text": "Encima apunta: gira la punta de la cola para cualquier lado y te la da en la cara, el turro."
+    },
+    {
+      "key": "sapo",
+      "text": "Hay sapos que se lo tragan, y el hijo de puta explota adentro hasta que el sapo lo vomita."
+    },
+    {
+      "key": "sale",
+      "text": "Y sale caminando, vivo, después de casi dos horas adentro del sapo, el muy guacho."
+    },
+    {
+      "key": "cierre",
+      "text": "O sea que este bicho le gana a un sapo tirándose pedos. Vos no le ganás ni al chinchón a tu abuela, gil."
+    }
+  ],
+  "keywords": [
+    "chorro",
+    "hirviendo",
+    "químicos",
+    "cola",
+    "mezcla",
+    "explota",
+    "cien",
+    "grados",
+    "pava",
+    "explosiones",
+    "segundo",
+    "ametralladora",
+    "apunta",
+    "cara",
+    "sapos",
+    "vomita",
+    "vivo",
+    "horas",
+    "chinchón"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "hirviendo"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "mezcla"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "explota"
+    },
+    {
+      "tipo": "clics",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "cientos",
+      "hasta": "segundo",
+      "n": 5
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "gira"
+    },
+    {
+      "tipo": "boom",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "explota"
+    },
+    {
+      "tipo": "subida",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "vivo"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "chinchón"
+    }
+  ],
+  "idea": {
+    "title": "El escarabajo bombardero tira chorros hirviendo con la cola",
+    "yt_title": "Este escarabajo tira agua hirviendo con el culo 🪲",
+    "narration": "Guarda dos químicos separados en la cola, y cuando lo molestás los mezcla, el forro. La mezcla explota y sale a casi cien grados, como una pava hirviendo, la concha de la lora. Y no es un chorro: son cientos de explosiones por segundo, como una ametralladora de pedos. Encima apunta: gira la punta de la cola para cualquier lado y te la da en la cara, el turro. Hay sapos que se lo tragan, y el hijo de puta explota adentro hasta que el sapo lo vomita. Y sale caminando, vivo, después de casi dos horas adentro del sapo, el muy guacho. O sea que este bicho le gana a un sapo tirándose pedos. Vos no le ganás ni al chinchón a tu abuela, gil.",
+    "scenes": [
+      {
+        "image": "cartoon el escarabajo bombardero"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "escarabajo bombardero",
+      "insectos",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "hirviendo",
+      "cien grados"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho te tira un chorro a casi 100 grados con el culo, y si un sapo se lo traga lo hace vomitar 🪲 ¿Qué bicho querés que putee mañana? 👇 #escarabajo #insectos #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  },
+  "estrella": true
+}

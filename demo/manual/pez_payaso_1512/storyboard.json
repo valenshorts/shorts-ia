@@ -1,0 +1,311 @@
+{
+  "id": "186",
+  "title": "El pez payaso: todos nacen machos y el papá de Nemo se tendría que haber vuelto mamá (loop)",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.0,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "El pez payaso es el hijo de puta más mentiroso del mar, y Nemo te cagó, boludo."
+    },
+    {
+      "key": "machos",
+      "text": "Todos los peces payaso nacen machos, los forros. Todos."
+    },
+    {
+      "key": "jefa",
+      "text": "En cada anémona manda una hembra, la más grande, la jefa, la concha de la lora."
+    },
+    {
+      "key": "cambia",
+      "text": "Y si la hembra se muere, el macho más grande no llora: se convierte en hembra y pasa a ser la jefa."
+    },
+    {
+      "key": "nemo",
+      "text": "O sea que en Nemo, cuando matan a la mamá, el papá se tendría que haber vuelto la mamá, pelotudo."
+    },
+    {
+      "key": "anemona",
+      "text": "Viven entre los tentáculos venenosos de la anémona porque tienen una baba que los protege, los chantas."
+    },
+    {
+      "key": "huevos",
+      "text": "Y el macho es el que cuida los huevos: los ventila con las aletas y se come los que salieron feos, el turro."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que la próxima vez que veas Nemo, acordate de que el papá es la mamá, porque"
+    }
+  ],
+  "keywords": [
+    "payaso",
+    "mentiroso",
+    "nemo",
+    "machos",
+    "anémona",
+    "hembra",
+    "grande",
+    "jefa",
+    "convierte",
+    "mamá",
+    "tentáculos",
+    "baba",
+    "huevos",
+    "aletas"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "mentiroso"
+    },
+    {
+      "tipo": "subida",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "machos"
+    },
+    {
+      "tipo": "campana",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "jefa"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "convierte"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "mamá"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "baba"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "feos"
+    },
+    {
+      "tipo": "subida",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "mamá"
+    }
+  ],
+  "idea": {
+    "title": "El pez payaso: todos nacen machos y el papá de Nemo se tendría que haber vuelto mamá (loop)",
+    "yt_title": "El papá de Nemo tendría que ser la mamá 🐠",
+    "narration": "Todos los peces payaso nacen machos, los forros. Todos. En cada anémona manda una hembra, la más grande, la jefa, la concha de la lora. Y si la hembra se muere, el macho más grande no llora: se convierte en hembra y pasa a ser la jefa. O sea que en Nemo, cuando matan a la mamá, el papá se tendría que haber vuelto la mamá, pelotudo. Viven entre los tentáculos venenosos de la anémona porque tienen una baba que los protege, los chantas. Y el macho es el que cuida los huevos: los ventila con las aletas y se come los que salieron feos, el turro. Así que la próxima vez que veas Nemo, acordate de que el papá es la mamá, porque",
+    "scenes": [
+      {
+        "image": "cartoon el pez payaso"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pez payaso",
+      "nemo",
+      "mar",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "machos",
+      "hembra"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este pez nace macho y si se muere la hembra se convierte en hembra. O sea: el papá de Nemo tendría que ser la mamá 🐠 (miralo dos veces, no termina nunca) ¿Qué peli te arruino ahora? 👇 #pezpayaso #nemo #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  },
+  "loop": true
+}

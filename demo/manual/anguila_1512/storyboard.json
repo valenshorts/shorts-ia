@@ -1,0 +1,313 @@
+{
+  "id": "195",
+  "title": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La anguila es la hija de puta más misteriosa del mundo: nadie la vio nunca reproducirse, boludo."
+    },
+    {
+      "key": "aristoteles",
+      "text": "Aristóteles decía que nacían del barro, de la nada. Ni el más capo entendía un carajo."
+    },
+    {
+      "key": "freud",
+      "text": "En mil ochocientos setenta y seis, un pibe de veinte años abrió cuatrocientas anguilas buscándoles los testículos y no encontró ni uno. Era Sigmund Freud, la concha de la lora."
+    },
+    {
+      "key": "viaje",
+      "text": "Después se supo que nadan miles de kilómetros hasta el Mar de los Sargazos, en el medio del Atlántico, las forras."
+    },
+    {
+      "key": "cambio",
+      "text": "En el viaje les crecen los ojos y se les deshace el estómago. No comen nada en todo el camino, las turras."
+    },
+    {
+      "key": "crias",
+      "text": "Las crías vuelven a Europa flotando como hojitas transparentes, y tardan años."
+    },
+    {
+      "key": "nadie",
+      "text": "Y hasta hoy nadie vio a una anguila adulta poniendo huevos en el mar. Ni con satélites, la puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Le ganaron a Aristóteles y a Freud. Y vos no podés esconder ni que te comiste el último alfajor, gil."
+    }
+  ],
+  "keywords": [
+    "anguila",
+    "misteriosa",
+    "aristóteles",
+    "barro",
+    "freud",
+    "cuatrocientas",
+    "testículos",
+    "kilómetros",
+    "sargazos",
+    "atlántico",
+    "ojos",
+    "estómago",
+    "crías",
+    "transparentes",
+    "satélites",
+    "alfajor"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "misteriosa"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "barro"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "freud"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "kilómetros"
+    },
+    {
+      "tipo": "grave",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "estómago"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "transparentes"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "satélites"
+    },
+    {
+      "tipo": "boom",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "alfajor"
+    }
+  ],
+  "idea": {
+    "title": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos",
+    "yt_title": "Freud abrió 400 anguilas buscándoles los huevos 🐍",
+    "narration": "Aristóteles decía que nacían del barro, de la nada. Ni el más capo entendía un carajo. En mil ochocientos setenta y seis, un pibe de veinte años abrió cuatrocientas anguilas buscándoles los testículos y no encontró ni uno. Era Sigmund Freud, la concha de la lora. Después se supo que nadan miles de kilómetros hasta el Mar de los Sargazos, en el medio del Atlántico, las forras. En el viaje les crecen los ojos y se les deshace el estómago. No comen nada en todo el camino, las turras. Las crías vuelven a Europa flotando como hojitas transparentes, y tardan años. Y hasta hoy nadie vio a una anguila adulta poniendo huevos en el mar. Ni con satélites, la puta madre. Le ganaron a Aristóteles y a Freud. Y vos no podés esconder ni que te comiste el último alfajor, gil.",
+    "scenes": [
+      {
+        "image": "cartoon la anguila"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "anguila",
+      "freud",
+      "misterio",
+      "mar",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "nadie",
+      "freud"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho nunca fue visto reproduciéndose en la naturaleza. Freud abrió 400 buscándole los huevos y no encontró nada 🐍 ¿Qué otro misterio te rompe la cabeza? 👇 #anguila #freud #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}

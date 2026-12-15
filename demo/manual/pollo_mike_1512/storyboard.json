@@ -1,0 +1,313 @@
+{
+  "id": "187",
+  "title": "Mike, el pollo que vivió un año y medio sin cabeza",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Este pollo hijo de puta vivió un año y medio sin cabeza, boludo."
+    },
+    {
+      "key": "hacha",
+      "text": "En mil novecientos cuarenta y cinco, en Colorado, un granjero le cortó la cabeza para comérselo, y el forro siguió caminando como si nada."
+    },
+    {
+      "key": "cerebro",
+      "text": "El hacha le erró a una oreja y a casi todo el tronco del cerebro, así que el muy turro siguió andando."
+    },
+    {
+      "key": "gotero",
+      "text": "El granjero no lo mató: lo alimentaba con un gotero directo por el agujero del cuello. Un enfermo de mierda."
+    },
+    {
+      "key": "gira",
+      "text": "Lo llevaron de gira y la gente pagaba para ver al pollo sin cabeza. Ganaban una fortuna, la concha de la lora."
+    },
+    {
+      "key": "cacarea",
+      "text": "Y hasta intentaba cacarear, el pelotudo, con un gorgoteo en la garganta."
+    },
+    {
+      "key": "muere",
+      "text": "Al final se murió atragantado una noche en un motel, porque se habían olvidado la jeringa para destaparlo."
+    },
+    {
+      "key": "cierre",
+      "text": "Y en su pueblo le hacen un festival todos los años. A un pollo sin cabeza. Y a vos, con cabeza, no te festejan ni el cumpleaños, gil."
+    }
+  ],
+  "keywords": [
+    "pollo",
+    "cabeza",
+    "granjero",
+    "caminando",
+    "hacha",
+    "oreja",
+    "cerebro",
+    "gotero",
+    "cuello",
+    "gira",
+    "fortuna",
+    "cacarear",
+    "motel",
+    "jeringa",
+    "festival",
+    "cumpleaños"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "cabeza"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "cortó"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "erró"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "gotero"
+    },
+    {
+      "tipo": "campana",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "fortuna"
+    },
+    {
+      "tipo": "grave",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "gorgoteo"
+    },
+    {
+      "tipo": "boom",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "atragantado"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "festival"
+    }
+  ],
+  "idea": {
+    "title": "Mike, el pollo que vivió un año y medio sin cabeza",
+    "yt_title": "El pollo que vivió 18 meses sin cabeza 🐔",
+    "narration": "En mil novecientos cuarenta y cinco, en Colorado, un granjero le cortó la cabeza para comérselo, y el forro siguió caminando como si nada. El hacha le erró a una oreja y a casi todo el tronco del cerebro, así que el muy turro siguió andando. El granjero no lo mató: lo alimentaba con un gotero directo por el agujero del cuello. Un enfermo de mierda. Lo llevaron de gira y la gente pagaba para ver al pollo sin cabeza. Ganaban una fortuna, la concha de la lora. Y hasta intentaba cacarear, el pelotudo, con un gorgoteo en la garganta. Al final se murió atragantado una noche en un motel, porque se habían olvidado la jeringa para destaparlo. Y en su pueblo le hacen un festival todos los años. A un pollo sin cabeza. Y a vos, con cabeza, no te festejan ni el cumpleaños, gil.",
+    "scenes": [
+      {
+        "image": "cartoon mike el pollo sin cabeza"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pollo sin cabeza",
+      "mike",
+      "historia",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "sin cabeza",
+      "festival"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho vivió un año y medio SIN CABEZA y lo llevaban de gira 🐔 Encima le hacen un festival todos los años ¿Vos tenés festival? Pregunto 👇 #pollo #mike #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  },
+  "estrella": true
+}

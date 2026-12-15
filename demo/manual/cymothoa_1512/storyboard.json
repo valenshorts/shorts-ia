@@ -1,0 +1,312 @@
+{
+  "id": "188",
+  "title": "El bicho que se come la lengua del pez y hace de lengua",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Este hijo de puta te come la lengua y después labura de lengua, la concha de su madre."
+    },
+    {
+      "key": "branquias",
+      "text": "Es un bichito parecido a una cucaracha de mar que se mete en el pez por las branquias, el sorete."
+    },
+    {
+      "key": "chupa",
+      "text": "Se agarra de la lengua y le chupa la sangre hasta que la lengua se seca y se cae, el muy forro."
+    },
+    {
+      "key": "reemplaza",
+      "text": "Y ahí viene lo más enfermo: se engancha donde estaba la lengua y hace de lengua, el chanta."
+    },
+    {
+      "key": "unico",
+      "text": "El pez sigue comiendo como si nada. Es el único parásito conocido que reemplaza un órgano entero, la puta madre."
+    },
+    {
+      "key": "super",
+      "text": "Y cada tanto aparece uno en un pescado de supermercado y la gente se caga en las patas, con razón."
+    },
+    {
+      "key": "humanos",
+      "text": "Tranqui, a los humanos no les hace nada. Si te lo comés no pasa nada, salvo el asco, boludo."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que si alguien te dice que te comieron la lengua los ratones, decile que no, pelotudo: fue este hijo de puta."
+    }
+  ],
+  "keywords": [
+    "lengua",
+    "bichito",
+    "cucaracha",
+    "branquias",
+    "sangre",
+    "seca",
+    "cae",
+    "engancha",
+    "comiendo",
+    "parásito",
+    "órgano",
+    "supermercado",
+    "humanos",
+    "asco",
+    "ratones"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "lengua"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "branquias"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "cae"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "enfermo"
+    },
+    {
+      "tipo": "campana",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "órgano"
+    },
+    {
+      "tipo": "grave",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "supermercado"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "tranqui"
+    },
+    {
+      "tipo": "boom",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "hijo"
+    }
+  ],
+  "idea": {
+    "title": "El bicho que se come la lengua del pez y hace de lengua",
+    "yt_title": "El parásito que se convierte en la lengua del pez 👅",
+    "narration": "Es un bichito parecido a una cucaracha de mar que se mete en el pez por las branquias, el sorete. Se agarra de la lengua y le chupa la sangre hasta que la lengua se seca y se cae, el muy forro. Y ahí viene lo más enfermo: se engancha donde estaba la lengua y hace de lengua, el chanta. El pez sigue comiendo como si nada. Es el único parásito conocido que reemplaza un órgano entero, la puta madre. Y cada tanto aparece uno en un pescado de supermercado y la gente se caga en las patas, con razón. Tranqui, a los humanos no les hace nada. Si te lo comés no pasa nada, salvo el asco, boludo. Así que si alguien te dice que te comieron la lengua los ratones, decile que no, pelotudo: fue este hijo de puta.",
+    "scenes": [
+      {
+        "image": "cartoon el isopodo que se come l"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "cymothoa exigua",
+      "parasito",
+      "peces",
+      "mar"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "lengua",
+      "parásito"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho le come la lengua al pez y se queda viviendo ahí HACIENDO DE LENGUA 👅 El pez sigue comiendo como si nada ¿Le tenés más asco que a la cucaracha? 👇 #parasito #mar #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  },
+  "estrella": true
+}

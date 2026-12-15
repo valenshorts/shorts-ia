@@ -1,0 +1,316 @@
+{
+  "id": "191",
+  "title": "El sapo de Surinam: las crías le salen por la espalda",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Esta forra pare por la espalda, y no es joda, boludo."
+    },
+    {
+      "key": "chato",
+      "text": "El sapo de Surinam es chato como una hoja, como si lo hubiera pisado un colectivo, el pobre."
+    },
+    {
+      "key": "acomoda",
+      "text": "Cuando ponen los huevos, el macho se los va pegando uno por uno en la espalda de la hembra, el pelotudo."
+    },
+    {
+      "key": "piel",
+      "text": "La piel le crece por encima y cada huevo queda enterrado en su agujerito, la puta madre."
+    },
+    {
+      "key": "meses",
+      "text": "Ahí adentro las crías crecen durante meses sin salir, las vagas de mierda."
+    },
+    {
+      "key": "salen",
+      "text": "Y un día la espalda empieza a reventar y salen sapitos enteros por los agujeros. Decenas. La concha de la lora."
+    },
+    {
+      "key": "lengua",
+      "text": "Encima no tiene lengua, la turra: come chupando la comida de golpe con la boca."
+    },
+    {
+      "key": "cierre",
+      "text": "Y vos te quejás de un granito en la espalda, gil. Si te dan asco los agujeritos, perdón, ya es tarde."
+    }
+  ],
+  "keywords": [
+    "espalda",
+    "surinam",
+    "chato",
+    "hoja",
+    "colectivo",
+    "huevos",
+    "macho",
+    "hembra",
+    "piel",
+    "agujerito",
+    "meses",
+    "reventar",
+    "sapitos",
+    "agujeros",
+    "decenas",
+    "lengua",
+    "granito",
+    "agujeritos"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "espalda"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "pisado"
+    },
+    {
+      "tipo": "clics",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "uno",
+      "hasta": "espalda",
+      "n": 5
+    },
+    {
+      "tipo": "grave",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "enterrado"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "meses"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "reventar"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "chupando"
+    },
+    {
+      "tipo": "campana",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "tarde"
+    }
+  ],
+  "idea": {
+    "title": "El sapo de Surinam: las crías le salen por la espalda",
+    "yt_title": "Este sapo tiene a los hijos en la espalda 🐸",
+    "narration": "El sapo de Surinam es chato como una hoja, como si lo hubiera pisado un colectivo, el pobre. Cuando ponen los huevos, el macho se los va pegando uno por uno en la espalda de la hembra, el pelotudo. La piel le crece por encima y cada huevo queda enterrado en su agujerito, la puta madre. Ahí adentro las crías crecen durante meses sin salir, las vagas de mierda. Y un día la espalda empieza a reventar y salen sapitos enteros por los agujeros. Decenas. La concha de la lora. Encima no tiene lengua, la turra: come chupando la comida de golpe con la boca. Y vos te quejás de un granito en la espalda, gil. Si te dan asco los agujeritos, perdón, ya es tarde.",
+    "scenes": [
+      {
+        "image": "cartoon el sapo de surinam"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "sapo de surinam",
+      "sapos",
+      "animales",
+      "pipa pipa"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "espalda",
+      "agujeros"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho tiene a las crías ENTERRADAS en la espalda y un día le salen por los agujeros 🐸 Perdón si tenés tripofobia ¿Le pongo un 10 de asco o más? 👇 #sapo #tripofobia #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}

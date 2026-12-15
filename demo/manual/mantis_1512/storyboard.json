@@ -1,0 +1,311 @@
+{
+  "id": "196",
+  "title": "La mantis religiosa le arranca la cabeza al novio",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Esta hija de puta le arranca la cabeza al novio, boludo."
+    },
+    {
+      "key": "reza",
+      "text": "La mantis religiosa parece que está rezando, la chanta, pero esas patas son para cazar."
+    },
+    {
+      "key": "patas",
+      "text": "Las tiene llenas de pinches y atrapa a la presa en una fracción de segundo, la forra."
+    },
+    {
+      "key": "gira",
+      "text": "Encima puede girar la cabeza y mirarte por encima del hombro, la turra."
+    },
+    {
+      "key": "cita",
+      "text": "Y en la cita, a veces la hembra se come al macho. Empieza por la cabeza, la concha de la lora."
+    },
+    {
+      "key": "sigue",
+      "text": "Y el pobre pelotudo, sin cabeza, sigue ahí como si nada, porque el cuerpo se maneja solo."
+    },
+    {
+      "key": "colibri",
+      "text": "Encima hay mantis que cazan colibríes, que son pájaros. Un insecto que se come un pájaro, la puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Así que la próxima vez que te dejen en visto, agradecé que tu ex no era una mantis, gil."
+    }
+  ],
+  "keywords": [
+    "cabeza",
+    "novio",
+    "mantis",
+    "rezando",
+    "patas",
+    "cazar",
+    "pinches",
+    "segundo",
+    "hombro",
+    "cita",
+    "hembra",
+    "macho",
+    "cuerpo",
+    "colibríes",
+    "pájaro",
+    "visto"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.5,
+      "palabra": "cabeza"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 1,
+      "gain": 0.5,
+      "palabra": "rezando"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "atrapa"
+    },
+    {
+      "tipo": "subida",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "girar"
+    },
+    {
+      "tipo": "boom_grande",
+      "escena": 4,
+      "gain": 0.5,
+      "palabra": "cabeza"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 5,
+      "gain": 0.5,
+      "palabra": "pelotudo"
+    },
+    {
+      "tipo": "campana",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "colibríes"
+    },
+    {
+      "tipo": "boom",
+      "escena": 7,
+      "gain": 0.5,
+      "palabra": "mantis"
+    }
+  ],
+  "idea": {
+    "title": "La mantis religiosa le arranca la cabeza al novio",
+    "yt_title": "La mantis le arranca la cabeza al novio 🦗",
+    "narration": "La mantis religiosa parece que está rezando, la chanta, pero esas patas son para cazar. Las tiene llenas de pinches y atrapa a la presa en una fracción de segundo, la forra. Encima puede girar la cabeza y mirarte por encima del hombro, la turra. Y en la cita, a veces la hembra se come al macho. Empieza por la cabeza, la concha de la lora. Y el pobre pelotudo, sin cabeza, sigue ahí como si nada, porque el cuerpo se maneja solo. Encima hay mantis que cazan colibríes, que son pájaros. Un insecto que se come un pájaro, la puta madre. Así que la próxima vez que te dejen en visto, agradecé que tu ex no era una mantis, gil.",
+    "scenes": [
+      {
+        "image": "cartoon la mantis religiosa"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "mantis religiosa",
+      "insectos",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "cabeza",
+      "novio"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho en la primera cita a veces le arranca la cabeza al novio... y el novio sigue 🦗 ¿Te pasó algo peor en una cita? 👇 #mantis #insectos #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  }
+}
