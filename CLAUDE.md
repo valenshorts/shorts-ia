@@ -12,6 +12,14 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
    si dice RECORTAR, recortar ahí (35-55 s) ANTES de dibujar. Recién después el `film.js`.
    Antes de dibujar: `python3 canal.py dibujos <palabra>` (perro, dog, sea, brain…) para reusar dibujos hechos.
    En el film.js, solo la línea de abajo del titular admite `*resaltado*` (en la de arriba se ven los asteriscos).
+2b. **Sonido con earshot (estándar desde los ácaros, 15/12; a Valentín le encantó):** un efecto por escena, fabricado
+   para ESA palabra (cachetada, plop, patitas, grillos, lata, pedito…), mono 48 kHz en `demo/manual/<base>/sfx/` y en
+   el storyboard `{"tipo": "wav", "archivo": "sfx/x.wav", "escena": N, "palabra": "…", "gain": 0.5}` (el pico cae en la
+   palabra solo). `earshot make "…" -o x.wav`; si dice "makes no X", receta (`earshot make --recipe x.json`). Referencia:
+   `demo/manual/acaros_1512/storyboard.json`. Después de armar: `earshot measure` del `voz.m4a` (pico ≤ -1 dBTP) y
+   chequear que cada efecto quede 6-13 dB sobre la música. El titular con curvas GSAP ya viene prendido en la plantilla
+   (`C.film([...], { titular: 'gsap' })`). Antes de gastar una corrida, filmar cuadros en el chat con el motor
+   (`/tmp/as`, `node engine/render.js sheet`) y una voz `--fake` para corregir el dibujo.
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
 4. `python3 canal.py publicar <c>` (también marca hecho el pedido). El workflow deja además la **versión corta para
@@ -145,10 +153,10 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
   falte (`earshot make "…"`, `earshot sfx` / `earshot kit`, sin red ni modelos). Instalar: `pip install --break-system-packages
   "earshot @ git+https://github.com/Leonxlnx/earshot"`. Openverse (efectos con licencia libre) anda en GitHub Actions
   y en la compu; en la nube de Claude suele estar bloqueado. Efectos `by`: crédito en la descripción.
-- **gsap / hyperframes**: disponibles para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del
-  canal SIGUE siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
+- **gsap**: ya integrado al motor del canal (titular `{ titular: 'gsap' }`, en la plantilla de `nuevo`).
+- **hyperframes**: para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del canal SIGUE
+  siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
 - **rea-video** (skill): desarma un video de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
   y arma el plan para replicarlo. Usarla cuando Valentín pase un video para copiar el estilo (ej. el truco estilo
   Fiorino de la nota del 09/12). Aprender la técnica, no copiar imágenes ni música ajenas.
-- **Próximo chat (pedido 15/12):** antes de arrancar, proponerle a Valentín qué mejorar en el PRÓXIMO video con estas
-  cuatro herramientas (ver la nota en notas.md) y borrar la nota cuando lo haya visto.
+- (15/12) Ya probado con los ácaros (197) y aprobado por Valentín: earshot + titular GSAP son el estándar de todos los videos nuevos.

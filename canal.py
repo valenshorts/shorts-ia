@@ -261,9 +261,10 @@ FILM = '''// {titulo}. Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1
 {cues}
   }};
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => {{ if (t > t0) C.text(ctx, s, x, y, {{ size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }}); }};
+  // titular con curvas GSAP (15/12, estándar desde los ácaros): el gancho cae letra por letra, el resto palabra por palabra
   C.film([
 {escenas}
-  ]);
+  ], {{ titular: 'gsap' }});
 }})();
 '''
 
@@ -295,7 +296,8 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
         'scenes': [{'key': k, 'text': textos[k]} for k in keys],
         'keywords': [],
         'caption_replace': ref.get('caption_replace', []),
-        'sfx': [{'tipo': 'whoosh', 'escena': 0, 'gain': 0.5, 'palabra': FALTA}],
+        # efectos hechos con earshot (15/12, estándar desde los ácaros): uno por escena, archivos en demo/manual/<base>/sfx/
+        'sfx': [{'tipo': 'wav', 'archivo': 'sfx/' + FALTA + '.wav', 'escena': 0, 'gain': 0.55, 'palabra': FALTA}],
         'idea': {
             'title': titulo, 'yt_title': FALTA, 'narration': '(la completa subir con el guion)',
             'scenes': [{'image': f'cartoon {slug(tema).replace("_", " ")}'}],
