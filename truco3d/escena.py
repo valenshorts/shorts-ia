@@ -354,7 +354,8 @@ for k, j in JUG.items():
     grupo.rotation_euler = (math.radians(90), 0, math.radians(-37 * s))
     grupo.scale = (0.8, 0.8, 0.8)
     CARAS[k] = {"cerrada": cerrada, "abierta": abierta, "cejas": cejas, "grupo": grupo, "ojos": ojos,
-                "sonrisa": sonrisa, "bocao": bocao, "gotas": gotas, "z0": grupo.location.z}
+                "sonrisa": sonrisa, "bocao": bocao, "gotas": gotas, "z0": grupo.location.z,
+                "yaw0": grupo.rotation_euler.z}
 
 # ---------------------------------------------------------------- cartas
 CW, CH = 0.24, 0.37
@@ -471,6 +472,9 @@ CAMS_H = {
     "CU_gpt": ((-0.5, -1.85, 1.5), (1.0, 0.0, 1.3), 32),
     "POV_claude": ((-1.0, -0.42, 1.42), (1.32, 0.12, 1.26), 36),
     "POV_gpt": ((1.0, -0.42, 1.42), (-1.32, 0.12, 1.26), 36),
+    # estilo Santi (15/12): primera persona, las cartas propias en la mano pegadas a la cámara, el rival de frente
+    "POVS_claude": ((-1.12, 0.02, 1.38), (1.32, 0.03, 1.0), 28),
+    "POVS_gpt": ((1.12, 0.02, 1.38), (-1.32, 0.03, 1.0), 28),
 }
 if W > H:
     CAMS = CAMS_H
@@ -479,7 +483,8 @@ def poner_cam(nombre):
     cam.location = loc
     cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     cd.lens = lens
-    cd.dof.use_dof = nombre.startswith("CU") or nombre.startswith("POV") or nombre == "MESA_BAJA"
+    cd.dof.use_dof = nombre.startswith("CU") or (nombre.startswith("POV") and not nombre.startswith("POVS")) \
+        or nombre == "MESA_BAJA"
     cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
     cd.dof.aperture_fstop = 2.0
 
@@ -502,6 +507,11 @@ for tr in TRAB:
     jugadas = tr.get("jugadas", [])
     repartido = tr.get("repartido", False)
     rt = tr.get("reparto_t")
+    POVS = tr["cam"][5:] if tr["cam"].startswith("POVS_") else None     # estilo Santi: de quién son los ojos
+    for _k, _o in CARTA.values():
+        _o.parent = None
+    for k, c in CARAS.items():       # en primera persona, el rival mira a la cámara
+        c["grupo"].rotation_euler.z = c["yaw0"] if not POVS or k == POVS else math.radians(-86 if k == "gpt" else 86)
     # mazo: queda en la mesa
     for i, o in enumerate(mazo):
         o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
@@ -571,6 +581,16 @@ for tr in TRAB:
         enojo = tr.get("ceja", {}).get(k, 0)
         for o in c["cejas"]:
             o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * enojo)
+    if POVS and repartido:
+        # las cartas que le quedan al dueño de los ojos, en abanico en la mano, pegadas a la cámara
+        mias = [n for n in MANOS[POVS] if n not in jugadas and n != tr.get("vuelo", {}).get("carta")]
+        for i, n in enumerate(mias):
+            o = CARTA[n][1]
+            a = i - (len(mias) - 1) / 2
+            o.parent = cam
+            lado = 1 if POVS == "claude" else -1      # la mano del lado contrario a las botellas
+            o.location = (lado * 0.36 + a * 0.1, -0.33 + abs(a) * 0.02, -1.12 - 0.006 * i)
+            o.rotation_euler = (math.radians(-12), math.radians(a * -6), math.radians(-a * 11 - lado * 4))
     poner_cam(tr["cam"])
     r.filepath = tr["out"]
     bpy.ops.render.render(write_still=True)

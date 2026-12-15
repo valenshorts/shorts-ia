@@ -126,7 +126,8 @@ jobs:
       - name: Montaje final (CRF 16 slow)
         run: |
           G=truco3d/guiones/${{ github.event.inputs.partido }}/${{ matrix.mano }}.json
-          python3 truco3d/trabajos.py "$G" "$TRUCO_TRABAJO/$BASE/renders" "$TRUCO_TRABAJO/$BASE"
+          TS=$(python3 -c "import json;print('trabajos_santi.py' if json.load(open('$G')).get('estilo_video')=='santi' else 'trabajos.py')")
+          python3 truco3d/$TS "$G" "$TRUCO_TRABAJO/$BASE/renders" "$TRUCO_TRABAJO/$BASE"
           python3 - "$TRUCO_TRABAJO/$BASE" <<'PY'
           import json, os, sys
           tr = sys.argv[1]

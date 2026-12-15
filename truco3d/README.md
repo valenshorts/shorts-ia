@@ -115,6 +115,19 @@ manos caen en el texto de abajo y la mano de GPT bajo los botones.
 - Correr: `python3 truco3d/partido_video.py partido2 voces|render|montaje`. Los cortes: copiar `voces/` de la mano y
   `CU_DIR=…/partido2v_cu python3 truco3d/hacer.py truco3d/guiones/partido2/vNN.json render` + `final`.
 
+## Estilo Santi (15/12, Valentín lo eligió para el partido 4)
+- Guion con `"estilo_video": "santi"` (además de `formato: h`, `set: patio`, `bebida`, `apodos`). `hacer.py` usa
+  `trabajos_santi.py` + `montaje_santi.py`; el plan de tomas está en `santi_plan.py` (lo comparten los dos).
+- Tomas en PRIMERA PERSONA con cámara quieta (`POVS_claude` / `POVS_gpt` en escena.py): cuando habla uno se ve con los
+  ojos del otro (sus cartas en la mano, abajo, del lado contrario a las botellas); los pensamientos, con los ojos del
+  que piensa; al tirar, la carta vuela vista por el rival; después de un canto con tensión, reacción del otro.
+  Cada imagen se renderiza una vez (boca cerrada/abierta); el montaje pone el movimiento. Las cartas en vuelo sí van
+  cuadro por cuadro: una mano de 60 s son ~125 renders.
+- HUD: apodos con las 3 cartas a los costados (después del reparto), anotador de papel arriba a la derecha,
+  parlante en el que habla, subtítulos chicos del lado libre, cantos grandes SIN subtítulo, globo de pensamiento abajo.
+- Partido 4: `guiones/partido4/armar.py` (semilla 931931, gana Claude 15-14). Render: workflow "Truco partido en 1080"
+  con `partido=partido4` (el job de montaje ya elige trabajos_santi.py).
+
 ## Publicar (como 175 y 176)
 - Carpeta `demo/plugin/<base>/` con `video.mp4`, `plugin.json` ({"base","id"}) y `qa.txt` vacío; `demo/manual/<base>/storyboard.json`
   con el bloque `idea` (incluido `credito`); `manual/<id>.mp4`; entrada en `ideas.json` con `desde` (indent 2) después
