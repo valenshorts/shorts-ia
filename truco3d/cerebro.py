@@ -8,7 +8,7 @@ Dos piezas:
 2) Probabilidades de la mano: P(gano el envido) y P(gano las bazas), sorteando cientos de manos posibles del
    rival con las cartas que no vi (Monte Carlo), y jugándolas con la misma política de cartas.
 """
-import functools, random
+import functools, random, zlib
 
 PALOS = "oceb"
 NUMS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
@@ -102,7 +102,7 @@ def p_envido(rng, mias, vistas, soy_mano, filtro=None):
 def filtro_canto(canto, mentiroso):
     """Qué envido es creíble que tenga el que cantó (con un poco de margen para la mentira)."""
     piso = {"ENVIDO": 24, "ENVIDO ENVIDO": 27, "REAL ENVIDO": 26, "FALTA ENVIDO": 28}.get(canto, 0)
-    rnd = random.Random(hash((canto, mentiroso)) & 0xffff)
+    rnd = random.Random(zlib.crc32(f"{canto}|{mentiroso}".encode()) & 0xffff)   # hash() de str cambia en cada corrida
     return lambda m: envido(m) >= piso or rnd.random() < mentiroso
 
 def resolver(b, mano):

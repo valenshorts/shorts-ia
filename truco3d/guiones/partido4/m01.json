@@ -1,0 +1,164 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "claude",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido4_m01",
+ "titulo": "Truco en el patio, mano 1",
+ "titulo_mano": "MANO 1",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 0,
+  "gpt": 0
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "7c",
+   "5e",
+   "3o"
+  ],
+  "gpt": [
+   "1o",
+   "6b",
+   "4o"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cortá. Reparto yo",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "siete de envido. Pero de entrada, un envido no lo quiere nadie"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "veinticinco. Este arranca mintiendo, lo conozco"
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veinticinco. ¿Me cantaste envido con siete, Calculador?",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "gpt": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco de espada",
+   "accion": "tirar",
+   "carta": "5e",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un ancho falso, un seis y un cuatro. Con el ancho alcanza contra este"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "me quedan un tres y un siete de copa. Sin la primera, no me alcanza"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Tres a cero. Arrancamos bárbaro",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   8,
+   38
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "0 A 3",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido4 (semilla 931931), mano 1: jugadas del cerebro sin tocar."
+}

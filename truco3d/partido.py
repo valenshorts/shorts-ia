@@ -445,6 +445,8 @@ class ManoCerebro(Mano):
                           (["real envido"] if ult in ("envido", "envido envido") else []) + ["falta envido"]
                 for s2 in subidas:
                     v2 = self.valor_envido(vals + [s2])
+                    if v2 <= v_q:
+                        continue      # 15/12: subir a una falta que vale MENOS que lo ya cantado es regalar puntos
                     ev2 = 0.5 * (pw * self.V(resp, v2) + (1 - pw) * self.V(resp, 0, v2)) + 0.5 * self.V(resp, v_q)
                     if ev2 > max(ev_q, ev_no) + 0.01:
                         sube = s2

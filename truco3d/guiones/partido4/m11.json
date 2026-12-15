@@ -1,0 +1,211 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "claude",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido4_m11",
+ "titulo": "Truco en el patio, mano 11",
+ "titulo_mano": "MANO 11",
+ "dur_titulo": 1.1,
+ "subtitulo": "LA ÚLTIMA",
+ "puntos_inicio": {
+  "claude": 14,
+  "gpt": 13
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "2c",
+   "7e",
+   "11o"
+  ],
+  "gpt": [
+   "1b",
+   "5o",
+   "6b"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Catorce a trece. Reparto yo. La última, Calculador",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Dos de copa",
+   "accion": "tirar",
+   "carta": "2c",
+   "pensamiento_antes": "un siete de espada, un once y un dos. Abro con el dos, a ver qué hace"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "veintisiete. Me pongo catorce iguales, y después lo apuro"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "siete de envido. Si lo quiero y lo pierdo, me gana el partido"
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "catorce iguales. El que gana esta, gana todo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "si no quiero, me gana el partido. No hay nada que pensar"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Ancho de basto",
+   "accion": "tirar",
+   "carta": "1b",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cinco de oro",
+   "accion": "tirar",
+   "carta": "5o",
+   "pensamiento_antes": "un cinco y un seis. Si no tiene nada arriba del seis, es mía"
+  },
+  {
+   "quien": "claude",
+   "texto": "Once de oro",
+   "accion": "tirar",
+   "carta": "11o",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete de espada",
+   "accion": "tirar",
+   "carta": "7e",
+   "lenta": 1,
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Seis de basto… no",
+   "accion": "tirar",
+   "carta": "6b",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "claude": 2
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Quince a catorce!",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Revancha. Ya. Repartí",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Servite fernet, Chamuyero. Que lo pagás vos",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "tipo": "cierre"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   54
+  ],
+  [
+   14,
+   54
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "15 A 14",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido4 (semilla 931931), mano 11: jugadas del cerebro sin tocar."
+}

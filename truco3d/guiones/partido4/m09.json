@@ -1,0 +1,174 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "claude",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido4_m09",
+ "titulo": "Truco en el patio, mano 9",
+ "titulo_mano": "MANO 9",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 11,
+  "gpt": 8
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "5b",
+   "4c",
+   "12c"
+  ],
+  "gpt": [
+   "7e",
+   "1e",
+   "3b"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Once a ocho. Reparto, y ojo con lo que cantás",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "veinticuatro. Para un envido, alcanza"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Envido, envido",
+   "canto": "ENVIDO ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "veintiocho. Le subo, que este canta con cualquier cosa"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "si sube, algo tiene. Pero voy tres arriba. Quiero"
+  },
+  {
+   "quien": "claude",
+   "texto": "Veinticuatro",
+   "pose": {
+    "ceja": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintiocho, Calculador",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "gpt": 4
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Cuatro de copa",
+   "accion": "tirar",
+   "carta": "4c",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "siete de espada, ancho de espada y un tres. Esto es un regalo"
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "un cinco y un doce. Ni de casualidad"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Trece a once. Me faltan dos, maestro",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   62
+  ],
+  [
+   9,
+   42
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "11 A 13",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido4 (semilla 931931), mano 9: jugadas del cerebro sin tocar."
+}

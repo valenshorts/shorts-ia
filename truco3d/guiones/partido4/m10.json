@@ -1,0 +1,175 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "claude",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido4_m10",
+ "titulo": "Truco en el patio, mano 10",
+ "titulo_mano": "MANO 10",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 11,
+  "gpt": 13
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "11c",
+   "6o",
+   "5c"
+  ],
+  "claude": [
+   "7o",
+   "3c",
+   "1o"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Once a trece. Reparto",
+   "accion": "repartir",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Falta envido!",
+   "canto": "FALTA ENVIDO",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "veinticinco. La falta vale dos: con eso gano el partido"
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "veintiocho. La falta vale dos nomás: si la gano, quedamos trece iguales"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veinticinco",
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Veintiocho, Chamuyero",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "puntos": {
+    "claude": 2
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Son buenas…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cinco de copa",
+   "accion": "tirar",
+   "carta": "5c",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   }
+  },
+  {
+   "quien": "claude",
+   "texto": "Truco",
+   "canto": "TRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "siete de oro, un tres y el ancho falso. Ahora sí"
+  },
+  {
+   "quien": "gpt",
+   "texto": "No quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "claude": 1
+   },
+   "pensamiento_antes": "un once y un seis. Me voy a dormir"
+  },
+  {
+   "quien": "claude",
+   "texto": "Catorce a trece. Me falta uno",
+   "pose": {
+    "sonrisa": 1
+   }
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   42
+  ],
+  [
+   9,
+   54
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CLAUDE",
+  "linea2": "14 A 13",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido4 (semilla 931931), mano 10: jugadas del cerebro sin tocar."
+}
