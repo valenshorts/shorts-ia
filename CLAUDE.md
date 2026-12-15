@@ -48,7 +48,8 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
   de 40-50 s quedan en 40-55%. Por eso YouTube lleva el corte de `corto.py` (automático al publicar).
 - **Insulto también EN PANTALLA desde el primer segundo:** el titular de la escena 0 putea (censura con `#`: "Este hijo
   de p#ta / *vive sin cabeza*"; el `*` sigue siendo la palabra amarilla). `validar` da ERROR si no.
-- **Cierre en loop:** la última frase empalma con la primera ("…y por eso esta hija de puta—" y arranca de nuevo).
+- **Cierre: remate gracioso y punto** (Valentín 15/12: el loop NO lo convenció). Nada de empalmar con el arranque ni
+  "y mientras tanto…": la última frase es el chiste que se da vuelta hacia el espectador, y ahí termina.
 - **`tiktok` termina en pregunta** (mejor si pide un bicho: "¿Qué bicho querés que putee? 👇"). `validar` avisa si no.
 - **Títulos de YouTube sin "(pedido de X)"** (generate.py los saca solo). El nombre va en el video de TikTok.
 - **Las 19:00 son para el fuerte del día:** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
@@ -111,6 +112,15 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
   primer lugar libre entre el titular y los subtítulos (y se queda ahí, sin saltar). Los adornos de 1 letra o < 40 px
   no se acomodan; para excluir uno a propósito: `{ libre: false }`. Lo que el motor NO sabe es dónde está la cara del
   bicho: eso sigue siendo cosa del film.js. `revisar` igual deja `denso_<c>.png` (1,5 cuadros por segundo).
+
+## Voz de ElevenLabs: nunca pagarla dos veces (Valentín 15/12)
+- El workflow guarda `voz.m4a` + `voz_sola.m4a` + `timeline.json` en el repo APENAS se genera la voz (commit "Voz: …"),
+  antes de filmar: si la corrida se corta o se cancela, la próxima la reusa.
+- `canal.py subir` sube SIEMPRE los cambios del motor (render.py, _base/, canal.py, workflows…) junto con el video:
+  nunca lanzar `armar` con cambios del motor sin subir (la corrida usaría el código viejo).
+- Cada video tiene su propia fila en GitHub (concurrency por carpeta): otro chat armando otro video ya no cancela el tuyo.
+- Para cambiar sonido/música/efectos sin voz nueva: remezclar desde `voz_sola.m4a`. Para cortar el final, recortar la
+  voz y el timeline (como se hizo con los ácaros), no regenerarla.
 
 ## Prohibido
 - Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
