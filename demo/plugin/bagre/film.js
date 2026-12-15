@@ -198,7 +198,7 @@
       C.pill(ctx, t, ev.candiru, 'el primo: candirú', 330, 660, '#F4B0C0');
       BIG(ctx, t, ev.vampiro, 'VAMPIRO', CX, 790, '#E8324A', 110);
       C.pill(ctx, t, ev.agallas, 'se mete en las agallas', 680, 1260, '#E8324A');
-      return ['Su primo, el candirú,', 'te chupa la *sangre*'];
+      return ['Su primo, el candirú,', 'les chupa la *sangre*'];
     },
     function pito(ctx, t, a) {
       C.bg(ctx, '#A8D8F0', '#E8F4FF');
