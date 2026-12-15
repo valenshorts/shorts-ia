@@ -1,0 +1,517 @@
+[
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "¡Envido, che!"
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Truco, papá!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "¡Quiero!"
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "¡Quiero, dale!"
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 12,
+  "quien": "gpt",
+  "texto": "Nah... no quiero."
+ },
+ {
+  "i": 13,
+  "quien": "gpt",
+  "texto": "Me voy al mazo."
+ },
+ {
+  "i": 14,
+  "quien": "gpt",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 15,
+  "quien": "gpt",
+  "texto": "¡Esa es mía!"
+ },
+ {
+  "i": 16,
+  "quien": "gpt",
+  "texto": "Cero"
+ },
+ {
+  "i": 17,
+  "quien": "gpt",
+  "texto": "Uno"
+ },
+ {
+  "i": 18,
+  "quien": "gpt",
+  "texto": "Dos"
+ },
+ {
+  "i": 19,
+  "quien": "gpt",
+  "texto": "Tres"
+ },
+ {
+  "i": 20,
+  "quien": "gpt",
+  "texto": "Cuatro"
+ },
+ {
+  "i": 21,
+  "quien": "gpt",
+  "texto": "Cinco"
+ },
+ {
+  "i": 22,
+  "quien": "gpt",
+  "texto": "Seis"
+ },
+ {
+  "i": 23,
+  "quien": "gpt",
+  "texto": "Siete"
+ },
+ {
+  "i": 24,
+  "quien": "gpt",
+  "texto": "Veinte"
+ },
+ {
+  "i": 25,
+  "quien": "gpt",
+  "texto": "Veintiuno"
+ },
+ {
+  "i": 26,
+  "quien": "gpt",
+  "texto": "Veintidós"
+ },
+ {
+  "i": 27,
+  "quien": "gpt",
+  "texto": "Veintitrés"
+ },
+ {
+  "i": 28,
+  "quien": "gpt",
+  "texto": "Veinticuatro"
+ },
+ {
+  "i": 29,
+  "quien": "gpt",
+  "texto": "Veinticinco"
+ },
+ {
+  "i": 30,
+  "quien": "gpt",
+  "texto": "Veintiséis"
+ },
+ {
+  "i": 31,
+  "quien": "gpt",
+  "texto": "Veintisiete"
+ },
+ {
+  "i": 32,
+  "quien": "gpt",
+  "texto": "Veintiocho"
+ },
+ {
+  "i": 33,
+  "quien": "gpt",
+  "texto": "Veintinueve"
+ },
+ {
+  "i": 34,
+  "quien": "gpt",
+  "texto": "¡Treinta!"
+ },
+ {
+  "i": 35,
+  "quien": "gpt",
+  "texto": "¡Treinta y uno!"
+ },
+ {
+  "i": 36,
+  "quien": "gpt",
+  "texto": "¡Treinta y dos!"
+ },
+ {
+  "i": 37,
+  "quien": "gpt",
+  "texto": "¡Treinta y tres!"
+ },
+ {
+  "i": 38,
+  "quien": "gpt",
+  "texto": "¡Mirá lo que es esto, una masa!"
+ },
+ {
+  "i": 39,
+  "quien": "gpt",
+  "texto": "¿Eso es todo lo que tenés, pibe?"
+ },
+ {
+  "i": 40,
+  "quien": "gpt",
+  "texto": "Tomá mate y aprendé."
+ },
+ {
+  "i": 41,
+  "quien": "gpt",
+  "texto": "¡Vamos todavía, carajo!"
+ },
+ {
+  "i": 42,
+  "quien": "gpt",
+  "texto": "¡Gané! Andá a practicar con tu abuela."
+ },
+ {
+  "i": 43,
+  "quien": "gpt",
+  "texto": "Bien jugado... la próxima te como vivo."
+ },
+ {
+  "i": 44,
+  "quien": "claude",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 45,
+  "quien": "claude",
+  "texto": "¡Envido, che!"
+ },
+ {
+  "i": 46,
+  "quien": "claude",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 47,
+  "quien": "claude",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 48,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 49,
+  "quien": "claude",
+  "texto": "¡Truco, papá!"
+ },
+ {
+  "i": 50,
+  "quien": "claude",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 51,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 52,
+  "quien": "claude",
+  "texto": "¡Quiero!"
+ },
+ {
+  "i": 53,
+  "quien": "claude",
+  "texto": "¡Quiero, dale!"
+ },
+ {
+  "i": 54,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 55,
+  "quien": "claude",
+  "texto": "Nah... no quiero."
+ },
+ {
+  "i": 56,
+  "quien": "claude",
+  "texto": "Me voy al mazo."
+ },
+ {
+  "i": 57,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 58,
+  "quien": "claude",
+  "texto": "¡Esa es mía!"
+ },
+ {
+  "i": 59,
+  "quien": "claude",
+  "texto": "Cero"
+ },
+ {
+  "i": 60,
+  "quien": "claude",
+  "texto": "Uno"
+ },
+ {
+  "i": 61,
+  "quien": "claude",
+  "texto": "Dos"
+ },
+ {
+  "i": 62,
+  "quien": "claude",
+  "texto": "Tres"
+ },
+ {
+  "i": 63,
+  "quien": "claude",
+  "texto": "Cuatro"
+ },
+ {
+  "i": 64,
+  "quien": "claude",
+  "texto": "Cinco"
+ },
+ {
+  "i": 65,
+  "quien": "claude",
+  "texto": "Seis"
+ },
+ {
+  "i": 66,
+  "quien": "claude",
+  "texto": "Siete"
+ },
+ {
+  "i": 67,
+  "quien": "claude",
+  "texto": "Veinte"
+ },
+ {
+  "i": 68,
+  "quien": "claude",
+  "texto": "Veintiuno"
+ },
+ {
+  "i": 69,
+  "quien": "claude",
+  "texto": "Veintidós"
+ },
+ {
+  "i": 70,
+  "quien": "claude",
+  "texto": "Veintitrés"
+ },
+ {
+  "i": 71,
+  "quien": "claude",
+  "texto": "Veinticuatro"
+ },
+ {
+  "i": 72,
+  "quien": "claude",
+  "texto": "Veinticinco"
+ },
+ {
+  "i": 73,
+  "quien": "claude",
+  "texto": "Veintiséis"
+ },
+ {
+  "i": 74,
+  "quien": "claude",
+  "texto": "Veintisiete"
+ },
+ {
+  "i": 75,
+  "quien": "claude",
+  "texto": "Veintiocho"
+ },
+ {
+  "i": 76,
+  "quien": "claude",
+  "texto": "Veintinueve"
+ },
+ {
+  "i": 77,
+  "quien": "claude",
+  "texto": "¡Treinta!"
+ },
+ {
+  "i": 78,
+  "quien": "claude",
+  "texto": "¡Treinta y uno!"
+ },
+ {
+  "i": 79,
+  "quien": "claude",
+  "texto": "¡Treinta y dos!"
+ },
+ {
+  "i": 80,
+  "quien": "claude",
+  "texto": "¡Treinta y tres!"
+ },
+ {
+  "i": 81,
+  "quien": "claude",
+  "texto": "¡Mirá lo que es esto!"
+ },
+ {
+  "i": 82,
+  "quien": "claude",
+  "texto": "¿Eso es todo?"
+ },
+ {
+  "i": 83,
+  "quien": "claude",
+  "texto": "Vamos, que se puede."
+ },
+ {
+  "i": 84,
+  "quien": "claude",
+  "texto": "¡Esa te dolió!"
+ },
+ {
+  "i": 85,
+  "quien": "claude",
+  "texto": "¡Gané!"
+ },
+ {
+  "i": 86,
+  "quien": "claude",
+  "texto": "Bien jugado."
+ },
+ {
+  "i": 87,
+  "quien": "narrador",
+  "texto": "¡Bienvenido a Proyecto Truco! Elegí tu mesa y que empiece el juego."
+ },
+ {
+  "i": 88,
+  "quien": "narrador",
+  "texto": "¡Arranca el Mundial de Truco! Sesenta y cuatro jugadores, uno solo levanta la copa."
+ },
+ {
+  "i": 89,
+  "quien": "narrador",
+  "texto": "¡Arranca la copa! Fase de grupos: pasan los dos primeros."
+ },
+ {
+  "i": 90,
+  "quien": "narrador",
+  "texto": "Fase de grupos. Primera fecha."
+ },
+ {
+  "i": 91,
+  "quien": "narrador",
+  "texto": "Segunda fecha. Se empieza a definir el grupo."
+ },
+ {
+  "i": 92,
+  "quien": "narrador",
+  "texto": "Tercera fecha. ¡Acá no hay mañana!"
+ },
+ {
+  "i": 93,
+  "quien": "narrador",
+  "texto": "¡Se vienen los dieciseisavos de final!"
+ },
+ {
+  "i": 94,
+  "quien": "narrador",
+  "texto": "Octavos de final. Ya no hay margen de error."
+ },
+ {
+  "i": 95,
+  "quien": "narrador",
+  "texto": "¡Cuartos de final! Quedan ocho."
+ },
+ {
+  "i": 96,
+  "quien": "narrador",
+  "texto": "¡Semifinal! A un paso de la final."
+ },
+ {
+  "i": 97,
+  "quien": "narrador",
+  "texto": "¡La gran final! Todo o nada."
+ },
+ {
+  "i": 98,
+  "quien": "narrador",
+  "texto": "Partido por el tercer puesto. Hay premio en juego."
+ },
+ {
+  "i": 99,
+  "quien": "narrador",
+  "texto": "¡Campeón! ¡Campeón del torneo! ¡Qué manera de jugar!"
+ },
+ {
+  "i": 100,
+  "quien": "narrador",
+  "texto": "Quedaste afuera. La próxima es tuya."
+ },
+ {
+  "i": 101,
+  "quien": "narrador",
+  "texto": "¡Monedas a la cuenta!"
+ },
+ {
+  "i": 102,
+  "quien": "narrador",
+  "texto": "¡Bono del día! Volvé mañana que hay más."
+ },
+ {
+  "i": 103,
+  "quien": "narrador",
+  "texto": "Inscripción confirmada. Suerte, crack."
+ }
+]
