@@ -1,0 +1,316 @@
+{
+  "id": "185",
+  "title": "La medusa inmortal: vuelve a ser bebé y no se muere nunca (loop)",
+  "nota": "Prueba de LOOP (15/12): el final empalma con el principio (voz, música y dibujo). \"loop\": true.",
+  "pause": 0.12,
+  "tail": 0.0,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "La medusa inmortal es la hija de puta que no se muere nunca, boludo."
+    },
+    {
+      "key": "chica",
+      "text": "Mide menos de medio centímetro, la forra, y le hace pito catalán a la muerte."
+    },
+    {
+      "key": "vuelve",
+      "text": "Cuando se pone vieja o la lastimás, en vez de morirse se encoge y vuelve a ser bebé, la muy chanta."
+    },
+    {
+      "key": "crece",
+      "text": "Y desde ahí crece de nuevo como si nada. Vida nueva, la concha de la lora."
+    },
+    {
+      "key": "otra",
+      "text": "Y lo puede hacer una y otra y otra vez. Nadie le encontró el límite a esta turra."
+    },
+    {
+      "key": "barcos",
+      "text": "Encima viaja gratis en el agua de los barcos y ya está en mares de todo el mundo, la puta madre."
+    },
+    {
+      "key": "pez",
+      "text": "Ojo, no es invencible: si un pescado se la morfa, chau. Pero de vieja no se muere."
+    },
+    {
+      "key": "cierre",
+      "text": "Vos vas a envejecer y te vas a morir, pelotudo. Y ella va a volver a ser bebé otra vez, porque"
+    }
+  ],
+  "keywords": [
+    "medusa",
+    "inmortal",
+    "nunca",
+    "centímetro",
+    "muerte",
+    "vieja",
+    "bebé",
+    "crece",
+    "vida",
+    "límite",
+    "barcos",
+    "mares",
+    "mundo",
+    "pescado",
+    "envejecer"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "boom",
+      "escena": 0,
+      "gain": 0.55,
+      "palabra": "inmortal"
+    },
+    {
+      "tipo": "bajada",
+      "escena": 1,
+      "gain": 0.45,
+      "palabra": "centímetro"
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 2,
+      "gain": 0.5,
+      "palabra": "encoge"
+    },
+    {
+      "tipo": "brillo",
+      "escena": 3,
+      "gain": 0.5,
+      "palabra": "vida"
+    },
+    {
+      "tipo": "clics",
+      "escena": 4,
+      "gain": 0.4,
+      "palabra": "una",
+      "hasta": "vez",
+      "n": 3
+    },
+    {
+      "tipo": "whoosh",
+      "escena": 5,
+      "gain": 0.45,
+      "palabra": "barcos"
+    },
+    {
+      "tipo": "boom",
+      "escena": 6,
+      "gain": 0.5,
+      "palabra": "chau"
+    },
+    {
+      "tipo": "subida",
+      "escena": 7,
+      "gain": 0.45,
+      "palabra": "bebé"
+    }
+  ],
+  "idea": {
+    "title": "La medusa inmortal",
+    "yt_title": "La medusa que no se muere nunca 🪼",
+    "narration": "Mide menos de medio centímetro, la forra, y le hace pito catalán a la muerte. Cuando se pone vieja o la lastimás, en vez de morirse se encoge y vuelve a ser bebé, la muy chanta. Y desde ahí crece de nuevo como si nada. Vida nueva, la concha de la lora. Y lo puede hacer una y otra y otra vez. Nadie le encontró el límite a esta turra. Encima viaja gratis en el agua de los barcos y ya está en mares de todo el mundo, la puta madre. Ojo, no es invencible: si un pescado se la morfa, chau. Pero de vieja no se muere. Vos vas a envejecer y te vas a morir, pelotudo. Y ella va a volver a ser bebé otra vez, porque",
+    "scenes": [
+      {
+        "image": "cartoon la medusa inmortal"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "medusa inmortal",
+      "animales",
+      "mar",
+      "turritopsis"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "inmortal",
+      "bebé"
+    ],
+    "question": "¿Qué bicho querés que putee en el #4? 👇",
+    "tiktok": "El bicho más hijo de puta #3: este bicho cuando se pone viejo vuelve a ser bebé y arranca de nuevo. No se muere nunca 🪼 (miralo dos veces y fijate dónde empieza) ¿Qué bicho querés que putee? 👇 El #4 lo eligen los subs 👑 #medusa #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-16"
+  },
+  "serie": 3,
+  "estrella": true,
+  "loop": true
+}
