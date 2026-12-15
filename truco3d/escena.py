@@ -104,6 +104,8 @@ def texto(cuerpo, loc, rot, size, m):
 # ---------------------------------------------------------------- patio (estilo partido de truco después del asado)
 SET = G.get("set", "bar")
 PATIO = SET == "patio"
+DECO2 = PATIO and G.get("decorado", 2) >= 2      # 15/12: patio argentino v2 (patio_deco.py); "decorado": 1 = el viejo
+DECO = None
 if PATIO:
     M_BALD = bpy.data.materials.new("baldosa")
     nt = M_BALD.node_tree; b = nt.nodes["Principled BSDF"]
@@ -149,18 +151,22 @@ if PATIO:
     M_MED = mat("medianera", (0.82, 0.8, 0.74), 0.9)
     caja((-4.6, 0, 1.6), (0.25, 14, 3.2), M_MED)
     caja((4.6, 0, 1.4), (0.25, 14, 2.8), M_LAD_L)
-    # parrilla de material con la chimenea, a la derecha del fondo
-    caja((0.0, 3.7, 0.45), (2.0, 0.8, 0.9), M_LAD)
-    caja((0.0, 3.9, 1.65), (2.0, 0.45, 1.5), M_LAD)
-    caja((0.0, 3.95, 2.9), (0.6, 0.35, 1.2), M_LAD)
-    M_FIERRO = mat("fierro", (0.03, 0.03, 0.03), 0.45, metal=0.8)
-    M_BRASA = mat("brasa", (0.3, 0.05, 0.0), 0.8, emis=((1.0, 0.25, 0.04), 2.5))
-    caja((0.0, 3.55, 0.92), (1.8, 0.6, 0.04), M_BRASA)
-    for i in range(14):
-        cil((-0.85 + i * 0.13, 3.55, 1.0), 0.008, 0.6, M_FIERRO, rot=(math.radians(90), 0, 0), v=8)
-    M_CHORI = mat("chori", (0.35, 0.1, 0.05), 0.45)
-    for i in range(4):
-        cil((-0.5 + i * 0.12, 3.5, 1.03), 0.025, 0.22, M_CHORI, rot=(math.radians(90), 0, 0), v=12)
+    if not DECO2:
+        # parrilla de material con la chimenea, a la derecha del fondo
+        caja((0.0, 3.7, 0.45), (2.0, 0.8, 0.9), M_LAD)
+        caja((0.0, 3.9, 1.65), (2.0, 0.45, 1.5), M_LAD)
+        caja((0.0, 3.95, 2.9), (0.6, 0.35, 1.2), M_LAD)
+        M_FIERRO = mat("fierro", (0.03, 0.03, 0.03), 0.45, metal=0.8)
+        M_BRASA = mat("brasa", (0.3, 0.05, 0.0), 0.8, emis=((1.0, 0.25, 0.04), 2.5))
+        caja((0.0, 3.55, 0.92), (1.8, 0.6, 0.04), M_BRASA)
+        for i in range(14):
+            cil((-0.85 + i * 0.13, 3.55, 1.0), 0.008, 0.6, M_FIERRO, rot=(math.radians(90), 0, 0), v=8)
+        M_CHORI = mat("chori", (0.35, 0.1, 0.05), 0.45)
+        for i in range(4):
+            cil((-0.5 + i * 0.12, 3.5, 1.03), 0.025, 0.22, M_CHORI, rot=(math.radians(90), 0, 0), v=12)
+    else:
+        import patio_deco
+        DECO, BEBIDA = patio_deco.armar(G, os.environ["GUION"], mat, caja, cil, M_LAD)
     # limonero en maceta y una soga con ropa, para que se sienta casa
     M_TIERRA = mat("maceta", (0.45, 0.17, 0.08), 0.8)
     M_TRONCO = mat("tronco", (0.18, 0.11, 0.06), 0.9)
@@ -174,10 +180,11 @@ if PATIO:
     for dx, dz in ((-0.4, 1.4), (0.35, 1.5), (0.1, 1.95), (-0.15, 1.3), (0.5, 1.8)):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(2.9 + dx, 2.85, dz))
         bpy.context.active_object.data.materials.append(M_LIMON)
-    M_SOGA = mat("soga", (0.8, 0.78, 0.7), 0.8)
-    cil((-2.6, 3.6, 2.35), 0.006, 3.4, M_SOGA, rot=(0, math.radians(90), 0), v=6)
-    for i, c in enumerate(((0.15, 0.3, 0.75), (0.9, 0.9, 0.88), (0.75, 0.1, 0.1), (0.2, 0.55, 0.3))):
-        caja((-3.8 + i * 0.7, 3.6, 2.0), (0.42, 0.02, 0.62), mat(f"ropa{i}", c, 0.9))
+    if not DECO2:
+        M_SOGA = mat("soga", (0.8, 0.78, 0.7), 0.8)
+        cil((-2.6, 3.6, 2.35), 0.006, 3.4, M_SOGA, rot=(0, math.radians(90), 0), v=6)
+        for i, c in enumerate(((0.15, 0.3, 0.75), (0.9, 0.9, 0.88), (0.75, 0.1, 0.1), (0.2, 0.55, 0.3))):
+            caja((-3.8 + i * 0.7, 3.6, 2.0), (0.42, 0.02, 0.62), mat(f"ropa{i}", c, 0.9))
     # mesa de plástico roja (la de cervecería) con cerveza, vasos y sifón
     M_ROJO = mat("plastico_rojo", (0.72, 0.03, 0.02), 0.35)
     caja((0, 0, 0.745), (1.9, 1.32, 0.05), M_ROJO)
@@ -186,20 +193,21 @@ if PATIO:
     for dx in (-0.88, 0.88):
         for dy in (-0.58, 0.58):
             caja((dx, dy, 0.36), (0.06, 0.06, 0.72), M_ROJO)
-    M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
-    M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.1))
-    M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
-    M_VASO = mat("vaso", (0.9, 0.9, 0.9), 0.05, trans=0.9)
-    cil((0.13, 0.54, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
-    cil((0.13, 0.54, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
-    for x, y in ((-0.8, 0.5), (0.8, -0.5)):
-        cil((x, y, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
-        cil((x, y, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
-    M_SIFON = mat("sifon", (0.1, 0.3, 0.75), 0.08, trans=0.7)
-    M_CROMO = mat("cromo", (0.8, 0.8, 0.82), 0.15, metal=1.0)
-    cil((-0.13, 0.54, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
-    cil((-0.13, 0.54, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
-    caja((-0.08, 0.54, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
+    if not DECO2:
+        M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
+        M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.1))
+        M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
+        M_VASO = mat("vaso", (0.9, 0.9, 0.9), 0.05, trans=0.9)
+        cil((0.13, 0.54, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
+        cil((0.13, 0.54, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
+        for x, y in ((-0.8, 0.5), (0.8, -0.5)):
+            cil((x, y, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
+            cil((x, y, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
+        M_SIFON = mat("sifon", (0.1, 0.3, 0.75), 0.08, trans=0.7)
+        M_CROMO = mat("cromo", (0.8, 0.8, 0.82), 0.15, metal=1.0)
+        cil((-0.13, 0.54, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
+        cil((-0.13, 0.54, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
+        caja((-0.08, 0.54, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
 else:
     # ---------------------------------------------------------------- sala
     M_PISO = mat_madera("piso", (0.05, 0.025, 0.012), (0.11, 0.06, 0.03), 2.0, anillos=False)
@@ -262,11 +270,15 @@ CARAS = {}
 for k, j in JUG.items():
     x = j["x"]
     s = 1 if x > 0 else -1
-    caja((x, 0.0, 0.48), (0.55, 0.55, 0.06), M_SILLA)
-    for dx in (-0.23, 0.23):
-        for dy in (-0.23, 0.23):
-            caja((x + dx, dy, 0.24), (0.05, 0.05, 0.48), M_SILLA)
-    caja((x + s * 0.27, 0.0, 0.85), (0.05, 0.55, 0.7), M_SILLA)
+    if DECO:      # patio v2: silla de lona a rayas (tipo reposera de camping)
+        DECO.silla_lona(x, s, [(0.1, 0.4, 0.75), (0.95, 0.95, 0.92), (0.95, 0.75, 0.1)] if k == "claude"
+                        else [(0.75, 0.12, 0.1), (0.95, 0.95, 0.92), (0.15, 0.5, 0.3)])
+    else:
+        caja((x, 0.0, 0.48), (0.55, 0.55, 0.06), M_SILLA)
+        for dx in (-0.23, 0.23):
+            for dy in (-0.23, 0.23):
+                caja((x + dx, dy, 0.24), (0.05, 0.05, 0.48), M_SILLA)
+        caja((x + s * 0.27, 0.0, 0.85), (0.05, 0.55, 0.7), M_SILLA)
     # disco: mira hacia el centro de la mesa, girado hacia la cámara
     yaw = math.radians(90 * s - 38 * s)
     grupo = bpy.data.objects.new("jug_" + k, None)

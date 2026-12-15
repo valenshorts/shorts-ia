@@ -23,6 +23,8 @@ def sh(*c, **kw):
     return subprocess.run(list(map(str, c)), check=True, **kw)
 
 def voces():
+    # 15/12: antes de gastar voces, el puntaje tiene que cerrar (falta envido, marcadores dichos, pensamientos)
+    sh(sys.executable, f"{REPO}/truco3d/revisar_puntos.py", f"{REPO}/truco3d/guiones/{PART}")
     sh("git", "-C", REPO, "pull", "-q", "--rebase", "--autostash")       # primero traer lo nuevo, después escribir
     carpeta = f"demo/truco/{PART}"
     os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
