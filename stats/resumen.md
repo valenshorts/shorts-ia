@@ -1,34 +1,35 @@
-# Semana 30/11 – 06/12
+# Semana 08/12 – 14/12
 
-- YouTube: 34.527 vistas en la semana (-9% vs la anterior: 37.991); 117.284 en total, 125 videos.
-- Instagram: 187.852 vistas en total, 98 reels (+63.929 en la semana).
-- Publicados esta semana: 40.
-- Retención promedio YouTube: 70% (22 s vistos).
+- YouTube: 16.612 vistas en la semana (-52% vs la anterior: 34.527); 146.033 en total, 143 videos.
+- Instagram: 518.712 vistas en total, 133 reels (+330.860 en la semana).
+- Publicados esta semana: 25.
+- Retención promedio YouTube: 105% (34 s vistos).
 
 ## Top 5 de la semana (YouTube)
-- 124 El ornitorrinco, el bicho más raro: 4.206 vistas, 76% retención
-- 083 La Estatua de la Libertad era marrón: 1.861 vistas, 61% retención
-- 129 Mitos que te creíste toda la vida: 1.518 vistas, 82% retención
-- 125 Tu cuerpo hace cosas que no sabías: 1.469 vistas, 62% retención
-- 068 Por qué no se cae la Torre de Pisa: 1.441 vistas, 79% retención
+- 166 Consejo absurdo: si tu heladera se fue con tu ex: 1.325 vistas, 66% retención
+- 158 El cocodrilo muerde como una tonelada y no puede: 1.209 vistas, 67% retención
+- 161 La rata topo desnuda: fea como la puta madre y c: 1.199 vistas, 66% retención
+- 160 El buitre se caga en las patas a propósito para : 1.189 vistas, 66% retención
+- 139 Por qué se contagia el bostezo: 1.139 vistas, 44% retención
 
 ## Los que no arrancaron (publicados esta semana, <300 vistas hasta hoy)
-- 065 El plástico de burbujas era papel tapiz: 1 vistas (2026-12-07)
-- 144 La foca duerme mientras se hunde (pedido del hij: 59 vistas (2026-12-04)
-- 110 La Comic-Con empezó con 300 personas: 69 vistas (2026-12-07)
-- 121 La pulga salta 100 veces su tamaño: 71 vistas (2026-11-30)
-- 046 Por qué las hojas cambian de color: 80 vistas (2026-12-07)
+- 180 La cucaracha parte 2: aguanta un mes sin comer y: 0 vistas (2026-12-15)
+- 181 El panda parte 2: hace la vertical para mear y C: 0 vistas (2026-12-15)
+- 182 Los 10 bichos más hijos de puta del planeta (rec: 22 vistas (2026-12-13)
+- 155 La mateína es cafeína y la yerba es pariente del: 69 vistas (2026-12-08)
+- 159 El pepino de mar te tira las tripas por el culo : 75 vistas (2026-12-10)
 
 ## Vistas medias de la semana por tipo de tema
-- Lugares increíbles: 569 (8 videos)
-- Cuerpo humano: 475 (15 videos)
-- Animales increíbles: 432 (30 videos)
-- Mitos falsos: 288 (6 videos)
-- Espacio: 273 (13 videos)
-- Comida increíble: 264 (9 videos)
-- Ciencia loca: 159 (14 videos)
+- Curiosidades: 684 (15 videos)
+- Cuerpo humano: 133 (9 videos)
+- Animales increíbles: 82 (32 videos)
+- Comida increíble: 18 (7 videos)
+- Espacio: 10 (9 videos)
+- Ciencia loca: 9 (13 videos)
+- Mitos falsos: 8 (5 videos)
+- Lugares increíbles: 7 (5 videos)
 
 ## Top 3 Instagram (total)
-- 123 El panda es carnívoro y come bambú: 43.600 vistas, 1331 compartidos
-- 010 ¿Qué pasa si cae un rayo en el mar?: 4.370 vistas, 0 compartidos
-- 011 ¿Para qué tienen rayas las cebras?: 4.016 vistas, 2 compartidos
+- 123 El panda es carnívoro y come bambú: 145.649 vistas, 6614 compartidos
+- 159 El pepino de mar te tira las tripas por el culo : 61.917 vistas, 3032 compartidos
+- 124 El ornitorrinco, el bicho más raro: 61.669 vistas, 3080 compartidos
