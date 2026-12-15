@@ -169,9 +169,15 @@
         C._base = ctx.getTransform();
         let i = 0; for (let k = 0; k < sc.length; k++) if (t >= sc[k].a) i = k;
         C._boxes = []; C._scene = i;
-        const s = sc[i], d = clamp((t - s.a) / (s.b - s.a)), z = 1 + (opts.zoom ?? 0.06) * ease.inOutQuad(d);
+        const s = sc[i], d = clamp((t - s.a) / (s.b - s.a));
+        // loop (C.film([...], { loop: true })): la cámara es periódica y la última escena vuelve al zoom 1,
+        // así el último cuadro es igual al primero y el video empalma solo.
+        const T = sc[sc.length - 1].b, LP = !!opts.loop;
+        const z = 1 + (opts.zoom ?? 0.06) * (LP && i === sc.length - 1 ? Math.sin(Math.PI * d) : ease.inOutQuad(d));
+        const w1 = LP ? 2 * Math.PI * Math.max(1, Math.round(T * 1.1 / (2 * Math.PI))) / T : 1.1;
+        const w2 = LP ? 2 * Math.PI * Math.max(1, Math.round(T * 0.8 / (2 * Math.PI))) / T : 0.8;
         ctx.save();
-        ctx.translate(CX + Math.sin(t * 1.1) * 9, H * 0.5 + Math.cos(t * 0.8) * 7); ctx.scale(z, z); ctx.translate(-CX, -H * 0.5);
+        ctx.translate(CX + Math.sin(t * w1) * 9, H * 0.5 + (LP ? Math.sin(t * w2) : Math.cos(t * w2)) * 7); ctx.scale(z, z); ctx.translate(-CX, -H * 0.5);
         const hd = scenes[i](ctx, t, s.a, s.b, d) || null;
         ctx.restore();
         const fl = i > 0 ? 0.7 * Math.exp(-(t - s.a) * 10) : 0;

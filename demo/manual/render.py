@@ -272,7 +272,7 @@ def eleven_full(sb, work):
     res, n = [], len(groups)
     for si, g in enumerate(groups):
         a = max(0.0, g[0][0] - 0.04) if si == 0 else (groups[si - 1][-1][1] + g[0][0]) / 2
-        b = min(total, g[-1][1] + 0.3) if si == n - 1 else (g[-1][1] + groups[si + 1][0][0]) / 2
+        b = min(total, g[-1][1] + (0.15 if sb.get("loop") else 0.3)) if si == n - 1 else (g[-1][1] + groups[si + 1][0][0]) / 2
         b = max(b, a + 0.2)
         wav = work / f"v{si}.wav"
         run(["ffmpeg", "-v", "error", "-y", "-i", full, "-af", f"atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS",
@@ -459,14 +459,29 @@ def sfx_track(sb, words, scenes, total, work):
     p = work / "sfx.wav"; write_wav(p, out[:int(total * SR)]); return p
 
 
-def mix(voice, sfx, total, work, seed):
+def loop_music(track, total, work, xf=1.2):
+    """Video en loop (storyboard "loop": true): la música empalma sola. Los primeros xf segundos mezclan el
+    principio con lo que seguiría después del final, así al volver a t=0 la música continúa sin salto."""
+    m = read_wav(track); n = int(total * SR); k = int(xf * SR)
+    if len(m) < n + k:
+        m = np.concatenate([m, np.zeros(n + k - len(m))])
+    out = m[:n].copy(); f = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+    out[:k] = m[:k] * f + m[n:n + k] * (1 - f)
+    p = work / "music_loop.wav"; write_wav(p, out); return p
+
+
+def mix(voice, sfx, total, work, seed, loop=False):
     import music as music_gen
     track = music_gen.make_track(total + 2, seed, work / "music.wav")
+    if loop:
+        track = loop_music(track, total, work)
+    fin = 0.0 if loop else 0.4   # en loop sin fundidos: el final tiene que pegar con el principio
+    fout = (f"afade=t=out:st={max(0.0, total - 0.9):.2f}:d=0.9," if not loop else "")
     pre = work / "mix_pre.wav"
-    af = (f"[1:a]aresample={SR},volume=0.30,afade=t=in:d=0.4[mus];[0:a]asplit=2[vo][key];"
+    af = (f"[1:a]aresample={SR},volume=0.30" + (f",afade=t=in:d={fin}" if fin else "") + "[mus];[0:a]asplit=2[vo][key];"
           f"[mus][key]sidechaincompress=threshold=0.035:ratio=7:attack=20:release=350[duck];[2:a]volume=0.6[fx];"
           f"[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,"
-          f"afade=t=out:st={max(0.0, total - 0.9):.2f}:d=0.9,alimiter=limit=0.84:level=false[a]")
+          f"{fout}alimiter=limit=0.84:level=false[a]")
     run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-i", track, "-i", sfx, "-filter_complex", af,
          "-map", "[a]", "-t", f"{total:.3f}", "-ar", SR, "-ac", 1, pre])
     final = work / "mix.wav"
@@ -546,7 +561,8 @@ def main():
     data = {"scenes": scenes, "words": words, "chunks": chunks(words, scenes, sb), "total": total}
     (folder / f"timeline{suf}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"{name}: {total:.2f} s, {len(words)} palabras")
-    audio = mix(voice, sfx_track(sb, words, scenes, total, work), total, work, int(re.sub(r"\D", "", sb["id"]) or 1))
+    audio = mix(voice, sfx_track(sb, words, scenes, total, work), total, work, int(re.sub(r"\D", "", sb["id"]) or 1),
+                loop=bool(sb.get("loop")))
     if "--solo-voz" in sys.argv:  # solo la voz + efectos + música y los tiempos (para los videos del plugin o Remotion)
         if not fake:
             run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-c:a", "aac", "-b:a", "160k", "-ar", SR, folder / "voz.m4a"])
