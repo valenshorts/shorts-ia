@@ -65,7 +65,8 @@ TT_HORAS = ['13:00', '19:00', '21:30']  # 15/12: Valentín pidió 3 por día
 YT_POR_DIA = 2              # videos nuevos por día en la cola de YouTube (campo "desde")
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre',
          'Noviembre', 'Diciembre']
-SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh'}
+SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh', 'wav'}
+# 'wav' (15/12): efecto fabricado con earshot, guardado en demo/manual/<base>/sfx/ (mono 48 kHz 16 bit): {"tipo": "wav", "archivo": "sfx/x.wav", ...}
 INSULTOS = ('boludo boluda pelotudo pelotuda salame gil nabo tarado tarada otario bobo boba ortiva forro forra '
             'sorete puta puto concha mierda termo salamín salamin pajero pajera tarúpido tarupido mogólico '
             'mogolico idiota imbécil imbecil gordo garca chanta logi pavote pava zapallo papafrita mamerto '
@@ -506,6 +507,8 @@ def validar(carpetas, solo_guion=False):
         for fx in sb.get('sfx', []):
             if fx.get('tipo') not in SFX_TIPOS:
                 E(f'efecto "{fx.get("tipo")}" no existe ({", ".join(sorted(SFX_TIPOS))})')
+            elif fx.get('tipo') == 'wav' and not os.path.isfile(os.path.join(os.path.dirname(sbp), fx.get('archivo', '-'))):
+                E(f'efecto wav: no está el archivo {fx.get("archivo")} en demo/manual/{pj["base"]}/')
             i = fx.get('escena', 0)
             if not isinstance(i, int) or not 0 <= i < len(esc):
                 E(f'efecto en la escena {i}, pero hay {len(esc)}')

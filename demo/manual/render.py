@@ -451,6 +451,10 @@ def sfx_track(sb, words, scenes, total, work):
             put(chime(), at, g)
         elif tipo == "brillo":
             put(shimmer(fx.get("dur", 1.0)), at, g)
+        elif tipo == "wav":  # efecto fabricado con earshot (15/12): demo/manual/<base>/sfx/x.wav, el golpe cae en la palabra
+            x = read_wav(Path(sb["_dir"]) / fx["archivo"])
+            pico = int(np.argmax(np.abs(x[:int(0.6 * SR)]))) / SR if fx.get("al_pico", True) else 0.0
+            put(x, at - min(pico, 0.35), g)
         elif tipo == "clics":  # n clics parejos hasta otra palabra
             b = cue(words, scenes, fx.get("hasta_escena", si), fx["hasta"], .9, end=True)
             k = fx.get("n", 5)
@@ -555,6 +559,7 @@ def main():
     fake = "--fake" in sys.argv
     folder = HERE / name
     sb = json.loads((folder / "storyboard.json").read_text(encoding="utf-8"))
+    sb["_dir"] = str(folder)
     work = (ROOT / "work_manual" / name).resolve(); work.mkdir(parents=True, exist_ok=True)
     suf = "_voz" if (os.environ.get("VOZ_REF") or os.environ.get("VOZ_PRUEBA")) else ""  # en pruebas no pisa el video original
     voice, words, scenes, total = make_voice(sb, work, fake)
