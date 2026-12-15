@@ -19,8 +19,10 @@ on:
 permissions:
   contents: write
 
+# (15/12) una fila por video: dos chats armando videos distintos ya no se cancelan entre sí
+# (GitHub deja una sola corrida en espera por grupo y cancela la anterior)
 concurrency:
-  group: demo
+  group: demo-${{ github.event.inputs.carpeta }}
   cancel-in-progress: false
 
 jobs:
@@ -91,6 +93,10 @@ jobs:
             BASE=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['base'])")
             if [ ! -f "demo/manual/$BASE/voz.m4a" ] && [ ! -f "demo/manual/$BASE/video.mp4" ]; then
               python demo/manual/render.py "$BASE" --solo-voz || { echo "::warning::falló la voz de $c"; continue; }
+              # (15/12) la voz se guarda en el repo APENAS se paga: si la corrida se corta o se cancela después,
+              # la próxima la reusa y ElevenLabs no se cobra dos veces
+              git add "demo/manual/$BASE" && git commit -qm "Voz: $c" || true
+              for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then break; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
             fi
             python3 demo/plugin/preparar.py "$c"
             rm -rf "$D/engine"; cp -r /tmp/as/skills/animation-studio/engine "$D/engine"

@@ -1,4 +1,4 @@
-// Ácaros de la cara (Demodex): viven en tus poros, de noche salen a garchar, y sí tienen orto.
+// Ácaros de la cara (Demodex): viven en tus poros, de noche salen a garchar, y sí tienen orto. Termina en el chiste (sin loop).
 // Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1390-1530). Titulares con curvas de GSAP (C.film titular 'gsap').
 (function () {
   const G = globalThis.G, C = globalThis.C;
@@ -11,7 +11,7 @@
     luz: cue(4, 'luz'), noche: cue(4, 'noche'), salen: cue(4, 'salen'), garchar: cue(4, 'garchar'),
     pila: cue(5, 'pila'), melatonina: cue(5, 'melatonina'), dormis: cue(5, 'dormís'), joda: cue(5, 'joda'),
     orto: cue(6, 'orto'), y2022: cue(6, '2022'), juan: cue(6, 'juan'), si: cue(6, 'sí'), cagan: cue(6, 'cagan'),
-    accion: cue(7, 'acción'), vida: cue(7, 'vida'), mientras: cue(7, 'mientras'),
+    accion: cue(7, 'acción'), vida: cue(7, 'vida'), pelotudo: cue(7, 'pelotudo'),
   };
   const INK = '#0b1030', SKIN = '#F2BE9A', SKIN2 = '#E8A47E', MITE = '#F4E6C4';
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => { if (t > t0) C.text(ctx, s, x, y, { size: size * pop(t, t0, 0.35), color, stroke: INK, strokeW: 14 }); };
@@ -181,27 +181,19 @@
       return ['Decían que no tenían...', 'pero *sí tienen orto*'];
     },
     function cierre(ctx, t, a) {
-      // arriba: tu cara de fiesta; abajo: vos solo con el celular. Termina de vuelta en la cara (empalma con el arranque)
+      // arriba tu cara de fiesta, abajo vos solo con el celular; en "pelotudo" se te cae una lágrima y los ácaros te saludan
       C.bg(ctx, '#FFD8C0', '#F4A888');
-      const back = out(t, ev.mientras - 0.1, 0.9);
-      if (back < 1) {
-        ctx.save(); ctx.globalAlpha = 1 - back;
-        for (let i = 0; i < 12; i++) { const p = ((t * 0.6) + i / 12) % 1; G.rrect(ctx, (i * 89) % 1000 + 40, 560 + p * 700, 16, 26, 4, { fill: ['#FFD22E', '#E8324A', '#19B8B2', '#C88CFF'][i % 4], lw: 0, seed: 1300 + i }); }
-        cara(ctx, 300, 1010, 0.5 * pop(t, a, 0.4), t, { mouth: 'smile', blush: 1 });
-        for (let i = 0; i < 2; i++) acaro(ctx, 265 + i * 80, 1035 - Math.abs(Math.sin(t * 10 + i)) * 30, 0.22, t, { mood: 'love', ang: i ? -2.4 : -0.7, seed: 18 + i });
-        C.person(ctx, 780, 1300, 0.8 * pop(t, ev.vida - 0.4, 0.4), { eyes: 'normal', mouth: 'wavy', brows: 'worried', style: { shirt: '#19B8B2' } });
-        G.rrect(ctx, 820, 1060, 50, 80, 10, { fill: '#222', lw: 4, seed: 1320 });
-        if (back < 0.25) { BIG(ctx, t, ev.accion, 'TU CARA: FIESTA', CX, 620, '#FFD22E', 64); BIG(ctx, t, ev.vida, 'TU VIDA: NADA', CX, 750, '#E8324A', 64); }
-        ctx.restore();
-      }
-      if (back > 0) {
-        ctx.save(); ctx.globalAlpha = back;
-        const poros = cara(ctx, CX, 1000, lerp(0.7, 1.05, back), t, { mouth: 'flat' });
-        const [px, py] = poros[1];
-        acaro(ctx, px - 30, py - 26, 0.42 * back, t, { ang: -2.3, mood: 'smug', seed: 1 }); acaro(ctx, px + 30, py - 26, 0.42 * back, t, { ang: -0.85, mood: 'smug', seed: 2 });
-        ctx.restore();
-      }
-      return ['Y mientras tanto...', '*en tu cara*, la fiesta'];
+      for (let i = 0; i < 12; i++) { const p = ((t * 0.6) + i / 12) % 1; G.rrect(ctx, (i * 89) % 1000 + 40, 560 + p * 700, 16, 26, 4, { fill: ['#FFD22E', '#E8324A', '#19B8B2', '#C88CFF'][i % 4], lw: 0, seed: 1300 + i }); }
+      cara(ctx, 300, 1010, 0.5 * pop(t, a, 0.4), t, { mouth: 'smile', blush: 1 });
+      const chau = t > ev.pelotudo;
+      for (let i = 0; i < 2; i++) acaro(ctx, 265 + i * 80, 1035 - Math.abs(Math.sin(t * 10 + i)) * 30, 0.22, t, { mood: chau ? 'smug' : 'love', ang: chau ? -1.57 + Math.sin(t * 12 + i) * 0.5 : (i ? -2.4 : -0.7), seed: 18 + i });
+      const [sx] = chau ? [Math.sin(t * 60) * 6 * clamp(1 - (t - ev.pelotudo) / 0.5)] : [0];
+      C.person(ctx, 780 + sx, 1300, 0.8 * pop(t, ev.vida - 0.4, 0.4), { eyes: chau ? 'closed' : 'normal', mouth: 'wavy', brows: 'worried', style: { shirt: '#19B8B2' } });
+      if (chau) for (let k = 0; k < 2; k++) { const p = ((t - ev.pelotudo) * 1.4 + k / 2) % 1; G.ellipse(ctx, 760 + k * 44, 1000 + p * 120, 9, 13, { fill: '#7FD4FF', lw: 2, seed: 1330 + k, alpha: 1 - p }); }
+      G.rrect(ctx, 820 + sx, 1060, 50, 80, 10, { fill: '#222', lw: 4, seed: 1320 });
+      BIG(ctx, t, ev.accion, 'TU CARA: FIESTA', CX, 620, '#FFD22E', 64);
+      BIG(ctx, t, ev.vida, 'TU VIDA: NADA', CX, 750, '#E8324A', 64);
+      return ['Comparemos:', '*tu cara* gana'];
     },
   ], { titular: 'gsap' });
 })();

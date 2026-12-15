@@ -333,7 +333,7 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
         cfg = leer('config.json', {}); cfg['serie_bichos'] = nserie + 1; escribir('config.json', cfg)
     print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}' + (f'  serie #{nserie}' if nserie else ''))
     print('  recordá: insulto en las primeras palabras Y en el titular de la escena 0 (censura con #: "p#ta"), '
-          'cierre que empalme con el arranque (loop) y "tiktok" que termine en pregunta')
+          'cierre con remate gracioso y punto (sin loop) y "tiktok" que termine en pregunta')
     print(f'  guion:   demo/manual/{base}/storyboard.json  (completar todo lo que dice {FALTA}, keywords y sfx)')
     print(f'  dibujo:  demo/plugin/{c}/film.js')
     print(f'  después: python3 canal.py todo {c}')
@@ -581,6 +581,10 @@ def completar(c):
 
 
 # ---------------------------------------------------------------- subir / lanzar / esperar / revisar
+MOTOR = ['canal.py', 'demo/manual/render.py', 'demo/plugin/_base', 'demo/plugin/preparar.py', 'corto.py', 'music.py',
+         'generate.py', '.github/workflows/plugin.yml']
+
+
 def subir(carpetas, forzar=False):
     pull()
     for c in carpetas:
@@ -593,6 +597,12 @@ def subir(carpetas, forzar=False):
         pj = plugin(c)
         if pj and os.path.isdir(f'{REPO}/demo/manual/{pj["base"]}'):
             rutas.append(f'demo/manual/{pj["base"]}')
+    # (15/12) los cambios del motor viajan SIEMPRE con el video: si no, la corrida arranca con el código viejo
+    # (pasó con los ácaros: la voz se pagó dos veces)
+    motor = [r for r in MOTOR if sh('git', 'status', '--porcelain', '--', r)]
+    if motor:
+        print('subir: también subo cambios del motor:', ' '.join(motor))
+        rutas += motor
     if push(rutas, f'Tanda: {" ".join(carpetas)}'):
         print('subir: OK', sh('git', 'rev-parse', '--short', 'HEAD'))
     else:
