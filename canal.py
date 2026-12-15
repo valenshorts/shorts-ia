@@ -61,7 +61,7 @@ AR = dt.timezone(dt.timedelta(hours=-3))
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 RAW = 'https://raw.githubusercontent.com/valenshorts/shorts-ia'
 PALABRAS_SEG = 3.0          # medido en 36 puteadores: 2,7–3,3 palabras por segundo
-TT_HORAS = ['13:00', '16:00', '19:00', '21:30']
+TT_HORAS = ['13:00', '19:00', '21:30']  # 15/12: Valentín pidió 3 por día
 YT_POR_DIA = 2              # videos nuevos por día en la cola de YouTube (campo "desde")
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre',
          'Noviembre', 'Diciembre']
