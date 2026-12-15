@@ -5,7 +5,392 @@
    "efecto": "sfx/slap.wav",
    "palabra": "cara",
    "t": 1.84,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/slap.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.236,
+    "measurements": {
+     "duration": 0.236,
+     "peak_dbfs": -1.5,
+     "true_peak_dbtp": -1.1,
+     "rms_dbfs": -19.1,
+     "attack_ms": 0.0,
+     "decay_ms": 59.0,
+     "brightness_hz": 5156,
+     "bandwidth_hz": 20480,
+     "flatness": 0.0272,
+     "harmonic_ratio": 0.0,
+     "onset_count": 2,
+     "onsets_per_s": 8.49,
+     "width": "mono",
+     "digital_silence_frac": 0.0259
+    },
+    "shape": "short transient (attack 0 ms, decays in 59 ms)",
+    "top_tags": [
+     {
+      "term": "a punchy impact hit",
+      "category": "impacts",
+      "z": 4.24,
+      "cosine": 0.359,
+      "verdict": "strong"
+     },
+     {
+      "term": "a box lid closing",
+      "category": "foley",
+      "z": 3.57,
+      "cosine": 0.382,
+      "verdict": "strong"
+     },
+     {
+      "term": "a snare hit",
+      "category": "impacts",
+      "z": 3.24,
+      "cosine": 0.266,
+      "verdict": "strong"
+     },
+     {
+      "term": "a knife chopping on a board",
+      "category": "foley",
+      "z": 2.89,
+      "cosine": 0.297,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a plastic case snapping shut",
+      "category": "foley",
+      "z": 2.48,
+      "cosine": 0.243,
+      "verdict": "weak"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 2.56,
+      "cosine": 0.185
+     },
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 1.25,
+      "cosine": 0.103
+     },
+     {
+      "term": "an acoustic guitar",
+      "category": "instruments",
+      "z": 0.95,
+      "cosine": 0.107
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 0.93,
+      "cosine": 0.022
+     },
+     {
+      "term": "cheerful ukulele music",
+      "category": "music_genre",
+      "z": 0.8,
+      "cosine": 0.075
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a record scratch",
+       "z": 1.19,
+       "cosine": 0.107
+      },
+      {
+       "term": "a fast whoosh",
+       "z": 0.56,
+       "cosine": 0.008
+      },
+      {
+       "term": "a whip pan transition",
+       "z": 0.51,
+       "cosine": 0.057
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a punchy impact hit",
+       "z": 4.24,
+       "cosine": 0.359
+      },
+      {
+       "term": "a snare hit",
+       "z": 3.24,
+       "cosine": 0.266
+      },
+      {
+       "term": "a hand clap",
+       "z": 2.45,
+       "cosine": 0.272
+      }
+     ],
+     "ui": [
+      {
+       "term": "a light switch flicked",
+       "z": 1.67,
+       "cosine": 0.179
+      },
+      {
+       "term": "a toggle switch click",
+       "z": 1.42,
+       "cosine": 0.163
+      },
+      {
+       "term": "a touchscreen tap",
+       "z": 1.12,
+       "cosine": 0.109
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a single mechanical keyboard key press",
+       "z": 2.01,
+       "cosine": 0.22
+      },
+      {
+       "term": "an enter key press",
+       "z": 1.68,
+       "cosine": 0.214
+      },
+      {
+       "term": "an old typewriter",
+       "z": 1.65,
+       "cosine": 0.135
+      }
+     ],
+     "foley": [
+      {
+       "term": "a box lid closing",
+       "z": 3.57,
+       "cosine": 0.382
+      },
+      {
+       "term": "a knife chopping on a board",
+       "z": 2.89,
+       "cosine": 0.297
+      },
+      {
+       "term": "a plastic case snapping shut",
+       "z": 2.48,
+       "cosine": 0.243
+      }
+     ],
+     "water": [
+      {
+       "term": "a water drop",
+       "z": 0.55,
+       "cosine": 0.065
+      },
+      {
+       "term": "ice cubes in a glass",
+       "z": 0.39,
+       "cosine": -0.008
+      },
+      {
+       "term": "a dripping tap",
+       "z": 0.37,
+       "cosine": 0.021
+      }
+     ],
+     "nature": [
+      {
+       "term": "digging in soil",
+       "z": 1.69,
+       "cosine": 0.076
+      },
+      {
+       "term": "an apple falling on grass",
+       "z": 1.3,
+       "cosine": 0.087
+      },
+      {
+       "term": "a branch snapping",
+       "z": 0.3,
+       "cosine": -0.004
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a celesta note",
+       "z": 1.44,
+       "cosine": 0.176
+      },
+      {
+       "term": "a triangle hit",
+       "z": 1.08,
+       "cosine": 0.037
+      },
+      {
+       "term": "a kalimba note",
+       "z": 0.76,
+       "cosine": 0.052
+      }
+     ],
+     "ambience": [
+      {
+       "term": "a crackling fire",
+       "z": 0.64,
+       "cosine": 0.048
+      },
+      {
+       "term": "a computer fan hum",
+       "z": 0.2,
+       "cosine": -0.063
+      },
+      {
+       "term": "ocean waves",
+       "z": 0.16,
+       "cosine": 0.01
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a hammer hitting a nail",
+       "z": 1.97,
+       "cosine": 0.196
+      },
+      {
+       "term": "a knock on a door",
+       "z": 1.04,
+       "cosine": 0.025
+      },
+      {
+       "term": "a basketball bouncing",
+       "z": 0.86,
+       "cosine": 0.072
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "cheerful ukulele music",
+       "z": 0.8,
+       "cosine": 0.075
+      },
+      {
+       "term": "solo piano music",
+       "z": 0.53,
+       "cosine": 0.047
+      },
+      {
+       "term": "hip hop beat with heavy bass",
+       "z": 0.52,
+       "cosine": -0.0
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "celebratory and joyful music",
+       "z": 0.36,
+       "cosine": 0.013
+      },
+      {
+       "term": "triumphant and heroic music",
+       "z": 0.03,
+       "cosine": -0.029
+      },
+      {
+       "term": "playful and quirky music",
+       "z": 0.0,
+       "cosine": 0.019
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 2.56,
+       "cosine": 0.185
+      },
+      {
+       "term": "crisp hi-hats",
+       "z": 1.25,
+       "cosine": 0.103
+      },
+      {
+       "term": "an acoustic guitar",
+       "z": 0.95,
+       "cosine": 0.107
+      }
+     ],
+     "voice": [
+      {
+       "term": "people laughing",
+       "z": 0.21,
+       "cosine": -0.167
+      },
+      {
+       "term": "a man shouting",
+       "z": 0.04,
+       "cosine": -0.178
+      },
+      {
+       "term": "children laughing",
+       "z": -0.07,
+       "cosine": -0.16
+      }
+     ],
+     "quality": [
+      {
+       "term": "a punchy sound",
+       "z": 3.18,
+       "cosine": 0.312
+      },
+      {
+       "term": "a dry close sound",
+       "z": 2.7,
+       "cosine": 0.36
+      },
+      {
+       "term": "a tight snappy sound",
+       "z": 1.78,
+       "cosine": 0.168
+      }
+     ],
+     "production": [
+      {
+       "term": "a real recording of a physical object",
+       "z": 1.7,
+       "cosine": 0.191
+      },
+      {
+       "term": "a distorted clipped recording",
+       "z": 0.82,
+       "cosine": 0.028
+      },
+      {
+       "term": "an 8-bit sound effect",
+       "z": 0.66,
+       "cosine": 0.045
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Bang",
+      "p": 0.101
+     },
+     {
+      "label": "Slap, smack",
+      "p": 0.068
+     },
+     {
+      "label": "Sound effect",
+      "p": 0.051
+     }
+    ],
+    "character": [
+     "punchy",
+     "dry close"
+    ],
+    "summary": "0.24 s short transient (attack 0 ms, decays in 59 ms). Sounds most like: a punchy impact hit (z +4.2), a box lid closing (z +3.5), a snare hit (z +3.2) [clear reading]. Character: punchy, dry close. AudioSet tagger unsure (Bang 0.10, Slap, smack 0.07, Sound effect 0.05). peak -1.5 dBFS, brightness 5.2 kHz, bandwidth 20.5 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 1.6900000000000002,
     "end": 2.44,
@@ -385,7 +770,398 @@
    "efecto": "sfx/poro.wav",
    "palabra": "poros",
    "t": 7.44,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/poro.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.491,
+    "measurements": {
+     "duration": 0.491,
+     "peak_dbfs": -2.1,
+     "true_peak_dbtp": -2.1,
+     "rms_dbfs": -17.4,
+     "lufs": -14.1,
+     "attack_ms": 7.0,
+     "decay_ms": 207.0,
+     "brightness_hz": 1200,
+     "bandwidth_hz": 10240,
+     "flatness": 0.0,
+     "harmonic_ratio": 0.017,
+     "onset_count": 2,
+     "onsets_per_s": 4.08,
+     "width": "mono",
+     "digital_silence_frac": 0.0137
+    },
+    "shape": "short transient (attack 7 ms, decays in 207 ms)",
+    "top_tags": [
+     {
+      "term": "a cork pop",
+      "category": "foley",
+      "z": 4.11,
+      "cosine": 0.369,
+      "verdict": "strong"
+     },
+     {
+      "term": "a snare hit",
+      "category": "impacts",
+      "z": 3.45,
+      "cosine": 0.2,
+      "verdict": "strong"
+     },
+     {
+      "term": "a wooden block hit",
+      "category": "foley",
+      "z": 3.43,
+      "cosine": 0.256,
+      "verdict": "strong"
+     },
+     {
+      "term": "a bubble pop",
+      "category": "foley",
+      "z": 3.32,
+      "cosine": 0.308,
+      "verdict": "strong"
+     },
+     {
+      "term": "a mouth pop",
+      "category": "foley",
+      "z": 2.65,
+      "cosine": 0.208,
+      "verdict": "plausible"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 2.37,
+      "cosine": 0.109
+     },
+     {
+      "term": "a marimba",
+      "category": "instruments",
+      "z": 2.15,
+      "cosine": 0.193
+     },
+     {
+      "term": "cheerful ukulele music",
+      "category": "music_genre",
+      "z": 1.93,
+      "cosine": 0.133
+     },
+     {
+      "term": "a ukulele",
+      "category": "instruments",
+      "z": 1.9,
+      "cosine": 0.13
+     },
+     {
+      "term": "indie pop music",
+      "category": "music_genre",
+      "z": 1.57,
+      "cosine": 0.133
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a fast whoosh",
+       "z": 1.52,
+       "cosine": 0.051
+      },
+      {
+       "term": "a whip pan transition",
+       "z": 1.28,
+       "cosine": 0.081
+      },
+      {
+       "term": "a short swish",
+       "z": 1.16,
+       "cosine": 0.069
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a snare hit",
+       "z": 3.45,
+       "cosine": 0.2
+      },
+      {
+       "term": "an explosion",
+       "z": 0.94,
+       "cosine": -0.054
+      },
+      {
+       "term": "a gunshot",
+       "z": 0.85,
+       "cosine": -0.022
+      }
+     ],
+     "ui": [
+      {
+       "term": "a chat message pop",
+       "z": 2.03,
+       "cosine": 0.191
+      },
+      {
+       "term": "a success chime",
+       "z": 1.52,
+       "cosine": 0.121
+      },
+      {
+       "term": "a light switch flicked",
+       "z": 1.1,
+       "cosine": 0.056
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a single mechanical keyboard key press",
+       "z": 0.94,
+       "cosine": 0.043
+      },
+      {
+       "term": "an enter key press",
+       "z": 0.42,
+       "cosine": 0.022
+      },
+      {
+       "term": "a soft key release click",
+       "z": 0.11,
+       "cosine": -0.082
+      }
+     ],
+     "foley": [
+      {
+       "term": "a cork pop",
+       "z": 4.11,
+       "cosine": 0.369
+      },
+      {
+       "term": "a wooden block hit",
+       "z": 3.43,
+       "cosine": 0.256
+      },
+      {
+       "term": "a bubble pop",
+       "z": 3.32,
+       "cosine": 0.308
+      }
+     ],
+     "water": [
+      {
+       "term": "bubbles underwater",
+       "z": 2.61,
+       "cosine": 0.152
+      },
+      {
+       "term": "a liquid bloop",
+       "z": 2.33,
+       "cosine": 0.181
+      },
+      {
+       "term": "a water drop",
+       "z": 2.0,
+       "cosine": 0.157
+      }
+     ],
+     "nature": [
+      {
+       "term": "a horse galloping",
+       "z": 0.06,
+       "cosine": -0.112
+      },
+      {
+       "term": "digging in soil",
+       "z": -0.41,
+       "cosine": -0.2
+      },
+      {
+       "term": "an apple falling on grass",
+       "z": -0.44,
+       "cosine": -0.148
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a kalimba note",
+       "z": 2.33,
+       "cosine": 0.154
+      },
+      {
+       "term": "a glass ting",
+       "z": 2.07,
+       "cosine": 0.139
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 1.75,
+       "cosine": 0.032
+      }
+     ],
+     "ambience": [
+      {
+       "term": "ocean waves",
+       "z": 0.65,
+       "cosine": 0.011
+      },
+      {
+       "term": "a busy cafe",
+       "z": 0.57,
+       "cosine": -0.158
+      },
+      {
+       "term": "an office ambience",
+       "z": 0.31,
+       "cosine": -0.127
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a toilet flushing",
+       "z": 0.69,
+       "cosine": -0.058
+      },
+      {
+       "term": "a microwave beep",
+       "z": 0.68,
+       "cosine": -0.036
+      },
+      {
+       "term": "a basketball bouncing",
+       "z": 0.66,
+       "cosine": -0.004
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "cheerful ukulele music",
+       "z": 1.93,
+       "cosine": 0.133
+      },
+      {
+       "term": "indie pop music",
+       "z": 1.57,
+       "cosine": 0.133
+      },
+      {
+       "term": "funk music",
+       "z": 1.55,
+       "cosine": 0.098
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "celebratory and joyful music",
+       "z": 1.07,
+       "cosine": 0.035
+      },
+      {
+       "term": "playful and quirky music",
+       "z": 1.0,
+       "cosine": 0.073
+      },
+      {
+       "term": "uplifting and hopeful music",
+       "z": 0.19,
+       "cosine": -0.006
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a snare roll",
+       "z": 2.37,
+       "cosine": 0.109
+      },
+      {
+       "term": "a marimba",
+       "z": 2.15,
+       "cosine": 0.193
+      },
+      {
+       "term": "a ukulele",
+       "z": 1.9,
+       "cosine": 0.13
+      }
+     ],
+     "voice": [
+      {
+       "term": "a woman speaking",
+       "z": 0.59,
+       "cosine": -0.151
+      },
+      {
+       "term": "a voice-over narration",
+       "z": 0.29,
+       "cosine": -0.101
+      },
+      {
+       "term": "a crowd talking",
+       "z": 0.12,
+       "cosine": -0.216
+      }
+     ],
+     "quality": [
+      {
+       "term": "a dry close sound",
+       "z": 1.79,
+       "cosine": 0.191
+      },
+      {
+       "term": "a satisfying sound",
+       "z": 1.5,
+       "cosine": 0.119
+      },
+      {
+       "term": "a reverberant sound in a large hall",
+       "z": 0.62,
+       "cosine": -0.085
+      }
+     ],
+     "production": [
+      {
+       "term": "a cheap synthesized beep",
+       "z": 1.66,
+       "cosine": 0.047
+      },
+      {
+       "term": "a computer-generated electronic tone",
+       "z": 1.57,
+       "cosine": 0.075
+      },
+      {
+       "term": "a real recording of a physical object",
+       "z": 1.4,
+       "cosine": 0.094
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Sound effect",
+      "p": 0.123
+     },
+     {
+      "label": "Boing",
+      "p": 0.107
+     },
+     {
+      "label": "Grunt",
+      "p": 0.099
+     },
+     {
+      "label": "Plop",
+      "p": 0.077
+     },
+     {
+      "label": "Speech",
+      "p": 0.066
+     }
+    ],
+    "character": [],
+    "summary": "0.49 s short transient (attack 7 ms, decays in 207 ms). Sounds most like: a cork pop (z +4.1), a snare hit (z +3.4), a wooden block hit (z +3.4) [clear reading]. AudioSet tagger unsure (Sound effect 0.12, Boing 0.11, Grunt 0.10). peak -2.1 dBFS, -14.1 LUFS, brightness 1.2 kHz, bandwidth 10.2 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 7.29,
     "end": 8.040000000000001,
@@ -768,7 +1544,387 @@
    "efecto": "sfx/pasitos.wav",
    "palabra": "nariz",
    "t": 7.92,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/pasitos.wav",
+    "start": null,
+    "end": null,
+    "duration": 1.818,
+    "measurements": {
+     "duration": 1.818,
+     "peak_dbfs": -3.0,
+     "true_peak_dbtp": -3.0,
+     "rms_dbfs": -21.3,
+     "lufs": -16.0,
+     "attack_ms": 97.0,
+     "decay_ms": 1614.0,
+     "brightness_hz": 3370,
+     "bandwidth_hz": 20480,
+     "noise_floor_dbfs": -36.6,
+     "flatness": 0.0021,
+     "harmonic_ratio": 0.199,
+     "onset_count": 17,
+     "onsets_per_s": 9.35,
+     "width": "mono",
+     "digital_silence_frac": 0.0063
+    },
+    "shape": "busy, 9.3 onsets/s (attack 97 ms, decays in 1614 ms)",
+    "top_tags": [
+     {
+      "term": "footsteps on gravel",
+      "category": "foley",
+      "z": 4.17,
+      "cosine": 0.242,
+      "verdict": "strong"
+     },
+     {
+      "term": "a squishy wet squelch",
+      "category": "foley",
+      "z": 3.42,
+      "cosine": 0.223,
+      "verdict": "strong"
+     },
+     {
+      "term": "ice cubes in a glass",
+      "category": "water",
+      "z": 2.93,
+      "cosine": 0.209,
+      "verdict": "plausible"
+     },
+     {
+      "term": "walking through dry leaves",
+      "category": "nature",
+      "z": 2.52,
+      "cosine": 0.151,
+      "verdict": "plausible"
+     },
+     {
+      "term": "lego bricks clicking",
+      "category": "foley",
+      "z": 2.3,
+      "cosine": 0.173,
+      "verdict": "weak"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 1.55,
+      "cosine": 0.091
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 1.43,
+      "cosine": 0.035
+     },
+     {
+      "term": "a man shouting",
+      "category": "voice",
+      "z": 1.15,
+      "cosine": -0.091
+     },
+     {
+      "term": "a cymbal roll",
+      "category": "instruments",
+      "z": 1.04,
+      "cosine": 0.034
+     },
+     {
+      "term": "rock music with electric guitars",
+      "category": "music_genre",
+      "z": 1.03,
+      "cosine": 0.037
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a record scratch",
+       "z": 1.44,
+       "cosine": 0.092
+      },
+      {
+       "term": "a tape stop slowing down",
+       "z": 1.21,
+       "cosine": 0.087
+      },
+      {
+       "term": "a gust of wind rushing past",
+       "z": 0.94,
+       "cosine": 0.01
+      }
+     ],
+     "impacts": [
+      {
+       "term": "an explosion",
+       "z": 1.34,
+       "cosine": 0.006
+      },
+      {
+       "term": "a body falling on the ground",
+       "z": 1.16,
+       "cosine": 0.008
+      },
+      {
+       "term": "a snare hit",
+       "z": 1.13,
+       "cosine": -0.01
+      }
+     ],
+     "ui": [
+      {
+       "term": "a camera shutter click",
+       "z": 0.04,
+       "cosine": -0.034
+      },
+      {
+       "term": "a scroll wheel tick",
+       "z": -0.25,
+       "cosine": -0.046
+      },
+      {
+       "term": "a digital glitch",
+       "z": -0.25,
+       "cosine": -0.053
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a keyboard typing fast",
+       "z": 1.41,
+       "cosine": 0.09
+      },
+      {
+       "term": "a laptop keyboard typing",
+       "z": 0.5,
+       "cosine": 0.016
+      },
+      {
+       "term": "an old typewriter",
+       "z": 0.31,
+       "cosine": -0.039
+      }
+     ],
+     "foley": [
+      {
+       "term": "footsteps on gravel",
+       "z": 4.17,
+       "cosine": 0.242
+      },
+      {
+       "term": "a squishy wet squelch",
+       "z": 3.42,
+       "cosine": 0.223
+      },
+      {
+       "term": "lego bricks clicking",
+       "z": 2.3,
+       "cosine": 0.173
+      }
+     ],
+     "water": [
+      {
+       "term": "ice cubes in a glass",
+       "z": 2.93,
+       "cosine": 0.209
+      },
+      {
+       "term": "bubbles underwater",
+       "z": 1.83,
+       "cosine": 0.092
+      },
+      {
+       "term": "being underwater",
+       "z": 1.71,
+       "cosine": 0.096
+      }
+     ],
+     "nature": [
+      {
+       "term": "walking through dry leaves",
+       "z": 2.52,
+       "cosine": 0.151
+      },
+      {
+       "term": "a horse galloping",
+       "z": 2.15,
+       "cosine": 0.114
+      },
+      {
+       "term": "digging in soil",
+       "z": 1.79,
+       "cosine": 0.038
+      }
+     ],
+     "chimes": [
+      {
+       "term": "wind chimes",
+       "z": 0.65,
+       "cosine": 0.013
+      },
+      {
+       "term": "a magic sparkle chime",
+       "z": 0.45,
+       "cosine": 0.029
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 0.39,
+       "cosine": -0.08
+      }
+     ],
+     "ambience": [
+      {
+       "term": "a crackling fire",
+       "z": 2.2,
+       "cosine": 0.167
+      },
+      {
+       "term": "a crowd cheering",
+       "z": 1.6,
+       "cosine": 0.008
+      },
+      {
+       "term": "a city street with traffic",
+       "z": 1.06,
+       "cosine": -0.052
+      }
+     ],
+     "everyday": [
+      {
+       "term": "applause",
+       "z": 1.46,
+       "cosine": 0.044
+      },
+      {
+       "term": "a saw cutting wood",
+       "z": 1.41,
+       "cosine": 0.053
+      },
+      {
+       "term": "a train passing",
+       "z": 1.35,
+       "cosine": 0.03
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "rock music with electric guitars",
+       "z": 1.03,
+       "cosine": 0.037
+      },
+      {
+       "term": "drum and bass music",
+       "z": 0.49,
+       "cosine": -0.027
+      },
+      {
+       "term": "funk music",
+       "z": 0.33,
+       "cosine": 0.001
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "energetic and driving music",
+       "z": 0.7,
+       "cosine": 0.028
+      },
+      {
+       "term": "triumphant and heroic music",
+       "z": 0.66,
+       "cosine": 0.012
+      },
+      {
+       "term": "celebratory and joyful music",
+       "z": 0.47,
+       "cosine": -0.001
+      }
+     ],
+     "instruments": [
+      {
+       "term": "crisp hi-hats",
+       "z": 1.55,
+       "cosine": 0.091
+      },
+      {
+       "term": "a snare roll",
+       "z": 1.43,
+       "cosine": 0.035
+      },
+      {
+       "term": "a cymbal roll",
+       "z": 1.04,
+       "cosine": 0.034
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man shouting",
+       "z": 1.15,
+       "cosine": -0.091
+      },
+      {
+       "term": "people laughing",
+       "z": 0.83,
+       "cosine": -0.129
+      },
+      {
+       "term": "a crowd talking",
+       "z": 0.78,
+       "cosine": -0.127
+      }
+     ],
+     "quality": [
+      {
+       "term": "a harsh sound",
+       "z": 1.22,
+       "cosine": 0.055
+      },
+      {
+       "term": "a muffled sound",
+       "z": 1.03,
+       "cosine": -0.038
+      },
+      {
+       "term": "a metallic sound",
+       "z": 0.99,
+       "cosine": -0.017
+      }
+     ],
+     "production": [
+      {
+       "term": "a distorted clipped recording",
+       "z": 1.96,
+       "cosine": 0.104
+      },
+      {
+       "term": "a low bitrate mp3 with artifacts",
+       "z": 1.29,
+       "cosine": 0.086
+      },
+      {
+       "term": "a close-miked foley recording",
+       "z": 1.26,
+       "cosine": 0.076
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Crackle",
+      "p": 0.102
+     },
+     {
+      "label": "Coin (dropping)",
+      "p": 0.053
+     }
+    ],
+    "character": [],
+    "summary": "1.82 s busy, 9.3 onsets/s (attack 97 ms, decays in 1614 ms). Sounds most like: footsteps on gravel (z +4.1), a squishy wet squelch (z +3.4), ice cubes in a glass (z +2.9) [clear reading]. Other readings: walking through dry leaves (nature, z +2.5). AudioSet tagger unsure (Crackle 0.10, Coin (dropping) 0.05). peak -3.0 dBFS, -16.0 LUFS, brightness 3.4 kHz, bandwidth 20.5 kHz, noise floor -37 dBFS, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 7.77,
     "end": 8.52,
@@ -1151,7 +2307,385 @@
    "efecto": "sfx/swish.wav",
    "palabra": "tenedor",
    "t": 12.24,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/swish.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.217,
+    "measurements": {
+     "duration": 0.217,
+     "peak_dbfs": -1.5,
+     "true_peak_dbtp": -1.5,
+     "rms_dbfs": -16.2,
+     "attack_ms": 45.0,
+     "decay_ms": 101.0,
+     "brightness_hz": 4546,
+     "bandwidth_hz": 20480,
+     "flatness": 0.0079,
+     "harmonic_ratio": 0.019,
+     "onset_count": 1,
+     "onsets_per_s": 4.61,
+     "width": "mono",
+     "digital_silence_frac": 0.0103
+    },
+    "shape": "short one-shot (attack 45 ms, decays in 101 ms)",
+    "top_tags": [
+     {
+      "term": "a fast whoosh",
+      "category": "transitions",
+      "z": 4.47,
+      "cosine": 0.393,
+      "verdict": "strong"
+     },
+     {
+      "term": "a stick swung fast through the air",
+      "category": "transitions",
+      "z": 3.73,
+      "cosine": 0.323,
+      "verdict": "strong"
+     },
+     {
+      "term": "a quick swipe",
+      "category": "transitions",
+      "z": 3.69,
+      "cosine": 0.359,
+      "verdict": "strong"
+     },
+     {
+      "term": "a whip pan transition",
+      "category": "transitions",
+      "z": 3.44,
+      "cosine": 0.35,
+      "verdict": "strong"
+     },
+     {
+      "term": "a swoosh passing by",
+      "category": "transitions",
+      "z": 3.27,
+      "cosine": 0.277,
+      "verdict": "strong"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 2.79,
+      "cosine": 0.251
+     },
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 2.21,
+      "cosine": 0.13
+     },
+     {
+      "term": "funk music",
+      "category": "music_genre",
+      "z": 1.92,
+      "cosine": 0.193
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 1.65,
+      "cosine": 0.097
+     },
+     {
+      "term": "a ukulele",
+      "category": "instruments",
+      "z": 1.61,
+      "cosine": 0.161
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a fast whoosh",
+       "z": 4.47,
+       "cosine": 0.393
+      },
+      {
+       "term": "a stick swung fast through the air",
+       "z": 3.73,
+       "cosine": 0.323
+      },
+      {
+       "term": "a quick swipe",
+       "z": 3.69,
+       "cosine": 0.359
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a punchy impact hit",
+       "z": 2.11,
+       "cosine": 0.107
+      },
+      {
+       "term": "a snare hit",
+       "z": 2.0,
+       "cosine": 0.115
+      },
+      {
+       "term": "a hand clap",
+       "z": 1.35,
+       "cosine": 0.147
+      }
+     ],
+     "ui": [
+      {
+       "term": "a success chime",
+       "z": 1.15,
+       "cosine": 0.146
+      },
+      {
+       "term": "a crisp interface click",
+       "z": 0.6,
+       "cosine": 0.086
+      },
+      {
+       "term": "a camera shutter click",
+       "z": 0.25,
+       "cosine": 0.026
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a single mechanical keyboard key press",
+       "z": 0.34,
+       "cosine": 0.048
+      },
+      {
+       "term": "an old typewriter",
+       "z": 0.26,
+       "cosine": -0.004
+      },
+      {
+       "term": "a soft key release click",
+       "z": 0.22,
+       "cosine": -0.006
+      }
+     ],
+     "foley": [
+      {
+       "term": "a squishy wet squelch",
+       "z": 1.33,
+       "cosine": 0.065
+      },
+      {
+       "term": "scissors cutting",
+       "z": 1.27,
+       "cosine": 0.101
+      },
+      {
+       "term": "a wooden block hit",
+       "z": 1.22,
+       "cosine": 0.097
+      }
+     ],
+     "water": [
+      {
+       "term": "a waterfall",
+       "z": 0.14,
+       "cosine": 0.014
+      },
+      {
+       "term": "water splashing",
+       "z": -0.02,
+       "cosine": -0.041
+      },
+      {
+       "term": "ice cubes in a glass",
+       "z": -0.03,
+       "cosine": -0.032
+      }
+     ],
+     "nature": [
+      {
+       "term": "an apple falling on grass",
+       "z": 0.5,
+       "cosine": 0.01
+      },
+      {
+       "term": "a small animal running through grass",
+       "z": 0.44,
+       "cosine": 0.002
+      },
+      {
+       "term": "walking through dry leaves",
+       "z": 0.42,
+       "cosine": -0.009
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a triangle hit",
+       "z": 1.54,
+       "cosine": 0.085
+      },
+      {
+       "term": "a magic sparkle chime",
+       "z": 0.12,
+       "cosine": 0.038
+      },
+      {
+       "term": "a celesta note",
+       "z": -0.05,
+       "cosine": 0.031
+      }
+     ],
+     "ambience": [
+      {
+       "term": "ocean waves",
+       "z": 1.13,
+       "cosine": 0.122
+      },
+      {
+       "term": "wind blowing",
+       "z": 0.9,
+       "cosine": 0.012
+      },
+      {
+       "term": "a dog barking",
+       "z": 0.45,
+       "cosine": -0.047
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a sword being drawn",
+       "z": 2.3,
+       "cosine": 0.165
+      },
+      {
+       "term": "a spray can hissing",
+       "z": 1.39,
+       "cosine": 0.08
+      },
+      {
+       "term": "a cat meowing",
+       "z": 1.05,
+       "cosine": 0.016
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "funk music",
+       "z": 1.92,
+       "cosine": 0.193
+      },
+      {
+       "term": "cheerful ukulele music",
+       "z": 1.51,
+       "cosine": 0.152
+      },
+      {
+       "term": "tech house music",
+       "z": 0.79,
+       "cosine": 0.128
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "playful and quirky music",
+       "z": 1.33,
+       "cosine": 0.167
+      },
+      {
+       "term": "celebratory and joyful music",
+       "z": 1.23,
+       "cosine": 0.112
+      },
+      {
+       "term": "energetic and driving music",
+       "z": 0.73,
+       "cosine": 0.071
+      }
+     ],
+     "instruments": [
+      {
+       "term": "crisp hi-hats",
+       "z": 2.79,
+       "cosine": 0.251
+      },
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 2.21,
+       "cosine": 0.13
+      },
+      {
+       "term": "a snare roll",
+       "z": 1.65,
+       "cosine": 0.097
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man shouting",
+       "z": 1.23,
+       "cosine": -0.042
+      },
+      {
+       "term": "a woman speaking",
+       "z": 0.55,
+       "cosine": -0.091
+      },
+      {
+       "term": "someone whispering",
+       "z": 0.42,
+       "cosine": -0.048
+      }
+     ],
+     "quality": [
+      {
+       "term": "a punchy sound",
+       "z": 1.6,
+       "cosine": 0.129
+      },
+      {
+       "term": "an airy sound",
+       "z": 1.38,
+       "cosine": 0.085
+      },
+      {
+       "term": "a satisfying sound",
+       "z": 1.33,
+       "cosine": 0.164
+      }
+     ],
+     "production": [
+      {
+       "term": "a real recording of a physical object",
+       "z": 1.11,
+       "cosine": 0.128
+      },
+      {
+       "term": "white noise",
+       "z": 1.08,
+       "cosine": 0.049
+      },
+      {
+       "term": "a high quality studio recording",
+       "z": 1.08,
+       "cosine": 0.228
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Whip",
+      "p": 0.108
+     },
+     {
+      "label": "Sound effect",
+      "p": 0.075
+     }
+    ],
+    "character": [],
+    "summary": "0.22 s short one-shot (attack 45 ms, decays in 101 ms). Sounds most like: a fast whoosh (z +4.4), a stick swung fast through the air (z +3.7), a quick swipe (z +3.6) [clear reading]. AudioSet tagger unsure (Whip 0.11, Sound effect 0.07). peak -1.5 dBFS, brightness 4.5 kHz, bandwidth 20.5 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 12.09,
     "end": 12.84,
@@ -1534,7 +3068,386 @@
    "efecto": "sfx/golpe.wav",
    "palabra": "vieja",
    "t": 16.32,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/golpe.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.696,
+    "measurements": {
+     "duration": 0.696,
+     "peak_dbfs": -2.5,
+     "true_peak_dbtp": -2.5,
+     "rms_dbfs": -19.4,
+     "lufs": -15.5,
+     "attack_ms": 134.0,
+     "decay_ms": 281.0,
+     "brightness_hz": 3871,
+     "bandwidth_hz": 16254,
+     "flatness": 0.0015,
+     "harmonic_ratio": 0.017,
+     "onset_count": 6,
+     "onsets_per_s": 8.62,
+     "width": "mono",
+     "digital_silence_frac": 0.0098
+    },
+    "shape": "busy, 8.6 onsets/s (attack 134 ms, decays in 281 ms)",
+    "top_tags": [
+     {
+      "term": "a body falling on the ground",
+      "category": "impacts",
+      "z": 3.71,
+      "cosine": 0.276,
+      "verdict": "strong"
+     },
+     {
+      "term": "cloth whipping through the air",
+      "category": "transitions",
+      "z": 2.82,
+      "cosine": 0.204,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a drawer closing",
+      "category": "foley",
+      "z": 2.68,
+      "cosine": 0.239,
+      "verdict": "plausible"
+     },
+     {
+      "term": "cloth rustling",
+      "category": "foley",
+      "z": 2.58,
+      "cosine": 0.201,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a fast whoosh",
+      "category": "transitions",
+      "z": 2.57,
+      "cosine": 0.188,
+      "verdict": "plausible"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 1.29,
+      "cosine": 0.075
+     },
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 1.16,
+      "cosine": -0.004
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 0.99,
+      "cosine": -0.001
+     },
+     {
+      "term": "a man speaking",
+      "category": "voice",
+      "z": 0.97,
+      "cosine": -0.1
+     },
+     {
+      "term": "a cymbal roll",
+      "category": "instruments",
+      "z": 0.91,
+      "cosine": 0.026
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "cloth whipping through the air",
+       "z": 2.82,
+       "cosine": 0.204
+      },
+      {
+       "term": "a fast whoosh",
+       "z": 2.57,
+       "cosine": 0.188
+      },
+      {
+       "term": "a swoosh passing by",
+       "z": 2.16,
+       "cosine": 0.144
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a body falling on the ground",
+       "z": 3.71,
+       "cosine": 0.276
+      },
+      {
+       "term": "a punchy impact hit",
+       "z": 2.41,
+       "cosine": 0.11
+      },
+      {
+       "term": "a heavy thud",
+       "z": 2.38,
+       "cosine": 0.136
+      }
+     ],
+     "ui": [
+      {
+       "term": "a camera shutter click",
+       "z": 2.08,
+       "cosine": 0.173
+      },
+      {
+       "term": "a phone vibration buzz",
+       "z": 1.57,
+       "cosine": 0.068
+      },
+      {
+       "term": "an error buzz",
+       "z": 1.11,
+       "cosine": 0.034
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "an old typewriter",
+       "z": 2.05,
+       "cosine": 0.139
+      },
+      {
+       "term": "a soft key release click",
+       "z": 1.67,
+       "cosine": 0.103
+      },
+      {
+       "term": "an enter key press",
+       "z": 1.66,
+       "cosine": 0.176
+      }
+     ],
+     "foley": [
+      {
+       "term": "a drawer closing",
+       "z": 2.68,
+       "cosine": 0.239
+      },
+      {
+       "term": "cloth rustling",
+       "z": 2.58,
+       "cosine": 0.201
+      },
+      {
+       "term": "a box lid closing",
+       "z": 2.29,
+       "cosine": 0.195
+      }
+     ],
+     "water": [
+      {
+       "term": "an object plunging into water",
+       "z": 0.22,
+       "cosine": -0.028
+      },
+      {
+       "term": "a waterfall",
+       "z": -0.02,
+       "cosine": -0.043
+      },
+      {
+       "term": "bubbles underwater",
+       "z": -0.23,
+       "cosine": -0.107
+      }
+     ],
+     "nature": [
+      {
+       "term": "something falling into bushes",
+       "z": 1.6,
+       "cosine": 0.089
+      },
+      {
+       "term": "an apple falling on grass",
+       "z": 1.43,
+       "cosine": 0.068
+      },
+      {
+       "term": "a bird flapping its wings",
+       "z": 1.28,
+       "cosine": 0.029
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a doorbell",
+       "z": 0.64,
+       "cosine": 0.035
+      },
+      {
+       "term": "a magic sparkle chime",
+       "z": 0.4,
+       "cosine": 0.026
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 0.3,
+       "cosine": -0.087
+      }
+     ],
+     "ambience": [
+      {
+       "term": "an office ambience",
+       "z": 0.77,
+       "cosine": -0.053
+      },
+      {
+       "term": "a crackling fire",
+       "z": 0.48,
+       "cosine": 0.005
+      },
+      {
+       "term": "an electrical hum",
+       "z": 0.42,
+       "cosine": -0.071
+      }
+     ],
+     "everyday": [
+      {
+       "term": "keys jingling",
+       "z": 1.63,
+       "cosine": 0.082
+      },
+      {
+       "term": "a sword being drawn",
+       "z": 1.45,
+       "cosine": 0.052
+      },
+      {
+       "term": "a cash register",
+       "z": 1.22,
+       "cosine": 0.054
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "jazz music",
+       "z": 0.65,
+       "cosine": 0.008
+      },
+      {
+       "term": "cheerful ukulele music",
+       "z": 0.36,
+       "cosine": 0.002
+      },
+      {
+       "term": "hip hop beat with heavy bass",
+       "z": 0.34,
+       "cosine": -0.044
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "celebratory and joyful music",
+       "z": -0.09,
+       "cosine": -0.056
+      },
+      {
+       "term": "energetic and driving music",
+       "z": -0.43,
+       "cosine": -0.084
+      },
+      {
+       "term": "triumphant and heroic music",
+       "z": -0.45,
+       "cosine": -0.098
+      }
+     ],
+     "instruments": [
+      {
+       "term": "crisp hi-hats",
+       "z": 1.29,
+       "cosine": 0.075
+      },
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 1.16,
+       "cosine": -0.004
+      },
+      {
+       "term": "a snare roll",
+       "z": 0.99,
+       "cosine": -0.001
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man speaking",
+       "z": 0.97,
+       "cosine": -0.1
+      },
+      {
+       "term": "a woman speaking",
+       "z": 0.57,
+       "cosine": -0.126
+      },
+      {
+       "term": "a crowd talking",
+       "z": 0.07,
+       "cosine": -0.195
+      }
+     ],
+     "quality": [
+      {
+       "term": "a punchy sound",
+       "z": 1.83,
+       "cosine": 0.123
+      },
+      {
+       "term": "a satisfying sound",
+       "z": 1.24,
+       "cosine": 0.122
+      },
+      {
+       "term": "a tight snappy sound",
+       "z": 1.19,
+       "cosine": 0.07
+      }
+     ],
+     "production": [
+      {
+       "term": "an 8-bit sound effect",
+       "z": 1.79,
+       "cosine": 0.134
+      },
+      {
+       "term": "a real recording of a physical object",
+       "z": 1.31,
+       "cosine": 0.114
+      },
+      {
+       "term": "a distorted clipped recording",
+       "z": 1.29,
+       "cosine": 0.049
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Door",
+      "p": 0.186
+     },
+     {
+      "label": "Sliding door",
+      "p": 0.091
+     }
+    ],
+    "character": [],
+    "summary": "0.70 s busy, 8.6 onsets/s (attack 134 ms, decays in 281 ms). Sounds most like: a body falling on the ground (z +3.7), cloth whipping through the air (z +2.8), a drawer closing (z +2.6) [clear reading]. AudioSet tagger unsure (Door 0.19, Sliding door 0.09). peak -2.5 dBFS, -15.5 LUFS, brightness 3.9 kHz, bandwidth 16.3 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 16.17,
     "end": 16.92,
@@ -1921,7 +3834,388 @@
    "efecto": "sfx/grillos.wav",
    "palabra": "noche",
    "t": 20.64,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/grillos.wav",
+    "start": null,
+    "end": null,
+    "duration": 6.0,
+    "measurements": {
+     "duration": 6.0,
+     "peak_dbfs": -12.7,
+     "true_peak_dbtp": -12.7,
+     "rms_dbfs": -34.5,
+     "lufs": -28.2,
+     "lra_lu": 1.9,
+     "attack_ms": 8.0,
+     "decay_ms": 158.0,
+     "brightness_hz": 6576,
+     "bandwidth_hz": 20480,
+     "noise_floor_dbfs": -54.1,
+     "flatness": 0.0035,
+     "harmonic_ratio": 0.25,
+     "onset_count": 76,
+     "onsets_per_s": 12.67,
+     "width": "mono",
+     "digital_silence_frac": 0.0033
+    },
+    "shape": "busy, 12.7 onsets/s (attack 8 ms, decays in 158 ms)",
+    "top_tags": [
+     {
+      "term": "crickets at night",
+      "category": "ambience",
+      "z": 4.47,
+      "cosine": 0.351,
+      "verdict": "strong"
+     },
+     {
+      "term": "a summer meadow with insects",
+      "category": "ambience",
+      "z": 3.89,
+      "cosine": 0.329,
+      "verdict": "strong"
+     },
+     {
+      "term": "skylarks over a meadow",
+      "category": "ambience",
+      "z": 3.03,
+      "cosine": 0.26,
+      "verdict": "strong"
+     },
+     {
+      "term": "a bird chirping",
+      "category": "everyday",
+      "z": 2.82,
+      "cosine": 0.183,
+      "verdict": "plausible"
+     },
+     {
+      "term": "birds singing in the morning",
+      "category": "ambience",
+      "z": 2.73,
+      "cosine": 0.167,
+      "verdict": "plausible"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "people laughing",
+      "category": "voice",
+      "z": 1.59,
+      "cosine": -0.01
+     },
+     {
+      "term": "singing vocals",
+      "category": "voice",
+      "z": 1.56,
+      "cosine": 0.106
+     },
+     {
+      "term": "a baby crying",
+      "category": "voice",
+      "z": 1.31,
+      "cosine": 0.038
+     },
+     {
+      "term": "children laughing",
+      "category": "voice",
+      "z": 1.28,
+      "cosine": -0.002
+     },
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 1.23,
+      "cosine": 0.044
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a record scratch",
+       "z": 1.28,
+       "cosine": 0.124
+      },
+      {
+       "term": "a gust of wind rushing past",
+       "z": 0.42,
+       "cosine": 0.01
+      },
+      {
+       "term": "a rising riser building tension",
+       "z": 0.05,
+       "cosine": 0.016
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a low rumble",
+       "z": 0.89,
+       "cosine": 0.036
+      },
+      {
+       "term": "an explosion",
+       "z": 0.83,
+       "cosine": 0.006
+      },
+      {
+       "term": "a kick drum",
+       "z": 0.7,
+       "cosine": 0.02
+      }
+     ],
+     "ui": [
+      {
+       "term": "a camera shutter click",
+       "z": 0.84,
+       "cosine": 0.09
+      },
+      {
+       "term": "a phone vibration buzz",
+       "z": 0.7,
+       "cosine": 0.024
+      },
+      {
+       "term": "a scroll wheel tick",
+       "z": 0.69,
+       "cosine": 0.092
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a keyboard typing fast",
+       "z": 0.6,
+       "cosine": 0.061
+      },
+      {
+       "term": "an old typewriter",
+       "z": 0.32,
+       "cosine": 0.01
+      },
+      {
+       "term": "a laptop keyboard typing",
+       "z": 0.32,
+       "cosine": 0.048
+      }
+     ],
+     "foley": [
+      {
+       "term": "a finger squeaking on glass",
+       "z": 2.16,
+       "cosine": 0.137
+      },
+      {
+       "term": "a balloon squeak",
+       "z": 1.64,
+       "cosine": 0.104
+      },
+      {
+       "term": "footsteps on gravel",
+       "z": 1.15,
+       "cosine": 0.003
+      }
+     ],
+     "water": [
+      {
+       "term": "ice cubes in a glass",
+       "z": 1.06,
+       "cosine": 0.079
+      },
+      {
+       "term": "a dripping tap",
+       "z": 0.49,
+       "cosine": 0.056
+      },
+      {
+       "term": "a stream flowing",
+       "z": 0.01,
+       "cosine": 0.007
+      }
+     ],
+     "nature": [
+      {
+       "term": "insects buzzing",
+       "z": 2.7,
+       "cosine": 0.221
+      },
+      {
+       "term": "a bee flying by",
+       "z": 1.52,
+       "cosine": 0.105
+      },
+      {
+       "term": "a tree shaking",
+       "z": 0.99,
+       "cosine": 0.083
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a wine glass ring",
+       "z": 1.25,
+       "cosine": 0.069
+      },
+      {
+       "term": "a glissando on bar chimes",
+       "z": 1.08,
+       "cosine": 0.115
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 0.8,
+       "cosine": 0.008
+      }
+     ],
+     "ambience": [
+      {
+       "term": "crickets at night",
+       "z": 4.47,
+       "cosine": 0.351
+      },
+      {
+       "term": "a summer meadow with insects",
+       "z": 3.89,
+       "cosine": 0.329
+      },
+      {
+       "term": "skylarks over a meadow",
+       "z": 3.03,
+       "cosine": 0.26
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a bird chirping",
+       "z": 2.82,
+       "cosine": 0.183
+      },
+      {
+       "term": "a rooster crowing",
+       "z": 2.25,
+       "cosine": 0.185
+      },
+      {
+       "term": "a kettle whistling",
+       "z": 1.99,
+       "cosine": 0.095
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "classical string quartet",
+       "z": 0.71,
+       "cosine": 0.041
+      },
+      {
+       "term": "trap beat",
+       "z": 0.43,
+       "cosine": 0.076
+      },
+      {
+       "term": "techno music",
+       "z": 0.19,
+       "cosine": 0.021
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "sad and melancholic music",
+       "z": 0.45,
+       "cosine": 0.077
+      },
+      {
+       "term": "calm and relaxing music",
+       "z": 0.43,
+       "cosine": 0.04
+      },
+      {
+       "term": "dreamy and ethereal music",
+       "z": 0.32,
+       "cosine": 0.035
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 1.23,
+       "cosine": 0.044
+      },
+      {
+       "term": "crisp hi-hats",
+       "z": 0.66,
+       "cosine": 0.055
+      },
+      {
+       "term": "strings ensemble",
+       "z": 0.51,
+       "cosine": 0.066
+      }
+     ],
+     "voice": [
+      {
+       "term": "people laughing",
+       "z": 1.59,
+       "cosine": -0.01
+      },
+      {
+       "term": "singing vocals",
+       "z": 1.56,
+       "cosine": 0.106
+      },
+      {
+       "term": "a baby crying",
+       "z": 1.31,
+       "cosine": 0.038
+      }
+     ],
+     "quality": [
+      {
+       "term": "a harsh sound",
+       "z": 1.41,
+       "cosine": 0.121
+      },
+      {
+       "term": "a muffled sound",
+       "z": 1.26,
+       "cosine": 0.031
+      },
+      {
+       "term": "an airy sound",
+       "z": 1.24,
+       "cosine": 0.077
+      }
+     ],
+     "production": [
+      {
+       "term": "a field recording outdoors",
+       "z": 2.36,
+       "cosine": 0.167
+      },
+      {
+       "term": "a low quality recording with hiss",
+       "z": 1.45,
+       "cosine": 0.09
+      },
+      {
+       "term": "white noise",
+       "z": 1.29,
+       "cosine": 0.075
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Cricket",
+      "p": 0.88
+     },
+     {
+      "label": "Insect",
+      "p": 0.832
+     }
+    ],
+    "character": [],
+    "summary": "6.00 s busy, 12.7 onsets/s (attack 8 ms, decays in 158 ms). Sounds most like: crickets at night (z +4.4), a summer meadow with insects (z +3.8), skylarks over a meadow (z +3.0) [clear reading]. Other readings: a bird chirping (everyday, z +2.8). AudioSet: Cricket 0.88, Insect 0.83. peak -12.7 dBFS, -28.2 LUFS, brightness 6.6 kHz, bandwidth 20.5 kHz, noise floor -54 dBFS, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 20.490000000000002,
     "end": 21.240000000000002,
@@ -2304,7 +4598,387 @@
    "efecto": "sfx/pasitos.wav",
    "palabra": "salen",
    "t": 21.04,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/pasitos.wav",
+    "start": null,
+    "end": null,
+    "duration": 1.818,
+    "measurements": {
+     "duration": 1.818,
+     "peak_dbfs": -3.0,
+     "true_peak_dbtp": -3.0,
+     "rms_dbfs": -21.3,
+     "lufs": -16.0,
+     "attack_ms": 97.0,
+     "decay_ms": 1614.0,
+     "brightness_hz": 3370,
+     "bandwidth_hz": 20480,
+     "noise_floor_dbfs": -36.6,
+     "flatness": 0.0021,
+     "harmonic_ratio": 0.199,
+     "onset_count": 17,
+     "onsets_per_s": 9.35,
+     "width": "mono",
+     "digital_silence_frac": 0.0063
+    },
+    "shape": "busy, 9.3 onsets/s (attack 97 ms, decays in 1614 ms)",
+    "top_tags": [
+     {
+      "term": "footsteps on gravel",
+      "category": "foley",
+      "z": 4.17,
+      "cosine": 0.242,
+      "verdict": "strong"
+     },
+     {
+      "term": "a squishy wet squelch",
+      "category": "foley",
+      "z": 3.42,
+      "cosine": 0.223,
+      "verdict": "strong"
+     },
+     {
+      "term": "ice cubes in a glass",
+      "category": "water",
+      "z": 2.93,
+      "cosine": 0.209,
+      "verdict": "plausible"
+     },
+     {
+      "term": "walking through dry leaves",
+      "category": "nature",
+      "z": 2.52,
+      "cosine": 0.151,
+      "verdict": "plausible"
+     },
+     {
+      "term": "lego bricks clicking",
+      "category": "foley",
+      "z": 2.3,
+      "cosine": 0.173,
+      "verdict": "weak"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 1.55,
+      "cosine": 0.091
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 1.43,
+      "cosine": 0.035
+     },
+     {
+      "term": "a man shouting",
+      "category": "voice",
+      "z": 1.15,
+      "cosine": -0.091
+     },
+     {
+      "term": "a cymbal roll",
+      "category": "instruments",
+      "z": 1.04,
+      "cosine": 0.034
+     },
+     {
+      "term": "rock music with electric guitars",
+      "category": "music_genre",
+      "z": 1.03,
+      "cosine": 0.037
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a record scratch",
+       "z": 1.44,
+       "cosine": 0.092
+      },
+      {
+       "term": "a tape stop slowing down",
+       "z": 1.21,
+       "cosine": 0.087
+      },
+      {
+       "term": "a gust of wind rushing past",
+       "z": 0.94,
+       "cosine": 0.01
+      }
+     ],
+     "impacts": [
+      {
+       "term": "an explosion",
+       "z": 1.34,
+       "cosine": 0.006
+      },
+      {
+       "term": "a body falling on the ground",
+       "z": 1.16,
+       "cosine": 0.008
+      },
+      {
+       "term": "a snare hit",
+       "z": 1.13,
+       "cosine": -0.01
+      }
+     ],
+     "ui": [
+      {
+       "term": "a camera shutter click",
+       "z": 0.04,
+       "cosine": -0.034
+      },
+      {
+       "term": "a scroll wheel tick",
+       "z": -0.25,
+       "cosine": -0.046
+      },
+      {
+       "term": "a digital glitch",
+       "z": -0.25,
+       "cosine": -0.053
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a keyboard typing fast",
+       "z": 1.41,
+       "cosine": 0.09
+      },
+      {
+       "term": "a laptop keyboard typing",
+       "z": 0.5,
+       "cosine": 0.016
+      },
+      {
+       "term": "an old typewriter",
+       "z": 0.31,
+       "cosine": -0.039
+      }
+     ],
+     "foley": [
+      {
+       "term": "footsteps on gravel",
+       "z": 4.17,
+       "cosine": 0.242
+      },
+      {
+       "term": "a squishy wet squelch",
+       "z": 3.42,
+       "cosine": 0.223
+      },
+      {
+       "term": "lego bricks clicking",
+       "z": 2.3,
+       "cosine": 0.173
+      }
+     ],
+     "water": [
+      {
+       "term": "ice cubes in a glass",
+       "z": 2.93,
+       "cosine": 0.209
+      },
+      {
+       "term": "bubbles underwater",
+       "z": 1.83,
+       "cosine": 0.092
+      },
+      {
+       "term": "being underwater",
+       "z": 1.71,
+       "cosine": 0.096
+      }
+     ],
+     "nature": [
+      {
+       "term": "walking through dry leaves",
+       "z": 2.52,
+       "cosine": 0.151
+      },
+      {
+       "term": "a horse galloping",
+       "z": 2.15,
+       "cosine": 0.114
+      },
+      {
+       "term": "digging in soil",
+       "z": 1.79,
+       "cosine": 0.038
+      }
+     ],
+     "chimes": [
+      {
+       "term": "wind chimes",
+       "z": 0.65,
+       "cosine": 0.013
+      },
+      {
+       "term": "a magic sparkle chime",
+       "z": 0.45,
+       "cosine": 0.029
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 0.39,
+       "cosine": -0.08
+      }
+     ],
+     "ambience": [
+      {
+       "term": "a crackling fire",
+       "z": 2.2,
+       "cosine": 0.167
+      },
+      {
+       "term": "a crowd cheering",
+       "z": 1.6,
+       "cosine": 0.008
+      },
+      {
+       "term": "a city street with traffic",
+       "z": 1.06,
+       "cosine": -0.052
+      }
+     ],
+     "everyday": [
+      {
+       "term": "applause",
+       "z": 1.46,
+       "cosine": 0.044
+      },
+      {
+       "term": "a saw cutting wood",
+       "z": 1.41,
+       "cosine": 0.053
+      },
+      {
+       "term": "a train passing",
+       "z": 1.35,
+       "cosine": 0.03
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "rock music with electric guitars",
+       "z": 1.03,
+       "cosine": 0.037
+      },
+      {
+       "term": "drum and bass music",
+       "z": 0.49,
+       "cosine": -0.027
+      },
+      {
+       "term": "funk music",
+       "z": 0.33,
+       "cosine": 0.001
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "energetic and driving music",
+       "z": 0.7,
+       "cosine": 0.028
+      },
+      {
+       "term": "triumphant and heroic music",
+       "z": 0.66,
+       "cosine": 0.012
+      },
+      {
+       "term": "celebratory and joyful music",
+       "z": 0.47,
+       "cosine": -0.001
+      }
+     ],
+     "instruments": [
+      {
+       "term": "crisp hi-hats",
+       "z": 1.55,
+       "cosine": 0.091
+      },
+      {
+       "term": "a snare roll",
+       "z": 1.43,
+       "cosine": 0.035
+      },
+      {
+       "term": "a cymbal roll",
+       "z": 1.04,
+       "cosine": 0.034
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man shouting",
+       "z": 1.15,
+       "cosine": -0.091
+      },
+      {
+       "term": "people laughing",
+       "z": 0.83,
+       "cosine": -0.129
+      },
+      {
+       "term": "a crowd talking",
+       "z": 0.78,
+       "cosine": -0.127
+      }
+     ],
+     "quality": [
+      {
+       "term": "a harsh sound",
+       "z": 1.22,
+       "cosine": 0.055
+      },
+      {
+       "term": "a muffled sound",
+       "z": 1.03,
+       "cosine": -0.038
+      },
+      {
+       "term": "a metallic sound",
+       "z": 0.99,
+       "cosine": -0.017
+      }
+     ],
+     "production": [
+      {
+       "term": "a distorted clipped recording",
+       "z": 1.96,
+       "cosine": 0.104
+      },
+      {
+       "term": "a low bitrate mp3 with artifacts",
+       "z": 1.29,
+       "cosine": 0.086
+      },
+      {
+       "term": "a close-miked foley recording",
+       "z": 1.26,
+       "cosine": 0.076
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Crackle",
+      "p": 0.102
+     },
+     {
+      "label": "Coin (dropping)",
+      "p": 0.053
+     }
+    ],
+    "character": [],
+    "summary": "1.82 s busy, 9.3 onsets/s (attack 97 ms, decays in 1614 ms). Sounds most like: footsteps on gravel (z +4.1), a squishy wet squelch (z +3.4), ice cubes in a glass (z +2.9) [clear reading]. Other readings: walking through dry leaves (nature, z +2.5). AudioSet tagger unsure (Crackle 0.10, Coin (dropping) 0.05). peak -3.0 dBFS, -16.0 LUFS, brightness 3.4 kHz, bandwidth 20.5 kHz, noise floor -37 dBFS, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 20.89,
     "end": 21.64,
@@ -2695,7 +5369,394 @@
    "efecto": "sfx/lata.wav",
    "palabra": "joda",
    "t": 28.56,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/lata.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.734,
+    "measurements": {
+     "duration": 0.734,
+     "peak_dbfs": -1.3,
+     "true_peak_dbtp": -1.2,
+     "rms_dbfs": -23.2,
+     "lufs": -16.9,
+     "attack_ms": 3.0,
+     "decay_ms": 100.0,
+     "brightness_hz": 7504,
+     "bandwidth_hz": 20480,
+     "flatness": 0.1303,
+     "harmonic_ratio": 0.002,
+     "onset_count": 3,
+     "onsets_per_s": 4.09,
+     "width": "mono",
+     "digital_silence_frac": 0.0088
+    },
+    "shape": "short transient (attack 3 ms, decays in 100 ms)",
+    "top_tags": [
+     {
+      "term": "a can opening",
+      "category": "foley",
+      "z": 4.84,
+      "cosine": 0.519,
+      "verdict": "strong"
+     },
+     {
+      "term": "a spray can hissing",
+      "category": "everyday",
+      "z": 3.87,
+      "cosine": 0.344,
+      "verdict": "strong"
+     },
+     {
+      "term": "a match being struck",
+      "category": "everyday",
+      "z": 2.48,
+      "cosine": 0.186,
+      "verdict": "weak"
+     },
+     {
+      "term": "a cork pop",
+      "category": "foley",
+      "z": 2.42,
+      "cosine": 0.268,
+      "verdict": "weak"
+     },
+     {
+      "term": "lego bricks clicking",
+      "category": "foley",
+      "z": 2.34,
+      "cosine": 0.229,
+      "verdict": "weak"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "funk music",
+      "category": "music_genre",
+      "z": 2.12,
+      "cosine": 0.22
+     },
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 2.0,
+      "cosine": 0.182
+     },
+     {
+      "term": "a man shouting",
+      "category": "voice",
+      "z": 0.93,
+      "cosine": -0.077
+     },
+     {
+      "term": "a person coughing",
+      "category": "voice",
+      "z": 0.76,
+      "cosine": -0.026
+     },
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 0.74,
+      "cosine": -0.017
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a quick swipe",
+       "z": 1.39,
+       "cosine": 0.138
+      },
+      {
+       "term": "a fast whoosh",
+       "z": 1.35,
+       "cosine": 0.095
+      },
+      {
+       "term": "a whip pan transition",
+       "z": 1.2,
+       "cosine": 0.134
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a gunshot",
+       "z": 0.98,
+       "cosine": 0.05
+      },
+      {
+       "term": "a door slam",
+       "z": 0.79,
+       "cosine": 0.01
+      },
+      {
+       "term": "a metallic clang",
+       "z": 0.74,
+       "cosine": 0.021
+      }
+     ],
+     "ui": [
+      {
+       "term": "a camera shutter click",
+       "z": 1.91,
+       "cosine": 0.191
+      },
+      {
+       "term": "a toggle switch click",
+       "z": 1.66,
+       "cosine": 0.186
+      },
+      {
+       "term": "a light switch flicked",
+       "z": 1.62,
+       "cosine": 0.171
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "an old typewriter",
+       "z": 1.92,
+       "cosine": 0.16
+      },
+      {
+       "term": "a soft key release click",
+       "z": 1.88,
+       "cosine": 0.159
+      },
+      {
+       "term": "an enter key press",
+       "z": 1.86,
+       "cosine": 0.23
+      }
+     ],
+     "foley": [
+      {
+       "term": "a can opening",
+       "z": 4.84,
+       "cosine": 0.519
+      },
+      {
+       "term": "a cork pop",
+       "z": 2.42,
+       "cosine": 0.268
+      },
+      {
+       "term": "lego bricks clicking",
+       "z": 2.34,
+       "cosine": 0.229
+      }
+     ],
+     "water": [
+      {
+       "term": "ice cubes in a glass",
+       "z": 1.2,
+       "cosine": 0.083
+      },
+      {
+       "term": "an object plunging into water",
+       "z": 0.22,
+       "cosine": -0.0
+      },
+      {
+       "term": "a dripping tap",
+       "z": -0.01,
+       "cosine": -0.015
+      }
+     ],
+     "nature": [
+      {
+       "term": "digging in soil",
+       "z": 1.53,
+       "cosine": 0.056
+      },
+      {
+       "term": "a branch snapping",
+       "z": 1.06,
+       "cosine": 0.081
+      },
+      {
+       "term": "an apple falling on grass",
+       "z": 0.65,
+       "cosine": 0.017
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a glass ting",
+       "z": 0.98,
+       "cosine": 0.09
+      },
+      {
+       "term": "a kalimba note",
+       "z": 0.45,
+       "cosine": 0.022
+      },
+      {
+       "term": "a doorbell",
+       "z": 0.2,
+       "cosine": 0.017
+      }
+     ],
+     "ambience": [
+      {
+       "term": "a crackling fire",
+       "z": 0.82,
+       "cosine": 0.07
+      },
+      {
+       "term": "an office ambience",
+       "z": 0.64,
+       "cosine": -0.038
+      },
+      {
+       "term": "a computer fan hum",
+       "z": 0.46,
+       "cosine": -0.029
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a spray can hissing",
+       "z": 3.87,
+       "cosine": 0.344
+      },
+      {
+       "term": "a match being struck",
+       "z": 2.48,
+       "cosine": 0.186
+      },
+      {
+       "term": "a sword being drawn",
+       "z": 1.79,
+       "cosine": 0.121
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "funk music",
+       "z": 2.12,
+       "cosine": 0.22
+      },
+      {
+       "term": "jazz music",
+       "z": 0.45,
+       "cosine": 0.015
+      },
+      {
+       "term": "tech house music",
+       "z": 0.39,
+       "cosine": 0.079
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "playful and quirky music",
+       "z": 0.41,
+       "cosine": 0.069
+      },
+      {
+       "term": "energetic and driving music",
+       "z": -0.32,
+       "cosine": -0.047
+      },
+      {
+       "term": "celebratory and joyful music",
+       "z": -0.55,
+       "cosine": -0.078
+      }
+     ],
+     "instruments": [
+      {
+       "term": "crisp hi-hats",
+       "z": 2.0,
+       "cosine": 0.182
+      },
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 0.74,
+       "cosine": -0.017
+      },
+      {
+       "term": "a ukulele",
+       "z": 0.4,
+       "cosine": 0.035
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man shouting",
+       "z": 0.93,
+       "cosine": -0.077
+      },
+      {
+       "term": "a person coughing",
+       "z": 0.76,
+       "cosine": -0.026
+      },
+      {
+       "term": "a man speaking",
+       "z": 0.43,
+       "cosine": -0.126
+      }
+     ],
+     "quality": [
+      {
+       "term": "a dry close sound",
+       "z": 1.87,
+       "cosine": 0.263
+      },
+      {
+       "term": "a satisfying sound",
+       "z": 1.07,
+       "cosine": 0.135
+      },
+      {
+       "term": "a punchy sound",
+       "z": 1.05,
+       "cosine": 0.074
+      }
+     ],
+     "production": [
+      {
+       "term": "a real recording of a physical object",
+       "z": 2.31,
+       "cosine": 0.252
+      },
+      {
+       "term": "a low quality recording with hiss",
+       "z": 1.74,
+       "cosine": 0.115
+      },
+      {
+       "term": "a distorted clipped recording",
+       "z": 1.5,
+       "cosine": 0.103
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Music",
+      "p": 0.232
+     },
+     {
+      "label": "Cap gun",
+      "p": 0.178
+     },
+     {
+      "label": "Slap, smack",
+      "p": 0.146
+     },
+     {
+      "label": "Gunshot, gunfire",
+      "p": 0.07
+     }
+    ],
+    "character": [],
+    "summary": "0.73 s short transient (attack 3 ms, decays in 100 ms). Sounds most like: a can opening (z +4.8), a spray can hissing (z +3.8), a match being struck (z +2.4) [clear reading]. AudioSet: Music 0.23, Cap gun 0.18, Slap, smack 0.15. peak -1.3 dBFS, -16.9 LUFS, brightness 7.5 kHz, bandwidth 20.5 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 28.41,
     "end": 29.16,
@@ -3087,7 +6148,386 @@
    "efecto": "sfx/sting.wav",
    "palabra": "descubrieron",
    "t": 34.32,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/sting.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.812,
+    "measurements": {
+     "duration": 0.812,
+     "peak_dbfs": -6.4,
+     "true_peak_dbtp": -6.4,
+     "rms_dbfs": -25.3,
+     "lufs": -21.2,
+     "attack_ms": 255.0,
+     "decay_ms": 124.0,
+     "brightness_hz": 7336,
+     "bandwidth_hz": 20480,
+     "flatness": 0.0253,
+     "harmonic_ratio": 0.008,
+     "onset_count": 10,
+     "onsets_per_s": 12.32,
+     "width": "mono",
+     "digital_silence_frac": 0.0034
+    },
+    "shape": "busy, 12.3 onsets/s (attack 255 ms, decays in 124 ms)",
+    "top_tags": [
+     {
+      "term": "a fast whoosh",
+      "category": "transitions",
+      "z": 3.47,
+      "cosine": 0.32,
+      "verdict": "strong"
+     },
+     {
+      "term": "a punchy impact hit",
+      "category": "impacts",
+      "z": 2.87,
+      "cosine": 0.204,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a record scratch",
+      "category": "transitions",
+      "z": 2.72,
+      "cosine": 0.281,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a quick swipe",
+      "category": "transitions",
+      "z": 2.64,
+      "cosine": 0.284,
+      "verdict": "plausible"
+     },
+     {
+      "term": "a whip pan transition",
+      "category": "transitions",
+      "z": 2.63,
+      "cosine": 0.299,
+      "verdict": "plausible"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 1.89,
+      "cosine": 0.13
+     },
+     {
+      "term": "crisp hi-hats",
+      "category": "instruments",
+      "z": 1.75,
+      "cosine": 0.182
+     },
+     {
+      "term": "a ukulele",
+      "category": "instruments",
+      "z": 1.26,
+      "cosine": 0.161
+     },
+     {
+      "term": "an acoustic guitar",
+      "category": "instruments",
+      "z": 1.21,
+      "cosine": 0.172
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 1.13,
+      "cosine": 0.081
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a fast whoosh",
+       "z": 3.47,
+       "cosine": 0.32
+      },
+      {
+       "term": "a record scratch",
+       "z": 2.72,
+       "cosine": 0.281
+      },
+      {
+       "term": "a quick swipe",
+       "z": 2.64,
+       "cosine": 0.284
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a punchy impact hit",
+       "z": 2.87,
+       "cosine": 0.204
+      },
+      {
+       "term": "a kick drum",
+       "z": 1.85,
+       "cosine": 0.153
+      },
+      {
+       "term": "a cinematic hit with a long tail",
+       "z": 1.29,
+       "cosine": 0.087
+      }
+     ],
+     "ui": [
+      {
+       "term": "a crisp interface click",
+       "z": 1.09,
+       "cosine": 0.166
+      },
+      {
+       "term": "a camera shutter click",
+       "z": 0.75,
+       "cosine": 0.109
+      },
+      {
+       "term": "a phone vibration buzz",
+       "z": 0.38,
+       "cosine": 0.023
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "an old typewriter",
+       "z": 0.81,
+       "cosine": 0.084
+      },
+      {
+       "term": "a spacebar press",
+       "z": 0.72,
+       "cosine": 0.136
+      },
+      {
+       "term": "an enter key press",
+       "z": 0.58,
+       "cosine": 0.139
+      }
+     ],
+     "foley": [
+      {
+       "term": "a squishy wet squelch",
+       "z": 2.16,
+       "cosine": 0.173
+      },
+      {
+       "term": "a rubber stretch",
+       "z": 2.0,
+       "cosine": 0.185
+      },
+      {
+       "term": "a balloon squeak",
+       "z": 1.87,
+       "cosine": 0.15
+      }
+     ],
+     "water": [
+      {
+       "term": "being underwater",
+       "z": 0.69,
+       "cosine": 0.075
+      },
+      {
+       "term": "an object plunging into water",
+       "z": 0.55,
+       "cosine": 0.081
+      },
+      {
+       "term": "bubbles underwater",
+       "z": 0.25,
+       "cosine": 0.02
+      }
+     ],
+     "nature": [
+      {
+       "term": "an apple falling on grass",
+       "z": 1.35,
+       "cosine": 0.125
+      },
+      {
+       "term": "a branch snapping",
+       "z": 1.26,
+       "cosine": 0.137
+      },
+      {
+       "term": "digging in soil",
+       "z": 1.12,
+       "cosine": 0.049
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a kalimba note",
+       "z": 0.83,
+       "cosine": 0.103
+      },
+      {
+       "term": "a triangle hit",
+       "z": 0.72,
+       "cosine": 0.043
+      },
+      {
+       "term": "a celesta note",
+       "z": 0.65,
+       "cosine": 0.134
+      }
+     ],
+     "ambience": [
+      {
+       "term": "a crackling fire",
+       "z": 0.5,
+       "cosine": 0.081
+      },
+      {
+       "term": "skylarks over a meadow",
+       "z": 0.48,
+       "cosine": 0.049
+      },
+      {
+       "term": "ocean waves",
+       "z": 0.26,
+       "cosine": 0.076
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a sword being drawn",
+       "z": 1.61,
+       "cosine": 0.131
+      },
+      {
+       "term": "a spray can hissing",
+       "z": 1.17,
+       "cosine": 0.092
+      },
+      {
+       "term": "a match being struck",
+       "z": 1.02,
+       "cosine": 0.069
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "acoustic guitar music",
+       "z": 1.05,
+       "cosine": 0.155
+      },
+      {
+       "term": "funk music",
+       "z": 0.69,
+       "cosine": 0.111
+      },
+      {
+       "term": "rock music with electric guitars",
+       "z": 0.58,
+       "cosine": 0.07
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "playful and quirky music",
+       "z": 0.37,
+       "cosine": 0.113
+      },
+      {
+       "term": "aggressive music",
+       "z": 0.01,
+       "cosine": 0.039
+      },
+      {
+       "term": "energetic and driving music",
+       "z": -0.21,
+       "cosine": 0.022
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 1.89,
+       "cosine": 0.13
+      },
+      {
+       "term": "crisp hi-hats",
+       "z": 1.75,
+       "cosine": 0.182
+      },
+      {
+       "term": "a ukulele",
+       "z": 1.26,
+       "cosine": 0.161
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man shouting",
+       "z": 0.65,
+       "cosine": -0.063
+      },
+      {
+       "term": "a man speaking",
+       "z": 0.45,
+       "cosine": -0.077
+      },
+      {
+       "term": "a voice-over narration",
+       "z": -0.06,
+       "cosine": -0.029
+      }
+     ],
+     "quality": [
+      {
+       "term": "a punchy sound",
+       "z": 2.11,
+       "cosine": 0.207
+      },
+      {
+       "term": "a dry close sound",
+       "z": 1.5,
+       "cosine": 0.255
+      },
+      {
+       "term": "a tight snappy sound",
+       "z": 1.33,
+       "cosine": 0.149
+      }
+     ],
+     "production": [
+      {
+       "term": "a high quality studio recording",
+       "z": 1.16,
+       "cosine": 0.269
+      },
+      {
+       "term": "a distorted clipped recording",
+       "z": 1.16,
+       "cosine": 0.102
+      },
+      {
+       "term": "a real recording of a physical object",
+       "z": 1.06,
+       "cosine": 0.156
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Bicycle",
+      "p": 0.078
+     },
+     {
+      "label": "Hum",
+      "p": 0.057
+     }
+    ],
+    "character": [],
+    "summary": "0.81 s busy, 12.3 onsets/s (attack 255 ms, decays in 124 ms). Sounds most like: a fast whoosh (z +3.4), a punchy impact hit (z +2.8), a record scratch (z +2.7) [clear reading]. AudioSet tagger unsure (Bicycle 0.08, Hum 0.06). peak -6.4 dBFS, -21.2 LUFS, brightness 7.3 kHz, bandwidth 20.5 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 34.17,
     "end": 34.92,
@@ -3470,7 +6910,387 @@
    "efecto": "sfx/pedito.wav",
    "palabra": "cagan",
    "t": 36.4,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/pedito.wav",
+    "start": null,
+    "end": null,
+    "duration": 1.983,
+    "measurements": {
+     "duration": 1.983,
+     "peak_dbfs": -2.5,
+     "true_peak_dbtp": -2.5,
+     "rms_dbfs": -20.8,
+     "lufs": -17.1,
+     "attack_ms": 117.0,
+     "decay_ms": 179.0,
+     "brightness_hz": 805,
+     "bandwidth_hz": 2560,
+     "noise_floor_dbfs": -59.3,
+     "flatness": 0.0,
+     "harmonic_ratio": 0.031,
+     "onset_count": 4,
+     "onsets_per_s": 2.02,
+     "width": "mono",
+     "digital_silence_frac": 0.007
+    },
+    "shape": "busy, 2.0 onsets/s (attack 117 ms, decays in 179 ms)",
+    "top_tags": [
+     {
+      "term": "bubbles underwater",
+      "category": "water",
+      "z": 4.7,
+      "cosine": 0.424,
+      "verdict": "strong"
+     },
+     {
+      "term": "a bubble pop",
+      "category": "foley",
+      "z": 3.47,
+      "cosine": 0.384,
+      "verdict": "strong"
+     },
+     {
+      "term": "a liquid bloop",
+      "category": "water",
+      "z": 3.36,
+      "cosine": 0.345,
+      "verdict": "strong"
+     },
+     {
+      "term": "a cork pop",
+      "category": "foley",
+      "z": 3.17,
+      "cosine": 0.335,
+      "verdict": "strong"
+     },
+     {
+      "term": "pouring water",
+      "category": "water",
+      "z": 2.94,
+      "cosine": 0.233,
+      "verdict": "plausible"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "funk music",
+      "category": "music_genre",
+      "z": 1.03,
+      "cosine": 0.101
+     },
+     {
+      "term": "a snare roll",
+      "category": "instruments",
+      "z": 0.97,
+      "cosine": 0.024
+     },
+     {
+      "term": "a marimba",
+      "category": "instruments",
+      "z": 0.84,
+      "cosine": 0.117
+     },
+     {
+      "term": "brass section",
+      "category": "instruments",
+      "z": 0.67,
+      "cosine": 0.042
+     },
+     {
+      "term": "a warm analog synth pad",
+      "category": "instruments",
+      "z": 0.62,
+      "cosine": 0.023
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a whip pan transition",
+       "z": 0.74,
+       "cosine": 0.083
+      },
+      {
+       "term": "a record scratch",
+       "z": 0.63,
+       "cosine": 0.046
+      },
+      {
+       "term": "a fast whoosh",
+       "z": 0.51,
+       "cosine": 0.005
+      }
+     ],
+     "impacts": [
+      {
+       "term": "an explosion",
+       "z": 2.01,
+       "cosine": 0.11
+      },
+      {
+       "term": "a sub bass drop",
+       "z": 0.98,
+       "cosine": 0.056
+      },
+      {
+       "term": "a door slam",
+       "z": 0.78,
+       "cosine": 0.007
+      }
+     ],
+     "ui": [
+      {
+       "term": "a chat message pop",
+       "z": 1.25,
+       "cosine": 0.169
+      },
+      {
+       "term": "an error buzz",
+       "z": 1.23,
+       "cosine": 0.073
+      },
+      {
+       "term": "a notification ding",
+       "z": 1.23,
+       "cosine": 0.103
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "an enter key press",
+       "z": 0.34,
+       "cosine": 0.068
+      },
+      {
+       "term": "a soft key release click",
+       "z": -0.12,
+       "cosine": -0.053
+      },
+      {
+       "term": "a single mechanical keyboard key press",
+       "z": -0.21,
+       "cosine": -0.02
+      }
+     ],
+     "foley": [
+      {
+       "term": "a bubble pop",
+       "z": 3.47,
+       "cosine": 0.384
+      },
+      {
+       "term": "a cork pop",
+       "z": 3.17,
+       "cosine": 0.335
+      },
+      {
+       "term": "a mouth pop",
+       "z": 2.19,
+       "cosine": 0.22
+      }
+     ],
+     "water": [
+      {
+       "term": "bubbles underwater",
+       "z": 4.7,
+       "cosine": 0.424
+      },
+      {
+       "term": "a liquid bloop",
+       "z": 3.36,
+       "cosine": 0.345
+      },
+      {
+       "term": "pouring water",
+       "z": 2.94,
+       "cosine": 0.233
+      }
+     ],
+     "nature": [
+      {
+       "term": "a bee flying by",
+       "z": 0.29,
+       "cosine": -0.031
+      },
+      {
+       "term": "leaves rustling",
+       "z": 0.14,
+       "cosine": -0.034
+      },
+      {
+       "term": "insects buzzing",
+       "z": 0.1,
+       "cosine": -0.045
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a sustained glass harp tone",
+       "z": 2.02,
+       "cosine": 0.116
+      },
+      {
+       "term": "a glissando on bar chimes",
+       "z": 1.95,
+       "cosine": 0.19
+      },
+      {
+       "term": "a wine glass ring",
+       "z": 1.72,
+       "cosine": 0.104
+      }
+     ],
+     "ambience": [
+      {
+       "term": "heavy rain",
+       "z": 2.14,
+       "cosine": 0.216
+      },
+      {
+       "term": "rain on a roof",
+       "z": 1.46,
+       "cosine": 0.126
+      },
+      {
+       "term": "rain on a window",
+       "z": 1.3,
+       "cosine": 0.118
+      }
+     ],
+     "everyday": [
+      {
+       "term": "an alarm clock beeping",
+       "z": 1.29,
+       "cosine": 0.07
+      },
+      {
+       "term": "a toilet flushing",
+       "z": 1.08,
+       "cosine": 0.037
+      },
+      {
+       "term": "a thunder clap",
+       "z": 0.97,
+       "cosine": 0.064
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "funk music",
+       "z": 1.03,
+       "cosine": 0.101
+      },
+      {
+       "term": "cheerful ukulele music",
+       "z": 0.62,
+       "cosine": 0.056
+      },
+      {
+       "term": "upbeat corporate pop music",
+       "z": 0.56,
+       "cosine": 0.11
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "celebratory and joyful music",
+       "z": -0.1,
+       "cosine": -0.029
+      },
+      {
+       "term": "playful and quirky music",
+       "z": -0.15,
+       "cosine": 0.01
+      },
+      {
+       "term": "futuristic music",
+       "z": -0.23,
+       "cosine": -0.001
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a snare roll",
+       "z": 0.97,
+       "cosine": 0.024
+      },
+      {
+       "term": "a marimba",
+       "z": 0.84,
+       "cosine": 0.117
+      },
+      {
+       "term": "brass section",
+       "z": 0.67,
+       "cosine": 0.042
+      }
+     ],
+     "voice": [
+      {
+       "term": "a voice-over narration",
+       "z": 0.48,
+       "cosine": -0.028
+      },
+      {
+       "term": "a woman speaking",
+       "z": 0.24,
+       "cosine": -0.132
+      },
+      {
+       "term": "a crowd talking",
+       "z": 0.13,
+       "cosine": -0.161
+      }
+     ],
+     "quality": [
+      {
+       "term": "a satisfying sound",
+       "z": 1.81,
+       "cosine": 0.207
+      },
+      {
+       "term": "a reverberant sound in a large hall",
+       "z": 1.02,
+       "cosine": 0.011
+      },
+      {
+       "term": "an airy sound",
+       "z": 0.69,
+       "cosine": 0.009
+      }
+     ],
+     "production": [
+      {
+       "term": "a cheap synthesized beep",
+       "z": 2.14,
+       "cosine": 0.153
+      },
+      {
+       "term": "a computer-generated electronic tone",
+       "z": 2.04,
+       "cosine": 0.179
+      },
+      {
+       "term": "a retro video game sound effect",
+       "z": 1.83,
+       "cosine": 0.171
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Plop",
+      "p": 0.688
+     },
+     {
+      "label": "Sound effect",
+      "p": 0.151
+     }
+    ],
+    "character": [],
+    "summary": "1.98 s busy, 2.0 onsets/s (attack 117 ms, decays in 179 ms). Sounds most like: bubbles underwater (z +4.7), a bubble pop (z +3.4), a liquid bloop (z +3.3) [clear reading]. AudioSet: Plop 0.69, Sound effect 0.15. peak -2.5 dBFS, -17.1 LUFS, brightness 805 Hz, bandwidth 2.6 kHz, noise floor -59 dBFS, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 36.25,
     "end": 37.0,
@@ -3854,7 +7674,382 @@
    "efecto": "sfx/logo.wav",
    "palabra": "pelotudo",
    "t": 40.56,
-   "describe": {
+   "solo": {
+    "path": "demo/manual/acaros_1512/sfx/logo.wav",
+    "start": null,
+    "end": null,
+    "duration": 0.472,
+    "measurements": {
+     "duration": 0.472,
+     "peak_dbfs": -8.6,
+     "true_peak_dbtp": -8.6,
+     "rms_dbfs": -22.3,
+     "lufs": -21.1,
+     "attack_ms": 140.0,
+     "decay_ms": 114.0,
+     "brightness_hz": 432,
+     "bandwidth_hz": 4063,
+     "flatness": 0.0,
+     "harmonic_ratio": 0.012,
+     "onset_count": 4,
+     "onsets_per_s": 8.47,
+     "width": "mono",
+     "digital_silence_frac": 0.0028
+    },
+    "shape": "busy, 8.5 onsets/s (attack 140 ms, decays in 114 ms)",
+    "top_tags": [
+     {
+      "term": "a fast whoosh",
+      "category": "transitions",
+      "z": 4.45,
+      "cosine": 0.431,
+      "verdict": "strong"
+     },
+     {
+      "term": "a short swish",
+      "category": "transitions",
+      "z": 3.31,
+      "cosine": 0.366,
+      "verdict": "strong"
+     },
+     {
+      "term": "a soft air whoosh",
+      "category": "transitions",
+      "z": 3.15,
+      "cosine": 0.285,
+      "verdict": "strong"
+     },
+     {
+      "term": "a stick swung fast through the air",
+      "category": "transitions",
+      "z": 3.15,
+      "cosine": 0.295,
+      "verdict": "strong"
+     },
+     {
+      "term": "a deep cinematic whoosh",
+      "category": "transitions",
+      "z": 3.12,
+      "cosine": 0.284,
+      "verdict": "strong"
+     }
+    ],
+    "music_hints": [
+     {
+      "term": "a punchy kick drum pattern",
+      "category": "instruments",
+      "z": 2.21,
+      "cosine": 0.149
+     },
+     {
+      "term": "a deep sub bass",
+      "category": "instruments",
+      "z": 1.67,
+      "cosine": 0.154
+     },
+     {
+      "term": "funk music",
+      "category": "music_genre",
+      "z": 0.89,
+      "cosine": 0.101
+     },
+     {
+      "term": "a bass guitar",
+      "category": "instruments",
+      "z": 0.83,
+      "cosine": 0.08
+     },
+     {
+      "term": "energetic and driving music",
+      "category": "music_mood",
+      "z": 0.79,
+      "cosine": 0.083
+     }
+    ],
+    "tags": {
+     "transitions": [
+      {
+       "term": "a fast whoosh",
+       "z": 4.45,
+       "cosine": 0.431
+      },
+      {
+       "term": "a short swish",
+       "z": 3.31,
+       "cosine": 0.366
+      },
+      {
+       "term": "a soft air whoosh",
+       "z": 3.15,
+       "cosine": 0.285
+      }
+     ],
+     "impacts": [
+      {
+       "term": "a punchy impact hit",
+       "z": 2.5,
+       "cosine": 0.165
+      },
+      {
+       "term": "a kick drum",
+       "z": 2.13,
+       "cosine": 0.168
+      },
+      {
+       "term": "a big braam",
+       "z": 1.95,
+       "cosine": 0.192
+      }
+     ],
+     "ui": [
+      {
+       "term": "a phone vibration buzz",
+       "z": 0.75,
+       "cosine": 0.026
+      },
+      {
+       "term": "a soft UI button tap",
+       "z": 0.58,
+       "cosine": 0.033
+      },
+      {
+       "term": "a crisp interface click",
+       "z": 0.39,
+       "cosine": 0.068
+      }
+     ],
+     "keyboard": [
+      {
+       "term": "a single mechanical keyboard key press",
+       "z": 0.43,
+       "cosine": 0.059
+      },
+      {
+       "term": "a soft key release click",
+       "z": 0.33,
+       "cosine": 0.006
+      },
+      {
+       "term": "an old typewriter",
+       "z": 0.11,
+       "cosine": -0.019
+      }
+     ],
+     "foley": [
+      {
+       "term": "a squishy wet squelch",
+       "z": 1.64,
+       "cosine": 0.108
+      },
+      {
+       "term": "a wooden block hit",
+       "z": 1.3,
+       "cosine": 0.115
+      },
+      {
+       "term": "a zipper",
+       "z": 1.22,
+       "cosine": 0.111
+      }
+     ],
+     "water": [
+      {
+       "term": "being underwater",
+       "z": 1.98,
+       "cosine": 0.18
+      },
+      {
+       "term": "bubbles underwater",
+       "z": 1.43,
+       "cosine": 0.106
+      },
+      {
+       "term": "an object plunging into water",
+       "z": 0.39,
+       "cosine": 0.031
+      }
+     ],
+     "nature": [
+      {
+       "term": "a bird flapping its wings",
+       "z": 1.32,
+       "cosine": 0.076
+      },
+      {
+       "term": "a small animal running through grass",
+       "z": 0.86,
+       "cosine": 0.048
+      },
+      {
+       "term": "a horse galloping",
+       "z": 0.53,
+       "cosine": 0.003
+      }
+     ],
+     "chimes": [
+      {
+       "term": "a celesta note",
+       "z": 0.23,
+       "cosine": 0.058
+      },
+      {
+       "term": "a sustained glass harp tone",
+       "z": 0.12,
+       "cosine": -0.065
+      },
+      {
+       "term": "a singing bowl",
+       "z": 0.01,
+       "cosine": -0.079
+      }
+     ],
+     "ambience": [
+      {
+       "term": "wind blowing",
+       "z": 0.93,
+       "cosine": 0.022
+      },
+      {
+       "term": "ocean waves",
+       "z": 0.8,
+       "cosine": 0.095
+      },
+      {
+       "term": "an airplane flying overhead",
+       "z": 0.56,
+       "cosine": 0.007
+      }
+     ],
+     "everyday": [
+      {
+       "term": "a heartbeat",
+       "z": 1.33,
+       "cosine": 0.11
+      },
+      {
+       "term": "a helicopter flying overhead",
+       "z": 1.12,
+       "cosine": 0.09
+      },
+      {
+       "term": "a motorcycle revving",
+       "z": 0.99,
+       "cosine": 0.058
+      }
+     ],
+     "music_genre": [
+      {
+       "term": "funk music",
+       "z": 0.89,
+       "cosine": 0.101
+      },
+      {
+       "term": "acoustic guitar music",
+       "z": 0.51,
+       "cosine": 0.073
+      },
+      {
+       "term": "minimal electronic music",
+       "z": 0.39,
+       "cosine": 0.09
+      }
+     ],
+     "music_mood": [
+      {
+       "term": "energetic and driving music",
+       "z": 0.79,
+       "cosine": 0.083
+      },
+      {
+       "term": "playful and quirky music",
+       "z": 0.37,
+       "cosine": 0.076
+      },
+      {
+       "term": "celebratory and joyful music",
+       "z": 0.22,
+       "cosine": 0.016
+      }
+     ],
+     "instruments": [
+      {
+       "term": "a punchy kick drum pattern",
+       "z": 2.21,
+       "cosine": 0.149
+      },
+      {
+       "term": "a deep sub bass",
+       "z": 1.67,
+       "cosine": 0.154
+      },
+      {
+       "term": "a bass guitar",
+       "z": 0.83,
+       "cosine": 0.08
+      }
+     ],
+     "voice": [
+      {
+       "term": "a man speaking",
+       "z": 0.66,
+       "cosine": -0.09
+      },
+      {
+       "term": "a person breathing",
+       "z": 0.6,
+       "cosine": -0.002
+      },
+      {
+       "term": "a man shouting",
+       "z": 0.53,
+       "cosine": -0.106
+      }
+     ],
+     "quality": [
+      {
+       "term": "a punchy sound",
+       "z": 1.7,
+       "cosine": 0.153
+      },
+      {
+       "term": "a boomy sound",
+       "z": 1.39,
+       "cosine": 0.151
+      },
+      {
+       "term": "a dry close sound",
+       "z": 1.12,
+       "cosine": 0.195
+      }
+     ],
+     "production": [
+      {
+       "term": "a low bitrate mp3 with artifacts",
+       "z": 1.49,
+       "cosine": 0.158
+      },
+      {
+       "term": "a high quality studio recording",
+       "z": 1.07,
+       "cosine": 0.235
+      },
+      {
+       "term": "a professionally mixed and mastered music track",
+       "z": 0.92,
+       "cosine": 0.228
+      }
+     ]
+    },
+    "audioset": [
+     {
+      "label": "Sound effect",
+      "p": 0.037
+     }
+    ],
+    "character": [],
+    "summary": "0.47 s busy, 8.5 onsets/s (attack 140 ms, decays in 114 ms). Sounds most like: a fast whoosh (z +4.4), a short swish (z +3.3), a soft air whoosh (z +3.1) [clear reading]. AudioSet tagger unsure (Sound effect 0.04). peak -8.6 dBFS, -21.1 LUFS, brightness 432 Hz, bandwidth 4.1 kHz, mono."
+   },
+   "en_la_mezcla": {
     "path": "demo/plugin/acaros/video.mp4",
     "start": 40.410000000000004,
     "end": 41.160000000000004,
@@ -10225,13 +14420,13 @@
   },
   "timing_s": {
    "decode_s": 0.0,
-   "loudness_s": 0.57,
+   "loudness_s": 0.58,
    "events_s": 0.47,
-   "beats_s": 0.24,
-   "cuts_s": 3.09,
-   "tag_events_s": 11.83,
-   "sections_s": 5.69,
-   "total_s": 21.9
+   "beats_s": 0.32,
+   "cuts_s": 3.11,
+   "tag_events_s": 5.28,
+   "sections_s": 2.67,
+   "total_s": 12.44
   },
   "detail": "normal",
   "summary": "video.mp4: 0:00.00-0:42.01 (42.0 s). Loudness -14.5 LUFS integrated, true peak -4.1 dBTP, LRA 2.5 LU; loudest 0:04.00-0:07.00 (-13.4 LUFS short-term). 4 stop-down(s)/gap(s): 0:04.35 0.3 s drop, 0:09.65 0.3 s drop, 0:11.55 0.3 s drop, 0:18.20 0.3 s drop. No steady beat grid (pulse clarity 0.12 < 0.15). 4 section(s): 0:00.00-0:05.25 funk music, vocal chop, confident and cool; 0:05.25-0:24.05 techno music?, vocal chop, confident and cool | also: drip (AST) | voice: voice-over narration; 0:24.05-0:36.45 tech house music, vocal chop, confident and cool | also: cricket, insect (AST) | voice: voice-over narration; 0:36.45-0:42.01 funk music, vocal chop, confident and cool | voice: voice-over narration. 296 events (7.0/s); 20 tagged (9 ui, 6 voice, 5 note; tags are hints). Strongest accents over a running bed: 0:08.25 +34 dB, 0:18.90 +32 dB, 0:02.49 +31 dB. Sync to 25 cuts: 56% have an onset within 1 frame (chance 45%), 100% within 100 ms, median |offset| 24 ms; 20% land on a strong accent (>= 15 dB over the bed) within 1 frame (chance 8%). Sync to 11 cues: 73% have an onset within 40 ms (chance 53%), 100% within 100 ms, median |offset| 26 ms; 9% land on a strong accent (>= 15 dB over the bed) within 40 ms (chance 10%).",
@@ -11258,7 +15453,7 @@
    ],
    "summary": "video.mp4: real or pro-produced (p_real 0.93, mean of 11 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 11 windows lean synthesized (p_real < 0.5); mean CLAP head score +2.4. No window leans synthesized (lowest p_real 0.88); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
   },
-  "seconds": 10.0,
+  "seconds": 10.1,
   "not_measured": {},
   "summary": "video.mp4 vs 7 reference films (bundled launch films): launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues. Fix first: nearly mono (side -64.5 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion.",
   "text": "earshot critique: video.mp4 (42.0 s) vs 7 reference films (bundled launch films)\nVERDICT: launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues.\nFIX FIRST (most important first):\n  1. [minor] nearly mono (side -64.5 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion\n  2. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-23.1 dB share, refs -16.2 dB .. -4.1 dB)\n  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks\nSCORECARD                                      value   ok range                        ref median  status\n  loudness integrated loudness             -14.5 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok\n  loudness true peak                        -4.1 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok\n  realness realness (p_real)                     0.93   >= 0.77 (realness model)                    ok\n  music    music presence                         89%   >= 62%                                100%  ok\n  sync     onset on visual events +-100ms         88%   >= 45%                                 81%  ok\n  loudness loudness range                      2.5 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok\n  loudness loudest 3 s above integrated        1.1 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok\n  arc      time to first sound                 0.06 s   <= 0.58 s                           0.13 s  ok\n  ending   dead air at the end                 0.02 s   <= 2.15 s                           0.04 s  ok\n  arc      longest silent gap inside           0.02 s   <= 1.91 s                           0.02 s  ok\n  ending   final moment vs integrated          2.7 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok\n  density  onset density                      5.21 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok\n  density  salient hit density                1.60 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok\n  arc      opening level (first 10%)           0.3 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok\n  arc      closing level (last 10%)           -0.2 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok\n  ending   final fade / ring-out length        0.68 s   <= 3.04 s                           0.27 s  ok\n  spectrum sub 20-60 Hz share                -23.1 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -5.5 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -2.3 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -10.6 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -15.3 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -31.3 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -64.5 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      -0.3   +0.9   -1.2   -0.5   -0.4   +0.5   -1.0   -0.8   -0.7   -0.3   -0.5\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         123 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.15   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             1.94 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  14.3 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.60 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            40% (chance 30%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                48% (chance 41%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               28% (chance 29%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1551 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: video.mp4: real or pro-produced (p_real 0.93, mean of 11 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 11 windows lean synthesized (p_real < 0.5); mean CLAP head score +2.4. No window leans synthesized (lowest p_real 0.88); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
