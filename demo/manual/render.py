@@ -571,6 +571,8 @@ def main():
     if "--solo-voz" in sys.argv:  # solo la voz + efectos + música y los tiempos (para los videos del plugin o Remotion)
         if not fake:
             run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-c:a", "aac", "-b:a", "160k", "-ar", SR, folder / "voz.m4a"])
+            # la voz sola (sin música ni efectos): para rehacer el sonido sin volver a gastar ElevenLabs (15/12)
+            run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-c:a", "aac", "-b:a", "160k", "-ar", SR, folder / "voz_sola.m4a"])
         log(f"Voz lista: {folder / 'voz.m4a'} ({total:.2f} s)")
         return
     video = work / "video_sin_audio.mp4"
