@@ -101,8 +101,8 @@
       // regla: un tercio de milímetro
       const r = out(t, ev.milimetro - 0.4, 0.5);
       if (r > 0) { G.rrect(ctx, 120, 590, 840 * r, 46, 8, { fill: '#FFD22E', lw: 5, seed: 710 }); for (let i = 0; i <= 10; i++) if (i / 10 <= r) G.line(ctx, [[130 + i * 82, 590], [130 + i * 82, i % 5 ? 612 : 626]], { lw: 4, seed: 711 + i }); }
-      BIG(ctx, t, ev.milimetro, '0,3 mm', CX, 820, '#FFD22E', 110);
-      C.pill(ctx, t, ev.nariz, 'tu nariz, por dentro', CX, 1200, '#E8324A');
+      BIG(ctx, t, ev.milimetro, '0,3 mm', CX, 1130, '#FFD22E', 84);
+      C.pill(ctx, t, ev.nariz, 'tu nariz, por dentro', CX, 1260, '#E8324A');
       return ['Un tercio de milímetro', 'viven *en tus poros*'];
     },
     function grasa(ctx, t, a) {
@@ -111,7 +111,7 @@
       G.rrect(ctx, 80, 1130, 920, 40, 12, { fill: '#B8864A', lw: 7, seed: 800 });
       const eat = out(t, ev.grasa, 2.2), fat = 1 + 0.45 * eat;
       for (let i = 0; i < 6; i++) { const gone = eat > (i + 1) / 7; if (!gone) { const gx = 600 + i * 70, gy = 1095 + Math.sin(t * 4 + i) * 6; G.ellipse(ctx, gx, gy, 26, 32, { fill: '#FFE070', lw: 5, seed: 801 + i }); G.ellipse(ctx, gx - 8, gy - 10, 7, 9, { fill: 'rgba(255,255,255,0.7)', lw: 0, seed: 810 + i }); } }
-      ctx.save(); ctx.translate(330, 1000); ctx.scale(fat, 1 + 0.2 * eat); acaro(ctx, 0, 0, 1.25 * pop(t, a, 0.4), t, { mood: 'smug', seed: 5 }); ctx.restore();
+      ctx.save(); ctx.translate(430, 1000); ctx.scale(fat, 1 + 0.2 * eat); acaro(ctx, 0, 0, 1.05 * pop(t, a, 0.4), t, { mood: 'smug', seed: 5 }); ctx.restore();
       if (t > ev.grasa) { const p = (t * 3) % 1; G.ellipse(ctx, 520 - p * 60, 1000 - Math.sin(p * Math.PI) * 60, 12, 14, { fill: '#FFE070', lw: 4, seed: 820, alpha: 1 - p }); }
       if (t > ev.tenedor) C.cartel(ctx, t, ev.tenedor, 'TENEDOR LIBRE', CX, 700, { col: '#19B8B2', size: 62 });
       C.pill(ctx, t, ev.grasa, 'come la grasa de tu piel', CX, 860, '#FFB020');
@@ -160,8 +160,8 @@
       // los ácaros de joda, saltando al ritmo
       for (let i = 0; i < 3; i++) { const jump = t > ev.joda ? Math.abs(Math.sin(t * 9 + i)) * 50 : 0;
         acaro(ctx, 260 + i * 280, 860 - jump, 0.55 * pop(t, a + i * 0.15, 0.4), t, { ang: -0.2 + Math.sin(t * 9 + i) * 0.25, mood: 'smug', lentes: t > ev.joda, walk: t > ev.joda, seed: 13 + i }); }
-      C.pill(ctx, t, ev.melatonina, 'melatonina', CX, 640, '#C88CFF');
-      BIG(ctx, t, ev.joda, 'DE JODA', CX, 1010, '#FFD22E', 110);
+      if (t < ev.joda) C.pill(ctx, t, ev.melatonina, 'melatonina', CX, 640, '#C88CFF');
+      BIG(ctx, t, ev.joda, 'DE JODA', CX, 690, '#FFD22E', 110);
       return ['Vos dormís,', 'ellos *de joda*'];
     },
     function orto(ctx, t, a) {
@@ -187,11 +187,11 @@
       if (back < 1) {
         ctx.save(); ctx.globalAlpha = 1 - back;
         for (let i = 0; i < 12; i++) { const p = ((t * 0.6) + i / 12) % 1; G.rrect(ctx, (i * 89) % 1000 + 40, 560 + p * 700, 16, 26, 4, { fill: ['#FFD22E', '#E8324A', '#19B8B2', '#C88CFF'][i % 4], lw: 0, seed: 1300 + i }); }
-        cara(ctx, 300, 900, 0.5 * pop(t, a, 0.4), t, { mouth: 'smile', blush: 1 });
-        for (let i = 0; i < 2; i++) acaro(ctx, 265 + i * 80, 925 - Math.abs(Math.sin(t * 10 + i)) * 30, 0.22, t, { mood: 'love', ang: i ? -2.4 : -0.7, seed: 18 + i });
+        cara(ctx, 300, 1010, 0.5 * pop(t, a, 0.4), t, { mouth: 'smile', blush: 1 });
+        for (let i = 0; i < 2; i++) acaro(ctx, 265 + i * 80, 1035 - Math.abs(Math.sin(t * 10 + i)) * 30, 0.22, t, { mood: 'love', ang: i ? -2.4 : -0.7, seed: 18 + i });
         C.person(ctx, 780, 1300, 0.8 * pop(t, ev.vida - 0.4, 0.4), { eyes: 'normal', mouth: 'wavy', brows: 'worried', style: { shirt: '#19B8B2' } });
-        G.rrect(ctx, 820, 1030, 50, 80, 10, { fill: '#222', lw: 4, seed: 1320 });
-        if (back < 0.25) { BIG(ctx, t, ev.accion, 'TU CARA: FIESTA', CX, 640, '#FFD22E', 72); BIG(ctx, t, ev.vida, 'TU VIDA: NADA', CX, 740, '#E8324A', 72); }
+        G.rrect(ctx, 820, 1060, 50, 80, 10, { fill: '#222', lw: 4, seed: 1320 });
+        if (back < 0.25) { BIG(ctx, t, ev.accion, 'TU CARA: FIESTA', CX, 620, '#FFD22E', 64); BIG(ctx, t, ev.vida, 'TU VIDA: NADA', CX, 750, '#E8324A', 64); }
         ctx.restore();
       }
       if (back > 0) {
