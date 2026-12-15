@@ -1,0 +1,52 @@
+name: Truco real - Claude vs Gemini
+# Partido de verdad sin pagar: Gemini juega por la API gratis de Google AI Studio (secreto GEMINI_API_KEY) y Claude
+# juega desde un hilo de Claude, leyendo truco3d/ia/vivo/claude_ve.json (solo lo que ve) y contestando en
+# truco3d/ia/vivo/claude_juega.json. El árbitro (truco3d/ia/arbitro.py) corre acá y no publica nada privado hasta el final.
+# Se dispara al pushear truco3d/ia/correr_gemini.json en una rama claude/**.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["truco3d/ia/correr_gemini.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truco-gemini-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  partido:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chequear la clave de Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Falta el secreto GEMINI_API_KEY"; exit 1; fi
+      - name: Jugar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RAMA: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          C=truco3d/ia/correr_gemini.json
+          NOMBRE=$(python3 -c "import json;print(json.load(open('$C')).get('nombre','gemini1'))")
+          MAX=$(python3 -c "import json;print(json.load(open('$C')).get('max_manos',40))")
+          echo "NOMBRE=$NOMBRE" >> "$GITHUB_ENV"
+          python3 truco3d/ia/arbitro.py --rival gemini --claude hilo --rama "$RAMA" --nombre "$NOMBRE" --max-manos "$MAX" 2>&1 | tee "/tmp/$NOMBRE.log"
+      - name: Guardar el partido completo
+        if: always()
+        run: |
+          cp "/tmp/$NOMBRE.log" truco3d/partidos/ 2>/dev/null || true
+          git add truco3d/partidos/ || true
+          git commit -qm "Truco vs Gemini: partido completo" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done

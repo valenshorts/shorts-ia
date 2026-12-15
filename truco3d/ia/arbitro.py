@@ -8,7 +8,7 @@ y lo que piensa. El árbitro valida, aplica reglas y anota. Todo queda en partid
 Uso:  python3 truco3d/ia/arbitro.py [--a 15] [--semilla N] [--nombre real1] [--max-manos 40]
 Env:  ANTHROPIC_API_KEY, OPENAI_API_KEY, (opcional) CLAUDE_MODEL, OPENAI_MODEL
 """
-import argparse, json, os, random, sys, time
+import argparse, json, os, random, subprocess, sys, time, urllib.request, urllib.error
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -18,6 +18,7 @@ from partido import rank, nombre, envido, num  # mismas reglas que el resto del 
 J = ("claude", "gpt")
 OTRO = {"claude": "gpt", "gpt": "claude"}
 NOMBRE = {"claude": "Claude", "gpt": "ChatGPT"}
+PRIVADO = False          # partido con Claude jugando desde un hilo: nada privado del rival en los logs hasta el final
 PALOS, NUMS = "oceb", [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 TRUCOS = ["TRUCO", "RETRUCO", "VALE CUATRO"]
 
@@ -61,6 +62,9 @@ class Jugador:
     def __init__(self, quien, a):
         self.quien = quien
         self.sistema = REGLAS.format(a=a, yo=NOMBRE[quien], rival=NOMBRE[OTRO[quien]], personaje=PERSONAJE[quien])
+        manual = AQUI / "estrategia.md"
+        if manual.exists():
+            self.sistema += "\n\nMANUAL DE TRUCO (leelo: es lo que sabe un buen jugador):\n" + manual.read_text(encoding="utf-8")
         self.uso = {"llamadas": 0, "entrada": 0, "salida": 0}
 
     def decidir(self, situacion, legales):
@@ -134,6 +138,101 @@ class ChatGPT(Jugador):
             self.uso["entrada"] += r.usage.prompt_tokens
             self.uso["salida"] += r.usage.completion_tokens
         return r.choices[0].message.content
+
+
+class Gemini(Jugador):
+    """Gemini por la API de Google AI Studio (capa gratis: sin tarjeta). Elige el mejor modelo 'flash' disponible."""
+    PREFERIDOS = ["gemini-3.5-flash", "gemini-3-flash", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"]
+    URL = "https://generativelanguage.googleapis.com/v1beta"
+
+    def __init__(self, a):
+        super().__init__("gpt", a)
+        self.clave = os.environ["GEMINI_API_KEY"].strip()
+        self.modelo = os.environ.get("GEMINI_MODEL") or self._elegir()
+
+    def _get(self, path):
+        req = urllib.request.Request(f"{self.URL}/{path}", headers={"x-goog-api-key": self.clave})
+        return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+    def _elegir(self):
+        try:
+            hay = {m["name"].split("/")[-1] for m in self._get("models?pageSize=200").get("models", [])
+                   if "generateContent" in m.get("supportedGenerationMethods", [])}
+            for p in self.PREFERIDOS:
+                if p in hay:
+                    return p
+            flash = sorted(m for m in hay if "flash" in m and "lite" not in m and "image" not in m and "tts" not in m)
+            if flash:
+                return flash[-1]
+        except Exception as e:
+            print("no pude listar modelos de Gemini:", e)
+        return "gemini-2.5-flash"
+
+    def _llamar(self, texto):
+        cuerpo = {"systemInstruction": {"parts": [{"text": self.sistema}]},
+                  "contents": [{"role": "user", "parts": [{"text": texto}]}],
+                  "generationConfig": {"responseMimeType": "application/json"}}
+        for intento in range(8):
+            req = urllib.request.Request(f"{self.URL}/models/{self.modelo}:generateContent", data=json.dumps(cuerpo).encode(),
+                                         headers={"x-goog-api-key": self.clave, "Content-Type": "application/json"})
+            try:
+                r = json.loads(urllib.request.urlopen(req, timeout=120).read())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 500, 503):          # capa gratis: hay límite por minuto, se espera y se reintenta
+                    time.sleep(min(90, 10 * (intento + 1)))
+                    continue
+                raise
+        else:
+            raise RuntimeError("Gemini no respondió (límite de la capa gratis)")
+        self.uso["llamadas"] += 1
+        u = r.get("usageMetadata", {})
+        self.uso["entrada"] += u.get("promptTokenCount", 0)
+        self.uso["salida"] += u.get("candidatesTokenCount", 0)
+        time.sleep(float(os.environ.get("GEMINI_PAUSA", "4")))   # no pasarse del límite por minuto
+        return "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+
+
+class ClaudeHilo(Jugador):
+    """Claude juega desde un hilo de Claude (sin API): el árbitro deja lo que Claude VE en truco3d/ia/vivo/claude_ve.json
+    (sus cartas, la mesa, el marcador, lo dicho y las jugadas legales; nunca las cartas del rival) y espera la jugada en
+    truco3d/ia/vivo/claude_juega.json (mismo número de turno), en la misma rama."""
+
+    def __init__(self, a, rama):
+        super().__init__("claude", a)
+        self.modelo = "claude (hilo)"
+        self.rama, self.turno = rama, 0
+        self.dir = AQUI / "vivo"
+        self.dir.mkdir(exist_ok=True)
+
+    def _git(self, *a, check=True):
+        return subprocess.run(["git", *a], check=check, capture_output=True, text=True)
+
+    def _llamar(self, texto):
+        self.turno += 1
+        ve = {"turno": self.turno, "situacion": texto, "responder_en": "truco3d/ia/vivo/claude_juega.json",
+              "formato": {"turno": self.turno, "jugada": "<copiada exacta de la lista>", "frase": "...", "pensamiento": "..."}}
+        (self.dir / "claude_ve.json").write_text(json.dumps(ve, ensure_ascii=False, indent=1), encoding="utf-8")
+        self._git("add", str(self.dir / "claude_ve.json"))
+        self._git("commit", "-qm", f"Truco vs Gemini: turno {self.turno} de Claude")
+        for _ in range(5):
+            self._git("pull", "-q", "--rebase", "--autostash", "origin", self.rama, check=False)
+            if self._git("push", "-q", "origin", f"HEAD:{self.rama}", check=False).returncode == 0:
+                break
+            time.sleep(5)
+        limite = time.time() + float(os.environ.get("ESPERA_CLAUDE", "1800"))
+        while time.time() < limite:
+            time.sleep(8)
+            self._git("pull", "-q", "--rebase", "--autostash", "origin", self.rama, check=False)
+            f = self.dir / "claude_juega.json"
+            if f.exists():
+                try:
+                    d = json.loads(f.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if d.get("turno") == self.turno:
+                    return json.dumps(d, ensure_ascii=False)
+        raise RuntimeError(f"Claude no jugó el turno {self.turno} a tiempo")
 
 
 # ============================================================================ una mano
@@ -247,7 +346,10 @@ class Mano:
 
     def preguntar(self, q, aviso, legales):
         d = self.jug[q].decidir(self.situacion(q, aviso), legales)
-        print(f"  {NOMBRE[q]:8s} → {d['jugada']:22s} «{d['frase']}»  ({d['pensamiento']})", flush=True)
+        if PRIVADO:
+            print(f"  {NOMBRE[q]:8s} → {d['jugada']:22s} «{d['frase']}»", flush=True)
+        else:
+            print(f"  {NOMBRE[q]:8s} → {d['jugada']:22s} «{d['frase']}»  ({d['pensamiento']})", flush=True)
         return d
 
     # ---------------------------------------------------------------- envido
@@ -422,7 +524,7 @@ def texto(m):
         elif t == "tirar": L.append(f"  {q} tira el {e['nombre']}.{dice}{piensa}")
         elif t == "baza": L.append(f"    → baza {e['n']}: {'parda' if e['gana'] == 'parda' else NOMBRE[e['gana']]}")
         elif t == "mazo": L.append(f"  {q}: me voy al mazo.{dice}{piensa}")
-        elif t == "puntos": L.append(f"  +{e['suma']} {q} ({e['por']}) → Claude {e['marcador']['claude']} · ChatGPT {e['marcador']['gpt']}")
+        elif t == "puntos": L.append(f"  +{e['suma']} {q} ({e['por']}) → Claude {e['marcador']['claude']} · {NOMBRE['gpt']} {e['marcador']['gpt']}")
     return "\n".join(L)
 
 
@@ -432,11 +534,22 @@ def main():
     ap.add_argument("--semilla", type=int)
     ap.add_argument("--nombre", default="real1")
     ap.add_argument("--max-manos", type=int, default=40)
+    ap.add_argument("--rival", default="chatgpt", choices=("chatgpt", "gemini"))
+    ap.add_argument("--claude", default="api", choices=("api", "hilo"))
+    ap.add_argument("--rama", default="")
     x = ap.parse_args()
     semilla = x.semilla if x.semilla is not None else random.SystemRandom().randrange(10 ** 9)
     rng = random.Random(semilla)
-    jug = {"claude": Claude(x.a), "gpt": ChatGPT(x.a)}
-    print(f"Claude = {jug['claude'].modelo} · ChatGPT = {jug['gpt'].modelo} · semilla {semilla}", flush=True)
+    global PRIVADO
+    if x.rival == "gemini":
+        NOMBRE["gpt"] = "Gemini"
+        PERSONAJE["gpt"] = "Tu estilo: canchero, rápido, un poco sobrador. Mentís cuando te conviene, no siempre."
+    if x.claude == "hilo":
+        PRIVADO = True
+    cl = ClaudeHilo(x.a, x.rama) if x.claude == "hilo" else Claude(x.a)
+    jug = {"claude": cl, "gpt": Gemini(x.a) if x.rival == "gemini" else ChatGPT(x.a)}
+    print(f"Claude = {jug['claude'].modelo} · {NOMBRE['gpt']} = {jug['gpt'].modelo}"
+          + ("" if PRIVADO else f" · semilla {semilla}"), flush=True)
     puntos = {"claude": 0, "gpt": 0}
     mano = rng.choice(J)
     manos, historial = [], []
@@ -449,16 +562,19 @@ def main():
         m.anotar()
         r = m.resumen()
         manos.append(r)
-        print(texto(r), flush=True)
-        historial.append(f"mano {m.n}: {m.truco_ganado['motivo']}, quedó Claude {puntos['claude']} - ChatGPT {puntos['gpt']}")
+        if not PRIVADO:
+            print(texto(r), flush=True)
+        else:
+            print(f"  fin de la mano {m.n}: Claude {puntos['claude']} · {NOMBRE['gpt']} {puntos['gpt']}", flush=True)
+        historial.append(f"mano {m.n}: {m.truco_ganado['motivo']}, quedó Claude {puntos['claude']} - {NOMBRE['gpt']} {puntos['gpt']}")
         P = dict(real=True, a=x.a, semilla=semilla, modelos={q: jug[q].modelo for q in J},
                  uso={q: jug[q].uso for q in J}, final=dict(puntos), manos=manos,
                  ganador=max(J, key=lambda q: puntos[q]) if max(puntos.values()) >= x.a else None)
         salida.write_text(json.dumps(P, ensure_ascii=False, indent=1), encoding="utf-8")
         mano = OTRO[mano]
-    txt = [f"PARTIDO REAL entre IAs (nadie guionó nada) — Claude ({jug['claude'].modelo}) vs ChatGPT ({jug['gpt'].modelo})",
+    txt = [f"PARTIDO REAL entre IAs (nadie guionó nada) — Claude ({jug['claude'].modelo}) vs {NOMBRE['gpt']} ({jug['gpt'].modelo})",
            f"a {x.a}, semilla {semilla}"] + [texto(m) for m in manos]
-    txt.append(f"\nFINAL: Claude {puntos['claude']} · ChatGPT {puntos['gpt']}")
+    txt.append(f"\nFINAL: Claude {puntos['claude']} · {NOMBRE['gpt']} {puntos['gpt']}")
     salida.with_suffix(".txt").write_text("\n".join(txt), encoding="utf-8")
     print(txt[-1])
 
