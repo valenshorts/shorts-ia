@@ -12,7 +12,6 @@
     gusanos: cue(5, 'gusanos'), piojos: cue(5, 'piojos'), mosquea: cue(5, 'mosquea'),
     candiru: cue(6, 'candirú'), agallas: cue(6, 'agallas'), sangre: cue(6, 'sangre'), vampiro: cue(6, 'vampiro'),
     pito: cue(7, 'pito'), rio: cue(7, 'río'), verso: cue(7, 'verso'), mees: cue(7, 'mees'),
-    tinchoo: cue(8, 'tinchoo'), sabe: cue(8, 'sabe'),
   };
   const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => { if (t > t0) C.text(ctx, s, x, y, { size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }); };
   const shake = (t, t0, amp = 22, d = 0.45) => { const k = clamp(1 - (t - t0) / d); return t >= t0 && k > 0 ? [Math.sin(t * 70) * amp * k, Math.cos(t * 61) * amp * k] : [0, 0]; };
@@ -211,13 +210,8 @@
       BIG(ctx, t, ev.verso, 'VERSO', 680, 700, '#E8324A', 130);
       if (t > ev.verso) C.pill(ctx, t, ev.verso + 0.3, 'casi seguro', 680, 820, '#FFD22E');
       C.pill(ctx, t, ev.mees, 'igual no mees en el río', 640, 1000, '#19B8B2');
+      C.pill(ctx, t, a + 0.3, 'pedido de tinchoo', 760, 1180, '#FFD22E');
       return ['¿Se te mete por el pito?', '*casi seguro verso*'];
-    },
-    function cierre(ctx, t, a) {
-      rio(ctx, t);
-      bagre(ctx, CX - 60 + Math.sin(t * 1.3) * 20, 1010, 1.05 * pop(t, a - 0.05, 0.4), t, { mood: 'smug' });
-      C.pill(ctx, t, ev.tinchoo, 'pedido de tinchoo', CX, 680, '#FFD22E');
-      return ['Pedido de tinchoo', 'porque el bagre es *un hdp*'];
     },
   ]);
 })();

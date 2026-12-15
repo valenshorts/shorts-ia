@@ -1,9 +1,9 @@
 {
   "id": "198",
-  "title": "El bagre: bigote que es una lengua, saborea con el orto y es un hotel de parásitos (loop)",
+  "title": "El bagre: bigote que es una lengua, saborea con el orto y es un hotel de parásitos",
   "nota": "Creado con canal.py nuevo el 15/12.",
   "pause": 0.12,
-  "tail": 0.0,
+  "tail": 0.3,
   "scenes": [
     {
       "key": "hook",
@@ -36,10 +36,6 @@
     {
       "key": "pito",
       "text": "Dicen que se te mete por el pito si meás en el río. Es casi seguro verso, pero no mees, pelandrún."
-    },
-    {
-      "key": "cierre",
-      "text": "Este video lo pidió tinchoo, porque sabe que"
     }
   ],
   "keywords": [
@@ -62,8 +58,7 @@
     "candirú",
     "sangre",
     "vampiro",
-    "río",
-    "tinchoo"
+    "río"
   ],
   "caption_replace": [
     [
@@ -301,16 +296,10 @@
       "escena": 7,
       "gain": 0.5,
       "palabra": "verso"
-    },
-    {
-      "tipo": "subida",
-      "escena": 8,
-      "gain": 0.5,
-      "palabra": "tinchoo"
     }
   ],
   "idea": {
-    "title": "El bagre: bigote que es una lengua, saborea con el orto y es un hotel de parásitos (loop)",
+    "title": "El bagre: bigote que es una lengua, saborea con el orto y es un hotel de parásitos",
     "yt_title": "Este pez saborea con el orto 🐟",
     "narration": "Y ese bigote de mierda no es facha, boludo: es una lengua para saborear el barro. Tiene más de cien mil papilas gustativas en el cuerpo, el sorete. Vos tenés diez mil. Las tiene hasta en la cola: si se sienta en una pizza, la saborea con el orto. Y es un hotel de parásitos, la concha de la lora: en bagres del Paraná encontraron casi cincuenta tipos. Gusanos en la panza, piojos en las agallas, y el papafrita ni se mosquea. Su primo, el candirú, se mete en las agallas de otros peces y les chupa la sangre, el vampiro de cuarta. Dicen que se te mete por el pito si meás en el río. Es casi seguro verso, pero no mees, pelandrún. Este video lo pidió tinchoo, porque sabe que",
     "scenes": [
@@ -339,5 +328,5 @@
   "pedido": "tinchoo",
   "serie": 4,
   "estrella": true,
-  "loop": true
+  "loop": false
 }
