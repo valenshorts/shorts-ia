@@ -129,7 +129,7 @@ const Truco = (() => {
       if (tipo === 'mazo') {
         this.anotar(`${N} se fue al mazo.`); this.emitir({ tipo: 'canto', j, txt: 'ME VOY AL MAZO' });
         let p = VALOR_TRUCO[this.truco.nivel];
-        if (!this.env.hecho && this.bazaActual() === 0 && j === this.manoDe && this.mesa[j].length === 0) p += 1; // mano que se va sin jugar: +1 por el envido
+        if (!this.env.hecho && this.bazaActual() === 0 && this.mesa[j].length === 0) p += 1; // se va sin tirar y sin envido: +1 por el envido
         return this.cerrarMano(1 - j, p, `${N} se fue al mazo`);
       }
       if (['envido', 'real', 'falta'].includes(tipo)) {
@@ -177,7 +177,7 @@ const Truco = (() => {
 
     resolverEnvido(j, si) {
       const { cadena, por } = this.env.pend;
-      const { q, nq } = this.puntosEnvido(cadena);
+      let { q, nq } = this.puntosEnvido(cadena);
       this.env.pend = null; this.env.hecho = true;
       if (!si) {
         this.anotar(`${this.nombres[j]}: no quiero (${nq} para ${this.nombres[por]}).`);
@@ -185,6 +185,8 @@ const Truco = (() => {
       } else {
         const [a, b] = this.envidoTengo;
         const gana = a > b ? 0 : b > a ? 1 : this.manoDe;
+        // falta envido a 30 con el que va ganando en las malas: se lleva el partido
+        if (cadena.includes('falta') && this.meta === 30 && Math.max(...this.pts) < 15) q = this.meta - this.pts[gana];
         this.anotar(`Envido: ${this.nombres[0]} ${a}, ${this.nombres[1]} ${b}. Gana ${this.nombres[gana]} (+${q}).`);
         this.emitir({ tipo: 'envido', tantos: [a, b], gana, q });
         this.sumar(gana, q);
@@ -215,6 +217,7 @@ const Truco = (() => {
         const a = jerarquia(this.mesa[0][k]), b = jerarquia(this.mesa[1][k]);
         const r = a > b ? 0 : b > a ? 1 : 'p';
         this.bazas.push(r);
+        this.emitir({ tipo: 'baza', gana: r });
         const g = this.ganadorMano();
         if (g !== null) return this.cerrarMano(g, VALOR_TRUCO[this.truco.nivel], 'ganó las bazas');
         this.turno = r === 'p' ? this.manoDe : r;
@@ -251,14 +254,15 @@ const Truco = (() => {
   }
 
   // ===== Bot =====
-  function bot(P, j, nivel = 1) {
+  function bot(P, j, nivel = 1, pers = {}) {
     const op = P.opciones(j);
     if (!op.length) return null;
     const mia = P.cartas[j];
     const fuerzas = mia.map(jerarquia).sort((a, b) => b - a);
-    const env = P.envidoTengo[j];
+    const env = P.envidoTengo[j] + 0;
     const azar = Math.random();
-    const bluff = 0.07 + 0.05 * nivel;
+    const bluff = (0.07 + 0.05 * nivel) * (pers.bluff ?? 1);
+    const ganas = pers.envido ?? 0; // suma o resta puntos de tanto para animarse
     const ganadas = P.bazas.filter(x => x === j).length;
     const perdidas = P.bazas.filter(x => x === 1 - j).length;
     // potencia de la mano para el truco (0..1)
@@ -291,6 +295,7 @@ const Truco = (() => {
     }
     // Me toca jugar
     if (op.includes('envido')) {
+      const env = P.envidoTengo[j] + ganas;
       if (env >= 31 && azar < .25 && P.pts[1 - j] > P.meta - 6) return { tipo: 'falta' };
       if (env >= 29 && azar < .45) return { tipo: 'real' };
       if (env >= 26 && azar < .75) return { tipo: 'envido' };

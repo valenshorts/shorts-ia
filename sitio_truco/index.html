@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Proyecto Truco · Torneos de truco online</title>
-<meta name="claude:search" content="Prototipo de un sitio para jugar truco argentino online contra bots y anotarse en torneos: un mundial con fase de grupos y llaves con tercer puesto, copas chicas y torneos privados con código. Tiene mesa de juego con cartas españolas sobre paño verde, tienda de monedas simulada y perfil. Estilo oscuro con amarillo, parecido a un lobby de juegos de cartas online.">
+<meta name="claude:search" content="Prototipo de un sitio para jugar truco argentino online contra rivales con voz propia y anotarse en copas de 8, 16 y 32 con fase de grupos, un mundial de 64 con tercer puesto y torneos privados con código. Tiene mesa con cartas españolas sobre paño verde, música de milonga, voces que cantan truco y envido, bono diario, ranking y tienda de monedas simulada. Estilo oscuro con amarillo, parecido a un lobby de juegos de cartas online.">
 <meta name="theme-color" content="#0b0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,21 +15,25 @@
   <a href="#/"><img class="logo" src="img/logo.webp" alt="Proyecto Truco"></a>
   <nav>
     <a href="#/" data-r="">Inicio</a>
-    <a href="#/torneos" data-r="torneos">Torneos</a>
-    <a href="#/mesa/rapida" data-r="mesa">Jugar</a>
+    <a href="#/jugar" data-r="jugar">Jugar</a>
+    <a href="#/copas" data-r="copas">Copas</a>
+    <a href="#/ranking" data-r="ranking">Ranking</a>
     <a href="#/tienda" data-r="tienda">Tienda</a>
     <a href="#/perfil" data-r="perfil">Perfil</a>
   </nav>
-  <div class="monedas"><span id="monedas"></span><a class="mas" href="#/tienda" style="display:grid;place-items:center">+</a></div>
+  <button class="sonido" id="sonido" aria-label="Sonido">🔊</button>
+  <div class="monedas"><span id="monedas"></span><a class="mas" href="#/tienda" aria-label="Comprar monedas">+</a></div>
 </header>
 <main id="app"></main>
 <nav class="pestañas">
   <a href="#/" data-r=""><span>🏠</span>Inicio</a>
-  <a href="#/torneos" data-r="torneos"><span>🏆</span>Torneos</a>
-  <a href="#/mesa/rapida" data-r="mesa"><span>🃏</span>Jugar</a>
+  <a href="#/jugar" data-r="jugar"><span>🃏</span>Jugar</a>
+  <a href="#/copas" data-r="copas"><span>🏆</span>Copas</a>
+  <a href="#/ranking" data-r="ranking"><span>🏅</span>Ranking</a>
   <a href="#/tienda" data-r="tienda"><span>🪙</span>Tienda</a>
   <a href="#/perfil" data-r="perfil"><span>👤</span>Perfil</a>
 </nav>
+<script src="audio.js"></script>
 <script src="motor.js"></script>
 <script src="torneos.js"></script>
 <script src="app.js"></script>

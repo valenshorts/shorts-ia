@@ -194,3 +194,74 @@ tr.yo td{color:var(--amarillo);font-weight:800}
 .ronda{max-width:210px}
 .globo.abajo{bottom:200px}
 @media (max-width:720px){.globo.abajo{bottom:190px}.ronda{min-width:170px}}
+
+/* ===== v2: sonido, rivales, bono, ranking, perfil ===== */
+.sonido{background:var(--panel2);border:1px solid var(--borde);color:var(--texto);width:38px;height:38px;border-radius:50%;font-size:17px;margin-left:auto}
+.sonido+.monedas{margin-left:8px}
+.monedas .mas{display:grid;place-items:center}
+.monedas.brilla{animation:brilla .9s ease-out}
+@keyframes brilla{0%{box-shadow:0 0 0 0 rgba(255,210,30,.9)}100%{box-shadow:0 0 0 14px rgba(255,210,30,0)}}
+.sinfondo{background:none;color:var(--gris);font-weight:700;font-size:13px;padding:6px 8px;border-radius:8px}
+.sinfondo:hover{background:var(--panel2);color:var(--texto)}
+.etiqueta.gratis{background:#13402a;color:#8ff0b8}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.mini{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:12px;color:var(--texto);text-align:left;font:inherit}
+.mini .ico{font-size:24px}
+.mini.brillo{border-color:var(--amarillo);background:linear-gradient(120deg,#2a2406,var(--panel));cursor:pointer;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 18px rgba(255,210,30,.35)}}
+.rivales{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.rivalcard{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--c) 50%,var(--borde));border-radius:16px;padding:16px;color:var(--texto);font:inherit;transition:transform .15s}
+.rivalcard:hover{transform:translateY(-3px)}
+.rivalcard .cara{font-size:38px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 30%,transparent);border:2px solid var(--c)}
+.rivalcard b{font-size:17px}
+.calendario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendario div{background:var(--panel2);border:1px solid var(--borde);border-radius:9px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.calendario small{font-size:9px;color:var(--gris)}
+.calendario b{font-size:15px}
+.calendario .hecho{opacity:.45}
+.calendario .hoy{border-color:var(--amarillo);background:#2a2406;color:var(--amarillo)}
+.aviso.rojo{border-left-color:var(--rojo)}
+.tabs a{color:var(--gris);padding:9px 14px;border-radius:10px;font-weight:700}
+.tabs a.activo{background:var(--panel2);color:var(--texto)}
+.perfil-cab{display:flex;gap:16px;align-items:center}
+.grande-av{width:76px;height:76px;font-size:40px}
+.avatar{font-size:18px}
+.grilla.cuatro{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.ajustes{display:flex;flex-direction:column;gap:12px;max-width:460px;text-align:left}
+.ajustes label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:14px}
+.ajustes input[type=range]{width:55%;accent-color:var(--amarillo)}
+.ajustes select{background:var(--panel);border:1px solid var(--borde);color:var(--texto);padding:9px;border-radius:9px;font:inherit;font-size:14px}
+.avatares{display:flex;flex-wrap:wrap;gap:8px}
+.avatares button{position:relative;width:54px;height:54px;font-size:26px;border-radius:12px;background:var(--panel);border:1px solid var(--borde)}
+.avatares button.activo{border-color:var(--amarillo);background:#2a2406}
+.avatares small{position:absolute;bottom:-6px;right:-6px;font-size:10px;font-weight:900;background:var(--amarillo);color:#111;border-radius:999px;padding:1px 5px}
+.pack .cant small{font-size:15px;color:#8ff0b8}
+.btn.sinborde{background:none;border-color:transparent;color:var(--gris);padding:6px}
+.registro summary{cursor:pointer;font-weight:700;color:var(--gris)}
+.registro #log{margin-top:8px}
+.carta.tirada{animation:cae .22s ease-out}
+@keyframes cae{from{transform:translateY(-14px) scale(1.12) rotate(-4deg);opacity:.2}to{transform:none;opacity:1}}
+.modal>div{max-height:90vh;overflow:auto}
+@media (max-width:720px){
+  .tira{grid-template-columns:1fr}
+  .sonido{width:34px;height:34px;font-size:15px}
+  .rivales{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rivalcard{padding:12px}.rivalcard .cara{width:46px;height:46px;font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* revisión externa */
+.link-rojo{background:none;color:#ff8a8d;font-size:13px;font-weight:700;margin-top:12px;padding:4px 0;text-decoration:underline}
+.partido.hecha{opacity:.55}
+.partido .res+.res{margin-left:10px}
+h2 .cuenta{font-size:12px;font-weight:700;color:var(--amarillo);background:#2a2406;border:1px solid #6b5514;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+body.en-mesa .pestañas{display:none}
+body.en-mesa main{padding-bottom:30px}
+.globo{opacity:1}
+@media (max-width:720px){
+  .hero{padding:22px 18px 104px}.hero .cartas-hero img{width:70px}.hero p{font-size:15px;margin:10px 0 16px}
+  body.en-mesa .acciones{position:sticky;bottom:0;z-index:10;background:linear-gradient(transparent,var(--fondo) 30%);padding:14px 0 calc(8px + env(safe-area-inset-bottom));margin-top:0}
+  body.en-mesa .paño{min-height:440px}
+}
+.marcador .lado{min-width:0}
+.marcador .nombre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:720px){.marcador .nombre{font-size:13px}.marcador .pts{font-size:22px}.marcador .lado{padding:8px;gap:7px}}
