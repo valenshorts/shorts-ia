@@ -275,7 +275,11 @@ def canto(lz, s, t):
         return
     sc = 0.6 + 0.4 * salir(rel / 0.22)
     txt = f"¡{s['canto']}!"
-    f = fuente(124 if len(txt) < 10 else 100 if len(txt) < 15 else 84, 900)
+    fs = 124
+    d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    while d.textlength(txt, font=fuente(fs, 900)) > 600 and fs > 60:     # que no llegue a la cara del que canta
+        fs -= 4
+    f = fuente(fs, 900)
     capa = Image.new("RGBA", (1000, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(capa)
     tw = d.textlength(txt, font=f)
@@ -284,8 +288,8 @@ def canto(lz, s, t):
            stroke_fill=tuple(int(c * 0.25) for c in col))
     d.rounded_rectangle((500 - tw / 2, 205, 500 - tw / 2 + tw * min(1, rel / 0.3), 216), radius=6, fill=col)
     capa = capa.resize((int(1000 * sc), int(300 * sc)), Image.LANCZOS)
-    cx = 470 if s["quien"] == "gpt" else W - 470     # del lado libre, sin tapar la cara del que canta
-    lz.alpha_composite(capa, (int(cx - capa.width / 2), int(250 - capa.height / 2)))
+    cx = 390      # arriba a la izquierda: la cara del que canta está al centro y el anotador a la derecha
+    lz.alpha_composite(capa, (int(cx - capa.width / 2), int(230 - capa.height / 2)))
 
 def globo(lz, s, t):
     q = s["quien"]

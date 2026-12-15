@@ -2,7 +2,7 @@ name: Truco partido en 1080 (render repartido)
 # Render 3D NATIVO 1920x1080 de un partido "truco en el patio" (truco3d/guiones/<partido>/mNN.json), repartido en
 # varios jobs para no pasar las 6 h de GitHub: cada mano se parte en <partes> jobs de render, después un job por mano
 # hace el montaje (con las voces de demo/truco/<partido>/voces) y al final se junta el largo.
-# Resultado (commit en main): demo/truco/<partido>/video/<partido>.mp4.partNN (partes de 90 MB) + hojas de control.
+# Resultado (commit en la rama que lo lanza): demo/truco/<partido>/video/<partido>.mp4.partNN (partes de 90 MB) + hojas de control.
 on:
   workflow_dispatch:
     inputs:
@@ -174,4 +174,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $D
           git commit -qm "Truco: $P en 1080 nativo (partes)"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
+          # a la rama que lanzó el workflow (lanzado desde una rama de Claude, NO toca main)
+          B=${{ github.ref_name }}
+          for i in 1 2 3 4 5; do git pull --rebase -q origin $B && git push -q origin HEAD:$B && break; sleep 10; done
