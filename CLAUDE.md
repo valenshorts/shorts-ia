@@ -137,3 +137,8 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
   y en la compu; en la nube de Claude suele estar bloqueado. Efectos `by`: crédito en la descripción.
 - **gsap / hyperframes**: disponibles para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del
   canal SIGUE siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
+- **rea-video** (skill): desarma un video de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
+  y arma el plan para replicarlo. Usarla cuando Valentín pase un video para copiar el estilo (ej. el truco estilo
+  Fiorino de la nota del 09/12). Aprender la técnica, no copiar imágenes ni música ajenas.
+- **Próximo chat (pedido 15/12):** antes de arrancar, proponerle a Valentín qué mejorar en el PRÓXIMO video con estas
+  cuatro herramientas (ver la nota en notas.md) y borrar la nota cuando lo haya visto.
