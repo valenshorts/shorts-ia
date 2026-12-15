@@ -131,7 +131,8 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
   voz y el timeline (como se hizo con los ácaros), no regenerarla.
 
 ## Prohibido
-- Tocar secretos/tokens; usar Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
+- Tocar secretos/tokens; hacer videos con IA de Hugging Face (bajar de ahí los modelos de ESCUCHA de earshot sí está
+  permitido: Valentín 15/12); "Publicar ahora" en TikTok; borrar contenido sin que lo pida;
   publicar videos congelados; arrancar tandas sin que las pida; publicar 135, 136 ni 140 (exclusivo de suscriptores).
 
 ## Cómo hablarle
@@ -153,6 +154,11 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
   falte (`earshot make "…"`, `earshot sfx` / `earshot kit`, sin red ni modelos). Instalar: `pip install --break-system-packages
   "earshot @ git+https://github.com/Leonxlnx/earshot"`. Openverse (efectos con licencia libre) anda en GitHub Actions
   y en la compu; en la nube de Claude suele estar bloqueado. Efectos `by`: crédito en la descripción.
+- **Escucha automática** (15/12): `canal.py escuchar <c>` lanza el workflow `escuchar.yml` (GitHub sí llega a
+  huggingface.co) y deja `demo/plugin/<c>/escucha.md`: qué suena en cada efecto, si cae sobre su palabra, volumen y
+  puntaje general. `canal.py todo` la corre sola al final. Leerla antes de publicar; si un efecto suena a otra cosa o
+  queda tapado, cambiarlo. En el chat también anda si Valentín habilitó huggingface.co y download.pytorch.org
+  (Configuración → Capacidades de claude.ai): `pip install "earshot[listen] @ git+…"` + torch CPU.
 - **gsap**: ya integrado al motor del canal (titular `{ titular: 'gsap' }`, en la plantilla de `nuevo`).
 - **hyperframes**: para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del canal SIGUE
   siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.

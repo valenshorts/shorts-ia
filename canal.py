@@ -28,7 +28,8 @@ Tandas:
   canal.py esperar  [id]            espera la corrida y dice si salió bien (si falla, muestra el error)
   canal.py revisar  carpetas…       duración, control, movimiento por escena y hoja chica (un cuadro por escena)
                                     (--tt: además versión TikTok < 3,7 MB para file_upload; --manual 125)
-  canal.py todo     carpetas…       subir + armar + esperar + revisar
+  canal.py todo     carpetas…       subir + armar + esperar + revisar + escuchar
+  canal.py escuchar carpetas…       earshot escucha el video en GitHub → demo/plugin/<c>/escucha.md (efectos, sync, volumen)
 Estado:
   canal.py estado                   cola de YouTube, ids, armados sin publicar, TikTok, pedidos, corridas, notas
   canal.py nota "texto"             agrega una nota a notas.md (lo que antes se escribía a mano en 03_ESTADO)
@@ -584,7 +585,7 @@ def completar(c):
 
 # ---------------------------------------------------------------- subir / lanzar / esperar / revisar
 MOTOR = ['canal.py', 'demo/manual/render.py', 'demo/plugin/_base', 'demo/plugin/preparar.py', 'corto.py', 'music.py',
-         'generate.py', '.github/workflows/plugin.yml']
+         'generate.py', 'escuchar.py', '.github/workflows/plugin.yml', '.github/workflows/escuchar.yml']
 
 
 def subir(carpetas, forzar=False):
@@ -619,8 +620,8 @@ def subir(carpetas, forzar=False):
         print('subir: nada nuevo')
 
 
-def ultima_corrida():
-    return sh('gh', 'run', 'list', '-w', 'plugin.yml', '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
+def ultima_corrida(wf='plugin.yml'):
+    return sh('gh', 'run', 'list', '-w', wf, '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
 
 
 def lanzar(carpetas, accion):
@@ -660,6 +661,29 @@ def esperar(run_id=None):
         print('  aviso:', a)
     if not ok:
         print(sh('gh', 'run', 'view', str(run_id), '--log-failed', check=False)[-3000:])
+    return ok
+
+
+def escuchar(carpetas):
+    """(15/12) earshot escucha el video armado en GitHub (escuchar.yml: ahí sí llega a huggingface.co) y deja
+    demo/plugin/<c>/escucha.md: qué suena en cada efecto, si cae en su palabra, volumen y puntaje general."""
+    antes = ultima_corrida('escuchar.yml')
+    r = subprocess.run(['gh', 'api', '-X', 'POST', 'repos/valenshorts/shorts-ia/actions/workflows/escuchar.yml/dispatches',
+                        '-f', 'ref=main', '-f', f'inputs[carpeta]={" ".join(carpetas)}'], cwd=REPO, capture_output=True, text=True)
+    if r.returncode:
+        print('escuchar: no se pudo lanzar', r.stderr.strip()); return False
+    rid = None
+    for _ in range(30):
+        time.sleep(2)
+        rid = ultima_corrida('escuchar.yml')
+        if rid != antes:
+            break
+    print(f'escuchar: lanzado (corrida {rid}); tarda ~5-10 min la primera vez (baja los modelos)')
+    ok = esperar(rid)
+    pull()
+    for c in carpetas:
+        f = f'{REPO}/demo/plugin/{c}/escucha.md'
+        print(open(f, encoding='utf-8').read() if os.path.exists(f) else f'{c}: sin escucha.md')
     return ok
 
 
@@ -1382,7 +1406,10 @@ if __name__ == '__main__':
     elif cmd == 'todo':
         subir(args, forzar)
         rid = lanzar(args, 'armar')
-        if esperar(rid): revisar(args)
+        if esperar(rid):
+            revisar(args)
+            escuchar(args)
+    elif cmd == 'escuchar' and args: escuchar(args)
     elif cmd == 'nuevo':
         ped, car = opcion(args, '--pedido'), opcion(args, '--carpeta')
         ser, est = '--serie' in args, '--estrella' in args
