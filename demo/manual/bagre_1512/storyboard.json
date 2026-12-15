@@ -286,7 +286,9 @@
       "tipo": "clics",
       "escena": 5,
       "gain": 0.4,
-      "palabra": "gusanos"
+      "palabra": "gusanos",
+      "hasta": "piojos",
+      "n": 6
     },
     {
       "tipo": "grave",
