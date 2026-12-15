@@ -1,4 +1,4 @@
-# Estado automático (15/12 15:43)
+# Estado automático (15/12 15:57)
 
 **Próximo id libre: 199**  ·  próximo día libre en YouTube: 2026-12-17
 
@@ -6,19 +6,19 @@
 Programados: ninguno
 En cola sin subir: 14 (16/12: 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196; 17/12: 197; 31/12: 177)
 Hay material hasta el 31/12 (26679 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184), bagre (198)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
 - 15/12: 19:00 cymothoa | 21:30 mantis
-- 16/12: 13:00 pez_payaso | 19:00 **vacío** | 21:30 **vacío**
-- 17/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 18/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 16/12: 13:00 pez_payaso | 19:00 medusa_inmortal | 21:30 sapo_surinam
+- 17/12: 13:00 anguila | 19:00 acaros | 21:30 murcielago_vampiro
+- 18/12: 13:00 tiburon_toro | 19:00 escarabajo_bombardero | 21:30 moscardon
 - 19/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 20/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 21/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 22/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 20
+Huecos en los próximos 8 días: 12
 
 ## Otras colas
 Instagram: 4 públicos en YouTube sin subir a Instagram
@@ -49,4 +49,4 @@ Todo OK
 17. 10/12 10/12: Instagram tenía 14 atrasados (GitHub se salteó 4 turnos el 09/12). Se sumó turno de respaldo cada hora 10:52-00:52 AR: sube 1 si la cola pasa de 5 o si van 4 h sin subir, nunca a menos de 1 h del último. ig_done.json ahora guarda ts. Chequear que la cola baje.
 18. 10/12 10/12 bora18t (id 184, Bora 1.8T, 48 s) ARMADO sin publicar, sin nombrar a nadie: Valentín lo mira. Si da OK: canal.py publicar bora18t + TikTok (outputs/bora18t.mp4).
 19. 15/12 15/12 Tanda 185-196 (medusa, payaso, pollo, cymothoa, escarabajo, tiburón, sapo, murciélago, ura, pez gota, anguila, mantis): TODOS en cola YT/IG. TikTok programados: pez_gota 15/12 13:00, cymothoa 15/12 19:00, mantis 15/12 21:30, pez_payaso 16/12 13:00 (LOOP). FALTAN en TikTok (Chrome se desconectó): medusa 16/12 19:00 (LOOP, esperar decisión), sapo 16/12 21:30, anguila 17/12 13:00, pollo 17/12 19:00, murcielago 17/12 21:30, tiburon 18/12 13:00, escarabajo 18/12 19:00, moscardon 18/12 21:30. Partes en /home/claude/tt (se rehacen con tt archivo). Valentín dijo que el loop no lo convenció: preguntar si recortar el final de medusa/payaso (sin ElevenLabs) o dejarlos.
-20. 15/12 15/12 ácaros 197 (serie #4): PUBLICADO en la cola de YouTube 17/12 (corto 30,6 s; Instagram sale solo después). Sin loop: termina en 'pelotudo' (voz recortada, sin ElevenLabs). FALTA TikTok 17/12 19:00: se cortó Chrome antes del js c. Rehacer: canal.py tt archivo acaros 17/12 19:00 (pasos js a / partes / js c) y después canal.py tt marcar acaros 17/12 19:00. Si Valentín lo sube a mano: canal.py tt manual acaros.
+20. 15/12 15/12 ácaros 197 (serie #4) LISTO en todo: YouTube 17/12 (corto), Instagram sale solo después, TikTok programado 17/12 19:00. Primer video con earshot + titular GSAP: a Valentín le encantó; el loop final NO (regla cambiada en CLAUDE.md).
