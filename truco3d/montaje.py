@@ -31,11 +31,27 @@ def fuente(p, s, peso=None):
     return f
 
 FC = {}
+MINIMAL = G.get("estilo", "") == "minimal"     # como el largo del patio: Montserrat sola, sin contornos gruesos, anotador de papel
 def fz(p, s, peso=None):
+    if MINIMAL and p in (F_ANTON, F_ARCH):      # una sola familia: Montserrat (800 títulos, 700 rótulos)
+        p, s, peso = F_MONT, int(s * (0.78 if p == F_ANTON else 0.92)), (800 if p == F_ANTON else 700)
     k = (p, s, peso)
     if k not in FC:
         FC[k] = fuente(p, s, peso)
     return FC[k]
+
+_texto_orig = ImageDraw.ImageDraw.text
+if MINIMAL:
+    # nada de contornos negros gruesos: sombra corrida y apenas un filo
+    def _texto_min(self, xy, text, fill=None, font=None, *a, stroke_width=0, stroke_fill=None, **kw):
+        if stroke_width and isinstance(xy, tuple):
+            al = fill[3] if isinstance(fill, tuple) and len(fill) == 4 else 255
+            off = max(2, round(stroke_width * 0.4))
+            _texto_orig(self, (xy[0] + off * 0.5, xy[1] + off), text, fill=(0, 0, 0, int(al * 0.5)), font=font, **kw)
+            return _texto_orig(self, xy, text, fill=fill, font=font, stroke_width=1 if stroke_width >= 4 else 0,
+                               stroke_fill=(0, 0, 0, int(al * 0.35)), **kw)
+        return _texto_orig(self, xy, text, fill=fill, font=font, *a, **kw)
+    ImageDraw.ImageDraw.text = _texto_min
 
 # ------------------------------------------------------------------ voces
 tiempos = json.load(open(f"{VOCES}/tiempos.json")) if VOCES else {}
@@ -251,6 +267,78 @@ def hud(lz, p, t):
             fx = fz(F_ANTON, 60)
             xx = bx + ancho + 24 if q == "claude" else bx - 24 - d.textlength(tx, font=fx)
             d.text((xx, y1 + 6), tx, font=fx, fill=COL[q], stroke_width=4, stroke_fill=(0, 0, 0))
+
+PAPEL = None
+def papel(w, h):
+    """Hojita de anotador: papel crema con renglones finos (igual que en el largo, montaje_h.py)."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), radius=10, fill=(246, 240, 224, 245))
+    a = np.asarray(im).astype(np.int16)
+    a[..., :3] = np.clip(a[..., :3] + np.random.default_rng(3).normal(0, 4, (h, w, 1)).astype(np.int16), 0, 255)
+    im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im)
+    for y in range(58, h - 8, 26):
+        d.line((12, y, w - 12, y), fill=(150, 175, 205, 70), width=1)
+    d.line((w // 2, 14, w // 2, h - 14), fill=(60, 60, 70, 150), width=2)
+    d.line((14, 50, w - 14, 50), fill=(60, 60, 70, 150), width=2)
+    return im
+
+def _fosforo(d, a, b, k, rnd):
+    (x0, y0), (x1, y1) = a, b
+    x1, y1 = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
+    j = rnd.uniform(-1.2, 1.2)
+    d.line((x0, y0 + j, x1, y1 - j), fill=(120, 88, 48, 255), width=8)
+    d.line((x0, y0 + j, x1, y1 - j), fill=(214, 178, 120, 255), width=5)
+    if k >= 1:
+        d.ellipse((x1 - 6, y1 - j - 6, x1 + 6, y1 - j + 6), fill=(178, 44, 32, 255))
+
+def fosforos(d, x, y, n, nuevo_k=1.0, nuevos=0, s=40, g=14):
+    """Cuadraditos de 5 fósforos (4 lados + diagonal), de a dos por fila; los últimos `nuevos` se dibujan con nuevo_k."""
+    rnd = random.Random(int(x) * 7 + 3)
+    for i in range(n):
+        k_, j = divmod(i, 5)
+        bx, by = x + (k_ % 2) * (s + g), y + (k_ // 2) * (s + g)
+        lados = [((bx, by), (bx + s, by)), ((bx + s, by), (bx + s, by + s)), ((bx + s, by + s), (bx, by + s)),
+                 ((bx, by + s), (bx, by)), ((bx, by), (bx + s, by + s))]
+        kk = nuevo_k if i >= n - nuevos else 1.0
+        if kk > 0:
+            _fosforo(d, *lados[j], kk, rnd)
+
+def anotador_papel(lz, p, t):
+    """Vertical: la hojita con fósforos centrada arriba, entre las cartas de cada uno (reemplaza al HUD con barra)."""
+    global PAPEL
+    pts, nuevos = dict(p["puntos"]), p.get("puntos_nuevos")
+    x0, y0, w, h = 400, 236, 280, 176
+    if PAPEL is None:
+        PAPEL = papel(w, h)
+    sombra = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle((15, 19, w + 15, h + 19), radius=12, fill=(0, 0, 0, 90))
+    lz.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(7)), (x0 - 15, y0 - 15))
+    lz.alpha_composite(PAPEL, (x0, y0))
+    d = ImageDraw.Draw(lz)
+    for q, cx in (("claude", x0 + w * 0.25), ("gpt", x0 + w * 0.75)):
+        tx = "CLAUDE" if q == "claude" else "CHATGPT"
+        f = fz(F_MONT, 22, 700)
+        _texto_orig(d, (cx - d.textlength(tx, font=f) / 2, y0 + 15), tx, fill=COL[q], font=f)
+    k_dib, add = 1.0, {}
+    if nuevos and t > p["t1"] - 1.3:
+        k_dib = min((t - (p["t1"] - 1.3)) / 0.7, 1)
+        add = {q: nuevos[q] - p["puntos"][q] for q in pts if nuevos[q] != p["puntos"][q]}
+        for q in add:
+            pts[q] = nuevos[q]
+    for q, cx in (("claude", x0 + w * 0.25), ("gpt", x0 + w * 0.75)):
+        n = pts[q]
+        fosforos(d, cx - 54, y0 + 64, n, k_dib, add.get(q, 0))
+        tx, fn = str(n), fz(F_MONT, 20, 600)
+        _texto_orig(d, (cx + 66 - d.textlength(tx, font=fn), y0 + h - 30), tx, fill=(40, 42, 52, 170), font=fn)
+    fa = fz(F_MONT, 20, 600); tx = f"A {G.get('a_cuantos', 15)}"
+    _texto_orig(d, (x0 + w / 2 - d.textlength(tx, font=fa) / 2, y0 + h + 8), tx, fill=(255, 255, 255, 210), font=fa)
+    for q, v in add.items():         # el +N, al costado de la hoja (entre la hoja y las cartas): nunca sobre las caras
+        al = int(255 * min(1, k_dib * 3) * (1 if k_dib < 1 else max(0, 1 - (t - (p["t1"] - 0.6)) / 0.6)))
+        tx, fx = f"+{v}", fz(F_MONT, 56, 800)
+        tw = d.textlength(tx, font=fx)
+        xx = (296 + x0) / 2 - tw / 2 if q == "claude" else (x0 + w + 782) / 2 - tw / 2
+        _texto_orig(d, (xx, y0 + 30), tx, fill=COL[q] + (max(0, al),), font=fx)
 
 def pildora(lz, txt, y=246, col=(220, 35, 35)):
     d = ImageDraw.Draw(lz)
@@ -561,7 +649,7 @@ def cuadro(n):
     if tipo == "cold":
         pildora(lz, G.get("etiqueta_cold", "EN VIVO"))
     elif tipo not in ("titulo", "rebobina", "cierre"):
-        hud(lz, p, tt)
+        (anotador_papel if MINIMAL else hud)(lz, p, tt)
         vis_p = jug_vis(p.get("est_post", est) if ("tira" in p and tt >= p.get("t_tiro", 1e9)) else est)
         panel_manos(lz, vis_p)
     # 2) un solo elemento más
@@ -588,7 +676,15 @@ def cuadro(n):
             d.polygon([(x - 16, 480), (x + 16, 480), (x, 520)], fill=AMARILLO)
     elif tipo == "rebobina":
         f = fz(F_ANTON, 110)
-        texto_c(d, 520, 760, f"◀◀ {SEG_ANTES} SEGUNDOS", f, (255, 255, 255), 8)
+        if MINIMAL:          # Montserrat no tiene ◀: las flechitas se dibujan
+            tx = f"{SEG_ANTES} SEGUNDOS"
+            tw = d.textlength(tx, font=f)
+            x = 520 - (tw + 110) / 2
+            for k_ in (0, 44):
+                d.polygon([(x + k_, 760 + 50), (x + k_ + 46, 760 + 20), (x + k_ + 46, 760 + 80)], fill=(255, 255, 255))
+            d.text((x + 110, 760), tx, font=f, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
+        else:
+            texto_c(d, 520, 760, f"◀◀ {SEG_ANTES} SEGUNDOS", f, (255, 255, 255), 8)
         texto_c(d, 520, 890, "ANTES…", f, (255, 255, 255), 8)
     elif tipo == "titulo":
         k = min(tl / 0.3, 1)
