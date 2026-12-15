@@ -126,3 +126,14 @@ Rioplatense, directo, con humor. Pasos listos para copiar y pegar. Un solo archi
 - TikTok: pestañas de fondo miden 0 (clics no andan, JS sí); `__auto` necesita 12-15 s después de cargar el video;
   cancelar: `window.__fin=()=>{}`; borrar programado: `window.__delOld('texto')` en tiktokstudio/content.
 - `ctx.arc` con radios que pueden dar negativo: `Math.max(0, …)`.
+
+## Herramientas nuevas (15/12, Valentín las sumó a su Claude)
+Skills `earshot`, `gsap` y `hyperframes` (si no aparecen en la lista de skills del chat, están en
+github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
+- **earshot** (sonido): ya hay sfx en `generate.py` (`make_sfx`: whooshes/pops en los cortes). Usar earshot para
+  ESCUCHAR y medir el audio final antes de publicar (sync con los cortes, volumen, clics) y para fabricar el efecto que
+  falte (`earshot make "…"`, `earshot sfx` / `earshot kit`, sin red ni modelos). Instalar: `pip install --break-system-packages
+  "earshot @ git+https://github.com/Leonxlnx/earshot"`. Openverse (efectos con licencia libre) anda en GitHub Actions
+  y en la compu; en la nube de Claude suele estar bloqueado. Efectos `by`: crédito en la descripción.
+- **gsap / hyperframes**: disponibles para pruebas y formatos nuevos (ej. "consejo absurdo", terror 3D). El motor del
+  canal SIGUE siendo animation-studio: no cambiar el motor de los videos sin el OK de Valentín.
