@@ -530,3 +530,4 @@ body.en-mesa .toast{top:76px;bottom:auto}
   .online-hero .cartas{top:92px;right:-30px}
   .online-hero .cartas img{width:54px}
 }
+.acciones .g.izq .btn,.acciones .g.der .btn{white-space:normal;line-height:1.15;padding:10px 8px;min-height:48px}

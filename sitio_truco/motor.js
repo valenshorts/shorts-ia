@@ -78,7 +78,7 @@ const Truco = (() => {
       this.bazas = [];               // 0 / 1 / 'p'
       this.turno = this.manoDe;
       this.truco = { nivel: 0, puedeSubir: null, pend: null }; // pend = {por, nivel}
-      this.env = { hecho: false, pend: null, dichos: null };     // pend = {por, cadena:[...]}; dichos = tantos cantados
+      this.env = { hecho: false, pend: null, dichos: null, canto: null };     // pend = {por, cadena:[...]}; dichos = tantos cantados
       this.manoTerminada = false;
       this.anotar(`— Nueva mano. Es mano ${this.nombres[this.manoDe]}.`);
       this.emitir({ tipo: 'mano' });
@@ -86,6 +86,7 @@ const Truco = (() => {
 
     // ¿A quién le toca decidir algo ahora?
     quienActua() {
+      if (this.env.canto) return this.env.canto.fase === 'mano' ? this.manoDe : 1 - this.manoDe;
       if (this.env.pend) return 1 - this.env.pend.por;
       if (this.truco.pend) return 1 - this.truco.pend.por;
       return this.turno;
@@ -93,15 +94,19 @@ const Truco = (() => {
     bazaActual() { return Math.min(this.mesa[0].length, this.mesa[1].length); }
 
     puedeEnvido(j) {
-      if (this.env.hecho || this.env.pend || this.manoTerminada) return false;
+      if (this.env.hecho || this.env.pend || this.env.canto || this.manoTerminada) return false;
       if (this.bazaActual() > 0 || this.mesa[j].length > 0) return false;
       if (this.truco.nivel > 0 && !this.truco.pend) return false; // truco ya querido
       if (this.truco.pend && this.truco.pend.nivel > 1) return false;
       return true;
     }
     puedeTruco(j) {
-      if (this.manoTerminada || this.env.pend) return false;
+      if (this.manoTerminada || this.env.pend || this.env.canto) return false;
       const t = this.truco;
+      // "al último cuatro no se le canta": si el rival ya tiró su última carta y es un 4, el que falta tirar gana
+      // igual (o empata y gana por primera), así que no tiene sentido cantar truco: se tira la carta y listo.
+      const o = 1 - j, ult = this.mesa[o][2];
+      if (ult && ult.n === 4 && this.mesa[j].length === 2) return false;
       if (t.pend) return t.pend.por !== j && t.pend.nivel < 3; // subir en la respuesta
       if (this.turno !== j) return false;
       if (t.nivel >= 3) return false;
@@ -111,6 +116,12 @@ const Truco = (() => {
     opciones(j) {
       const o = [];
       if (this.fin || this.manoTerminada || this.quienActua() !== j) return o;
+      // envido querido: cada uno canta lo suyo con un botón. El mano dice sus tantos; el otro elige
+      // "N son mejores" (solo si de verdad le gana) o "son buenas".
+      if (this.env.canto) {
+        if (this.env.canto.fase === 'mano') return ['tanto'];
+        return this.envidoTengo[j] > this.envidoTengo[this.manoDe] ? ['mejores', 'buenas'] : ['buenas'];
+      }
       if (this.env.pend) {
         const c = this.env.pend.cadena;
         o.push('quiero', 'noquiero');
@@ -138,6 +149,18 @@ const Truco = (() => {
       if (!op.includes(tipo) && !(tipo === 'truco' && op.includes('subir'))) return false;
       const N = this.nombres[j];
       if (tipo === 'jugar') return this.jugar(j, arg);
+      if (tipo === 'tanto') {
+        this.env.canto.fase = 'otro';
+        this.anotar(`${N}: tengo ${this.envidoTengo[j]}.`);
+        this.emitir({ tipo: 'tanto', j, n: this.envidoTengo[j], dice: 'n' });
+        return true;
+      }
+      if (tipo === 'mejores' || tipo === 'buenas') {
+        const mej = tipo === 'mejores';
+        this.anotar(`${N}: ${mej ? this.envidoTengo[j] + ' son mejores' : 'son buenas'}.`);
+        this.emitir({ tipo: 'tanto', j, n: this.envidoTengo[j], dice: mej ? 'm' : 'buenas' });
+        return this.cerrarEnvido(mej ? j : this.manoDe);
+      }
       if (tipo === 'mazo') {
         this.anotar(`${N} se fue al mazo.`); this.emitir({ tipo: 'canto', j, txt: 'ME VOY AL MAZO' });
         let p = VALOR_TRUCO[this.truco.nivel];
@@ -195,17 +218,23 @@ const Truco = (() => {
         this.anotar(`${this.nombres[j]}: no quiero (${nq} para ${this.nombres[por]}).`);
         this.sumar(por, nq);
       } else {
-        const [a, b] = this.envidoTengo;
-        const gana = a > b ? 0 : b > a ? 1 : this.manoDe;
-        // falta envido a 30 con el que va ganando en las malas: se lleva el partido
-        if (cadena.includes('falta') && this.meta === 30 && Math.max(...this.pts) < 15) q = this.meta - this.pts[gana];
-        // se dicen los tantos como en la mesa: el mano dice los suyos; el otro solo si le gana, si no "son buenas"
-        const m = this.manoDe, o = 1 - m, t = this.envidoTengo;
-        this.env.dichos = { [m]: t[m], [o]: gana === o ? t[o] : 'buenas', gana };
-        this.anotar(`Envido: ${this.nombres[m]} ${t[m]}, ${this.nombres[o]} ${gana === o ? t[o] : 'son buenas'}. Gana ${this.nombres[gana]} (+${q}).`);
-        this.emitir({ tipo: 'envido', tantos: [a, b], gana, q });
-        this.sumar(gana, q);
+        this.env.canto = { fase: 'mano', cadena, q };
+        this.anotar(`${this.nombres[j]}: quiero. Canta los tantos ${this.nombres[this.manoDe]}.`);
       }
+      if (!this.fin) this.emitir({ tipo: 'estado' });
+      return true;
+    }
+
+    cerrarEnvido(gana) {
+      let { cadena, q } = this.env.canto;
+      this.env.canto = null;
+      // falta envido a 30 con el que va ganando en las malas: se lleva el partido
+      if (cadena.includes('falta') && this.meta === 30 && Math.max(...this.pts) < 15) q = this.meta - this.pts[gana];
+      const m = this.manoDe, o = 1 - m, t = this.envidoTengo;
+      this.env.dichos = { [m]: t[m], [o]: gana === o ? t[o] : 'buenas', gana };
+      this.anotar(`Envido para ${this.nombres[gana]} (+${q}).`);
+      this.emitir({ tipo: 'envido', tantos: [...t], gana, q });
+      this.sumar(gana, q);
       if (!this.fin) this.emitir({ tipo: 'estado' });
       return true;
     }
@@ -259,7 +288,7 @@ const Truco = (() => {
     }
 
     cerrarMano(g, p, motivo) {
-      this.manoTerminada = true; this.env.pend = null; this.truco.pend = null;
+      this.manoTerminada = true; this.env.pend = null; this.env.canto = null; this.truco.pend = null;
       this.anotar(`${this.nombres[g]} se lleva ${p} punto${p > 1 ? 's' : ''} (${motivo}).`);
       // el que ganó el envido muestra sus tantos al terminar la mano
       let muestra = null;
@@ -341,6 +370,7 @@ const Truco = (() => {
     const cauto = (pers.bluff ?? 1) < .6 ? .08 : (pers.bluff ?? 1) > 2 ? -.06 : 0;
     const falta = P.meta - Math.max(...P.pts);
 
+    if (P.env.canto) return { tipo: op.includes('mejores') ? 'mejores' : op[0] };
     if (P.env.pend) {
       const c = P.env.pend.cadena, q = P.puntosEnvido(c), pe = chanceEnvido(P, j);
       // si no querer ya le da el partido al rival, hay que querer sí o sí

@@ -986,7 +986,7 @@ function demora() {
   }
   toast(`⏱️ Se te acabó el tiempo (${ctx.demoras}/${DEMORAS_EXPULSION}). Otra seguida y quedás afuera.`);
   const op = P.opciones(0);
-  if (op.includes('noquiero')) return P.accion(0, 'noquiero');
+  for (const k of ['tanto', 'mejores', 'buenas', 'noquiero']) if (op.includes(k)) return P.accion(0, k);
   if (op.includes('jugar')) {
     const i = P.cartas[0].reduce((b, c, k, l) => (Truco.jerarquia(c) < Truco.jerarquia(l[b]) ? k : b), 0);
     return P.accion(0, 'jugar', i);
@@ -1034,17 +1034,14 @@ function alEvento(ev) {
   }
   if (ev.tipo === 'jugada') Sonido.efecto(Truco.jerarquia(ev.c) >= 12 ? 'tirar_fuerte' : 'tirar', { vol: .85 });
   if (ev.tipo === 'baza' && ev.gana !== 'p') setTimeout(() => Sonido.efecto(ev.gana === 0 ? 'gana_baza' : 'pierde_baza', { vol: .3 }), 250);
-  if (ev.tipo === 'envido') {
-    // como en la mesa: el mano dice sus tantos; el otro dice "N son mejores" si le gana, o "son buenas" (nunca los que perdió)
-    const mano = P.manoDe, otro = 1 - mano, tm = ev.tantos[mano], to = ev.tantos[otro];
-    const otroGana = ev.gana === otro;
-    Sonido.voz(vozDe(mano), 'n' + tm, { espera: 8000 });
-    Sonido.voz(vozDe(otro), otroGana ? 'm' + to : 'buenas', { espera: 8000 });
-    const tx = otroGana ? `${to} son mejores` : 'Son buenas';
-    setTimeout(() => { globo(mano, String(tm)); const e = $('#tanto' + mano); if (e) e.textContent = `${tm} de envido`; }, 400);
-    setTimeout(() => { globo(otro, tx); const e = $('#tanto' + otro); if (e) e.textContent = tx; }, 1500);
-    setTimeout(() => { $('#estado') && ($('#estado').textContent = `Envido para ${ev.gana ? ctx.rival : 'vos'} · +${ev.q}`); }, 20);
+  if (ev.tipo === 'tanto') {
+    // cada uno canta sus tantos con su botón: "27", "30 son mejores" o "son buenas" (nunca los que perdió)
+    const tx = ev.dice === 'n' ? String(ev.n) : ev.dice === 'm' ? `${ev.n} son mejores` : 'Son buenas';
+    Sonido.voz(vozDe(ev.j), ev.dice === 'buenas' ? 'buenas' : ev.dice + ev.n, { espera: 8000 });
+    globo(ev.j, tx);
+    const e = $('#tanto' + ev.j); if (e) e.textContent = ev.dice === 'n' ? `${ev.n} de envido` : tx;
   }
+  if (ev.tipo === 'envido') setTimeout(() => { $('#estado') && ($('#estado').textContent = `Envido para ${ev.gana ? ctx.rival : 'vos'} · +${ev.q}`); }, 20);
   if (ev.tipo === 'finmano') {
     render();
     pararReloj();
@@ -1097,8 +1094,9 @@ function render() {
   if (env.length && (P.env.pend || envAbierto)) medio.push(...env.map(o => b(o, ETIQ[o], 'canto')));
   else if (env.length) medio.push(`<button class="btn canto" id="abrirEnv">Envido ▾</button>`);
   if (op.includes('truco') || op.includes('subir')) medio.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
-  const izq = op.includes('quiero') ? b('quiero', 'Quiero', 'verde') : '';
-  const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
+  if (op.includes('tanto')) medio.push(b('tanto', `Cantar mis ${P.envidoTengo[0]}`, 'amarillo'));
+  const izq = op.includes('quiero') ? b('quiero', 'Quiero', 'verde') : op.includes('mejores') ? b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde') : '';
+  const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('buenas') ? b('buenas', 'Son buenas', 'canto') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
   $('#acc').innerHTML = izq || medio.length || der ? `<div class="g izq">${izq}</div><div class="g medio">${medio.join('')}</div><div class="g der">${der}</div>` : '';
   $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; ctx.demoras = 0; P.accion(0, x.dataset.o); });
   $('#abrirEnv')?.addEventListener('click', () => { envAbierto = true; render(); });
@@ -1106,7 +1104,8 @@ function render() {
   const est = $('#estado');
   if (!P.manoTerminada && !P.fin) {
     const quien = P.quienActua();
-    if (P.env.pend && quien === 0) est.textContent = `Te cantaron ${P.env.pend.cadena.map(x => ETIQ[x].toLowerCase()).join(' + ')} · tenés ${P.envidoTengo[0]}`;
+    if (P.env.canto && quien === 0) est.textContent = P.env.canto.fase === 'mano' ? `Quisieron. Cantá tus tantos: tenés ${P.envidoTengo[0]}` : `${ctx.rival} dijo ${P.envidoTengo[1]} · vos tenés ${P.envidoTengo[0]}`;
+    else if (P.env.pend && quien === 0) est.textContent = `Te cantaron ${P.env.pend.cadena.map(x => ETIQ[x].toLowerCase()).join(' + ')} · tenés ${P.envidoTengo[0]}`;
     else if (P.truco.pend && quien === 0) est.textContent = `Te cantaron ${NT[P.truco.pend.nivel].toLowerCase()}`;
     else if (quien === 0) est.textContent = `Te toca${P.truco.nivel ? ` · en juego: ${NT[P.truco.nivel].toLowerCase()}` : !P.env.hecho ? ` · tenés ${P.envidoTengo[0]} de envido` : ''}`;
     else if (!est.textContent.startsWith('Envido')) est.textContent = `${ctx.modo === 'bot' ? 'Piensa' : 'Juega'} ${ctx.rival}…`;
