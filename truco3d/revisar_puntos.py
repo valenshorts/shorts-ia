@@ -115,7 +115,7 @@ def revisar(ruta):
             for k in pts:
                 if pts[k] > a:
                     if hubo_truco:
-                        pts[k] = a          # truco ganado: vale entero aunque pase (se muestra el final)
+                        pass                # 16/12: truco ganado vale entero aunque pase de 15 (16 a 14)
                     else:
                         errores.append(f"{nombre} #{i}: {k} queda en {pts[k]}, pasa de {a} sin truco.")
                         pts[k] = a

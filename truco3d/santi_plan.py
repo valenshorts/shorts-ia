@@ -63,6 +63,7 @@ def armar(G, tiempos=None, voces_ok=False):
         t += d + 0.55
 
     for i, e in enumerate(EV):
+        i = e.get("idx", i)          # 16/12: clave de voz fija (insertar una línea nueva no corre las voces hechas)
         jug = orden[:est]
         if e.get("tipo") == "titulo":
             k = usar(wide_d if repartido else wide_pre)[0]

@@ -170,7 +170,7 @@ MANOS = {
   T("claude", "Once de oro", "11o", pose=S),
   T("claude", "Siete de espada", "7e", lenta=1, pose=CE),
   T("gpt", "Seis de basto… no", "6b", pose=SU, puntos={"claude": 2}),
-  L("claude", "¡Quince a catorce!", pose=SA),
+  L("claude", "¡Dieciséis a catorce!", pose=SA, idx=950),   # 16/12: el truco suma entero (antes decía 15)
   L("gpt", "Revancha. Ya. Repartí", pose=SU),
   L("claude", "Servite fernet, Chamuyero. Que lo pagás vos", pose=S),
  ],
@@ -178,6 +178,43 @@ MANOS = {
 
 def prob(cl, gp):
     return max(5, min(95, 50 + 4 * (cl - gp)))
+
+NUM = {25: "veinticinco", 26: "veintiséis", 27: "veintisiete", 28: "veintiocho", 29: "veintinueve", 30: "treinta",
+       31: "treinta y uno", 32: "treinta y dos", 33: "treinta y tres"}
+PAL = {"o": "oro", "c": "copa", "e": "espada", "b": "basto"}
+
+def cartas_del_tanto(cartas):
+    """Las cartas que forman el envido (dos del mismo palo, o la más alta si no hay par)."""
+    val = lambda c: 0 if int(c[:-1]) >= 10 else int(c[:-1])
+    mejor, par = -1, None
+    for i in range(3):
+        for j in range(i + 1, 3):
+            a, b = cartas[i], cartas[j]
+            if a[-1] == b[-1] and 20 + val(a) + val(b) > mejor:
+                mejor, par = 20 + val(a) + val(b), [a, b]
+    return par or [max(cartas, key=val)]
+
+def tantos_en_mesa(n, ev, sim):
+    """16/12 (Valentín): al terminar la mano, el que ganó el envido MUESTRA el tanto en la mesa y recién ahí se anota.
+    (Reglamento de los Juegos Bonaerenses, 7.7: si se va sin mostrar, pierde los tantos y pasan al rival.)"""
+    mo = next((e for e in sim["eventos"] if e["tipo"] == "mostrar"), None)
+    if not mo:
+        return ev
+    q, tanto = mo["quien"], mo["tanto"]
+    val = next(e["suma"] for e in sim["eventos"] if e["tipo"] == "puntos" and e["por"] == "envido")
+    jugadas = {e["carta"] for e in ev if e.get("accion") == "tirar"}
+    tc = cartas_del_tanto(sim["cartas"][q])
+    bajar = [c for c in tc if c not in jugadas]
+    # el punto del envido sale de la línea donde se dijo el tanto y pasa a cuando se muestra
+    for e in ev:
+        if e.get("puntos") == {q: val}:
+            del e["puntos"]
+            break
+    else:
+        raise AssertionError((n, "no encontré los puntos del envido"))
+    texto = f"{NUM[tanto].capitalize()} en mesa" if bajar else f"Las de mesa: {NUM[tanto]}"
+    linea = L(q, texto, accion="mostrar", cartas=bajar, tanto=tanto, puntos={q: val}, idx=900, pose=S)
+    return ev[:-1] + [linea] + ev[-1:]
 
 def base_guion(n):
     return {"formato": "h", "set": "patio", "estilo_video": "santi", "bebida": "fernet", "apodos": APODO,
@@ -196,7 +233,8 @@ def main():
     marc = {"claude": 0, "gpt": 0}
     for n, ev in MANOS.items():
         m = sim[n]
-        ev = [{"tipo": "titulo"}] + ev
+        ev = [{"tipo": "titulo"}] + [dict(e, idx=e.get("idx", k + 1)) for k, e in enumerate(ev)]
+        ev = tantos_en_mesa(n, ev, m)
         tir = [(e["quien"], e["carta"]) for e in ev if e.get("accion") == "tirar"]
         sim_tir = [(e["quien"], e["carta"]) for e in m["eventos"] if e["tipo"] == "tirar"]
         assert tir == sim_tir, (n, tir, sim_tir)
@@ -207,7 +245,7 @@ def main():
         for e in ev:
             for k, v in e.get("puntos", {}).items():
                 pts[k] += v
-        fin = {k: min(15, marc[k] + pts[k]) for k in marc}
+        fin = {k: marc[k] + pts[k] for k in marc}          # 16/12: sin tope en 15
         assert fin == m["marcador"], (n, fin, m["marcador"])
         assert m["mano"] != ev[1]["quien"], (n, "reparte el pie")
         ultima = n == max(MANOS)

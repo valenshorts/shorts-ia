@@ -68,14 +68,16 @@
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "gpt",
    "texto": "Cuatro de oro",
    "accion": "tirar",
    "carta": "4o",
-   "pensamiento_antes": "el siete de espada guardado. Tiro el cuatro, que se confíe"
+   "pensamiento_antes": "el siete de espada guardado. Tiro el cuatro, que se confíe",
+   "idx": 2
   },
   {
    "quien": "claude",
@@ -84,7 +86,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "cuatro de envido. Pero tiró un cuatro: no tiene nada"
+   "pensamiento_antes": "cuatro de envido. Pero tiró un cuatro: no tiene nada",
+   "idx": 3
   },
   {
    "quien": "gpt",
@@ -95,7 +98,8 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "siete de envido. Este tiene, seguro"
+   "pensamiento_antes": "siete de envido. Este tiene, seguro",
+   "idx": 4
   },
   {
    "quien": "claude",
@@ -104,7 +108,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "un tres y un doce. Contra un cuatro, la primera es mía"
+   "pensamiento_antes": "un tres y un doce. Contra un cuatro, la primera es mía",
+   "idx": 5
   },
   {
    "quien": "gpt",
@@ -116,7 +121,8 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "tengo el siete de espada, pero si tiene el ancho me revienta. Me la guardo"
+   "pensamiento_antes": "tengo el siete de espada, pero si tiene el ancho me revienta. Me la guardo",
+   "idx": 6
   },
   {
    "quien": "claude",
@@ -124,7 +130,8 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 7
   }
  ],
  "probabilidad": [

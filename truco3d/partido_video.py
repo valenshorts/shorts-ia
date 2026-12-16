@@ -34,6 +34,7 @@ def voces():
         G = json.load(open(g))
         # clave = mano*1000 + i; los pensamientos con voz van en i+300 (antes de la línea) e i+600 (después)
         for i, e in enumerate(G["eventos"]):
+            i = e.get("idx", i)      # 16/12: clave fija (ver santi_plan)
             if "texto" in e:
                 lineas.append({"i": gi * 1000 + i, "quien": e["quien"], "texto": e["texto"]})
             if G.get("formato") == "h":

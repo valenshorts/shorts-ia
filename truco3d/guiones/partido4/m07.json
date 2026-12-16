@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
@@ -77,7 +78,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "ancho de espada. Si me quiere, lo tengo"
+   "pensamiento_antes": "ancho de espada. Si me quiere, lo tengo",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -89,14 +91,16 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "un siete de copa y dos cuatros. Ni a palos"
+   "pensamiento_antes": "un siete de copa y dos cuatros. Ni a palos",
+   "idx": 3
   },
   {
    "quien": "claude",
    "texto": "Nueve a ocho. Cortito y al pie",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 4
   }
  ],
  "probabilidad": [

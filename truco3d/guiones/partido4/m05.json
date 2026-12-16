@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
@@ -77,7 +78,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "seis de envido. Pero el que canta primero, cobra"
+   "pensamiento_antes": "seis de envido. Pero el que canta primero, cobra",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -88,13 +90,15 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "uno de envido. Ese sí que no"
+   "pensamiento_antes": "uno de envido. Ese sí que no",
+   "idx": 3
   },
   {
    "quien": "claude",
    "texto": "Seis de copa",
    "accion": "tirar",
-   "carta": "6c"
+   "carta": "6c",
+   "idx": 4
   },
   {
    "quien": "gpt",
@@ -103,7 +107,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "ancho de basto. Con eso lo apuro"
+   "pensamiento_antes": "ancho de basto. Con eso lo apuro",
+   "idx": 5
   },
   {
    "quien": "claude",
@@ -114,14 +119,16 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "un once y un dos. Si tiene algo arriba del dos, me come"
+   "pensamiento_antes": "un once y un dos. Si tiene algo arriba del dos, me come",
+   "idx": 6
   },
   {
    "quien": "gpt",
    "texto": "Siete a seis. Uno abajo, nomás",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 7
   }
  ],
  "probabilidad": [

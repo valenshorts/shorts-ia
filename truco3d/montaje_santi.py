@@ -278,7 +278,7 @@ def canto(lz, s, t):
     txt = f"¡{s['canto']}!"
     fs = 124
     d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    while d.textlength(txt, font=fuente(fs, 900)) > 600 and fs > 60:     # que no llegue a la cara del que canta
+    while d.textlength(txt, font=fuente(fs, 900)) > 540 and fs > 60:     # que no llegue a la cara del que canta
         fs -= 4
     f = fuente(fs, 900)
     capa = Image.new("RGBA", (1000, 300), (0, 0, 0, 0))
@@ -289,7 +289,7 @@ def canto(lz, s, t):
            stroke_fill=tuple(int(c * 0.25) for c in col))
     d.rounded_rectangle((500 - tw / 2, 205, 500 - tw / 2 + tw * min(1, rel / 0.3), 216), radius=6, fill=col)
     capa = capa.resize((int(1000 * sc), int(300 * sc)), Image.LANCZOS)
-    cx = 390      # arriba a la izquierda: la cara del que canta está al centro y el anotador a la derecha
+    cx = 470      # arriba a la izquierda, al lado del recuadro de la última carta: la cara del que canta está al centro y el anotador a la derecha
     lz.alpha_composite(capa, (int(cx - capa.width / 2), int(230 - capa.height / 2)))
 
 def globo(lz, s, t):
@@ -391,7 +391,13 @@ def cuadro(nf):
             dx = np.random.uniform(-10, 10) * (1 - tl / 0.3)
     if tipo == "narra" and s["plano"] == "wide_pre":
         z = 1.15 - 0.12 * tl / dur
-    lz = zoom(base, z, 0.5, cy, dx).convert("RGBA")
+    dy = 0.0
+    if tipo in ("linea", "pensamiento"):
+        # 16/12: leve movimiento de mano en primera persona (como Santi), con un mínimo de zoom para que no se vea el borde
+        z = max(z, 1.02)
+        dx += 4.0 * math.sin(t * 0.83) + 2.0 * math.sin(t * 2.1 + 1.3)
+        dy = 3.0 * math.sin(t * 0.67 + 0.7) + 1.5 * math.sin(t * 1.9)
+    lz = zoom(base, z, 0.5, cy, dx, dy).convert("RGBA")
     if flash:
         lz.alpha_composite(Image.new("RGBA", lz.size, (255, 255, 255, 70)))
     d = ImageDraw.Draw(lz)
@@ -403,6 +409,23 @@ def cuadro(nf):
         al = alfa_cartas(t)
         panel(capa, "claude", 34, 360, "izq", jug, q_h == "claude", t, al)
         panel(capa, "gpt", W - 34, 360, "der", jug, q_h == "gpt", t, al)
+        # 16/12 como Santi: íconos de turno arriba a la izquierda (se prende el que juega) y, abajo,
+        # el recuadro con la última carta que cayó en la mesa
+        dd = ImageDraw.Draw(capa)
+        juega = q_h or s.get("quien")
+        for j, kk in enumerate(("claude", "gpt")):
+            x0 = 34 + j * 64
+            on = kk == juega
+            dd.ellipse((x0, 30, x0 + 48, 78), fill=COL[kk] + (255 if on else 90,),
+                       outline=(255, 255, 255, 255 if on else 110), width=4 if on else 2)
+            ini = "C" if kk == "claude" else "G"
+            fi = fuente(26, 900)
+            dd.text((x0 + 24 - dd.textlength(ini, font=fi) / 2, 38), ini, font=fi, fill=(255, 255, 255, 255 if on else 140))
+        if jug:
+            ult = jug[-1]
+            sombra(capa, (34, 96, 34 + 116, 96 + 182), r=10, a=110, blur=8)
+            dd.rounded_rectangle((34, 96, 34 + 116, 96 + 182), radius=10, fill=(246, 241, 228, 235))
+            capa.alpha_composite(carta(ult, 100), (42, 104))
         pts = s.get("puntos_nuevos") if s.get("puntos_nuevos") and t > s["t1"] - 0.9 else s["puntos"]
         sombra(capa, (W - 34 - 230, 34, W - 34, 334), r=10, a=110, blur=12)
         capa.alpha_composite(anotador(pts), (W - 34 - 230, 34))
@@ -482,35 +505,36 @@ for s in SEGS:
         v = leer_voz(s["i"])
         if v is not None:
             mezclar(voz, oscuro(v) * 0.85 if s["tipo"] == "pensamiento" else v, s["voz0"], 10 ** (2.5 / 20))
-# patio: viento suave y pajaritos
-amb = pb(rng.normal(0, 1, N).astype(np.float32), 120)
-pista += amb / (np.abs(amb).max() + 1e-6) * 0.05
-def pajaro():
-    n = int(rng.uniform(0.08, 0.2) * SR); t_ = np.arange(n) / SR
-    f = rng.uniform(2600, 4200) + rng.uniform(-900, 900) * np.sin(np.pi * t_ / t_[-1]) + 400 * np.sin(2 * np.pi * rng.uniform(18, 30) * t_)
-    return (np.sin(np.cumsum(2 * np.pi * f / SR)) * np.sin(np.pi * t_ / t_[-1]) ** 2).astype(np.float32)
-tp = 0.8
+# 16/12: sonidos hechos con earshot (truco3d/sonidos/LEEME.md): ambiente de patio y efectos de cartas
+SON = os.path.join(AQUI, "sonidos")
+def son(nombre):
+    with wave.open(os.path.join(SON, nombre)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    return x / (np.abs(x).max() + 1e-6)
+cich = son("chicharras.wav")
+amb = np.tile(cich, N // len(cich) + 1)[:N]
+pista += amb * 0.035                                  # chicharras bajitas de fondo, todo el tiempo
+viento = pb(rng.normal(0, 1, N).astype(np.float32), 120)
+pista += viento / (np.abs(viento).max() + 1e-6) * 0.03
+paj = son("pajaro.wav")
+tp = 1.5
 while tp < TOTAL:
-    for j in range(int(rng.integers(2, 4))):
-        mezclar(pista, pajaro() * 0.03, tp + j * rng.uniform(0.12, 0.25))
-    tp += rng.uniform(3.5, 7)
-n_ = int(0.1 * SR); t_ = np.arange(n_) / SR
-click = (rng.normal(0, 1, n_) * np.exp(-t_ * 70) + np.sin(2 * np.pi * 200 * t_) * np.exp(-t_ * 45) * 0.6).astype(np.float32)
-click /= np.abs(click).max()
-n_ = int(0.25 * SR); t_ = np.arange(n_) / SR
-roce = pb(rng.normal(0, 1, n_).astype(np.float32), 6) * np.sin(np.pi * t_ / t_[-1]) ** 2
-roce /= np.abs(roce).max() + 1e-6
-n_ = int(0.5 * SR); t_ = np.arange(n_) / SR
-golpe = (np.sin(2 * np.pi * (50 + 60 * np.exp(-t_ * 20)) * t_) * np.exp(-t_ * 7)).astype(np.float32)
+    mezclar(pista, paj * rng.uniform(0.03, 0.06), tp)
+    tp += rng.uniform(6, 12)
+carta_s, roce, golpe = son("carta.wav"), son("roce.wav"), son("golpe.wav")
 for s in SEGS:
     if s.get("tira"):
-        mezclar(pista, roce * 0.25, s["t_tiro"])
-        mezclar(pista, click * 0.8, s["t_tiro"] + s["dur_vuelo"] - 0.02)
+        mezclar(pista, roce * 0.3, s["t_tiro"])
+        mezclar(pista, carta_s * 0.7, s["t_tiro"] + s["dur_vuelo"] - 0.03)
     if s["tipo"] == "reparto":
         for k in range(6):
-            mezclar(pista, click * 0.35, s["t0"] + 0.15 + k * 0.2)
+            mezclar(pista, carta_s * 0.3, s["t0"] + 0.15 + k * 0.2)
     if s.get("canto"):
-        mezclar(pista, golpe * 0.4, s["t0"])
+        mezclar(pista, golpe * 0.55, s["t0"])
+        mezclar(pista, golpe * 0.45, s["t0"] + 0.13)  # dos golpes de nudillo en la mesa
+    if s.get("mostrar"):
+        for k in range(len(s["mostrar"])):
+            mezclar(pista, carta_s * 0.5, s["t0"] + 0.1 + k * 0.18)
 # guitarra criolla (Karplus-Strong) en la presentación
 if G.get("intro"):
     def cuerda(f, d=1.6):

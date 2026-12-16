@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
@@ -77,7 +78,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "siete de envido. Pero de entrada, un envido no lo quiere nadie"
+   "pensamiento_antes": "siete de envido. Pero de entrada, un envido no lo quiere nadie",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -85,7 +87,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "veinticinco. Este arranca mintiendo, lo conozco"
+   "pensamiento_antes": "veinticinco. Este arranca mintiendo, lo conozco",
+   "idx": 3
   },
   {
    "quien": "claude",
@@ -93,7 +96,8 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 4
   },
   {
    "quien": "gpt",
@@ -102,9 +106,7 @@
     "sonrisa": 1,
     "salto": 1
    },
-   "puntos": {
-    "gpt": 2
-   }
+   "idx": 5
   },
   {
    "quien": "claude",
@@ -114,7 +116,8 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 6
   },
   {
    "quien": "gpt",
@@ -123,7 +126,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "un ancho falso, un seis y un cuatro. Con el ancho alcanza contra este"
+   "pensamiento_antes": "un ancho falso, un seis y un cuatro. Con el ancho alcanza contra este",
+   "idx": 7
   },
   {
    "quien": "claude",
@@ -134,7 +138,25 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "me quedan un tres y un siete de copa. Sin la primera, no me alcanza"
+   "pensamiento_antes": "me quedan un tres y un siete de copa. Sin la primera, no me alcanza",
+   "idx": 8
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veinticinco en mesa",
+   "accion": "mostrar",
+   "cartas": [
+    "1o",
+    "4o"
+   ],
+   "tanto": 25,
+   "puntos": {
+    "gpt": 2
+   },
+   "idx": 900,
+   "pose": {
+    "sonrisa": 1
+   }
   },
   {
    "quien": "gpt",
@@ -142,7 +164,8 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 9
   }
  ],
  "probabilidad": [
@@ -151,7 +174,7 @@
    50
   ],
   [
-   8,
+   9,
    38
   ]
  ],

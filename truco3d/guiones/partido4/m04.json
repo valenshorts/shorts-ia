@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "gpt",
@@ -77,7 +78,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "veintiocho, y los dos sietes bravos. Hoy me la cobro"
+   "pensamiento_antes": "veintiocho, y los dos sietes bravos. Hoy me la cobro",
+   "idx": 2
   },
   {
    "quien": "claude",
@@ -88,7 +90,8 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "cuatro de envido. Ni para empezar"
+   "pensamiento_antes": "cuatro de envido. Ni para empezar",
+   "idx": 3
   },
   {
    "quien": "gpt",
@@ -96,7 +99,8 @@
    "canto": "TRUCO",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 4
   },
   {
    "quien": "claude",
@@ -108,7 +112,8 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "un dos y dos cuatros. Con esto no le gano ni a mi abuela"
+   "pensamiento_antes": "un dos y dos cuatros. Con esto no le gano ni a mi abuela",
+   "idx": 5
   },
   {
    "quien": "gpt",
@@ -116,7 +121,8 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 6
   }
  ],
  "probabilidad": [

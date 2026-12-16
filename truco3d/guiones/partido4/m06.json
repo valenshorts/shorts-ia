@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "gpt",
@@ -77,7 +78,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "un dos, un tres y un cinco. Lo apuro antes de que piense"
+   "pensamiento_antes": "un dos, un tres y un cinco. Lo apuro antes de que piense",
+   "idx": 2
   },
   {
    "quien": "claude",
@@ -86,7 +88,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "veintiséis de espada. El truco lo contesto después"
+   "pensamiento_antes": "veintiséis de espada. El truco lo contesto después",
+   "idx": 3
   },
   {
    "quien": "gpt",
@@ -97,7 +100,8 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "cinco de envido. Ese lo regalo"
+   "pensamiento_antes": "cinco de envido. Ese lo regalo",
+   "idx": 4
   },
   {
    "quien": "claude",
@@ -105,7 +109,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "un doce, un seis y un diez. No tengo nada… pero este canta con nada siempre"
+   "pensamiento_antes": "un doce, un seis y un diez. No tengo nada… pero este canta con nada siempre",
+   "idx": 5
   },
   {
    "quien": "gpt",
@@ -114,7 +119,8 @@
    "carta": "3c",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 6
   },
   {
    "quien": "claude",
@@ -124,13 +130,15 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 7
   },
   {
    "quien": "gpt",
    "texto": "Cinco de espada",
    "accion": "tirar",
-   "carta": "5e"
+   "carta": "5e",
+   "idx": 8
   },
   {
    "quien": "claude",
@@ -139,14 +147,16 @@
    "carta": "10c",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 9
   },
   {
    "quien": "claude",
    "texto": "Doce de espada",
    "accion": "tirar",
    "carta": "12e",
-   "pensamiento_antes": "si tiene un dos o un tres, perdí. Rezá"
+   "pensamiento_antes": "si tiene un dos o un tres, perdí. Rezá",
+   "idx": 10
   },
   {
    "quien": "gpt",
@@ -159,7 +169,8 @@
    },
    "puntos": {
     "gpt": 2
-   }
+   },
+   "idx": 11
   },
   {
    "quien": "claude",
@@ -167,7 +178,8 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 12
   }
  ],
  "probabilidad": [

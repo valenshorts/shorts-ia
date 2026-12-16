@@ -68,14 +68,16 @@
    "accion": "repartir",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
    "texto": "Dos de copa",
    "accion": "tirar",
    "carta": "2c",
-   "pensamiento_antes": "un siete de espada, un once y un dos. Abro con el dos, a ver qué hace"
+   "pensamiento_antes": "un siete de espada, un once y un dos. Abro con el dos, a ver qué hace",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -84,7 +86,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "veintisiete. Me pongo catorce iguales, y después lo apuro"
+   "pensamiento_antes": "veintisiete. Me pongo catorce iguales, y después lo apuro",
+   "idx": 3
   },
   {
    "quien": "claude",
@@ -95,7 +98,8 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "siete de envido. Si lo quiero y lo pierdo, me gana el partido"
+   "pensamiento_antes": "siete de envido. Si lo quiero y lo pierdo, me gana el partido",
+   "idx": 4
   },
   {
    "quien": "gpt",
@@ -105,7 +109,8 @@
     "sonrisa": 1
    },
    "tension": 1,
-   "pensamiento_antes": "catorce iguales. El que gana esta, gana todo"
+   "pensamiento_antes": "catorce iguales. El que gana esta, gana todo",
+   "idx": 5
   },
   {
    "quien": "claude",
@@ -114,7 +119,8 @@
     "ceja": 1
    },
    "tension": 1,
-   "pensamiento_antes": "si no quiero, me gana el partido. No hay nada que pensar"
+   "pensamiento_antes": "si no quiero, me gana el partido. No hay nada que pensar",
+   "idx": 6
   },
   {
    "quien": "gpt",
@@ -124,14 +130,16 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 7
   },
   {
    "quien": "gpt",
    "texto": "Cinco de oro",
    "accion": "tirar",
    "carta": "5o",
-   "pensamiento_antes": "un cinco y un seis. Si no tiene nada arriba del seis, es mía"
+   "pensamiento_antes": "un cinco y un seis. Si no tiene nada arriba del seis, es mía",
+   "idx": 8
   },
   {
    "quien": "claude",
@@ -140,7 +148,8 @@
    "carta": "11o",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 9
   },
   {
    "quien": "claude",
@@ -150,7 +159,8 @@
    "lenta": 1,
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 10
   },
   {
    "quien": "gpt",
@@ -163,15 +173,17 @@
    },
    "puntos": {
     "claude": 2
-   }
+   },
+   "idx": 11
   },
   {
    "quien": "claude",
-   "texto": "¡Quince a catorce!",
+   "texto": "¡Dieciséis a catorce!",
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 950
   },
   {
    "quien": "gpt",
@@ -179,14 +191,16 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 13
   },
   {
    "quien": "claude",
    "texto": "Servite fernet, Chamuyero. Que lo pagás vos",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 14
   },
   {
    "tipo": "cierre"
@@ -199,12 +213,12 @@
   ],
   [
    14,
-   54
+   58
   ]
  ],
  "cierre": {
   "linea1": "GANÓ CLAUDE",
-  "linea2": "15 A 14",
+  "linea2": "16 A 14",
   "pregunta": "¿Revancha? Comentá"
  },
  "nota_reglas": "partido4 (semilla 931931), mano 11: jugadas del cerebro sin tocar."

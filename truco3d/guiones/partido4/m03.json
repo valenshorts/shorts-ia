@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
@@ -78,7 +79,8 @@
     "ceja": 1
    },
    "tension": 1,
-   "pensamiento_antes": "treinta y uno de envido. La falta vale doce: si me la quiere, quedo trece a tres"
+   "pensamiento_antes": "treinta y uno de envido. La falta vale doce: si me la quiere, quedo trece a tres",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -90,7 +92,8 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "veintisiete. Contra una falta de entrada, ni loco"
+   "pensamiento_antes": "veintisiete. Contra una falta de entrada, ni loco",
+   "idx": 3
   },
   {
    "quien": "claude",
@@ -99,7 +102,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "ancho de basto y siete de oro. Dos bravas en la mano"
+   "pensamiento_antes": "ancho de basto y siete de oro. Dos bravas en la mano",
+   "idx": 4
   },
   {
    "quien": "gpt",
@@ -107,13 +111,15 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "dos doses y un cinco. Ojo, que este canta sin nada también"
+   "pensamiento_antes": "dos doses y un cinco. Ojo, que este canta sin nada también",
+   "idx": 5
   },
   {
    "quien": "claude",
    "texto": "Cuatro de oro",
    "accion": "tirar",
-   "carta": "4o"
+   "carta": "4o",
+   "idx": 6
   },
   {
    "quien": "gpt",
@@ -122,7 +128,8 @@
    "carta": "5b",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 7
   },
   {
    "quien": "gpt",
@@ -132,7 +139,8 @@
     "sonrisa": 1
    },
    "tension": 1,
-   "pensamiento_antes": "gané la primera y tengo dos doses. Si duda, lo apuro"
+   "pensamiento_antes": "gané la primera y tengo dos doses. Si duda, lo apuro",
+   "idx": 8
   },
   {
    "quien": "claude",
@@ -142,7 +150,8 @@
     "ceja": 1
    },
    "tension": 1,
-   "pensamiento_antes": "perdí la primera, pero tengo el ancho de basto y el siete de oro. Que venga"
+   "pensamiento_antes": "perdí la primera, pero tengo el ancho de basto y el siete de oro. Que venga",
+   "idx": 9
   },
   {
    "quien": "gpt",
@@ -151,13 +160,15 @@
     "sudor": 1,
     "mirada": 1
    },
-   "pensamiento_antes": "¿vale cuatro? Ya está. Ya dije que sí a todo"
+   "pensamiento_antes": "¿vale cuatro? Ya está. Ya dije que sí a todo",
+   "idx": 10
   },
   {
    "quien": "gpt",
    "texto": "Dos de copa",
    "accion": "tirar",
-   "carta": "2c"
+   "carta": "2c",
+   "idx": 11
   },
   {
    "quien": "claude",
@@ -166,7 +177,8 @@
    "carta": "7o",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 12
   },
   {
    "quien": "claude",
@@ -177,7 +189,8 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 13
   },
   {
    "quien": "gpt",
@@ -190,14 +203,16 @@
    },
    "puntos": {
     "claude": 4
-   }
+   },
+   "idx": 14
   },
   {
    "quien": "claude",
    "texto": "Seis a tres. Retrucaste con dos doses, Chamuyero",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 15
   }
  ],
  "probabilidad": [

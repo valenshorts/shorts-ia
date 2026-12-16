@@ -68,14 +68,16 @@
    "accion": "repartir",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "gpt",
    "texto": "Diez de espada",
    "accion": "tirar",
    "carta": "10e",
-   "pensamiento_antes": "un dos de espada, un cinco y un diez. Tiro el diez y veo qué tiene"
+   "pensamiento_antes": "un dos de espada, un cinco y un diez. Tiro el diez y veo qué tiene",
+   "idx": 2
   },
   {
    "quien": "claude",
@@ -84,7 +86,8 @@
    "carta": "12c",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 3
   },
   {
    "quien": "claude",
@@ -93,7 +96,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "primera mía, y me quedan el ancho falso y un tres. Ahora sí"
+   "pensamiento_antes": "primera mía, y me quedan el ancho falso y un tres. Ahora sí",
+   "idx": 4
   },
   {
    "quien": "gpt",
@@ -105,14 +109,16 @@
    "puntos": {
     "claude": 1
    },
-   "pensamiento_antes": "un dos y un cinco. Si tiene un tres, me pasa por arriba"
+   "pensamiento_antes": "un dos y un cinco. Si tiene un tres, me pasa por arriba",
+   "idx": 5
   },
   {
    "quien": "claude",
    "texto": "Uno a tres. De a poquito",
    "pose": {
     "sonrisa": 1
-   }
+   },
+   "idx": 6
   }
  ],
  "probabilidad": [

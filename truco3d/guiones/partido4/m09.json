@@ -68,7 +68,8 @@
    "accion": "repartir",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 1
   },
   {
    "quien": "claude",
@@ -77,7 +78,8 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "veinticuatro. Para un envido, alcanza"
+   "pensamiento_antes": "veinticuatro. Para un envido, alcanza",
+   "idx": 2
   },
   {
    "quien": "gpt",
@@ -87,7 +89,8 @@
     "sonrisa": 1
    },
    "tension": 1,
-   "pensamiento_antes": "veintiocho. Le subo, que este canta con cualquier cosa"
+   "pensamiento_antes": "veintiocho. Le subo, que este canta con cualquier cosa",
+   "idx": 3
   },
   {
    "quien": "claude",
@@ -95,14 +98,16 @@
    "pose": {
     "ceja": 1
    },
-   "pensamiento_antes": "si sube, algo tiene. Pero voy tres arriba. Quiero"
+   "pensamiento_antes": "si sube, algo tiene. Pero voy tres arriba. Quiero",
+   "idx": 4
   },
   {
    "quien": "claude",
    "texto": "Veinticuatro",
    "pose": {
     "ceja": 1
-   }
+   },
+   "idx": 5
   },
   {
    "quien": "gpt",
@@ -111,9 +116,7 @@
     "sonrisa": 1,
     "salto": 1
    },
-   "puntos": {
-    "gpt": 4
-   }
+   "idx": 6
   },
   {
    "quien": "claude",
@@ -123,7 +126,8 @@
    "pose": {
     "sudor": 1,
     "mirada": 1
-   }
+   },
+   "idx": 7
   },
   {
    "quien": "gpt",
@@ -132,7 +136,8 @@
    "pose": {
     "sonrisa": 1
    },
-   "pensamiento_antes": "siete de espada, ancho de espada y un tres. Esto es un regalo"
+   "pensamiento_antes": "siete de espada, ancho de espada y un tres. Esto es un regalo",
+   "idx": 8
   },
   {
    "quien": "claude",
@@ -144,7 +149,25 @@
    "puntos": {
     "gpt": 1
    },
-   "pensamiento_antes": "un cinco y un doce. Ni de casualidad"
+   "pensamiento_antes": "un cinco y un doce. Ni de casualidad",
+   "idx": 9
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintiocho en mesa",
+   "accion": "mostrar",
+   "cartas": [
+    "7e",
+    "1e"
+   ],
+   "tanto": 28,
+   "puntos": {
+    "gpt": 4
+   },
+   "idx": 900,
+   "pose": {
+    "sonrisa": 1
+   }
   },
   {
    "quien": "gpt",
@@ -152,7 +175,8 @@
    "pose": {
     "sonrisa": 1,
     "salto": 1
-   }
+   },
+   "idx": 10
   }
  ],
  "probabilidad": [
@@ -161,7 +185,7 @@
    62
   ],
   [
-   9,
+   10,
    42
   ]
  ],
