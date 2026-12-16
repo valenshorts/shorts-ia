@@ -2,27 +2,6 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
-      "cuando": "01/12 13:00",
-      "carpeta": "muralla",
-      "id": "063",
-      "titulo": "La Gran Muralla no se ve desde el espacio",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "01/12 19:00",
-      "carpeta": "pisa",
-      "id": "068",
-      "titulo": "Por qué no se cae la Torre de Pisa",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "01/12 21:30",
-      "carpeta": "tripas",
-      "id": "071",
-      "titulo": "Por qué te suenan las tripas",
-      "anotado": "2026-12-01"
-    },
-    {
       "cuando": "02/12 13:00",
       "carpeta": "sal",
       "id": "074",
@@ -406,6 +385,13 @@
       "id": "193",
       "titulo": "El ura: la mosca que te deja una larva debajo de la piel",
       "anotado": "2026-12-15"
+    },
+    {
+      "cuando": "19/12 19:00",
+      "carpeta": "bagre",
+      "id": "198",
+      "titulo": "El bagre: el bigote es una lengua, saborea con el orto y es un hotel de parásitos",
+      "anotado": "2026-12-16"
     }
   ],
   "no_publicar": [
