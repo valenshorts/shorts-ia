@@ -279,16 +279,21 @@ class Deco:
         hielo = m("hielo", (0.9, 0.95, 1.0), 0.1, trans=0.6)
         if cual == "fernet":
             # botella oscura de fernet con etiqueta clara + botella de cola de 2,25 + vasos con espuma
-            oscuro = m("vidrio_fernet", (0.03, 0.02, 0.01), 0.15)
-            cil((-0.12, 0.54, z + 0.17), 0.05, 0.34, oscuro, v=24)
-            cil((-0.12, 0.54, z + 0.39), 0.05, 0.1, oscuro, v=24, r2=0.016)
-            cil((-0.12, 0.54, z + 0.46), 0.018, 0.05, m("tapa_fernet", (0.6, 0.05, 0.05), 0.4), v=12)
-            cil((-0.12, 0.54, z + 0.17), 0.0505, 0.14, m("etiqueta_fernet", (0.9, 0.85, 0.72), 0.7), v=24)
-            cola = m("cola", (0.05, 0.015, 0.005), 0.1, trans=0.3)
-            cil((0.14, 0.56, z + 0.17), 0.055, 0.34, cola, v=24)
-            cil((0.14, 0.56, z + 0.39), 0.055, 0.1, m("pet", (0.1, 0.05, 0.03), 0.1, trans=0.6), v=24, r2=0.018)
-            cil((0.14, 0.56, z + 0.455), 0.02, 0.035, m("tapa_roja", (0.8, 0.03, 0.03), 0.4), v=12)
-            cil((0.14, 0.56, z + 0.2), 0.0555, 0.09, m("etiqueta_roja", (0.8, 0.03, 0.03), 0.5), v=24)
+            if getattr(self, "marcas", False):
+                import marcas3d
+                marcas3d.fernet_branca(self.mat, (-0.12, 0.54, z))
+                marcas3d.coca_cola(self.mat, (0.14, 0.56, z))
+            else:
+                oscuro = m("vidrio_fernet", (0.03, 0.02, 0.01), 0.15)
+                cil((-0.12, 0.54, z + 0.17), 0.05, 0.34, oscuro, v=24)
+                cil((-0.12, 0.54, z + 0.39), 0.05, 0.1, oscuro, v=24, r2=0.016)
+                cil((-0.12, 0.54, z + 0.46), 0.018, 0.05, m("tapa_fernet", (0.6, 0.05, 0.05), 0.4), v=12)
+                cil((-0.12, 0.54, z + 0.17), 0.0505, 0.14, m("etiqueta_fernet", (0.9, 0.85, 0.72), 0.7), v=24)
+                cola = m("cola", (0.05, 0.015, 0.005), 0.1, trans=0.3)
+                cil((0.14, 0.56, z + 0.17), 0.055, 0.34, cola, v=24)
+                cil((0.14, 0.56, z + 0.39), 0.055, 0.1, m("pet", (0.1, 0.05, 0.03), 0.1, trans=0.6), v=24, r2=0.018)
+                cil((0.14, 0.56, z + 0.455), 0.02, 0.035, m("tapa_roja", (0.8, 0.03, 0.03), 0.4), v=12)
+                cil((0.14, 0.56, z + 0.2), 0.0555, 0.09, m("etiqueta_roja", (0.8, 0.03, 0.03), 0.5), v=24)
             liquido = m("fernet_coca", (0.08, 0.03, 0.01), 0.1, trans=0.2)
             espuma = m("espuma_fernet", (0.72, 0.55, 0.38), 0.9)
             for x, y in ((-0.8, 0.5), (0.8, -0.5)):
@@ -355,6 +360,7 @@ class Deco:
 def armar(G, ruta_guion, mat, caja, cil, lad):
     """Arma todo el decorado del patio v2 menos el piso, las paredes y la mesa (eso queda en escena.py)."""
     d = Deco(mat, caja, cil)
+    d.marcas = G.get("marcas", G.get("estilo_video") == "santi")    # 16/12: Fernet-Branca y Coca-Cola con su marca
     d.parrilla(lad)
     d.guirnalda()
     d.bandera((0, 3.64, 2.0))          # en la campana de la parrilla, entre los dos
