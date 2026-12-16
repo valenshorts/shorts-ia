@@ -28,10 +28,10 @@ def imagen(clave, est_jug, **kw):
     return d
 
 
-def pov(dueno, jug, rival_pose, boca):
+def pov(dueno, jug, rival_pose, boca, mostradas=()):
     r = OTRO[dueno]
-    clave = f"s_{dueno}_J{len(jug)}_{pose_key(rival_pose)}_b{boca}"
-    return imagen(clave, jug, cam=f"POVS_{dueno}", boca={r: boca}, pose={r: rival_pose})
+    clave = f"s_{dueno}_J{len(jug)}_{pose_key(rival_pose)}_b{boca}" + (f"_M{''.join(mostradas)}" if mostradas else "")
+    return imagen(clave, jug, cam=f"POVS_{dueno}", boca={r: boca}, pose={r: rival_pose}, mostradas=list(mostradas))
 
 
 def armar(G, tiempos=None, voces_ok=False):
@@ -109,6 +109,13 @@ def armar(G, tiempos=None, voces_ok=False):
             k = usar(wide_pre)[0]
             seg["cuadros"] = [(t, k, k)]
             seg["sin_cartas"] = True
+        elif e.get("accion") == "mostrar":
+            # 16/12: tantos en mesa. El que ganó el envido baja las cartas que no jugó; recién ahí se anotan
+            mo = e.get("cartas", [])
+            b0, b1 = usar(pov(r, jug, pose_q, 0, mo), pov(r, jug, pose_q, 1, mo))
+            seg["cuadros"] = [(t, b0, b1)]
+            seg["mostrar"] = mo
+            seg["tanto"] = e.get("tanto")
         else:
             b0, b1 = usar(pov(r, jug, pose_q, 0), pov(r, jug, pose_q, 1))
             seg["cuadros"] = [(t, b0, b1)]
@@ -138,7 +145,7 @@ def armar(G, tiempos=None, voces_ok=False):
         t += largo
         if e.get("puntos"):
             for k_, v in e["puntos"].items():
-                puntos[k_] = min(G.get("a_cuantos", 15), puntos[k_] + v)
+                puntos[k_] += v          # 16/12: el truco suma entero aunque pase de 15
             seg["puntos_nuevos"] = dict(puntos)
         if e.get("pensamiento"):
             pensamiento(q, e["pensamiento"], 600 + i, orden[:est])

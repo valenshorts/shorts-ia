@@ -104,6 +104,7 @@ def texto(cuerpo, loc, rot, size, m):
 # ---------------------------------------------------------------- patio (estilo partido de truco después del asado)
 SET = G.get("set", "bar")
 PATIO = SET == "patio"
+SANTI = G.get("estilo_video") == "santi"
 DECO2 = PATIO and G.get("decorado", 2) >= 2      # 15/12: patio argentino v2 (patio_deco.py); "decorado": 1 = el viejo
 DECO = None
 if PATIO:
@@ -401,8 +402,9 @@ for i in range(8):
     mazo.append(o)
 
 def lugar_jugada(k, i):
+    # 16/12 (Valentín): en primera persona se tienen que ver las cartas tiradas de los dos -> dos filas en el centro
     s = -1 if k == "claude" else 1
-    return Vector((s * 0.26, 0.24 - 0.26 * i, MESA_Z + 0.004 + 0.002 * i)), math.radians(s * 4 + (i - 1) * 3)
+    return Vector((s * (0.13 if SANTI else 0.26), 0.24 - 0.26 * i, MESA_Z + 0.004 + 0.002 * i)), math.radians(s * 4 + (i - 1) * 3)
 
 def lugar_mano(k, idx):
     s = -1 if k == "claude" else 1
@@ -473,8 +475,8 @@ CAMS_H = {
     "POV_claude": ((-1.0, -0.42, 1.42), (1.32, 0.12, 1.26), 36),
     "POV_gpt": ((1.0, -0.42, 1.42), (-1.32, 0.12, 1.26), 36),
     # estilo Santi (15/12): primera persona, las cartas propias en la mano pegadas a la cámara, el rival de frente
-    "POVS_claude": ((-1.12, 0.02, 1.38), (1.32, 0.03, 1.0), 28),
-    "POVS_gpt": ((1.12, 0.02, 1.38), (-1.32, 0.03, 1.0), 28),
+    "POVS_claude": ((-1.12, 0.02, 1.5), (1.32, 0.03, 0.75), 24),     # 16/12: más alta y mirando más abajo:
+    "POVS_gpt": ((1.12, 0.02, 1.5), (-1.32, 0.03, 0.75), 24),        # se ven las cartas tiradas de los DOS
 }
 if W > H:
     CAMS = CAMS_H
@@ -519,6 +521,11 @@ for tr in TRAB:
     cuenta = {"claude": 0, "gpt": 0}
     for k in ("claude", "gpt"):
         restantes = [n for n in MANOS[k] if n not in jugadas and n != tr.get("vuelo", {}).get("carta")]
+        mostradas = [n for n in restantes if n in tr.get("mostradas", [])]
+        for j, n in enumerate(mostradas):           # tantos en mesa: boca arriba delante del que las muestra
+            s_ = -1 if k == "claude" else 1
+            poner(CARTA[n][1], Vector((s_ * 0.5, 0.18 - 0.27 * j, MESA_Z + 0.004)), math.radians(s_ * 3))
+        restantes = [n for n in restantes if n not in mostradas]
         for idx, n in enumerate(restantes):
             o = CARTA[n][1]
             if repartido or rt is not None:
@@ -583,7 +590,8 @@ for tr in TRAB:
             o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * enojo)
     if POVS and repartido:
         # las cartas que le quedan al dueño de los ojos, en abanico en la mano, pegadas a la cámara
-        mias = [n for n in MANOS[POVS] if n not in jugadas and n != tr.get("vuelo", {}).get("carta")]
+        mias = [n for n in MANOS[POVS] if n not in jugadas and n != tr.get("vuelo", {}).get("carta")
+                and n not in tr.get("mostradas", [])]
         for i, n in enumerate(mias):
             o = CARTA[n][1]
             a = i - (len(mias) - 1) / 2

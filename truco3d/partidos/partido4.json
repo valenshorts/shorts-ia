@@ -3,7 +3,7 @@
  "semilla": 931931,
  "ganador": "claude",
  "final": {
-  "claude": 15,
+  "claude": 16,
   "gpt": 14
  },
  "manos": [
@@ -1048,7 +1048,7 @@
      "suma": 2,
      "por": "truco",
      "marcador": {
-      "claude": 15,
+      "claude": 16,
       "gpt": 14
      }
     }
@@ -1058,7 +1058,7 @@
     "gpt": 1
    },
    "marcador": {
-    "claude": 15,
+    "claude": 16,
     "gpt": 14
    },
    "picante": 5

@@ -203,7 +203,7 @@ def anotador(pts):
         d.text((cx - tw / 2, 12), nom, font=fuente(21, 800), fill=COL[q])
     d.line((115, 46, 115, h - 36), fill=tinta, width=3)
     d.line((16, 46, w - 16, 46), fill=tinta, width=3)
-    d.line((16, 168, w - 16, 168), fill=(120, 120, 130), width=2)       # malas / buenas
+    # 16/12: a 15 no hay malas y buenas (esa raya es del anotador a 30 de Santi)
     rj = np.random.default_rng(3)
     def palitos(cx, cy, n):
         s = 30
@@ -216,11 +216,12 @@ def anotador(pts):
             d.line((a[0] + jit[0], a[1] + jit[1], b[0] + jit[2], b[1] + jit[3]), fill=tinta, width=4)
     for i, q in enumerate(("claude", "gpt")):
         cx = 57 + i * 116
-        for g in range(3):
+        for g in range(4):            # 3 cuadraditos de 5 = 15; el 4º solo si el truco lo pasó (16 a 14)
             n = min(5, max(0, pts[q] - 5 * g))
             if n:
-                palitos(cx, (78, 126, 210)[g], n)
-    d.text((20, h - 30), f"a {A}", font=fuente(19, 700), fill=(110, 110, 120))
+                palitos(cx, (80, 138, 196, 254)[g], n)
+    if max(pts.values()) <= A:
+        d.text((20, h - 30), f"a {A}", font=fuente(19, 700), fill=(110, 110, 120))
     _anot[k] = im
     return im
 
@@ -253,7 +254,7 @@ def subtitulo(lz, s, t, cx):
         act = int(rel / 0.3)
     act = min(act, len(pal) - 1)
     d = ImageDraw.Draw(lz)
-    f = fuente(46, 900)
+    f = fuente(44, 800)
     lns = lineas_texto(d, pal, f, 880)
     idx, k0 = [], 0
     for ln in lns:
@@ -266,10 +267,8 @@ def subtitulo(lz, s, t, cx):
     for j, ln in enumerate(vis):
         frase = " ".join(pal[k] for k in ln)
         x = cx - d.textlength(frase, font=f) / 2
-        for k in ln:
-            c = AMARILLO if k == act else (col if k > act else tuple(int(v * 0.4 + 255 * 0.6) for v in col))
-            d.text((x, y0 + j * 58), pal[k], font=f, fill=c, stroke_width=5, stroke_fill=(0, 0, 0))
-            x += d.textlength(pal[k] + " ", font=f)
+        # 16/12: blanco liso como Santi (la palabra en amarillo parecía resaltada al azar)
+        d.text((x, y0 + j * 58), frase, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
 
 def canto(lz, s, t):
     rel = t - s["t0"]
@@ -408,6 +407,19 @@ def cuadro(nf):
         sombra(capa, (W - 34 - 230, 34, W - 34, 334), r=10, a=110, blur=12)
         capa.alpha_composite(anotador(pts), (W - 34 - 230, 34))
         lz.alpha_composite(capa)
+    if tipo == "linea" and s.get("mostrar") is not None and s.get("tanto") is not None:
+        # 16/12: tantos en mesa, cartel chico arriba al centro con el tanto que se muestra
+        d2 = ImageDraw.Draw(lz)
+        txt = f"EN MESA · {s['tanto']}"
+        f = fuente(40, 800)
+        tw = d2.textlength(txt, font=f)
+        a = min(1.0, max(0.0, (t - s["t0"]) / 0.25))
+        x0, y0 = W / 2 - tw / 2 - 30, 40
+        capa2 = Image.new("RGBA", lz.size, (0, 0, 0, 0))
+        dd = ImageDraw.Draw(capa2)
+        dd.rounded_rectangle((x0, y0, x0 + tw + 60, y0 + 68), radius=34, fill=(18, 18, 22, int(225 * a)))
+        dd.text((x0 + 30, y0 + 10), txt, font=f, fill=COL[s["quien"]] + (int(255 * a),))
+        lz.alpha_composite(capa2)
     if tipo == "linea":
         if s.get("canto"):
             canto(lz, s, t)            # con cartel grande, sin subtítulo
