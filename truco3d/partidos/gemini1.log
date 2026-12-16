@@ -1,0 +1,143 @@
+Claude = claude (hilo) · Gemini = gemini-3.5-flash
+
+--- mano 1 (mano Gemini) ---
+  Gemini   → tirar 6c (6 de copa)   «»
+  Claude   → tirar 10o (10 de oro)  «Tomá, sota. Para empezar alcanza.»
+  Claude   → cantar truco           «¡Truco! A ver si te animás, che.»
+  Gemini   → quiero                 «De una, quiero. A ver con qué salís ahora.»
+  Claude   → tirar 1c (1 de copa)   «Ahí va. Matala si podés.»
+  Gemini   → cantar retruco         «¡Quiero retruco, che! Con ese falso no asustás a nadie.»
+  Claude   → quiero                 «Quiero. Mucho ruido vos, eh.»
+  Gemini   → tirar 2b (2 de basto)  «»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: The read operation timed out
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 3o (3 de oro)    «»
+  Claude   → tirar 2c (2 de copa)   «Bien jugada. Andá anotando, que esto recién arranca.»
+  fin de la mano 1: Claude 0 · Gemini 3
+
+--- mano 2 (mano Claude) ---
+  Claude   → cantar envido          «Envido. Arrancamos por los tantos.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → quiero                 «Quiero, a ver qué trajiste a la mesa.»
+  Claude   → tirar 1o (1 de oro)    «Ahí va el ancho... el falso, no te ilusiones.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 5b (5 de basto)  «»
+  Claude   → cantar truco           «¡Truco! Ahora sí, vení.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  fin de la mano 2: Claude 3 · Gemini 3
+
+--- mano 3 (mano Gemini) ---
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 5e (5 de espada) «»
+  Claude   → cantar envido          «Tiraste callado... envido.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  Claude   → tirar 2c (2 de copa)   «Ahí va. Con esto alcanza.»
+  Claude   → cantar truco           «¡Truco! Dale, que la noche es larga.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  fin de la mano 3: Claude 5 · Gemini 3
+
+--- mano 4 (mano Claude) ---
+  Claude   → tirar 12c (12 de copa) «Callado, como en misa. Ahí va el rey.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 5o (5 de oro)    «»
+  Claude   → cantar truco           «¡Truco! Con la primera en el bolsillo, vení.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  fin de la mano 4: Claude 6 · Gemini 3
+
+--- mano 5 (mano Gemini) ---
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → cantar envido          «Envido, a ver si sumamos algo.»
+  Claude   → quiero                 «Quiero. Decí nomás.»
+  Gemini   → tirar 6o (6 de oro)    «»
+  Claude   → tirar 2b (2 de basto)  «Tomá. Este seis no pasa.»
+  Claude   → tirar 5b (5 de basto)  «Ahí va un cinquito, para que no digas.»
+  [gpt] intento 2 falló: The read operation timed out
+  Gemini   → tirar 7b (7 de basto)  «»
+  Gemini   → cantar truco           «¡Truco! A ver qué te quedó guardado ahí.»
+  Claude   → quiero retruco         «¡Quiero retruco! Guardé lo que tenía que guardar.»
+  [gpt] intento 1 falló: The read operation timed out
+  Gemini   → no quiero              «Guardaste lindo al final, esta te la regalo.»
+  fin de la mano 5: Claude 8 · Gemini 5
+
+--- mano 6 (mano Claude) ---
+  Claude   → cantar envido          «Envido, para ir calentando.»
+  Gemini   → no quiero              «Pasá a cobrar, no tengo ni para arrancar.»
+  Claude   → tirar 3b (3 de basto)  «Ahí va, tirá que no muerde.»
+  [gpt] intento 3 falló: The read operation timed out
+  Gemini   → tirar 5e (5 de espada) «»
+  Claude   → cantar truco           «¡Truco! Y no me vengas con que no tenés.»
+  Gemini   → no quiero              «Te la regá nomás, venís dulce. Guardame las mejores para la que viene.»
+  fin de la mano 6: Claude 10 · Gemini 5
+
+--- mano 7 (mano Gemini) ---
+  Gemini   → tirar 4o (4 de oro)    «»
+  Claude   → tirar 6o (6 de oro)    «Un cuatro... qué generoso. Tomá.»
+  Claude   → tirar 11c (11 de copa) «El caballito, a pasear.»
+  Gemini   → irse al mazo           «Te la llevás, che. Incompatible con mis cartas.»
+  fin de la mano 7: Claude 11 · Gemini 5
+
+--- mano 8 (mano Claude) ---
+  Claude   → tirar 10o (10 de oro)  «Callado. Ahí va la sota.»
+  Gemini   → cantar truco           «Me gustó esa sota. ¡Truco!»
+  Claude   → no quiero              «No quiero. Llevate el punto, que te hace falta.»
+  fin de la mano 8: Claude 11 · Gemini 6
+
+--- mano 9 (mano Gemini) ---
+  Gemini   → cantar envido          «Envido a ver si achicamos un poco.»
+  Claude   → cantar falta envido    «¿Achicar? ¡Falta envido! Y que sea lo que Dios quiera.»
+  Gemini   → no quiero              «Llevate los dos puntos, que con veinticinco no me suicido.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 5b (5 de basto)  «»
+  Claude   → tirar 7b (7 de basto)  «Siete contra cinco. Anotá.»
+  Claude   → cantar truco           «¡Truco! Para cerrar la noche.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  fin de la mano 9: Claude 14 · Gemini 6
+
+--- mano 10 (mano Claude) ---
+  Claude   → tirar 10e (10 de espada) «Callado, como en misa.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 12b (12 de basto) «»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 1c (1 de copa)   «»
+  Claude   → tirar 4c (4 de copa)   «Esta es tuya. Disfrutala, que dura poco.»
+  fin de la mano 10: Claude 14 · Gemini 7
+
+--- mano 11 (mano Gemini) ---
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → tirar 4c (4 de copa)   «»
+  Claude   → cantar envido          «Tiraste callado... envido.»
+  [gpt] intento 1 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 2 falló: Gemini no respondió (límite de la capa gratis)
+  [gpt] intento 3 falló: Gemini no respondió (límite de la capa gratis)
+  Gemini   → no quiero              «»
+  fin de la mano 11: Claude 15 · Gemini 7
+
+FINAL: Claude 15 · Gemini 7

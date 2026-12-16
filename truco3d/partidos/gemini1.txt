@@ -1,0 +1,186 @@
+PARTIDO REAL entre IAs (nadie guionó nada) — Claude (claude (hilo)) vs Gemini (gemini-3.5-flash)
+a 15, semilla 134191135
+
+=== MANO 1 — es mano Gemini ===
+  Claude  : 2 de copa, 1 de copa, 10 de oro  (envido 23)
+  Gemini  : 2 de basto, 3 de oro, 6 de copa  (envido 6)
+  Gemini tira el 6 de copa.
+  Claude tira el 10 de oro.  «Tomá, sota. Para empezar alcanza.»
+      💭 Tiró el 6 callado, mato con lo justo y guardo los dos de copa para pelear.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! A ver si te animás, che.»
+      💭 Gané la primera y me quedan un 2 y un ancho falso. Él salió con un 6 callado: le apuro.
+  Gemini: quiero.  «De una, quiero. A ver con qué salís ahora.»
+      💭 Me ganó la primera con un diez, pero me guardé el 3 y el 2. Tengo suficiente paño para aguantarle el truco y pelearle la mano.
+  Claude tira el 1 de copa.  «Ahí va. Matala si podés.»
+      💭 Con la primera ganada salgo con la más baja y guardo el 2 para la tercera.
+  Gemini: ¡RETRUCO!  «¡Quiero retruco, che! Con ese falso no asustás a nadie.»
+      💭 Le mato su 1 de copa con mi 2 de basto y me guardo el 3 de oro para la tercera. Le subo a 3 puntos ahora mismo.
+  Claude: quiero.  «Quiero. Mucho ruido vos, eh.»
+      💭 No querer me cuesta 2 igual; tengo un 2 guardado para la tercera y él necesita ganar las dos que quedan.
+  Gemini tira el 2 de basto.
+    → baza 2: Gemini
+  Gemini tira el 3 de oro.
+  Claude tira el 2 de copa.  «Bien jugada. Andá anotando, que esto recién arranca.»
+      💭 Su 3 le gana a mi 2. Perdí la mano, pago 3.
+    → baza 3: Gemini
+  +3 Gemini (truco) → Claude 0 · Gemini 3
+
+=== MANO 2 — es mano Claude ===
+  Claude  : 1 de oro, siete de oro, siete de espada  (envido 28)
+  Gemini  : 5 de basto, ancho de basto, 11 de oro  (envido 26)
+  Claude: ¡ENVIDO!  «Envido. Arrancamos por los tantos.»
+      💭 Tengo 28 de oro siendo mano y dos sietes bravos: envido ahora, y el truco lo dejo venir.
+  Gemini: quiero.  «Quiero, a ver qué trajiste a la mesa.»
+      💭 Tengo 26 de basto. Siendo pie es medio justo, pero voy 3 a 0 arriba y con el ancho de basto estoy armado para el truco.
+  Claude:  «Tengo 28.»
+  Gemini:  «Son buenas.»
+  Claude tira el 1 de oro.  «Ahí va el ancho... el falso, no te ilusiones.»
+      💭 Con los dos sietes bravos me hago el muerto: salgo con el ancho falso a ver si me canta truco.
+  Gemini tira el 5 de basto.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! Ahora sí, vení.»
+      💭 Gané la primera y me quedan dos sietes bravos: solo me ganan los dos anchos juntos.
+  Gemini: no quiero.
+  +2 Claude (envido) → Claude 2 · Gemini 3
+  +1 Claude (la mano) → Claude 3 · Gemini 3
+
+=== MANO 3 — es mano Gemini ===
+  Claude  : 3 de copa, 2 de basto, 2 de copa  (envido 25)
+  Gemini  : 5 de espada, ancho de basto, 6 de copa  (envido 6)
+  Gemini tira el 5 de espada.
+  Claude: ¡ENVIDO!  «Tiraste callado... envido.»
+      💭 Tengo 25 y él salió con un 5 callado: seguro anda flojo de tanto. Las cartas para el truco son buenas, un 3 y dos 2.
+  Gemini: no quiero.
+  Claude tira el 2 de copa.  «Ahí va. Con esto alcanza.»
+      💭 Mato el 5 con lo justo y me guardo el 3 y el otro 2.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! Dale, que la noche es larga.»
+      💭 Gané la primera y tengo un 3 y un 2: buena mano para cantar.
+  Gemini: no quiero.
+  +1 Claude (envido) → Claude 4 · Gemini 3
+  +1 Claude (la mano) → Claude 5 · Gemini 3
+
+=== MANO 4 — es mano Claude ===
+  Claude  : 12 de copa, 1 de oro, 5 de espada  (envido 5)
+  Gemini  : 2 de espada, 11 de basto, 5 de oro  (envido 5)
+  Claude tira el 12 de copa.  «Callado, como en misa. Ahí va el rey.»
+      💭 Mano floja y sin tanto: salgo con la del medio y veo qué hace.
+  Gemini tira el 5 de oro.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! Con la primera en el bolsillo, vení.»
+      💭 Gané la primera con el rey; tengo un ancho falso. Apuro con poco, que si no quiere sumo igual.
+  Gemini: no quiero.
+  +1 Claude (la mano) → Claude 6 · Gemini 3
+
+=== MANO 5 — es mano Gemini ===
+  Claude  : 5 de basto, ancho de basto, 2 de basto  (envido 27)
+  Gemini  : 11 de basto, 7 de basto, 6 de oro  (envido 27)
+  Gemini: ¡ENVIDO!  «Envido, a ver si sumamos algo.»
+      💭 Tengo 27 de tanto en basto y encima soy mano. Hay que empezar a acortar la ventaja que me sacó.
+  Claude: quiero.  «Quiero. Decí nomás.»
+      💭 Tengo 27 siendo pie: con eso se quiere el envido.
+  Gemini:  «Tengo 27.»
+  Claude:  «Son buenas.»
+  Gemini tira el 6 de oro.
+  Claude tira el 2 de basto.  «Tomá. Este seis no pasa.»
+      💭 Su 27 con el 6 de oro tiene pinta de 6 y ancho falso de oro: cartas bajas. Mato con el 2 y me guardo el ancho de basto.
+    → baza 1: Claude
+  Claude tira el 5 de basto.  «Ahí va un cinquito, para que no digas.»
+      💭 Gané la primera y tengo el ancho de basto guardado: me hago el muerto con el 5 para que me cante él.
+  Gemini tira el 7 de basto.
+    → baza 2: Gemini
+  Gemini: ¡TRUCO!  «¡Truco! A ver qué te quedó guardado ahí.»
+      💭 Me queda un 11 de basto para la última. Le tiró un truco en la cara a ver si arruga o si me lo quiere con algo más bajo.
+  Claude: quiero.
+  Claude: ¡RETRUCO!  «¡Quiero retruco! Guardé lo que tenía que guardar.»
+      💭 Me queda el ancho de basto: solo me gana la espadita. Retruco.
+  Gemini: no quiero.  «Guardaste lindo al final, esta te la regalo.»
+      💭 Me queda solo un caballo de basto para la tercera y su retruco me dice que tiene algo mejor que 11. Prefiero perder 2 puntos a regalarle 3.
+  +2 Gemini (envido) → Claude 6 · Gemini 5
+  +2 Claude (truco) → Claude 8 · Gemini 5
+
+=== MANO 6 — es mano Claude ===
+  Claude  : 2 de basto, siete de oro, 3 de basto  (envido 25)
+  Gemini  : 5 de espada, 1 de copa, 7 de basto  (envido 7)
+  Claude: ¡ENVIDO!  «Envido, para ir calentando.»
+      💭 Tengo 25 siendo mano (gano empates) y una manaza para el truco: siete de oro, un 3 y un 2.
+  Gemini: no quiero.  «Pasá a cobrar, no tengo ni para arrancar.»
+      💭 Tengo solo 7 de tanto, sin dos cartas del mismo palo. Es un regalo darle un punto, pero meter un canto de mentira ahora me puede salir muy caro.
+  Claude tira el 3 de basto.  «Ahí va, tirá que no muerde.»
+      💭 Salgo con la del medio, el 3; me guardo el siete de oro para pelear.
+  Gemini tira el 5 de espada.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! Y no me vengas con que no tenés.»
+      💭 Gané la primera y me quedan el siete de oro y un 2: truco sin miedo.
+  Gemini: no quiero.  «Te la regá nomás, venís dulce. Guardame las mejores para la que viene.»
+      💭 Perdí la primera baza y me quedan un ancho falso y un siete falso. Querer este truco es regalarle dos puntos al pedo, mejor me achico y entrego uno sola.
+  +1 Claude (envido) → Claude 9 · Gemini 5
+  +1 Claude (la mano) → Claude 10 · Gemini 5
+
+=== MANO 7 — es mano Gemini ===
+  Claude  : 2 de basto, 6 de oro, 11 de copa  (envido 6)
+  Gemini  : 5 de basto, 4 de oro, 4 de copa  (envido 5)
+  Gemini tira el 4 de oro.
+  Claude tira el 6 de oro.  «Un cuatro... qué generoso. Tomá.»
+      💭 Voy ganando 10 a 5, no hace falta mentir. Mato el 4 con lo justo y guardo el 2.
+    → baza 1: Claude
+  Claude tira el 11 de copa.  «El caballito, a pasear.»
+      💭 Gané la primera; salgo con la más baja y guardo el 2. Voy ganando, no arriesgo con truco.
+  Gemini: me voy al mazo.  «Te la llevás, che. Incompatible con mis cartas.»
+      💭 No tengo nada para ganarle a ese 11 y él ya tiene la primera baza. Cantar truco sería regalarle dos puntos porque me quiere seguro.
+  +1 Claude (la mano) → Claude 11 · Gemini 5
+
+=== MANO 8 — es mano Claude ===
+  Claude  : 11 de basto, 6 de espada, 10 de oro  (envido 6)
+  Gemini  : ancho de espada, 5 de basto, 3 de copa  (envido 5)
+  Claude tira el 10 de oro.  «Callado. Ahí va la sota.»
+      💭 Mano mala y sin tanto, voy 11 a 5: callado y con la del medio.
+  Gemini: ¡TRUCO!  «Me gustó esa sota. ¡Truco!»
+      💭 Tengo el ancho de espada y un tres. Él arrancó flojo con un diez, así que le tiro el truco encima a ver si arruga o regala los puntos.
+  Claude: no quiero.  «No quiero. Llevate el punto, que te hace falta.»
+      💭 Caballo y 6 no alcanzan para nada. Voy 11 a 5: le regalo uno y sigo.
+  +1 Gemini (la mano) → Claude 11 · Gemini 6
+
+=== MANO 9 — es mano Gemini ===
+  Claude  : 3 de espada, ancho de basto, 7 de basto  (envido 28)
+  Gemini  : 12 de oro, 12 de basto, 5 de basto  (envido 25)
+  Gemini: ¡ENVIDO!  «Envido a ver si achicamos un poco.»
+      💭 Tengo 25 de mano y nada para el truco (dos reyes y un 5). Necesito rascar puntos en el envido sí o sí para acercarme en el marcador.
+  Claude: ¡FALTA ENVIDO!  «¿Achicar? ¡Falta envido! Y que sea lo que Dios quiera.»
+      💭 Tengo 28 y la falta vale 4: si la gano llego a 15. Perderla le da 4 a él, menos que un real envido querido.
+  Gemini: no quiero.  «Llevate los dos puntos, que con veinticinco no me suicido.»
+      💭 Tengo solo 25 de tanto. Si quiero y pierdo le regallo los 4 puntos que le faltan para ganar el partido; prefiero regalarle 2 y seguir peleando.
+  Gemini tira el 5 de basto.
+  Claude tira el 7 de basto.  «Siete contra cinco. Anotá.»
+      💭 Voy 13 a 6. Mato el 5 con el siete falso y me guardo el ancho de basto y el 3 para el truco.
+    → baza 1: Claude
+  Claude: ¡TRUCO!  «¡Truco! Para cerrar la noche.»
+      💭 Gané la primera y tengo el ancho de basto y un 3. Si quiere y gano, se termina el partido.
+  Gemini: no quiero.
+  +2 Claude (envido) → Claude 13 · Gemini 6
+  +1 Claude (la mano) → Claude 14 · Gemini 6
+
+=== MANO 10 — es mano Claude ===
+  Claude  : 4 de copa, 11 de espada, 10 de espada  (envido 20)
+  Gemini  : 1 de copa, 12 de basto, 1 de oro  (envido 1)
+  Claude tira el 10 de espada.  «Callado, como en misa.»
+      💭 Estoy a uno: nada de truco ni envido con 20. Juego callado, la del medio.
+  Gemini tira el 12 de basto.
+    → baza 1: Gemini
+  Gemini tira el 1 de copa.
+  Claude tira el 4 de copa.  «Esta es tuya. Disfrutala, que dura poco.»
+      💭 Su ancho falso me gana el caballo y el 4: esta mano la pierdo. Tiro el 4 y guardo nada, total ya está.
+    → baza 2: Gemini
+  +1 Gemini (la mano) → Claude 14 · Gemini 7
+
+=== MANO 11 — es mano Gemini ===
+  Claude  : siete de oro, 4 de espada, 6 de espada  (envido 30)
+  Gemini  : 1 de copa, 2 de espada, 4 de copa  (envido 25)
+  Gemini tira el 4 de copa.
+  Claude: ¡ENVIDO!  «Tiraste callado... envido.»
+      💭 Estoy a uno y tengo 30: envido. Si no quiere gano, si quiere casi seguro también.
+  Gemini: no quiero.
+  +1 Claude (envido) → Claude 15 · Gemini 7
+
+FINAL: Claude 15 · Gemini 7
