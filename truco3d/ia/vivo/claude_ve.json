@@ -1,9 +1,9 @@
 {
- "turno": 3,
- "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 2 de copa, 1 de copa. Tu envido: 23.\nYa tiraste: 10 de oro.\nBaza 1: vos 10 de oro, Gemini 6 de copa → la ganaste vos.\nTruco: está querido TRUCO (vale 2). El quiero lo tiene Gemini.\nLo último que se dijo en la mesa:\n  Vos: \"Tomá, sota. Para empezar alcanza.\"\n  Vos: \"¡Truco! A ver si te animás, che.\"\n  Gemini: \"De una, quiero. A ver con qué salís ahora.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 2c (2 de copa)\n- tirar 1c (1 de copa)\n- irse al mazo",
+ "turno": 4,
+ "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 2 de copa. Tu envido: 23.\nYa tiraste: 1 de copa, 10 de oro.\nBaza 1: vos 10 de oro, Gemini 6 de copa → la ganaste vos.\nBaza 2 en curso: vos tiró 1 de copa.\nTruco: está querido TRUCO (vale 2). El quiero lo tiene Gemini.\nLo último que se dijo en la mesa:\n  Vos: \"Tomá, sota. Para empezar alcanza.\"\n  Vos: \"¡Truco! A ver si te animás, che.\"\n  Gemini: \"De una, quiero. A ver con qué salís ahora.\"\n  Vos: \"Ahí va. Matala si podés.\"\n  Gemini: \"¡Quiero retruco, che! Con ese falso no asustás a nadie.\"\n\nGemini te cantó RETRUCO (querido vale 3; no querido, 2 para él).\n\nJugadas legales (elegí una, copiada exacta):\n- quiero\n- no quiero\n- quiero vale cuatro",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 3,
+  "turno": 4,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
