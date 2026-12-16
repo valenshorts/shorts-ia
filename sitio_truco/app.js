@@ -8,14 +8,15 @@ const CLAVE = 'proyecto_truco_v2';
 const carta = c => `img/cartas/${c.n}${c.p}.webp`;
 const DORSO = 'img/cartas/dorso.webp';
 const fmt = n => Number(n).toLocaleString('es-AR');
-const mon = n => `<span class="moneda">$</span>${fmt(n)}`;
+const MON = '<i class="moneda" aria-hidden="true"></i>';
+const mon = n => `<span class="mon">${MON}<b>${fmt(n)}</b></span>`;
 const pesos = n => '$ ' + fmt(n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const azar = l => l[Math.floor(Math.random() * l.length)];
 const DIA = 864e5;
 
 // ===== Economía =====
-const COSTO = { privado: 2, avatar: 30, foto: 50, apodo: 100 };
+const COSTO = { privado: 2, sala: 2, avatar: 30, foto: 50, apodo: 100 };
 const BONO = [5, 8, 10, 12, 15, 20, 30];        // día 1..7 de racha
 const TOPE_BONO = 300;                           // con 300 o más no hay bono (como trucogame), salvo VIP
 const SALVAVIDAS = 30;
@@ -36,8 +37,17 @@ const PACKS = [
 ];
 const PRECIO_BASE = 2500 / 50;                    // $ por moneda en el pack más chico (ancla)
 const ARRANQUE = { id: 'arranque', m: 150, p: 1990, horas: 48, avatar: '👑' };
+// VIP = suscripción mensual (Mercado Pago preapproval): se cobra sola cada mes y se cancela cuando quieras
 const VIP = { id: 'vip', p: 4900, dias: 30, entrada: 100, diario: 15 };
 const OFERTA_EXTRA = 0.3;                         // oferta del día: +30% de monedas en un pack que rota
+
+// ===== Online: reloj, desafíos y castigos =====
+const RELOJ = 20;                 // segundos por jugada en partidas online
+const DEMORAS_EXPULSION = 2;      // dos demoras seguidas en el mismo partido = expulsado (pierde y cuenta abandono)
+const BLOQUEO_PAREJAS = [[2, 1], [3, 7], [5, 30]]; // abandonos en 2v2/3v3 → días sin poder jugar en pareja
+const APUESTAS = [5, 10, 25, 50, 100];
+const CASA_DESAFIO = 0.10;        // la casa se queda el 10% del pozo de un desafío
+const premioDesafio = a => Math.floor(a * 2 * (1 - CASA_DESAFIO));
 
 const PLANTILLAS = [
   { clave: 'rapida', nombre: 'Copa Rápida', cupo: 8, entrada: 10, empieza: 'Arranca al llenarse' },
@@ -57,14 +67,29 @@ function semilla() {
     v: 2, monedas: BIENVENIDA, xp: 0, xpSem: 0, semana: semana(), pj: 0, pg: 0, abandonos: 0, copas: 0, copasGanadas: 0,
     apodo: 'Vos', avatar: '🧉', avatares: ['🧉'], foto: null, racha: 0, ultimoBono: null, salvavidas: null,
     torneos: [], historial: [], ranking: rk, nuevo: true, freeroll: null, compras: 0, mis: null,
-    creado: Date.now(), vip: 0, vipDia: null, pagos: [],
+    creado: Date.now(), vip: 0, vipDia: null, pagos: [], vipSub: null,
+    campeones: semillaCampeones(), expulsiones: 0, abandParejas: 0, bloqueoParejas: 0,
+    desafios: { g: 0, p: 0, neto: 0 }, practica: { pj: 0, pg: 0 },
   };
+}
+// Campeones de copas de los últimos 120 días (en el sitio real salen del servidor). Pocos nombres ganan mucho, como pasa de verdad.
+function semillaCampeones() {
+  const pool = T.bots(70).map(b => b.nombre), out = [], ahora = Date.now();
+  const copas = ['Copa Rápida', 'Copa Clásica', 'Copa Grande', 'Copa Nocturna a 30', 'Freeroll del día'];
+  for (let d = 0; d < 120; d++) for (let k = 0; k < 6; k++) {
+    const i = Math.floor(Math.pow(Math.random(), 2.2) * pool.length);
+    const copa = d % 7 === 2 && k === 0 ? 'Mundial de Truco' : azar(copas);
+    out.push({ f: ahora - d * DIA - Math.random() * DIA * .9, nombre: pool[i], copa, premio: copa.startsWith('Mundial') ? 2816 : 50 + Math.floor(Math.random() * 400) });
+  }
+  return out.sort((x, y) => y.f - x.f);
 }
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE)); } catch { E = null; }
 if (!E || E.v !== 2) E = semilla();
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch { toast('No se pudo guardar (memoria llena)'); } };
 E.compras ??= 0; E.freeroll ??= null; E.creado ??= Date.now(); E.vip ??= 0; E.pagos ??= []; E.foto ??= null;
+E.campeones ??= semillaCampeones(); E.expulsiones ??= 0; E.abandParejas ??= 0; E.bloqueoParejas ??= 0; E.vipSub ??= null;
+E.desafios ??= { g: 0, p: 0, neto: 0 }; E.practica ??= { pj: 0, pg: 0 };
 
 const MISIONES = [
   { k: 'jugar', txt: 'Jugá 3 partidas', meta: 3, premio: 5 },
@@ -97,9 +122,20 @@ const pctAbandono = () => (E.abandonos <= 2 ? 0 : Math.round(E.abandonos / Math.
 const bloqueadoCopas = () => pctAbandono() > 10;
 const personajeDe = nombre => { let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) >>> 0; return Object.keys(PERSONAJES)[h % 4]; };
 const esVip = () => E.vip > Date.now();
+const parejasBloqueadas = () => E.bloqueoParejas > Date.now();
+function castigoParejas() {
+  E.abandParejas++;
+  const regla = [...BLOQUEO_PAREJAS].reverse().find(([n]) => E.abandParejas >= n);
+  if (regla) E.bloqueoParejas = Date.now() + regla[1] * DIA;
+  guardar(); return regla ? regla[1] : 0;
+}
 
 // ===== Caras =====
 const avYo = (cls = '') => `<span class="av ${cls} ${esVip() ? 'vip' : ''}">${E.foto ? `<img src="${E.foto}" alt="">` : E.avatar}</span>`;
+const COLORES = ['#e5484d', '#a46bff', '#3d7bff', '#22a061', '#f08c00', '#0fa3b1', '#d6409f', '#8d6e63'];
+const hashN = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+// foto de un jugador cualquiera: la tuya si sos vos, si no un círculo con su inicial y un color que siempre es el mismo
+const fotoDe = (nombre, cls = 'xs') => nombre === E.apodo || nombre === T.YO ? avYo(cls) : `<span class="cara ${cls}" style="--c:${COLORES[hashN(nombre) % COLORES.length]}">${esc(String(nombre)[0] || '?').toUpperCase()}</span>`;
 const cara = (k, chica) => { const p = PERSONAJES[k]; return `<span class="cara ${chica ? 'ch' : ''}" style="--c:${p.color}">${p.ini}</span>`; };
 
 // ===== Monedas =====
@@ -115,9 +151,8 @@ function acreditar(n, motivo) {
 }
 function sumarXP(n) { const antes = nivel().n; E.xp += n; E.xpSem += n; guardar(); if (nivel().n > antes) setTimeout(() => { toast(`¡Subiste a nivel ${nivel().n}: ${nivel().nombre}!`); Sonido.efecto('victoria', { vol: .5 }); }, 600); }
 
-// Voces: "charla" decide cuánto hablan (Valentín: que no hablen tanto). nada = solo cantos; poca = + lo importante.
-const charla = () => Sonido.cfg.charla || 'poca';
-const relator = (k, importante) => { if (charla() === 'mucha' || (importante && charla() === 'poca')) Sonido.voz('relator', k, { espera: 20000 }); };
+// Voces (pedido 16/12): solo lo del juego, formal. El relator habla únicamente en momentos grandes de las copas.
+const relator = (k, importante) => { if (importante) Sonido.voz('relator', k, { espera: 20000 }); };
 
 function toast(txt) {
   document.querySelectorAll('.toast').forEach(t => t.remove());
@@ -125,11 +160,12 @@ function toast(txt) {
   setTimeout(() => d.remove(), 2600);
 }
 function pintarBarra() { $('#monedas').innerHTML = mon(E.monedas); $('#yoBtn').innerHTML = avYo(); }
-function modal(html, alCerrar) {
+// fijo = no se cierra tocando afuera (búsqueda de rival, expulsión, fin de partido)
+function modal(html, alCerrar, fijo) {
   document.querySelectorAll('.modal').forEach(m => m.remove());
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal' + (fijo ? ' fijo' : '');
   d.innerHTML = `<div>${html}</div>`;
-  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) { d.remove(); alCerrar && alCerrar(); } });
+  d.addEventListener('click', e => { if ((e.target === d && !fijo) || e.target.closest('[data-cerrar]')) { d.remove(); alCerrar && alCerrar(); } });
   document.body.append(d); return d;
 }
 
@@ -153,17 +189,18 @@ function bonoDiario(forzar) {
 }
 
 // ===== Router =====
-const rutas = { '': inicio, copas: lista, torneos: lista, torneo: verTorneo, jugar: elegirRival, mesa, tienda, crear: crearPrivado, unirse, perfil, ranking };
+const rutas = { '': inicio, online, jugar: online, desafio, amigos, sala, practica, copas: lista, torneos: lista, torneo: verTorneo, mesa, tienda, crear: crearPrivado, unirse, perfil, ranking };
 function ir() {
   const [r, arg, sub] = location.hash.replace(/^#\/?/, '').split('/');
-  const sec = ['torneo', 'crear', 'unirse', 'torneos'].includes(r) ? 'copas' : r === 'mesa' ? 'jugar' : r;
+  const sec = ['torneo', 'crear', 'unirse', 'torneos'].includes(r) ? 'copas' : ['mesa', 'jugar', 'desafio', 'amigos', 'sala', 'practica'].includes(r) ? 'online' : r;
   document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('activo', a.dataset.r === (sec || '')));
-  if (P && ctx?.t && !P.fin && r !== 'mesa') {
-    const destino = location.hash, t = ctx.t, pts = [...P.pts];
+  // salir de una partida con gente (online, desafío o copa) = abandono. En práctica no pasa nada.
+  if (P && ctx && ctx.modo !== 'bot' && !P.fin && r !== 'mesa') {
+    const destino = location.hash, pts = [...P.pts];
     history.replaceState(null, '', ctx.hash);
-    const m = modal(`<h2>¿Te vas de la mesa?</h2><p class="gris">Si te vas, perdés este partido ${pts[0]} a ${t.meta} y te cuenta como abandono.</p>
+    const m = modal(`<h2>¿Te vas de la mesa?</h2><p class="gris">Perdés este partido ${pts[0]} a ${P.meta}${ctx.modo === 'desafio' ? ` y las ${ctx.apuesta} monedas apostadas` : ''}, y te cuenta como abandono.</p>
       <button class="btn amarillo ancho" data-cerrar>Me quedo</button><button class="btn fantasma ancho" id="meVoy">Me voy igual</button>`);
-    $('#meVoy', m).onclick = () => { T.cargarMio(t, pts[0], t.meta); E.pj++; E.abandonos++; guardar(); P = null; m.remove(); location.hash = destino; };
+    $('#meVoy', m).onclick = () => { m.remove(); terminarOnline(1, 'abandono'); location.hash = destino; };
     return;
   }
   document.body.classList.toggle('en-mesa', r === 'mesa');
@@ -175,7 +212,7 @@ function ir() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', ir);
-document.addEventListener('click', e => { if (e.target.closest('.btn, .pestañas a, .barra nav a, .tabs button, .segmento button, .opciones button, .rivalcard, .rival-mini, .pack')) Sonido.efecto('clic', { vol: .45 }); });
+document.addEventListener('click', e => { if (e.target.closest('.btn, .pestañas a, .barra nav a, .tabs button, .tabs a, .segmento button, .opciones button, .rivalcard, .modo, .apuesta, .pack')) Sonido.efecto('clic', { vol: .45 }); });
 
 // ===== Piezas =====
 function tarjeta(t, estrella) {
@@ -208,51 +245,147 @@ function misionesHTML() {
 }
 
 // ===== Vistas =====
+// El foco es jugar ONLINE contra gente. La práctica contra la máquina existe, pero va aparte y se ve distinta.
+const enLinea = () => 1800 + (new Date().getHours() * 97 + new Date().getMinutes() * 7) % 900; // en el sitio real lo da el servidor
 function inicio() {
   const mundial = E.torneos.find(t => t.plantilla === 'mundial' && t.fase === 'inscripcion');
+  const free = E.torneos.find(t => t.plantilla === 'free' && t.fase === 'inscripcion');
   const enJuego = E.torneos.filter(t => t.fase !== 'inscripcion' && t.fase !== 'fin');
-  const copas = E.torneos.filter(t => t.fase === 'inscripcion' && !t.privado && t.plantilla !== 'mundial');
   const nv = nivel();
   app.innerHTML = `
   <div class="saludo">
+    ${avYo('m')}
     <div class="nv"><b>Hola, ${esc(E.apodo)}</b><div class="gris chico">Nivel ${nv.n} · ${nv.nombre}</div><div class="barra-prog"><i style="width:${pctNivel()}%"></i></div></div>
     ${puedeBono() ? `<button class="bono-chip" id="bono">🎁 Bono</button>` : `<span class="racha">🔥 ${E.racha} día${E.racha === 1 ? '' : 's'}</span>`}
   </div>
-  <section class="jugar-ya">
-    <div class="cartas"><img src="img/cartas/1e.webp" alt=""><img src="img/cartas/7o.webp" alt=""></div>
-    <h1>Truco mano a mano</h1>
-    <p>Gratis. Elegí contra quién: cada uno tiene su voz y sus mañas.</p>
-    <div class="rivales-fila">${Object.entries(PERSONAJES).map(([k, p]) => `<button class="rival-mini" data-rival="${k}">${cara(k)}<span>${p.nombre.replace(/^(El|La|Don) /, '')}</span></button>`).join('')}</div>
+  <section class="online-hero">
+    <div class="chip-online"><span class="punto"></span>${fmt(enLinea())} jugando ahora</div>
+    <h1>Jugá truco contra gente de verdad</h1>
+    <p>Mano a mano online, con reloj de ${RELOJ} segundos por jugada. Gratis.</p>
+    <div class="cartas"><img src="img/cartas/1e.webp" alt=""><img src="img/cartas/7o.webp" alt=""><img src="img/cartas/1b.webp" alt=""></div>
+    <a class="btn amarillo grande" href="#/mesa/online/15">Buscar rival</a>
+    <div class="sub-acc"><a href="#/mesa/online/30">Partido a 30</a><span>·</span><a href="#/online">Más modos</a></div>
   </section>
+  <div class="dos">
+    <a class="modo oro" href="#/desafio"><span class="icono-g">⚔️</span><b>Desafío por monedas</b><span class="gris chico">1 contra 1. El que gana se lleva el pozo.</span></a>
+    <a class="modo" href="#/amigos"><span class="icono-g">👥</span><b>Con amigos</b><span class="gris chico">Salas privadas 1v1, 2v2 y 3v3 con código.</span></a>
+  </div>
   ${enJuego.length ? `<h2>Tus copas en juego</h2><div class="grilla">${enJuego.map(t => tarjeta(t)).join('')}</div>` : ''}
   <h2>Copas <a class="ver" href="#/copas">Ver todas ›</a></h2>
-  <div class="scroll-x">${tarjeta(mundial, true)}${copas.map(t => tarjeta(t)).join('')}</div>
+  <div class="scroll-x">${mundial ? tarjeta(mundial, true) : ''}${free ? tarjeta(free) : ''}${E.torneos.filter(t => t.fase === 'inscripcion' && !t.privado && !['mundial', 'free'].includes(t.plantilla)).map(t => tarjeta(t)).join('')}</div>
   <p class="gris chico" style="margin-top:8px">El Mundial arranca en ${cuentaMundial()}.</p>
   <h2>Misiones de hoy</h2>${misionesHTML()}
+  <a class="practica-link" href="#/practica"><span class="robot">🤖</span><span><b>Práctica contra la máquina</b><br><span class="gris chico">Sin reloj y sin ranking. Para aprender o probar jugadas.</span></span><span class="der">›</span></a>
   ${pie()}`;
   $('#bono')?.addEventListener('click', () => bonoDiario(true));
-  app.querySelectorAll('[data-rival]').forEach(b => b.onclick = () => { location.hash = `#/mesa/rapida/${b.dataset.rival}/15`; });
 }
 
-function elegirRival() {
-  app.innerHTML = `<h1>Jugar gratis</h1><p class="sub">Mano a mano contra la máquina. Sin monedas. Suma experiencia para el ranking.</p>
-  <div class="segmento" id="pts" style="margin-top:16px"><button data-v="15" class="activo">A 15</button><button data-v="30">A 30</button></div>
-  <h2>Elegí rival</h2><div class="rivales">${Object.entries(PERSONAJES).map(([k, p]) => `<button class="rivalcard" data-rival="${k}">${cara(k)}<div><b>${p.nombre}</b><div class="gris">${p.frase}</div></div></button>`).join('')}</div>
-  <h2>Con amigos</h2>
-  <div class="lista">
-    <button class="item" id="privada" style="text-align:left;width:100%">🔒 <span><b>Mesa privada</b><br><span class="gris chico">Le pasás el código a un amigo</span></span><span class="der">${mon(COSTO.privado)}</span></button>
-    <div class="item gris">👥 Parejas 2 contra 2 y 3 contra 3<span class="der chico">Próximamente</span></div>
-  </div>${pie()}`;
-  let meta = 15;
-  $('#pts').onclick = e => { const b = e.target.closest('button'); if (!b) return; meta = +b.dataset.v; $('#pts').querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b)); };
-  app.querySelectorAll('[data-rival]').forEach(b => b.onclick = () => { location.hash = `#/mesa/rapida/${b.dataset.rival}/${meta}`; });
-  $('#privada').onclick = () => {
-    if (!cobrar(COSTO.privado, 'Mesa privada')) return;
-    const cod = Math.random().toString(36).slice(2, 8).toUpperCase();
-    modal(`<h2>Mesa privada lista</h2><div class="codigo">${cod}</div>
-      <p class="gris chico">Pasale este código a tu amigo. En el prototipo se sienta un bot.</p>
-      <a class="btn amarillo" data-cerrar href="#/mesa/rapida/${azar(Object.keys(PERSONAJES))}/${meta}">Sentarme</a>`);
+function reglasOnline() {
+  return `<div class="reglas">
+    <div><b>⏱ ${RELOJ} s por jugada</b><span>Si se te acaba el tiempo juega la máquina por vos (la carta más baja o "no quiero").</span></div>
+    <div><b>🚫 ${DEMORAS_EXPULSION} demoras seguidas = afuera</b><span>Perdés el partido y te cuenta como abandono.</span></div>
+    <div><b>🏳️ Abandonar</b><span>Con más de 10% de abandonos no entrás a copas ni desafíos. En 2v2 y 3v3 el castigo es más duro.</span></div>
+  </div>`;
+}
+function online() {
+  app.innerHTML = `<div class="titulo-online"><span class="chip-online"><span class="punto"></span>${fmt(enLinea())} en línea</span><h1>Jugar online</h1>
+    <p class="sub">Contra personas, con reloj. Suma al ranking y a las misiones.</p></div>
+  <div class="modos">
+    <a class="modo grande-m" href="#/mesa/online/15"><span class="icono-g">⚡</span><b>Rápido a 15</b><span class="gris chico">Unos 8 minutos. Gratis.</span></a>
+    <a class="modo grande-m" href="#/mesa/online/30"><span class="icono-g">🕰️</span><b>Clásico a 30</b><span class="gris chico">Con malas y buenas. Gratis.</span></a>
+    <a class="modo grande-m oro" href="#/desafio"><span class="icono-g">⚔️</span><b>Desafío 1v1</b><span class="gris chico">Apostás monedas, el ganador se lleva el pozo.</span></a>
+    <a class="modo grande-m" href="#/amigos"><span class="icono-g">👥</span><b>Con amigos</b><span class="gris chico">1v1, 2v2 o 3v3. Solo con código, nunca al azar.</span></a>
+  </div>
+  <h2>Reglas de la mesa online</h2>${reglasOnline()}
+  <a class="practica-link" href="#/practica"><span class="robot">🤖</span><span><b>¿Querés practicar sin presión?</b><br><span class="gris chico">Contra la máquina, sin reloj, no cuenta para nada.</span></span><span class="der">›</span></a>
+  ${pie()}`;
+}
+
+function desafio() {
+  let a = 10, meta = 15;
+  const pint = () => {
+    app.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('activo', +b.dataset.a === a));
+    app.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('activo', +b.dataset.m === meta));
+    $('#pozo').innerHTML = mon(premioDesafio(a));
+    $('#ir').innerHTML = `Buscar rival · apostar ${mon(a)}`;
   };
+  app.innerHTML = `<a class="link" href="#/online">‹ Online</a>
+  <div class="titulo-online"><h1>Desafío por monedas</h1><p class="sub">Mano a mano contra una persona que apuesta lo mismo que vos. El que gana se lleva el pozo.</p></div>
+  <h2>¿Cuánto apostás?</h2>
+  <div class="apuestas">${APUESTAS.map(x => `<button class="apuesta" data-a="${x}">${mon(x)}</button>`).join('')}</div>
+  <div class="segmento" style="margin-top:14px"><button data-m="15">A 15</button><button data-m="30">A 30</button></div>
+  <div class="card centro-txt" style="margin-top:16px"><div class="gris chico">Si ganás te llevás</div><div class="grande-num" id="pozo"></div>
+    <div class="gris chico">Pozo de las dos apuestas menos ${Math.round(CASA_DESAFIO * 100)}% de la casa</div></div>
+  <button class="btn amarillo ancho grande" id="ir" style="margin-top:14px" ${bloqueadoCopas() ? 'disabled' : ''}></button>
+  ${bloqueadoCopas() ? `<div class="aviso rojo" style="margin-top:12px">Tenés ${pctAbandono()}% de abandonos: no podés jugar desafíos hasta bajarlo.</div>` : ''}
+  <p class="gris chico" style="margin-top:12px">Tu historial: ${E.desafios.g} ganados, ${E.desafios.p} perdidos (${E.desafios.neto >= 0 ? '+' : ''}${fmt(E.desafios.neto)} monedas).</p>
+  <h2>Reglas</h2>${reglasOnline()}${pie()}`;
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { a = +b.dataset.a; pint(); });
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { meta = +b.dataset.m; pint(); });
+  $('#ir').onclick = () => { if (E.monedas < a) return faltan(a - E.monedas); location.hash = `#/mesa/desafio/${a}/${meta}`; };
+  pint();
+}
+
+function amigos() {
+  const bloq = parejasBloqueadas();
+  app.innerHTML = `<a class="link" href="#/online">‹ Online</a>
+  <div class="titulo-online"><h1>Con amigos</h1><p class="sub">Armás una sala, pasás el código y entran solo tus amigos. Las parejas nunca se arman al azar.</p></div>
+  <div class="modos">
+    <button class="modo grande-m" data-sala="1"><span class="icono-g">🂠</span><b>1 contra 1</b><span class="gris chico">Mano a mano con un amigo.</span></button>
+    <button class="modo grande-m ${bloq ? 'apagado' : ''}" data-sala="2"><span class="icono-g">👥</span><b>2 contra 2</b><span class="gris chico">Parejas: 4 amigos en la mesa.</span></button>
+    <button class="modo grande-m ${bloq ? 'apagado' : ''}" data-sala="3"><span class="icono-g">👥👤</span><b>3 contra 3</b><span class="gris chico">De a 6, con pica-pica.</span></button>
+  </div>
+  ${bloq ? `<div class="aviso rojo" style="margin-top:12px">Por abandonar partidas en pareja no podés jugar 2v2 ni 3v3 hasta el ${new Date(E.bloqueoParejas).toLocaleDateString('es-AR')}.</div>` : ''}
+  <div class="form" style="margin-top:18px"><label>¿Te pasaron un código?<div class="fila"><input id="cod" maxlength="6" placeholder="K7TRUQ" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:4px"><button class="btn" id="entrar">Entrar</button></div></label></div>
+  <h2>Abandonar en pareja se castiga fuerte</h2>
+  <div class="reglas">
+    <div><b>1er abandono</b><span>Aviso y te cuenta como abandono.</span></div>
+    ${BLOQUEO_PAREJAS.map(([n, d]) => `<div><b>${n} abandonos</b><span>${d === 1 ? '1 día' : d + ' días'} sin poder jugar 2v2 ni 3v3.</span></div>`).join('')}
+    <div><b>Por qué</b><span>Si te vas, dejás a tu compañero solo y le arruinás el partido a otros 3 o 5.</span></div>
+  </div>${pie()}`;
+  app.querySelectorAll('[data-sala]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.sala;
+    if (n > 1 && bloq) return toast('Estás bloqueado para jugar en pareja');
+    if (!cobrar(COSTO.sala, 'Sala con amigos')) return;
+    const cod = Math.random().toString(36).slice(2, 8).toUpperCase();
+    E.sala = { n, cod, f: Date.now() }; guardar(); location.hash = `#/sala/${cod}`;
+  });
+  $('#entrar').onclick = () => {
+    const c = $('#cod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length < 4) return toast('Poné el código completo');
+    E.sala = { n: 1, cod: c, f: Date.now(), invitado: true }; guardar(); location.hash = `#/sala/${c}`;
+  };
+}
+
+function sala(cod) {
+  const s = E.sala && E.sala.cod === cod ? E.sala : { n: 1, cod };
+  const n = s.n, sillas = n * 2;
+  const link = `${location.origin}${location.pathname}#/sala/${cod}`;
+  app.innerHTML = `<a class="link" href="#/amigos">‹ Con amigos</a>
+  <div class="titulo-online"><h1>Sala ${n} contra ${n}</h1><p class="sub">Pasale el código a ${sillas - 1 === 1 ? 'tu amigo' : `tus ${sillas - 1} amigos`}. ${n > 1 ? 'Elegí con quién vas de pareja.' : ''}</p></div>
+  <div class="codigo">${esc(cod)}</div>
+  <div class="botonera" style="margin-top:10px"><a class="btn verde" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Vení a jugar truco ${n} contra ${n} en Proyecto Truco. Código ${cod}: ${link}`)}">Mandar por WhatsApp</a></div>
+  <div class="mesa-amigos n${n}">
+    <div class="paño-mini"></div>
+    ${Array.from({ length: sillas }, (_, i) => {
+      const equipo = i % 2 === 0 ? 'nos' : 'ellos';
+      return `<div class="silla ${equipo} s${i}">${i === 0 ? avYo('m') : '<span class="cara vacia">+</span>'}<small>${i === 0 ? esc(E.apodo) : 'Esperando…'}</small></div>`;
+    }).join('')}
+  </div>
+  <div class="aviso" style="margin-top:14px">${n === 1 ? 'En el prototipo, si tu amigo no entra, podés jugar contra la máquina para probar la mesa.' : 'Las partidas de 2v2 y 3v3 necesitan el servidor en vivo: en el prototipo se ve la sala, pero todavía no se pueden jugar.'}</div>
+  ${n === 1 ? `<a class="btn amarillo ancho" style="margin-top:12px" href="#/mesa/bot/${azar(Object.keys(PERSONAJES))}/15">Probar la mesa</a>` : ''}
+  ${pie()}`;
+}
+
+function practica() {
+  let meta = 15;
+  app.innerHTML = `<a class="link" href="#/online">‹ Online</a>
+  <div class="titulo-practica"><span class="robot g">🤖</span><div><h1>Práctica contra la máquina</h1><p class="sub">Sin reloj, sin monedas, no cuenta para el ranking ni las misiones.</p></div></div>
+  <div class="segmento" id="pts" style="margin-top:16px"><button data-v="15" class="activo">A 15</button><button data-v="30">A 30</button></div>
+  <h2>Elegí la máquina</h2><div class="rivales">${Object.entries(PERSONAJES).map(([k, p]) => `<button class="rivalcard" data-rival="${k}">${cara(k)}<div><b>${p.nombre} <span class="chip">BOT</span></b><div class="gris">${p.frase}</div></div></button>`).join('')}</div>
+  <p class="gris chico" style="margin-top:12px">Llevás ${E.practica.pg} ganados de ${E.practica.pj} en práctica.</p>${pie()}`;
+  $('#pts').onclick = e => { const b = e.target.closest('button'); if (!b) return; meta = +b.dataset.v; $('#pts').querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b)); };
+  app.querySelectorAll('[data-rival]').forEach(b => b.onclick = () => { location.hash = `#/mesa/bot/${b.dataset.rival}/${meta}`; });
 }
 
 function lista() {
@@ -375,25 +508,32 @@ function premiar(t) {
   if (t.fase !== 'fin' || t.cobrado) return;
   t.cobrado = true;
   if (t.puesto === 1) { E.copasGanadas++; sumarXP(t.tipo === 'mundial' ? XP.mundial : XP.copa); }
+  const c = t.podio && t.podio[0];
+  if (c) E.campeones.unshift({ f: Date.now(), nombre: c === T.YO ? E.apodo : T.nombre(t, c), yo: c === T.YO, copa: t.nombre, premio: T.premios(t)[0] });
   if (t.premio) setTimeout(() => acreditar(t.premio, `Premio ${t.nombre}`), 900);
 }
 
 function grupos(t) {
-  const n = id => (id === T.YO ? esc(E.apodo) : esc(T.nombre(t, id)));
+  const n = id => (id === T.YO ? E.apodo : T.nombre(t, id));
   return `<div class="grupos">${t.grupos.map(g => {
     const tb = T.tabla(t, g);
     return `<div class="grupo"><h4>GRUPO ${g.letra}</h4><table>
       <tr><th>#</th><th>Jugador</th><th>PJ</th><th>PG</th><th>Dif</th><th>Pts</th></tr>
-      ${tb.map((f, i) => `<tr class="${i < 2 && f.pj ? 'pasa' : ''} ${f.id === T.YO ? 'yo' : ''}"><td>${i + 1}</td><td>${n(f.id)}</td><td>${f.pj}</td><td>${f.pg}</td><td>${f.tf - f.tc > 0 ? '+' : ''}${f.tf - f.tc}</td><td><b>${f.pts}</b></td></tr>`).join('')}
+      ${tb.map((f, i) => `<tr class="${i < 2 && f.pj ? 'pasa' : ''} ${f.id === T.YO ? 'yo' : ''}"><td>${i + 1}</td><td><span class="jug">${f.id === T.YO ? avYo('xs') : fotoDe(n(f.id))}<span>${esc(n(f.id))}</span></span></td><td>${f.pj}</td><td>${f.pg}</td><td>${f.tf - f.tc > 0 ? '+' : ''}${f.tf - f.tc}</td><td><b>${f.pts}</b></td></tr>`).join('')}
     </table></div>`;
   }).join('')}</div><p class="gris chico" style="margin-top:10px">Pasan los 2 primeros. Ganar = 3 puntos. Desempate: el partido entre ellos, después diferencia de tantos.</p>`;
 }
+// Llaves estilo cuadro de Mundial: foto, nombre y resultado de cada uno, líneas que unen los cruces y el campeón al final
+function ladoC(t, id, r, estado) {
+  const yo = id === T.YO, nom = yo ? E.apodo : id ? T.nombre(t, id) : null;
+  return `<div class="lado-c ${estado} ${yo ? 'yo' : ''}">${nom ? (yo ? avYo('xs') : fotoDe(nom)) : '<span class="cara xs vacia"></span>'}
+    <span class="n">${nom ? esc(nom) : 'A definir'}</span><span class="r">${r ?? ''}</span></div>`;
+}
 function cruce(t, p, extra = '') {
-  const jug = p.ra !== null;
-  const nom = id => id === T.YO ? esc(E.apodo) : id ? esc(T.nombre(t, id)) : 'A definir';
-  const lado = (id, r, gana) => `<div class="${jug ? (gana ? 'gana' : 'pierde') : ''} ${id === T.YO ? 'yo' : ''}"><span>${nom(id)}</span><span>${jug ? r : ''}</span></div>`;
+  const jug = p.ra !== null && p.ra !== undefined;
   const mio = p.a === T.YO || p.b === T.YO;
-  return `<div class="cruce ${mio ? 'mio' : ''} ${extra}">${lado(p.a, p.ra, p.ra > p.rb)}${lado(p.b, p.rb, p.rb > p.ra)}</div>`;
+  const e = gana => (jug ? (gana ? 'gana' : 'pierde') : '');
+  return `<div class="slot ${mio ? 'mio' : ''} ${extra}">${ladoC(t, p.a, jug ? p.ra : null, e(p.ra > p.rb))}${ladoC(t, p.b, jug ? p.rb : null, e(p.rb > p.ra))}</div>`;
 }
 function llaves(t) {
   if (!t.llaves.length) {
@@ -403,8 +543,20 @@ function llaves(t) {
   const cols = [...t.llaves];
   let n = cols[cols.length - 1].length;
   while (n > 1) { n /= 2; cols.push(Array.from({ length: n }, () => ({ a: null, b: null, ra: null, rb: null }))); }
-  return `<div class="llaves">${cols.map(r => `<div class="ronda"><h4>${T.RONDAS[r.length * 2]}</h4>${r.map(p => cruce(t, p)).join('')}
-    ${r.length === 1 && t.tercero_activo ? `<h4 style="margin-top:18px">Tercer puesto</h4>${cruce(t, t.tercero || { a: null, b: null, ra: null, rb: null }, 'tercero')}` : ''}</div>`).join('')}</div>`;
+  const fin = cols[cols.length - 1][0];
+  const campeon = fin && fin.ra !== null ? (fin.ra > fin.rb ? fin.a : fin.b) : null;
+  const nomC = campeon === T.YO ? E.apodo : campeon ? T.nombre(t, campeon) : null;
+  const col = (r, i) => {
+    const duos = r.length === 1 ? [r] : Array.from({ length: r.length / 2 }, (_, k) => [r[2 * k], r[2 * k + 1]]);
+    return `<div class="ronda ${i < cols.length - 1 ? 'con-linea' : 'ultima'} ${i > 0 ? 'con-entrada' : ''}"><h4>${T.CORTO[r.length * 2]}</h4>
+      <div class="cruces">${duos.map(d => `<div class="duo ${d.length === 1 ? 'solo' : ''}">${d.map(p => `<div class="par">${cruce(t, p)}</div>`).join('')}</div>`).join('')}</div></div>`;
+  };
+  return `<div class="cuadro">${cols.map(col).join('')}
+    <div class="ronda campeon-col"><h4>Campeón</h4><div class="cruces"><div class="campeon-slot ${campeon ? 'listo' : ''}">
+      <div class="copa-ic">🏆</div>${campeon ? `${campeon === T.YO ? avYo('m') : fotoDe(nomC, 'm')}<b>${esc(nomC)}</b>` : '<span class="gris chico">A definir</span>'}</div></div></div>
+  </div>
+  ${t.tercero_activo ? `<h4 class="tercer">Tercer puesto</h4><div style="max-width:240px">${cruce(t, t.tercero || { a: null, b: null, ra: null, rb: null }, 'tercero')}</div>` : ''}
+  <p class="gris chico" style="margin-top:8px">Deslizá para ver todo el cuadro.</p>`;
 }
 function premios(t) {
   const pr = T.premios(t);
@@ -459,24 +611,40 @@ function unirse() {
   };
 }
 
-function posicion(tipo) {
-  const yo = tipo === 'sem' ? E.xpSem : E.xp;
-  return 1 + E.ranking.filter(r => (tipo === 'sem' ? r.sem : r.xp) > yo).length;
+// Ranking de campeones (pedido 16/12): quién ganó más copas hoy, esta semana, este mes y en total. Más el de experiencia.
+const PERIODOS = { dia: ['Hoy', 'Copas ganadas hoy.'], semana: ['Semana', 'Copas ganadas desde el lunes. El top 3 cobra el lunes: 150, 80 y 40 monedas.'],
+  mes: ['Mes', 'Copas ganadas este mes. El campeón del mes se lleva 500 monedas y el marco dorado.'], global: ['Global', 'Todas las copas desde que existe el sitio.'], xp: ['XP', 'Experiencia: ganar 20, perder 5, una copa 100, el Mundial 300.'] };
+function desdePeriodo(k) {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  if (k === 'dia') return +d;
+  if (k === 'semana') { d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return +d; }
+  if (k === 'mes') { d.setDate(1); return +d; }
+  return 0;
 }
-function ranking(tab = 'sem') {
-  const campo = tab === 'global' ? 'xp' : 'sem';
-  const filas = [...E.ranking.map(r => ({ ...r, yo: false })), { nombre: E.apodo, xp: E.xp, sem: E.xpSem, copas: E.copasGanadas, yo: true }]
-    .sort((a, b) => b[campo] - a[campo]);
-  const mia = filas.findIndex(f => f.yo);
-  const mostrar = filas.slice(0, 25).concat(mia >= 25 ? [filas[mia]] : []);
-  app.innerHTML = `<h1>Ranking</h1><p class="sub">${campo === 'sem' ? 'Arranca de cero cada lunes. El top 10 cobra: 1º 100 monedas, 2º 60, 3º 40, del 4º al 10º 15.' : 'Toda la experiencia: ganar 20, perder 5, una copa 100, el Mundial 300.'}</p>
-  <div class="tabs"><a class="${campo === 'sem' ? 'activo' : ''}" href="#/ranking/sem">Semanal</a><a class="${campo === 'xp' ? 'activo' : ''}" href="#/ranking/global">Global</a></div>
-  <div class="grupo"><table><tr><th>#</th><th>Jugador</th><th>Nivel</th><th>Copas</th><th>XP</th></tr>
-  ${mostrar.map(f => {
-    const pos = filas.indexOf(f) + 1, nv = nivel(f.xp);
-    return `<tr class="${f.yo ? 'yo' : ''}"><td>${pos <= 3 ? ['🥇', '🥈', '🥉'][pos - 1] : pos}</td><td>${esc(f.nombre)}</td><td>${nv.n}</td><td>${f.copas}</td><td><b>${fmt(f[campo])}</b></td></tr>`;
-  }).join('')}</table></div>${pie()}`;
+function ranking(tab = 'semana') {
+  if (!PERIODOS[tab]) tab = 'semana';
+  const tabs = `<div class="tabs">${Object.entries(PERIODOS).map(([k, [n]]) => `<a class="${k === tab ? 'activo' : ''}" href="#/ranking/${k}">${n}</a>`).join('')}</div>`;
+  let filas;
+  if (tab === 'xp') {
+    filas = [...E.ranking.map(r => ({ nombre: r.nombre, v: r.xp, yo: false })), { nombre: E.apodo, v: E.xp, yo: true }];
+  } else {
+    const desde = desdePeriodo(tab), cuenta = {};
+    E.campeones.filter(c => c.f >= desde).forEach(c => { const x = cuenta[c.nombre] ||= { nombre: c.nombre, v: 0, premio: 0, yo: c.yo }; x.v++; x.premio += c.premio; });
+    filas = Object.values(cuenta);
+    if (!filas.some(f => f.yo)) filas.push({ nombre: E.apodo, v: 0, premio: 0, yo: true });
+  }
+  filas.sort((a, b) => b.v - a.v || (b.premio || 0) - (a.premio || 0));
+  const top = filas.slice(0, 3), resto = filas.slice(3, 25), mia = filas.findIndex(f => f.yo);
+  const unidad = v => tab === 'xp' ? `${fmt(v)} XP` : `${v} copa${v === 1 ? '' : 's'}`;
+  const ultimos = tab === 'xp' ? '' : `<h2>Últimos campeones</h2><div class="lista">${E.campeones.slice(0, 8).map(c => `<div class="item">${c.yo ? avYo('xs') : fotoDe(c.nombre)}<span style="min-width:0"><b>${esc(c.nombre)}</b><br><span class="gris chico">${esc(c.copa)} · ${hace(c.f)}</span></span><span class="der">${mon(c.premio)}</span></div>`).join('')}</div>`;
+  app.innerHTML = `<h1>Ranking</h1><p class="sub">${PERIODOS[tab][1]}</p>${tabs}
+  ${top.length && top[0].v ? `<div class="podio3">${[1, 0, 2].map(i => top[i] ? `<div class="p${i + 1} ${top[i].yo ? 'yo' : ''}">${top[i].yo ? avYo(i ? 'm' : 'g') : fotoDe(top[i].nombre, i ? 'm' : 'g')}<b class="elipsis">${esc(top[i].nombre)}</b><span class="gris chico">${unidad(top[i].v)}</span><div class="escalon">${i + 1}</div></div>` : '<div></div>').join('')}</div>`
+    : `<div class="aviso" style="margin-top:12px">Todavía nadie ganó una copa en este período. ¡Puede ser la tuya!</div>`}
+  <div class="podio-lista">${resto.map((f, k) => `<div class="fila-rk ${f.yo ? 'yo' : ''}"><span class="pos">${k + 4}</span>${f.yo ? avYo('xs') : fotoDe(f.nombre)}<span class="n">${esc(f.nombre)}</span><span class="v">${unidad(f.v)}</span></div>`).join('')}
+    ${mia >= 25 ? `<div class="fila-rk yo"><span class="pos">${mia + 1}</span>${avYo('xs')}<span class="n">${esc(E.apodo)}</span><span class="v">${unidad(filas[mia].v)}</span></div>` : ''}</div>
+  ${ultimos}${pie()}`;
 }
+const hace = f => { const m = Math.floor((Date.now() - f) / 6e4); return m < 60 ? `hace ${Math.max(1, m)} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} d`; };
 
 // ===== Tienda =====
 const ofertaDelDia = () => { const d = new Date(); return ['p300', 'p700', 'p1600'][(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % 3]; };
@@ -495,21 +663,21 @@ function entregar(id) {
   const n = monedasDe(id);
   E.compras++;
   if (id === 'arranque' && !E.avatares.includes(ARRANQUE.avatar)) E.avatares.push(ARRANQUE.avatar);
-  if (id === 'vip') { E.vip = Math.max(Date.now(), E.vip) + VIP.dias * DIA; }
-  acreditar(n, id === 'vip' ? 'Pase VIP 30 días' : id === 'arranque' ? 'Pack de arranque' : `Pack ${fmt(n)} monedas`);
+  if (id === 'vip') { E.vip = Math.max(Date.now(), E.vip) + VIP.dias * DIA; E.vipSub = { activa: true, desde: Date.now(), proximo: E.vip }; }
+  acreditar(n, id === 'vip' ? 'Suscripción VIP' : id === 'arranque' ? 'Pack de arranque' : `Pack ${fmt(n)} monedas`);
   relator('r_monedas', true);
   Sonido.efecto('victoria', { vol: .4 });
 }
 function comprar(id) {
   const n = monedasDe(id), p = precioDe(id);
-  const que = id === 'vip' ? `Pase VIP: ${VIP.entrada} monedas ahora + ${VIP.diario} por día + bono doble, 30 días` : `${fmt(n)} monedas${id === 'arranque' ? ' + avatar ' + ARRANQUE.avatar : ''}`;
-  const m = modal(`<h2>Confirmar compra</h2><p style="font-size:15px">${que}</p><div class="grande">${pesos(p)}</div>
+  const que = id === 'vip' ? `Suscripción VIP: ${VIP.entrada} monedas ahora + ${VIP.diario} por día + bono doble. Se renueva sola cada mes; la cancelás cuando quieras.` : `${fmt(n)} monedas${id === 'arranque' ? ' + avatar ' + ARRANQUE.avatar : ''}`;
+  const m = modal(`<h2>${id === 'vip' ? 'Suscribirme a VIP' : 'Confirmar compra'}</h2><p style="font-size:15px">${que}</p><div class="grande">${pesos(p)}${id === 'vip' ? '<small class="gris" style="font-size:16px"> /mes</small>' : ''}</div>
     <button class="btn amarillo ancho" id="ok">Pagar con Mercado Pago</button><button class="btn fantasma ancho" data-cerrar>Cancelar</button>
     <p class="gris chico">${PAGOS.activo() ? 'Te llevamos a Mercado Pago: tarjeta, dinero en cuenta o efectivo.' : 'Prototipo: el pago es simulado, no se cobra nada.'}</p>`);
   $('#ok', m).onclick = async () => {
     if (PAGOS.activo()) {
       $('#ok', m).disabled = true; $('#ok', m).textContent = 'Abriendo Mercado Pago…';
-      try { await PAGOS.pagar(id, E.apodo); } catch (e) { toast(e.message); m.remove(); }
+      try { await (id === 'vip' ? PAGOS.suscribir(E.apodo) : PAGOS.pagar(id, E.apodo)); } catch (e) { toast(e.message); m.remove(); }
       return;
     }
     m.remove(); entregar(id); ir();
@@ -533,7 +701,7 @@ let relojTienda = null;
 function tienda() {
   clearInterval(relojTienda);
   const of = ofertaDelDia();
-  const pila = i => '<span class="moneda">$</span>'.repeat(Math.min(i + 2, 6));
+  const pila = i => MON.repeat(Math.min(i + 2, 6));
   app.innerHTML = `<h1>Tienda</h1>
   <p class="sub">Jugar es gratis. Las monedas son para copas, torneos privados y tu perfil. No se cambian por plata.</p>
   ${hayArranque() ? `<h2>Solo para vos, una vez</h2>
@@ -555,11 +723,11 @@ function tienda() {
       <button class="btn ${k.dest ? 'amarillo' : ''}">${pesos(k.p)}</button>
       <div class="ahorro">${rinde >= 1.2 ? `Rinde ${rinde.toFixed(1).replace('.', ',')}× más` : ''}</div></div>`; }).join('')}</div>
   <p class="gris chico" style="margin-top:10px;text-align:center">Precios finales en pesos, IVA incluido. "Rinde" compara contra el pack de 50.</p>
-  <h2>Pase VIP</h2>
-  <div class="vip"><div class="fila" style="justify-content:space-between"><b style="font-size:18px">👑 VIP · 30 días</b><span class="chip violeta">${esVip() ? 'Activo hasta ' + new Date(E.vip).toLocaleDateString('es-AR') : pesos(Math.round(VIP.p / (VIP.entrada + VIP.diario * VIP.dias))) + ' por moneda'}</span></div>
-    <ul><li>${VIP.entrada} monedas apenas lo comprás</li><li>${VIP.diario} monedas extra cada día que entrás</li><li>Bono diario doble y sin tope de ${TOPE_BONO}</li><li>Marco dorado en tu foto</li></ul>
-    <div class="gris chico">Son hasta ${fmt(VIP.entrada + VIP.diario * VIP.dias)} monedas en el mes por ${pesos(VIP.p)}. Pago único: no se renueva solo.</div>
-    <button class="btn blanco" data-comprar="vip">${esVip() ? 'Sumar 30 días más' : 'Hacerme VIP'} · ${pesos(VIP.p)}</button></div>
+  <h2>VIP mensual</h2>
+  <div class="vip"><div class="fila" style="justify-content:space-between;flex-wrap:wrap"><b style="font-size:18px">👑 Suscripción VIP</b><span class="chip violeta">${esVip() ? (E.vipSub?.activa ? 'Se renueva el ' + new Date(E.vipSub.proximo).toLocaleDateString('es-AR') : 'Activo hasta ' + new Date(E.vip).toLocaleDateString('es-AR')) : pesos(VIP.p) + ' por mes'}</span></div>
+    <ul><li>${VIP.entrada} monedas cada mes, apenas se cobra</li><li>${VIP.diario} monedas extra cada día que entrás</li><li>Bono diario doble y sin tope de ${TOPE_BONO}</li><li>Marco dorado en tu foto y en las llaves</li></ul>
+    <div class="gris chico">Son hasta ${fmt(VIP.entrada + VIP.diario * VIP.dias)} monedas por mes. Se cobra sola cada mes con Mercado Pago y la cancelás cuando quieras, sin llamar a nadie.</div>
+    ${E.vipSub?.activa ? '<button class="btn fantasma" id="cancelarVip">Cancelar suscripción</button>' : `<button class="btn blanco" data-comprar="vip">Suscribirme · ${pesos(VIP.p)}/mes</button>`}</div>
   <div class="pagos-logo">🔒 Pagos con Mercado Pago${PAGOS.activo() ? '' : ' · en el prototipo es simulado'}</div>
   <div class="pagos-logo" style="flex-wrap:wrap;gap:14px"><a class="link" href="#/tienda" id="arrep">Botón de arrepentimiento</a><a class="link" href="#/tienda" id="tyc">Términos y condiciones</a><span>Si sos menor, pedile a un adulto.</span></div>
   <h2>Gratis</h2><div class="lista">
@@ -572,6 +740,11 @@ function tienda() {
   $('#arranque')?.addEventListener('click', () => comprar('arranque'));
   $('#arrep').onclick = e => { e.preventDefault(); modal(`<h2>Botón de arrepentimiento</h2><p class="gris">Tenés 10 días corridos desde la compra para arrepentirte (Ley 24.240 y Res. 424/2020), siempre que no hayas usado las monedas. Escribinos y te devolvemos el pago por el mismo medio.</p><p class="gris chico">En el sitio real va un formulario con tu número de compra.</p><button class="btn ancho" data-cerrar>Entendido</button>`); };
   $('#tyc').onclick = e => { e.preventDefault(); modal(`<h2>Términos (resumen)</h2><p class="gris" style="text-align:left;line-height:1.5">• Las monedas son un bien virtual para jugar dentro del sitio: no se cambian por plata ni premios en efectivo.<br>• Los premios de las copas son monedas.<br>• Precios finales en pesos, IVA incluido.<br>• Menores: con autorización de un adulto.</p><p class="gris chico">Texto de ejemplo: revisarlo con un abogado antes de cobrar.</p><button class="btn ancho" data-cerrar>Cerrar</button>`); };
+  $('#cancelarVip')?.addEventListener('click', () => {
+    const m = modal(`<h2>¿Cancelar VIP?</h2><p class="gris">No se te cobra más. Seguís siendo VIP hasta el ${new Date(E.vip).toLocaleDateString('es-AR')}.</p>
+      <button class="btn amarillo ancho" data-cerrar>Seguir con VIP</button><button class="btn fantasma ancho" id="siC">Cancelar</button>`);
+    $('#siC', m).onclick = () => { E.vipSub.activa = false; guardar(); m.remove(); toast('Suscripción cancelada'); tienda(); };
+  });
   $('#bono').onclick = () => bonoDiario(true);
   $('#salva').onclick = () => { E.salvavidas = semana(); acreditar(SALVAVIDAS, 'Salvavidas'); tienda(); };
   relojTienda = setInterval(() => {
@@ -608,7 +781,7 @@ function perfil() {
     <div class="gris chico" style="margin-top:4px">${fmt(E.xp)} XP${nv.hasta ? ` · faltan ${fmt(nv.hasta - E.xp)}` : ''}</div></div></div>
   <div class="stats">
     <div class="card"><span class="gris chico">Monedas</span><b>${mon(E.monedas)}</b></div>
-    <div class="card"><span class="gris chico">Ganados</span><b>${E.pg}/${E.pj}</b></div>
+    <div class="card"><span class="gris chico">Ganados online</span><b>${E.pg}/${E.pj}</b></div>
     <div class="card"><span class="gris chico">Copas</span><b>${E.copasGanadas} 🏆</b></div>
     <div class="card"><span class="gris chico">Abandonos</span><b>${pctAbandono()}%</b></div>
   </div>
@@ -625,15 +798,14 @@ function perfil() {
     <label>Música <input type="range" min="0" max="1" step="0.05" value="${c.musica}" data-s="musica"></label>
     <label>Efectos <input type="range" min="0" max="1" step="0.05" value="${c.efectos}" data-s="efectos"></label>
     <label>Voces <input type="range" min="0" max="1" step="0.05" value="${c.voces}" data-s="voces"></label>
-    <label>Cuánto hablan <select id="charla">${Object.entries(CHARLA).map(([k, v]) => `<option value="${k}" ${charla() === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Tu voz al cantar <select id="miVoz">${Object.entries(VOCES_JUGADOR).map(([k, v]) => `<option value="${k}" ${c.miVoz === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Silenciar todo <input type="checkbox" id="mudo" ${c.mudo ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--amarillo)"></label>
   </div>
+  ${E.expulsiones || E.abandParejas ? `<p class="gris chico" style="margin-top:10px">Expulsiones por demora: ${E.expulsiones} · Abandonos en pareja: ${E.abandParejas}</p>` : ''}
   <h2>Tus copas</h2><div class="lista">${mios.length ? mios.map(t => `<a class="item" href="#/torneo/${t.id}">${esc(t.nombre)}<span class="der">${t.fase === 'fin' ? (typeof t.puesto === 'number' ? t.puesto + 'º' : 'Afuera') : T.etapaActual(t)}</span></a>`).join('') : '<div class="item gris">Todavía no jugaste ninguna.</div>'}</div>
   <div class="botonera" style="margin-top:22px"><a class="btn" href="#/ranking">Ver ranking</a><button class="btn fantasma" id="reset">Reiniciar prototipo</button></div>${pie()}`;
   app.querySelectorAll('[data-s]').forEach(r => r.oninput = () => Sonido.set(r.dataset.s, +r.value));
   $('#miVoz').onchange = e => { Sonido.set('miVoz', e.target.value); if (e.target.value !== 'no') Sonido.voz(e.target.value, 'truco'); };
-  $('#charla').onchange = e => Sonido.set('charla', e.target.value);
   $('#mudo').onchange = e => Sonido.set('mudo', e.target.checked);
   $('#foto').onclick = () => $('#archivo').click();
   $('#archivo').onchange = e => subirFoto(e.target.files[0]);
@@ -654,43 +826,105 @@ function perfil() {
 
 function pie() {
   return `<p class="pie">Proyecto Truco · prototipo. Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
-  Voces generadas con ElevenLabs. Música original de Proyecto Truco. Las monedas no se pueden cambiar por plata.</p>`;
+  Voces generadas con ElevenLabs. Música original de Proyecto Truco, tocada con los instrumentos de MuseScore General (MIT). Las monedas no se pueden cambiar por plata.</p>`;
 }
 
 // ===== Mesa de juego =====
+// Modos: 'online' (gente, con reloj), 'desafio' (online con apuesta), 'copa' (partido de una copa, con reloj) y
+// 'bot' (práctica, sin reloj, no cuenta). En el prototipo del otro lado juega la máquina haciéndose pasar por una persona.
 let P = null, timer = null, ctx = null, envAbierto = false;
 const vistas = new Set();
-function pararMesa() { clearTimeout(timer); timer = null; P = null; }
+const conReloj = () => ctx && ctx.modo !== 'bot';
+function pararMesa() { clearTimeout(timer); timer = null; pararReloj(); clearTimeout(buscando); P = null; const a = $('#acc'); if (a) a.innerHTML = ''; }
 
+let buscando = null;
 function mesa(arg, sub) {
-  const t = arg && arg !== 'rapida' ? torneo(arg) : null;
-  const partes = location.hash.split('/');
-  let rivalKey = PERSONAJES[sub] ? sub : 'tano', meta = +(partes[4] || 15) === 30 ? 30 : 15, etapa = 'Partida libre', rival;
-  if (t) {
-    const m = T.miPartido(t);
-    if (!m) { location.hash = `#/torneo/${t.id}`; return; }
-    rival = T.nombre(t, T.rivalDe(t, m.p)); rivalKey = personajeDe(rival); meta = t.meta; etapa = `${t.nombre} · ${m.etapa}`;
-  } else rival = PERSONAJES[rivalKey].nombre;
-  const pj = PERSONAJES[rivalKey];
-  const decisivo = t && /Final|Semi|Tercer/.test(etapa);
-  ctx = { t, rival, etapa, pj, rivalKey, voz: pj.voz, hash: location.hash };
-  P = new Truco.Partida({ meta, nombres: [E.apodo, rival] });
+  const partes = location.hash.replace(/^#\/?/, '').split('/');
+  const cfg = { hash: location.hash, apuesta: 0 };
+  if (arg === 'bot') {
+    Object.assign(cfg, { modo: 'bot', rivalKey: PERSONAJES[sub] ? sub : 'tano', meta: +partes[3] === 30 ? 30 : 15, etapa: 'Práctica', volver: '#/practica' });
+    cfg.rival = PERSONAJES[cfg.rivalKey].nombre;
+    return arrancarMesa(cfg);
+  }
+  if (arg === 'online' || arg === 'desafio') {
+    const ap = arg === 'desafio' ? (APUESTAS.includes(+sub) ? +sub : 10) : 0;
+    const meta = arg === 'desafio' ? (+partes[3] === 30 ? 30 : 15) : (+sub === 30 ? 30 : 15);
+    if (ap && bloqueadoCopas()) { location.hash = '#/desafio'; return; }
+    if (ap && E.monedas < ap) { location.hash = '#/desafio'; setTimeout(() => faltan(ap - E.monedas), 50); return; }
+    const rival = T.bots(1)[0].nombre;
+    Object.assign(cfg, { modo: arg, meta, apuesta: ap, rival, rivalKey: personajeDe(rival), volver: ap ? '#/desafio' : '#/online',
+      etapa: ap ? `Desafío por ${ap}` : meta === 30 ? 'Clásico a 30' : 'Rápido a 15' });
+    return buscarRival(cfg);
+  }
+  const t = torneo(arg);
+  if (!t) return lista();
+  const m = T.miPartido(t);
+  if (!m) { location.hash = `#/torneo/${t.id}`; return; }
+  const rival = T.nombre(t, T.rivalDe(t, m.p));
+  arrancarMesa(Object.assign(cfg, { modo: 'copa', t, rival, rivalKey: personajeDe(rival), meta: t.meta, etapa: `${t.nombre} · ${m.etapa}`, volver: '#/torneo/' + t.id }));
+}
+
+// Buscando rival: radar con tu foto, a los pocos segundos aparece alguien de nivel parecido
+function buscarRival(cfg) {
+  document.body.classList.add('en-mesa');
+  app.innerHTML = '<div class="mesa-pag"></div>';
+  let s = 0;
+  const m = modal(`<div class="radar">${avYo('g')}<i></i><i></i><i></i></div><h2>Buscando rival…</h2>
+    <p class="gris" id="seg">0:00 · ${esc(cfg.etapa)}</p>${cfg.apuesta ? `<p class="chico">Pozo: ${mon(premioDesafio(cfg.apuesta))}</p>` : ''}
+    <button class="btn fantasma ancho" id="cancelar">Cancelar</button>`, null, true);
+  const tic = setInterval(() => { s++; const e = $('#seg', m); if (e) e.textContent = `0:${String(s).padStart(2, '0')} · ${cfg.etapa}`; else clearInterval(tic); }, 1000);
+  $('#cancelar', m).onclick = () => { clearInterval(tic); clearTimeout(buscando); m.remove(); location.hash = cfg.volver; };
+  Sonido.musica('lobby');
+  buscando = setTimeout(() => {
+    clearInterval(tic);
+    const nv = Math.max(1, nivel().n + Math.round(Math.random() * 2 - 1));
+    $('div', m).innerHTML = `<h2>¡Rival encontrado!</h2><div class="vs-enc">${avYo('g')}<span class="vs-x">VS</span>${fotoDe(cfg.rival, 'g')}</div>
+      <p><b>${esc(E.apodo)}</b> contra <b>${esc(cfg.rival)}</b></p><p class="gris chico">Nivel ${nv} · ${cfg.etapa}${cfg.apuesta ? ` · apuestan ${cfg.apuesta} cada uno` : ''}</p>`;
+    Sonido.efecto('canto', { vol: .6 });
+    buscando = setTimeout(() => {
+      m.remove();
+      if (cfg.apuesta && !cobrar(cfg.apuesta, `Desafío contra ${cfg.rival}`)) { location.hash = '#/desafio'; return; }
+      arrancarMesa(cfg);
+    }, 1800);
+  }, 2200 + Math.random() * 2600);
+}
+
+function anotador(n, meta) {
+  // los tantos en la mesa como en el anotador de papel: cuadraditos de 5 con la diagonal (a 30: malas y buenas)
+  const grupos = meta / 5, out = [];
+  for (let g = 0; g < grupos; g++) {
+    const v = Math.max(0, Math.min(5, n - g * 5));
+    out.push(`<svg class="cuadrito ${meta === 30 && g === 3 ? 'buenas' : ''}" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1"/>${v >= 1 ? '<path d="M3 3v14"/>' : ''}${v >= 2 ? '<path d="M3 3h14"/>' : ''}${v >= 3 ? '<path d="M17 3v14"/>' : ''}${v >= 4 ? '<path d="M3 17h14"/>' : ''}${v >= 5 ? '<path d="M3 17 17 3"/>' : ''}</svg>`);
+  }
+  return out.join('');
+}
+
+function arrancarMesa(cfg) {
+  const pj = PERSONAJES[cfg.rivalKey];
+  const decisivo = cfg.t && /Final|Semi|Tercer/.test(cfg.etapa);
+  ctx = { ...cfg, pj, voz: pj.voz, demoras: 0 };
+  P = new Truco.Partida({ meta: cfg.meta, nombres: [E.apodo, cfg.rival] });
   P.on(ev => alEvento(ev));
   envAbierto = false;
+  document.body.classList.add('en-mesa');
   Sonido.musica(decisivo ? 'final' : 'mesa');
-  app.innerHTML = `<div class="mesa-pag">
-    <div class="mesa-top"><a class="icono" href="${t ? '#/torneo/' + t.id : '#/jugar'}" aria-label="Salir">‹</a><span class="etapa">${esc(etapa)} · a ${meta}</span>
+  const on = conReloj();
+  const caraRival = ctx.modo === 'bot' ? cara(cfg.rivalKey, true) : fotoDe(cfg.rival, 'm');
+  app.innerHTML = `<div class="mesa-pag ${on ? 'es-online' : 'es-practica'}">
+    <div class="mesa-top"><a class="icono" href="${cfg.volver}" aria-label="Salir">‹</a>
+      <span class="modo-chip ${on ? 'on' : 'off'}">${on ? '<span class="punto"></span>EN VIVO' : '🤖 PRÁCTICA'}</span>
+      <span class="etapa">${esc(cfg.etapa)} · a ${cfg.meta}</span>
+      ${cfg.apuesta ? `<span class="pozo-mesa">${mon(premioDesafio(cfg.apuesta))}</span>` : ''}
       <button class="icono" id="mesaSonido" aria-label="Sonido"><svg><use href="#i-${Sonido.cfg.mudo ? 'mudo' : 'sonido'}"/></svg></button></div>
-    <div class="marcador">
-      <div class="lado">${avYo('')}<span class="nombre">${esc(E.apodo)}</span></div>
-      <div class="fila" style="gap:4px"><span class="pts" id="p0">0</span><span class="medio">–</span><span class="pts" id="p1">0</span></div>
-      <div class="lado der">${cara(rivalKey, true)}<span class="nombre">${esc(rival)}</span></div>
-    </div>
     <div class="paño" id="paño">
+      <div class="jugador arriba">${caraRival}<div class="info"><b class="elipsis">${esc(cfg.rival)}${ctx.modo === 'bot' ? ' <span class="chip">BOT</span>' : ''}</b><span class="tanto" id="tanto1"></span></div>
+        <div class="marca"><span class="pts" id="p1">0</span><span class="anotador" id="a1"></span></div><div class="reloj-j" id="reloj1"><i></i></div></div>
       <div class="mano rival" id="manoRival"></div>
       <div class="centro" id="centro"></div>
       <div class="estado" id="estado"></div>
       <div class="mano mia" id="manoMia"></div>
+      <div class="jugador abajo">${avYo('m')}<div class="info"><b class="elipsis">${esc(E.apodo)}</b><span class="tanto" id="tanto0"></span></div>
+        <div class="marca"><span class="pts" id="p0">0</span><span class="anotador" id="a0"></span></div><div class="reloj-j" id="reloj0"><i></i></div></div>
     </div>
     <div class="acciones" id="acc"></div>
     <details class="registro"><summary>Lo que pasó</summary><div id="log"></div></details>
@@ -701,11 +935,9 @@ function mesa(arg, sub) {
       <label>Música <input type="range" min="0" max="1" step="0.05" value="${c.musica}" data-s="musica"></label>
       <label>Efectos <input type="range" min="0" max="1" step="0.05" value="${c.efectos}" data-s="efectos"></label>
       <label>Voces <input type="range" min="0" max="1" step="0.05" value="${c.voces}" data-s="voces"></label>
-      <label>Cuánto hablan <select id="charlaM">${Object.entries(CHARLA).map(([k, v]) => `<option value="${k}" ${charla() === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
       <label>Silenciar todo <input type="checkbox" id="mudoM" ${c.mudo ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--amarillo)"></label></div>
       <button class="btn amarillo ancho" data-cerrar>Listo</button>`);
     m.querySelectorAll('[data-s]').forEach(r => r.oninput = () => Sonido.set(r.dataset.s, +r.value));
-    $('#charlaM', m).onchange = e => Sonido.set('charla', e.target.value);
     $('#mudoM', m).onchange = e => { Sonido.set('mudo', e.target.checked); $('#mesaSonido').innerHTML = `<svg><use href="#i-${e.target.checked ? 'mudo' : 'sonido'}"/></svg>`; };
   };
   repartirSonido();
@@ -716,155 +948,240 @@ function repartirSonido() {
   for (let i = 0; i < 6; i++) Sonido.efecto('tirar', { vol: .4, demora: 1.1 + i * 0.12, vel: 1.2 });
 }
 
+// ===== Reloj (solo online) =====
+let relojK = null, relojFin = 0, relojInt = null, relojTic = 0;
+function pararReloj() { clearInterval(relojInt); relojInt = null; relojK = null; pintarReloj(null, 0); }
+function pintarReloj(q, rest) {
+  [0, 1].forEach(j => {
+    const el = $('#reloj' + j); if (!el) return;
+    el.classList.toggle('activo', j === q);
+    el.classList.toggle('apurado', j === q && rest < 6000);
+    el.firstElementChild.style.width = j === q ? Math.max(0, rest / (RELOJ * 10)) + '%' : '0%';
+  });
+}
+function arrancarReloj() {
+  if (!P || !conReloj() || P.fin || P.manoTerminada) return pararReloj();
+  const q = P.quienActua(), k = `${P.log.length}-${q}-${P.mesa[0].length}${P.mesa[1].length}`;
+  if (k === relojK) return;
+  relojK = k; relojFin = Date.now() + RELOJ * 1000; clearInterval(relojInt);
+  pintarReloj(q, RELOJ * 1000);
+  relojInt = setInterval(() => {
+    const rest = relojFin - Date.now();
+    pintarReloj(q, rest);
+    if (q === 0 && rest < 5000 && Math.ceil(rest / 1000) !== relojTic) { relojTic = Math.ceil(rest / 1000); Sonido.efecto('clic', { vol: .35, vel: 1.6 }); }
+    if (rest <= 0) { clearInterval(relojInt); relojInt = null; if (q === 0) demora(); }
+  }, 200);
+}
+// Se te acabó el tiempo: juega la máquina por vos lo más conservador. Dos seguidas en el mismo partido = expulsado.
+function demora() {
+  if (!P || P.fin || P.quienActua() !== 0) return;
+  ctx.demoras++;
+  if (ctx.demoras >= DEMORAS_EXPULSION) {
+    E.expulsiones++; guardar();
+    terminarOnline(1, 'expulsado');
+    modal(`<div style="font-size:44px">⏱️</div><h2>Te expulsaron por demora</h2>
+      <p class="gris">Se te acabó el tiempo ${DEMORAS_EXPULSION} veces seguidas. Perdiste el partido y te cuenta como abandono.</p>
+      <a class="btn amarillo ancho" data-cerrar href="${ctx.volver}">Entendido</a>`, null, true);
+    return;
+  }
+  toast(`⏱️ Se te acabó el tiempo (${ctx.demoras}/${DEMORAS_EXPULSION}). Otra seguida y quedás afuera.`);
+  const op = P.opciones(0);
+  if (op.includes('noquiero')) return P.accion(0, 'noquiero');
+  if (op.includes('jugar')) {
+    const i = P.cartas[0].reduce((b, c, k, l) => (Truco.jerarquia(c) < Truco.jerarquia(l[b]) ? k : b), 0);
+    return P.accion(0, 'jugar', i);
+  }
+  if (op.includes('mazo')) P.accion(0, 'mazo');
+}
+// Partido que se corta sin terminar: abandono o expulsión. Cuenta como perdido.
+function terminarOnline(g, motivo) {
+  if (!P || !ctx) return;
+  const pts = [...P.pts];
+  E.pj++; E.abandonos++;
+  if (ctx.t) T.cargarMio(ctx.t, pts[0], ctx.t.meta);
+  if (ctx.modo === 'desafio') { E.desafios.p++; E.desafios.neto -= ctx.apuesta; }
+  E.historial.unshift({ f: Date.now(), n: 0, motivo: `${motivo === 'expulsado' ? 'Expulsado por demora' : 'Abandono'} contra ${ctx.rival}` });
+  guardar();
+  pararMesa();
+}
+
 function globo(j, txt) {
   const paño = $('#paño'); if (!paño) return;
   paño.querySelectorAll('.globo.' + (j ? 'arriba' : 'abajo')).forEach(g => g.remove());
   const g = document.createElement('div'); g.className = 'globo ' + (j ? 'arriba' : 'abajo'); g.textContent = txt;
   paño.append(g); setTimeout(() => g.remove(), 1700);
 }
-const CANTO_VOZ = { 'ENVIDO!': ['envido', 'envido_b'], 'REAL ENVIDO!': ['real'], 'FALTA ENVIDO!': ['falta'], 'TRUCO!': ['truco', 'truco_b'],
-  'RETRUCO!': ['retruco'], 'VALE CUATRO!': ['vale4'], QUIERO: ['quiero', 'quiero_b'], 'NO QUIERO': ['noquiero', 'noquiero_b'], 'ME VOY AL MAZO': ['mazo'] };
+// Voces formales: solo el canto, sin "papá" ni chicanas (pedido 16/12)
+const CANTO_VOZ = { 'ENVIDO!': 'envido', 'REAL ENVIDO!': 'real', 'FALTA ENVIDO!': 'falta', 'TRUCO!': 'truco', 'RETRUCO!': 'retruco',
+  'VALE CUATRO!': 'vale4', QUIERO: 'quiero', 'NO QUIERO': 'noquiero', 'ME VOY AL MAZO': 'mazo' };
 const vozDe = j => (j === 1 ? ctx.voz : Sonido.cfg.miVoz === 'no' ? null : Sonido.cfg.miVoz);
-// chicanas: con "mucha" bastante seguido; con "poca", de vez en cuando y solo cuando el rival gana algo grande
-const chicana = prob => { const p = charla() === 'mucha' ? prob : charla() === 'poca' ? prob * 0.3 : 0; if (Math.random() < p) Sonido.voz(ctx.voz, azar(['chicana1', 'chicana2', 'chicana3', 'chicana4'])); };
+const TEXTO_CANTO = { 'ENVIDO!': 'Envido', 'REAL ENVIDO!': 'Real envido', 'FALTA ENVIDO!': 'Falta envido', 'TRUCO!': 'Truco', 'RETRUCO!': 'Quiero retruco',
+  'VALE CUATRO!': 'Quiero vale cuatro', QUIERO: 'Quiero', 'NO QUIERO': 'No quiero', 'ME VOY AL MAZO': 'Me voy al mazo' };
+
+function mostrarTantos(mu) {
+  const paño = $('#paño'); if (!paño || !mu) return;
+  const d = document.createElement('div'); d.className = 'muestra ' + (mu.j ? 'arriba' : 'abajo');
+  d.innerHTML = `<span>${mu.j ? esc(ctx.rival) : 'Vos'} ${mu.j ? 'tenía' : 'tenías'} <b>${mu.tanto}</b></span><div>${mu.cartas.map(c => `<img class="carta" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('')}</div>`;
+  paño.append(d); setTimeout(() => d.remove(), 3200);
+}
 
 function alEvento(ev) {
   if (!P) return;
   if (ev.tipo === 'canto') {
-    globo(ev.j, ev.txt);
-    const claves = CANTO_VOZ[ev.txt];
-    if (claves) Sonido.voz(vozDe(ev.j), azar(claves));
+    globo(ev.j, TEXTO_CANTO[ev.txt] || ev.txt);
+    if (CANTO_VOZ[ev.txt]) Sonido.voz(vozDe(ev.j), CANTO_VOZ[ev.txt]);
     if (/TRUCO|VALE/.test(ev.txt)) Sonido.efecto('canto', { vol: .7 });
   }
   if (ev.tipo === 'jugada') Sonido.efecto(Truco.jerarquia(ev.c) >= 12 ? 'tirar_fuerte' : 'tirar', { vol: .85 });
   if (ev.tipo === 'baza' && ev.gana !== 'p') setTimeout(() => Sonido.efecto(ev.gana === 0 ? 'gana_baza' : 'pierde_baza', { vol: .3 }), 250);
   if (ev.tipo === 'envido') {
-    // como en la mesa: el mano dice sus tantos; el otro dice los suyos SOLO si le gana. Si no, "son buenas"
-    // (decir los tantos perdidos le da información al rival). En empate gana el mano: también "son buenas".
+    // como en la mesa: el mano dice sus tantos; el otro dice "N son mejores" si le gana, o "son buenas" (nunca los que perdió)
     const mano = P.manoDe, otro = 1 - mano, tm = ev.tantos[mano], to = ev.tantos[otro];
     const otroGana = ev.gana === otro;
     Sonido.voz(vozDe(mano), 'n' + tm, { espera: 8000 });
-    Sonido.voz(vozDe(otro), otroGana ? 'n' + to : 'buenas', { espera: 8000 });
-    setTimeout(() => globo(mano, String(tm)), 400);
-    setTimeout(() => globo(otro, otroGana ? String(to) : 'Son buenas'), 1500);
-    setTimeout(() => { $('#estado') && ($('#estado').textContent = `Envido para ${ev.gana ? ctx.rival : 'vos'} con ${ev.tantos[ev.gana]} · +${ev.q}`); }, 20);
-    if (ev.gana === 1) chicana(.25);
+    Sonido.voz(vozDe(otro), otroGana ? 'm' + to : 'buenas', { espera: 8000 });
+    const tx = otroGana ? `${to} son mejores` : 'Son buenas';
+    setTimeout(() => { globo(mano, String(tm)); const e = $('#tanto' + mano); if (e) e.textContent = `${tm} de envido`; }, 400);
+    setTimeout(() => { globo(otro, tx); const e = $('#tanto' + otro); if (e) e.textContent = tx; }, 1500);
+    setTimeout(() => { $('#estado') && ($('#estado').textContent = `Envido para ${ev.gana ? ctx.rival : 'vos'} · +${ev.q}`); }, 20);
   }
   if (ev.tipo === 'finmano') {
     render();
+    pararReloj();
     $('#estado').textContent = `${ev.gana ? ctx.rival : 'Vos'} +${ev.p}`;
     const pe = $('#p' + ev.gana); if (pe) { pe.classList.remove('sube'); void pe.offsetWidth; pe.classList.add('sube'); }
     Sonido.efecto('punto', { vol: .5 });
-    if (ev.gana === 0 && P.truco.nivel >= 1 && P.bazas.length) avanceMision('truco');
-    if (ev.gana === 1 && P.truco.nivel >= 1) chicana(.35);
-    if (ev.gana === 0 && P.truco.nivel >= 2 && charla() === 'mucha' && Sonido.cfg.miVoz !== 'no' && Math.random() < .25) Sonido.voz(Sonido.cfg.miVoz, 'mia');
-    const yo = P;
+    if (ev.muestra) setTimeout(() => mostrarTantos(ev.muestra), 500);
+    if (ev.gana === 0 && P.truco.nivel >= 1 && P.bazas.length && ctx.modo !== 'bot') avanceMision('truco');
+    const yo = P, desde = Date.now(), minimo = ev.muestra ? 3600 : 2400; // que se vean las cartas de la última baza
     const espera = () => setTimeout(() => {
       if (P !== yo || P.fin) return;
-      if (Sonido.hablando()) return espera();
+      if (Sonido.hablando() || Date.now() - desde < minimo) return espera();
       envAbierto = false;
+      ['#tanto0', '#tanto1'].forEach(s => { const e = $(s); if (e) e.textContent = ''; });
       P.siguiente(); repartirSonido();
-    }, 1700);
+    }, 400);
     espera();
     return;
   }
-  if (ev.tipo === 'fin') setTimeout(() => finPartido(ev.gana), 900);
+  if (ev.tipo === 'fin') { pararReloj(); setTimeout(() => finPartido(ev.gana), 1400); }
   render();
 }
 
-const ETIQ = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', quiero: '¡Quiero!', noquiero: 'No quiero', mazo: 'Al mazo' };
+const ETIQ = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', quiero: 'Quiero', noquiero: 'No quiero', mazo: 'Al mazo' };
 function render() {
   if (!P || !$('#paño')) return;
-  $('#p0').textContent = P.pts[0]; $('#p1').textContent = P.pts[1];
+  [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.meta); });
   $('#manoRival').innerHTML = P.cartas[1].map(() => `<img class="carta" src="${DORSO}" alt="">`).join('');
   const puede = P.opciones(0).includes('jugar');
   const mm = $('#manoMia');
   mm.classList.toggle('puede', puede);
   mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta" data-i="${i}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
-  mm.querySelectorAll('.carta').forEach(im => im.onclick = () => { if (P.opciones(0).includes('jugar')) P.accion(0, 'jugar', +im.dataset.i); });
+  mm.querySelectorAll('.carta').forEach(im => im.onclick = () => { if (P.opciones(0).includes('jugar')) { ctx.demoras = 0; P.accion(0, 'jugar', +im.dataset.i); } });
   if (!P.mesa[0].length && !P.mesa[1].length) vistas.clear();
   $('#centro').innerHTML = [0, 1, 2].map(k => {
     const a = P.mesa[1][k], b = P.mesa[0][k], r = P.bazas[k];
-    const im = (c, gano) => c ? `<img class="carta ${vistas.has(c.id) ? '' : 'tirada'} ${gano ? 'gano' : ''}" src="${carta(c)}" alt="">` : '<div class="vacia"></div>';
+    const im = (c, gano) => c ? `<img class="carta ${vistas.has(c.id) ? '' : 'tirada'} ${gano ? 'gano' : ''}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">` : '<div class="vacia"></div>';
     return `<div class="baza">${im(a, r === 1)}<div class="res">${r === undefined ? '' : r === 'p' ? 'parda' : r === 0 ? 'tuya' : 'suya'}</div>${im(b, r === 0)}</div>`;
   }).join('');
   [...P.mesa[0], ...P.mesa[1]].forEach(c => vistas.add(c.id));
+
+  // Botones en tres columnas fijas: Quiero a la izquierda, cantos (envido, truco, retruco, vale cuatro) en el medio,
+  // No quiero / Al mazo SIEMPRE a la derecha de todo.
   const op = P.opciones(0);
   const nivelSig = (P.truco.pend ? P.truco.pend.nivel : P.truco.nivel) + 1;
   const NT = ['', 'Truco', 'Retruco', 'Vale cuatro'];
   const b = (o, txt, cls) => `<button class="btn ${cls}" data-o="${o}">${txt}</button>`;
   const env = op.filter(o => ['envido', 'real', 'falta'].includes(o));
-  const resto = op.filter(o => o !== 'jugar' && !env.includes(o));
-  const bot = [];
-  // envido: si te lo cantaron, todo a la vista; si lo vas a cantar vos, un solo botón que despliega las 3 opciones
-  if (env.length && (P.env.pend || envAbierto)) bot.push(`<div class="grupo-env">${env.map(o => b(o, ETIQ[o], 'canto')).join('')}</div>`);
-  else if (env.length) bot.push(`<button class="btn canto" id="abrirEnv">Envido ▾</button>`);
-  for (const o of resto) {
-    if (o === 'mazo') continue;
-    const txt = o === 'truco' || o === 'subir' ? NT[nivelSig] : ETIQ[o];
-    bot.push(b(o, txt, o === 'quiero' ? 'verde' : o === 'noquiero' ? 'rojo' : 'amarillo'));
-  }
-  if (resto.includes('mazo')) bot.push(b('mazo', 'Al mazo', 'fantasma'));
+  const medio = [];
+  if (env.length && (P.env.pend || envAbierto)) medio.push(...env.map(o => b(o, ETIQ[o], 'canto')));
+  else if (env.length) medio.push(`<button class="btn canto" id="abrirEnv">Envido ▾</button>`);
+  if (op.includes('truco') || op.includes('subir')) medio.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
+  const izq = op.includes('quiero') ? b('quiero', 'Quiero', 'verde') : '';
+  const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
+  $('#acc').innerHTML = izq || medio.length || der ? `<div class="g izq">${izq}</div><div class="g medio">${medio.join('')}</div><div class="g der">${der}</div>` : '';
+  $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; ctx.demoras = 0; P.accion(0, x.dataset.o); });
+  $('#abrirEnv')?.addEventListener('click', () => { envAbierto = true; render(); });
+
   const est = $('#estado');
   if (!P.manoTerminada && !P.fin) {
     const quien = P.quienActua();
     if (P.env.pend && quien === 0) est.textContent = `Te cantaron ${P.env.pend.cadena.map(x => ETIQ[x].toLowerCase()).join(' + ')} · tenés ${P.envidoTengo[0]}`;
     else if (P.truco.pend && quien === 0) est.textContent = `Te cantaron ${NT[P.truco.pend.nivel].toLowerCase()}`;
     else if (quien === 0) est.textContent = `Te toca${P.truco.nivel ? ` · en juego: ${NT[P.truco.nivel].toLowerCase()}` : !P.env.hecho ? ` · tenés ${P.envidoTengo[0]} de envido` : ''}`;
-    else if (!est.textContent.startsWith('Envido')) est.textContent = `Piensa ${ctx.rival}…`;
+    else if (!est.textContent.startsWith('Envido')) est.textContent = `${ctx.modo === 'bot' ? 'Piensa' : 'Juega'} ${ctx.rival}…`;
   }
-  $('#acc').innerHTML = bot.join('');
-  $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; P.accion(0, x.dataset.o); });
-  $('#abrirEnv')?.addEventListener('click', () => { envAbierto = true; render(); });
   $('#log').innerHTML = P.log.slice(0, 40).map(esc).join('<br>');
+  arrancarReloj();
   turnoBot();
 }
 function turnoBot() {
   if (!P || P.fin || P.manoTerminada || P.quienActua() !== 1 || timer) return;
   const yo = P;
+  // online el rival "piensa" como una persona (1 a 4 s); en práctica, rápido
+  const pausa = ctx.modo === 'bot' ? 900 + Math.random() * 500 : 1200 + Math.random() * 3200;
   timer = setTimeout(() => {
     timer = null;
     if (P !== yo || P.fin || P.manoTerminada || P.quienActua() !== 1) return;
     if (Sonido.hablando()) return turnoBot();
     const d = Truco.bot(P, 1, 1, ctx.pj.pers);
     if (d) P.accion(1, d.tipo, d.arg);
-  }, 900 + Math.random() * 500);
+  }, pausa);
 }
 
 function finPartido(g) {
-  if (!P) return;
-  const pts = [...P.pts];
-  E.pj++; if (g === 0) E.pg++;
-  sumarXP(g === 0 ? XP.gana : XP.pierde);
-  avanceMision('jugar'); if (g === 0) avanceMision('ganar');
-  const t = ctx.t;
-  if (t) T.cargarMio(t, pts[0], pts[1]);
+  if (!P || !ctx) return;
+  const pts = [...P.pts], c = ctx, gane = g === 0;
+  let extra = '';
+  if (c.modo === 'bot') { E.practica.pj++; if (gane) E.practica.pg++; extra = 'Práctica: no suma al ranking'; }
+  else {
+    E.pj++; if (gane) E.pg++;
+    sumarXP(gane ? XP.gana : XP.pierde);
+    avanceMision('jugar'); if (gane) avanceMision('ganar');
+    extra = `+${gane ? XP.gana : XP.pierde} XP`;
+    if (c.t) T.cargarMio(c.t, pts[0], pts[1]);
+    if (c.modo === 'desafio') {
+      const pr = premioDesafio(c.apuesta);
+      if (gane) { E.desafios.g++; E.desafios.neto += pr - c.apuesta; setTimeout(() => acreditar(pr, `Desafío ganado a ${c.rival}`), 700); extra += ` · ganaste ${fmt(pr)} monedas`; }
+      else { E.desafios.p++; E.desafios.neto -= c.apuesta; extra += ` · perdiste ${fmt(c.apuesta)} monedas`; }
+    }
+  }
   guardar();
-  const habla = charla() !== 'nada';
-  if (g === 0) { Sonido.efecto('victoria'); Sonido.efecto('aplausos', { demora: .6, vol: .7 }); if (habla) Sonido.voz(ctx.voz, 'pierdo', { espera: 8000 }); }
-  else { Sonido.efecto('derrota', { vol: .8 }); if (habla) Sonido.voz(ctx.voz, 'gano', { espera: 8000 }); }
-  const d = modal(`<div style="font-size:46px">${g === 0 ? '🏆' : '😤'}</div><div class="grande">${pts[0]} – ${pts[1]}</div>
-    <h2>${g === 0 ? '¡Ganaste!' : `Te ganó ${esc(ctx.rival)}`}</h2><p class="gris chico">+${g === 0 ? XP.gana : XP.pierde} XP</p>
-    ${g === 0 ? `<a class="btn verde" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Le gané ${pts[0]} a ${pts[1]} a ${ctx.rival} en Proyecto Truco 🃏 ¿Te animás?`)}">Compartir por WhatsApp</a>` : ''}
-    ${t ? `<button class="btn amarillo" data-cerrar id="volver">Volver a la copa</button>` : `<button class="btn amarillo" data-cerrar id="otra">Revancha</button><a class="btn fantasma" data-cerrar href="#/jugar">Otro rival</a>`}`);
-  const rk = ctx.rivalKey;
-  d.querySelector('#otra')?.addEventListener('click', () => mesa('rapida', rk));
-  d.querySelector('#volver')?.addEventListener('click', () => { location.hash = `#/torneo/${t.id}`; setTimeout(() => seguir(t), 0); });
+  P = null; pararReloj();
+  if (gane) { Sonido.efecto('victoria'); Sonido.efecto('aplausos', { demora: .6, vol: .7 }); }
+  else Sonido.efecto('derrota', { vol: .8 });
+  const rivalCara = c.modo === 'bot' ? cara(c.rivalKey) : fotoDe(c.rival, 'g');
+  const botones = c.t ? `<button class="btn amarillo ancho" data-cerrar id="volver">Volver a la copa</button>`
+    : c.modo === 'bot' ? `<button class="btn amarillo ancho" data-cerrar id="otra">Revancha</button><a class="btn fantasma ancho" data-cerrar href="#/practica">Otra máquina</a>`
+    : c.modo === 'desafio' ? `<a class="btn amarillo ancho" data-cerrar href="#/desafio">Otro desafío</a><a class="btn fantasma ancho" data-cerrar href="#/online">Volver</a>`
+    : `<button class="btn amarillo ancho" data-cerrar id="otraOn">Buscar otro rival</button><a class="btn fantasma ancho" data-cerrar href="#/online">Volver</a>`;
+  const d = modal(`<div class="res-cab ${gane ? 'gane' : ''}"><div class="jug-r">${avYo('g')}<small>${esc(E.apodo)}</small></div>
+      <div class="marc-g">${pts[0]}<span>–</span>${pts[1]}</div><div class="jug-r">${rivalCara}<small class="elipsis">${esc(c.rival)}</small></div></div>
+    <h2>${gane ? '¡Ganaste!' : `Ganó ${esc(c.rival)}`}</h2><p class="gris chico">${extra}</p>
+    ${gane && c.modo !== 'bot' ? `<a class="btn verde ancho" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Le gané ${pts[0]} a ${pts[1]} a ${c.rival} en Proyecto Truco 🃏 ¿Te animás?`)}">Compartir por WhatsApp</a>` : ''}
+    ${botones}`, null, true);
+  d.querySelector('#otra')?.addEventListener('click', () => arrancarMesa({ ...c }));
+  d.querySelector('#otraOn')?.addEventListener('click', () => mesa('online', String(c.meta)));
+  d.querySelector('#volver')?.addEventListener('click', () => { location.hash = `#/torneo/${c.t.id}`; setTimeout(() => seguir(c.t), 0); });
 }
 
 // ===== Arranque =====
 const vuelta = PAGOS.vuelta();
 ir();
 if (vuelta) {
-  if (vuelta.estado === 'approved' && vuelta.item && !E.pagos.includes(vuelta.pago)) { E.pagos.push(vuelta.pago); entregar(vuelta.item); toast('¡Pago aprobado! Monedas acreditadas'); ir(); }
+  if (['approved', 'authorized'].includes(vuelta.estado) && vuelta.item && !E.pagos.includes(vuelta.pago)) { E.pagos.push(vuelta.pago); entregar(vuelta.item); toast('¡Pago aprobado! Monedas acreditadas'); ir(); }
   else if (vuelta.estado && vuelta.estado !== 'approved') toast(vuelta.estado === 'pending' || vuelta.estado === 'in_process' ? 'El pago está pendiente: te acreditamos cuando se apruebe' : 'El pago no se completó');
 } else if (E.nuevo) {
   E.nuevo = false; guardar();
   const m = modal(`<img src="img/logo.webp" alt="Proyecto Truco" style="width:190px;margin:0 auto">
-    <h2>¡Bienvenido!</h2><p class="gris">Te regalamos ${mon(BIENVENIDA)} para tu primera copa. Jugar contra la máquina es gratis.</p>
-    <p class="gris chico">🔊 Tiene música y voces. Las ajustás desde tu perfil o el parlante de la mesa.</p>
+    <h2>¡Bienvenido!</h2><p class="gris">Te regalamos ${mon(BIENVENIDA)} para tu primera copa. Jugar online es gratis.</p>
+    <p class="gris chico">🔊 Tiene música de acordeón y voces. Las ajustás desde tu perfil o el parlante de la mesa.</p>
     <button class="btn amarillo ancho" data-cerrar id="dale">¡Dale!</button>`);
   $('#dale', m).addEventListener('click', () => setTimeout(() => { relator('r_bienvenida', true); bonoDiario(); }, 300));
+} else if (E.vipSub?.activa && Date.now() > E.vipSub.proximo) {
+  // renovación mensual (en el sitio real la cobra Mercado Pago y avisa por webhook; acá se simula)
+  E.vip = E.vipSub.proximo + VIP.dias * DIA; E.vipSub.proximo = E.vip; guardar();
+  setTimeout(() => { acreditar(VIP.entrada, 'VIP: renovación del mes'); toast(`👑 Se renovó tu VIP: +${VIP.entrada} monedas`); }, 600);
 } else if (esVip() && E.vipDia !== hoy()) {
   E.vipDia = hoy(); guardar(); setTimeout(() => { acreditar(VIP.diario, 'VIP: monedas del día'); toast(`👑 VIP: +${VIP.diario} monedas de hoy`); if (puedeBono()) setTimeout(() => bonoDiario(), 1500); }, 600);
 } else if (puedeBono()) setTimeout(() => bonoDiario(), 600);

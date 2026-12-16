@@ -2,7 +2,7 @@
 // Los navegadores no dejan sonar nada hasta el primer toque del usuario: se desbloquea solo en ese momento.
 const Sonido = (() => {
   const CLAVE = 'proyecto_truco_sonido';
-  const cfg = Object.assign({ musica: 0.3, efectos: 0.8, voces: 0.95, mudo: false, miVoz: 'vos', charla: 'poca' },
+  const cfg = Object.assign({ musica: 0.3, efectos: 0.8, voces: 0.95, mudo: false, miVoz: 'vos' },
     (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } })());
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(cfg)); } catch {} };
 
@@ -125,4 +125,3 @@ const PERSONAJES = {
   gringo: { nombre: 'El Gringo', voz: 'gringo', color: '#22a061', ini: 'G', frase: 'Recién aprende. Le sale cualquiera… y gana.', pers: { bluff: 2.4, envido: 0 } },
 };
 const VOCES_JUGADOR = { vos: 'Voz de Proyecto Truco', tano: 'El Tano', pepa: 'La Pepa', ramon: 'Don Ramón', gringo: 'El Gringo', no: 'Sin voz' };
-const CHARLA = { nada: 'Solo los cantos', poca: 'Poca (recomendado)', mucha: 'Mucha (chicanas y relator)' };

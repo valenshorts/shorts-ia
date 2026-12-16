@@ -35,6 +35,17 @@ const Truco = (() => {
     return mejor;
   }
 
+  // Las cartas con las que se arma el tanto (para "mostrar los tantos" al final de la mano)
+  function cartasDelTanto(mano) {
+    let mejor = -1, cuales = [];
+    for (let i = 0; i < mano.length; i++) {
+      if (valorEnvido(mano[i].n) > mejor) { mejor = valorEnvido(mano[i].n); cuales = [mano[i]]; }
+      for (let j = i + 1; j < mano.length; j++)
+        if (mano[i].p === mano[j].p) { const v = 20 + valorEnvido(mano[i].n) + valorEnvido(mano[j].n); if (v > mejor) { mejor = v; cuales = [mano[i], mano[j]]; } }
+    }
+    return cuales;
+  }
+
   function mazo() {
     const m = [];
     for (const p of PALOS) for (const n of NUMS) m.push({ n, p, id: n + p });
@@ -61,12 +72,13 @@ const Truco = (() => {
       if (!primera) this.manoDe = 1 - this.manoDe;
       const m = mazo();
       this.cartas = [m.slice(0, 3), m.slice(3, 6)];
+      this.inicial = [m.slice(0, 3), m.slice(3, 6)];
       this.envidoTengo = [envido(this.cartas[0]), envido(this.cartas[1])];
       this.mesa = [[], []];          // cartas jugadas por cada uno
       this.bazas = [];               // 0 / 1 / 'p'
       this.turno = this.manoDe;
       this.truco = { nivel: 0, puedeSubir: null, pend: null }; // pend = {por, nivel}
-      this.env = { hecho: false, pend: null };                   // pend = {por, cadena:[...]}
+      this.env = { hecho: false, pend: null, dichos: null };     // pend = {por, cadena:[...]}; dichos = tantos cantados
       this.manoTerminada = false;
       this.anotar(`— Nueva mano. Es mano ${this.nombres[this.manoDe]}.`);
       this.emitir({ tipo: 'mano' });
@@ -189,6 +201,7 @@ const Truco = (() => {
         if (cadena.includes('falta') && this.meta === 30 && Math.max(...this.pts) < 15) q = this.meta - this.pts[gana];
         // se dicen los tantos como en la mesa: el mano dice los suyos; el otro solo si le gana, si no "son buenas"
         const m = this.manoDe, o = 1 - m, t = this.envidoTengo;
+        this.env.dichos = { [m]: t[m], [o]: gana === o ? t[o] : 'buenas', gana };
         this.anotar(`Envido: ${this.nombres[m]} ${t[m]}, ${this.nombres[o]} ${gana === o ? t[o] : 'son buenas'}. Gana ${this.nombres[gana]} (+${q}).`);
         this.emitir({ tipo: 'envido', tantos: [a, b], gana, q });
         this.sumar(gana, q);
@@ -198,7 +211,7 @@ const Truco = (() => {
     }
 
     sumar(j, p) {
-      this.pts[j] = Math.min(this.meta, this.pts[j] + p);
+      this.pts[j] += p; // si te pasás de la meta, se cuenta igual (14 + real envido = 17)
       if (this.pts[j] >= this.meta && !this.fin) {
         this.fin = { gana: j, pts: [...this.pts] };
         this.anotar(`🏆 ${this.nombres[j]} ganó el partido ${this.pts[0]} a ${this.pts[1]}.`);
@@ -248,7 +261,10 @@ const Truco = (() => {
     cerrarMano(g, p, motivo) {
       this.manoTerminada = true; this.env.pend = null; this.truco.pend = null;
       this.anotar(`${this.nombres[g]} se lleva ${p} punto${p > 1 ? 's' : ''} (${motivo}).`);
-      this.emitir({ tipo: 'finmano', gana: g, p });
+      // el que ganó el envido muestra sus tantos al terminar la mano
+      let muestra = null;
+      if (this.env.dichos) { const w = this.env.dichos.gana; muestra = { j: w, cartas: cartasDelTanto(this.inicial[w]), tanto: this.envidoTengo[w] }; }
+      this.emitir({ tipo: 'finmano', gana: g, p, muestra });
       this.sumar(g, p);
       return true;
     }
@@ -256,76 +272,125 @@ const Truco = (() => {
   }
 
   // ===== Bot =====
+  // Calcula qué tan probable es ganar simulando las cartas que puede tener el rival (las que no vio),
+  // usando lo que el rival ya mostró: cartas en la mesa y los tantos que cantó.
+  const BARAJA = (() => { const m = []; for (const p of PALOS) for (const n of NUMS) m.push({ n, p, id: n + p }); return m; })();
+  function ganadorDe(r, mano) {
+    const w = [0, 0]; r.forEach(x => { if (x !== 'p') w[x]++; });
+    if (w[0] >= 2) return 0; if (w[1] >= 2) return 1;
+    if (r.length >= 2 && r[0] === 'p' && r[1] !== 'p') return r[1];
+    if (r.length >= 2 && r[1] === 'p' && r[0] !== 'p') return r[0];
+    if (r.length === 3) { const pr = r.find(x => x !== 'p'); if (r[0] === 'p' && r[1] === 'p') return r[2] === 'p' ? mano : r[2]; return pr === undefined ? mano : pr; }
+    return null;
+  }
+  function muestrasRival(P, j, n = 160) {
+    const o = 1 - j, vistas = new Set([...P.inicial[j], ...P.mesa[o]].map(c => c.id));
+    const libres = BARAJA.filter(c => !vistas.has(c.id)), r = P.cartas[o].length, out = [];
+    const d = P.env.dichos;
+    for (let k = 0; k < n * 4 && out.length < n; k++) {
+      const pool = libres.slice(), s = [];
+      for (let q = 0; q < r; q++) s.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      if (d) { const e = envido([...P.mesa[o], ...s]); if (typeof d[o] === 'number' ? e !== d[o] : e > P.envidoTengo[j]) continue; }
+      out.push(s);
+    }
+    return out.length ? out : [libres.slice(0, r)];
+  }
+  function chanceTruco(P, j) {
+    const o = 1 - j, ms = muestrasRival(P, j);
+    let g = 0;
+    for (const suyas of ms) {
+      const mias = P.cartas[j].slice(), rs = suyas.slice(), bazas = P.bazas.slice();
+      let k = bazas.length, lider = P.turno;
+      const mesaJ = P.mesa[j][k], mesaO = P.mesa[o][k];
+      let gan = ganadorDe(bazas, P.manoDe);
+      while (gan === null && k < 3) {
+        let a = k === bazas.length ? mesaJ : undefined, b = k === bazas.length ? mesaO : undefined;
+        const juega = (mano, contra) => { mano.sort((x, y) => jerarquia(x) - jerarquia(y)); if (!contra) return mano.pop(); const i = mano.findIndex(c => jerarquia(c) > jerarquia(contra)); return mano.splice(i >= 0 ? i : 0, 1)[0]; };
+        if (a === undefined && b === undefined) { if (lider === j) { a = juega(mias); b = juega(rs, a); } else { b = juega(rs); a = juega(mias, b); } }
+        else if (a === undefined) a = juega(mias, b);
+        else if (b === undefined) b = juega(rs, a);
+        if (!a || !b) break;
+        const r = jerarquia(a) > jerarquia(b) ? j : jerarquia(b) > jerarquia(a) ? o : 'p';
+        bazas.push(r); lider = r === 'p' ? lider : r; k++;
+        gan = ganadorDe(bazas, P.manoDe);
+      }
+      if (gan === j) g++;
+    }
+    return g / ms.length;
+  }
+  function chanceEnvido(P, j) {
+    const o = 1 - j, mio = P.envidoTengo[j], vistas = new Set(P.inicial[j].map(c => c.id));
+    const libres = BARAJA.filter(c => !vistas.has(c.id));
+    let g = 0, n = 0;
+    for (let k = 0; k < 400 && n < 150; k++) {
+      const pool = libres.slice(), s = [...P.mesa[o]];
+      while (s.length < 3) s.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      const e = envido(s);
+      if (P.env.pend && P.env.pend.por === o && e < 24 && Math.random() < .6) continue; // si cantó, suele tener
+      n++; if (mio > e || (mio === e && P.manoDe === j)) g++;
+    }
+    return n ? g / n : .5;
+  }
+
   function bot(P, j, nivel = 1, pers = {}) {
     const op = P.opciones(j);
     if (!op.length) return null;
-    const mia = P.cartas[j];
-    const fuerzas = mia.map(jerarquia).sort((a, b) => b - a);
-    const env = P.envidoTengo[j] + 0;
+    const o = 1 - j, mia = P.cartas[j];
     const azar = Math.random();
     const bluff = (0.07 + 0.05 * nivel) * (pers.bluff ?? 1);
-    const ganas = pers.envido ?? 0; // suma o resta puntos de tanto para animarse
-    const ganadas = P.bazas.filter(x => x === j).length;
-    const perdidas = P.bazas.filter(x => x === 1 - j).length;
-    // potencia de la mano para el truco (0..1)
-    const pot = () => {
-      if (!fuerzas.length) return 0;
-      let s = fuerzas[0] / 14 * .6 + (fuerzas[1] || 0) / 14 * .3 + (fuerzas[2] || 0) / 14 * .1;
-      s += ganadas * .25 - perdidas * .3;
-      const k = P.mesa[j].length;
-      if (P.mesa[1 - j].length > k) { // el rival ya tiró en esta baza
-        const suya = jerarquia(P.mesa[1 - j][k]);
-        s += fuerzas[0] > suya ? .25 : -.35;
-      }
-      return Math.max(0, Math.min(1, s));
-    };
+    const cauto = (pers.bluff ?? 1) < .6 ? .08 : (pers.bluff ?? 1) > 2 ? -.06 : 0;
+    const falta = P.meta - Math.max(...P.pts);
 
     if (P.env.pend) {
-      const c = P.env.pend.cadena;
-      if (env >= 31 && op.includes('falta') && azar < .5) return { tipo: 'falta' };
-      if (env >= 29 && op.includes('real') && azar < .5) return { tipo: 'real' };
-      if (env >= 27 && op.includes('envido') && azar < .3) return { tipo: 'envido' };
-      const umbral = c.includes('falta') ? 30 : c.includes('real') ? 27 : 25;
-      return { tipo: env >= umbral || (env >= umbral - 3 && azar < .3) || (j === P.manoDe && env >= umbral - 2) ? 'quiero' : 'noquiero' };
+      const c = P.env.pend.cadena, q = P.puntosEnvido(c), pe = chanceEnvido(P, j);
+      // si no querer ya le da el partido al rival, hay que querer sí o sí
+      if (P.pts[o] + q.nq >= P.meta) return { tipo: 'quiero' };
+      if (pe > .85 && op.includes('falta') && falta <= 10 && azar < .5) return { tipo: 'falta' };
+      if (pe > .75 && op.includes('real') && azar < .45) return { tipo: 'real' };
+      const cuanto = c.includes('falta') ? Math.max(q.q, falta) : q.q;
+      const pierdeTodo = P.pts[o] + cuanto >= P.meta;
+      const umbral = Math.max(.05, (cuanto - q.nq) / (2 * cuanto)) + .08 + cauto + (pierdeTodo ? .12 : 0) - (pers.envido ?? 0) * .02;
+      return { tipo: pe >= umbral ? 'quiero' : 'noquiero' };
     }
     if (P.truco.pend) {
-      if (op.includes('envido') && env >= 27 && azar < .85) return { tipo: env >= 30 ? 'real' : 'envido' };
-      const p = pot();
-      if (op.includes('subir') && (p > .8 || azar < bluff * .6)) return { tipo: 'subir' };
-      const umbral = [0, .42, .55, .68][P.truco.pend.nivel];
-      return { tipo: p >= umbral || azar < bluff ? 'quiero' : 'noquiero' };
+      if (op.includes('envido') && P.envidoTengo[j] >= 27 && azar < .8) return { tipo: P.envidoTengo[j] >= 30 ? 'real' : 'envido' };
+      const L = P.truco.pend.nivel, gana = VALOR_TRUCO[L], pierde = VALOR_TRUCO[L - 1];
+      if (P.pts[o] + pierde >= P.meta) return { tipo: 'quiero' };          // no querer = perder el partido
+      const pt = chanceTruco(P, j);
+      if (op.includes('subir') && (pt > .8 || (azar < bluff * .5 && pt > .45))) return { tipo: 'subir' };
+      const umbral = (gana - pierde) / (2 * gana) + .1 + cauto + (P.pts[o] + gana >= P.meta && P.pts[o] + pierde < P.meta ? .12 : 0);
+      return { tipo: pt >= umbral || azar < bluff * .6 ? 'quiero' : 'noquiero' };
     }
     // Me toca jugar
     if (op.includes('envido')) {
-      const env = P.envidoTengo[j] + ganas;
-      if (env >= 31 && azar < .25 && P.pts[1 - j] > P.meta - 6) return { tipo: 'falta' };
+      const env = P.envidoTengo[j] + (pers.envido ?? 0);
+      if (env >= 31 && azar < .25 && P.pts[o] > P.meta - 6) return { tipo: 'falta' };
       if (env >= 29 && azar < .45) return { tipo: 'real' };
       if (env >= 26 && azar < .75) return { tipo: 'envido' };
       if (env < 20 && azar < bluff * .7) return { tipo: 'envido' };
     }
     if (op.includes('truco')) {
-      const p = pot();
-      const nivelSig = P.truco.nivel + 1;
-      const umbral = [0, .66, .78, .88][nivelSig];
-      if (p >= umbral || (azar < bluff && P.truco.nivel === 0)) return { tipo: 'truco' };
+      const pt = chanceTruco(P, j), sig = P.truco.nivel + 1;
+      const umbral = [0, .66, .74, .82][sig] + cauto;
+      if (pt >= umbral || (azar < bluff && P.truco.nivel === 0 && pt > .3)) return { tipo: 'truco' };
     }
-    if (op.includes('mazo') && P.truco.nivel >= 2 && pot() < .15 && P.cartas[j].length === 3) return { tipo: 'mazo' };
+    if (op.includes('mazo') && P.truco.nivel >= 2 && P.cartas[j].length === 3 && chanceTruco(P, j) < .1) return { tipo: 'mazo' };
     // Elegir carta
     const k = P.mesa[j].length;
+    const ganadas = P.bazas.filter(x => x === j).length;
     const idxs = mia.map((c, i) => ({ i, f: jerarquia(c) })).sort((a, b) => a.f - b.f);
-    if (P.mesa[1 - j].length > k) {
-      const suya = jerarquia(P.mesa[1 - j][k]);
+    if (P.mesa[o].length > k) {
+      const suya = jerarquia(P.mesa[o][k]);
       const gana = idxs.find(x => x.f > suya);
       if (gana) return { tipo: 'jugar', arg: gana.i };
       const empata = idxs.find(x => x.f === suya);
       if (empata && ganadas > 0) return { tipo: 'jugar', arg: empata.i };
       return { tipo: 'jugar', arg: idxs[0].i };
     }
-    // Abre la baza
     if (k === 0) return { tipo: 'jugar', arg: idxs[Math.min(1, idxs.length - 1)].i };
     if (ganadas > 0) return { tipo: 'jugar', arg: idxs[0].i };
     return { tipo: 'jugar', arg: idxs[idxs.length - 1].i };
   }
 
-  return { Partida, bot, jerarquia, nombreCarta, envido };
+  return { Partida, bot, jerarquia, nombreCarta, envido, cartasDelTanto, chanceTruco };
 })();

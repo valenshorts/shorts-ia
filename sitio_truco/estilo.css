@@ -313,3 +313,220 @@ body.en-mesa main{padding-bottom:24px}
 .copa.estrella::after{font-size:44px}
 @media (max-width:720px){.globo.abajo{bottom:178px}}
 .scroll-x{scroll-padding-left:16px}
+
+/* ================= v4 (16/12): foco online, moneda nueva, mesa con anotador y reloj, llaves tipo cuadro ================= */
+body{background:radial-gradient(1200px 600px at 50% -200px,#16202b,transparent 70%),var(--fondo);background-attachment:fixed}
+:root{--online:#2ee68a;--borde:rgba(255,255,255,.06)}
+.card,.lista,.copa,.grupo,.modo,.reglas>div{box-shadow:inset 0 0 0 1px var(--borde)}
+
+/* Moneda: disco dorado con canto y estrella, sin el "$" */
+.moneda{position:relative;display:inline-block;width:1.15em;height:1.15em;border-radius:50%;flex:none;vertical-align:-.2em;font-size:inherit;color:transparent;
+  background:radial-gradient(circle at 32% 28%,#fff6c2 0 12%,#ffd84a 30%,#f0a500 70%,#b87400 100%);
+  box-shadow:inset 0 0 0 .09em #a86a00,inset 0 0 0 .17em #ffe27a,0 1px 2px rgba(0,0,0,.4)}
+.moneda::after{content:"";position:absolute;inset:27%;background:#b97800;opacity:.9;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.mon{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mon b{font-weight:inherit}
+.monedas{gap:6px;padding:5px 5px 5px 10px;font-size:15px}
+.monedas .moneda{width:20px;height:20px}
+.copa .premio b .moneda{width:24px;height:24px}
+.pack .pila .moneda{width:30px;height:30px;margin-left:-11px}
+.grande-num{font-size:40px;font-weight:900;color:var(--amarillo);margin:4px 0;display:flex;justify-content:center}
+.centro-txt{text-align:center}
+
+/* Caras chicas/medianas para cualquier jugador */
+.av.xs{width:26px;height:26px;font-size:14px;box-shadow:0 0 0 1.5px var(--fondo),0 0 0 2.5px var(--amarillo)}
+.av.m{width:44px;height:44px;font-size:22px}
+.cara.xs{width:26px;height:26px;font-size:12px}
+.cara.m{width:44px;height:44px;font-size:18px}
+.cara.g{width:72px;height:72px;font-size:30px}
+.cara.vacia{background:rgba(255,255,255,.06);color:var(--gris2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.av.g,.cara.g{width:72px;height:72px}
+.jug{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.jug span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.elipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%;display:block}
+
+/* Inicio: saludo + héroe online */
+.saludo{gap:12px}
+.chip-online{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#bff5d7;background:rgba(46,230,138,.12);padding:6px 11px;border-radius:999px}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--online);box-shadow:0 0 0 0 rgba(46,230,138,.7);animation:vivo 1.6s infinite;flex:none}
+@keyframes vivo{70%{box-shadow:0 0 0 8px rgba(46,230,138,0)}100%{box-shadow:0 0 0 0 rgba(46,230,138,0)}}
+.online-hero{position:relative;overflow:hidden;margin-top:16px;border-radius:24px;padding:22px 20px 18px;
+  background:radial-gradient(500px 300px at 110% -10%,rgba(255,210,30,.25),transparent 60%),radial-gradient(ellipse at 10% 130%,#1f8a5a,#12583a 50%,#0a2e20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),var(--sombra)}
+.online-hero h1{font-size:31px;max-width:290px;margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.online-hero p{color:#d4ecdf;font-size:14px;margin:8px 0 18px;max-width:250px;line-height:1.4}
+.online-hero .cartas{position:absolute;right:-18px;top:46px;display:flex}
+.online-hero .cartas img{width:70px;border-radius:7px;box-shadow:0 14px 26px rgba(0,0,0,.55)}
+.online-hero .cartas img:nth-child(1){transform:rotate(-16deg) translate(40px,14px)}
+.online-hero .cartas img:nth-child(2){transform:rotate(-2deg) translate(14px,0);z-index:2}
+.online-hero .cartas img:nth-child(3){transform:rotate(12deg) translate(-10px,10px);z-index:3}
+.btn.grande{padding:16px 22px;font-size:17px;border-radius:14px;box-shadow:0 8px 22px rgba(255,210,30,.25)}
+.online-hero .btn.grande{position:relative;z-index:4;min-width:200px}
+.sub-acc{display:flex;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:#cfe8da;position:relative;z-index:4}
+.sub-acc a{text-decoration:underline;text-underline-offset:3px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.modo{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel);border-radius:var(--r);padding:14px;transition:transform .12s}
+.modo:active{transform:scale(.98)}
+.modo b{font-size:15px}
+.modo .gris{line-height:1.35}
+.modo.oro{background:linear-gradient(150deg,#3a2d06,#1d1909 60%,var(--panel));box-shadow:inset 0 0 0 1px rgba(255,210,30,.35)}
+.modo.apagado{opacity:.45}
+.icono-g{font-size:24px;line-height:1;margin-bottom:4px}
+.modos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:16px}
+.modo.grande-m{padding:18px 16px}
+.practica-link{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border-radius:var(--r);border:1.5px dashed rgba(255,255,255,.14);color:var(--texto);font-size:14px}
+.practica-link .der{margin-left:auto;font-size:22px;color:var(--gris)}
+.robot{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#232a35;font-size:22px;flex:none}
+.robot.g{width:60px;height:60px;font-size:32px;border-radius:16px}
+.titulo-online{margin-top:8px}
+.titulo-online h1{margin-top:10px}
+.titulo-practica{display:flex;gap:14px;align-items:center;margin-top:10px;padding:16px;border-radius:var(--r);background:repeating-linear-gradient(135deg,#171c24 0 12px,#151a21 12px 24px);box-shadow:inset 0 0 0 1px var(--borde)}
+.titulo-practica h1{font-size:23px}
+.reglas{display:grid;gap:8px}
+.reglas>div{display:flex;flex-direction:column;gap:3px;background:var(--panel);border-radius:12px;padding:12px 14px;font-size:13px}
+.reglas b{font-size:14px}
+.reglas span{color:var(--gris);line-height:1.4}
+.aviso-vivo{font-size:12px;color:var(--gris)}
+
+/* Desafío */
+.apuestas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.apuesta{background:var(--panel);border-radius:12px;padding:14px 4px;font-weight:900;font-size:17px;display:flex;justify-content:center;box-shadow:inset 0 0 0 1px var(--borde)}
+.apuesta.activo{background:var(--amarillo-osc);color:var(--amarillo);box-shadow:inset 0 0 0 2px var(--amarillo)}
+.segmento button.activo{background:var(--amarillo-osc);color:var(--amarillo)}
+
+/* Sala con amigos */
+.mesa-amigos{position:relative;margin:22px auto 0;max-width:380px;aspect-ratio:1.25;}
+.mesa-amigos .paño-mini{position:absolute;inset:18% 14%;border-radius:40%;background:radial-gradient(ellipse,#1d7d53,#0f5a3a 60%,#093523);box-shadow:inset 0 0 0 6px #4b2f17,inset 0 0 30px rgba(0,0,0,.5)}
+.silla{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:90px;transform:translate(-50%,-50%);font-size:11px;font-weight:700;text-align:center}
+.silla small{color:var(--gris);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.silla.nos .cara.vacia{box-shadow:inset 0 0 0 1.5px rgba(255,210,30,.5);color:var(--amarillo)}
+.silla .cara.vacia{width:44px;height:44px;font-size:20px}
+.n1 .s0{left:50%;top:88%}.n1 .s1{left:50%;top:10%}
+.n2 .s0{left:50%;top:88%}.n2 .s1{left:92%;top:50%}.n2 .s2{left:50%;top:10%}.n2 .s3{left:8%;top:50%}
+.n3 .s0{left:50%;top:90%}.n3 .s1{left:90%;top:68%}.n3 .s2{left:90%;top:28%}.n3 .s3{left:50%;top:8%}.n3 .s4{left:10%;top:28%}.n3 .s5{left:10%;top:68%}
+
+/* Ranking: podio y lista */
+.podio3{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin-top:18px}
+.podio3>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
+.podio3 b{font-size:14px;max-width:100%}
+.escalon{width:100%;border-radius:14px 14px 4px 4px;display:grid;place-items:center;font-size:26px;font-weight:900;color:rgba(0,0,0,.55)}
+.p1 .escalon{height:96px;background:linear-gradient(#ffe066,#d9a400)}
+.p2 .escalon{height:70px;background:linear-gradient(#e8edf3,#9aa6b4)}
+.p3 .escalon{height:52px;background:linear-gradient(#f2b27a,#a8642c)}
+.podio3 .yo b{color:var(--amarillo)}
+.podio-lista{display:flex;flex-direction:column;margin-top:12px;background:var(--panel);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--borde)}
+.fila-rk{display:grid;grid-template-columns:30px 26px 1fr auto;align-items:center;gap:10px;padding:10px 14px;font-size:14px}
+.fila-rk+.fila-rk{border-top:1px solid var(--linea)}
+.fila-rk .pos{color:var(--gris);font-weight:800;text-align:center}
+.fila-rk .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.fila-rk .v{font-weight:800;font-size:13px}
+.fila-rk.yo{background:var(--amarillo-osc)}
+.fila-rk.yo .n{color:var(--amarillo)}
+
+/* Llaves tipo cuadro con foto, nombre y resultado */
+.cuadro{display:flex;overflow-x:auto;padding:4px 2px 12px;align-items:stretch;scrollbar-width:thin}
+.cuadro .ronda{display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-width:196px;max-width:none;padding-right:24px;flex:none}
+.cuadro .ronda h4{height:26px;font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;text-align:center;padding-right:0}
+.cruces{flex:1;display:flex;flex-direction:column}
+.duo{flex:1;display:flex;flex-direction:column;position:relative}
+.par{flex:1;display:flex;align-items:center;position:relative;padding:5px 0}
+.slot{width:100%;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--borde),0 4px 12px rgba(0,0,0,.25)}
+.slot.mio{box-shadow:inset 0 0 0 2px var(--amarillo),0 4px 16px rgba(255,210,30,.15)}
+.lado-c{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 8px 7px 9px;font-size:13px}
+.lado-c+.lado-c{border-top:1px solid var(--linea)}
+.lado-c .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lado-c .r{min-width:28px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums;border-radius:7px;padding:3px 5px;color:var(--gris)}
+.lado-c.gana .n{font-weight:800}
+.lado-c.gana .r{background:var(--amarillo);color:#111}
+.lado-c.pierde{opacity:.5}
+.lado-c.yo .n{color:var(--amarillo)}
+.ronda.con-linea .duo:not(.solo)::after{content:"";position:absolute;right:-12px;top:25%;bottom:25%;width:12px;border:2px solid rgba(255,255,255,.16);border-left:0;border-radius:0 8px 8px 0}
+.ronda.con-entrada .par::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:2px solid rgba(255,255,255,.16)}
+.ronda.ultima .par::after{content:"";position:absolute;right:-24px;top:50%;width:24px;border-top:2px solid rgba(255,210,30,.5)}
+.campeon-col .cruces{justify-content:center}
+.campeon-slot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px;border-radius:16px;min-width:150px;text-align:center;
+  background:radial-gradient(circle at 50% 0,rgba(255,210,30,.3),transparent 70%),var(--panel);box-shadow:inset 0 0 0 1.5px rgba(255,210,30,.45)}
+.campeon-slot .copa-ic{font-size:34px;filter:drop-shadow(0 4px 10px rgba(255,200,0,.4))}
+.campeon-slot b{font-size:14px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tercer{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;margin:12px 0 8px}
+.grupo td .jug .av,.grupo td .jug .cara{flex:none}
+
+/* ===== MESA v4 ===== */
+.mesa-top{flex-wrap:nowrap}
+.modo-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.6px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.modo-chip.on{background:rgba(46,230,138,.14);color:#bff5d7}
+.modo-chip.off{background:#2a303b;color:#c4cad6}
+.pozo-mesa{font-size:13px;font-weight:900;color:var(--amarillo);background:var(--amarillo-osc);padding:5px 9px;border-radius:999px}
+.es-practica .paño{background:radial-gradient(ellipse at 50% 42%,#3a4a5e,#273342 55%,#18202b);box-shadow:inset 0 0 0 7px #2d3440,inset 0 0 0 9px #404958,inset 0 0 70px rgba(0,0,0,.5),var(--sombra)}
+.paño{min-height:600px;padding:12px 12px}
+.jugador{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:rgba(0,0,0,.28);border-radius:16px;padding:8px 12px 10px;overflow:hidden}
+.jugador .info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.jugador .info b{font-size:14px}
+.jugador .tanto{font-size:12px;font-weight:800;color:var(--amarillo);min-height:15px}
+.jugador .marca{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.jugador .pts{font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.jugador .pts.sube{animation:sube .5s ease-out}
+.anotador{display:flex;gap:3px}
+.cuadrito{width:13px;height:13px;stroke:#f3e6c4;stroke-width:2.6;opacity:.95;background:rgba(0,0,0,.18);border-radius:2px}
+.cuadrito.buenas{margin-left:6px}
+.reloj-j{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent}
+.reloj-j i{display:block;height:100%;width:0;background:var(--online);transition:width .2s linear}
+.reloj-j.activo{background:rgba(255,255,255,.08)}
+.reloj-j.apurado i{background:var(--rojo)}
+.jugador:has(.reloj-j.activo){box-shadow:inset 0 0 0 1.5px rgba(46,230,138,.45)}
+.jugador:has(.reloj-j.apurado){box-shadow:inset 0 0 0 1.5px rgba(239,83,80,.8);animation:apuro .5s ease-in-out infinite alternate}
+@keyframes apuro{to{background:rgba(120,20,20,.35)}}
+.mano.rival{min-height:72px;padding-top:8px}
+.globo.arriba{top:150px}
+.globo.abajo{bottom:200px}
+.muestra{position:absolute;left:50%;transform:translateX(-50%);z-index:6;background:rgba(8,12,10,.88);border-radius:16px;padding:10px 14px 12px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(255,210,30,.5);animation:pop .25s ease-out both}
+.muestra.arriba{top:84px}.muestra.abajo{bottom:96px}
+.muestra span{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.muestra span b{color:var(--amarillo);font-size:17px}
+.muestra>div{display:flex;gap:8px;justify-content:center}
+.muestra .carta{width:58px;border-radius:6px}
+/* Botones: Quiero | cantos | No quiero, siempre en ese orden */
+.acciones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:center;justify-content:stretch}
+.acciones:empty{display:block}
+.acciones .g{display:flex;gap:8px;min-width:0}
+.acciones .g.izq{justify-content:flex-start}
+.acciones .g.medio{justify-content:center;flex-wrap:wrap}
+.acciones .g.der{justify-content:flex-end}
+.acciones .g.izq .btn,.acciones .g.der .btn{width:100%}
+.acciones .btn{padding:13px 10px;font-size:15px;white-space:nowrap}
+.acciones .g.medio .btn{flex:1 1 auto}
+.btn.fantasma-b{background:transparent;color:var(--gris);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.radar{position:relative;width:150px;height:150px;margin:6px auto 4px;display:grid;place-items:center}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(46,230,138,.5);animation:onda 2.2s ease-out infinite;opacity:0}
+.radar i:nth-child(3){animation-delay:.73s}.radar i:nth-child(4){animation-delay:1.46s}
+@keyframes onda{from{transform:scale(.45);opacity:.9}to{transform:scale(1.1);opacity:0}}
+.vs-enc{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0}
+.vs-x{font-size:22px;font-weight:900;color:var(--amarillo);font-style:italic}
+.res-cab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.jug-r{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.jug-r small{font-size:12px;font-weight:700;color:var(--gris);max-width:100px}
+.marc-g{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center}
+.marc-g span{color:var(--gris2);font-size:24px}
+.res-cab.gane .marc-g{color:var(--amarillo)}
+@media (max-width:720px){
+  .online-hero h1{font-size:27px;max-width:230px}
+  .online-hero p{max-width:200px}
+  .online-hero .cartas img{width:58px}
+  .online-hero .cartas{top:58px;right:-26px}
+  .paño{min-height:560px}
+  .globo.arriba{top:140px}.globo.abajo{bottom:190px}
+  .acciones .btn{padding:13px 8px;font-size:14px}
+  .apuestas{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .apuesta{font-size:15px;padding:12px 2px}
+  .pozo-mesa{display:none}
+}
+
+/* ajustes v4 tras mirar las capturas */
+.cuadrito{width:16px;height:16px;background:none;stroke-width:2.4}
+.cuadrito rect{stroke:rgba(243,230,196,.18);stroke-width:1.4;fill:rgba(0,0,0,.15)}
+body.en-mesa .toast{top:76px;bottom:auto}
+@media (max-width:720px){
+  .online-hero h1{max-width:210px;font-size:26px}
+  .online-hero .cartas{top:92px;right:-30px}
+  .online-hero .cartas img{width:54px}
+}

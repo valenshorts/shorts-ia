@@ -20,3 +20,12 @@ La tienda del sitio ya está armada para Checkout Pro. Falta solamente esto (uno
 - Los precios están en `catalogo.js`. Si los cambiás, cambialos también en `app.js` (lo que se muestra).
 - Monedas que no se cambian por plata = no es apuesta. Si algún día los premios pasan a ser plata, consultar
   con un abogado (juego online está regulado por provincia).
+
+## VIP mensual (suscripción)
+- `api/suscripcion.js` crea una suscripción de Mercado Pago (`/preapproval`, $4.900 por mes, se cobra sola).
+- Mercado Pago pide el email del que paga (`payer_email`): cuando el sitio tenga cuentas, mandarlo desde ahí
+  (`PAGOS.suscribir(apodo, email)`). Sin cuentas, la suscripción no se puede crear.
+- En el panel de Mercado Pago, en Webhooks, tildar además los eventos "Planes y suscripciones". El webhook
+  recibe cada cobro mensual y ahí se acreditan las 100 monedas del mes.
+- El usuario la cancela desde el sitio (botón "Cancelar suscripción") o desde su cuenta de Mercado Pago.
+  Para que el botón del sitio la corte de verdad hace falta una llamada `PUT /preapproval/{id}` con `status: cancelled`.

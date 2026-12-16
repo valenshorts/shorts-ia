@@ -6,5 +6,5 @@ module.exports = {
   p300: { titulo: '300 monedas', precio: 7900 },
   p700: { titulo: '700 monedas', precio: 14900 },
   p1600: { titulo: '1.600 monedas', precio: 29900 },
-  vip: { titulo: 'Pase VIP 30 días', precio: 4900 },
+  vip: { titulo: 'VIP mensual (suscripción)', precio: 4900 },
 };
