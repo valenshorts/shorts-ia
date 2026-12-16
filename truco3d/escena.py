@@ -594,7 +594,7 @@ for tr in TRAB:
         mostradas = [n for n in restantes if n in tr.get("mostradas", [])]
         for j, n in enumerate(mostradas):           # tantos en mesa: boca arriba delante del que las muestra
             s_ = -1 if k == "claude" else 1
-            poner(CARTA[n][1], Vector((s_ * 0.5, 0.18 - 0.27 * j, MESA_Z + 0.004)), math.radians(s_ * 3))
+            poner(CARTA[n][1], Vector((s_ * 0.5, 0.19 - 0.38 * j, MESA_Z + 0.004)), math.radians(s_ * 3))
         restantes = [n for n in restantes if n not in mostradas]
         for idx, n in enumerate(restantes):
             o = CARTA[n][1]

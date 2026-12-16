@@ -48,6 +48,7 @@ def armar(G, tiempos=None, voces_ok=False):
             imgs[s["clave"]] = s
         return [s["clave"] for s in specs]
     t, est = 0.0, 0
+    mos = []                          # cartas del tanto ya mostradas en la mesa
     puntos = dict(G.get("puntos_inicio", {"claude": 0, "gpt": 0}))
     repartido = not any(e.get("accion") == "repartir" for e in EV)
     wide_pre = imagen("s_wide_pre", [], cam="WIDE", repartido=False)
@@ -57,7 +58,7 @@ def armar(G, tiempos=None, voces_ok=False):
         nonlocal t
         d = dur(clave_voz, texto)
         r = OTRO[q]
-        k = usar(pov(q, jug, {"mirada": 1}, 0))[0]
+        k = usar(pov(q, jug, {"mirada": 1}, 0, mos))[0]
         segs.append(dict(tipo="pensamiento", quien=q, texto=texto, i=clave_voz, t0=t, voz0=t + 0.25,
                          t1=t + d + 0.55, cuadros=[(t, k, k)], puntos=dict(puntos), est=len(jug)))
         t += d + 0.55
@@ -116,9 +117,10 @@ def armar(G, tiempos=None, voces_ok=False):
             b0, b1 = usar(pov(r, jug, pose_q, 0, mo), pov(r, jug, pose_q, 1, mo))
             seg["cuadros"] = [(t, b0, b1)]
             seg["mostrar"] = mo
+            mos = list(mo)            # quedan boca arriba en la mesa hasta el final de la mano
             seg["tanto"] = e.get("tanto")
         else:
-            b0, b1 = usar(pov(r, jug, pose_q, 0), pov(r, jug, pose_q, 1))
+            b0, b1 = usar(pov(r, jug, pose_q, 0, mos), pov(r, jug, pose_q, 1, mos))
             seg["cuadros"] = [(t, b0, b1)]
         if e.get("accion") == "tirar":
             c = e["carta"]
@@ -131,14 +133,14 @@ def armar(G, tiempos=None, voces_ok=False):
             seg.update(tira=c, t_tiro=t_tiro, dur_vuelo=vuelo, vuelo=claves, lenta=lenta)
             est += 1
             jug2 = orden[:est]
-            b0, b1 = usar(pov(r, jug2, pose_q, 0), pov(r, jug2, pose_q, 1))
+            b0, b1 = usar(pov(r, jug2, pose_q, 0, mos), pov(r, jug2, pose_q, 1, mos))
             seg["cuadros"].append((t_tiro + vuelo, b0, b1))
             largo = max(largo, (t_tiro - t) + vuelo + (0.9 if lenta else 0.45))
         if e.get("canto"):
             largo = max(largo, 1.5)
         if e.get("tension"):
             # reacción: con los ojos del que cantó, el otro transpira
-            k = usar(pov(q, orden[:est], {"sudor": 1, "mirada": 1}, 0))[0]
+            k = usar(pov(q, orden[:est], {"sudor": 1, "mirada": 1}, 0, mos))[0]
             seg["reaccion"] = (t + largo, k)
             largo += 0.7
         seg["t1"] = t + largo
