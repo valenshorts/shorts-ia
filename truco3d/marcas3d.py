@@ -89,3 +89,43 @@ def coca_cola(mat, loc):
     banda("coca_etiqueta", 0.0566, 0.14, 0.215, mat_etiqueta("et_coca", "coca_etiqueta.png"), loc)
     tapa = mat("tapa_coca", (0.75, 0.02, 0.03), 0.35)
     torneado("coca_tapa", [(0, 0.383), (0.0205, 0.383), (0.0205, 0.41), (0.0, 0.41)], tapa, (x, y, z))
+
+
+def sombrilla(mat, z_mesa=0.77, cy=0.95):
+    """Sombrilla roja de Coca-Cola sobre la mesa (como la de Santi): caño, techo de gajos y faldón con el logo."""
+    blanco = mat("sombrilla_blanco", (0.93, 0.93, 0.92), 0.4)
+    rojo = mat("sombrilla_rojo", (0.78, 0.04, 0.05), 0.55)
+    # el caño va al costado de la mesa (del lado de la parrilla): en primera persona no tapa la cara del rival
+    torneado("sombrilla_cano", [(0, 0), (0.022, 0), (0.022, 2.5), (0, 2.5)], blanco, (0, cy, 0), n=16)
+    torneado("sombrilla_base", [(0, 0), (0.25, 0), (0.22, 0.08), (0, 0.08)], mat("sombrilla_base", (0.2, 0.2, 0.2), 0.6), (0, cy, 0))
+    n = 16                                   # techo: cono de gajos rojos y blancos alternados
+    bm = bmesh.new()
+    top = bm.verts.new((0, cy, 2.52))
+    borde = [bm.verts.new((1.45 * math.cos(2 * math.pi * i / n), cy + 1.45 * math.sin(2 * math.pi * i / n), 2.2))
+             for i in range(n)]
+    for i in range(n):
+        f = bm.faces.new((top, borde[i], borde[(i + 1) % n]))
+        f.material_index = i % 2
+    me = bpy.data.meshes.new("sombrilla_techo"); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("sombrilla_techo", me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(rojo); me.materials.append(blanco)
+    banda("sombrilla_faldon", 1.45, 2.06, 2.2, mat_etiqueta("et_faldon", "sombrilla_faldon.png"), (0, cy, 0), n=96)
+
+
+def silla_coca(mat, caja, x, s):
+    """Silla plegable roja de metal con el logo en el respaldo (las de Santi). s = lado (+1 GPT, -1 Claude)."""
+    rojo = mat("silla_coca_rojo", (0.75, 0.03, 0.04), 0.4, metal=0.2)
+    gris = mat("silla_coca_fierro", (0.55, 0.55, 0.57), 0.35, metal=0.8)
+    caja((x, 0.0, 0.47), (0.5, 0.5, 0.04), rojo)                      # asiento
+    for dy in (-0.23, 0.23):
+        for dx in (-0.22, 0.22):
+            caja((x + dx, dy, 0.235), (0.03, 0.03, 0.47), gris)          # patas
+        caja((x + s * 0.25, dy, 0.85), (0.03, 0.03, 0.78), gris)        # parantes del respaldo
+    respaldo = caja((x + s * 0.26, 0.0, 0.98), (0.03, 0.48, 0.34), rojo)
+    logo = mat_etiqueta("et_silla", "silla_logo.png")
+    for lado in (-1, 1):                                                  # el logo de los dos lados del respaldo
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x + s * 0.26 + lado * 0.017, 0.0, 0.98),
+                                         rotation=(math.radians(90), 0, math.radians(90 * lado)))
+        o = bpy.context.active_object
+        o.scale = (0.44, 0.26, 1)
+        o.data.materials.append(logo)

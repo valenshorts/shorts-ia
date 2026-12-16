@@ -86,5 +86,19 @@ def cuello():
     c.save(os.path.join(AQ, "fernet_cuello.png"))
 
 
+def sombrilla():
+    # faldón de la sombrilla: rojo con el logo 8 veces; respaldo de silla: logo solo
+    W, H = 4096, 256
+    im = Image.new("RGB", (W, H), ROJO)
+    d = ImageDraw.Draw(im)
+    for k in range(8):
+        centrado(d, (k + 0.5) * W / 8, 50, "Coca-Cola", F("Yellowtail.ttf", 112), BLANCO)
+    d.rectangle((0, H - 22, W, H), fill=BLANCO)
+    im.save(os.path.join(AQ, "sombrilla_faldon.png"))
+    r = Image.new("RGB", (512, 300), ROJO)
+    centrado(ImageDraw.Draw(r), 256, 70, "Coca-Cola", F("Yellowtail.ttf", 120), BLANCO)
+    r.save(os.path.join(AQ, "silla_logo.png"))
+
+
 if __name__ == "__main__":
-    coca(); fernet(); print("ok")
+    coca(); fernet(); sombrilla(); print("ok")

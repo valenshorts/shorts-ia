@@ -366,7 +366,8 @@ def armar(G, ruta_guion, mat, caja, cil, lad):
     d.bandera((0, 3.64, 2.0))          # en la campana de la parrilla, entre los dos
     d.ropa()
     d.malvones()
-    d.pared_izquierda()
+    if not d.marcas:
+        d.pared_izquierda()          # en estilo Santi el tapial es bajo: las macetas colgadas quedarían en el aire
     d.conservadora((2.55, 1.35))
     d.cajon((-2.55, 1.55))
     d.reposera_fondo((-2.9, 2.55), 25)
