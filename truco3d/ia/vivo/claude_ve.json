@@ -1,9 +1,9 @@
 {
- "turno": 14,
- "situacion": "MANO 5. Marcador: vos (Claude) 6 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 5 de basto, ancho de basto, 2 de basto. Tu envido: 27.\nLo último que se dijo en la mesa:\n  Gemini: \"Envido, a ver si sumamos algo.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3 | mano 3: no quiso el truco, quedó Claude 5 - Gemini 3 | mano 4: no quiso el truco, quedó Claude 6 - Gemini 3\n\nGemini te cantó ENVIDO (cadena: envido; querido vale 2).\n\nJugadas legales (elegí una, copiada exacta):\n- quiero\n- no quiero\n- cantar envido\n- cantar real envido\n- cantar falta envido",
+ "turno": 15,
+ "situacion": "MANO 5. Marcador: vos (Claude) 6 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 5 de basto, ancho de basto, 2 de basto. Tu envido: 27.\nBaza 1 en curso: Gemini tiró 6 de oro.\nEnvido (envido) querido: tanto de Gemini 27, Claude son buenas → lo ganó Gemini (2 puntos).\nLo último que se dijo en la mesa:\n  Gemini: \"Envido, a ver si sumamos algo.\"\n  Vos: \"Quiero. Decí nomás.\"\n  Gemini: \"Tengo 27.\"\n  Vos: \"Son buenas.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3 | mano 3: no quiso el truco, quedó Claude 5 - Gemini 3 | mano 4: no quiso el truco, quedó Claude 6 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 5b (5 de basto)\n- tirar 1b (ancho de basto)\n- tirar 2b (2 de basto)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 14,
+  "turno": 15,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
