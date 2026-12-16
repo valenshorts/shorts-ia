@@ -1,9 +1,9 @@
 {
- "turno": 10,
- "situacion": "MANO 3. Marcador: vos (Claude) 3 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 3 de copa, 2 de basto, 2 de copa. Tu envido: 25.\nBaza 1 en curso: Gemini tiró 5 de espada.\nEnvido (envido) no querido → 1 para vos.\nLo último que se dijo en la mesa:\n  Vos: \"Tiraste callado... envido.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 3c (3 de copa)\n- tirar 2b (2 de basto)\n- tirar 2c (2 de copa)\n- cantar truco\n- irse al mazo",
+ "turno": 11,
+ "situacion": "MANO 3. Marcador: vos (Claude) 3 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 3 de copa, 2 de basto. Tu envido: 25.\nYa tiraste: 2 de copa.\nBaza 1: vos 2 de copa, Gemini 5 de espada → la ganaste vos.\nEnvido (envido) no querido → 1 para vos.\nLo último que se dijo en la mesa:\n  Vos: \"Tiraste callado... envido.\"\n  Vos: \"Ahí va. Con esto alcanza.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 3c (3 de copa)\n- tirar 2b (2 de basto)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 10,
+  "turno": 11,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
