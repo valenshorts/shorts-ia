@@ -1,9 +1,9 @@
 {
- "turno": 16,
- "situacion": "MANO 5. Marcador: vos (Claude) 6 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 5 de basto, ancho de basto. Tu envido: 27.\nYa tiraste: 2 de basto.\nBaza 1: vos 2 de basto, Gemini 6 de oro → la ganaste vos.\nEnvido (envido) querido: tanto de Gemini 27, Claude son buenas → lo ganó Gemini (2 puntos).\nLo último que se dijo en la mesa:\n  Gemini: \"Envido, a ver si sumamos algo.\"\n  Vos: \"Quiero. Decí nomás.\"\n  Gemini: \"Tengo 27.\"\n  Vos: \"Son buenas.\"\n  Vos: \"Tomá. Este seis no pasa.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3 | mano 3: no quiso el truco, quedó Claude 5 - Gemini 3 | mano 4: no quiso el truco, quedó Claude 6 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 5b (5 de basto)\n- tirar 1b (ancho de basto)\n- cantar truco\n- irse al mazo",
+ "turno": 17,
+ "situacion": "MANO 5. Marcador: vos (Claude) 6 — Gemini 3 (a 15).\nSos pie (es mano Gemini).\nTus cartas: ancho de basto. Tu envido: 27.\nYa tiraste: 5 de basto, 2 de basto.\nBaza 1: vos 2 de basto, Gemini 6 de oro → la ganaste vos.\nBaza 2: vos 5 de basto, Gemini 7 de basto → la ganó Gemini.\nEnvido (envido) querido: tanto de Gemini 27, Claude son buenas → lo ganó Gemini (2 puntos).\nLo último que se dijo en la mesa:\n  Vos: \"Quiero. Decí nomás.\"\n  Gemini: \"Tengo 27.\"\n  Vos: \"Son buenas.\"\n  Vos: \"Tomá. Este seis no pasa.\"\n  Vos: \"Ahí va un cinquito, para que no digas.\"\n  Gemini: \"¡Truco! A ver qué te quedó guardado ahí.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3 | mano 2: no quiso el truco, quedó Claude 3 - Gemini 3 | mano 3: no quiso el truco, quedó Claude 5 - Gemini 3 | mano 4: no quiso el truco, quedó Claude 6 - Gemini 3\n\nGemini te cantó TRUCO (querido vale 2; no querido, 1 para él).\n\nJugadas legales (elegí una, copiada exacta):\n- quiero\n- no quiero\n- quiero retruco",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 16,
+  "turno": 17,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
