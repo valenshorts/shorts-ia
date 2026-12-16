@@ -1,9 +1,9 @@
 {
- "turno": 2,
- "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 2 de copa, 1 de copa. Tu envido: 23.\nYa tiraste: 10 de oro.\nBaza 1: vos 10 de oro, Gemini 6 de copa → la ganaste vos.\nLo último que se dijo en la mesa:\n  Vos: \"Tomá, sota. Para empezar alcanza.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 2c (2 de copa)\n- tirar 1c (1 de copa)\n- cantar truco\n- irse al mazo",
+ "turno": 3,
+ "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 2 de copa, 1 de copa. Tu envido: 23.\nYa tiraste: 10 de oro.\nBaza 1: vos 10 de oro, Gemini 6 de copa → la ganaste vos.\nTruco: está querido TRUCO (vale 2). El quiero lo tiene Gemini.\nLo último que se dijo en la mesa:\n  Vos: \"Tomá, sota. Para empezar alcanza.\"\n  Vos: \"¡Truco! A ver si te animás, che.\"\n  Gemini: \"De una, quiero. A ver con qué salís ahora.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 2c (2 de copa)\n- tirar 1c (1 de copa)\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 2,
+  "turno": 3,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
