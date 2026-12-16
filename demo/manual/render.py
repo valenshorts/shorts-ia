@@ -48,9 +48,10 @@ def read_wav(p):
 
 
 def write_wav(p, x):
+    """x: (n,) mono o (n, 2) estéreo."""
     x = np.clip(x, -1, 1)
     with wave.open(str(p), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(1 if x.ndim == 1 else x.shape[1]); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
@@ -114,14 +115,14 @@ async def tts_words(text, voice, rate, mp3):
             await asyncio.sleep(10 * (attempt + 1))
 
 
-def loudnorm(src, dst, I, TP):
+def loudnorm(src, dst, I, TP, ch=1):
     err = run(["ffmpeg", "-hide_banner", "-y", "-i", src, "-af", f"loudnorm=I={I}:TP={TP}:LRA=11:print_format=json",
                "-f", "null", "-"], capture=True)
     m = json.loads(err[err.rfind("{"):err.rfind("}") + 1])
     run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
          f"loudnorm=I={I}:TP={TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
-         f"aresample={SR}", "-ar", SR, "-ac", 1, dst])
+         f"aresample={SR}", "-ar", SR, "-ac", ch, dst])
 
 
 CLONE = {}  # voz clonada (Chatterbox) si existe la variable VOZ_REF con la ruta a la grabación de referencia
@@ -382,13 +383,16 @@ def cue(words, scenes, si, prefix, frac=0.5, end=False):
 def sfx_track(sb, words, scenes, total, work):
     """Efectos según la lista "sfx" del storyboard: {"tipo", "escena", "palabra" o "inicio", "fin", "offset", "gain"}."""
     n = int((total + 1) * SR)
-    out = np.zeros(n)
+    out = np.zeros((n, 2))   # (15/12) estéreo: cada efecto con su paneo (earshot: "pan SFX with the motion")
     rng = np.random.default_rng(97)
+    pan = [0.0]
 
     def put(x, at, g=1.0):
         i = int(max(0, at) * SR)
         if i < n:
-            m = min(len(x), n - i); out[i:i + m] += x[:m] * g
+            m = min(len(x), n - i); a = (pan[0] + 1) * math.pi / 4   # paneo de igual potencia
+            out[i:i + m, 0] += x[:m] * g * math.cos(a) * math.sqrt(2)
+            out[i:i + m, 1] += x[:m] * g * math.sin(a) * math.sqrt(2)
 
     def tt(d):
         return np.arange(int(d * SR)) / SR
@@ -426,8 +430,11 @@ def sfx_track(sb, words, scenes, total, work):
             x[m] += np.sin(2 * np.pi * f * tl) * np.exp(-tl * 30) * .25
         return x
 
-    for fx in sb.get("sfx", []):
+    AUTO = [-0.55, 0.55, -0.35, 0.35, -0.7, 0.7]
+    for k, fx in enumerate(sb.get("sfx", [])):
         si = fx["escena"]
+        # "pan": -1 izquierda … 1 derecha (donde está la cosa en pantalla). Sin "pan": alterna suave; ambientes al medio
+        pan[0] = float(fx["pan"]) if "pan" in fx else (0.0 if fx.get("tipo") in ("brillo",) else AUTO[k % len(AUTO)])
         if "palabra" in fx:
             at = cue(words, scenes, si, fx["palabra"], fx.get("frac", .5), end=fx.get("fin", False))
         else:
@@ -453,6 +460,8 @@ def sfx_track(sb, words, scenes, total, work):
             put(shimmer(fx.get("dur", 1.0)), at, g)
         elif tipo == "wav":  # efecto fabricado con earshot (15/12): demo/manual/<base>/sfx/x.wav, el golpe cae en la palabra
             x = read_wav(Path(sb["_dir"]) / fx["archivo"])
+            if "pan" not in fx and len(x) > 2.0 * SR:
+                pan[0] = 0.0   # un ambiente largo (grillos, lluvia) va al medio
             pico = int(np.argmax(np.abs(x[:int(0.6 * SR)]))) / SR if fx.get("al_pico", True) else 0.0
             put(x, at - min(pico, 0.35), g)
         elif tipo == "clics":  # n clics parejos hasta otra palabra
@@ -482,14 +491,20 @@ def mix(voice, sfx, total, work, seed, loop=False):
     fin = 0.0 if loop else 0.4   # en loop sin fundidos: el final tiene que pegar con el principio
     fout = (f"afade=t=out:st={max(0.0, total - 0.9):.2f}:d=0.9," if not loop else "")
     pre = work / "mix_pre.wav"
-    af = (f"[1:a]aresample={SR},volume=0.30" + (f",afade=t=in:d={fin}" if fin else "") + "[mus];[0:a]asplit=2[vo][key];"
-          f"[mus][key]sidechaincompress=threshold=0.035:ratio=7:attack=20:release=350[duck];[2:a]volume=0.6[fx];"
+    # (15/12) estéreo: voz al medio, música abierta (cada canal con otro color y 13 ms de corrimiento: suena ancha
+    # en auriculares y no se cancela en el parlante mono del celular), efectos paneados en sfx_track
+    af = (f"[1:a]aresample={SR},pan=mono|c0=c0,volume=0.30" + (f",afade=t=in:d={fin}" if fin else "") + ",asplit=2[mL0][mR0];"
+          f"[mL0]equalizer=f=900:t=q:w=1:g=-4[mL];[mR0]adelay=13,equalizer=f=2600:t=q:w=1:g=-4[mR];"
+          f"[mL][mR]join=inputs=2:channel_layout=stereo[mus];"
+          f"[0:a]pan=mono|c0=c0,asplit=2[vo0][key];[vo0]pan=stereo|c0=c0|c1=c0[vo];"
+          f"[mus][key]sidechaincompress=threshold=0.035:ratio=7:attack=20:release=350[duck];"
+          f"[2:a]aformat=channel_layouts=stereo,volume=0.6[fx];"
           f"[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,"
           f"{fout}alimiter=limit=0.84:level=false[a]")
     run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-i", track, "-i", sfx, "-filter_complex", af,
-         "-map", "[a]", "-t", f"{total:.3f}", "-ar", SR, "-ac", 1, pre])
+         "-map", "[a]", "-t", f"{total:.3f}", "-ar", SR, "-ac", 2, pre])
     final = work / "mix.wav"
-    loudnorm(pre, final, -14, -1.5)
+    loudnorm(pre, final, -14, -1.5, ch=2)
     return final
 
 
@@ -570,7 +585,7 @@ def main():
                 loop=bool(sb.get("loop")))
     if "--solo-voz" in sys.argv:  # solo la voz + efectos + música y los tiempos (para los videos del plugin o Remotion)
         if not fake:
-            run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-c:a", "aac", "-b:a", "160k", "-ar", SR, folder / "voz.m4a"])
+            run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-c:a", "aac", "-b:a", "192k", "-ar", SR, folder / "voz.m4a"])
             # la voz sola (sin música ni efectos): para rehacer el sonido sin volver a gastar ElevenLabs (15/12)
             run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-c:a", "aac", "-b:a", "160k", "-ar", SR, folder / "voz_sola.m4a"])
         log(f"Voz lista: {folder / 'voz.m4a'} ({total:.2f} s)")

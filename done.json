@@ -973,5 +973,29 @@
     "date": "2026-12-15",
     "style": "manual",
     "publish_at": "2026-12-15T15:00:00Z"
+  },
+  "185": {
+    "title": "La medusa inmortal",
+    "youtube_id": "LOgut_AN8Ik",
+    "date": "2026-12-16",
+    "style": "manual",
+    "publish_at": "2026-12-16T12:30:00Z",
+    "comment_pending": true
+  },
+  "186": {
+    "title": "El pez payaso: todos nacen machos y el papá de Nemo se tendría que haber vuelto mamá (loop)",
+    "youtube_id": "zvFejvMTGkE",
+    "date": "2026-12-16",
+    "style": "manual",
+    "publish_at": "2026-12-16T15:00:00Z",
+    "comment_pending": true
+  },
+  "187": {
+    "title": "Mike, el pollo que vivió un año y medio sin cabeza",
+    "youtube_id": "3hMIIXd6KFE",
+    "date": "2026-12-16",
+    "style": "manual",
+    "publish_at": "2026-12-16T17:30:00Z",
+    "comment_pending": true
   }
 }

@@ -284,7 +284,7 @@
       "archivo": "sfx/pedito.wav",
       "escena": 3,
       "palabra": "orto",
-      "gain": 0.6
+      "gain": 0.9
     },
     {
       "tipo": "wav",
@@ -305,35 +305,35 @@
       "archivo": "sfx/mosca.wav",
       "escena": 5,
       "palabra": "mosquea",
-      "gain": 0.4
+      "gain": 0.85
     },
     {
       "tipo": "wav",
       "archivo": "sfx/chupa.wav",
       "escena": 6,
       "palabra": "chupa",
-      "gain": 0.55
+      "gain": 0.65
     },
     {
       "tipo": "wav",
       "archivo": "sfx/sting.wav",
       "escena": 6,
       "palabra": "vampiro",
-      "gain": 0.45
+      "gain": 0.6
     },
     {
       "tipo": "wav",
       "archivo": "sfx/pis.wav",
       "escena": 7,
       "palabra": "meás",
-      "gain": 0.45
+      "gain": 0.6
     },
     {
       "tipo": "wav",
       "archivo": "sfx/scratch.wav",
       "escena": 7,
       "palabra": "verso",
-      "gain": 0.5
+      "gain": 0.8
     },
     {
       "tipo": "wav",
