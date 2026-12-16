@@ -832,7 +832,7 @@ function pie() {
 // ===== Mesa de juego =====
 // Modos: 'online' (gente, con reloj), 'desafio' (online con apuesta), 'copa' (partido de una copa, con reloj) y
 // 'bot' (práctica, sin reloj, no cuenta). En el prototipo del otro lado juega la máquina haciéndose pasar por una persona.
-let P = null, timer = null, ctx = null, envAbierto = false;
+let P = null, timer = null, ctx = null, envAbierto = false, manoAnimada = null;
 const vistas = new Set();
 const conReloj = () => ctx && ctx.modo !== 'bot';
 function pararMesa() { clearTimeout(timer); timer = null; pararReloj(); clearTimeout(buscando); P = null; const a = $('#acc'); if (a) a.innerHTML = ''; }
@@ -918,14 +918,14 @@ function arrancarMesa(cfg) {
       <button class="icono" id="mesaSonido" aria-label="Sonido"><svg><use href="#i-${Sonido.cfg.mudo ? 'mudo' : 'sonido'}"/></svg></button></div>
     <div class="paño" id="paño">
       <div class="jugador arriba">${caraRival}<div class="info"><b class="elipsis">${esc(cfg.rival)}${ctx.modo === 'bot' ? ' <span class="chip">BOT</span>' : ''}</b><span class="tanto" id="tanto1"></span></div>
-        <div class="marca"><span class="pts" id="p1">0</span><span class="anotador" id="a1"></span></div><div class="reloj-j" id="reloj1"><i></i></div></div>
+        <div class="marca"><small>PUNTOS</small><span class="pts" id="p1">0</span><span class="anotador" id="a1"></span></div><div class="reloj-j" id="reloj1"><i></i></div></div>
       <div class="mano rival" id="manoRival"></div>
       <div class="centro" id="centro"></div>
-      <div class="estado" id="estado"></div>
       <div class="mano mia" id="manoMia"></div>
       <div class="jugador abajo">${avYo('m')}<div class="info"><b class="elipsis">${esc(E.apodo)}</b><span class="tanto" id="tanto0"></span></div>
-        <div class="marca"><span class="pts" id="p0">0</span><span class="anotador" id="a0"></span></div><div class="reloj-j" id="reloj0"><i></i></div></div>
+        <div class="marca"><small>PUNTOS</small><span class="pts" id="p0">0</span><span class="anotador" id="a0"></span></div><div class="reloj-j" id="reloj0"><i></i></div></div>
     </div>
+    <div class="estado" id="estado"></div>
     <div class="acciones" id="acc"></div>
     <details class="registro"><summary>Lo que pasó</summary><div id="log"></div></details>
   </div>`;
@@ -1018,11 +1018,12 @@ const vozDe = j => (j === 1 ? ctx.voz : Sonido.cfg.miVoz === 'no' ? null : Sonid
 const TEXTO_CANTO = { 'ENVIDO!': 'Envido', 'REAL ENVIDO!': 'Real envido', 'FALTA ENVIDO!': 'Falta envido', 'TRUCO!': 'Truco', 'RETRUCO!': 'Quiero retruco',
   'VALE CUATRO!': 'Quiero vale cuatro', QUIERO: 'Quiero', 'NO QUIERO': 'No quiero', 'ME VOY AL MAZO': 'Me voy al mazo' };
 
+// El que ganó el envido muestra sus cartas EN LA MESA, donde tiene su mano (como se hace de verdad), dadas vuelta con un giro
 function mostrarTantos(mu) {
-  const paño = $('#paño'); if (!paño || !mu) return;
-  const d = document.createElement('div'); d.className = 'muestra ' + (mu.j ? 'arriba' : 'abajo');
-  d.innerHTML = `<span>${mu.j ? esc(ctx.rival) : 'Vos'} ${mu.j ? 'tenía' : 'tenías'} <b>${mu.tanto}</b></span><div>${mu.cartas.map(c => `<img class="carta" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('')}</div>`;
-  paño.append(d); setTimeout(() => d.remove(), 3200);
+  const zona = $(mu && mu.j ? '#manoRival' : '#manoMia'); if (!zona || !mu) return;
+  zona.classList.add('mostrando');
+  zona.innerHTML = mu.cartas.map((c, i) => `<img class="carta gira" style="animation-delay:${i * .12}s" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('')
+    + `<span class="cartel-tanto">${mu.tanto} DE ENVIDO</span>`;
 }
 
 function alEvento(ev) {
@@ -1037,7 +1038,7 @@ function alEvento(ev) {
   if (ev.tipo === 'tanto') {
     // cada uno canta sus tantos con su botón: "27", "30 son mejores" o "son buenas" (nunca los que perdió)
     const tx = ev.dice === 'n' ? `Tengo ${ev.n}` : ev.dice === 'm' ? `${ev.n} son mejores` : 'Son buenas';
-    Sonido.voz(vozDe(ev.j), ev.dice === 'buenas' ? 'buenas' : ev.dice + ev.n, { espera: 8000 });
+    Sonido.voz(vozDe(ev.j), ev.dice === 'buenas' ? 'buenas' : (ev.dice === 'n' ? 't' : 'm') + ev.n, { espera: 8000 });
     globo(ev.j, tx);
     const e = $('#tanto' + ev.j); if (e) e.textContent = ev.dice === 'n' ? `${ev.n} de envido` : tx;
   }
@@ -1069,17 +1070,20 @@ const ETIQ = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', qui
 function render() {
   if (!P || !$('#paño')) return;
   [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.meta); });
-  $('#manoRival').innerHTML = P.cartas[1].map(() => `<img class="carta" src="${DORSO}" alt="">`).join('');
+  const reparte = manoAnimada !== P.inicial; manoAnimada = P.inicial;
+  const anim = i => (reparte ? ` reparte" style="animation-delay:${.15 + i * .1}s` : '');
+  ['#manoRival', '#manoMia'].forEach(s => $(s).classList.remove('mostrando'));
+  $('#manoRival').innerHTML = P.cartas[1].map((_, i) => `<img class="carta${anim(i * 2)}" src="${DORSO}" alt="">`).join('');
   const puede = P.opciones(0).includes('jugar');
   const mm = $('#manoMia');
   mm.classList.toggle('puede', puede);
-  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta" data-i="${i}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
+  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta${anim(i * 2 + 1)}" data-i="${i}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
   mm.querySelectorAll('.carta').forEach(im => im.onclick = () => { if (P.opciones(0).includes('jugar')) { ctx.demoras = 0; P.accion(0, 'jugar', +im.dataset.i); } });
   if (!P.mesa[0].length && !P.mesa[1].length) vistas.clear();
   $('#centro').innerHTML = [0, 1, 2].map(k => {
     const a = P.mesa[1][k], b = P.mesa[0][k], r = P.bazas[k];
-    const im = (c, gano) => c ? `<img class="carta ${vistas.has(c.id) ? '' : 'tirada'} ${gano ? 'gano' : ''}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">` : '<div class="vacia"></div>';
-    return `<div class="baza">${im(a, r === 1)}<div class="res">${r === undefined ? '' : r === 'p' ? 'parda' : r === 0 ? 'tuya' : 'suya'}</div>${im(b, r === 0)}</div>`;
+    const im = (c, gano, de) => c ? `<img class="carta ${vistas.has(c.id) ? '' : 'tirada ' + de} ${gano ? 'gano' : ''}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">` : '<div class="vacia"></div>';
+    return `<div class="baza">${im(a, r === 1, 'de-arriba')}<div class="res">${r === undefined ? '' : r === 'p' ? 'parda' : r === 0 ? 'tuya' : 'suya'}</div>${im(b, r === 0, 'de-abajo')}</div>`;
   }).join('');
   [...P.mesa[0], ...P.mesa[1]].forEach(c => vistas.add(c.id));
 
@@ -1091,13 +1095,15 @@ function render() {
   const b = (o, txt, cls) => `<button class="btn ${cls}" data-o="${o}">${txt}</button>`;
   const env = op.filter(o => ['envido', 'real', 'falta'].includes(o));
   const medio = [];
-  if (env.length && (P.env.pend || envAbierto)) medio.push(...env.map(o => b(o, ETIQ[o], 'canto')));
-  else if (env.length) medio.push(`<button class="btn canto" id="abrirEnv">Envido ▾</button>`);
+  // las opciones de envido desplegadas van en su propia fila arriba, así nunca se pisan con Quiero / No quiero
+  const filaEnv = env.length && (P.env.pend || P.truco.pend || envAbierto) ? `<div class="fila-env">${env.map(o => b(o, ETIQ[o], 'canto')).join('')}</div>` : '';
+  if (env.length && !filaEnv) medio.push(`<button class="btn canto" id="abrirEnv">${P.truco.pend ? 'Envido primero ▾' : 'Envido ▾'}</button>`);
   if (op.includes('truco') || op.includes('subir')) medio.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
   if (op.includes('tanto')) medio.push(b('tanto', `Tengo ${P.envidoTengo[0]}`, 'amarillo'));
   const izq = op.includes('quiero') ? b('quiero', 'Quiero', 'verde') : op.includes('mejores') ? b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde') : '';
-  const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('buenas') ? b('buenas', 'Son buenas', 'canto') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
-  $('#acc').innerHTML = izq || medio.length || der ? `<div class="g izq">${izq}</div><div class="g medio">${medio.join('')}</div><div class="g der">${der}</div>` : '';
+  const soloBuenas = op.length === 1 && op[0] === 'buenas'; // perdiste el envido: se dice solo, sin botón
+  const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('buenas') && !soloBuenas ? b('buenas', 'Son buenas', 'canto') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
+  $('#acc').innerHTML = filaEnv + (izq || medio.length || der ? `<div class="g izq">${izq}</div><div class="g medio">${medio.join('')}</div><div class="g der">${der}</div>` : '');
   $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; ctx.demoras = 0; P.accion(0, x.dataset.o); });
   $('#abrirEnv')?.addEventListener('click', () => { envAbierto = true; render(); });
   // si perdiste el envido no hay nada que elegir: se dice "son buenas" solo
