@@ -1,9 +1,9 @@
 {
- "turno": 23,
- "situacion": "MANO 8. Marcador: vos (Claude) 11 — Gemini 5 (a 15).\nSos mano (es mano Claude).\nTus cartas: 11 de basto, 6 de espada, 10 de oro. Tu envido: 6.\nManos anteriores: mano 4: no quiso el truco, quedó Claude 6 - Gemini 3 | mano 5: no quiso el retruco, quedó Claude 8 - Gemini 5 | mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 11b (11 de basto)\n- tirar 6e (6 de espada)\n- tirar 10o (10 de oro)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo",
+ "turno": 24,
+ "situacion": "MANO 8. Marcador: vos (Claude) 11 — Gemini 5 (a 15).\nSos mano (es mano Claude).\nTus cartas: 11 de basto, 6 de espada. Tu envido: 6.\nYa tiraste: 10 de oro.\nBaza 1 en curso: vos tiró 10 de oro.\nLo último que se dijo en la mesa:\n  Vos: \"Callado. Ahí va la sota.\"\n  Gemini: \"Me gustó esa sota. ¡Truco!\"\nManos anteriores: mano 4: no quiso el truco, quedó Claude 6 - Gemini 3 | mano 5: no quiso el retruco, quedó Claude 8 - Gemini 5 | mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5\n\nGemini te cantó TRUCO (querido vale 2; no querido, 1 para él).\n\nJugadas legales (elegí una, copiada exacta):\n- quiero\n- no quiero\n- quiero retruco",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 23,
+  "turno": 24,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
