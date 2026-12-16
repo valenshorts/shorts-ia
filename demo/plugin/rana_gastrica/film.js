@@ -126,7 +126,7 @@
       G.rrect(ctx, 400, 1000, 140, 150, 20, { fill: 'rgba(200,240,255,0.6)', lw: 6, seed: 150 });
       rana(ctx, 470, 1095, 0.25, t, { mood: 'smug' });
       if (t > ev.clones) C.pill(ctx, t, ev.clones, 'quieren clonarla', 760, 680, '#19B8B2');
-      if (t > ev.prioridades) BIG(ctx, t, ev.prioridades, 'PRIORIDADES', CX, 800, '#E8324A', 84);
+      if (t > ev.prioridades) BIG(ctx, t, ev.prioridades, 'PRIORIDADES', 760, 800, '#E8324A', 72);
       return ['La quieren', '*revivir*'];
     },
     function cierre(ctx, t, a) {
