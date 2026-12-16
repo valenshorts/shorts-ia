@@ -1,16 +1,15 @@
-# Estado automático (15/12 21:22)
+# Estado automático (15/12 22:00)
 
 **Próximo id libre: 199**  ·  próximo día libre en YouTube: 2026-12-17
 
 ## YouTube
 Programados: ninguno
-En cola sin subir: 14 (16/12: 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196; 17/12: 197; 31/12: 177)
+En cola sin subir: 15 (16/12: 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196; 17/12: 197; 18/12: 198; 31/12: 177)
 Hay material hasta el 31/12 (26679 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184), bagre (198)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 15/12: 21:30 mantis
 - 16/12: 13:00 pez_payaso | 19:00 medusa_inmortal | 21:30 sapo_surinam
 - 17/12: 13:00 anguila | 19:00 acaros | 21:30 murcielago_vampiro
 - 18/12: 13:00 tiburon_toro | 19:00 escarabajo_bombardero | 21:30 moscardon
@@ -52,3 +51,4 @@ Fallaron: Música del sitio de truco (ElevenLabs Music) (12-15T19:20)
 20. 15/12 15/12 ácaros 197 (serie #4) LISTO en todo: YouTube 17/12 (corto), Instagram sale solo después, TikTok programado 17/12 19:00. Primer video con earshot + titular GSAP: a Valentín le encantó; el loop final NO (regla cambiada en CLAUDE.md).
 21. 15/12 15/12 bagre (id 198, serie #4, pedido de tinchoo, 42,9 s) ARMADO sin publicar: termina en 'no mees, pelandrún' (sin loop; voz recortada y remezclada sin ElevenLabs). Si Valentín da OK: canal.py publicar bagre + TikTok a las 19:00 (outputs/bagre.mp4).
 22. 15/12 15/12 TikTok tanda 185-196: programados y CONFIRMADOS pez_gota/cymothoa/mantis (15/12), payaso/medusa/sapo (16/12), anguila/pollo (17/12). murcielago 17/12 21:30: se lanzó pero Chrome se cortó antes de confirmar (mirar en tiktokstudio/content). FALTAN subir (horario ya reservado en tiktok_programados.json): tiburon_toro 18/12 13:00, escarabajo_bombardero 18/12 19:00, moscardon 18/12 21:30 (tt archivo + js a/c).
+23. 15/12 15/12 bagre v2 (198, serie #5, pedido de tinchoo, 49 s; earshot + titular GSAP) PUBLICADO: YouTube desde 18/12 (corto 28,6 s) e Instagram sale solo de la cola. TikTok SIN programar (Chrome no conectado): sugerido 19/12 19:00; cuando se programe: canal.py tt marcar bagre 19/12 19:00. Serie: acaros=#4, bagre=#5, próximo #6.
