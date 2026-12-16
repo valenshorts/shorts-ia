@@ -1,9 +1,9 @@
 {
- "turno": 5,
- "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 2 de copa. Tu envido: 23.\nYa tiraste: 1 de copa, 10 de oro.\nBaza 1: vos 10 de oro, Gemini 6 de copa → la ganaste vos.\nBaza 2: vos 1 de copa, Gemini 2 de basto → la ganó Gemini.\nBaza 3 en curso: Gemini tiró 3 de oro.\nTruco: está querido RETRUCO (vale 3). El quiero lo tiene vos.\nLo último que se dijo en la mesa:\n  Vos: \"Tomá, sota. Para empezar alcanza.\"\n  Vos: \"¡Truco! A ver si te animás, che.\"\n  Gemini: \"De una, quiero. A ver con qué salís ahora.\"\n  Vos: \"Ahí va. Matala si podés.\"\n  Gemini: \"¡Quiero retruco, che! Con ese falso no asustás a nadie.\"\n  Vos: \"Quiero. Mucho ruido vos, eh.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 2c (2 de copa)\n- cantar vale cuatro\n- irse al mazo",
+ "turno": 6,
+ "situacion": "MANO 2. Marcador: vos (Claude) 0 — Gemini 3 (a 15).\nSos mano (es mano Claude).\nTus cartas: 1 de oro, siete de oro, siete de espada. Tu envido: 28.\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 1o (1 de oro)\n- tirar 7o (siete de oro)\n- tirar 7e (siete de espada)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 5,
+  "turno": 6,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
