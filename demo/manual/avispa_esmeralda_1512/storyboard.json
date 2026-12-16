@@ -1,0 +1,353 @@
+{
+  "id": "202",
+  "title": "Avispa esmeralda",
+  "nota": "Creado con canal.py nuevo el 15/12.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "Esta hija de puta convierte a la cucaracha en zombi y la pasea como a un perro."
+    },
+    {
+      "key": "verde",
+      "text": "Es la avispa esmeralda: chiquita, verde brillante, y más forra que un inspector de tránsito."
+    },
+    {
+      "key": "picotazos",
+      "text": "Le clava dos picotazos a la cucaracha, y el segundo va directo al cerebro, la concha de la lora."
+    },
+    {
+      "key": "zombi",
+      "text": "La cucaracha queda viva y puede caminar, pero pierde las ganas de escaparse."
+    },
+    {
+      "key": "antenas",
+      "text": "Entonces la avispa le corta las antenas, le toma la sangre, y se la lleva de la antena como a un perrito."
+    },
+    {
+      "key": "cueva",
+      "text": "La mete en una cueva, le pega un huevo en la pata y la tapa con piedras, la sorete."
+    },
+    {
+      "key": "larva",
+      "text": "La larva se la come viva desde adentro, y la cucaracha ni se queja."
+    },
+    {
+      "key": "cierre",
+      "text": "Sí: la cucaracha que aguanta una bomba atómica la cagó una avispa de dos centímetros. Gil."
+    }
+  ],
+  "keywords": [
+    "zombi",
+    "perro",
+    "esmeralda",
+    "verde",
+    "inspector",
+    "picotazos",
+    "cerebro",
+    "caminar",
+    "escaparse",
+    "antenas",
+    "sangre",
+    "perrito",
+    "cueva",
+    "huevo",
+    "piedras",
+    "viva",
+    "bomba",
+    "centímetros"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/zumbido.wav",
+      "escena": 0,
+      "palabra": "hija",
+      "gain": 0.4
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/silbido.wav",
+      "escena": 0,
+      "palabra": "perro",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/zumbido.wav",
+      "escena": 1,
+      "palabra": "esmeralda",
+      "gain": 0.4
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pique.wav",
+      "escena": 2,
+      "palabra": "picotazos",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pique.wav",
+      "escena": 2,
+      "palabra": "cerebro",
+      "gain": 0.6
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/tijera.wav",
+      "escena": 4,
+      "palabra": "corta",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/silbido.wav",
+      "escena": 4,
+      "palabra": "perrito",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/piedras.wav",
+      "escena": 5,
+      "palabra": "piedras",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/masticar.wav",
+      "escena": 6,
+      "palabra": "viva",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/bomba.wav",
+      "escena": 7,
+      "palabra": "bomba",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/golpe.wav",
+      "escena": 7,
+      "palabra": "gil",
+      "gain": 0.55
+    }
+  ],
+  "idea": {
+    "title": "Avispa esmeralda",
+    "yt_title": "Esta avispa convierte a la cucaracha en zombi y la pasea como a un perro 🪳",
+    "narration": "Es la avispa esmeralda: chiquita, verde brillante, y más forra que un inspector de tránsito. Le clava dos picotazos a la cucaracha, y el segundo va directo al cerebro, la concha de la lora. La cucaracha queda viva y puede caminar, pero pierde las ganas de escaparse. Entonces la avispa le corta las antenas, le toma la sangre, y se la lleva de la antena como a un perrito. La mete en una cueva, le pega un huevo en la pata y la tapa con piedras, la sorete. La larva se la come viva desde adentro, y la cucaracha ni se queja. Sí: la cucaracha que aguanta una bomba atómica la cagó una avispa de dos centímetros. Gil.",
+    "scenes": [
+      {
+        "image": "cartoon avispa esmeralda"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "avispa",
+      "cucaracha",
+      "bichos",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "zombi",
+      "perro"
+    ],
+    "question": "¿Qué bicho querés que putee en el #10? 👇",
+    "tiktok": "El bicho más hijo de puta #9: esta avispa le pica el cerebro a la cucaracha y la pasea de la antena como a un perro 🪳 La indestructible, cagada por una avispa de 2 cm. ¿Qué bicho querés que putee en el #10? 👇 Lo eligen los subs 👑 #avispa #cucaracha #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-20"
+  },
+  "serie": 9,
+  "estrella": true
+}
