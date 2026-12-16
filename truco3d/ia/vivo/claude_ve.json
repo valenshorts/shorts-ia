@@ -1,9 +1,9 @@
 {
- "turno": 28,
- "situacion": "MANO 10. Marcador: vos (Claude) 14 — Gemini 6 (a 15).\nSos mano (es mano Claude).\nTus cartas: 4 de copa, 11 de espada, 10 de espada. Tu envido: 20.\nManos anteriores: mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5 | mano 8: no quiso el truco, quedó Claude 11 - Gemini 6 | mano 9: no quiso el truco, quedó Claude 14 - Gemini 6\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 4c (4 de copa)\n- tirar 11e (11 de espada)\n- tirar 10e (10 de espada)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo",
+ "turno": 29,
+ "situacion": "MANO 10. Marcador: vos (Claude) 14 — Gemini 6 (a 15).\nSos mano (es mano Claude).\nTus cartas: 4 de copa, 11 de espada. Tu envido: 20.\nYa tiraste: 10 de espada.\nBaza 1: vos 10 de espada, Gemini 12 de basto → la ganó Gemini.\nBaza 2 en curso: Gemini tiró 1 de copa.\nLo último que se dijo en la mesa:\n  Vos: \"Callado, como en misa.\"\nManos anteriores: mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5 | mano 8: no quiso el truco, quedó Claude 11 - Gemini 6 | mano 9: no quiso el truco, quedó Claude 14 - Gemini 6\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 4c (4 de copa)\n- tirar 11e (11 de espada)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 28,
+  "turno": 29,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
