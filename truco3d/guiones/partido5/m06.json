@@ -1,0 +1,163 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido5_m06",
+ "titulo": "Truco en el patio, mano 6",
+ "titulo_mano": "MANO 6",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 12,
+  "gpt": 8
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "12c",
+   "10b",
+   "6c"
+  ],
+  "gpt": [
+   "6o",
+   "3b",
+   "12e"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Ocho a doce. Reparto yo",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 1
+  },
+  {
+   "quien": "claude",
+   "texto": "Envido",
+   "canto": "ENVIDO",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "veintiséis. Con eso se canta",
+   "idx": 2
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Real envido!",
+   "canto": "REAL ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "seis de envido. Pero si le subo, este se va al mazo",
+   "idx": 3
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 2
+   },
+   "pensamiento_antes": "si sube, tiene treinta. No me la juego",
+   "idx": 4
+  },
+  {
+   "quien": "claude",
+   "texto": "Diez de basto",
+   "accion": "tirar",
+   "carta": "10b",
+   "idx": 5
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un tres y un doce. Contra un diez, alcanza",
+   "idx": 6
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "un doce y un seis. No le gano a nada",
+   "idx": 7
+  },
+  {
+   "quien": "gpt",
+   "texto": "Once a doce. Y con seis de envido, Calculador",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "idx": 8
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   66
+  ],
+  [
+   7,
+   54
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "11 A 12",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido5 (semilla 124802), mano 6: jugadas del cerebro sin tocar."
+}
