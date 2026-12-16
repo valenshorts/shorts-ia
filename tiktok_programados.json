@@ -406,6 +406,13 @@
       "id": "200",
       "titulo": "Zángano",
       "anotado": "2026-12-16"
+    },
+    {
+      "cuando": "22/12 19:00",
+      "carpeta": "rana_gastrica",
+      "id": "201",
+      "titulo": "Rana incubadora gástrica",
+      "anotado": "2026-12-16"
     }
   ],
   "no_publicar": [
