@@ -392,6 +392,13 @@
       "id": "199",
       "titulo": "Pato zambullidor",
       "anotado": "2026-12-16"
+    },
+    {
+      "cuando": "20/12 19:00",
+      "carpeta": "avispa_esmeralda",
+      "id": "202",
+      "titulo": "Avispa esmeralda",
+      "anotado": "2026-12-16"
     }
   ],
   "no_publicar": [
