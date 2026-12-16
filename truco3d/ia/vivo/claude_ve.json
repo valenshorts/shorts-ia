@@ -1,9 +1,9 @@
 {
- "turno": 2,
- "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 7 de basto, 6 de copa, 12 de basto. Tu envido: 27.\nBaza 1 en curso: Gemini tiró 5 de espada.\nEnvido (envido) querido: tanto de Gemini 32, Claude son buenas → lo ganó Gemini (2 puntos).\nLo último que se dijo en la mesa:\n  Gemini: \"Vamos a arrancar tranquilos, che. Envido.\"\n  Vos: \"Quiero, dale.\"\n  Gemini: \"Tengo 32.\"\n  Vos: \"Son buenas.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 7b (7 de basto)\n- tirar 6c (6 de copa)\n- tirar 12b (12 de basto)\n- cantar truco\n- irse al mazo",
+ "turno": 3,
+ "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 7 de basto, 12 de basto. Tu envido: 27.\nYa tiraste: 6 de copa.\nBaza 1: vos 6 de copa, Gemini 5 de espada → la ganaste vos.\nEnvido (envido) querido: tanto de Gemini 32, Claude son buenas → lo ganó Gemini (2 puntos).\nLo último que se dijo en la mesa:\n  Gemini: \"Vamos a arrancar tranquilos, che. Envido.\"\n  Vos: \"Quiero, dale.\"\n  Gemini: \"Tengo 32.\"\n  Vos: \"Son buenas.\"\n  Vos: \"Ahí va el seis.\"\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 7b (7 de basto)\n- tirar 12b (12 de basto)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 2,
+  "turno": 3,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
