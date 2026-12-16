@@ -1,9 +1,9 @@
 {
- "turno": 6,
- "situacion": "MANO 2. Marcador: vos (Claude) 0 — Gemini 3 (a 15).\nSos mano (es mano Claude).\nTus cartas: 1 de oro, siete de oro, siete de espada. Tu envido: 28.\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 1o (1 de oro)\n- tirar 7o (siete de oro)\n- tirar 7e (siete de espada)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo",
+ "turno": 7,
+ "situacion": "MANO 2. Marcador: vos (Claude) 0 — Gemini 3 (a 15).\nSos mano (es mano Claude).\nTus cartas: 1 de oro, siete de oro, siete de espada. Tu envido: 28.\nEnvido (envido) querido: tanto de Claude 28, Gemini son buenas → lo ganó vos (2 puntos).\nLo último que se dijo en la mesa:\n  Vos: \"Envido. Arrancamos por los tantos.\"\n  Gemini: \"Quiero, a ver qué trajiste a la mesa.\"\n  Vos: \"Tengo 28.\"\n  Gemini: \"Son buenas.\"\nManos anteriores: mano 1: ganó las bazas, quedó Claude 0 - Gemini 3\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 1o (1 de oro)\n- tirar 7o (siete de oro)\n- tirar 7e (siete de espada)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 6,
+  "turno": 7,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
