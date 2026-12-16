@@ -1,9 +1,9 @@
 {
- "turno": 26,
- "situacion": "MANO 9. Marcador: vos (Claude) 11 — Gemini 6 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 3 de espada, ancho de basto, 7 de basto. Tu envido: 28.\nBaza 1 en curso: Gemini tiró 5 de basto.\nEnvido (envido / falta envido) no querido → 2 para vos.\nLo último que se dijo en la mesa:\n  Gemini: \"Envido a ver si achicamos un poco.\"\n  Vos: \"¿Achicar? ¡Falta envido! Y que sea lo que Dios quiera.\"\n  Gemini: \"Llevate los dos puntos, que con veinticinco no me suicido.\"\nManos anteriores: mano 5: no quiso el retruco, quedó Claude 8 - Gemini 5 | mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5 | mano 8: no quiso el truco, quedó Claude 11 - Gemini 6\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 3e (3 de espada)\n- tirar 1b (ancho de basto)\n- tirar 7b (7 de basto)\n- cantar truco\n- irse al mazo",
+ "turno": 27,
+ "situacion": "MANO 9. Marcador: vos (Claude) 11 — Gemini 6 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 3 de espada, ancho de basto. Tu envido: 28.\nYa tiraste: 7 de basto.\nBaza 1: vos 7 de basto, Gemini 5 de basto → la ganaste vos.\nEnvido (envido / falta envido) no querido → 2 para vos.\nLo último que se dijo en la mesa:\n  Gemini: \"Envido a ver si achicamos un poco.\"\n  Vos: \"¿Achicar? ¡Falta envido! Y que sea lo que Dios quiera.\"\n  Gemini: \"Llevate los dos puntos, que con veinticinco no me suicido.\"\n  Vos: \"Siete contra cinco. Anotá.\"\nManos anteriores: mano 5: no quiso el retruco, quedó Claude 8 - Gemini 5 | mano 6: no quiso el truco, quedó Claude 10 - Gemini 5 | mano 7: se fue al mazo, quedó Claude 11 - Gemini 5 | mano 8: no quiso el truco, quedó Claude 11 - Gemini 6\n\nTe toca jugar.\n\nJugadas legales (elegí una, copiada exacta):\n- tirar 3e (3 de espada)\n- tirar 1b (ancho de basto)\n- cantar truco\n- irse al mazo",
  "responder_en": "truco3d/ia/vivo/claude_juega.json",
  "formato": {
-  "turno": 26,
+  "turno": 27,
   "jugada": "<copiada exacta de la lista>",
   "frase": "...",
   "pensamiento": "..."
