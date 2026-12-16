@@ -545,8 +545,8 @@ CAMS_H = {
     "POV_claude": ((-1.0, -0.42, 1.42), (1.32, 0.12, 1.26), 36),
     "POV_gpt": ((1.0, -0.42, 1.42), (-1.32, 0.12, 1.26), 36),
     # estilo Santi (15/12): primera persona, las cartas propias en la mano pegadas a la cámara, el rival de frente
-    "POVS_claude": ((-1.12, 0.02, 1.5), (1.32, 0.03, 0.75), 24),     # 16/12: más alta y mirando más abajo:
-    "POVS_gpt": ((1.12, 0.02, 1.5), (-1.32, 0.03, 0.75), 24),        # se ven las cartas tiradas de los DOS
+    "POVS_claude": ((-1.12, 0.02, 1.5), (1.32, 0.03, 0.88), 22),     # 16/12: más alta y mirando más abajo:
+    "POVS_gpt": ((1.12, 0.02, 1.5), (-1.32, 0.03, 0.88), 22),        # se ven las cartas tiradas de los DOS
 }
 if W > H:
     CAMS = CAMS_H
