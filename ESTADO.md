@@ -1,4 +1,4 @@
-# Estado automático (15/12 16:02)
+# Estado automático (15/12 21:22)
 
 **Próximo id libre: 199**  ·  próximo día libre en YouTube: 2026-12-17
 
@@ -10,7 +10,7 @@ Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gat
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 15/12: 19:00 cymothoa | 21:30 mantis
+- 15/12: 21:30 mantis
 - 16/12: 13:00 pez_payaso | 19:00 medusa_inmortal | 21:30 sapo_surinam
 - 17/12: 13:00 anguila | 19:00 acaros | 21:30 murcielago_vampiro
 - 18/12: 13:00 tiburon_toro | 19:00 escarabajo_bombardero | 21:30 moscardon
@@ -22,12 +22,12 @@ Huecos en los próximos 8 días: 12
 
 ## Otras colas
 Instagram: 4 públicos en YouTube sin subir a Instagram
-TikTok (borradores del workflow): 4 sin mandar
+TikTok (borradores del workflow): 3 sin mandar
 ElevenLabs: quedan 105,372 de 121,312 caracteres (~162 videos) hasta el 08/01  (leído 15/12 06:59)
 Pedidos de seguidores sin hacer: 5 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta; Erikamelina-n1v: Bue por que nos bardes la cdtm; LuisCorrado-f6z: Pendejo tu voludo por que tu eres humano; susanacepeda7429: Yo supongo que la de afuera por que tiene el telef
 
 ## Corridas de GitHub (48 h)
-Todo OK
+Fallaron: Música del sitio de truco (ElevenLabs Music) (12-15T19:20)
 
 ## Notas (canal.py nota)
 1. 08/12 MEJORAS 08/12 (claude/PROPUESTAS_08-12.md del proyecto): YouTube usa la versión corta manual/yt/<id>.mp4 (corto.py, 25-32 s, sin saludo, CERO ElevenLabs; publicar la hace sola). Instagram sube el COMPLETO del repo con el texto "tiktok". Títulos de YouTube sin "(pedido de …)". Serie "El bicho más hijo de puta #N" (canal.py nuevo --serie). Los "estrella" van a las 19:00 en tt plan.
@@ -51,3 +51,4 @@ Todo OK
 19. 15/12 15/12 Tanda 185-196 (medusa, payaso, pollo, cymothoa, escarabajo, tiburón, sapo, murciélago, ura, pez gota, anguila, mantis): TODOS en cola YT/IG. TikTok programados: pez_gota 15/12 13:00, cymothoa 15/12 19:00, mantis 15/12 21:30, pez_payaso 16/12 13:00 (LOOP). FALTAN en TikTok (Chrome se desconectó): medusa 16/12 19:00 (LOOP, esperar decisión), sapo 16/12 21:30, anguila 17/12 13:00, pollo 17/12 19:00, murcielago 17/12 21:30, tiburon 18/12 13:00, escarabajo 18/12 19:00, moscardon 18/12 21:30. Partes en /home/claude/tt (se rehacen con tt archivo). Valentín dijo que el loop no lo convenció: preguntar si recortar el final de medusa/payaso (sin ElevenLabs) o dejarlos.
 20. 15/12 15/12 ácaros 197 (serie #4) LISTO en todo: YouTube 17/12 (corto), Instagram sale solo después, TikTok programado 17/12 19:00. Primer video con earshot + titular GSAP: a Valentín le encantó; el loop final NO (regla cambiada en CLAUDE.md).
 21. 15/12 15/12 bagre (id 198, serie #4, pedido de tinchoo, 42,9 s) ARMADO sin publicar: termina en 'no mees, pelandrún' (sin loop; voz recortada y remezclada sin ElevenLabs). Si Valentín da OK: canal.py publicar bagre + TikTok a las 19:00 (outputs/bagre.mp4).
+22. 15/12 15/12 TikTok tanda 185-196: programados y CONFIRMADOS pez_gota/cymothoa/mantis (15/12), payaso/medusa/sapo (16/12), anguila/pollo (17/12). murcielago 17/12 21:30: se lanzó pero Chrome se cortó antes de confirmar (mirar en tiktokstudio/content). FALTAN subir (horario ya reservado en tiktok_programados.json): tiburon_toro 18/12 13:00, escarabajo_bombardero 18/12 19:00, moscardon 18/12 21:30 (tt archivo + js a/c).
