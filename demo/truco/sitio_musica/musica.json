@@ -1,0 +1,5 @@
+[
+  {"nombre": "lobby", "ms": 75000, "prompt": "Instrumental Argentine folk for the lobby of an online truco card game. A warm chamamé-style accordion plays a catchy, cheerful melody over strummed nylon-string guitar and a light upright bass. Friendly neighborhood club atmosphere, relaxed and inviting, around 100 BPM, steady groove that loops smoothly."},
+  {"nombre": "mesa", "ms": 75000, "prompt": "Soft instrumental background for playing cards: a milonga campera led by a gentle musette accordion, with fingerpicked Spanish guitar and soft bass. Calm, focused and unobtrusive, low intensity, sparse arrangement that sits under dialogue, around 90 BPM, steady and loopable."},
+  {"nombre": "final", "ms": 75000, "prompt": "Instrumental Argentine tango for the final of a card tournament: bandoneón and accordion lead with a marcato rhythm, piano and pizzicato strings, tense and epic, rising energy, dramatic but not too loud, around 118 BPM, loopable."}
+]

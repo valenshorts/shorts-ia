@@ -1,0 +1,766 @@
+{
+ "23": {
+  "quien": "claude",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.56,
+    1.12,
+    "cero."
+   ]
+  ]
+ },
+ "24": {
+  "quien": "claude",
+  "dur": 0.88,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    0.96,
+    "uno."
+   ]
+  ]
+ },
+ "25": {
+  "quien": "claude",
+  "dur": 0.88,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.96,
+    "dos."
+   ]
+  ]
+ },
+ "26": {
+  "quien": "claude",
+  "dur": 0.96,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.04,
+    "tres."
+   ]
+  ]
+ },
+ "27": {
+  "quien": "claude",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "cuatro."
+   ]
+  ]
+ },
+ "28": {
+  "quien": "claude",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "cinco."
+   ]
+  ]
+ },
+ "29": {
+  "quien": "claude",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "seis."
+   ]
+  ]
+ },
+ "30": {
+  "quien": "claude",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "siete."
+   ]
+  ]
+ },
+ "31": {
+  "quien": "claude",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.12,
+    "veinte."
+   ]
+  ]
+ },
+ "32": {
+  "quien": "claude",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.12,
+    "veintiuno."
+   ]
+  ]
+ },
+ "33": {
+  "quien": "claude",
+  "dur": 1.2,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.28,
+    "veintidós."
+   ]
+  ]
+ },
+ "34": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintitrés."
+   ]
+  ]
+ },
+ "35": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veinticuatro."
+   ]
+  ]
+ },
+ "36": {
+  "quien": "claude",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veinticinco."
+   ]
+  ]
+ },
+ "37": {
+  "quien": "claude",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintiséis."
+   ]
+  ]
+ },
+ "38": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintisiete."
+   ]
+  ]
+ },
+ "39": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintiocho."
+   ]
+  ]
+ },
+ "40": {
+  "quien": "claude",
+  "dur": 1.2,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.28,
+    "veintinueve."
+   ]
+  ]
+ },
+ "41": {
+  "quien": "claude",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.12,
+    "treinta."
+   ]
+  ]
+ },
+ "42": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.64,
+    0.68,
+    "y"
+   ],
+   [
+    0.72,
+    1.36,
+    "uno."
+   ]
+  ]
+ },
+ "43": {
+  "quien": "claude",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.64,
+    0.72,
+    "y"
+   ],
+   [
+    0.88,
+    1.36,
+    "dos."
+   ]
+  ]
+ },
+ "44": {
+  "quien": "claude",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.64,
+    0.72,
+    "y"
+   ],
+   [
+    0.92,
+    1.44,
+    "tres."
+   ]
+  ]
+ },
+ "1": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.56,
+    1.12,
+    "cero."
+   ]
+  ]
+ },
+ "2": {
+  "quien": "gpt",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.04,
+    "uno."
+   ]
+  ]
+ },
+ "3": {
+  "quien": "gpt",
+  "dur": 0.96,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.56,
+    1.04,
+    "dos."
+   ]
+  ]
+ },
+ "4": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.48,
+    1.12,
+    "tres."
+   ]
+  ]
+ },
+ "5": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.48,
+    1.12,
+    "cuatro."
+   ]
+  ]
+ },
+ "6": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.48,
+    1.12,
+    "cinco."
+   ]
+  ]
+ },
+ "7": {
+  "quien": "gpt",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "seis."
+   ]
+  ]
+ },
+ "8": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.48,
+    1.12,
+    "siete."
+   ]
+  ]
+ },
+ "9": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.12,
+    "veinte."
+   ]
+  ]
+ },
+ "10": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.32,
+    "Tengo"
+   ],
+   [
+    0.4,
+    1.36,
+    "veintiuno."
+   ]
+  ]
+ },
+ "11": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintidós."
+   ]
+  ]
+ },
+ "12": {
+  "quien": "gpt",
+  "dur": 1.2,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.28,
+    "veintitrés."
+   ]
+  ]
+ },
+ "13": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veinticuatro."
+   ]
+  ]
+ },
+ "14": {
+  "quien": "gpt",
+  "dur": 1.36,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.44,
+    "veinticinco."
+   ]
+  ]
+ },
+ "15": {
+  "quien": "gpt",
+  "dur": 1.44,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.44,
+    "veintiséis."
+   ]
+  ]
+ },
+ "16": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.36,
+    "veintisiete."
+   ]
+  ]
+ },
+ "17": {
+  "quien": "gpt",
+  "dur": 1.2,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.28,
+    "veintiocho."
+   ]
+  ]
+ },
+ "18": {
+  "quien": "gpt",
+  "dur": 1.12,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.12,
+    "veintinueve."
+   ]
+  ]
+ },
+ "19": {
+  "quien": "gpt",
+  "dur": 1.04,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    1.12,
+    "treinta."
+   ]
+  ]
+ },
+ "20": {
+  "quien": "gpt",
+  "dur": 1.2,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.64,
+    0.68,
+    "y"
+   ],
+   [
+    0.72,
+    1.28,
+    "uno."
+   ]
+  ]
+ },
+ "21": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.6,
+    0.64,
+    "y"
+   ],
+   [
+    0.84,
+    1.36,
+    "dos."
+   ]
+  ]
+ },
+ "22": {
+  "quien": "gpt",
+  "dur": 1.28,
+  "palabras": [
+   [
+    0.0,
+    0.24,
+    "Tengo"
+   ],
+   [
+    0.32,
+    0.56,
+    "treinta"
+   ],
+   [
+    0.6,
+    0.64,
+    "y"
+   ],
+   [
+    0.72,
+    1.36,
+    "tres."
+   ]
+  ]
+ }
+}
