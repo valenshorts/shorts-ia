@@ -1,0 +1,26 @@
+PARTIDO REAL entre IAs (nadie guionó nada) — Claude (claude (hilo)) vs Gemini (gemini-3.5-flash)
+a 15, semilla 383498671
+
+=== MANO 1 — es mano Gemini ===
+  Claude  : 7 de basto, 6 de copa, 12 de basto  (envido 27)
+  Gemini  : 1 de oro, siete de espada, 5 de espada  (envido 32)
+  Gemini: ¡ENVIDO!  «Vamos a arrancar tranquilos, che. Envido.»
+      💭 Tengo 32 de tanto y soy mano, un cañón total. Arranco cantando envido tranquilo a ver si pisa el palito o me sube.
+  Claude: quiero.  «Quiero, dale.»
+      💭 27 de basto, para arrancar alcanza: lo quiero.
+  Gemini:  «Tengo 32.»
+  Claude:  «Son buenas.»
+  Gemini tira el 5 de espada.
+  Claude tira el 6 de copa.  «Ahí va el seis.»
+      💭 Con 32 seguro tiene el siete de espada. El 6 le gana al 5, me guardo el 7 y el 12.
+    → baza 1: Claude
+  Claude tira el 12 de basto.  «Va el doce.»
+      💭 Gané la primera. Si tiene el siete de espada me la gana igual, así que tiro el doce y me guardo el siete de basto para la tercera.
+  Gemini: ¡TRUCO!  «¡Truco, che! A ver qué tenés para defender ese doce.»
+      💭 Perdí la primera pero me quedaron el 1 de oro y el 7 de espada. Le gano al rey con el 1 de oro y me guardo el 7 bravo para la tercera. Con el truco subo la apuesta.
+  Claude: no quiero.  «No quiero, llevá.»
+      💭 Con 32 tiene el siete de espada seguro, y yo me quedo con un siete de basto. No hay con qué.
+  +2 Gemini (envido) → Claude 0 · Gemini 2
+  +1 Gemini (la mano) → Claude 0 · Gemini 3
+
+FINAL: Claude 0 · Gemini 3

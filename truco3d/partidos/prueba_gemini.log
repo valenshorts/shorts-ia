@@ -1,0 +1,13 @@
+Claude = claude (hilo) · Gemini = gemini-3.5-flash
+
+--- mano 1 (mano Gemini) ---
+  Gemini   → cantar envido          «Vamos a arrancar tranquilos, che. Envido.»
+  Claude   → quiero                 «Quiero, dale.»
+  Gemini   → tirar 5e (5 de espada) «»
+  Claude   → tirar 6c (6 de copa)   «Ahí va el seis.»
+  Claude   → tirar 12b (12 de basto) «Va el doce.»
+  Gemini   → cantar truco           «¡Truco, che! A ver qué tenés para defender ese doce.»
+  Claude   → no quiero              «No quiero, llevá.»
+  fin de la mano 1: Claude 0 · Gemini 3
+
+FINAL: Claude 0 · Gemini 3

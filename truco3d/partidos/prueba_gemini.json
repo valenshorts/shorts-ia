@@ -1,0 +1,146 @@
+{
+ "real": true,
+ "a": 15,
+ "semilla": 383498671,
+ "modelos": {
+  "claude": "claude (hilo)",
+  "gpt": "gemini-3.5-flash"
+ },
+ "uso": {
+  "claude": {
+   "llamadas": 0,
+   "entrada": 0,
+   "salida": 0
+  },
+  "gpt": {
+   "llamadas": 5,
+   "entrada": 33542,
+   "salida": 406
+  }
+ },
+ "final": {
+  "claude": 0,
+  "gpt": 3
+ },
+ "manos": [
+  {
+   "n": 1,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "1o",
+     "7e",
+     "5e"
+    ],
+    "claude": [
+     "7b",
+     "6c",
+     "12b"
+    ]
+   },
+   "envido": {
+    "claude": 27,
+    "gpt": 32
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Vamos a arrancar tranquilos, che. Envido.",
+     "pensamiento": "Tengo 32 de tanto y soy mano, un cañón total. Arranco cantando envido tranquilo a ver si pisa el palito o me sube."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero",
+     "frase": "Quiero, dale.",
+     "pensamiento": "27 de basto, para arrancar alcanza: lo quiero."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tanto",
+     "tanto": 32,
+     "frase": "Tengo 32."
+    },
+    {
+     "quien": "claude",
+     "tipo": "son_buenas",
+     "tanto": 27,
+     "frase": "Son buenas."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5e",
+     "nombre": "5 de espada",
+     "baza": 1,
+     "frase": "",
+     "pensamiento": ""
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "6c",
+     "nombre": "6 de copa",
+     "baza": 1,
+     "frase": "Ahí va el seis.",
+     "pensamiento": "Con 32 seguro tiene el siete de espada. El 6 le gana al 5, me guardo el 7 y el 12."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 2,
+     "frase": "Va el doce.",
+     "pensamiento": "Gané la primera. Si tiene el siete de espada me la gana igual, así que tiro el doce y me guardo el siete de basto para la tercera."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "¡Truco, che! A ver qué tenés para defender ese doce.",
+     "pensamiento": "Perdí la primera pero me quedaron el 1 de oro y el 7 de espada. Le gano al rey con el 1 de oro y me guardo el 7 bravo para la tercera. Con el truco subo la apuesta."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "No quiero, llevá.",
+     "pensamiento": "Con 32 tiene el siete de espada seguro, y yo me quedo con un siete de basto. No hay con qué."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "envido",
+     "marcador": {
+      "claude": 0,
+      "gpt": 2
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "la mano",
+     "marcador": {
+      "claude": 0,
+      "gpt": 3
+     }
+    }
+   ],
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "claude": 0,
+    "gpt": 3
+   }
+  }
+ ],
+ "ganador": null
+}
