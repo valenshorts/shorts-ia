@@ -1,0 +1,11 @@
+{
+ "turno": 1,
+ "situacion": "MANO 1. Marcador: vos (Claude) 0 — Gemini 0 (a 15).\nSos pie (es mano Gemini).\nTus cartas: 7 de basto, 6 de copa, 12 de basto. Tu envido: 27.\nLo último que se dijo en la mesa:\n  Gemini: \"Vamos a arrancar tranquilos, che. Envido.\"\n\nGemini te cantó ENVIDO (cadena: envido; querido vale 2).\n\nJugadas legales (elegí una, copiada exacta):\n- quiero\n- no quiero\n- cantar envido\n- cantar real envido\n- cantar falta envido",
+ "responder_en": "truco3d/ia/vivo/claude_juega.json",
+ "formato": {
+  "turno": 1,
+  "jugada": "<copiada exacta de la lista>",
+  "frase": "...",
+  "pensamiento": "..."
+ }
+}
