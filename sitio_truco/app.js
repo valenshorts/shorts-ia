@@ -1036,7 +1036,7 @@ function alEvento(ev) {
   if (ev.tipo === 'baza' && ev.gana !== 'p') setTimeout(() => Sonido.efecto(ev.gana === 0 ? 'gana_baza' : 'pierde_baza', { vol: .3 }), 250);
   if (ev.tipo === 'tanto') {
     // cada uno canta sus tantos con su botón: "27", "30 son mejores" o "son buenas" (nunca los que perdió)
-    const tx = ev.dice === 'n' ? String(ev.n) : ev.dice === 'm' ? `${ev.n} son mejores` : 'Son buenas';
+    const tx = ev.dice === 'n' ? `Tengo ${ev.n}` : ev.dice === 'm' ? `${ev.n} son mejores` : 'Son buenas';
     Sonido.voz(vozDe(ev.j), ev.dice === 'buenas' ? 'buenas' : ev.dice + ev.n, { espera: 8000 });
     globo(ev.j, tx);
     const e = $('#tanto' + ev.j); if (e) e.textContent = ev.dice === 'n' ? `${ev.n} de envido` : tx;
@@ -1094,12 +1094,14 @@ function render() {
   if (env.length && (P.env.pend || envAbierto)) medio.push(...env.map(o => b(o, ETIQ[o], 'canto')));
   else if (env.length) medio.push(`<button class="btn canto" id="abrirEnv">Envido ▾</button>`);
   if (op.includes('truco') || op.includes('subir')) medio.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
-  if (op.includes('tanto')) medio.push(b('tanto', `Cantar mis ${P.envidoTengo[0]}`, 'amarillo'));
+  if (op.includes('tanto')) medio.push(b('tanto', `Tengo ${P.envidoTengo[0]}`, 'amarillo'));
   const izq = op.includes('quiero') ? b('quiero', 'Quiero', 'verde') : op.includes('mejores') ? b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde') : '';
   const der = op.includes('noquiero') ? b('noquiero', 'No quiero', 'rojo') : op.includes('buenas') ? b('buenas', 'Son buenas', 'canto') : op.includes('mazo') ? b('mazo', 'Al mazo', 'fantasma-b') : '';
   $('#acc').innerHTML = izq || medio.length || der ? `<div class="g izq">${izq}</div><div class="g medio">${medio.join('')}</div><div class="g der">${der}</div>` : '';
   $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; ctx.demoras = 0; P.accion(0, x.dataset.o); });
   $('#abrirEnv')?.addEventListener('click', () => { envAbierto = true; render(); });
+  // si perdiste el envido no hay nada que elegir: se dice "son buenas" solo
+  if (op.length === 1 && op[0] === 'buenas') { const yo = P; setTimeout(() => { if (P === yo && P.opciones(0).join() === 'buenas') P.accion(0, 'buenas'); }, 900); }
 
   const est = $('#estado');
   if (!P.manoTerminada && !P.fin) {

@@ -531,3 +531,15 @@ body.en-mesa .toast{top:76px;bottom:auto}
   .online-hero .cartas img{width:54px}
 }
 .acciones .g.izq .btn,.acciones .g.der .btn{white-space:normal;line-height:1.15;padding:10px 8px;min-height:48px}
+
+/* Cantos en MAYÚSCULA con tipografía de cartel (pedido 16/12) */
+.acciones .btn,.globo,.jugador .tanto,.muestra span,.estado,.modo-chip{text-transform:uppercase}
+.acciones .btn,.globo{font-family:"Bebas Neue","Montserrat",sans-serif;font-weight:400;letter-spacing:1px}
+.acciones .btn{font-size:21px;padding-top:11px;padding-bottom:9px}
+.globo{font-size:30px;padding:8px 20px 5px}
+.jugador .tanto{letter-spacing:.4px}
+.estado{letter-spacing:.3px;font-size:12px}
+.acciones{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr)}
+.acciones .g.medio{flex-wrap:nowrap}
+.acciones .g.medio .btn{flex:1 1 0;padding-left:6px;padding-right:6px}
+.acciones .g.izq .btn,.acciones .g.der .btn{font-size:19px}
