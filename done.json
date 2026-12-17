@@ -1007,8 +1007,7 @@
     "youtube_id": "CfSnwdQrduU",
     "date": "2026-12-16",
     "style": "manual",
-    "publish_at": "2026-12-17T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-17T00:30:00Z"
   },
   "190": {
     "title": "El tiburón toro: se come a los hermanos antes de nacer",
@@ -1048,6 +1047,22 @@
     "date": "2026-12-17",
     "style": "manual",
     "publish_at": "2026-12-18T00:30:00Z",
+    "comment_pending": true
+  },
+  "195": {
+    "title": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos",
+    "youtube_id": "YiV9Yz2qEfo",
+    "date": "2026-12-18",
+    "style": "manual",
+    "publish_at": "2026-12-18T12:30:00Z",
+    "comment_pending": true
+  },
+  "196": {
+    "title": "La mantis religiosa le arranca la cabeza al novio",
+    "youtube_id": "l5sVPxNt7Ps",
+    "date": "2026-12-18",
+    "style": "manual",
+    "publish_at": "2026-12-18T15:00:00Z",
     "comment_pending": true
   }
 }
