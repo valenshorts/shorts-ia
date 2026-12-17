@@ -16,7 +16,11 @@ Reglas (las del truco argentino de a 4; regla de la casa de Valentín: el envido
 - Las parejas se pasan las cartas por señas: cada uno sabe las suyas y las del compañero.
 - Bazas: gana la pareja de la carta más alta; si empatan cartas de distinta pareja, parda.
   Sale en la siguiente el que ganó la baza (en parda, el primero que tiró la carta empatada).
-- Envido antes que truco al anotar; a 30, la falta en las malas vale el partido.
+- Envido antes que truco al anotar. La falta envido vale lo que le falta a la pareja que va ganando para llegar
+  a 30 (en las buenas y en las malas).
+- Con 28 o más de tanto, el envido se quiere. Faroles: el último de la primera mano a veces canta la falta sin
+  nada si el otro pie no cantó; con mucho tanto a veces se va a la pesca (se calla y sube) o se disimula
+  (envido normal en vez de la falta, para que se lo quieran).
 """
 import argparse, json, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -33,10 +37,10 @@ BRAVAS = ("1e", "1b", "7e", "7o")
 
 # personalidad: umbrales de chance de ganar la mano para cantar truco/retruco/vale4, y faroles
 PERS = {
-    "claude": dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01),
-    "gpt":    dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06),
-    "gemini": dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02),
-    "grok":   dict(truco=(0.55, 0.7, 0.84), farol=0.11, farol_env=0.08),
+    "claude": dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.12, pesca=0.45, disimula=0.6),
+    "gpt":    dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06, farol_falta=0.3, pesca=0.3, disimula=0.4),
+    "gemini": dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02, farol_falta=0.12, pesca=0.4, disimula=0.5),
+    "grok":   dict(truco=(0.55, 0.7, 0.84), farol=0.11, farol_env=0.08, farol_falta=0.35, pesca=0.3, disimula=0.4),
 }
 
 def nombre(c):
@@ -132,6 +136,7 @@ class Mano4:
         self.env_cerrado = False
         self.env_paso = set()
         self.env_res = None
+        self.pesca = None
         self.truco_val, self.truco_quiero, self.truco_nivel = 1, None, 0
         self.bazas, self.trick, self.orden = [], [], []
         self.ganador = None
@@ -151,8 +156,7 @@ class Mano4:
         return CB.valor(self.base(), eq, self.a, mio, suyo)
 
     def falta_vale(self):
-        lider = max(self.puntos.values())
-        return self.a if lider < self.a // 2 else self.a - lider
+        return self.a - max(self.puntos.values())      # lo que le falta al que va ganando
 
     # -------------------------------------------------------------- lo que ve cada uno
     def jugadas_todas(self):
@@ -260,40 +264,53 @@ class Mano4:
             # chance de que el otro pie quiera: que tenga al menos thr (con su compañero)
             acc = 1 - self.p_envido_sin(q, thr)
             opciones[canto] = acc * (pw * self.V(eq, val) + (1 - pw) * self.V(eq, 0, val)) + (1 - acc) * self.V(eq, 1)
-        malas = self.falta_vale() >= self.a
-        if (e_mio < 28 and self.valor_envido(["falta envido"]) > 3) or (malas and e_mio < 31):
+        caro = self.falta_vale() >= self.a // 2
+        if (e_mio < 28 and self.valor_envido(["falta envido"]) > 3) or (caro and e_mio < 31):
             opciones.pop("falta envido")
         if e_mio < 27:
             opciones.pop("real envido")
         mejor = max(opciones, key=opciones.get)
-        canto, farol = None, False
+        canto, farol, marca = None, False, None
+        otro_pie = self.pie[OTRO_EQ[eq]]
+        if q == self.seq[2] and e_mio >= 30 and self.rng.random() < PERS[q]["pesca"]:
+            self.pesca = q                                  # a la pesca: se calla y espera que el otro cante
+            return False
         if opciones[mejor] > no_canto + 0.002 and e_mio >= 25:
             canto = mejor
+            if e_mio >= 30 and canto != "envido" and self.rng.random() < PERS[q]["disimula"]:
+                canto, marca = "envido", "disimula"         # envido normal para que se lo quieran
+        elif (q == self.seq[3] and otro_pie in self.env_paso and e_mio <= 24
+              and 2 < self.falta_vale() < 12 and self.rng.random() < PERS[q]["farol_falta"]):
+            canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
             canto, farol = ("real envido" if self.rng.random() < 0.6 else "envido"), True
         if not canto:
             return False
-        cadena = [(q, canto, farol)]
+        cadena = [(q, canto, farol, marca)]
         actual = q
         while True:
             resp = self.pie[OTRO_EQ[EQ[actual]]]
             ult = cadena[-1][1]
-            vals = [c for _, c, _ in cadena]
+            vals = [c[1] for c in cadena]
             v_q = self.valor_envido(vals)
             v_no = max(1, self.valor_envido(vals[:-1])) if len(vals) > 1 else 1
-            piso = {"envido": 24, "envido envido": 27, "real envido": 26, "falta envido": 28}[ult]
+            piso = {"envido": 24, "real envido": 26, "falta envido": 28}[ult]
             pf = PERS[actual]["farol_env"] * 3
             pw = self.p_envido(resp, lambda su: su >= piso or self.rng.random() < pf, 120)
             er = EQ[resp]
             ev_q = pw * self.V(er, v_q) + (1 - pw) * self.V(er, 0, v_q)
             ev_no = self.V(er, 0, v_no)
             sube = None
-            if ult != "falta envido" and pw > 0.62:
-                subidas = (["envido envido"] if ult == "envido" and len(cadena) == 1 else []) + \
-                          (["real envido"] if ult in ("envido", "envido envido") else []) + ["falta envido"]
-                e_r = max(self.env_jugador(resp), self.env_jugador(COMP[resp]))
-                if self.falta_vale() >= self.a and e_r < 31:
-                    subidas = [x for x in subidas if x != "falta envido"]   # la falta en las malas es el partido
+            e_r = max(self.env_jugador(resp), self.env_jugador(COMP[resp]))
+            pescador = self.pesca == resp and ult != "falta envido"
+            if ult != "falta envido" and (pw > 0.62 or pescador):
+                subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]
+                if self.falta_vale() >= self.a // 2 and e_r < 31:
+                    subidas = [x for x in subidas if x != "falta envido"]
+                if pescador:
+                    s2 = subidas[-1] if e_r >= 31 or len(subidas) == 1 else subidas[0]
+                    cadena.append((resp, s2, False, "pesca")); actual = resp; self.pesca = None
+                    continue
                 for s2 in subidas:
                     v2 = self.valor_envido(vals + [s2])
                     if v2 <= v_q:
@@ -303,16 +320,17 @@ class Mano4:
                         sube = s2
                         break
             if sube:
-                cadena.append((resp, sube, False)); actual = resp
+                cadena.append((resp, sube, False, None)); actual = resp
                 continue
-            quiere = ev_q >= ev_no
+            quiere = ev_q >= ev_no or (ult in ("envido", "real envido") and e_r >= 28)   # con 28 se quiere
             self.env_cerrado = True
-            for (p, c, f) in cadena:
-                self.ev(p, "canto", canto=c.upper(), farol=f)
+            for (p, c, f, m) in cadena:
+                self.ev(p, "canto", canto=c.upper(), farol=f, marca=m)
             if quiere:
                 self.ev(resp, "quiero")
                 gan_eq, gan_p = self.ganador_envido()
-                self.env_res = dict(querido=True, valor=v_q, ganador=gan_eq, jugador=gan_p, cadena=vals)
+                self.env_res = dict(querido=True, valor=v_q, ganador=gan_eq, jugador=gan_p, cadena=vals,
+                                    falta=self.falta_vale() if "falta envido" in vals else None)
                 self.decir_tantos()
             else:
                 self.ev(resp, "no_quiero")
@@ -486,7 +504,7 @@ def texto(m):
         L.append(f"  {q:6s} [{EQ[q]}]: {', '.join(nombre(c) for c in m['cartas'][q])}  [envido {m['envido'][q]}]")
     for e in m["eventos"]:
         q, t = e["quien"], e["tipo"]
-        if t == "canto": L.append(f"  {q}: ¡{e['canto']}!" + ("  (farol)" if e.get("farol") else ""))
+        if t == "canto": L.append(f"  {q}: ¡{e['canto']}!" + ("  (farol)" if e.get("farol") else "") + (f"  [{e['marca']}]" if e.get("marca") else ""))
         elif t in ("quiero", "no_quiero"): L.append(f"  {q}: {t.replace('_', ' ')}")
         elif t == "tanto": L.append(f"  {q}: {e['tanto']}")
         elif t == "son_buenas": L.append(f"  {q}: son buenas ({e['tanto']})")

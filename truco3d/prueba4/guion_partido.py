@@ -1,15 +1,16 @@
-"""Partido completo de a 4, a 30, estilo Santi (17/12).
+"""Partido completo de a 4, a 30, estilo Santi (17/12; tercera vuelta: partido p6 con farol, pesca y disimulo).
 
-La partida sale de truco3d/partidos/p4_partido.json (partido4.py: cartas con random.SystemRandom, jugadas con
+La partida sale de truco3d/partidos/$PARTIDO (p6_partido.json por defecto; partido4.py: cartas con random.SystemRandom, jugadas con
 Monte Carlo, envido solo del pie). Este archivo le pone las líneas encima y arma EV, la lista que usa el montaje.
 
-  python3 guion_partido.py            # chequea todo y escribe demo/truco/prueba5_partido/lineas.json
+  python3 guion_partido.py            # chequea todo y escribe demo/truco/prueba6_partido/lineas.json
 """
 import json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(AQUI))
-P = json.load(open(os.path.join(REPO, "truco3d", "partidos", "p4_partido.json")))
+PARTIDO = os.environ.get("PARTIDO", "p6_partido.json")
+P = json.load(open(os.path.join(REPO, "truco3d", "partidos", PARTIDO)))
 J = ["claude", "gpt", "gemini", "grok"]
 EQUIPO = {"claude": "A", "gemini": "A", "gpt": "B", "grok": "B"}
 N = "narrador"
@@ -37,59 +38,70 @@ def piensa(quien, texto):
 
 # ---------------------------------------------------------------- líneas propias, por (mano, evento)
 # "antes"/"despues": líneas sueltas; "texto": lo que dice en ese evento (en una tirada, la dice mientras tira)
+# 17/12 (3): cada canto se dice una vez, nadie dice que es el pie, el que pierde el tanto dice "son buenas" y nada más.
 X = {
-    (1, 3): dict(antes=[piensa("gemini", "Treinta de envido, y soy la pie. Esto lo canto yo.")]),
-    (1, 6): dict(antes=[piensa("grok", "Tengo el ancho de espada. Que sufran un rato.")]),
-    (1, 7): dict(texto="No quiero. Cuando canta así, tiene algo."),
-    (2, 3): dict(antes=[L("grok", "Arranco picante, como siempre.")]),
-    (2, 4): dict(texto="¡Pará, pará! El envido está primero."),
-    (2, 7): dict(antes=[piensa("claude", "Un siete de oro y un dos. Ochenta por ciento. Subo.")]),
-    (2, 8): dict(texto="Quiero. Mirá lo que traigo."),
-    (2, 9): dict(texto="Ancho de basto. ¿Y ahora?"),
-    (2, 14): dict(texto="Te empato con el dos. Si nadie lo pasa, ganamos nosotros."),
-    (2, 15): dict(texto="Lo paso con el tres. Una y una."),
-    (2, 18): dict(antes=[piensa("grok", "Me queda un caballo, y GPT tiene el uno de oro. Voy con todo.")]),
-    (2, 19): dict(antes=[piensa("claude", "El siete de oro. Ya salió el ancho de basto: me gana el de espada o el siete de espada, nada más.")]),
-    (2, 21): dict(texto="Siete de oro, Grok."),
-    (2, 25): dict(despues=[L("gpt", "¿Vale cuatro con un caballo, Grok? Sos un genio."),
-                           L("grok", "Vos tenías el uno de oro. Pensé que alcanzaba.")]),
-    (3, 4): dict(antes=[piensa("gpt", "Veintiocho, y el pie soy yo. Envido.")]),
-    (3, 5): dict(antes=[piensa("claude", "Veinticinco yo, veinticinco Gemini. Contra un pie que canta, no alcanza.")]),
-    (3, 6): dict(texto="Dos de basto. Esta es mía."),
-    (3, 14): dict(despues=[L("grok", "¿Vieron? Así se juega, sin hacer cuentas.")]),
-    (4, 3): dict(antes=[piensa("gpt", "Grok tiene treinta y uno. Estamos en las malas: la falta vale el partido entero.")]),
-    (4, 4): dict(antes=[piensa("gemini", "Claude tiene veintiocho. Contra un falta envido, no me la juego.")],
-                 despues=[L(N, "En las malas, la falta envido vale el partido entero. Gemini prefiere regalar un punto.")]),
-    (4, 7): dict(texto="Quiero, ¿qué vas a tener?"),
-    (4, 8): dict(texto="El ancho de espada, querido."),
-    (4, 12): dict(texto="Tres de espada. Se terminó."),
-    (5, 4): dict(antes=[piensa("grok", "Tengo un tres y un dos. Ese doce de oro no le gana a ninguno. Truco.")]),
-    (5, 5): dict(antes=[piensa("gemini", "Doce de copa y siete de basto. Con esto no peleo.")]),
-    (6, 8): dict(antes=[piensa("grok", "La primera es nuestra y tengo el doce de oro. Le gano a ese caballo.")]),
-    (6, 9): dict(antes=[piensa("claude", "Gemini ya tiró el caballo. Con un diez y un seis no le gano a nada.")]),
-    (7, 3): dict(antes=[piensa("claude", "Veintisiete yo, veintisiete Gemini. Canto.")]),
-    (7, 5): dict(texto="Tengo veintisiete."),
-    (7, 6): dict(texto="Veintinueve son mejores."),
-    (7, 7): dict(texto="Son buenas. Yo también tenía veintisiete."),
-    (7, 9): dict(antes=[piensa("claude", "Ancho de basto y un tres. Setenta y cuatro por ciento. Truco.")]),
-    (7, 10): dict(antes=[piensa("gpt", "Tengo un tres y un doce, y Grok tiene el siete y el dos de espada. Lo subo.")]),
-    (7, 13): dict(texto="Tres con tres. Parda."),
-    (7, 15): dict(texto="Ancho de basto. Esta define."),
-    (7, 17): dict(antes=[piensa("gemini", "El ancho de basto ya está en la mesa. Solo lo mata el de espada.")]),
-    (7, 18): dict(texto="No quiero... ya fue."),
-    (8, 4): dict(antes=[piensa("gemini", "Claude tiene veintinueve. Lo canto yo, que soy la pie.")]),
-    (8, 10): dict(antes=[piensa("grok", "Un doce y un caballo. Nada. Pero ella no sabe.")]),
-    (8, 11): dict(antes=[piensa("gemini", "Si tiene el ancho de espada, perdemos dos puntos. No.")]),
-    (8, 13): dict(despues=[L("grok", "Tenía un doce y un caballo. ¡Jajajá!"),
-                           L("gemini", "Anotada, Grok. Me acuerdo de todo.")]),
-    (9, 3): dict(antes=[piensa("gemini", "Treinta y uno. Esto lo canto hasta el final.")]),
-    (9, 6): dict(antes=[piensa("grok", "GPT tiene treinta y uno. Falta, y nos vamos a casa.")]),
-    (9, 7): dict(antes=[piensa("gemini", "Treinta y uno. Más que esto, casi no hay."),
-                        ], despues=[L(N, "Están en las malas: esta falta envido vale el partido entero.")]),
-    (9, 8): dict(texto="Veintisiete."),
-    (9, 9): dict(texto="Treinta y uno."),
-    (9, 10): dict(texto="Treinta y uno también... son buenas."),
-    (9, 11): dict(despues=[L(N, "Empate en treinta y uno: gana el que está más cerca de la mano. Y ese es ChatGPT.")]),
+    (1, 3): dict(antes=[piensa("gemini", "Dos treses y un siete de oro. Esta es nuestra.")]),
+    (1, 4): dict(texto="No quiero. Con tres figuras no voy a ningún lado."),
+    (2, 3): dict(antes=[piensa("grok", "Un tres y nada más. Pero GPT tiene el ancho de basto.")]),
+    (2, 4): dict(antes=[piensa("claude", "Veintinueve yo, veintinueve Gemini. Esto no lo dejo pasar.")]),
+    (2, 5): dict(texto="¡Pará! El envido está primero: real envido."),
+    (2, 6): dict(texto="No quiero. Andá a saber qué tenés."),
+    (2, 7): dict(texto="Y el truco, quiero."),
+    (2, 9): dict(texto="Tres con tres. Parda."),
+    (2, 13): dict(texto="Ancho de basto. Por eso cantaba Grok."),
+    (2, 17): dict(despues=[L("grok", "¿Vieron? Truco con un tres, y ganamos igual.")]),
+    (3, 3): dict(antes=[piensa("claude", "Veinte yo, pero Gemini tiene veintisiete.")]),
+    (3, 5): dict(antes=[piensa("claude", "Gemini tiene el ancho de basto y un tres. Setenta por ciento.")]),
+    (3, 8): dict(texto="Tres de basto. La primera es nuestra."),
+    (3, 10): dict(antes=[piensa("gpt", "Ganamos la primera y Grok guarda el dos de basto.")]),
+    (3, 13): dict(texto="Tres de copa. Esta es nuestra."),
+    (3, 15): dict(antes=[piensa("claude", "La segunda es nuestra y Gemini guarda el ancho de basto. Noventa y siete por ciento.")]),
+    (3, 16): dict(texto="No quiero... ya fue."),
+    (4, 4): dict(antes=[piensa("gemini", "Claude tiene veintinueve. Ellos no cantaron nada.")]),
+    (4, 6): dict(antes=[piensa("gemini", "Tengo el ancho de espada. Que lo sufran.")]),
+    (4, 7): dict(texto="No quiero. Ni a palos."),
+    (5, 4): dict(texto="Dos de oro. La primera es mía."),
+    (5, 9): dict(antes=[piensa("gemini", "Claude tiene el dos de basto y el siete de oro. Esto ya lo ganamos.")]),
+    (5, 10): dict(texto="No quiero, andá."),
+    (6, 3): dict(antes=[piensa("grok", "Treinta y dos. Me callo el envido y canto truco. A ver si pican.")]),
+    (6, 4): dict(antes=[piensa("claude", "Treinta y uno. No me lo pierdo.")]),
+    (6, 5): dict(texto="¡Pará! El envido está primero: envido."),
+    (6, 6): dict(despues=[L(N, "La falta vale lo que le falta al que va ganando: veintiún puntos.")]),
+    (6, 7): dict(antes=[piensa("claude", "Treinta y uno contra una falta. Si ganamos, se terminó el partido.")], texto="Quiero."),
+    (6, 10): dict(texto="Treinta y dos. Fui a la pesca, Claude."),
+    (6, 15): dict(despues=[L("claude", "Me comí el anzuelo.")]),
+    (7, 3): dict(antes=[piensa("claude", "Gemini tiene treinta y uno. Si canto fuerte, no me lo quiere nadie. Me hago el tonto.")]),
+    (7, 4): dict(antes=[piensa("gpt", "Veintiocho. Contra un envido solo, quiero.")], texto="Quiero."),
+    (7, 5): dict(texto="Treinta y uno."),
+    (7, 7): dict(despues=[piensa("claude", "Dos puntos en vez de uno. Con la falta, me decían que no.")]),
+    (7, 8): dict(antes=[piensa("claude", "Ancho de basto y dos de oro.")]),
+    (7, 11): dict(texto="Uno de copa. La primera es mía."),
+    (7, 13): dict(antes=[piensa("gpt", "Primera nuestra, y Grok guarda un tres.")]),
+    (7, 18): dict(antes=[piensa("claude", "Dos de oro y ancho de basto. Noventa y siete por ciento.")]),
+    (7, 19): dict(texto="Quiero, ¿qué vas a tener?"),
+    (7, 20): dict(texto="Dos de oro."),
+    (7, 22): dict(texto="Ancho de basto."),
+    (7, 28): dict(despues=[L("grok", "¿Quién quiso el vale cuatro?"), L("gpt", "Yo. No me miren.")]),
+    (8, 4): dict(antes=[piensa("gemini", "Claude tiene el ancho de espada.")]),
+    (9, 4): dict(antes=[piensa("grok", "Veintisiete. Que se asusten.")]),
+    (9, 5): dict(antes=[piensa("gemini", "Claude tiene veintidós. No alcanza.")]),
+    (9, 8): dict(antes=[piensa("gemini", "La primera es nuestra y Claude tiene el dos de espada.")]),
+    (10, 4): dict(antes=[piensa("claude", "Siete de envido. Pero Grok no cantó, y la falta vale cinco. Me la juego.")]),
+    (10, 5): dict(antes=[piensa("grok", "Veinte. Contra una falta, no.")]),
+    (10, 6): dict(antes=[piensa("claude", "Siete de espada, siete de basto, y Gemini tiene un dos.")]),
+    (10, 8): dict(texto="Siete de espada."),
+    (10, 11): dict(antes=[piensa("gpt", "Grok tiene el ancho de espada. Esta no la perdemos.")]),
+    (10, 15): dict(texto="El ancho de espada, Claude."),
+    (10, 19): dict(texto="Dos de espada. Se terminó."),
+    (10, 23): dict(despues=[L("grok", "¿Qué tenías en esa falta?"), L("claude", "Siete. Gracias por el punto.")]),
+    (11, 3): dict(antes=[piensa("claude", "Veintisiete. Si canto, me suben la falta y con dos puntos ganan. Me callo.")]),
+    (11, 4): dict(antes=[piensa("gpt", "Dos de basto, y Grok tiene el ancho de espada.")]),
+    (11, 6): dict(texto="Dos de basto."),
+    (11, 11): dict(antes=[piensa("claude", "Gemini ganó la segunda y yo tengo el ancho de basto. Ochenta y nueve por ciento.")]),
+    (11, 12): dict(antes=[piensa("gpt", "Grok guarda el ancho de espada. A todo o nada.")]),
+    (11, 13): dict(texto="Quiero."),
+    (11, 17): dict(texto="El ancho de espada."),
+    (11, 18): dict(texto="Ancho de basto... no alcanza."),
 }
 INTRO = [
     L(N, "Truco de a cuatro, a treinta puntos. Claude y Gemini contra ChatGPT y Grok.", plano="wide"),
@@ -97,11 +109,10 @@ INTRO = [
     L("gemini", "Y yo me acuerdo de cada carta que salió.", rotulo=("gemini", "GEMINI", "LA MEMORIOSA")),
     L("gpt", "Yo hablo, hablo... y me terminan creyendo.", rotulo=("gpt", "CHATGPT", "EL CHAMUYERO")),
     L("grok", "Y yo canto truco con un cuatro de copa.", rotulo=("grok", "GROK", "EL PICANTE")),
-    L(N, "Regla de la casa: el envido lo canta solo el pie, el último de cada pareja.", plano="cenital"),
 ]
 FINAL = [
-    L("gpt", "¡Treinta y uno y a casa!"),
-    L("claude", "Calculé todo... menos el empate."),
+    L("grok", "¡Treinta! ¡A casa!"),
+    L("claude", "Calculé todo... menos ese ancho de espada."),
 ]
 
 # ---------------------------------------------------------------- EV
@@ -142,10 +153,14 @@ for m in P["manos"]:
                 d["texto"] = x["texto"]
             EV.append(d)
         elif t == "canto":
-            EV.append(dict(base, tipo="linea", canto=e["canto"], farol=e.get("farol", False),
-                           texto=x.get("texto", CANTO_TXT[e["canto"]])))
+            prim = i and eventos[i - 1]["tipo"] == "envido_primero"
+            txt = x.get("texto") or (f"¡Pará! El envido está primero: {e['canto'].lower()}." if prim else CANTO_TXT[e["canto"]])
+            EV.append(dict(base, tipo="linea", canto=e["canto"], farol=e.get("farol", False), marca=e.get("marca"),
+                           texto=txt))
         elif t == "envido_primero":
-            EV.append(dict(base, tipo="linea", canto="EL ENVIDO ESTÁ PRIMERO", texto=x.get("texto", "¡El envido está primero!")))
+            # 17/12 (3): "el envido está primero" y el canto van en una sola línea, en el evento del canto
+            sig = eventos[i + 1]
+            assert sig["tipo"] == "canto" and sig["quien"] == q and "ENVIDO" in sig["canto"], (n, i)
         elif t in ("quiero", "no_quiero"):
             EV.append(dict(base, tipo="linea", respuesta=t, canto="QUIERO" if t == "quiero" else "NO QUIERO",
                            texto=x.get("texto", elegir(QUIERO if t == "quiero" else NOQ, q))))
@@ -193,7 +208,7 @@ for m in P["manos"]:
         assert (eq or "parda") == bazas[b]["gana"], (m["n"], b)
         k += 4
 
-CARPETA = os.path.join(REPO, "demo", "truco", "prueba5_partido")
+CARPETA = os.path.join(REPO, "demo", "truco", os.environ.get("CARPETA_VOCES", "prueba6_partido"))
 LINEAS = []
 for e in EV:
     if e["tipo"] in ("linea", "narra"):
