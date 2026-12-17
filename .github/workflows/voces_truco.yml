@@ -16,6 +16,10 @@ on:
         description: "Voz del narrador (lineas con quien=narrador): ID, argentina_relator, argentina_mujer o vacio"
         required: false
         default: ""
+      voces_extra:
+        description: "17/12 personajes extra: JSON quien->voz (ID, argentina_mujer o argentina_3), ej. {\"gemini\":\"argentina_mujer\"}"
+        required: false
+        default: ""
       estabilidad:
         description: "Estabilidad de la voz (más baja = más expresiva y natural; 0.5 es la de siempre)"
         required: false
@@ -39,6 +43,7 @@ jobs:
           VOZ_CLAUDE: ${{ secrets.ELEVEN_VOICE_ID }}
           VOZ_GPT: ${{ github.event.inputs.voz_gpt }}
           VOZ_NARRADOR: ${{ github.event.inputs.voz_narrador }}
+          VOCES_EXTRA: ${{ github.event.inputs.voces_extra }}
           CARPETA: ${{ github.event.inputs.carpeta }}
           ELEVEN_STAB: ${{ github.event.inputs.estabilidad || '0.5' }}
         run: |
@@ -59,11 +64,12 @@ jobs:
               return json.loads(urllib.request.urlopen(req, timeout=60).read())
           def resolver(pedido, defecto):
               pedido = (pedido or "").strip()
-              if pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator"):
+              if pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator", "argentina_3"):
                   return pedido or defecto
               genero = "female" if pedido.lower().endswith("mujer") else "male"
-              prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR"}[pedido.lower()]
-              salto = 1 if pedido.lower() == "argentina_relator" else 0      # el relator no es la misma voz que ChatGPT
+              prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR",
+                         "argentina_3": "Truco GROK AR"}[pedido.lower()]
+              salto = {"argentina_relator": 1, "argentina_3": 2}.get(pedido.lower(), 0)   # cada personaje con su voz
               try:
                   mias = api("/v1/voices").get("voices", [])
                   ya = next((v["voice_id"] for v in mias if v["name"].startswith(prefijo)), None)
@@ -92,7 +98,10 @@ jobs:
           os.environ["VOZ_GPT"] = resolver(os.environ["VOZ_GPT"], "nPczCjzI2devNBz1zQrb")
           print("ChatGPT:", os.environ["VOZ_GPT"])
           VOZ_NAR = resolver(os.environ.get("VOZ_NARRADOR", ""), "") if any(l["quien"] == "narrador" for l in lineas) else ""
-          for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])):
+          EXTRA = json.loads(os.environ.get("VOCES_EXTRA") or "{}")
+          EXTRA = {q: resolver(v, "") for q, v in EXTRA.items() if any(l["quien"] == q for l in lineas)}
+          print("extra:", EXTRA)
+          for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])) + tuple(EXTRA.items()):
               mias = [l for l in lineas if l["quien"] == quien]
               os.environ["ELEVEN_VOICE_ID"] = voz
               # cada línea en su propio pedido: si van todas juntas, la voz lee un monólogo y cada frase

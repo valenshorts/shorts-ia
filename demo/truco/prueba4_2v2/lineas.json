@@ -1,0 +1,167 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Domingo, después del asado. Esta vez son cuatro sillas: dos contra dos, sin flor y a treinta."
+ },
+ {
+  "i": 1,
+  "quien": "narrador",
+  "texto": "Claude, el Calculador. Antes de tirar una carta, ya hizo la cuenta tres veces."
+ },
+ {
+  "i": 2,
+  "quien": "narrador",
+  "texto": "Su compañera: Gemini, la Memoriosa. Se acuerda de cada carta que salió desde el dos mil diecinueve."
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "Enfrente, ChatGPT, el Chamuyero. Miente con una sonrisa, y encima se la cree."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "Y su socio, Grok, el Picante. No sabe perder callado. Ni ganar callado."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "Arranca la partida."
+ },
+ {
+  "i": 7,
+  "quien": "grok",
+  "texto": "Corto yo, reparto yo, y gano yo."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Un dos, un doce y un cinco. Salgo con el cinco y veo qué tienen."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Vamos tranquilos."
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": "Memoriosa, ¿cómo venís?"
+ },
+ {
+  "i": 12,
+  "quien": "gemini",
+  "texto": "Siete. Siete de nada."
+ },
+ {
+  "i": 13,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 14,
+  "quien": "gpt",
+  "texto": "Seis de copas, para ir calentando."
+ },
+ {
+  "i": 15,
+  "quien": "gemini",
+  "texto": "Ya salieron el cinco y el seis. Con el dos de oro la gano."
+ },
+ {
+  "i": 16,
+  "quien": "gemini",
+  "texto": "Dos de oro. Anotá."
+ },
+ {
+  "i": 17,
+  "quien": "grok",
+  "texto": "Esta te la regalo."
+ },
+ {
+  "i": 18,
+  "quien": "gemini",
+  "texto": "Doce de espada. A ver quién se anima."
+ },
+ {
+  "i": 19,
+  "quien": "grok",
+  "texto": "Ancho falso. Te la mato."
+ },
+ {
+  "i": 20,
+  "quien": "claude",
+  "texto": "Dos de espada. Si la gano, se terminó."
+ },
+ {
+  "i": 21,
+  "quien": "gpt",
+  "texto": "Tengo el ancho de basto. Esta la gano seguro. La tercera... la tercera la chamuyo."
+ },
+ {
+  "i": 22,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 23,
+  "quien": "gemini",
+  "texto": "Ese tiene el ancho, Calculador. Se le nota en la sonrisa."
+ },
+ {
+  "i": 24,
+  "quien": "claude",
+  "texto": "Ganamos la primera y me queda el doce de oro. Para la tercera necesitan algo mejor."
+ },
+ {
+  "i": 25,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 26,
+  "quien": "gpt",
+  "texto": "Ancho de basto. Uno a uno, señores."
+ },
+ {
+  "i": 27,
+  "quien": "gpt",
+  "texto": "Cuatro de basto. Al pie, Picante."
+ },
+ {
+  "i": 28,
+  "quien": "gemini",
+  "texto": "Siete de copas, y que sea lo que Dios quiera."
+ },
+ {
+  "i": 29,
+  "quien": "grok",
+  "texto": "Once de basto. ¡Tomá!"
+ },
+ {
+  "i": 30,
+  "quien": "claude",
+  "texto": "Doce de oro."
+ },
+ {
+  "i": 31,
+  "quien": "grok",
+  "texto": "¿Doce de oro? ¿De dónde sacaste eso?"
+ },
+ {
+  "i": 32,
+  "quien": "gemini",
+  "texto": "Te avisé que me acuerdo de todo. Del truco que cantaron, también."
+ },
+ {
+  "i": 33,
+  "quien": "gpt",
+  "texto": "Bueno. La próxima la chamuyo mejor. Esperamos la revancha."
+ }
+]
