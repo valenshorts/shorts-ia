@@ -495,17 +495,21 @@ CAMS = {
     "CENITAL": ((0, -0.001, 4.9), (0, 0, 0.78), 29),
     "WIDE": ((-2.4, -2.9, 2.85), (0.05, 0.15, 0.85), 27),
     "WIDE2": ((2.55, -3.05, 2.25), (-0.05, 0.1, 0.92), 27),
+    # 17/12 (3): toma alta en diagonal, como la de Santi (se ve la mesa entera y las sillas)
+    "ALTA": ((-2.15, -2.45, 3.35), (0.0, 0.08, 0.72), 27),
+    "ALTA2": ((2.25, -2.35, 3.35), (0.0, 0.08, 0.72), 27),
 }
 for k in ORDEN:
     CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)
     opuesto = ORDEN[(ORDEN.index(k) + 2) % 4]
     CAMS["POV_" + k] = (tuple(P(k, JUG[k]["R"] - 0.2, 1.52)), tuple(P(opuesto, JUG[opuesto]["R"], 0.9)), 21)
 def poner_cam(nombre):
-    loc, mira, lens = CAMS[nombre]
+    # 17/12 (3): un trabajo puede traer la cámara a mano, [loc, mira, lente] (para el giro del reparto)
+    loc, mira, lens = CAMS[nombre] if isinstance(nombre, str) else nombre
     cam.location = loc
     cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     cd.lens = lens
-    cd.dof.use_dof = nombre.startswith("CU")
+    cd.dof.use_dof = isinstance(nombre, str) and nombre.startswith("CU")
     cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
     cd.dof.aperture_fstop = 2.8
 
@@ -534,7 +538,9 @@ for tr in TRAB:
     camn = tr["cam"]
     MAZO_POS = tuple(tr.get("mazo", MAZO_POS))      # 17/12 (2): el mazo queda al lado de quien reparte
     MAZO_YAW = math.radians(tr.get("mazo_yaw", math.degrees(MAZO_YAW)))
-    pov = camn[4:] if camn.startswith("POV_") else None
+    if not isinstance(camn, str):
+        camn = [tuple(camn[0]), tuple(camn[1]), camn[2]]
+    pov = camn[4:] if isinstance(camn, str) and camn.startswith("POV_") else None
     vuelo = tr.get("vuelo")
     vc = vuelo["carta"] if vuelo else None
     for _k, _o in CARTA.values():
@@ -547,7 +553,7 @@ for tr in TRAB:
             dest = CAMS[dest][0] if dest in CAMS else tuple(P(dest))
         elif pov and k != pov:
             dest = tuple(P(pov))
-        elif camn.startswith("CU_") and camn[3:] == k:
+        elif isinstance(camn, str) and camn.startswith("CU_") and camn[3:] == k:
             dest = CAMS[camn][0]
         else:
             dest = (0, 0, 0)
@@ -557,7 +563,8 @@ for tr in TRAB:
         quedan = [n for n in MANOS[k] if n not in jugadas and n != vc]
         if rt is not None:
             for idx, n in enumerate(MANOS[k]):
-                orden = idx * 4 + ORDEN.index(k)
+                ordr = tr.get("orden_reparto", ORDEN)      # 17/12 (3): arranca por el que es mano
+                orden = idx * 4 + ordr.index(k)
                 u = min(max((rt * 13 - orden) / 1.5, 0), 1)
                 if u <= 0:
                     continue
