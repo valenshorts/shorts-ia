@@ -1,0 +1,596 @@
+"""Mesa de truco 3D por código. Renderiza una lista de trabajos en una sola sesión.
+
+Uso: python3 escena_truco.py trabajos.json carpeta_cartas [ancho alto muestras]
+trabajo = {"out": "x.png", "cam": "WIDE|MESA|CU_claude|CU_gpt", "jugadas": ["4c", "12c", ...],
+           "repartido": true, "boca": {"claude": 0|1, "gpt": 0|1}, "ceja": {"claude": 0|1, ...},
+           "vuelo": {"carta": "4c", "t": 0..1}, "reparto_t": 0..1}
+"""
+import sys, json, math, random, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bpy
+from mathutils import Vector
+
+TRAB = json.load(open(sys.argv[1]))
+CARTAS = sys.argv[2]
+W = int(sys.argv[3]) if len(sys.argv) > 3 else 540
+H = int(sys.argv[4]) if len(sys.argv) > 4 else 960
+MUESTRAS = int(sys.argv[5]) if len(sys.argv) > 5 else 16
+import os
+G = json.load(open(os.environ["GUION"]))
+MANOS = G["manos"]
+random.seed(3)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+col = sc.collection
+FUENTE = bpy.data.fonts.load("/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf")
+
+def entrada(n, ident):
+    for s in n.inputs:
+        if s.identifier == ident or s.name == ident:
+            return s
+    raise KeyError(ident)
+
+def mat(nombre, color, rug=0.5, metal=0.0, emis=None, trans=0.0, alpha=1.0):
+    m = bpy.data.materials.new(nombre)
+    b = m.node_tree.nodes["Principled BSDF"]
+    entrada(b, "Base Color").default_value = (*color, 1)
+    entrada(b, "Roughness").default_value = rug
+    entrada(b, "Metallic").default_value = metal
+    if trans:
+        entrada(b, "Transmission Weight").default_value = trans
+    if emis:
+        entrada(b, "Emission Color").default_value = (*emis[0], 1)
+        entrada(b, "Emission Strength").default_value = emis[1]
+    return m
+
+def mat_textura(nombre, png):
+    m = bpy.data.materials.new(nombre)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(png)
+    nt.links.new(tex.outputs["Color"], entrada(b, "Base Color"))
+    nt.links.new(tex.outputs["Alpha"], entrada(b, "Alpha"))
+    entrada(b, "Roughness").default_value = 0.45
+    return m
+
+def mat_madera(nombre, c1, c2, escala=6.0, anillos=True):
+    m = bpy.data.materials.new(nombre)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    entrada(b, "Roughness").default_value = 0.35
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    onda = nt.nodes.new("ShaderNodeTexWave")
+    onda.wave_type = "RINGS" if anillos else "BANDS"
+    entrada(onda, "Scale").default_value = escala
+    entrada(onda, "Distortion").default_value = 8
+    entrada(onda, "Detail").default_value = 4
+    nt.links.new(geo.outputs["Position"], entrada(onda, "Vector"))
+    rampa = nt.nodes.new("ShaderNodeValToRGB")
+    rampa.color_ramp.elements[0].color = (*c1, 1)
+    rampa.color_ramp.elements[1].color = (*c2, 1)
+    nt.links.new(onda.outputs["Fac"], rampa.inputs[0])
+    nt.links.new(rampa.outputs[0], entrada(b, "Base Color"))
+    return m
+
+def caja(loc, dim, m, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
+    o = bpy.context.active_object
+    o.scale = (dim[0] / 2, dim[1] / 2, dim[2] / 2)
+    o.data.materials.append(m)
+    return o
+
+def cil(loc, r, h, m, rot=(0, 0, 0), v=48, r2=None):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=h, location=loc, rotation=rot)
+    else:
+        bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r, radius2=r2, depth=h, location=loc, rotation=rot)
+    o = bpy.context.active_object
+    o.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
+    return o
+
+def texto(cuerpo, loc, rot, size, m):
+    cu = bpy.data.curves.new("t", "FONT")
+    cu.body, cu.font, cu.size, cu.align_x, cu.align_y = cuerpo, FUENTE, size, "CENTER", "CENTER"
+    cu.extrude = 0.006
+    o = bpy.data.objects.new("t", cu)
+    col.objects.link(o)
+    o.location, o.rotation_euler = loc, rot
+    o.data.materials.append(m)
+    return o
+
+
+# ---------------------------------------------------------------- patio (estilo partido de truco después del asado)
+SET = G.get("set", "bar")
+PATIO = SET == "patio"
+SANTI = G.get("estilo_video") == "santi"
+DECO2 = PATIO and G.get("decorado", 2) >= 2      # 15/12: patio argentino v2 (patio_deco.py); "decorado": 1 = el viejo
+DECO = None
+if PATIO:
+    M_BALD = bpy.data.materials.new("baldosa")
+    nt = M_BALD.node_tree; b = nt.nodes["Principled BSDF"]
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    entrada(br, "Color1").default_value = (0.42, 0.16, 0.09, 1)
+    entrada(br, "Color2").default_value = (0.36, 0.13, 0.07, 1)
+    entrada(br, "Mortar").default_value = (0.55, 0.5, 0.45, 1)
+    entrada(br, "Scale").default_value = 1.6
+    entrada(br, "Mortar Size").default_value = 0.012
+    br.offset = 0.0
+    pos = nt.nodes.new("ShaderNodeNewGeometry")
+    nt.links.new(pos.outputs["Position"], entrada(br, "Vector"))
+    entrada(br, "Brick Width").default_value = 0.4
+    entrada(br, "Row Height").default_value = 0.4
+    entrada(br, "Scale").default_value = 1.0
+    entrada(b, "Roughness").default_value = 0.7
+    nt.links.new(br.outputs["Color"], entrada(b, "Base Color"))
+    bpy.ops.mesh.primitive_plane_add(size=30)
+    bpy.context.active_object.data.materials.append(M_BALD)
+    # pared de ladrillo visto al fondo y medianera blanca a la izquierda
+    def mat_ladrillo(nombre, rot):
+        m = bpy.data.materials.new(nombre)
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        entrada(br, "Color1").default_value = (0.55, 0.2, 0.1, 1)
+        entrada(br, "Color2").default_value = (0.42, 0.14, 0.07, 1)
+        entrada(br, "Mortar").default_value = (0.7, 0.66, 0.6, 1)
+        entrada(br, "Mortar Size").default_value = 0.012
+        entrada(br, "Brick Width").default_value = 0.25
+        entrada(br, "Row Height").default_value = 0.075
+        entrada(br, "Scale").default_value = 1.0
+        entrada(b, "Roughness").default_value = 0.85
+        pos = nt.nodes.new("ShaderNodeNewGeometry")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        entrada(mp, "Rotation").default_value = rot
+        nt.links.new(pos.outputs["Position"], entrada(mp, "Vector"))
+        nt.links.new(mp.outputs["Vector"], entrada(br, "Vector"))
+        nt.links.new(br.outputs["Color"], entrada(b, "Base Color"))
+        return m
+    M_LAD = mat_ladrillo("ladrillo", (math.radians(-90), 0, 0))
+    M_LAD_L = mat_ladrillo("ladrillo_lado", (math.radians(-90), 0, math.radians(-90)))
+    caja((0, 4.2, 1.4), (14, 0.25, 2.8), M_LAD)
+    M_MED = mat("medianera", (0.82, 0.8, 0.74), 0.9)
+    if SANTI:
+        # 16/12 estilo Santi: tapiales bajos a los costados para que en primera persona se vea el cielo
+        caja((-4.6, 0, 0.7), (0.25, 14, 1.4), M_MED)
+        caja((4.6, 0, 0.7), (0.25, 14, 1.4), M_LAD_L)
+    else:
+        caja((-4.6, 0, 1.6), (0.25, 14, 3.2), M_MED)
+        caja((4.6, 0, 1.4), (0.25, 14, 2.8), M_LAD_L)
+    if not DECO2:
+        # parrilla de material con la chimenea, a la derecha del fondo
+        caja((0.0, 3.7, 0.45), (2.0, 0.8, 0.9), M_LAD)
+        caja((0.0, 3.9, 1.65), (2.0, 0.45, 1.5), M_LAD)
+        caja((0.0, 3.95, 2.9), (0.6, 0.35, 1.2), M_LAD)
+        M_FIERRO = mat("fierro", (0.03, 0.03, 0.03), 0.45, metal=0.8)
+        M_BRASA = mat("brasa", (0.3, 0.05, 0.0), 0.8, emis=((1.0, 0.25, 0.04), 2.5))
+        caja((0.0, 3.55, 0.92), (1.8, 0.6, 0.04), M_BRASA)
+        for i in range(14):
+            cil((-0.85 + i * 0.13, 3.55, 1.0), 0.008, 0.6, M_FIERRO, rot=(math.radians(90), 0, 0), v=8)
+        M_CHORI = mat("chori", (0.35, 0.1, 0.05), 0.45)
+        for i in range(4):
+            cil((-0.5 + i * 0.12, 3.5, 1.03), 0.025, 0.22, M_CHORI, rot=(math.radians(90), 0, 0), v=12)
+    else:
+        import patio_deco
+        patio_deco.Deco.pared_izquierda = lambda self: None   # 17/12: sin macetas colgadas en el aire
+        DECO, BEBIDA = patio_deco.armar(G, os.environ["GUION"], mat, caja, cil, M_LAD)
+    # limonero en maceta y una soga con ropa, para que se sienta casa
+    M_TIERRA = mat("maceta", (0.45, 0.17, 0.08), 0.8)
+    M_TRONCO = mat("tronco", (0.18, 0.11, 0.06), 0.9)
+    M_HOJA = mat("hojas", (0.06, 0.28, 0.05), 0.7)
+    M_LIMON = mat("limon", (0.85, 0.75, 0.08), 0.5)
+    cil((2.9, 3.2, 0.3), 0.35, 0.6, M_TIERRA, r2=0.28)
+    cil((2.9, 3.2, 1.0), 0.06, 1.0, M_TRONCO)
+    for dx, dy, dz, r in ((0, 0, 1.75, 0.6), (-0.35, 0.1, 1.55, 0.45), (0.38, -0.1, 1.6, 0.45), (0.1, 0.2, 2.1, 0.4)):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(2.9 + dx, 3.2 + dy, dz))
+        bpy.context.active_object.data.materials.append(M_HOJA)
+    for dx, dz in ((-0.4, 1.4), (0.35, 1.5), (0.1, 1.95), (-0.15, 1.3), (0.5, 1.8)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(2.9 + dx, 2.85, dz))
+        bpy.context.active_object.data.materials.append(M_LIMON)
+    if not DECO2:
+        M_SOGA = mat("soga", (0.8, 0.78, 0.7), 0.8)
+        cil((-2.6, 3.6, 2.35), 0.006, 3.4, M_SOGA, rot=(0, math.radians(90), 0), v=6)
+        for i, c in enumerate(((0.15, 0.3, 0.75), (0.9, 0.9, 0.88), (0.75, 0.1, 0.1), (0.2, 0.55, 0.3))):
+            caja((-3.8 + i * 0.7, 3.6, 2.0), (0.42, 0.02, 0.62), mat(f"ropa{i}", c, 0.9))
+    # mesa de plástico roja (la de cervecería) con cerveza, vasos y sifón
+    M_ROJO = mat("plastico_rojo", (0.72, 0.03, 0.02), 0.35)
+    caja((0, 0, 0.745), (1.9, 1.32, 0.05), M_ROJO)
+    caja((0, -0.65, 0.71), (1.9, 0.03, 0.06), M_ROJO)
+    caja((0, 0.65, 0.71), (1.9, 0.03, 0.06), M_ROJO)
+    for dx in (-0.88, 0.88):
+        for dy in (-0.58, 0.58):
+            caja((dx, dy, 0.36), (0.06, 0.06, 0.72), M_ROJO)
+    if not DECO2:
+        M_VIDRIO_A = mat("vidrio_ambar", (0.35, 0.15, 0.03), 0.1, trans=0.6)
+        M_CERVEZA = mat("cerveza", (0.85, 0.45, 0.05), 0.05, trans=0.5, emis=((0.9, 0.5, 0.1), 0.1))
+        M_ESPUMA = mat("espuma", (0.95, 0.93, 0.85), 0.8)
+        M_VASO = mat("vaso", (0.9, 0.9, 0.9), 0.05, trans=0.9)
+        cil((0.13, 0.54, 0.77 + 0.2), 0.055, 0.4, M_VIDRIO_A, v=24)
+        cil((0.13, 0.54, 0.77 + 0.45), 0.055, 0.1, M_VIDRIO_A, v=24, r2=0.02)
+        for x, y in ((-0.8, 0.5), (0.8, -0.5)):
+            cil((x, y, 0.77 + 0.07), 0.045, 0.14, M_CERVEZA, v=24, r2=0.052)
+            cil((x, y, 0.77 + 0.15), 0.052, 0.02, M_ESPUMA, v=24)
+        M_SIFON = mat("sifon", (0.1, 0.3, 0.75), 0.08, trans=0.7)
+        M_CROMO = mat("cromo", (0.8, 0.8, 0.82), 0.15, metal=1.0)
+        cil((-0.13, 0.54, 0.77 + 0.16), 0.06, 0.32, M_SIFON, v=24)
+        cil((-0.13, 0.54, 0.77 + 0.36), 0.035, 0.08, M_CROMO, v=16)
+        caja((-0.08, 0.54, 0.77 + 0.38), (0.1, 0.02, 0.02), M_CROMO)
+
+# ================================================================ 17/12 prueba 2 contra 2 (estilo Santi)
+# La bebida queda en una esquina (en el centro del lado largo estaría delante de Grok)
+for _o in list(bpy.data.objects):
+    if 0.4 < _o.location.y < 0.7 and -0.35 < _o.location.x < 0.35 and 0.77 < _o.location.z < 1.4:
+        _o.location.x += 0.6
+from mathutils import Matrix
+JUG = {
+    "claude": dict(th=180, R=1.32, edge=0.95, color=(0.85, 0.24, 0.07), aro=(0.98, 0.85, 0.75), nombre="CLAUDE", tam=0.085),
+    "gpt":    dict(th=-90, R=1.08, edge=0.66, color=(0.02, 0.42, 0.28), aro=(0.85, 1.0, 0.9), nombre="GPT", tam=0.11),
+    "gemini": dict(th=0, R=1.32, edge=0.95, color=(0.16, 0.3, 0.85), aro=(0.82, 0.88, 1.0), nombre="GEMINI", tam=0.08),
+    "grok":   dict(th=90, R=1.08, edge=0.66, color=(0.13, 0.13, 0.15), aro=(0.95, 0.95, 0.95), nombre="GROK", tam=0.1),
+}
+ORDEN = ["claude", "gpt", "gemini", "grok"]
+def U(k):
+    t = math.radians(JUG[k]["th"]); return Vector((math.cos(t), math.sin(t), 0))
+def V(k):
+    t = math.radians(JUG[k]["th"]); return Vector((-math.sin(t), math.cos(t), 0))
+def P(k, r=None, z=0.0, lat=0.0):
+    return (r if r is not None else JUG[k]["R"]) * U(k) + lat * V(k) + Vector((0, 0, z))
+
+M_SILLA = mat("silla_plastico", (0.88, 0.88, 0.86), 0.4)
+CARAS = {}
+for k, j in JUG.items():
+    th = math.radians(j["th"]); R = j["R"]
+    c0 = P(k)
+    caja((c0.x, c0.y, 0.48), (0.55, 0.55, 0.06), M_SILLA, rot=(0, 0, th))
+    for du in (-0.23, 0.23):
+        for dv in (-0.23, 0.23):
+            p = P(k, R + du, 0.24, dv)
+            caja(tuple(p), (0.05, 0.05, 0.48), M_SILLA, rot=(0, 0, th))
+    p = P(k, R + 0.27, 0.85); caja(tuple(p), (0.05, 0.55, 0.7), M_SILLA, rot=(0, 0, th))
+    M_CUERPO = mat("cuerpo_" + k, tuple(c * 0.55 for c in j["color"]), 0.5)
+    M_GUANTE = mat("guante_" + k, (0.95, 0.95, 0.93), 0.4)
+    cil(tuple(P(k, R, 0.72)), 0.2, 0.34, M_CUERPO, v=32)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=tuple(P(k, R, 0.89)))
+    o = bpy.context.active_object; o.scale = (1, 1, 0.55); o.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
+    cil(tuple(P(k, R, 0.98)), 0.06, 0.12, M_CUERPO)
+    for hy in (-0.27, 0.2):
+        hombro = P(k, R - 0.04, 0.88, 0.19 if hy > 0 else -0.19)
+        mano = P(k, j["edge"] - 0.02, 0.81, hy)
+        d = mano - hombro
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=d.length, location=(hombro + mano) / 2)
+        o = bpy.context.active_object; o.data.materials.append(M_CUERPO)
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=hombro)
+        bpy.context.active_object.data.materials.append(M_CUERPO)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, location=mano)
+        o = bpy.context.active_object; o.scale = (1.2, 1, 0.7); o.data.materials.append(M_GUANTE); bpy.ops.object.shade_smooth()
+    grupo = bpy.data.objects.new("jug_" + k, None)
+    col.objects.link(grupo)
+    grupo.location = tuple(P(k, R, 1.34))
+    M_D = mat("disco_" + k, j["color"], 0.35, emis=(j["color"], 0.35))
+    M_A = mat("aro_" + k, j["aro"], 0.3, emis=(j["aro"], 0.4))
+    M_BLANCO = mat("ojo_" + k, (0.97, 0.97, 0.97), 0.3)
+    M_NEGRO = mat("pupila_" + k, (0.01, 0.01, 0.01), 0.3)
+    M_BOCA = mat("boca_" + k, (0.12, 0.02, 0.02), 0.5)
+    partes = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.44, depth=0.06)
+    o = bpy.context.active_object; o.data.materials.append(M_D); partes.append(o)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.44, minor_radius=0.025, major_segments=64)
+    o = bpy.context.active_object; o.data.materials.append(M_A); partes.append(o)
+    ojos, cejas = [], []
+    for ex in (-0.13, 0.13):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, location=(ex, 0.08, 0.04))
+        o = bpy.context.active_object; o.scale = (1, 1.25, 0.35); o.data.materials.append(M_BLANCO); partes.append(o)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=(ex + 0.015, 0.075, 0.065))
+        o = bpy.context.active_object; o.scale = (1, 1, 0.4); o.data.materials.append(M_NEGRO); partes.append(o)
+        o["base"] = (ex + 0.015, 0.075, 0.065); ojos.append(o)
+        bpy.ops.mesh.primitive_cube_add(location=(ex, 0.2, 0.045))
+        o = bpy.context.active_object; o.scale = (0.08, 0.016, 0.01); o.data.materials.append(M_NEGRO); partes.append(o)
+        o["ceja_x"] = ex
+        cejas.append(o)
+    bpy.ops.mesh.primitive_cube_add(location=(0, -0.12, 0.04))
+    cerrada = bpy.context.active_object; cerrada.scale = (0.12, 0.014, 0.01); cerrada.data.materials.append(M_BOCA); partes.append(cerrada)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(0, -0.13, 0.04))
+    abierta = bpy.context.active_object; abierta.scale = (1.15, 0.75, 0.25); abierta.data.materials.append(M_BOCA); partes.append(abierta)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.016, location=(0, -0.08, 0.04), major_segments=32, minor_segments=8)
+    sonrisa = bpy.context.active_object; sonrisa.data.materials.append(M_BOCA); partes.append(sonrisa)
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="DESELECT"); bpy.ops.object.mode_set(mode="OBJECT")
+    for v in sonrisa.data.vertices:
+        v.select = v.co.y > -0.02
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.delete(type="VERT"); bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.06, minor_radius=0.022, location=(0, -0.14, 0.045), major_segments=32, minor_segments=8)
+    bocao = bpy.context.active_object; bocao.scale = (0.9, 1.2, 1); bocao.data.materials.append(M_BOCA); partes.append(bocao)
+    M_SUDOR = mat("sudor_" + k, (0.15, 0.45, 1.0), 0.05, emis=((0.2, 0.5, 1.0), 1.2))
+    gotas = []
+    for gx, gy, gs in ((0.3, 0.2, 1.0), (0.36, 0.05, 0.75), (-0.32, 0.16, 0.85)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05 * gs, location=(gx, gy, 0.06))
+        o = bpy.context.active_object; o.scale = (0.75, 1.15, 0.5); o.data.materials.append(M_SUDOR); partes.append(o); gotas.append(o)
+    partes.append(texto(j["nombre"], (0, -0.3, 0.035), (0, 0, 0), j["tam"], M_A))
+    # accesorios: uno por personaje, para reconocerlos (como los de Santi, pero propios)
+    if k == "claude":       # el Calculador: anteojos redondos y sombrero de paja
+        M_MARCO = mat("marco_" + k, (0.03, 0.03, 0.03), 0.3, metal=0.3)
+        for ex in (-0.13, 0.13):
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.105, minor_radius=0.013, location=(ex, 0.08, 0.075), major_segments=40, minor_segments=8)
+            o = bpy.context.active_object; o.data.materials.append(M_MARCO); partes.append(o)
+        bpy.ops.mesh.primitive_cube_add(location=(0, 0.1, 0.075))
+        o = bpy.context.active_object; o.scale = (0.03, 0.008, 0.008); o.data.materials.append(M_MARCO); partes.append(o)
+        M_PAJA = mat("paja_" + k, (0.86, 0.72, 0.42), 0.8); M_CINTA = mat("cinta_" + k, (0.12, 0.12, 0.14), 0.5)
+        for r_, h_, y_, m_ in ((0.36, 0.02, 0.45, M_PAJA), (0.2, 0.18, 0.55, M_PAJA), (0.205, 0.045, 0.485, M_CINTA)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r_, depth=h_, location=(0, y_, 0), rotation=(math.radians(90), 0, 0))
+            o = bpy.context.active_object; o.data.materials.append(m_); partes.append(o)
+    elif k == "gpt":        # el Chamuyero: gorra roja y bigote
+        M_GORRA = mat("gorra_" + k, (0.78, 0.05, 0.05), 0.55)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.25, location=(0, 0.4, 0), segments=32, ring_count=16)
+        o = bpy.context.active_object; o.scale = (1.15, 0.62, 1.0); o.data.materials.append(M_GORRA); partes.append(o); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.2, depth=0.015, location=(0, 0.42, 0.2), rotation=(math.radians(82), 0, 0))
+        o = bpy.context.active_object; o.scale = (1.1, 0.75, 1); o.data.materials.append(M_GORRA); partes.append(o)
+        M_BIGOTE = mat("bigote_" + k, (0.05, 0.04, 0.03), 0.7)
+        for bx in (-1, 1):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=(bx * 0.065, -0.045, 0.05))
+            o = bpy.context.active_object; o.scale = (1.3, 0.45, 0.35); o.rotation_euler = (0, 0, math.radians(-14 * bx))
+            o.data.materials.append(M_BIGOTE); partes.append(o); bpy.ops.object.shade_smooth()
+    elif k == "gemini":     # la Memoriosa: boina azul con palito y un lápiz en la oreja (anota todo)
+        M_BOINA = mat("boina_" + k, (0.05, 0.07, 0.25), 0.8)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(0.06, 0.43, 0), segments=32, ring_count=16)
+        o = bpy.context.active_object; o.scale = (1.05, 0.33, 1.0); o.rotation_euler = (0, 0, math.radians(-12))
+        o.data.materials.append(M_BOINA); partes.append(o); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.015, depth=0.07, location=(0.08, 0.54, 0), rotation=(math.radians(90), 0, 0))
+        o = bpy.context.active_object; o.data.materials.append(M_BOINA); partes.append(o)
+        M_LAPIZ = mat("lapiz_" + k, (0.95, 0.75, 0.1), 0.5); M_PUNTA = mat("punta_" + k, (0.85, 0.65, 0.45), 0.6)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.022, depth=0.34, location=(-0.36, 0.2, 0.04), rotation=(0, math.radians(90), math.radians(-25)))
+        o = bpy.context.active_object; o.data.materials.append(M_LAPIZ); partes.append(o)
+        bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, radius2=0.0, depth=0.06, location=(-0.215, 0.268, 0.04), rotation=(0, math.radians(90), math.radians(-25)))
+        o = bpy.context.active_object; o.data.materials.append(M_PUNTA); partes.append(o)
+    else:                   # el Picante: anteojos de sol y un ají en la oreja
+        M_LENTE = mat("lente_" + k, (0.02, 0.02, 0.03), 0.08, metal=0.5)
+        M_ORO = mat("oro_" + k, (0.9, 0.7, 0.2), 0.25, metal=1.0)
+        for ex in (-0.13, 0.13):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.1, depth=0.012, location=(ex, 0.07, 0.085))
+            o = bpy.context.active_object; o.scale = (1.15, 0.8, 1); o.data.materials.append(M_LENTE); partes.append(o)
+        bpy.ops.mesh.primitive_cube_add(location=(0, 0.1, 0.085))
+        o = bpy.context.active_object; o.scale = (0.04, 0.008, 0.008); o.data.materials.append(M_ORO); partes.append(o)
+        M_AJI = mat("aji_" + k, (0.85, 0.05, 0.02), 0.3); M_TALLO = mat("tallo_" + k, (0.1, 0.45, 0.1), 0.5)
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.05, radius2=0.008, depth=0.24, location=(0.4, 0.3, 0.04), rotation=(0, 0, math.radians(-30)))
+        o = bpy.context.active_object; o.data.materials.append(M_AJI); partes.append(o); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.012, depth=0.06, location=(0.34, 0.41, 0.04), rotation=(0, 0, math.radians(-30)))
+        o = bpy.context.active_object; o.data.materials.append(M_TALLO); partes.append(o)
+    for p in partes:
+        p.parent = grupo
+    grupo.scale = (0.8, 0.8, 0.8)
+    grupo.rotation_euler = (math.radians(90), 0, 0)
+    CARAS[k] = {"cerrada": cerrada, "abierta": abierta, "cejas": cejas, "grupo": grupo, "ojos": ojos,
+                "sonrisa": sonrisa, "bocao": bocao, "gotas": gotas, "z0": grupo.location.z}
+
+def mirar(k, destino):
+    g = CARAS[k]["grupo"]
+    f = Vector(destino) - Vector((g.location.x, g.location.y, 0)); f.z = 0
+    g.rotation_euler = (math.radians(90), 0, math.atan2(f.x, -f.y))
+
+# ---------------------------------------------------------------- cartas
+CW, CH = 0.24, 0.37
+mats = {}
+def carta_obj(nombre):
+    if nombre not in mats:
+        mats[nombre] = mat_textura("c_" + nombre, f"{CARTAS}/{nombre}.png")
+    if "dorso" not in mats:
+        mats["dorso"] = mat_textura("c_dorso", f"{CARTAS}/dorso.png")
+    g = bpy.data.objects.new("carta_" + nombre, None)
+    col.objects.link(g)
+    if "canto" not in mats:
+        mats["canto"] = mat("canto", (0.93, 0.92, 0.88), 0.4)
+    bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
+    alma = bpy.context.active_object
+    alma.scale = (CW * 0.47, CH * 0.47, 0.0026)
+    alma.data.materials.append(mats["canto"])
+    bev = alma.modifiers.new("b", "BEVEL"); bev.width = 0.012; bev.segments = 3
+    alma.parent = g
+    for cara, z, rx in ((nombre, 0.0029, 0), ("dorso", -0.0029, math.pi)):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z), rotation=(rx, 0, 0))
+        p = bpy.context.active_object
+        p.scale = (CW, CH, 1)
+        p.data.materials.append(mats[cara])
+        p.parent = g
+    return g
+
+MESA_Z = 0.775
+CARTA = {}
+for k in ORDEN:
+    for n in MANOS[k]:
+        CARTA[n] = (k, carta_obj(n))
+MAZO_POS, MAZO_YAW = (-0.42, 0.4), math.radians(8)       # reparte Grok: el mazo a su derecha
+mazo = []
+for i in range(8):
+    o = carta_obj("dorso")
+    o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
+    o.rotation_euler = (math.pi, 0, MAZO_YAW)
+    mazo.append(o)
+
+def lugar_jugada(k, i):
+    # como Santi: en cruz en el centro, cada carta delante de quien la tiró (la nueva arriba, un poco más afuera)
+    return P(k, 0.3 + 0.075 * i, MESA_Z + 0.004 + 0.003 * i, 0.035 * (i - 1)), math.radians(JUG[k]["th"] - 90 + (i - 1) * 7)
+
+def lugar_mesa(k, idx):
+    return P(k, JUG[k]["edge"] - 0.17, MESA_Z + 0.003 + 0.004 * idx, -0.1 + 0.05 * idx), math.radians(JUG[k]["th"] - 180 + 20 + idx * 9)
+
+def lugar_abanico(k, i, n):
+    a = i - (n - 1) / 2
+    pos = P(k, JUG[k]["R"] - 0.5, 0.87 - abs(a) * 0.012, 0.2 + a * 0.05)
+    rot = (Matrix.Rotation(math.radians(JUG[k]["th"] + 90), 3, "Z") @ Matrix.Rotation(math.radians(72), 3, "X") @
+           Matrix.Rotation(math.radians(-a * 14), 3, "Z"))
+    return pos, rot.to_euler()
+
+def poner(o, pos, yaw, boca_arriba=True):
+    o.location = pos
+    o.rotation_euler = (0 if boca_arriba else math.pi, 0, yaw)
+# ---------------------------------------------------------------- luces y mundo
+if PATIO:
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    nt = w.node_tree
+    cielo = nt.nodes.new("ShaderNodeTexSky")
+    try:
+        cielo.sky_type = "NISHITA"; cielo.sun_elevation = math.radians(38); cielo.sun_rotation = math.radians(200)
+        cielo.sun_disc = False; cielo.air_density = 1.2
+    except Exception:
+        pass
+    nt.links.new(cielo.outputs["Color"], nt.nodes["Background"].inputs[0])
+    nt.nodes["Background"].inputs[1].default_value = 0.22
+    if SANTI:
+        # 16/12: cielo celeste de día como Santi, solo para lo que ve la cámara (la luz sigue saliendo del cielo real)
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        bg2 = nt.nodes.new("ShaderNodeBackground")
+        gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = "LINEAR"
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.5; ramp.color_ramp.elements[0].color = (0.3, 0.6, 0.97, 1)
+        ramp.color_ramp.elements[1].position = 0.65; ramp.color_ramp.elements[1].color = (0.1, 0.35, 0.9, 1)
+        nt.links.new(sep.outputs["Z"], ramp.inputs[0])
+        nt.links.new(ramp.outputs["Color"], bg2.inputs[0])
+        bg2.inputs[1].default_value = 1.0
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        nt.links.new(nt.nodes["Background"].outputs[0], mix.inputs[1])
+        nt.links.new(bg2.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs[0])
+    sol = bpy.data.lights.new("sol", "SUN")
+    sol.energy, sol.color, sol.angle = 2.6, (1.0, 0.9, 0.78), math.radians(3)
+    o = bpy.data.objects.new("sol", sol); col.objects.link(o)
+    o.rotation_euler = (math.radians(50), math.radians(-12), math.radians(-35))
+    lr = bpy.data.lights.new("relleno", "AREA")
+    lr.energy, lr.color, lr.size = 90, (0.85, 0.9, 1.0), 4
+    o = bpy.data.objects.new("relleno", lr); col.objects.link(o); o.location = (0, -3.5, 2.5)
+    o.rotation_euler = (Vector((0, 0, 0.9)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.visible_glossy = False
+
+# ---------------------------------------------------------------- cámaras
+cd = bpy.data.cameras.new("cam")
+cam = bpy.data.objects.new("cam", cd)
+col.objects.link(cam)
+sc.camera = cam
+CAMS = {
+    "CENITAL": ((0, -0.001, 4.9), (0, 0, 0.78), 29),
+    "WIDE": ((-2.4, -2.9, 2.85), (0.05, 0.15, 0.85), 27),
+    "WIDE2": ((2.55, -3.05, 2.25), (-0.05, 0.1, 0.92), 27),
+}
+for k in ORDEN:
+    CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)
+    opuesto = ORDEN[(ORDEN.index(k) + 2) % 4]
+    CAMS["POV_" + k] = (tuple(P(k, JUG[k]["R"] - 0.2, 1.52)), tuple(P(opuesto, JUG[opuesto]["R"], 0.9)), 21)
+def poner_cam(nombre):
+    loc, mira, lens = CAMS[nombre]
+    cam.location = loc
+    cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    cd.lens = lens
+    cd.dof.use_dof = nombre.startswith("CU")
+    cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
+    cd.dof.aperture_fstop = 2.8
+
+r = sc.render
+r.engine = "CYCLES"
+r.resolution_x, r.resolution_y = W, H
+r.image_settings.file_format = "PNG"
+cy = sc.cycles
+cy.device, cy.samples, cy.use_adaptive_sampling, cy.use_denoising = "CPU", MUESTRAS, True, True
+cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 4, 2, 2, 4
+sc.view_settings.view_transform = "AgX"
+sc.view_settings.look = "AgX - Punchy"
+sc.view_settings.exposure = -0.25
+
+def ease(x):
+    return x * x * (3 - 2 * x)
+
+import os as _os
+for tr in TRAB:
+    if _os.path.exists(tr["out"]):
+        continue
+    cy.samples = tr.get("muestras", MUESTRAS)
+    jugadas = tr.get("jugadas", [])
+    repartido = tr.get("repartido", True)
+    rt = tr.get("reparto_t")
+    camn = tr["cam"]
+    pov = camn[4:] if camn.startswith("POV_") else None
+    vuelo = tr.get("vuelo")
+    vc = vuelo["carta"] if vuelo else None
+    for _k, _o in CARTA.values():
+        _o.parent = None
+        _o.location = (0, 0, -20)
+    # caras: en primera persona todos miran al dueño de los ojos; si no, al centro (o a quien diga "mira")
+    for k in ORDEN:
+        dest = tr.get("mira", {}).get(k)
+        if dest:
+            dest = CAMS[dest][0] if dest in CAMS else tuple(P(dest))
+        elif pov and k != pov:
+            dest = tuple(P(pov))
+        elif camn.startswith("CU_") and camn[3:] == k:
+            dest = CAMS[camn][0]
+        else:
+            dest = (0, 0, 0)
+        mirar(k, dest)
+    # cartas
+    for k in ORDEN:
+        quedan = [n for n in MANOS[k] if n not in jugadas and n != vc]
+        if rt is not None:
+            for idx, n in enumerate(MANOS[k]):
+                orden = idx * 4 + ORDEN.index(k)
+                u = min(max((rt * 13 - orden) / 1.5, 0), 1)
+                if u <= 0:
+                    continue
+                pos, yaw = lugar_mesa(k, idx)
+                ini = Vector((MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.04))
+                e = ease(u)
+                poner(CARTA[n][1], ini.lerp(pos, e) + Vector((0, 0, 0.2 * math.sin(math.pi * u))), MAZO_YAW + (yaw - MAZO_YAW) * e, False)
+        elif repartido and k != pov:
+            for i, n in enumerate(quedan):
+                pos, rot = lugar_abanico(k, i, len(quedan))
+                CARTA[n][1].location = pos; CARTA[n][1].rotation_euler = rot
+        elif repartido and k == pov:
+            lado = 1 if ORDEN.index(k) % 2 == 0 else -1
+            for i, n in enumerate(quedan):
+                o = CARTA[n][1]; a = i - (len(quedan) - 1) / 2
+                o.parent = cam
+                o.location = (lado * 0.36 + a * 0.1, -0.33 + abs(a) * 0.02, -1.12 - 0.006 * i)
+                o.rotation_euler = (math.radians(-12), math.radians(a * -6), math.radians(-a * 11 - lado * 4))
+        hechas = [n for n in jugadas if CARTA[n][0] == k]
+        for i, n in enumerate(hechas):
+            pos, yaw = lugar_jugada(k, i)
+            poner(CARTA[n][1], pos, yaw)
+    for i, o in enumerate(mazo):
+        o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i) if (repartido or rt is not None) else (0, 0, -20)
+    if not repartido and rt is None:      # antes de repartir: el mazo entero en el medio
+        for i, o in enumerate(mazo):
+            o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
+    if vuelo:
+        k = CARTA[vc][0]
+        i = len([x for x in jugadas if CARTA[x][0] == k])
+        dest, yaw_d = lugar_jugada(k, i)
+        quedan = [n for n in MANOS[k] if n not in jugadas]
+        ini, _ = lugar_abanico(k, quedan.index(vc), len(quedan))
+        u = vuelo["t"]; e = ease(u)
+        o = CARTA[vc][1]
+        o.location = ini.lerp(dest, e) + Vector((0, 0, 0.3 * math.sin(math.pi * u)))
+        o.rotation_euler = (math.pi * (1 - e), 0, yaw_d + math.radians(160) * (1 - e))
+    for k, c in CARAS.items():
+        pz = tr.get("pose", {}).get(k, {})
+        c["grupo"].location.z = c["z0"] + 0.2 * pz.get("salto", 0)
+        for o in c["gotas"]:
+            o.hide_render = not pz.get("sudor", 0)
+        for o in c["ojos"]:
+            bx, by, bz = o["base"]
+            o.location = (bx, by - 0.03 * pz.get("mirada", 0), bz)
+        sor = pz.get("sorpresa", 0); son = pz.get("sonrisa", 0)
+        b = tr.get("boca", {}).get(k, 0)
+        c["bocao"].hide_render = not sor
+        c["abierta"].hide_render = not (b and not sor)
+        c["sonrisa"].hide_render = not (son and not b and not sor)
+        c["cerrada"].hide_render = bool(b or sor or son)
+        ce = pz.get("ceja", 0)
+        for o in c["cejas"]:
+            o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * (1 if ce > 0 else 0))
+            o.location.y = 0.2 + (0.045 if (ce < 0 or sor) else 0)
+    poner_cam(camn)
+    r.filepath = tr["out"]
+    bpy.ops.render.render(write_still=True)
+print("OK", len(TRAB))
