@@ -115,10 +115,19 @@ def extras(lst, mano):
     return [dict(e, tipo="narra" if e["quien"] == N else "linea", mano=mano) for e in lst]
 
 usados = set()
+CORTE = {}      # mano: último evento que entra al video (la falta envido que llega a 30 termina el partido ahí)
 for m in P["manos"]:
     n = m["n"]
     cortar = False
-    for i, e in enumerate(m["eventos"]):
+    eventos = list(m["eventos"])
+    for i, e in enumerate(eventos):
+        if e["tipo"] == "gana_tanto":
+            pe = next(x for x in eventos if x["tipo"] == "puntos" and x["por"] == "envido")
+            if pe["marcador"][pe["quien"]] >= P["a"]:
+                eventos = eventos[:i + 1] + [pe]
+                break
+    CORTE[n] = len(eventos) - 1
+    for i, e in enumerate(eventos):
         x = X.get((n, i), {})
         if x:
             usados.add((n, i))
@@ -184,16 +193,36 @@ for m in P["manos"]:
         assert (eq or "parda") == bazas[b]["gana"], (m["n"], b)
         k += 4
 
+CARPETA = os.path.join(REPO, "demo", "truco", "prueba5_partido")
 LINEAS = []
 for e in EV:
     if e["tipo"] in ("linea", "narra"):
         e["i"] = len(LINEAS)
         LINEAS.append(dict(i=e["i"], quien=e["quien"], texto=e["texto"]))
+# Si ya hay voces hechas para una versión anterior de las líneas, cada línea usa la toma que dice lo mismo
+_viejas = os.path.join(CARPETA, "lineas.json")
+if os.path.exists(_viejas):
+    V, k = json.load(open(_viejas)), 0
+    mapa = {}
+    for l in LINEAS:
+        while k < len(V) and (V[k]["quien"], V[k]["texto"]) != (l["quien"], l["texto"]):
+            k += 1
+        if k == len(V):
+            mapa = None
+            break
+        mapa[l["i"]] = V[k]["i"]; k += 1
+    if mapa:
+        for e in EV:
+            if "i" in e:
+                e["i"] = mapa[e["i"]]
+        LINEAS = None       # las voces ya están: no hay que reescribir lineas.json
 
 if __name__ == "__main__":
-    out = os.path.join(REPO, "demo", "truco", "prueba5_partido")
-    os.makedirs(out, exist_ok=True)
-    json.dump(LINEAS, open(os.path.join(out, "lineas.json"), "w"), ensure_ascii=False, indent=1)
-    from collections import Counter
-    print(len(EV), "eventos,", len(LINEAS), "líneas", Counter(l["quien"] for l in LINEAS))
-    print(sum(len(l["texto"]) for l in LINEAS), "caracteres")
+    if LINEAS is None:
+        print(len(EV), "eventos; las líneas coinciden con las voces que ya están")
+    else:
+        os.makedirs(CARPETA, exist_ok=True)
+        json.dump(LINEAS, open(os.path.join(CARPETA, "lineas.json"), "w"), ensure_ascii=False, indent=1)
+        from collections import Counter
+        print(len(EV), "eventos,", len(LINEAS), "líneas", Counter(l["quien"] for l in LINEAS))
+        print(sum(len(l["texto"]) for l in LINEAS), "caracteres")

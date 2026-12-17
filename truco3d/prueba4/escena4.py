@@ -219,9 +219,24 @@ if PATIO:
 
 # ================================================================ 17/12 prueba 2 contra 2 (estilo Santi)
 # La bebida queda en una esquina (en el centro del lado largo estaría delante de Grok)
-for _o in list(bpy.data.objects):
-    if 0.4 < _o.location.y < 0.7 and -0.35 < _o.location.x < 0.35 and 0.77 < _o.location.z < 1.4:
-        _o.location.x += 0.6
+# 17/12 (2): antes el plato de bizcochitos quedaba encima del mazo. Ahora el juego de mate entero va junto,
+# en la esquina de Grok y Gemini, lejos del centro y de donde se reparte.
+def _mover_mate():
+    for _o in list(bpy.data.objects):
+        x, y, z = _o.location
+        if not (0.42 < y < 0.7 and -0.6 < x < 0.5 and 0.76 < z < 1.4) or _o.parent is not None:
+            continue
+        if x < -0.25:   dx, dy = 1.10, 0.0      # plato con bizcochitos
+        elif x < 0.0:   dx, dy = 0.84, -0.02    # mate
+        elif x < 0.25:  dx, dy = 0.70, -0.04    # termo
+        else:           dx, dy = 0.44, -0.07    # paquete de yerba
+        _o.location.x += dx; _o.location.y += dy
+if G.get("mate_esquina", True):
+    _mover_mate()
+else:
+    for _o in list(bpy.data.objects):
+        if 0.4 < _o.location.y < 0.7 and -0.35 < _o.location.x < 0.35 and 0.77 < _o.location.z < 1.4:
+            _o.location.x += 0.6
 from mathutils import Matrix
 JUG = {
     "claude": dict(th=180, R=1.32, edge=0.95, color=(0.85, 0.24, 0.07), aro=(0.98, 0.85, 0.75), nombre="CLAUDE", tam=0.085),
@@ -342,6 +357,12 @@ for k, j in JUG.items():
         o = bpy.context.active_object; o.data.materials.append(M_LAPIZ); partes.append(o)
         bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, radius2=0.0, depth=0.06, location=(-0.215, 0.268, 0.04), rotation=(0, math.radians(90), math.radians(-25)))
         o = bpy.context.active_object; o.data.materials.append(M_PUNTA); partes.append(o)
+        # 17/12 (2): pelo largo castaño detrás de la cara, flequillo bajo la boina y dos mechones a los costados
+        M_PELO = mat("pelo_" + k, (0.2, 0.075, 0.03), 0.55)
+        for loc, esc in (((0, -0.08, -0.06), (0.57, 0.64, 0.06)),
+                         ((-0.47, -0.22, -0.01), (0.055, 0.42, 0.04)), ((0.47, -0.22, -0.01), (0.055, 0.42, 0.04))):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=loc, segments=32, ring_count=16)
+            o = bpy.context.active_object; o.scale = esc; o.data.materials.append(M_PELO); partes.append(o); bpy.ops.object.shade_smooth()
     else:                   # el Picante: anteojos de sol y un ají en la oreja
         M_LENTE = mat("lente_" + k, (0.02, 0.02, 0.03), 0.08, metal=0.5)
         M_ORO = mat("oro_" + k, (0.9, 0.7, 0.2), 0.25, metal=1.0)
@@ -511,6 +532,8 @@ for tr in TRAB:
     repartido = tr.get("repartido", True)
     rt = tr.get("reparto_t")
     camn = tr["cam"]
+    MAZO_POS = tuple(tr.get("mazo", MAZO_POS))      # 17/12 (2): el mazo queda al lado de quien reparte
+    MAZO_YAW = math.radians(tr.get("mazo_yaw", math.degrees(MAZO_YAW)))
     pov = camn[4:] if camn.startswith("POV_") else None
     vuelo = tr.get("vuelo")
     vc = vuelo["carta"] if vuelo else None
@@ -559,6 +582,9 @@ for tr in TRAB:
             poner(CARTA[n][1], pos, yaw)
     for i, o in enumerate(mazo):
         o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i) if (repartido or rt is not None) else (0, 0, -20)
+        o.rotation_euler = (math.pi, 0, MAZO_YAW)
+        if tr.get("sin_mazo"):
+            o.location = (0, 0, -20)
     if not repartido and rt is None:      # antes de repartir: el mazo entero en el medio
         for i, o in enumerate(mazo):
             o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
