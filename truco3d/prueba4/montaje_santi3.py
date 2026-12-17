@@ -548,7 +548,7 @@ def anotador(lz, p, p_ant=None, u=1.0):
     lz.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (AX - 20, AY - 20))
     lz.alpha_composite(im, (AX, AY))
 
-def aviso(lz, lineas, rel, dur_s, x=None, y=AY + AH + 16, der=True):
+def aviso(lz, lineas, rel, dur_s, x=26, y=300, der=False):
     """Texto chico pixelado (baza, envido, puntos), sin cartel: blanco con borde negro."""
     a = ease(rel / 0.15) * (1 - ease((rel - dur_s + 0.18) / 0.18))
     if a <= 0:
@@ -1000,7 +1000,7 @@ def audio():
     duck = pb(1 - 0.45 * np.clip(env * 1.5, 0, 1), int(0.25 * SR))
     L, R = murmullo(N, 11), murmullo(N, 23)
     for x in (L, R):
-        x *= 0.035 / (np.sqrt(np.mean(x ** 2)) + 1e-6)
+        x *= 0.05 / (np.sqrt(np.mean(x ** 2)) + 1e-6)
     est = np.stack([pista + L * duck, pista + R * duck], axis=1)
     est *= np.clip((TOTAL - np.arange(N) / SR) / 0.4, 0, 1)[:, None]
     est *= np.clip(np.arange(N) / SR / 0.4, 0, 1)[:, None]
