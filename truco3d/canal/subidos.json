@@ -40,12 +40,19 @@
     "publish_at": "2026-12-16T23:30:00Z",
     "titulo": "TRUCO! Vale cuatro contra las dos bravas",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P3-M8": {
     "youtube_id": "NMHFpbJk4rc",
     "publish_at": "2026-12-17T23:30:00Z",
     "titulo": "TRUCO! El envido está primero",
+    "en_lista": true,
+    "comentado": false
+  },
+  "P3-M9": {
+    "youtube_id": "ZyKwZsWs2qY",
+    "publish_at": "2026-12-18T23:30:00Z",
+    "titulo": "TRUCO! La última mano, falta envido",
     "en_lista": true,
     "comentado": false
   }
