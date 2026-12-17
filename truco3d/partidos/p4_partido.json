@@ -1,0 +1,1382 @@
+{
+ "a": 30,
+ "semilla": 577561037,
+ "ganador": "B",
+ "final": {
+  "A": 12,
+  "B": 30
+ },
+ "manos": [
+  {
+   "n": 1,
+   "reparte": "grok",
+   "mano": "claude",
+   "pies": {
+    "A": "gemini",
+    "B": "grok"
+   },
+   "cartas": {
+    "claude": [
+     "11e",
+     "10o",
+     "12e"
+    ],
+    "gpt": [
+     "3o",
+     "10e",
+     "5b"
+    ],
+    "gemini": [
+     "6o",
+     "7e",
+     "4o"
+    ],
+    "grok": [
+     "1e",
+     "12o",
+     "2o"
+    ]
+   },
+   "envido": {
+    "claude": 20,
+    "gpt": 5,
+    "gemini": 30,
+    "grok": 22
+   },
+   "eventos": [
+    {
+     "quien": "grok",
+     "tipo": "reparte",
+     "mano": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10o",
+     "nombre": "10 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5b",
+     "nombre": "5 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "grok",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "4o",
+     "nombre": "4 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 1.0
+    },
+    {
+     "quien": "gemini",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "A": 1,
+      "B": 0
+     }
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "mano",
+     "marcador": {
+      "A": 1,
+      "B": 1
+     }
+    }
+   ],
+   "ganador": "B",
+   "valor": 1,
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "A": 1,
+    "B": 1
+   }
+  },
+  {
+   "n": 2,
+   "reparte": "claude",
+   "mano": "gpt",
+   "pies": {
+    "B": "grok",
+    "A": "claude"
+   },
+   "cartas": {
+    "claude": [
+     "2o",
+     "11c",
+     "7o"
+    ],
+    "gpt": [
+     "2e",
+     "10c",
+     "1o"
+    ],
+    "gemini": [
+     "3c",
+     "5c",
+     "2b"
+    ],
+    "grok": [
+     "11e",
+     "11o",
+     "1b"
+    ]
+   },
+   "envido": {
+    "claude": 29,
+    "gpt": 2,
+    "gemini": 28,
+    "grok": 1
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "reparte",
+     "mano": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10c",
+     "nombre": "10 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.71
+    },
+    {
+     "quien": "claude",
+     "tipo": "envido_primero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "grok",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "QUIERO RETRUCO",
+     "farol": false,
+     "chance": 0.8
+    },
+    {
+     "quien": "grok",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "1b",
+     "nombre": "ancho de basto",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "11c",
+     "nombre": "11 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "B",
+     "jugador": "grok"
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "11e",
+     "nombre": "11 de espada",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "2o",
+     "nombre": "2 de oro",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2e",
+     "nombre": "2 de espada",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "3c",
+     "nombre": "3 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "A",
+     "jugador": "gemini"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 3
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "QUIERO VALE CUATRO",
+     "farol": false,
+     "chance": 0.84
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "11o",
+     "nombre": "11 de oro",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7o",
+     "nombre": "siete de oro",
+     "baza": 3
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "1o",
+     "nombre": "1 de oro",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "A",
+     "jugador": "claude"
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "A": 2,
+      "B": 1
+     }
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 4,
+     "por": "truco",
+     "marcador": {
+      "A": 6,
+      "B": 1
+     }
+    }
+   ],
+   "ganador": "A",
+   "valor": 4,
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "A": 6,
+    "B": 1
+   }
+  },
+  {
+   "n": 3,
+   "reparte": "gpt",
+   "mano": "gemini",
+   "pies": {
+    "A": "claude",
+    "B": "gpt"
+   },
+   "cartas": {
+    "claude": [
+     "10b",
+     "5c",
+     "11c"
+    ],
+    "gpt": [
+     "6b",
+     "2b",
+     "5o"
+    ],
+    "gemini": [
+     "11o",
+     "1o",
+     "4o"
+    ],
+    "grok": [
+     "6e",
+     "12b",
+     "4c"
+    ]
+   },
+   "envido": {
+    "claude": 25,
+    "gpt": 28,
+    "gemini": 25,
+    "grok": 6
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "reparte",
+     "mano": "gemini"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "11o",
+     "nombre": "11 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "4c",
+     "nombre": "4 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "B",
+     "jugador": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5o",
+     "nombre": "5 de oro",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "4o",
+     "nombre": "4 de oro",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10b",
+     "nombre": "10 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "B",
+     "jugador": "grok"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "A": 6,
+      "B": 2
+     }
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "mano",
+     "marcador": {
+      "A": 6,
+      "B": 3
+     }
+    }
+   ],
+   "ganador": "B",
+   "valor": 1,
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  {
+   "n": 4,
+   "reparte": "gemini",
+   "mano": "grok",
+   "pies": {
+    "B": "gpt",
+    "A": "gemini"
+   },
+   "cartas": {
+    "claude": [
+     "5e",
+     "3e",
+     "6b"
+    ],
+    "gpt": [
+     "1c",
+     "12e",
+     "11b"
+    ],
+    "gemini": [
+     "4e",
+     "1e",
+     "7c"
+    ],
+    "grok": [
+     "7e",
+     "5c",
+     "6c"
+    ]
+   },
+   "envido": {
+    "claude": 28,
+    "gpt": 1,
+    "gemini": 25,
+    "grok": 31
+   },
+   "eventos": [
+    {
+     "quien": "gemini",
+     "tipo": "reparte",
+     "mano": "grok"
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "5e",
+     "nombre": "5 de espada",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "FALTA ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "gemini",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "12e",
+     "nombre": "12 de espada",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.81
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "1e",
+     "nombre": "ancho de espada",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "A",
+     "jugador": "gemini"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "4e",
+     "nombre": "4 de espada",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "6c",
+     "nombre": "6 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "3e",
+     "nombre": "3 de espada",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "11b",
+     "nombre": "11 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "A",
+     "jugador": "claude"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "A": 6,
+      "B": 4
+     }
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "truco",
+     "marcador": {
+      "A": 8,
+      "B": 4
+     }
+    }
+   ],
+   "ganador": "A",
+   "valor": 2,
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "A": 8,
+    "B": 4
+   }
+  },
+  {
+   "n": 5,
+   "reparte": "grok",
+   "mano": "claude",
+   "pies": {
+    "A": "gemini",
+    "B": "grok"
+   },
+   "cartas": {
+    "claude": [
+     "10b",
+     "10e",
+     "4b"
+    ],
+    "gpt": [
+     "4c",
+     "3b",
+     "4o"
+    ],
+    "gemini": [
+     "12o",
+     "12c",
+     "7b"
+    ],
+    "grok": [
+     "6c",
+     "3o",
+     "2b"
+    ]
+   },
+   "envido": {
+    "claude": 24,
+    "gpt": 4,
+    "gemini": 7,
+    "grok": 6
+   },
+   "eventos": [
+    {
+     "quien": "grok",
+     "tipo": "reparte",
+     "mano": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10b",
+     "nombre": "10 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "4c",
+     "nombre": "4 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "12o",
+     "nombre": "12 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.9
+    },
+    {
+     "quien": "gemini",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "mano",
+     "marcador": {
+      "A": 8,
+      "B": 5
+     }
+    }
+   ],
+   "ganador": "B",
+   "valor": 1,
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "A": 8,
+    "B": 5
+   }
+  },
+  {
+   "n": 6,
+   "reparte": "claude",
+   "mano": "gpt",
+   "pies": {
+    "B": "grok",
+    "A": "claude"
+   },
+   "cartas": {
+    "claude": [
+     "5o",
+     "10b",
+     "6e"
+    ],
+    "gpt": [
+     "2e",
+     "2b",
+     "5c"
+    ],
+    "gemini": [
+     "1e",
+     "10c",
+     "11o"
+    ],
+    "grok": [
+     "6c",
+     "11c",
+     "12o"
+    ]
+   },
+   "envido": {
+    "claude": 6,
+    "gpt": 5,
+    "gemini": 1,
+    "grok": 26
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "reparte",
+     "mano": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2e",
+     "nombre": "2 de espada",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "10c",
+     "nombre": "10 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "6c",
+     "nombre": "6 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "5o",
+     "nombre": "5 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "B",
+     "jugador": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "11o",
+     "nombre": "11 de oro",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.83
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "mano",
+     "marcador": {
+      "A": 8,
+      "B": 6
+     }
+    }
+   ],
+   "ganador": "B",
+   "valor": 1,
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "A": 8,
+    "B": 6
+   }
+  },
+  {
+   "n": 7,
+   "reparte": "gpt",
+   "mano": "gemini",
+   "pies": {
+    "A": "claude",
+    "B": "gpt"
+   },
+   "cartas": {
+    "claude": [
+     "3c",
+     "1b",
+     "4c"
+    ],
+    "gpt": [
+     "12o",
+     "3o",
+     "5e"
+    ],
+    "gemini": [
+     "7b",
+     "10b",
+     "11b"
+    ],
+    "grok": [
+     "11e",
+     "2e",
+     "7e"
+    ]
+   },
+   "envido": {
+    "claude": 27,
+    "gpt": 23,
+    "gemini": 27,
+    "grok": 29
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "reparte",
+     "mano": "gemini"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "7b",
+     "nombre": "7 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "11e",
+     "nombre": "11 de espada",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tanto",
+     "tanto": 27
+    },
+    {
+     "quien": "grok",
+     "tipo": "tanto",
+     "tanto": 29
+    },
+    {
+     "quien": "claude",
+     "tipo": "son_buenas",
+     "tanto": 27,
+     "contra": 29
+    },
+    {
+     "quien": "grok",
+     "tipo": "gana_tanto",
+     "tanto": 29
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.74
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "QUIERO RETRUCO",
+     "farol": false,
+     "chance": 0.76
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "3c",
+     "nombre": "3 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3o",
+     "nombre": "3 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "parda",
+     "jugador": null
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1b",
+     "nombre": "ancho de basto",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5e",
+     "nombre": "5 de espada",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "QUIERO VALE CUATRO",
+     "farol": false,
+     "chance": 0.99
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "envido",
+     "marcador": {
+      "A": 8,
+      "B": 8
+     }
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 3,
+     "por": "truco",
+     "marcador": {
+      "A": 11,
+      "B": 8
+     }
+    }
+   ],
+   "ganador": "A",
+   "valor": 3,
+   "motivo": "no quiso el vale cuatro",
+   "marcador": {
+    "A": 11,
+    "B": 8
+   }
+  },
+  {
+   "n": 8,
+   "reparte": "gemini",
+   "mano": "grok",
+   "pies": {
+    "B": "gpt",
+    "A": "gemini"
+   },
+   "cartas": {
+    "claude": [
+     "5o",
+     "7b",
+     "2b"
+    ],
+    "gpt": [
+     "10b",
+     "4b",
+     "3e"
+    ],
+    "gemini": [
+     "1c",
+     "6b",
+     "2o"
+    ],
+    "grok": [
+     "12o",
+     "7c",
+     "11o"
+    ]
+   },
+   "envido": {
+    "claude": 29,
+    "gpt": 24,
+    "gemini": 6,
+    "grok": 20
+   },
+   "eventos": [
+    {
+     "quien": "gemini",
+     "tipo": "reparte",
+     "mano": "grok"
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "7c",
+     "nombre": "7 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7b",
+     "nombre": "7 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3e",
+     "nombre": "3 de espada",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "6b",
+     "nombre": "6 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "B",
+     "jugador": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10b",
+     "nombre": "10 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "1c",
+     "nombre": "1 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": true,
+     "chance": 0.24
+    },
+    {
+     "quien": "gemini",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "A",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "A": 12,
+      "B": 8
+     }
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "mano",
+     "marcador": {
+      "A": 12,
+      "B": 9
+     }
+    }
+   ],
+   "ganador": "B",
+   "valor": 1,
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "A": 12,
+    "B": 9
+   }
+  },
+  {
+   "n": 9,
+   "reparte": "grok",
+   "mano": "claude",
+   "pies": {
+    "A": "gemini",
+    "B": "grok"
+   },
+   "cartas": {
+    "claude": [
+     "6b",
+     "1b",
+     "7o"
+    ],
+    "gpt": [
+     "7c",
+     "4c",
+     "12b"
+    ],
+    "gemini": [
+     "4b",
+     "7b",
+     "2b"
+    ],
+    "grok": [
+     "2c",
+     "5b",
+     "12o"
+    ]
+   },
+   "envido": {
+    "claude": 27,
+    "gpt": 31,
+    "gemini": 31,
+    "grok": 5
+   },
+   "eventos": [
+    {
+     "quien": "grok",
+     "tipo": "reparte",
+     "mano": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "6b",
+     "nombre": "6 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "4c",
+     "nombre": "4 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "ENVIDO ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "REAL ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "grok",
+     "tipo": "canto",
+     "canto": "FALTA ENVIDO",
+     "farol": false
+    },
+    {
+     "quien": "gemini",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tanto",
+     "tanto": 27
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tanto",
+     "tanto": 31
+    },
+    {
+     "quien": "gemini",
+     "tipo": "son_buenas",
+     "tanto": 31,
+     "contra": 31
+    },
+    {
+     "quien": "gpt",
+     "tipo": "gana_tanto",
+     "tanto": 31
+    },
+    {
+     "quien": "gemini",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false,
+     "chance": 0.83
+    },
+    {
+     "quien": "grok",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "2c",
+     "nombre": "2 de copa",
+     "baza": 1
+    },
+    {
+     "quien": "gemini",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "parda",
+     "jugador": null
+    },
+    {
+     "quien": "gemini",
+     "tipo": "tirar",
+     "carta": "4b",
+     "nombre": "4 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "grok",
+     "tipo": "tirar",
+     "carta": "5b",
+     "nombre": "5 de basto",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1b",
+     "nombre": "ancho de basto",
+     "baza": 2
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "7c",
+     "nombre": "7 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "A",
+     "jugador": "claude"
+    },
+    {
+     "quien": "B",
+     "tipo": "puntos",
+     "suma": 30,
+     "por": "envido",
+     "marcador": {
+      "A": 12,
+      "B": 30
+     }
+    }
+   ],
+   "ganador": "A",
+   "valor": 2,
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "A": 12,
+    "B": 30
+   }
+  }
+ ]
+}
