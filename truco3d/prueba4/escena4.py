@@ -237,6 +237,11 @@ else:
     for _o in list(bpy.data.objects):
         if 0.4 < _o.location.y < 0.7 and -0.35 < _o.location.x < 0.35 and 0.77 < _o.location.z < 1.4:
             _o.location.x += 0.6
+# 18/12 (4): fernet, gaseosa, vasos, cigarrillos con cenicero, y mate y termo nuevos (props/mesa_props.py)
+if G.get("mesa") == 4:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "props"))
+    import mesa_props
+    mesa_props.armar(mat, mat_textura)
 from mathutils import Matrix
 JUG = {
     "claude": dict(th=180, R=1.32, edge=0.95, color=(0.85, 0.24, 0.07), aro=(0.98, 0.85, 0.75), nombre="CLAUDE", tam=0.085),

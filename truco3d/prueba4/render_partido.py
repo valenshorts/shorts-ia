@@ -85,13 +85,26 @@ def trabajos():
                 T.append(dict(out=cu(k, pn, b), cam="CU_" + k, jugadas=[], repartido=False, sin_mazo=True,
                               pose={k: pose}, boca={k: b}))
     por_mano[0] = ([], T)
+    # 18/12 (4): tomas en primera persona del que escucha (el compañero le habla), de $R6/pov.json
+    pj = os.path.join(OUT, "pov.json")
+    if os.path.exists(pj):
+        for n, s, oye, habla in json.load(open(pj)):
+            m = P["manos"][n - 1]
+            mz, yw = mazo(m["reparte"])
+            for b in (0, 1):
+                por_mano[n][1].append(dict(out=pov(n, s, oye, b), cam="POV_" + oye, jugadas=tiradas(m)[:s],
+                                           repartido=True, mazo=mz, mazo_yaw=yw, boca={habla: b}))
     return por_mano
+
+
+def pov(n, s, oye, b):
+    return f"{OUT}/pov_m{n}_{s}_{oye}{b}.png"
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     # los primeros planos no cambian con el partido: se reusan los de la vuelta anterior si están
-    for f in os.listdir("/tmp/r5") if os.path.isdir("/tmp/r5") else []:
+    for f in os.listdir("/tmp/r5") if os.path.isdir("/tmp/r5") and not os.environ.get("MESA") else []:
         if f.startswith("cu_") and not os.path.exists(f"{OUT}/{f}"):
             os.symlink(f"/tmp/r5/{f}", f"{OUT}/{f}")
     TR = trabajos()
@@ -99,7 +112,8 @@ if __name__ == "__main__":
       for n in sorted(TR):
         m = P["manos"][max(n, 1) - 1]
         g = f"{OUT}/guion_m{n}.json"
-        json.dump(dict(manos=m["cartas"], set="patio", estilo_video="santi", marcas=False, bebida="mate"), open(g, "w"))
+        json.dump(dict(manos=m["cartas"], set="patio", estilo_video="santi", marcas=False, bebida="mate",
+                       mesa=int(os.environ.get("MESA", 0))), open(g, "w"))
         for T in (TR[n][k],):
             T = [t for t in T if not os.path.exists(t["out"])]
             if not T:
