@@ -57,7 +57,7 @@
  {
   "i": 11,
   "quien": "claude",
-  "texto": "¡Pará! El envido está primero: real envido."
+  "texto": "¡Pará! Real envido."
  },
  {
   "i": 12,
@@ -222,7 +222,7 @@
  {
   "i": 44,
   "quien": "claude",
-  "texto": "¡Pará! El envido está primero: envido."
+  "texto": "¡Pará! El envido está primero."
  },
  {
   "i": 45,
