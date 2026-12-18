@@ -44,7 +44,7 @@ X = {
     (1, 4): dict(texto="No quiero. Con tres figuras no voy a ningún lado."),
     (2, 3): dict(antes=[piensa("grok", "Un tres y nada más. Pero GPT tiene el ancho de basto.")]),
     (2, 4): dict(antes=[piensa("claude", "Veintinueve yo, veintinueve Gemini. Esto no lo dejo pasar.")]),
-    (2, 5): dict(texto="¡Pará! El envido está primero: real envido."),
+    (2, 5): dict(texto="¡Pará! Real envido."),
     (2, 6): dict(texto="No quiero. Andá a saber qué tenés."),
     (2, 7): dict(texto="Y el truco, quiero."),
     (2, 9): dict(texto="Tres con tres. Parda."),
@@ -65,7 +65,7 @@ X = {
     (5, 10): dict(texto="No quiero, andá."),
     (6, 3): dict(antes=[piensa("grok", "Treinta y dos. Me callo el envido y canto truco. A ver si pican.")]),
     (6, 4): dict(antes=[piensa("claude", "Treinta y uno. No me lo pierdo.")]),
-    (6, 5): dict(texto="¡Pará! El envido está primero: envido."),
+    (6, 5): dict(texto="¡Pará! El envido está primero."),
     (6, 6): dict(despues=[L(N, "La falta vale lo que le falta al que va ganando: veintiún puntos.")]),
     (6, 7): dict(antes=[piensa("claude", "Treinta y uno contra una falta. Si ganamos, se terminó el partido.")], texto="Quiero."),
     (6, 10): dict(texto="Treinta y dos. Fui a la pesca, Claude."),
@@ -154,7 +154,9 @@ for m in P["manos"]:
             EV.append(d)
         elif t == "canto":
             prim = i and eventos[i - 1]["tipo"] == "envido_primero"
-            txt = x.get("texto") or (f"¡Pará! El envido está primero: {e['canto'].lower()}." if prim else CANTO_TXT[e["canto"]])
+            # "el envido está primero" YA es el envido cantado: nunca lleva otro canto atrás (real/falta van directo)
+            txt = x.get("texto") or ("¡Pará! El envido está primero." if prim and e["canto"] == "ENVIDO"
+                                     else (f"¡Pará! {e['canto'].capitalize()}." if prim else CANTO_TXT[e["canto"]]))
             EV.append(dict(base, tipo="linea", canto=e["canto"], farol=e.get("farol", False), marca=e.get("marca"),
                            texto=txt))
         elif t == "envido_primero":
