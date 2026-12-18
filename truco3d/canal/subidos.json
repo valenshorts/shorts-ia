@@ -47,7 +47,7 @@
     "publish_at": "2026-12-17T23:30:00Z",
     "titulo": "TRUCO! El envido está primero",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P3-M9": {
     "youtube_id": "ZyKwZsWs2qY",
@@ -60,6 +60,13 @@
     "youtube_id": "PsMwXf_kabA",
     "publish_at": "2026-12-19T16:00:00Z",
     "titulo": "TRUCO! Claude vs ChatGPT, 16 a 14",
+    "en_lista": true,
+    "comentado": false
+  },
+  "P4-M3": {
+    "youtube_id": "RDBG0gect1I",
+    "publish_at": "2026-12-19T23:30:00Z",
+    "titulo": "TRUCO! Falta envido y vale cuatro",
     "en_lista": true,
     "comentado": false
   }
