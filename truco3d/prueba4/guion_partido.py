@@ -271,6 +271,47 @@ for m in P["manos"]:
     if any(x["tipo"] == "gana_tanto" for x in ev):
         assert any(x["tipo"] == "son_buenas" for x in ev), (m["n"], "falta son buenas")
         assert any(x["tipo"] == "muestra" for x in ev), (m["n"], "falta mostrar")
+
+# 18/12 (6): estrategia de puntos que pidió Valentín ("que nunca vuelva a pasar")
+_pts = {"A": 0, "B": 0}
+_TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO", "ENVIDO Y TRUCO")
+for m in P["manos"]:
+    ev, a = m["eventos"], P["a"]
+    envsum = next(((x["quien"], x["suma"]) for x in ev if x["tipo"] == "puntos" and x["por"] == "envido"), None)
+    gano_env, nsb, hablaron, ult = False, 0, set(), None
+    for i, e in enumerate(ev):
+        t = e["tipo"]
+        if t == "gana_tanto":
+            gano_env = True
+        b = dict(_pts)
+        if gano_env and envsum:
+            b[envsum[0]] += envsum[1]
+        if t == "canto":
+            eq = EQUIPO[e["quien"]]
+            # a la pareja que le falta 1 punto: solo la falta envido (no truco, no envido, no real)
+            if b[eq] >= a - 1:
+                assert e["canto"] == "FALTA ENVIDO", (m["n"], i, "a 1 punto solo se canta la falta", e)
+            # la que va perdiendo no canta una falta que vale 3 o menos (como mucho real envido)
+            if e["canto"] == "FALTA ENVIDO":
+                assert not (_pts[eq] < max(_pts.values()) and a - max(_pts.values()) <= 3), (m["n"], i, "falta inútil")
+            ult = e
+        elif t == "quiero" and ult and ult["canto"] in _TRUCOS[:2]:
+            eq = EQUIPO[e["quien"]]
+            otro = "B" if eq == "A" else "A"
+            # si el rival está a 1 punto, aceptar sin subir es perder igual: el que va perdiendo sube
+            assert not (b[otro] >= a - 1 and b[eq] < a - 1), (m["n"], i, "tenía que subir")
+        elif t in ("tanto", "son_mejores", "paso"):
+            assert nsb == 0, (m["n"], i, "nadie habla después de son buenas")
+            hablaron.add(e["quien"])
+        elif t == "son_buenas":
+            nsb += 1
+            hablaron.add(e["quien"])
+            socio = next(q for q in J if EQUIPO[q] == EQUIPO[e["quien"]] and q != e["quien"])
+            mejor = max(x["tanto"] for x in ev[:i] if x["tipo"] in ("tanto", "son_mejores"))
+            # no dice "son buenas" si su compañero, que todavía no habló, tiene más
+            assert socio in hablaron or m["envido"][socio] <= mejor, (m["n"], i, "el compañero tenía más")
+    assert nsb <= 1, (m["n"], "un solo son buenas")
+    _pts = dict(m["marcador"])
 import re
 CANTOS_RE = re.compile(r"\b(truco|retruco|envido|vale cuatro|quiero|quiere|quer[ée]s)\b", re.I)
 NUM_RE = re.compile(r"\b(veinti\w*|treinta\w*|\d+)\b", re.I)
@@ -297,27 +338,39 @@ for e in EV:
     if e["tipo"] in ("linea", "narra"):
         e["i"] = len(LINEAS)
         LINEAS.append(dict(i=e["i"], quien=e["quien"], texto=e["texto"]))
-# Si ya hay voces hechas para una versión anterior de las líneas, cada línea usa la toma que dice lo mismo
-_viejas = os.path.join(CARPETA, "lineas.json")
+# Si ya hay voces hechas, cada línea usa una toma que dice exactamente lo mismo (mismo personaje, mismo texto).
+# Las que no tienen toma quedan en FALTAN (números nuevos) y son las únicas que hay que generar.
+_viejas = os.path.join(CARPETA, "lineas_todas.json")
+if not os.path.exists(_viejas):
+    _viejas = os.path.join(CARPETA, "lineas.json")
+FALTAN = []
 if os.path.exists(_viejas):
-    V, k = json.load(open(_viejas)), 0
+    V = json.load(open(_viejas))
+    tomas = {}
+    for v in V:
+        if os.path.exists(os.path.join(CARPETA, "voces", f"{v['i']:02d}.wav")):
+            tomas.setdefault((v["quien"], v["texto"]), v["i"])
+    sig = max([v["i"] for v in V] + [0]) + 1
     mapa = {}
     for l in LINEAS:
-        while k < len(V) and (V[k]["quien"], V[k]["texto"]) != (l["quien"], l["texto"]):
-            k += 1
-        if k == len(V):
-            mapa = None
-            break
-        mapa[l["i"]] = V[k]["i"]; k += 1
-    if mapa:
-        for e in EV:
-            if "i" in e:
-                e["i"] = mapa[e["i"]]
-        LINEAS = None       # las voces ya están: no hay que reescribir lineas.json
+        k = (l["quien"], l["texto"])
+        if k not in tomas:
+            tomas[k] = sig
+            FALTAN.append(dict(i=sig, quien=l["quien"], texto=l["texto"]))
+            sig += 1
+        mapa[l["i"]] = tomas[k]
+    for e in EV:
+        if "i" in e:
+            e["i"] = mapa[e["i"]]
+    TODAS = V + FALTAN
+    LINEAS = None       # las voces viejas siguen sirviendo: solo faltan las de FALTAN
 
 if __name__ == "__main__":
     if LINEAS is None:
-        print(len(EV), "eventos; las líneas coinciden con las voces que ya están")
+        print(len(EV), "eventos;", len(FALTAN), "líneas sin toma")
+        for l in FALTAN:
+            print("  FALTA", l)
+        json.dump(FALTAN, open(os.path.join(CARPETA, "faltan.json"), "w"), ensure_ascii=False, indent=1)
     else:
         os.makedirs(CARPETA, exist_ok=True)
         json.dump(LINEAS, open(os.path.join(CARPETA, "lineas.json"), "w"), ensure_ascii=False, indent=1)

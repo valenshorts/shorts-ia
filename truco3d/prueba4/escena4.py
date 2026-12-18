@@ -399,9 +399,22 @@ def mirar(k, destino):
 ESC = float(G.get("escala_cartas", 1.0))
 CW, CH = 0.24 * ESC, 0.37 * ESC
 mats = {}
+def mat_cara(nombre, png, brillo):
+    """18/12 (6): la cara de la carta con un poco de luz propia, así el dibujo se lee igual en la sombra."""
+    m = mat_textura(nombre, png)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tex = [n for n in nt.nodes if n.type == "TEX_IMAGE"][0]
+    nt.links.new(tex.outputs["Color"], entrada(b, "Emission Color"))
+    entrada(b, "Emission Strength").default_value = brillo
+    entrada(b, "Roughness").default_value = 0.55
+    return m
+
+FINAS = ESC < 1      # 18/12 (6): cartas finas de verdad (antes eran losas de 5 mm que flotaban en la mano)
 def carta_obj(nombre):
     if nombre not in mats:
-        mats[nombre] = mat_textura("c_" + nombre, f"{CARTAS}/{nombre}.png")
+        mats[nombre] = (mat_cara("c_" + nombre, f"{CARTAS}/{nombre}.png", 0.18) if FINAS
+                        else mat_textura("c_" + nombre, f"{CARTAS}/{nombre}.png"))
     if "dorso" not in mats:
         mats["dorso"] = mat_textura("c_dorso", f"{CARTAS}/dorso.png")
     g = bpy.data.objects.new("carta_" + nombre, None)
@@ -410,11 +423,15 @@ def carta_obj(nombre):
         mats["canto"] = mat("canto", (0.93, 0.92, 0.88), 0.4)
     bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
     alma = bpy.context.active_object
-    alma.scale = (CW * 0.47, CH * 0.47, 0.0026)
+    if FINAS:
+        alma.scale = (CW * 0.45, CH * 0.45, 0.0007)
+    else:
+        alma.scale = (CW * 0.47, CH * 0.47, 0.0026)
+        bev = alma.modifiers.new("b", "BEVEL"); bev.width = 0.012; bev.segments = 3
     alma.data.materials.append(mats["canto"])
-    bev = alma.modifiers.new("b", "BEVEL"); bev.width = 0.012; bev.segments = 3
     alma.parent = g
-    for cara, z, rx in ((nombre, 0.0029, 0), ("dorso", -0.0029, math.pi)):
+    zc = 0.0009 if FINAS else 0.0029
+    for cara, z, rx in ((nombre, zc, 0), ("dorso", -zc, math.pi)):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z), rotation=(rx, 0, 0))
         p = bpy.context.active_object
         p.scale = (CW, CH, 1)
@@ -449,8 +466,12 @@ def lugar_mesa(k, idx):
 
 def lugar_abanico(k, i, n):
     a = i - (n - 1) / 2
-    if ESC < 1:     # 18/12 (5): el abanico más alto, para que ninguna punta baje de la tapa
-        pos = P(k, JUG[k]["R"] - 0.5, TAPA + 0.14 - abs(a) * 0.008, 0.2 + a * 0.05 * ESC / 0.6)
+    if ESC < 1:     # 18/12 (6): abanico agarrado: las cartas nacen del guante derecho y se abren desde ahí
+        piv = P(k, JUG[k]["edge"] - 0.05, TAPA + 0.06, 0.2)
+        B = Matrix.Rotation(math.radians(JUG[k]["th"] + 90), 3, "Z") @ Matrix.Rotation(math.radians(72), 3, "X")
+        Rf = B @ Matrix.Rotation(math.radians(-a * 13), 3, "Z")
+        pos = piv + Rf @ Vector((0, CH * 0.40, 0)) + B @ Vector((0, 0, 0.0022 * i))
+        return pos, Rf.to_euler()
     else:
         pos = P(k, JUG[k]["R"] - 0.5, 0.87 - abs(a) * 0.012, 0.2 + a * 0.05)
     rot = (Matrix.Rotation(math.radians(JUG[k]["th"] + 90), 3, "Z") @ Matrix.Rotation(math.radians(72), 3, "X") @
@@ -570,7 +591,7 @@ def _se_tocan(a, b):
                 return False
     return True
 
-def validar_cartas(nombre):
+def errores_cartas(mover=()):
     errores = []
     visibles = [(n, k, o) for n, (k, o) in CARTA.items() if o.location.z > -10]
     for n, k, o in visibles + [("mazo%d" % i, None, o) for i, o in enumerate(mazo) if o.location.z > -10]:
@@ -584,7 +605,7 @@ def validar_cartas(nombre):
                     errores.append(f"{n} atraviesa un vaso o botella en ({ox:.2f}, {oy:.2f})"); break
     # apoyadas en la mesa (boca arriba o boca abajo, casi horizontales): no se enciman las de dueños distintos ni con el mazo
     apoyadas = [(n, k, o) for n, k, o in visibles if o.parent is not cam and abs(math.sin(o.rotation_euler.x)) < 0.05
-                and abs(o.location.z - TAPA) < 0.03]
+                and abs(o.location.z - TAPA) < 0.03 and n not in mover]
     rm = _rect2d(mazo[0]) if mazo[0].location.z > -10 else None
     for i, (n1, k1, o1) in enumerate(apoyadas):
         r1 = _rect2d(o1)
@@ -597,9 +618,184 @@ def validar_cartas(nombre):
         for (ox, oy, rr, zt) in OBST:
             if any(math.hypot(x - ox, y - oy) < rr for x, y in rm):
                 errores.append("el mazo pisa un vaso o botella")
+    return sorted(set(errores))
+
+def validar_cartas(nombre, mover=()):
+    errores = errores_cartas(mover)
     if errores:
-        raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {nombre}: " + "; ".join(sorted(set(errores))))
-    print("cartas OK", nombre, len(visibles), flush=True)
+        raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {nombre}: " + "; ".join(errores))
+    print("cartas OK", nombre, flush=True)
+
+# ---------------------------------------------------------------- 18/12 (6): cartas que se tiran y "en mesa", en 3D
+# La carta sale del abanico y se apoya en la mesa con su sombra de verdad (antes era un dibujo plano encima).
+# Se renderiza solo el recuadro de la pantalla donde algo cambia (la carta, su sombra y el abanico), cuadro por
+# cuadro; el montaje lo pega sobre la toma alta.
+from mathutils import Euler, Quaternion
+from bpy_extras.object_utils import world_to_camera_view
+sc.render.use_persistent_data = True
+_sol = bpy.data.objects.get("sol")
+SOL_D = ((_sol.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized() if _sol
+         else Vector((0.3, 0.3, -1)).normalized())
+
+def _png_brillo():
+    from PIL import Image as _Im, ImageDraw as _Dr, ImageFilter as _Fi
+    ruta = "/tmp/brillo_carta.png"
+    if not os.path.exists(ruta):
+        esc = 3000      # px por metro
+        gw, gh = int((CW + 0.06) * esc), int((CH + 0.06) * esc)
+        m = _Im.new("L", (gw, gh), 0)
+        d = _Dr.Draw(m)
+        x0, y0 = int(0.03 * esc), int(0.03 * esc)
+        d.rounded_rectangle((x0 - 6, y0 - 6, gw - x0 + 6, gh - y0 + 6), radius=int(0.012 * esc), outline=255, width=14)
+        m = m.filter(_Fi.GaussianBlur(16)).point(lambda v: min(255, int(v * 2.2)))
+        im = _Im.new("RGBA", (gw, gh), (255, 255, 255, 0)); im.putalpha(m)
+        im.save(ruta)
+    return ruta
+
+BRILLOS = []
+if FINAS:
+    _mb = bpy.data.materials.new("brillo_tanto")
+    _nt = _mb.node_tree
+    for _n in list(_nt.nodes):
+        if _n.type != "OUTPUT_MATERIAL":
+            _nt.nodes.remove(_n)
+    _tx = _nt.nodes.new("ShaderNodeTexImage"); _tx.image = bpy.data.images.load(_png_brillo())
+    _em = _nt.nodes.new("ShaderNodeEmission"); _em.inputs[0].default_value = (1.0, 0.78, 0.32, 1)
+    _em.inputs[1].default_value = 0.0
+    _tr = _nt.nodes.new("ShaderNodeBsdfTransparent")
+    _mx = _nt.nodes.new("ShaderNodeMixShader")
+    _nt.links.new(_tx.outputs["Alpha"], _mx.inputs[0])
+    _nt.links.new(_tr.outputs[0], _mx.inputs[1]); _nt.links.new(_em.outputs[0], _mx.inputs[2])
+    _nt.links.new(_mx.outputs[0], [n for n in _nt.nodes if n.type == "OUTPUT_MATERIAL"][0].inputs[0])
+    BRILLO_EM = _em
+    for _j in range(2):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, -20))
+        _p = bpy.context.active_object; _p.scale = (CW + 0.06, CH + 0.06, 1); _p.data.materials.append(_mb)
+        _p.visible_shadow = False
+        BRILLOS.append(_p)
+
+def _rot(e):
+    return e if isinstance(e, Euler) else Euler(e)
+
+def mezcla(a, b, u, alto=0.0, giro=0.0, salida=False):
+    (pa, ra), (pb, rb) = a, b
+    e = 1 - (1 - u) ** 2 if salida else ease(u)
+    q = _rot(ra).to_quaternion().slerp(_rot(rb).to_quaternion(), ease(u))
+    if giro:
+        q = Quaternion((0, 0, 1), math.radians(giro) * math.sin(math.pi * u)) @ q
+    return Vector(pa).lerp(Vector(pb), e) + Vector((0, 0, alto * math.sin(math.pi * u))), q.to_euler()
+
+def lugar_muestra(k, j):
+    return P(k, JUG[k]["edge"] - 0.17, TAPA + 0.003, 0.085 * (2 * j - 1)), math.radians(JUG[k]["th"] - 90)
+
+def plan_secuencia(tr):
+    """Poses de ida y vuelta de lo que se mueve: {carta: (pose0, pose1)}, cuánto se levanta y cuánto gira."""
+    jug = tr["jugadas"]
+    if tr["tipo"] == "tiro":
+        vc = tr["carta"]; k = CARTA[vc][0]
+        viejo = [n for n in MANOS[k] if n not in jug]
+        nuevo = [n for n in viejo if n != vc]
+        i = len([x for x in jug if CARTA[x][0] == k])
+        dest, yaw = lugar_jugada(k, i)
+        plan = {n: (lugar_abanico(k, viejo.index(n), len(viejo)), lugar_abanico(k, nuevo.index(n), len(nuevo)))
+                for n in nuevo}
+        plan[vc] = (lugar_abanico(k, viejo.index(vc), len(viejo)), (dest, Euler((0, 0, yaw + math.radians(4)))))
+        return plan, {vc}, 0.07, 18
+    k = tr["muestra"]["quien"]; cartas = tr["muestra"]["cartas"]
+    viejo = [n for n in MANOS[k] if n not in jug]
+    nuevo = [n for n in viejo if n not in cartas]
+    hechas = [n for n in jug if CARTA[n][0] == k]
+    plan = {n: (lugar_abanico(k, viejo.index(n), len(viejo)), lugar_abanico(k, nuevo.index(n), len(nuevo)))
+            for n in nuevo}
+    for j, n in enumerate(cartas):
+        if n in hechas:
+            p, y = lugar_jugada(k, hechas.index(n)); ini = (p, Euler((0, 0, y)))
+        else:
+            ini = lugar_abanico(k, viejo.index(n), len(viejo))
+        p, y = lugar_muestra(k, j)
+        plan[n] = (ini, (p, Euler((0, 0, y))))
+    return plan, set(cartas), (0.03 if all(n in hechas for n in cartas) else 0.06), 0
+
+def aplicar(plan, mover, u, alto, giro, brillo=0.0, cartas_brillo=()):
+    for n, (a, b) in plan.items():
+        p, r_ = mezcla(a, b, u, alto if n in mover else 0.0, giro if n in mover else 0.0, salida=n in mover)
+        o = CARTA[n][1]; o.location = p; o.rotation_euler = r_
+    for j, g in enumerate(BRILLOS):
+        if j < len(cartas_brillo) and brillo > 0:
+            o = CARTA[cartas_brillo[j]][1]
+            g.location = (o.location.x, o.location.y, TAPA + 0.0008)
+            g.rotation_euler = (0, 0, o.rotation_euler.z)
+        else:
+            g.location = (0, 0, -20)
+    if BRILLOS:
+        BRILLO_EM.inputs[1].default_value = 14.0 * brillo
+    bpy.context.view_layer.update()
+
+def _pixeles(pts):
+    out = []
+    for p in pts:
+        v = world_to_camera_view(sc, cam, p)
+        if v.z > 0:
+            out.append((v.x * W, (1 - v.y) * H))
+    return out
+
+def _puntos_mueven(objs):
+    pts = []
+    for o in objs:
+        for p in _esquinas(o, 3):
+            pts.append(p)
+            if p.z > TAPA and SOL_D.z < 0:
+                pts.append(p + SOL_D * ((TAPA - p.z) / SOL_D.z))
+    return pts
+
+def secuencia(tr):
+    plan, mover, alto0, giro = plan_secuencia(tr)
+    N = tr["frames"]
+    muestra = tr["tipo"] == "muestra"
+    cb = tr["muestra"]["cartas"] if muestra else ()
+    def br(u):
+        return min(max((u - 0.55) / 0.45, 0), 1) if muestra else 0.0
+    alto = None
+    for alt in (alto0, alto0 * 2, alto0 * 3, alto0 * 4):
+        mal = []
+        for f in range(N + 1):
+            aplicar(plan, mover, f / N, alt, giro)
+            mal += errores_cartas(mover)
+        if not mal:
+            alto = alt; break
+        print("secuencia con arco", alt, "no pasa:", sorted(set(mal))[:3], flush=True)
+    if alto is None:
+        raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {tr['out']}: " + "; ".join(sorted(set(mal))))
+    objs = [CARTA[n][1] for n in plan]
+    pts = []
+    for f in range(N + 1):
+        aplicar(plan, mover, f / N, alto, giro, br(f / N), cb)
+        pts += _puntos_mueven(objs)
+        for g in BRILLOS:
+            if g.location.z > -10:
+                pts += [g.matrix_world @ Vector((x, y, 0)) for x in (-0.5, 0.5) for y in (-0.5, 0.5)]
+    px = _pixeles(pts)
+    m = 70
+    x0 = max(0, int(min(p[0] for p in px)) - m); x1 = min(W, int(max(p[0] for p in px)) + m)
+    y0 = max(0, int(min(p[1] for p in px)) - m); y1 = min(H, int(max(p[1] for p in px)) + m)
+    base = tr["out"][:-5]
+    if muestra and tr.get("mesa") and not os.path.exists(tr["mesa"]):
+        aplicar(plan, mover, 1.0, alto, giro, 1.0, cb)
+        validar_cartas(tr["mesa"])
+        r.use_border = False
+        r.filepath = tr["mesa"]
+        bpy.ops.render.render(write_still=True)
+    r.use_border = True; r.use_crop_to_border = True
+    r.border_min_x, r.border_max_x = x0 / W, x1 / W
+    r.border_min_y, r.border_max_y = (H - y1) / H, (H - y0) / H
+    for f in range(N):
+        u = (f + 1) / N
+        aplicar(plan, mover, u, alto, giro, br(u), cb)
+        r.filepath = f"{base}_{f:02d}.png"
+        bpy.ops.render.render(write_still=True)
+    r.use_border = False
+    json.dump(dict(x0=x0, y0=y0, x1=x1, y1=y1, frames=N, alto=alto), open(tr["out"], "w"))
+    print("secuencia OK", tr["out"], (x0, y0, x1, y1), flush=True)
 
 import os as _os
 for tr in TRAB:
@@ -699,6 +895,12 @@ for tr in TRAB:
             o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * (1 if ce > 0 else 0))
             o.location.y = 0.2 + (0.045 if (ce < 0 or sor) else 0)
     poner_cam(camn)
+    if tr.get("tipo") in ("tiro", "muestra"):
+        secuencia(tr)
+        continue
+    if tr.get("muestra_fija"):      # toma con las cartas del tanto ya apoyadas y brillando
+        pl, mv, al, gi = plan_secuencia(dict(tr, tipo="muestra", muestra=tr["muestra_fija"]))
+        aplicar(pl, mv, 1.0, al, gi, 1.0, tr["muestra_fija"]["cartas"])
     if ESC < 1:
         validar_cartas(tr["out"])
     r.filepath = tr["out"]

@@ -1,0 +1,1032 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Truco de a cuatro, a treinta puntos. Claude y Gemini contra ChatGPT y Grok."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Yo no juego a las cartas: las calculo."
+ },
+ {
+  "i": 2,
+  "quien": "gemini",
+  "texto": "Y yo me acuerdo de cada carta que salió."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Yo hablo, hablo... y me terminan creyendo."
+ },
+ {
+  "i": 4,
+  "quien": "grok",
+  "texto": "Y yo me la juego con un cuatro de copa."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Arrancá tranquila, compañera. Algo tengo."
+ },
+ {
+  "i": 6,
+  "quien": "gemini",
+  "texto": "Ancho de basto y un tres, y Claude tiene el dos de espada. Está para cantarle."
+ },
+ {
+  "i": 7,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 8,
+  "quien": "grok",
+  "texto": "Treinta y tres. Los puntos van primero."
+ },
+ {
+  "i": 9,
+  "quien": "grok",
+  "texto": "¡Pará! Falta envido."
+ },
+ {
+  "i": 10,
+  "quien": "gemini",
+  "texto": "¿La falta con veinticuatro? Ni loca."
+ },
+ {
+  "i": 11,
+  "quien": "gemini",
+  "texto": "No quiero."
+ },
+ {
+  "i": 12,
+  "quien": "gemini",
+  "texto": "Ya están los puntos. Vamos con la otra."
+ },
+ {
+  "i": 13,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 14,
+  "quien": "grok",
+  "texto": "Siete de oro, y GPT tiene el siete de espada. Hay que presionarlas."
+ },
+ {
+  "i": 15,
+  "quien": "grok",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 16,
+  "quien": "claude",
+  "texto": "Dale, que acá hay con qué."
+ },
+ {
+  "i": 17,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 18,
+  "quien": "grok",
+  "texto": "Siete de oro."
+ },
+ {
+  "i": 19,
+  "quien": "gemini",
+  "texto": "Ancho de basto."
+ },
+ {
+  "i": 20,
+  "quien": "gpt",
+  "texto": "Siete de espada. Esta es nuestra."
+ },
+ {
+  "i": 21,
+  "quien": "grok",
+  "texto": "Arrancamos bien, muchachos."
+ },
+ {
+  "i": 22,
+  "quien": "gemini",
+  "texto": "Veintinueve y el ancho de espada. Le frunzo la nariz a Claude."
+ },
+ {
+  "i": 23,
+  "quien": "claude",
+  "texto": "Gemini frunció la nariz: tiene buenos tantos. Me gustan los puntos."
+ },
+ {
+  "i": 24,
+  "quien": "claude",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 25,
+  "quien": "grok",
+  "texto": "¿Cómo venís de tantos?"
+ },
+ {
+  "i": 26,
+  "quien": "gpt",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 27,
+  "quien": "grok",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 28,
+  "quien": "claude",
+  "texto": "Dos de oro, dos de basto, y Gemini levantó las cejas: tiene el ancho de espada. Está para cantarle."
+ },
+ {
+  "i": 29,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 30,
+  "quien": "grok",
+  "texto": "No quiero. Andá."
+ },
+ {
+  "i": 31,
+  "quien": "gemini",
+  "texto": "Dos puntitos. Algo es algo."
+ },
+ {
+  "i": 32,
+  "quien": "claude",
+  "texto": "Gemini abrió con un tres y yo tengo otro. Hay que presionarlos."
+ },
+ {
+  "i": 33,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 34,
+  "quien": "gpt",
+  "texto": "Grok frunció la nariz. Los puntos van primero."
+ },
+ {
+  "i": 35,
+  "quien": "gpt",
+  "texto": "¡Pará! El envido está primero."
+ },
+ {
+  "i": 36,
+  "quien": "claude",
+  "texto": "¿Cómo andás de tantos?"
+ },
+ {
+  "i": 37,
+  "quien": "gemini",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 38,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 39,
+  "quien": "claude",
+  "texto": "Listo lo de los puntos. Sigamos con lo otro."
+ },
+ {
+  "i": 40,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 41,
+  "quien": "gpt",
+  "texto": "Diez de espada, siete de basto y un cuatro. Y Grok no tiene nada grande. No me conviene aceptar."
+ },
+ {
+  "i": 42,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 43,
+  "quien": "grok",
+  "texto": "Tengo Navidad, eh."
+ },
+ {
+  "i": 44,
+  "quien": "gpt",
+  "texto": "Veintiocho, y Grok tiene Navidad. Me gustan los puntos."
+ },
+ {
+  "i": 45,
+  "quien": "gpt",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 46,
+  "quien": "gemini",
+  "texto": "¿Tenés algo de tantos?"
+ },
+ {
+  "i": 47,
+  "quien": "claude",
+  "texto": "Nada."
+ },
+ {
+  "i": 48,
+  "quien": "gemini",
+  "texto": "No quiero."
+ },
+ {
+  "i": 49,
+  "quien": "gemini",
+  "texto": "Ancho de basto, y Claude tiene un tres. Está para cantarle."
+ },
+ {
+  "i": 50,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 51,
+  "quien": "gpt",
+  "texto": "Dos de oro y un seis, y ya tiré el otro seis. No me conviene aceptar."
+ },
+ {
+  "i": 52,
+  "quien": "gpt",
+  "texto": "No quiero... ya fue."
+ },
+ {
+  "i": 53,
+  "quien": "gpt",
+  "texto": "Dos de espada. Para que vayan sabiendo."
+ },
+ {
+  "i": 54,
+  "quien": "grok",
+  "texto": "GPT frunció la nariz. Me gustan los puntos."
+ },
+ {
+  "i": 55,
+  "quien": "grok",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 56,
+  "quien": "gemini",
+  "texto": "Seis de tantos, y Claude tampoco tiene. No."
+ },
+ {
+  "i": 57,
+  "quien": "gemini",
+  "texto": "No quiero, gracias."
+ },
+ {
+  "i": 58,
+  "quien": "grok",
+  "texto": "GPT tiene un tres y el siete de espada. Hay que presionarlos."
+ },
+ {
+  "i": 59,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 60,
+  "quien": "gemini",
+  "texto": "No quiero. Con esto no voy a ningún lado."
+ },
+ {
+  "i": 61,
+  "quien": "grok",
+  "texto": "¿Vieron? Ni pelearon."
+ },
+ {
+  "i": 62,
+  "quien": "grok",
+  "texto": "Veintinueve, el ancho de espada y un tres. Las dos cosas juntas."
+ },
+ {
+  "i": 63,
+  "quien": "grok",
+  "texto": "¡Envido y truco!"
+ },
+ {
+  "i": 64,
+  "quien": "claude",
+  "texto": "Gemini tiene dos treses."
+ },
+ {
+  "i": 65,
+  "quien": "claude",
+  "texto": "Paso el primero, quiero el segundo."
+ },
+ {
+  "i": 66,
+  "quien": "narrador",
+  "texto": "Paso el primero: no quiere el envido. Quiero el segundo: acepta el truco."
+ },
+ {
+  "i": 67,
+  "quien": "grok",
+  "texto": "Ancho de espada."
+ },
+ {
+  "i": 68,
+  "quien": "gemini",
+  "texto": "Dos treses y no alcanzó."
+ },
+ {
+  "i": 69,
+  "quien": "claude",
+  "texto": "Gemini frunció la nariz. Me gustan los puntos."
+ },
+ {
+  "i": 70,
+  "quien": "claude",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 71,
+  "quien": "gpt",
+  "texto": "¿Tenés tantos?"
+ },
+ {
+  "i": 72,
+  "quien": "grok",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 73,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 74,
+  "quien": "gpt",
+  "texto": "No tengo nada. Pero si me ven decidido, capaz se asustan."
+ },
+ {
+  "i": 75,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 76,
+  "quien": "claude",
+  "texto": "Tres de oro, y Gemini tiene el dos de oro. Que venga."
+ },
+ {
+  "i": 77,
+  "quien": "claude",
+  "texto": "Quiero, vamos."
+ },
+ {
+  "i": 78,
+  "quien": "gemini",
+  "texto": "La primera es nuestra, tengo el dos de oro y Claude un tres. Hay que presionarlo."
+ },
+ {
+  "i": 79,
+  "quien": "gemini",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 80,
+  "quien": "gpt",
+  "texto": "No quiero. Me agarraron."
+ },
+ {
+  "i": 81,
+  "quien": "grok",
+  "texto": "¿Con qué cantaste?"
+ },
+ {
+  "i": 82,
+  "quien": "gpt",
+  "texto": "Con nada. Casi sale."
+ },
+ {
+  "i": 83,
+  "quien": "gpt",
+  "texto": "Veintinueve, el ancho de espada y un tres. Voy con todo de una."
+ },
+ {
+  "i": 84,
+  "quien": "gpt",
+  "texto": "¡Envido y truco!"
+ },
+ {
+  "i": 85,
+  "quien": "gemini",
+  "texto": "Mis puntos no alcanzan. Pero tengo el ancho de basto y Claude el dos de espada."
+ },
+ {
+  "i": 86,
+  "quien": "gemini",
+  "texto": "Paso el primero, quiero el segundo."
+ },
+ {
+  "i": 87,
+  "quien": "gemini",
+  "texto": "Con el caballo gano la primera. Hay que presionarlo."
+ },
+ {
+  "i": 88,
+  "quien": "gemini",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 89,
+  "quien": "gpt",
+  "texto": "Quiero. Vamos a ver."
+ },
+ {
+  "i": 90,
+  "quien": "grok",
+  "texto": "GPT tiene el ancho de espada y un tres. Las dos que quedan son nuestras."
+ },
+ {
+  "i": 91,
+  "quien": "grok",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 92,
+  "quien": "gemini",
+  "texto": "Ancho de basto y el dos de espada de Claude. No me echo atrás."
+ },
+ {
+  "i": 93,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 94,
+  "quien": "gpt",
+  "texto": "Tres de oro."
+ },
+ {
+  "i": 95,
+  "quien": "gpt",
+  "texto": "Ancho de espada. Se terminó."
+ },
+ {
+  "i": 96,
+  "quien": "grok",
+  "texto": "Cuatro puntos, compañero."
+ },
+ {
+  "i": 97,
+  "quien": "claude",
+  "texto": "Lo intentaste."
+ },
+ {
+  "i": 98,
+  "quien": "gemini",
+  "texto": "Un tres, y Claude levantó las cejas: tiene el ancho de espada. Está para cantarle."
+ },
+ {
+  "i": 99,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 100,
+  "quien": "grok",
+  "texto": "GPT frunció la nariz. Los puntos van primero."
+ },
+ {
+  "i": 101,
+  "quien": "grok",
+  "texto": "¡Pará! El envido está primero."
+ },
+ {
+  "i": 102,
+  "quien": "gemini",
+  "texto": "¿Tantos?"
+ },
+ {
+  "i": 103,
+  "quien": "claude",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 104,
+  "quien": "gemini",
+  "texto": "Yo tengo veintisiete. Me la juego."
+ },
+ {
+  "i": 105,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 106,
+  "quien": "claude",
+  "texto": "Tengo seis."
+ },
+ {
+  "i": 107,
+  "quien": "gpt",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 108,
+  "quien": "gemini",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 109,
+  "quien": "gemini",
+  "texto": "Yo también tenía veintisiete. Él habló antes."
+ },
+ {
+  "i": 110,
+  "quien": "grok",
+  "texto": "Paso."
+ },
+ {
+  "i": 111,
+  "quien": "gemini",
+  "texto": "Ya está lo de los puntos. Ahora lo otro."
+ },
+ {
+  "i": 112,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 113,
+  "quien": "grok",
+  "texto": "Tres de espada y dos de oro. Que venga."
+ },
+ {
+  "i": 114,
+  "quien": "grok",
+  "texto": "Quiero."
+ },
+ {
+  "i": 115,
+  "quien": "claude",
+  "texto": "Ancho de espada. La tercera es nuestra."
+ },
+ {
+  "i": 116,
+  "quien": "gpt",
+  "texto": "Veintisiete en mesa."
+ },
+ {
+  "i": 117,
+  "quien": "claude",
+  "texto": "Ellos los puntos, nosotros la mano."
+ },
+ {
+  "i": 118,
+  "quien": "grok",
+  "texto": "Siete de oro y un tres, y GPT tiene el ancho de basto. Está para cantarle."
+ },
+ {
+  "i": 119,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 120,
+  "quien": "claude",
+  "texto": "Gemini frunció la nariz. Los puntos van primero, y fuerte."
+ },
+ {
+  "i": 121,
+  "quien": "claude",
+  "texto": "¡Pará! Real envido."
+ },
+ {
+  "i": 122,
+  "quien": "grok",
+  "texto": "¿Cómo andás de tantos?"
+ },
+ {
+  "i": 123,
+  "quien": "gpt",
+  "texto": "No me alcanza."
+ },
+ {
+  "i": 124,
+  "quien": "grok",
+  "texto": "No quiero."
+ },
+ {
+  "i": 125,
+  "quien": "grok",
+  "texto": "Bueno, pasaron los puntos. Vamos con la otra."
+ },
+ {
+  "i": 126,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 127,
+  "quien": "claude",
+  "texto": "Tres ases, y uno es el ancho de espada. Hay que presionarlo."
+ },
+ {
+  "i": 128,
+  "quien": "claude",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 129,
+  "quien": "grok",
+  "texto": "GPT tiene el ancho de basto. A todo o nada."
+ },
+ {
+  "i": 130,
+  "quien": "grok",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 131,
+  "quien": "claude",
+  "texto": "Ancho de espada y dos ases, y Gemini tiene el siete de espada."
+ },
+ {
+  "i": 132,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 133,
+  "quien": "claude",
+  "texto": "Ancho de espada."
+ },
+ {
+  "i": 134,
+  "quien": "grok",
+  "texto": "Siete de oro."
+ },
+ {
+  "i": 135,
+  "quien": "gpt",
+  "texto": "Ancho de basto. Cuatro puntos."
+ },
+ {
+  "i": 136,
+  "quien": "claude",
+  "texto": "Tres ases y perdí. Eso no lo calculé."
+ },
+ {
+  "i": 137,
+  "quien": "gpt",
+  "texto": "Veintiocho, y el ancho de basto. Me gustan los puntos."
+ },
+ {
+  "i": 138,
+  "quien": "gpt",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 139,
+  "quien": "claude",
+  "texto": "Veintisiete. Contra los puntos solos, me la juego."
+ },
+ {
+  "i": 140,
+  "quien": "claude",
+  "texto": "Quiero, vamos."
+ },
+ {
+  "i": 141,
+  "quien": "gemini",
+  "texto": "Tengo veintitrés."
+ },
+ {
+  "i": 142,
+  "quien": "grok",
+  "texto": "Veintiséis son mejores."
+ },
+ {
+  "i": 143,
+  "quien": "claude",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 144,
+  "quien": "gpt",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 145,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 146,
+  "quien": "gpt",
+  "texto": "Gané los puntos y no tiré ninguna. Hay que presionarlos."
+ },
+ {
+  "i": 147,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 148,
+  "quien": "claude",
+  "texto": "Yo ya tiré mi as. No me conviene aceptar."
+ },
+ {
+  "i": 149,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 150,
+  "quien": "gpt",
+  "texto": "Veintiocho en mesa."
+ },
+ {
+  "i": 151,
+  "quien": "grok",
+  "texto": "Ya estamos cerca, muchachos."
+ },
+ {
+  "i": 152,
+  "quien": "gpt",
+  "texto": "Estoy flojito, eh."
+ },
+ {
+  "i": 153,
+  "quien": "gpt",
+  "texto": "Los dos anchos. Está para cantarle."
+ },
+ {
+  "i": 154,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 155,
+  "quien": "gemini",
+  "texto": "Dijo que está flojito."
+ },
+ {
+  "i": 156,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 157,
+  "quien": "claude",
+  "texto": "Primera nuestra. Para ganarnos, GPT necesita dos cartas que le ganen al dos y al tres de espada. Difícil."
+ },
+ {
+  "i": 158,
+  "quien": "claude",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 159,
+  "quien": "gpt",
+  "texto": "Ancho de espada y ancho de basto. Esto no lo pierdo."
+ },
+ {
+  "i": 160,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 161,
+  "quien": "gemini",
+  "texto": "Tengo el tres de espada y Claude el dos. Vamos."
+ },
+ {
+  "i": 162,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 163,
+  "quien": "gpt",
+  "texto": "Ancho de basto."
+ },
+ {
+  "i": 164,
+  "quien": "gpt",
+  "texto": "Y el ancho de espada. ¿Flojito, dije?"
+ },
+ {
+  "i": 165,
+  "quien": "grok",
+  "texto": "Nos falta uno, muchachos."
+ },
+ {
+  "i": 166,
+  "quien": "grok",
+  "texto": "GPT frunció la nariz. Con los puntos ganamos el partido."
+ },
+ {
+  "i": 167,
+  "quien": "grok",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 168,
+  "quien": "gemini",
+  "texto": "Claude frunció la nariz, y fuerte. Total, la falta vale uno."
+ },
+ {
+  "i": 169,
+  "quien": "gemini",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 170,
+  "quien": "narrador",
+  "texto": "La falta vale lo que le falta al que va ganando: un punto."
+ },
+ {
+  "i": 171,
+  "quien": "grok",
+  "texto": "¿Tantos?"
+ },
+ {
+  "i": 172,
+  "quien": "gpt",
+  "texto": "Tengo bastante."
+ },
+ {
+  "i": 173,
+  "quien": "grok",
+  "texto": "Quiero."
+ },
+ {
+  "i": 174,
+  "quien": "claude",
+  "texto": "Tengo treinta y tres."
+ },
+ {
+  "i": 175,
+  "quien": "gpt",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 176,
+  "quien": "gemini",
+  "texto": "Paso."
+ },
+ {
+  "i": 177,
+  "quien": "grok",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 178,
+  "quien": "grok",
+  "texto": "Perdimos los puntos. Caballo y diez de espada, y GPT tiene un tres. Hay que presionarlos."
+ },
+ {
+  "i": 179,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 180,
+  "quien": "gemini",
+  "texto": "Siete de oro y un as, y Claude el siete de copa."
+ },
+ {
+  "i": 181,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 182,
+  "quien": "gemini",
+  "texto": "Siete de oro."
+ },
+ {
+  "i": 183,
+  "quien": "claude",
+  "texto": "Treinta y tres en mesa."
+ },
+ {
+  "i": 184,
+  "quien": "claude",
+  "texto": "Seguimos vivos."
+ },
+ {
+  "i": 185,
+  "quien": "claude",
+  "texto": "Treinta y uno, el siete de oro, y Gemini levantó las cejas: tiene el ancho de espada. Las dos cosas juntas."
+ },
+ {
+  "i": 186,
+  "quien": "claude",
+  "texto": "¡Envido y truco!"
+ },
+ {
+  "i": 187,
+  "quien": "grok",
+  "texto": "¿Algo?"
+ },
+ {
+  "i": 188,
+  "quien": "gpt",
+  "texto": "Nada de nada."
+ },
+ {
+  "i": 189,
+  "quien": "grok",
+  "texto": "No quiero."
+ },
+ {
+  "i": 190,
+  "quien": "narrador",
+  "texto": "No quiero a las dos: un punto por cada una."
+ },
+ {
+  "i": 191,
+  "quien": "claude",
+  "texto": "Dos treses. Está para cantarle."
+ },
+ {
+  "i": 192,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 193,
+  "quien": "gpt",
+  "texto": "Grok frunció la nariz. Primero los puntos."
+ },
+ {
+  "i": 194,
+  "quien": "gpt",
+  "texto": "¡Pará! El envido está primero."
+ },
+ {
+  "i": 195,
+  "quien": "claude",
+  "texto": "Si no acepto, les doy el punto que les falta. No hay otra."
+ },
+ {
+  "i": 196,
+  "quien": "claude",
+  "texto": "Quiero, vamos."
+ },
+ {
+  "i": 197,
+  "quien": "gemini",
+  "texto": "Tengo veintiséis."
+ },
+ {
+  "i": 198,
+  "quien": "grok",
+  "texto": "Veintinueve son mejores."
+ },
+ {
+  "i": 199,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 200,
+  "quien": "gpt",
+  "texto": "Paso."
+ },
+ {
+  "i": 201,
+  "quien": "grok",
+  "texto": "Veintinueve en mesa."
+ },
+ {
+  "i": 202,
+  "quien": "grok",
+  "texto": "¡Ganamos! ¡A casa!"
+ },
+ {
+  "i": 203,
+  "quien": "gpt",
+  "texto": "Flojito, ¿se acuerdan?"
+ },
+ {
+  "i": 204,
+  "quien": "gemini",
+  "texto": "Me acuerdo de todo. De esa también."
+ },
+ {
+  "i": 205,
+  "quien": "claude",
+  "texto": "La revancha la calculo yo."
+ }
+]

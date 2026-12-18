@@ -18,6 +18,13 @@ Reglas (las del truco argentino de a 4; regla de la casa de Valentín: el envido
   Sale en la siguiente el que ganó la baza (en parda, el primero que tiró la carta empatada).
 - Envido antes que truco al anotar. La falta envido vale lo que le falta a la pareja que va ganando para llegar
   a 30 (en las buenas y en las malas).
+- 18/12 (6, Valentín): a la pareja que le falta 1 punto para ganar, el pie le canta SIEMPRE la falta envido (si no
+  se la quieren, es el punto que le falta) y sube a la falta si le cantan envido; no canta truco ni lo sube (solo
+  le da chances al rival). La pareja que va perdiendo contra uno que está a 1 punto no tiene nada que perder:
+  canta truco siempre. La que va perdiendo no canta la falta cuando la falta vale 3 o menos (vale lo que le falta
+  al que va ganando): como mucho real envido.
+- "Son buenas" lo dice uno solo por pareja; no lo dice el que tiene un compañero que todavía no habló y le gana
+  al mejor tanto dicho (ese se calla y deja hablar al compañero).
 - Con 28 o más de tanto, el envido se quiere. Faroles: el último de la primera mano a veces canta la falta sin
   nada si el otro pie no cantó; con mucho tanto a veces se va a la pesca (se calla y sube) o se disimula
   (envido normal en vez de la falta, para que se lo quieran).
@@ -164,6 +171,18 @@ class Mano4:
     def falta_vale(self):
         return self.a - max(self.puntos.values())      # lo que le falta al que va ganando
 
+    def a_uno(self, eq):
+        """18/12 (6): a esta pareja le falta 1 punto (o nada) para ganar el partido."""
+        return self.base()[eq] >= self.a - 1
+
+    def desesperado(self, eq):
+        """El rival está a 1 punto y esta pareja no: perder la mano es perder el partido."""
+        return self.a_uno(OTRO_EQ[eq]) and not self.a_uno(eq)
+
+    def falta_inutil(self, eq):
+        """18/12 (6): para la pareja que va perdiendo, la falta que vale 3 o menos no sirve (como mucho, real envido)."""
+        return self.puntos[eq] < max(self.puntos.values()) and self.falta_vale() <= 3
+
     # -------------------------------------------------------------- lo que ve cada uno
     def jugadas_todas(self):
         return {c for v in self.jugadas.values() for c in v}
@@ -299,6 +318,8 @@ class Mano4:
             return False
         eq = EQ[q]
         e_mio = max(self.env_jugador(q), self.env_jugador(COMP[q]))
+        if self.a_uno(eq) and not self.a_uno(OTRO_EQ[eq]):
+            return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
         # 18/12 (5, Valentín): con 29 o más y cartas para el truco, se canta "envido y truco" todo junto
         if combo_ok and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
             return self.ronda_combo(q)
@@ -312,7 +333,7 @@ class Mano4:
             acc = 1 - self.p_envido_sin(q, thr)
             opciones[canto] = acc * (pw * self.V(eq, val) + (1 - pw) * self.V(eq, 0, val)) + (1 - acc) * self.V(eq, 1)
         caro = self.falta_vale() >= self.a // 2
-        if (e_mio < 28 and self.valor_envido(["falta envido"]) > 3) or (caro and e_mio < 31):
+        if (e_mio < 28 and self.valor_envido(["falta envido"]) > 3) or (caro and e_mio < 31) or self.falta_inutil(eq):
             opciones.pop("falta envido")
         if e_mio < 27:
             opciones.pop("real envido")
@@ -327,7 +348,7 @@ class Mano4:
             if e_mio >= 30 and canto != "envido" and self.rng.random() < PERS[q]["disimula"]:
                 canto, marca = "envido", "disimula"         # envido normal para que se lo quieran
         elif (q == self.seq[3] and otro_pie in self.env_paso and e_mio <= 24
-              and 2 < self.falta_vale() < 12 and self.rng.random() < PERS[q]["farol_falta"]):
+              and 2 < self.falta_vale() < 12 and not self.falta_inutil(eq) and self.rng.random() < PERS[q]["farol_falta"]):
             canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
             canto, farol = ("real envido" if self.rng.random() < 0.6 else "envido"), True
@@ -337,6 +358,9 @@ class Mano4:
             canto = "envido"
         if not canto:
             return False
+        return self._cadena_envido(q, canto, farol, marca)
+
+    def _cadena_envido(self, q, canto, farol, marca):
         cadena = [(q, canto, farol, marca)]
         actual = q
         while True:
@@ -354,9 +378,12 @@ class Mano4:
             sube = None
             e_r = max(self.env_jugador(resp), self.env_jugador(COMP[resp]))
             pescador = self.pesca == resp and ult != "falta envido"
+            if ult != "falta envido" and self.a_uno(er) and not self.a_uno(EQ[actual]):
+                cadena.append((resp, "falta envido", False, "le_falta_uno")); actual = resp
+                continue
             if ult != "falta envido" and (pw > 0.62 or pescador):
                 subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]
-                if self.falta_vale() >= self.a // 2 and e_r < 31:
+                if (self.falta_vale() >= self.a // 2 and e_r < 31) or self.falta_inutil(er):
                     subidas = [x for x in subidas if x != "falta envido"]
                 if pescador and subidas:
                     s2 = subidas[-1] if e_r >= 31 or len(subidas) == 1 else subidas[0]
@@ -457,8 +484,11 @@ class Mano4:
         # Si su compañero ya va ganando, dice "paso". Lo que se dice en voz alta lo saben todos (self.info).
         mejor, mejor_p = -1, None
         ini = len(self.eventos)
-        for p in self.seq:
+        rendidos = set()
+        for j, p in enumerate(self.seq):
             e = self.env_jugador(p)
+            if EQ[p] in rendidos:
+                continue        # 18/12 (6): su compañero ya dijo "son buenas": no habla
             if mejor_p is None:
                 self.ev(p, "tanto", tanto=e)
                 mejor, mejor_p = e, p
@@ -469,9 +499,13 @@ class Mano4:
                 self.info[p] = ("=", e)
             elif EQ[mejor_p] == EQ[p]:
                 self.ev(p, "paso", tanto=e, contra=mejor)
+            elif COMP[p] in self.seq[j + 1:] and self.env_jugador(COMP[p]) > mejor:
+                self.ev(p, "paso", tanto=e, contra=mejor)    # le deja hablar al compañero, que le gana
             else:
                 self.ev(p, "son_buenas", tanto=e, contra=mejor)
                 self.info[p] = ("<=", mejor)
+                rendidos.add(EQ[p])
+                break           # 18/12 (6): dicho "son buenas", el envido está resuelto: nadie más habla
         # 18/12 (5): todo envido termina con un "son buenas" del que pierde
         if not any(e["tipo"] == "son_buenas" for e in self.eventos[ini:]):
             p = self.pie[OTRO_EQ[EQ[mejor_p]]]
@@ -487,11 +521,13 @@ class Mano4:
         # en la primera baza, antes de que los pies decidan el envido, no se canta truco (se respeta el envido)
         if not self.bazas and not self.env_cerrado and len(self.env_paso) < 2 and q not in self.seq[2:]:
             return
+        if self.a_uno(eq):
+            return          # 18/12 (6): a 1 punto de ganar no se canta truco (solo le da chances al rival)
         pt = self.p_mano(q)
         nivel = self.truco_nivel
         segura = pt >= 0.999
         farol = False
-        if segura:
+        if segura or self.desesperado(eq):
             pass
         elif pt >= PERS[q]["truco"][nivel] and (nivel == 0 or any(c in BRAVAS for c in self.quedan[q] + self.quedan[COMP[q]]) or self.bazas):
             pass
@@ -514,13 +550,16 @@ class Mano4:
                     # quiere el truco, lo tiene que cantar de nuevo (y lo decide otra vez, con lo que ya sabe).
                     self.ev(q, "truco_anulado")
                     self.truco_anulado = True
+                    if self.gano_con_envido():
+                        return
                     return self.ronda_truco(q)
             vq, vno = nivel + 2, nivel + 1
             er = EQ[resp]
             pr = self.p_mano(resp, self.filtro_fuerte(EQ[q], PERS[q]["farol"]))
             ev_q = pr * self.V(er, vq) + (1 - pr) * self.V(er, 0, vq)
             ev_n = self.V(er, 0, vno)
-            if nivel < 2 and (pr >= 0.999 or pr >= PERS[resp]["truco"][nivel + 1]):
+            if nivel < 2 and not self.a_uno(er) and (pr >= 0.999 or pr >= PERS[resp]["truco"][nivel + 1]
+                                                     or self.desesperado(er)):
                 q, nivel, farol, pt = resp, nivel + 1, False, pr      # "¡Quiero retruco!" / "¡Quiero vale cuatro!"
                 self.truco_val, self.truco_quiero, self.truco_nivel = nivel + 1, er, nivel
                 continue
@@ -580,8 +619,10 @@ class Mano4:
                     self.env_paso.add(q)
                     if self.ganador:
                         return
+                    if self.gano_con_envido():
+                        return
                 self.ronda_truco(q)
-                if self.ganador:
+                if self.ganador or self.gano_con_envido():
                     return
                 c = self.elegir_carta(q)
                 self.quedan[q].remove(c)
@@ -599,6 +640,14 @@ class Mano4:
                 return
             sale = sale_p
         self.ganador, self.valor_final, self.motivo = self.mano_eq, self.truco_val, "todo pardo"
+
+    def gano_con_envido(self):
+        """18/12 (6): si el envido querido le da el partido a una pareja, la mano termina ahí (muestra y gana)."""
+        e = self.env_res
+        if e and e.get("querido") and self.base()[e["ganador"]] >= self.a:
+            self.ganador, self.valor_final, self.motivo = e["ganador"], 0, "ganó el partido con el envido"
+            return True
+        return False
 
     def mostrar_tanto(self):
         """18/12 (5): el que ganó el envido querido muestra las cartas en la mesa ("veintiocho en mesa").

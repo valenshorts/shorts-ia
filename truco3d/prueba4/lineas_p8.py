@@ -69,7 +69,7 @@ X = {
     (5, 9): dict(despues=[L("grok", "¿Vieron? Ni pelearon.")]),
     # ---- mano 6: Grok canta las dos cosas juntas; Claude pasa el envido y acepta lo otro.
     (6, 3): dict(antes=[piensa("grok", "Veintinueve, el ancho de espada y un tres. Las dos cosas juntas.")]),
-    (6, 4): dict(antes=[piensa("claude", "Contra el que canta las dos juntas, mis puntos pierden. Pero Gemini tiene dos treses.")],
+    (6, 4): dict(antes=[piensa("claude", "Gemini tiene dos treses.")],
                  despues=[L(N, "Paso el primero: no quiere el envido. Quiero el segundo: acepta el truco.")]),
     (6, 14): dict(texto="Ancho de espada."),
     (6, 17): dict(despues=[L("gemini", "Dos treses y no alcanzó.")]),
@@ -117,7 +117,7 @@ X = {
     (11, 4): dict(antes=[piensa("gpt", "Veintiocho, y el ancho de basto. Me gustan los puntos.")]),
     (11, 5): dict(antes=[piensa("claude", "Veintisiete. Contra los puntos solos, me la juego.")]),
     (11, 12): dict(antes=[piensa("gpt", "Gané los puntos y no tiré ninguna. Hay que presionarlos.")]),
-    (11, 13): dict(antes=[piensa("claude", "Con veintiocho guarda dos cartas buenas del mismo palo, y yo ya tiré mi as. No me conviene aceptar.")]),
+    (11, 13): dict(antes=[piensa("claude", "Yo ya tiré mi as. No me conviene aceptar.")]),
     (11, 16): dict(despues=[L("grok", "Ya estamos cerca, muchachos.")]),
     # ---- mano 12: GPT miente "estoy flojito" con los dos anchos.
     (12, 1): dict(antes=[a("gpt", "grok", "Estoy flojito, eh.")]),
