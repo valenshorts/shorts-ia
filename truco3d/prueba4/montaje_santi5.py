@@ -843,25 +843,28 @@ def toma_alta(s, t, tl, D):
     est = s["est"] + (1 if "tira" in s and t >= s["t_tiro"] + s["d_vuelo"] else 0)
     cam = CAM[cam_alta(n)]
     base = foto(alta(n, est))
+    # deriva lenta y continua (depende del tiempo del video, no del segmento): la mesa nunca queda quieta
+    zb = 1.03 + 0.025 * math.sin(t * 0.35)
+    xb = 0.5 + 0.012 * math.sin(t * 0.23)
     if s.get("piensa"):
         (hx, hy), _ = cam(Pw(s["quien"], None, 1.3))
         u = ease(tl / max(D, 0.5))
-        z = 1.0 + 0.16 * u
-        cx = 0.5 + (hx / W - 0.5) * u * 0.9
+        z = zb + 0.14 * u
+        cx = xb + (hx / W - xb) * u * 0.9
         cy = 0.5 + (hy / H - 0.5) * u * 0.9
     elif s.get("muestra"):         # se acerca a donde están las cartas del que muestra
         (hx, hy), _ = cam(Pw(s["quien"], 0.34, TAPA))
         u = ease(tl / max(D, 0.5))
-        z = 1.0 + 0.012 * math.sin(t * 0.35) + 0.012 + 0.10 * u
-        cx = 0.5 + (hx / W - 0.5) * u * 0.6
+        z = zb + 0.10 * u
+        cx = xb + (hx / W - xb) * u * 0.6
         cy = 0.5 + (hy / H - 0.5) * u * 0.6
     elif s["tipo"] == "puntos":    # al contar los puntos la cámara sigue empujando despacio: nada queda congelado
         a, b = s["tramo"]
         u = ease((t - a) / max(b - a, 0.5))
-        z = 1.0 + 0.012 * math.sin(t * 0.35) + 0.012 + 0.05 * u
-        cx, cy = 0.5 + 0.03 * u, 0.5 - 0.02 * u
+        z = zb + 0.05 * u
+        cx, cy = xb + 0.03 * u, 0.5 - 0.02 * u
     else:
-        z, cx, cy = 1.0 + 0.012 * math.sin(t * 0.35) + 0.012, 0.5, 0.5
+        z, cx, cy = zb, xb, 0.5
     return zoom(base, z, cx, cy).convert("RGBA"), cam, (z, cx, cy)
 
 def toma_pov(s, t, tl, D):
