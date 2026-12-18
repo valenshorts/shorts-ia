@@ -877,8 +877,8 @@ def parche(base, js, u):
 def zoom_muestra(s, cam, zb, xb, u):
     q = s["quien"]
     (hx, hy), _ = cam(Pw(q, max(JUG[q][2] - 0.30, 0.42), TAPA, -0.1))
-    z = zb + 0.16 * u
-    return z, xb + (hx / W - xb) * u * 0.75, 0.5 + (hy / H - 0.5) * u * 0.75
+    z = zb + 0.55 * u              # bien cerca: que se lean las dos cartas del tanto
+    return z, xb + (hx / W - xb) * u * 0.95, 0.5 + (hy / H - 0.5) * u * 0.95
 
 def toma_alta(s, t, tl, D):
     """La toma alta de la mano, con el estado de la mesa; empuja despacio (o hacia el que piensa)."""
@@ -1507,6 +1507,17 @@ if __name__ == "__main__":
         sys.exit()
     if os.environ.get("SOLO_AUDIO"):
         print(audio()); sys.exit()
+    if os.environ.get("TRAMO"):            # prueba: solo un tramo "a,b" en segundos, con su audio
+        a, b = (float(x) for x in os.environ["TRAMO"].split(","))
+        wav = audio()
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                               f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", str(a), "-t", str(b - a), "-i", wav,
+                               "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+                               "-c:a", "aac", "-shortest", SALIDA], stdin=subprocess.PIPE)
+        for nf in range(int(a * FPS), int(b * FPS)):
+            ff.stdin.write(cuadro(nf).tobytes())
+        ff.stdin.close(); ff.wait(); os.remove(wav)
+        sys.exit()
     partes = int(os.environ.get("PARTES", "4"))
     NF = int(TOTAL * FPS)
     wav = audio()
