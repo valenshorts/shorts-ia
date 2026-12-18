@@ -1,0 +1,381 @@
+{
+  "id": "203",
+  "title": "Pez globo",
+  "nota": "Creado 18/12. Pedido de un seguidor que mandó regalos en TikTok: el nombre NO está en pedidos.json ni en los chats. La voz no dice el nombre; va en pantalla en la escena cierre (film.js, const PEDIDO). Completar con el usuario cuando Valentín lo pase.",
+  "pause": 0.12,
+  "tail": 0.3,
+  "scenes": [
+    {
+      "key": "hook",
+      "text": "El pez globo es el hijo de puta más venenoso que te podés comer."
+    },
+    {
+      "key": "inflado",
+      "text": "Si se asusta, traga agua como un boludo y se infla como pelota, con pinches y todo."
+    },
+    {
+      "key": "veneno",
+      "text": "Tiene tetrodotoxina: mil doscientas veces peor que el cianuro, la concha de la lora."
+    },
+    {
+      "key": "treinta",
+      "text": "Un solo pez mata a treinta personas, y no hay antídoto, sorete."
+    },
+    {
+      "key": "paralisis",
+      "text": "Te paraliza entero, pero seguís despierto y no podés ni putear."
+    },
+    {
+      "key": "fugu",
+      "text": "En Japón se lo morfan igual: el fugu lo corta un cocinero con licencia, la puta madre."
+    },
+    {
+      "key": "chanta",
+      "text": "Y el veneno ni es suyo: sale de las bacterias que come. En pecera no mata a nadie, chanta."
+    },
+    {
+      "key": "circulo",
+      "text": "Para levantar una mina dibuja en la arena un círculo de dos metros: una semana laburando, el romántico de mierda."
+    },
+    {
+      "key": "cierre",
+      "text": "Va para el capo de los regalos: un pescado labura una semana, y vos mandás hola a las tres de la mañana, papafrita."
+    }
+  ],
+  "keywords": [
+    "venenoso",
+    "comer",
+    "infla",
+    "pinches",
+    "tetrodotoxina",
+    "cianuro",
+    "treinta",
+    "antídoto",
+    "paraliza",
+    "despierto",
+    "fugu",
+    "licencia",
+    "bacterias",
+    "pecera",
+    "círculo",
+    "dos metros",
+    "arena",
+    "semana",
+    "regalos",
+    "hola",
+    "tres de la mañana"
+  ],
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
+  ],
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/mordida.wav",
+      "escena": 0,
+      "palabra": "comer",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/inflado.wav",
+      "escena": 1,
+      "palabra": "infla",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pinches.wav",
+      "escena": 1,
+      "palabra": "pinches",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/burbuja.wav",
+      "escena": 2,
+      "palabra": "tetrodotoxina",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/calavera.wav",
+      "escena": 3,
+      "palabra": "treinta",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/congelado.wav",
+      "escena": 4,
+      "palabra": "paraliza",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/cuchillo.wav",
+      "escena": 5,
+      "palabra": "fugu",
+      "gain": 0.7
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pecera.wav",
+      "escena": 6,
+      "palabra": "pecera",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/arena.wav",
+      "escena": 7,
+      "palabra": "arena",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/logo.wav",
+      "escena": 7,
+      "palabra": "mierda",
+      "gain": 0.45
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/regalo.wav",
+      "escena": 8,
+      "palabra": "regalos",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/notificacion.wav",
+      "escena": 8,
+      "palabra": "hola",
+      "gain": 0.55
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/golpe.wav",
+      "escena": 8,
+      "palabra": "papafrita",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "Pez globo",
+    "yt_title": "El pez globo te mata y vos seguís despierto 🐡",
+    "narration": "El pez globo es el hijo de puta más venenoso que te podés comer. Si se asusta, traga agua como un boludo y se infla como pelota, con pinches y todo. Tiene tetrodotoxina: mil doscientas veces peor que el cianuro, la concha de la lora. Un solo pez mata a treinta personas, y no hay antídoto, sorete. Te paraliza entero, pero seguís despierto y no podés ni putear. En Japón se lo morfan igual: el fugu lo corta un cocinero con licencia, la puta madre. Y el veneno ni es suyo: sale de las bacterias que come. En pecera no mata a nadie, chanta. Para levantar una mina dibuja en la arena un círculo de dos metros: una semana laburando, el romántico de mierda. Va para el capo de los regalos: un pescado labura una semana, y vos mandás hola a las tres de la mañana, papafrita.",
+    "scenes": [
+      {
+        "image": "cartoon pez globo"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pez globo",
+      "fugu",
+      "tetrodotoxina",
+      "animales venenosos",
+      "peces",
+      "bichos",
+      "animales"
+    ],
+    "playlist": "El bicho más hijo de puta",
+    "highlight": [
+      "venenoso",
+      "fugu"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho se infla como un boludo, tiene veneno para matar a 30 personas y encima te deja despierto mientras te mata 🐡 Y los japoneses se lo morfan igual. ¿Qué bicho querés que putee? 👇 #pezglobo #fugu #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-19"
+  },
+  "estrella": true,
+  "pedido": "seguidor de los regalos (nombre pendiente)"
+}

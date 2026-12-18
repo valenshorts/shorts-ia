@@ -1,0 +1,1 @@
+{"name": "inflado", "says": "a fish puffing up like a balloon", "space": "dry", "layers": [{"sound": "swell/air", "cut": [0.6, 1.6], "pitch": 5, "glide": 7, "fade_out": 0.05, "gain": 0}, {"source": "noise", "color": "pink", "dur": 0.8, "lowpass": [400, 2500], "gain": -12, "fade_in": 0.3}, {"sound": "balloon/burst", "pitch": -12, "at": 0.82, "gain": -10}]}

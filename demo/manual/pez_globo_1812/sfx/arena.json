@@ -1,0 +1,3 @@
+{"name":"arena","says":"fins scraping a circle in sand","space":"dry",
+ "layers":[{"sound":"step/gravel","scatter":{"rate":14,"dur":1.4,"pitch":2,"gain":6},"lowpass":5000,"gain":0,"fade_in":0.1,"fade_out":0.3},
+  {"sound":"delete/sweep","pitch":-3,"gain":-6}]}
