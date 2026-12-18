@@ -18,7 +18,7 @@ voces con ElevenLabs en GitHub. Ya salieron: **175** (mano 1, gana GPT) y **176*
 
 ## Partido completo (08/12)
 - `partido.py [--a 15|30] [--salida truco3d/partidos/<x>.json]`: simula un partido entero con cartas al azar de verdad y
-  reglas reales (envido/real/falta, "el envido está primero", truco/retruco/vale cuatro, mazo, pardas). Imprime el log
+  reglas reales (envido/real/falta, "el envido está primero" (que YA es el envido: una sola línea, nunca "...: real envido"), truco/retruco/vale cuatro, mazo, pardas). Imprime el log
   y el "picante" de cada mano (para elegir Shorts).
 - `cerebro.py`: las decisiones se CALCULAN: chance de ganar el partido según el marcador (programación dinámica sobre la
   distribución real de puntos por mano) + Monte Carlo de las cartas que no se ven (incluido cómo piensa el rival).

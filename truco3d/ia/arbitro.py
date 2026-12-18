@@ -32,7 +32,8 @@ Reglas (las de siempre):
   primera carta. Envido 2, envido-envido +2, real envido +3, falta envido = lo que le falta al que va ganando para
   llegar a {a}. No querido: el que cantó se lleva lo que valía lo anterior (mínimo 1).
 - Si te cantan truco en la primera baza y todavía no se cantó envido y vos no tiraste carta, podés decir
-  "el envido está primero" cantando envido / real envido / falta envido: se resuelve el envido y después respondés el truco.
+  cantar el envido antes de responder: "el envido está primero" (eso YA es el envido cantado, no se agrega nada atrás),
+  o directamente "real envido" o "falta envido". Se resuelve el envido y después respondés el truco.
 - Truco 2, retruco 3, vale cuatro 4. No querido: el que cantó se lleva lo anterior (truco no querido = 1).
   Solo puede subir el que tiene el quiero (el que aceptó el último canto).
 - Bazas: gana la mano el que gana 2. Parda en la primera: define la segunda. Ganaste la primera y empatás otra: ganás vos.
@@ -251,9 +252,12 @@ class Mano:
         return d
 
     # ---------------------------------------------------------------- envido
-    def jugar_envido(self, quien, canto, d):
+    def jugar_envido(self, quien, canto, d, primero=False):
         self.env_cadena = [canto]
-        self.ev(quien, "canto", canto=canto.upper(), frase=d["frase"], pensamiento=d["pensamiento"])
+        if primero:  # "el envido está primero" es el canto del envido: un solo evento, sin "envido" aparte
+            self.ev(quien, "envido_primero", canto="ENVIDO", frase=d["frase"], pensamiento=d["pensamiento"])
+        else:
+            self.ev(quien, "canto", canto=canto.upper(), frase=d["frase"], pensamiento=d["pensamiento"])
         actual = quien
         while True:
             resp = OTRO[actual]
@@ -304,14 +308,13 @@ class Mano:
             primero = nivel == 0 and self.nb() == 0 and not self.env_cadena and not self.env_cerrado \
                 and resp not in self.baza_actual
             if primero:
-                legales += ["el envido está primero: envido", "el envido está primero: real envido",
-                            "el envido está primero: falta envido"]
+                # "el envido está primero" ya es el envido cantado (regla de Valentín, 17/12): no lleva otro canto atrás
+                legales += ["el envido está primero", "real envido", "falta envido"]
             aviso = f"{NOMBRE[quien]} te cantó {TRUCOS[nivel]} (querido vale {nivel + 2}; no querido, {nivel + 1} para él)."
             r = self.preguntar(resp, aviso, legales)
-            if r["jugada"].startswith("el envido está primero"):
-                canto = r["jugada"].split(": ")[1]
-                self.ev(resp, "envido_primero")
-                self.jugar_envido(resp, canto, r)
+            if r["jugada"] in ("el envido está primero", "real envido", "falta envido"):
+                canto = "envido" if r["jugada"] == "el envido está primero" else r["jugada"]
+                self.jugar_envido(resp, canto, r, primero=r["jugada"] == "el envido está primero")
                 if self.ganador:
                     return
                 r = self.preguntar(resp, f"Terminado el envido, falta tu respuesta al {TRUCOS[nivel]} de {NOMBRE[quien]}.",
@@ -418,7 +421,7 @@ def texto(m):
         elif t == "quiero": L.append(f"  {q}: quiero.{dice}{piensa}")
         elif t == "no_quiero": L.append(f"  {q}: no quiero.{dice}{piensa}")
         elif t in ("tanto", "son_buenas"): L.append(f"  {q}:{dice}")
-        elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!")
+        elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!{dice}{piensa}")
         elif t == "tirar": L.append(f"  {q} tira el {e['nombre']}.{dice}{piensa}")
         elif t == "baza": L.append(f"    → baza {e['n']}: {'parda' if e['gana'] == 'parda' else NOMBRE[e['gana']]}")
         elif t == "mazo": L.append(f"  {q}: me voy al mazo.{dice}{piensa}")
