@@ -4,7 +4,7 @@
 (function () {
   const G = globalThis.G, C = globalThis.C;
   const { CX, clamp, lerp, pop, out, cue } = C;
-  const PEDIDO = '@____';   // ← poner acá el usuario del seguidor de los regalos (ej: '@juancruz') y volver a armar
+  const PEDIDO = 'ÉL';   // el seguidor de los regalos se llama literalmente "Él" (Valentín 18/12)
   const ev = {
     venenoso: cue(0, 'venenoso'), comer: cue(0, 'comer', 0.9),
     asusta: cue(1, 'asusta'), traga: cue(1, 'traga'), boludo: cue(1, 'boludo'), infla: cue(1, 'infla'), pinches: cue(1, 'pinches'),
