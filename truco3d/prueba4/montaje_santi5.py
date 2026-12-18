@@ -481,10 +481,13 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     yc = y0 + 54
     hc = int(round(CP * 1.54))
     xp_slot = xt + tw + 12 if lado == "izq" else xt - 12 - PARL_W     # lugar del parlante: siempre dentro del recuadro
+    m = MANOS[s["mano_n"]]
+    cartas = [c for c in m["cartas"][k] if c in quedan]
     if act == k:      # recuadro de turno: cuadrado, del color del jugador, que late apenas
         pul = 0.5 + 0.5 * math.sin(t * 6)
         pad = 9
-        bx = (int(min(x0, xp_slot)) - pad, y0 - pad, int(math.ceil(max(x0 + w, xp_slot + PARL_W))) + pad, yc + hc + pad)
+        abajo = yc + hc if cartas else y0 + 40          # sin cartas en la mano: el recuadro abraza solo el nombre
+        bx = (int(min(x0, xp_slot)) - pad, y0 - pad, int(math.ceil(max(x0 + w, xp_slot + PARL_W))) + pad, abajo + pad)
         capa = Image.new("RGBA", (bx[2] - bx[0] + 30, bx[3] - bx[1] + 30), (0, 0, 0, 0))
         dc = ImageDraw.Draw(capa)
         dc.rectangle((15, 15, capa.width - 16, capa.height - 16), outline=COL[k] + (int(110 + 60 * pul),), width=10)
@@ -498,8 +501,6 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"
         parlante(d, xp_slot, y0 + 11, 1.0, (255, 255, 255, 255), t)
     oscuro = act is not None and act != k
-    m = MANOS[s["mano_n"]]
-    cartas = [c for c in m["cartas"][k] if c in quedan]
     for i, c in enumerate(cartas):
         xx = x0 + i * (CP + 8) if lado == "izq" else x0 + w - (len(cartas) - i) * (CP + 8) + 8
         im = bordeada(tono(c, CP, 0.4), (96, 96, 100)) if oscuro else bordeada(carta(c, CP), (255, 255, 255))
@@ -875,7 +876,20 @@ def toma_pov(s, t, tl, D):
     return zoom(foto(ruta), z, 0.5, 0.42).convert("RGBA")
 
 def parlante_cabeza(lz, cam, mz, k, t):
-    (x, y), _ = _cam_zoom(cam, mz)(cabeza(k))
+    cz = _cam_zoom(cam, mz)
+    (x, y), _ = cz(cabeza(k))
+    if y > H * 0.25:      # los de adelante: al costado de la cabeza, así no cae sobre el que está detrás
+        (xh, yh), _ = cz(Pw(k, JUG[k][1], 1.62))
+        afuera = 150 if xh > W / 2 else -150
+        ocupado = [(x0 - 40, y0 - 20, x0 + w + 40, y0 + 70) for x0, y0, w in (caja_panel(q) for q in JUG)]
+        ocupado += [(W - 260, 0, W, 430), (0, 0, 440, 300)]          # anotador y cartas jugadas
+        def libre(px, py):
+            r = (px - 45, py - 60, px + 45, py + 10)
+            return all(r[2] < a or r[0] > c or r[3] < b or r[1] > e for a, b, c, e in ocupado)
+        for dx in (afuera, -afuera):            # nunca encima de un recuadro de nombre (pedido 18/12)
+            if libre(xh + dx, yh + 40):
+                x, y = xh + dx, yh + 40
+                break
     d = ImageDraw.Draw(lz)
     sc = 2.2
     capa = Image.new("RGBA", (90, 70), (0, 0, 0, 0))
