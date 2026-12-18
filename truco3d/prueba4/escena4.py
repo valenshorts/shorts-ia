@@ -238,10 +238,11 @@ else:
         if 0.4 < _o.location.y < 0.7 and -0.35 < _o.location.x < 0.35 and 0.77 < _o.location.z < 1.4:
             _o.location.x += 0.6
 # 18/12 (4): fernet, gaseosa, vasos, cigarrillos con cenicero, y mate y termo nuevos (props/mesa_props.py)
-if G.get("mesa") == 4:
+OBST = []      # (x, y, radio, z_arriba) de vasos y botellas, para la validación de las cartas
+if G.get("mesa") in (4, 5):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "props"))
     import mesa_props
-    mesa_props.armar(mat, mat_textura)
+    OBST = mesa_props.armar(mat, mat_textura, version=G["mesa"]) or []
 from mathutils import Matrix
 JUG = {
     "claude": dict(th=180, R=1.32, edge=0.95, color=(0.85, 0.24, 0.07), aro=(0.98, 0.85, 0.75), nombre="CLAUDE", tam=0.085),
@@ -394,7 +395,9 @@ def mirar(k, destino):
     g.rotation_euler = (math.radians(90), 0, math.atan2(f.x, -f.y))
 
 # ---------------------------------------------------------------- cartas
-CW, CH = 0.24, 0.37
+# 18/12 (5): cartas más chicas (Valentín: "más chicas, proporciones reales"); "escala_cartas" en el guion
+ESC = float(G.get("escala_cartas", 1.0))
+CW, CH = 0.24 * ESC, 0.37 * ESC
 mats = {}
 def carta_obj(nombre):
     if nombre not in mats:
@@ -420,6 +423,7 @@ def carta_obj(nombre):
     return g
 
 MESA_Z = 0.775
+TAPA = 0.77      # la tapa de la mesa de verdad (caja en z 0.745, alto 0.05)
 CARTA = {}
 for k in ORDEN:
     for n in MANOS[k]:
@@ -434,14 +438,21 @@ for i in range(8):
 
 def lugar_jugada(k, i):
     # como Santi: en cruz en el centro, cada carta delante de quien la tiró (la nueva arriba, un poco más afuera)
+    if ESC < 1:     # 18/12 (5): cartas chicas apoyadas en la tapa (sin hueco abajo)
+        return P(k, 0.19 + 0.065 * i, TAPA + 0.003 + 0.0012 * i, 0.03 * (i - 1)), math.radians(JUG[k]["th"] - 90 + (i - 1) * 7)
     return P(k, 0.3 + 0.075 * i, MESA_Z + 0.004 + 0.003 * i, 0.035 * (i - 1)), math.radians(JUG[k]["th"] - 90 + (i - 1) * 7)
 
 def lugar_mesa(k, idx):
+    if ESC < 1:
+        return P(k, JUG[k]["edge"] - 0.15, TAPA + 0.003 + 0.0012 * idx, -0.06 + 0.035 * idx), math.radians(JUG[k]["th"] - 180 + 20 + idx * 9)
     return P(k, JUG[k]["edge"] - 0.17, MESA_Z + 0.003 + 0.004 * idx, -0.1 + 0.05 * idx), math.radians(JUG[k]["th"] - 180 + 20 + idx * 9)
 
 def lugar_abanico(k, i, n):
     a = i - (n - 1) / 2
-    pos = P(k, JUG[k]["R"] - 0.5, 0.87 - abs(a) * 0.012, 0.2 + a * 0.05)
+    if ESC < 1:     # 18/12 (5): el abanico más alto, para que ninguna punta baje de la tapa
+        pos = P(k, JUG[k]["R"] - 0.5, TAPA + 0.14 - abs(a) * 0.008, 0.2 + a * 0.05 * ESC / 0.6)
+    else:
+        pos = P(k, JUG[k]["R"] - 0.5, 0.87 - abs(a) * 0.012, 0.2 + a * 0.05)
     rot = (Matrix.Rotation(math.radians(JUG[k]["th"] + 90), 3, "Z") @ Matrix.Rotation(math.radians(72), 3, "X") @
            Matrix.Rotation(math.radians(-a * 14), 3, "Z"))
     return pos, rot.to_euler()
@@ -532,6 +543,64 @@ sc.view_settings.exposure = -0.25
 def ease(x):
     return x * x * (3 - 2 * x)
 
+# 18/12 (5): validación geométrica antes de cada render (pedido de Valentín: ninguna carta atraviesa la mesa,
+# el mazo no se encima con las cartas repartidas, nada atraviesa vasos ni botellas). Si falla, no se renderiza.
+MESA_X, MESA_Y = 0.95, 0.66
+def _esquinas(o, malla=4):
+    """Puntos (en el mundo) de la cara de una carta: una grilla de malla x malla."""
+    bpy.context.view_layer.update()
+    caras = [c for c in o.children if c.type == "MESH" and abs(c.scale.x - CW) < 1e-6]
+    if not caras:
+        return []
+    mw = caras[0].matrix_world
+    return [mw @ Vector((-0.5 + i / (malla - 1), -0.5 + j / (malla - 1), 0)) for i in range(malla) for j in range(malla)]
+
+def _rect2d(o):
+    pts = _esquinas(o, 2)
+    return [(p.x, p.y) for p in (pts[0], pts[1], pts[3], pts[2])]
+
+def _se_tocan(a, b):
+    """Separación de ejes entre dos rectángulos en el plano (listas de 4 vértices en orden)."""
+    for poli in (a, b):
+        for i in range(4):
+            x1, y1 = poli[i]; x2, y2 = poli[(i + 1) % 4]
+            nx, ny = y2 - y1, x1 - x2
+            pa = [nx * x + ny * y for x, y in a]; pb = [nx * x + ny * y for x, y in b]
+            if max(pa) < min(pb) - 1e-4 or max(pb) < min(pa) - 1e-4:
+                return False
+    return True
+
+def validar_cartas(nombre):
+    errores = []
+    visibles = [(n, k, o) for n, (k, o) in CARTA.items() if o.location.z > -10]
+    for n, k, o in visibles + [("mazo%d" % i, None, o) for i, o in enumerate(mazo) if o.location.z > -10]:
+        for p in _esquinas(o, 5):
+            if o.parent is cam:
+                continue
+            if abs(p.x) < MESA_X and abs(p.y) < MESA_Y and p.z < TAPA - 0.0005:
+                errores.append(f"{n} atraviesa la mesa (z {p.z:.3f})"); break
+            for (ox, oy, rr, zt) in OBST:
+                if math.hypot(p.x - ox, p.y - oy) < rr and p.z < zt:
+                    errores.append(f"{n} atraviesa un vaso o botella en ({ox:.2f}, {oy:.2f})"); break
+    # apoyadas en la mesa (boca arriba o boca abajo, casi horizontales): no se enciman las de dueños distintos ni con el mazo
+    apoyadas = [(n, k, o) for n, k, o in visibles if o.parent is not cam and abs(math.sin(o.rotation_euler.x)) < 0.05
+                and abs(o.location.z - TAPA) < 0.03]
+    rm = _rect2d(mazo[0]) if mazo[0].location.z > -10 else None
+    for i, (n1, k1, o1) in enumerate(apoyadas):
+        r1 = _rect2d(o1)
+        if rm and _se_tocan(r1, rm):
+            errores.append(f"{n1} se encima con el mazo")
+        for n2, k2, o2 in apoyadas[i + 1:]:
+            if k1 != k2 and _se_tocan(r1, _rect2d(o2)):
+                errores.append(f"{n1} ({k1}) se encima con {n2} ({k2})")
+    if rm:
+        for (ox, oy, rr, zt) in OBST:
+            if any(math.hypot(x - ox, y - oy) < rr for x, y in rm):
+                errores.append("el mazo pisa un vaso o botella")
+    if errores:
+        raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {nombre}: " + "; ".join(sorted(set(errores))))
+    print("cartas OK", nombre, len(visibles), flush=True)
+
 import os as _os
 for tr in TRAB:
     if _os.path.exists(tr["out"]):
@@ -586,20 +655,21 @@ for tr in TRAB:
             for i, n in enumerate(quedan):
                 o = CARTA[n][1]; a = i - (len(quedan) - 1) / 2
                 o.parent = cam
-                o.location = (lado * 0.36 + a * 0.1, -0.33 + abs(a) * 0.02, -1.12 - 0.006 * i)
+                o.location = tuple(ESC * v for v in (lado * 0.36 + a * 0.1, -0.33 + abs(a) * 0.02, -1.12 - 0.006 * i))
                 o.rotation_euler = (math.radians(-12), math.radians(a * -6), math.radians(-a * 11 - lado * 4))
         hechas = [n for n in jugadas if CARTA[n][0] == k]
         for i, n in enumerate(hechas):
             pos, yaw = lugar_jugada(k, i)
             poner(CARTA[n][1], pos, yaw)
+    MZ0 = TAPA + 0.003 if ESC < 1 else MESA_Z
     for i, o in enumerate(mazo):
-        o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i) if (repartido or rt is not None) else (0, 0, -20)
+        o.location = (MAZO_POS[0], MAZO_POS[1], MZ0 + 0.004 * ESC * i) if (repartido or rt is not None) else (0, 0, -20)
         o.rotation_euler = (math.pi, 0, MAZO_YAW)
         if tr.get("sin_mazo"):
             o.location = (0, 0, -20)
     if not repartido and rt is None:      # antes de repartir: el mazo entero en el medio
         for i, o in enumerate(mazo):
-            o.location = (MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.004 * i)
+            o.location = (MAZO_POS[0], MAZO_POS[1], MZ0 + 0.004 * ESC * i)
     if vuelo:
         k = CARTA[vc][0]
         i = len([x for x in jugadas if CARTA[x][0] == k])
@@ -629,6 +699,8 @@ for tr in TRAB:
             o.rotation_euler = (0, 0, math.radians(-22 if o["ceja_x"] < 0 else 22) * (1 if ce > 0 else 0))
             o.location.y = 0.2 + (0.045 if (ce < 0 or sor) else 0)
     poner_cam(camn)
+    if ESC < 1:
+        validar_cartas(tr["out"])
     r.filepath = tr["out"]
     bpy.ops.render.render(write_still=True)
 print("OK", len(TRAB))

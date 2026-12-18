@@ -117,8 +117,11 @@ def palito(nombre, p0, p1, r, m, n=16):
     return o
 
 
-def armar(mat, mat_textura):
+def armar(mat, mat_textura, version=4):
+    """version 5 (18/12, quinta prueba): sin mate ni termo, un vaso de fernet por jugador.
+    Devuelve los obstáculos (x, y, radio, z de arriba) para validar que ninguna carta los atraviese."""
     sacar_mate_viejo()
+    obst = []
     tex = lambda n, f, rug=0.45: _rug(mat_textura(n, os.path.join(AQUI, f)), rug)
 
     # ------------------------------------------------ fernet (esquina claude/grok)
@@ -133,6 +136,7 @@ def armar(mat, mat_textura):
     torno("fernet_tapa", [(0.0165, 0), (0.0165, 0.022), (0.0, 0.022)], mat("tapa_f4", (0.45, 0.06, 0.04), 0.35,
           metal=0.4), (fx, fy, Z + 0.305), tapa_arriba=True)
 
+    obst.append((fx, fy, 0.047, Z + 0.33))
     # ------------------------------------------------ gaseosa de 2,25 (al lado)
     cx, cy = -0.66, 0.57
     cola = mat("cola4", (0.03, 0.008, 0.003), 0.06, trans=0.25)
@@ -143,12 +147,17 @@ def armar(mat, mat_textura):
     torno("cola_tapa", [(0.017, 0), (0.017, 0.018), (0.0, 0.018)], mat("tapa_cola4", (0.75, 0.04, 0.04), 0.4),
           (cx, cy, Z + 0.333), tapa_arriba=True)
 
+    obst.append((cx, cy, 0.059, Z + 0.36))
     # ------------------------------------------------ vasos de fernet con coca
     vaso = mat("vaso4", (0.95, 0.95, 0.95), 0.03, trans=0.95)
     fc = mat("fernet_coca4", (0.06, 0.02, 0.008), 0.08, trans=0.15)
     espuma = mat("espuma4", (0.62, 0.42, 0.26), 0.85)
     hielo = mat("hielo4", (0.88, 0.94, 1.0), 0.05, trans=0.7)
-    for i, (x, y) in enumerate(((-0.52, 0.56), (0.40, -0.58))):
+    # v5: uno por jugador, del lado de la mano izquierda (lejos del abanico y del mazo)
+    VASOS = (((-0.80, 0.36), (-0.36, -0.51), (0.80, -0.36), (0.36, 0.51)) if version >= 5
+             else ((-0.52, 0.56), (0.40, -0.58)))
+    for i, (x, y) in enumerate(VASOS):
+        obst.append((x, y, 0.05, Z + 0.19))
         torno(f"vaso{i}", [(0.0, 0), (0.036, 0.0), (0.037, 0.004), (0.046, 0.17), (0.044, 0.17), (0.034, 0.006),
                            (0.0, 0.006)], vaso, (x, y, Z), tapa_abajo=False)
         torno(f"fc{i}", [(0.0, 0), (0.034, 0.0), (0.0425, 0.13), (0.0, 0.13)], fc, (x, y, Z + 0.007))
@@ -173,6 +182,7 @@ def armar(mat, mat_textura):
         palito(f"pucho{k}", base, base + d * (0.06 + 0.02 * k), 0.0042, blanco)
         palito(f"filtro{k}", base + d * (0.06 + 0.02 * k), base + d * (0.08 + 0.02 * k), 0.0043, filtro)
 
+    obst.append((px, py, 0.06, Z + 0.03))
     # cenicero de vidrio con una colilla y uno prendido apoyado
     ax, ay = 0.57, -0.55
     vidrio_c = mat("cenicero", (0.75, 0.82, 0.8), 0.05, trans=0.85)
@@ -189,6 +199,10 @@ def armar(mat, mat_textura):
     palito("brasa", p_borde - afuera * 0.04 + Vector((0, 0, -0.007)), p_borde - afuera * 0.034 + Vector((0, 0, -0.006)),
            0.0044, mat("brasa", (0.9, 0.25, 0.05), 0.5, emis=((1.0, 0.3, 0.05), 6.0)))
 
+    obst.append((ax, ay, 0.066, Z + 0.035))
+    if version >= 5:
+        print("mesa v5: fernet, gaseosa, 4 vasos, cigarrillos y cenicero (sin mate)")
+        return obst
     # ------------------------------------------------ mate de calabaza y termo (esquina grok/gemini)
     mx, my = 0.62, 0.50
     calabaza = mat("calabaza", (0.33, 0.17, 0.07), 0.55)
@@ -226,6 +240,7 @@ def armar(mat, mat_textura):
     om.data.materials.append(negro)
     bpy.context.scene.collection.objects.link(om)
     print("mesa v4: fernet, gaseosa, vasos, cigarrillos, cenicero, mate y termo")
+    return obst
 
 
 def _rug(m, r):

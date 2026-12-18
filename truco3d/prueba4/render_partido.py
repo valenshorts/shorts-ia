@@ -11,7 +11,12 @@ PARTIDO = os.environ.get("PARTIDO", "p6_partido.json")
 P = json.load(open(os.path.join(AQUI, "..", "partidos", PARTIDO)))
 OUT = os.environ.get("R6", "/tmp/r6")
 ORD = ["claude", "gpt", "gemini", "grok"]   # sentido de juego (antihorario en la mesa)
-GIRO_N = 36          # cuadros del giro del reparto (el montaje los lleva a 60 fps)
+MESA = int(os.environ.get("MESA", 0))
+# 18/12 (5): el giro va a 30 cuadros por segundo de verdad, a 1920x1080 y con las mismas muestras que las tomas altas.
+# Antes eran 36 cuadros a 12 por segundo estirados a 60 con interpolación: eso deformaba los ladrillos y metía ruido.
+GIRO_FPS = 30 if MESA >= 5 else 12
+GIRO_N = 72 if MESA >= 5 else 36     # cuadros del giro del reparto
+ESCALA = 0.55 if MESA >= 5 else 1.0  # tamaño de las cartas (Valentín: más chicas, proporciones reales)
 J = {"claude": (180, .95, -0.3), "gpt": (-90, .66, -0.35), "gemini": (0, .95, -0.35), "grok": (90, .66, 0.35)}
 POSES = {   # nombre: (pose, bocas)
     "n": ({}, (0, 1)),
@@ -27,6 +32,8 @@ def mazo(k):
     th, edge, lat = J[k]
     t = math.radians(th)
     r = edge - 0.22
+    if MESA >= 5:   # a la derecha de quien reparte, lejos de las cartas repartidas y del vaso (que va a la izquierda)
+        r, lat = edge - 0.30, 0.36
     return [round(r * math.cos(t) - lat * math.sin(t), 3), round(r * math.sin(t) + lat * math.cos(t), 3)], th - 90 + 8
 
 
@@ -54,6 +61,18 @@ def giro_cam(n, f):
     return [[round(r * math.cos(t), 4), round(r * math.sin(t), 4), round(z, 4)], [0, 0, 0.72], 24]
 
 
+def reparto_t(f):
+    """Avance del reparto (0 a 1) en el cuadro f del giro."""
+    a, b = (3, GIRO_N - 8) if GIRO_N == 36 else (GIRO_N // 12, GIRO_N - GIRO_N // 6)
+    return round(min(max((f - a) / b, 0), 1), 4)
+
+
+def clave_giro(n):
+    """El giro solo depende de quién reparte, quién es mano y la cámara: se renderiza una vez por clave."""
+    m = P["manos"][n - 1]
+    return (m["reparte"], m["mano"], n % 2)
+
+
 def alta(n, s):
     return f"{OUT}/a_m{n}_{s}.png"
 
@@ -73,7 +92,7 @@ def trabajos():
         t = tiradas(m)
         n = m["n"]
         G = [dict(out=giro(n, f), cam=giro_cam(n, f), jugadas=[], repartido=False, mazo=mz, mazo_yaw=yw,
-                  reparto_t=round(min(max((f - 3) / (GIRO_N - 8), 0), 1), 4),
+                  reparto_t=reparto_t(f),
                   orden_reparto=[ORD[(ORD.index(m["mano"]) + j) % 4] for j in range(4)]) for f in range(GIRO_N)]
         T = [dict(out=alta(n, s), cam=cam_alta(n), jugadas=t[:s], repartido=True, mazo=mz, mazo_yaw=yw)
              for s in range(len(t) + 1)]
@@ -108,12 +127,23 @@ if __name__ == "__main__":
         if f.startswith("cu_") and not os.path.exists(f"{OUT}/{f}"):
             os.symlink(f"/tmp/r5/{f}", f"{OUT}/{f}")
     TR = trabajos()
-    for nombre, k, a in (("alta", 1, ["1920", "1080", "16"]), ("giro", 0, ["1280", "720", "6"])):   # primero las tomas altas
+    giro_res = ["1920", "1080", "16"] if MESA >= 5 else ["1280", "720", "6"]
+    hechos = {}
+    for n in sorted(TR):
+        if n and MESA >= 5:
+            c = clave_giro(n)
+            if c in hechos:      # mismo reparto: los cuadros se reusan
+                for f in range(GIRO_N):
+                    if not os.path.lexists(giro(n, f)):
+                        os.symlink(giro(hechos[c], f), giro(n, f))
+            else:
+                hechos[c] = n
+    for nombre, k, a in (("alta", 1, ["1920", "1080", "16"]), ("giro", 0, giro_res)):   # primero las tomas altas
       for n in sorted(TR):
         m = P["manos"][max(n, 1) - 1]
         g = f"{OUT}/guion_m{n}.json"
-        json.dump(dict(manos=m["cartas"], set="patio", estilo_video="santi", marcas=False, bebida="mate",
-                       mesa=int(os.environ.get("MESA", 0))), open(g, "w"))
+        json.dump(dict(manos=m["cartas"], set="patio", estilo_video="santi", marcas=False,
+                       bebida="mate", escala_cartas=ESCALA, mesa=MESA), open(g, "w"))   # el juego de mate del patio lo saca mesa_props
         for T in (TR[n][k],):
             T = [t for t in T if not os.path.exists(t["out"])]
             if not T:
