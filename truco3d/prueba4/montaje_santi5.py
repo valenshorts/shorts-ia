@@ -254,7 +254,7 @@ TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO")
 NIVEL = {"TRUCO": "TRUCO", "QUIERO RETRUCO": "RETRUCO", "QUIERO VALE CUATRO": "VALE CUATRO"}
 D_REPARTO = GIRO_N / GIRO_FPS + 0.25
 D_CIERRE = 9.0
-D_TIRO = 0.22          # el giro se renderizó a 12 cuadros por segundo
+D_TIRO = 0.33          # 18/12 (6): 10 cuadros del tiro 3D a 30 fps
 
 def cara_de(e):
     if e.get("respuesta") == "no_quiero" or "son_buenas" in e:
@@ -730,7 +730,6 @@ def carta_3d(lz, cam, centro, R, nombre, alto=None, a=1.0):
         lz.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2 + 6 * k)), (x0 + int(3 + 26 * k), y0 + int(4 + 34 * k)))
     lz.alpha_composite(con_alfa(out, a), (x0, y0))
 
-D_TIRO = 0.22
 def vuelo_carta(lz, cam, s, t, mz=(1.0, 0.5, 0.5)):
     """Como Santi: la carta aparece boca arriba apenas arriba de su lugar, con su sombra, y cae (sin vuelo ni vuelta);
     un giro chiquito mientras baja."""
@@ -837,12 +836,67 @@ def hud(lz, s, t, pts, p_ant=None, u=1.0, pop=None, quedan=None, jug=None, baza_
     for k in ORDEN:
         panel(lz, k, s, t, quedan, act, hab if s["quien"] == k else None, pop)
 
+D_MUESTRA = 0.6
+
+def tiro_js(n, k):
+    return f"{R6}/tiro_m{n}_{k}.json"
+
+def mesa_js(n):
+    return f"{R6}/muestra_m{n}.json"
+
+def mesa_still(n):
+    return f"{R6}/mesa_m{n}.png"
+
+_SM = {}
+def seg_muestra(n):
+    if n not in _SM:
+        _SM[n] = next((x for x in SEGS if x.get("mano_n") == n and x.get("muestra") and x.get("tipo") != "cierre"), None)
+    return _SM[n]
+
+_MASK = {}
+def parche(base, js, u):
+    """Pega el cuadro del recorte renderizado en 3D (tiro o muestra) sobre la toma, con el borde fundido."""
+    d = json.load(open(js))
+    N = d["frames"]
+    f = min(N - 1, max(0, int(u * N)))
+    ruta = js[:-5] + f"_{f:02d}.png"
+    if not os.path.exists(ruta):
+        return base
+    im = Image.open(ruta).convert("RGB")
+    if im.size != (d["x1"] - d["x0"], d["y1"] - d["y0"]):
+        im = im.resize((d["x1"] - d["x0"], d["y1"] - d["y0"]), Image.LANCZOS)
+    if im.size not in _MASK:
+        m = Image.new("L", im.size, 0)
+        b = 22
+        ImageDraw.Draw(m).rectangle((b, b, im.width - 1 - b, im.height - 1 - b), fill=255)
+        _MASK[im.size] = m.filter(ImageFilter.GaussianBlur(b / 2))
+    out = base.copy()
+    out.paste(im, (d["x0"], d["y0"]), _MASK[im.size])
+    return out
+
+def zoom_muestra(s, cam, zb, xb, u):
+    q = s["quien"]
+    (hx, hy), _ = cam(Pw(q, JUG[q][2] - 0.17, TAPA))
+    z = zb + 0.16 * u
+    return z, xb + (hx / W - xb) * u * 0.75, 0.5 + (hy / H - 0.5) * u * 0.75
+
 def toma_alta(s, t, tl, D):
     """La toma alta de la mano, con el estado de la mesa; empuja despacio (o hacia el que piensa)."""
     n = s["mano_n"]
     est = s["est"] + (1 if "tira" in s and t >= s["t_tiro"] + s["d_vuelo"] else 0)
     cam = CAM[cam_alta(n)]
     base = foto(alta(n, est))
+    sm = seg_muestra(n)
+    if "tira" in s and 0 <= t - s["t_tiro"] < s["d_vuelo"] and os.path.exists(tiro_js(n, s["est"] + 1)):
+        # 18/12 (6): la carta tirada es 3D (sombra y luz reales), cuadro por cuadro, pegada sobre la toma alta
+        base = parche(base, tiro_js(n, s["est"] + 1), (t - s["t_tiro"]) / s["d_vuelo"])
+    elif sm is not None and os.path.exists(mesa_js(n)) and SEGS.index(s) >= SEGS.index(sm):
+        u_m = (t - sm["t0"] - 0.05) / D_MUESTRA
+        if s is sm and u_m < 1:
+            if u_m >= 0:
+                base = parche(base, mesa_js(n), u_m)
+        else:
+            base = foto(mesa_still(n))
     # deriva lenta y continua (depende del tiempo del video, no del segmento): la mesa nunca queda quieta
     zb = 1.03 + 0.025 * math.sin(t * 0.35)
     xb = 0.5 + 0.012 * math.sin(t * 0.23)
@@ -852,12 +906,10 @@ def toma_alta(s, t, tl, D):
         z = zb + 0.14 * u
         cx = xb + (hx / W - xb) * u * 0.9
         cy = 0.5 + (hy / H - 0.5) * u * 0.9
-    elif s.get("muestra"):         # se acerca a donde están las cartas del que muestra
-        (hx, hy), _ = cam(Pw(s["quien"], 0.34, TAPA))
-        u = ease(tl / max(D, 0.5))
-        z = zb + 0.10 * u
-        cx = xb + (hx / W - xb) * u * 0.6
-        cy = 0.5 + (hy / H - 0.5) * u * 0.6
+    elif s.get("muestra"):         # se acerca a las dos cartas del tanto, separadas en la mesa
+        z, cx, cy = zoom_muestra(s, cam, zb, xb, ease(tl / max(D, 0.5)))
+    elif s["tipo"] == "puntos" and sm is not None and SEGS.index(s) > SEGS.index(sm):
+        z, cx, cy = zoom_muestra(sm, cam, zb, xb, 1.0)          # sigue en el mismo lugar: sin salto
     elif s["tipo"] == "puntos":    # al contar los puntos la cámara sigue empujando despacio: nada queda congelado
         a, b = s["tramo"]
         u = ease((t - a) / max(b - a, 0.5))
@@ -953,7 +1005,7 @@ def cuadro(nf):
         return fin(lz, t, ov)
     # toma alta
     lz, cam, mz = toma_alta(s, t, tl, D)
-    if "tira" in s:
+    if "tira" in s and not os.path.exists(tiro_js(n, s["est"] + 1)):
         vuelo_carta(lz, cam, s, t, mz)
     hab = habla_de(s, t)
     if hab and s["quien"] in JUG and not s.get("piensa"):
@@ -970,7 +1022,7 @@ def cuadro(nf):
     elif tp == "tanto_gana":
         q = s["quien"]
         aviso(ov, [("ENVIDO PARA", (255, 255, 255), 22), (f"{CORTO[q]} CON {s['tanto']}", COL[q], 26)], tl, D)
-    if s.get("muestra"):
+    if s.get("muestra") and not os.path.exists(mesa_js(n)):
         muestra_cartas(lz, ov, s, t)
     if tp in ("linea", "narra"):
         subt(ov, s, t, etiqueta=tp == "linea")
@@ -1355,6 +1407,25 @@ def musica_final(dur):
     out = pb(out, 2)
     return out / (np.abs(out).max() + 1e-6)
 
+def musica_menu(dur):
+    """18/12 (6): de fondo en el final va la música del menú del sitio de truco (la que generó Valentín), en loop."""
+    ruta = os.path.join(REPO, "demo", "truco", "sonidos", "musica_menu.mp3")
+    assert os.path.exists(ruta), "falta demo/truco/sonidos/musica_menu.mp3"
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", ruta, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    n = int(dur * SR)
+    if len(x) < n:                       # loop con un fundido corto en la unión
+        xf = int(0.3 * SR)
+        out = x.copy()
+        while len(out) < n:
+            r = np.linspace(0, 1, xf, dtype=np.float32)
+            out[-xf:] = out[-xf:] * (1 - r) + x[:xf] * r
+            out = np.concatenate([out, x[xf:]])
+        x = out
+    x = x[:n]
+    return x / (np.abs(x).max() + 1e-6)
+
 def audio():
     N = int((TOTAL + 0.5) * SR)
     voz, pista = np.zeros(N, np.float32), np.zeros(N, np.float32)
@@ -1394,7 +1465,7 @@ def audio():
             mezclar(pista, CHASQ * 0.16, s["t0"] + 0.15)
     # música propia en el final (pedido 18/12)
     c = next(x for x in SEGS if x["tipo"] == "cierre")
-    m = musica_final(D_CIERRE + 0.6)
+    m = musica_menu(D_CIERRE + 0.6)
     # más baja (pedido 18/12): por debajo de las voces, entra y sale con fundidos, sin saltos
     m *= np.clip(np.arange(len(m)) / (0.6 * SR), 0, 1)
     m *= np.clip((len(m) - np.arange(len(m))) / (1.8 * SR), 0, 1)

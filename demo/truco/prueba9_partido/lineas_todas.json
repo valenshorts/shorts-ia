@@ -1028,5 +1028,55 @@
   "i": 205,
   "quien": "claude",
   "texto": "La revancha la calculo yo."
+ },
+ {
+  "i": 206,
+  "quien": "grok",
+  "texto": "Siete de oro, y GPT tiene el siete de espada. Hay que presionarlos."
+ },
+ {
+  "i": 207,
+  "quien": "gemini",
+  "texto": "Van veintinueve. Si esperamos, se termina solo. Está para cantarle."
+ },
+ {
+  "i": 208,
+  "quien": "grok",
+  "texto": "Nos falta un punto. Primero los puntos: si no los aceptan, ganamos."
+ },
+ {
+  "i": 209,
+  "quien": "grok",
+  "texto": "Once, diez y un cuatro. Si acepto y perdemos, les doy dos. Mejor uno solo."
+ },
+ {
+  "i": 210,
+  "quien": "grok",
+  "texto": "Tengo poco, pero nos falta un punto. Si no la aceptan, se terminó."
+ },
+ {
+  "i": 211,
+  "quien": "grok",
+  "texto": "¡Falta envido!"
+ },
+ {
+  "i": 212,
+  "quien": "gpt",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 213,
+  "quien": "gemini",
+  "texto": "Veintitrés son mejores."
+ },
+ {
+  "i": 214,
+  "quien": "gemini",
+  "texto": "Veintitrés en mesa."
+ },
+ {
+  "i": 215,
+  "quien": "gpt",
+  "texto": "¡Pará! Falta envido."
  }
 ]
