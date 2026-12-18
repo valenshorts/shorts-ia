@@ -876,7 +876,7 @@ def parche(base, js, u):
 
 def zoom_muestra(s, cam, zb, xb, u):
     q = s["quien"]
-    (hx, hy), _ = cam(Pw(q, JUG[q][2] - 0.17, TAPA))
+    (hx, hy), _ = cam(Pw(q, max(JUG[q][2] - 0.30, 0.42), TAPA, -0.1))
     z = zb + 0.16 * u
     return z, xb + (hx / W - xb) * u * 0.75, 0.5 + (hy / H - 0.5) * u * 0.75
 

@@ -686,7 +686,8 @@ def mezcla(a, b, u, alto=0.0, giro=0.0, salida=False):
     return Vector(pa).lerp(Vector(pb), e) + Vector((0, 0, alto * math.sin(math.pi * u))), q.to_euler()
 
 def lugar_muestra(k, j):
-    return P(k, JUG[k]["edge"] - 0.17, TAPA + 0.003, 0.085 * (2 * j - 1)), math.radians(JUG[k]["th"] - 90)
+    # 18/12 (6): más adentro y corridas al lado opuesto a la mano, así la mano que queda no tapa ninguna
+    return P(k, max(JUG[k]["edge"] - 0.30, 0.42), TAPA + 0.003, -0.1 + 0.085 * (2 * j - 1)), math.radians(JUG[k]["th"] - 90)
 
 def plan_secuencia(tr):
     """Poses de ida y vuelta de lo que se mueve: {carta: (pose0, pose1)}, cuánto se levanta y cuánto gira."""
