@@ -1,0 +1,70 @@
+name: Sonido de fondo (ElevenLabs)
+# 18/12: genera un efecto o ambiente con la API de efectos de sonido de ElevenLabs y lo guarda en el repo.
+# Valentín pidió (18/12 05:27) un fondo de patio argentino con pajaritos para el video de truco.
+# Anota cuántos créditos usó (saldo antes y después).
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Descripción del sonido (en inglés suele andar mejor)"
+        required: true
+      segundos:
+        description: "Duración en segundos (0.5 a 30)"
+        required: true
+        default: "18"
+      loop:
+        description: "true para que empalme en loop"
+        required: true
+        default: "true"
+      salida:
+        description: "Archivo de salida (mp3), ej. demo/truco/sonidos/patio.mp3"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  sonido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar
+        env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+          TEXTO: ${{ github.event.inputs.texto }}
+          SEG: ${{ github.event.inputs.segundos }}
+          LOOP: ${{ github.event.inputs.loop }}
+          SALIDA: ${{ github.event.inputs.salida }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          K = os.environ["ELEVEN_API_KEY"]
+          def saldo():
+              try:
+                  r = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": K})
+                  return json.loads(urllib.request.urlopen(r, timeout=30).read())["character_count"]
+              except Exception as e:
+                  print("no se pudo leer el saldo:", e); return None
+          a = saldo()
+          body = dict(text=os.environ["TEXTO"], duration_seconds=float(os.environ["SEG"]),
+                      loop=os.environ["LOOP"].lower() == "true", prompt_influence=0.5, model_id="eleven_text_to_sound_v2")
+          r = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_192",
+                                     data=json.dumps(body).encode(), method="POST",
+                                     headers={"xi-api-key": K, "Content-Type": "application/json"})
+          audio = urllib.request.urlopen(r, timeout=180).read()
+          s = os.environ["SALIDA"]; os.makedirs(os.path.dirname(s), exist_ok=True)
+          open(s, "wb").write(audio)
+          b = saldo()
+          usado = (b - a) if a is not None and b is not None else None
+          json.dump(dict(texto=body["text"], segundos=body["duration_seconds"], loop=body["loop"], creditos=usado),
+                    open(s + ".json", "w"), ensure_ascii=False, indent=1)
+          print("guardado", s, len(audio), "bytes; créditos usados:", usado)
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A demo/
+          git commit -qm "Sonido ElevenLabs: ${{ github.event.inputs.salida }}" || exit 0
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
