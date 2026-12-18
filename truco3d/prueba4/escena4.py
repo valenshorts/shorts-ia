@@ -685,9 +685,115 @@ def mezcla(a, b, u, alto=0.0, giro=0.0, salida=False):
         q = Quaternion((0, 0, 1), math.radians(giro) * math.sin(math.pi * u)) @ q
     return Vector(pa).lerp(Vector(pb), e) + Vector((0, 0, alto * math.sin(math.pi * u))), q.to_euler()
 
+MUESTRA_POS = {}    # k -> (r, lat del centro del par), elegido por elegir_muestra para la cámara de la toma
+def muestra_base(k):
+    return max(JUG[k]["edge"] - 0.30, 0.42), -0.1
+
 def lugar_muestra(k, j):
     # 18/12 (6): más adentro y corridas al lado opuesto a la mano, así la mano que queda no tapa ninguna
-    return P(k, max(JUG[k]["edge"] - 0.30, 0.42), TAPA + 0.003, -0.1 + 0.085 * (2 * j - 1)), math.radians(JUG[k]["th"] - 90)
+    r, lc = MUESTRA_POS.get(k, muestra_base(k))
+    return P(k, r, TAPA + 0.003, lc + 0.085 * (2 * j - 1)), math.radians(JUG[k]["th"] - 90)
+
+def _rect_grande(o, m):
+    pts = _rect2d(o)
+    cx = sum(x for x, _ in pts) / 4; cy = sum(y for _, y in pts) / 4
+    out = []
+    for x, y in pts:
+        dx, dy = x - cx, y - cy; d = math.hypot(dx, dy) or 1
+        out.append((x + dx / d * m, y + dy / d * m))
+    return out
+
+def _dentro(px, py, poli):
+    s = None
+    for i in range(4):
+        x1, y1 = poli[i]; x2, y2 = poli[(i + 1) % 4]
+        c = (x2 - x1) * (py - y1) - (y2 - y1) * (px - x1)
+        if s is None:
+            s = c > 0
+        elif (c > 0) != s:
+            return False
+    return True
+
+def _dist_rect(px, py, poli):
+    if _dentro(px, py, poli):
+        return 0.0
+    best = 9.0
+    for i in range(4):
+        x1, y1 = poli[i]; x2, y2 = poli[(i + 1) % 4]
+        vx, vy = x2 - x1, y2 - y1; L = vx * vx + vy * vy or 1
+        t = max(0, min(1, ((px - x1) * vx + (py - y1) * vy) / L))
+        best = min(best, math.hypot(px - x1 - t * vx, py - y1 - t * vy))
+    return best
+
+def problemas_muestra(cartas):
+    """Con las cartas del tanto ya apoyadas: (choques en la mesa, puntos tapados vistos desde la cámara).
+    18/12 (6b): en la sexta prueba un vaso quedaba delante de una carta del tanto y la mano de Claude tapaba otra."""
+    choques = []
+    objs = {n: CARTA[n][1] for n in cartas}
+    nombres = set()
+    for o in objs.values():
+        nombres.add(o.name); nombres.update(c.name for c in o.children)
+    nombres.update(g.name for g in BRILLOS)
+    for n, o in objs.items():
+        rg = _rect_grande(o, 0.02)
+        for (ox, oy, rr, zt) in OBST:
+            if _dist_rect(ox, oy, rg) < rr + 0.06:
+                choques.append(f"{n} junto a un vaso o botella")
+        for n2, (k2, o2) in CARTA.items():
+            if n2 in objs or o2.location.z < -10 or o2.parent is cam:
+                continue
+            if abs(o2.location.z - TAPA) < 0.03 and abs(math.sin(o2.rotation_euler.x)) < 0.05 and _se_tocan(rg, _rect2d(o2)):
+                choques.append(f"{n} se encima con {n2}")
+        if mazo[0].location.z > -10 and _se_tocan(rg, _rect2d(mazo[0])):
+            choques.append(f"{n} se encima con el mazo")
+    dg = bpy.context.evaluated_depsgraph_get()
+    org = cam.matrix_world.translation
+    tapados = 0; fuera = 0
+    for o in objs.values():
+        bpy.context.view_layer.update()
+        caras = [c for c in o.children if c.type == "MESH" and abs(c.scale.x - CW) < 1e-6]
+        mw = caras[0].matrix_world
+        for i in range(7):
+            for j in range(7):
+                # la cara de la carta y un poco del brillo que la recuadra
+                p = mw @ Vector((-0.62 + 1.24 * i / 6, -0.58 + 1.16 * j / 6, 0))
+                p = Vector((p.x, p.y, max(p.z, TAPA + 0.004)))
+                v = world_to_camera_view(sc, cam, p)
+                if not (0.02 < v.x < 0.98 and 0.02 < v.y < 0.98 and v.z > 0):
+                    fuera += 1; continue
+                d = p - org; L = d.length
+                hit, loc, nor, idx, ob, mt = sc.ray_cast(dg, org, d.normalized(), distance=L - 0.006)
+                if hit and ob.name not in nombres and getattr(ob, "original", ob).name not in nombres:
+                    tapados += 1
+    return choques, tapados + fuera
+
+def elegir_muestra(tr):
+    """Busca dónde apoyar las dos cartas del tanto: sin vasos, botellas, mazo ni otras cartas al lado, y que
+    desde la cámara de la toma nada las tape (ni un vaso ni la mano que queda)."""
+    k = tr["muestra"]["quien"]; cartas = tr["muestra"]["cartas"]
+    r0, l0 = muestra_base(k)
+    mejor = None
+    for dr in (0.0, -0.05, -0.10, 0.05, -0.15):
+        for lc in (-0.10, -0.05, 0.0, -0.15, 0.05, 0.10, -0.20):
+            r = r0 + dr
+            if r < 0.30 or r > JUG[k]["edge"] - 0.17:
+                continue
+            MUESTRA_POS[k] = (r, lc)
+            pl, mv, al, gi = plan_secuencia(tr)
+            aplicar(pl, mv, 1.0, 0.0, 0.0, 1.0, cartas)
+            ch, tp = problemas_muestra(cartas)
+            puntaje = 1000 * len(ch) + tp + abs(dr) * 10 + abs(lc - l0) * 10
+            if mejor is None or puntaje < mejor[0]:
+                mejor = (puntaje, r, lc, ch, tp)
+            if not ch and tp == 0:
+                break
+        if mejor and not mejor[3] and mejor[4] == 0:
+            break
+    _, r, lc, ch, tp = mejor
+    if ch or tp:
+        raise SystemExit(f"MUESTRA: no hay lugar limpio para {cartas} de {k}: {ch[:3]} tapados {tp}")
+    MUESTRA_POS[k] = (r, lc)
+    print(f"muestra de {k}: r {r:.2f} lat {lc:+.2f} (sin choques ni nada que tape)", flush=True)
 
 def plan_secuencia(tr):
     """Poses de ida y vuelta de lo que se mueve: {carta: (pose0, pose1)}, cuánto se levanta y cuánto gira."""
@@ -750,6 +856,8 @@ def _puntos_mueven(objs):
     return pts
 
 def secuencia(tr):
+    if tr["tipo"] == "muestra":
+        elegir_muestra(tr)
     plan, mover, alto0, giro = plan_secuencia(tr)
     N = tr["frames"]
     muestra = tr["tipo"] == "muestra"
@@ -795,7 +903,10 @@ def secuencia(tr):
         r.filepath = f"{base}_{f:02d}.png"
         bpy.ops.render.render(write_still=True)
     r.use_border = False
-    json.dump(dict(x0=x0, y0=y0, x1=x1, y1=y1, frames=N, alto=alto), open(tr["out"], "w"))
+    extra = {}
+    if muestra:
+        extra = dict(r=MUESTRA_POS[tr["muestra"]["quien"]][0], lat=MUESTRA_POS[tr["muestra"]["quien"]][1])
+    json.dump(dict(x0=x0, y0=y0, x1=x1, y1=y1, frames=N, alto=alto, **extra), open(tr["out"], "w"))
     print("secuencia OK", tr["out"], (x0, y0, x1, y1), flush=True)
 
 import os as _os
@@ -900,6 +1011,7 @@ for tr in TRAB:
         secuencia(tr)
         continue
     if tr.get("muestra_fija"):      # toma con las cartas del tanto ya apoyadas y brillando
+        elegir_muestra(dict(tr, tipo="muestra", muestra=tr["muestra_fija"]))
         pl, mv, al, gi = plan_secuencia(dict(tr, tipo="muestra", muestra=tr["muestra_fija"]))
         aplicar(pl, mv, 1.0, al, gi, 1.0, tr["muestra_fija"]["cartas"])
     if ESC < 1:

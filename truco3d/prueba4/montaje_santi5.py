@@ -876,7 +876,11 @@ def parche(base, js, u):
 
 def zoom_muestra(s, cam, zb, xb, u):
     q = s["quien"]
-    (hx, hy), _ = cam(Pw(q, max(JUG[q][2] - 0.30, 0.42), TAPA, -0.1))
+    r, lat = max(JUG[q][2] - 0.30, 0.42), -0.1
+    if os.path.exists(mesa_js(s["mano_n"])):        # 18/12 (6b): el lugar que eligió el render (sin nada que tape)
+        d = json.load(open(mesa_js(s["mano_n"])))
+        r, lat = d.get("r", r), d.get("lat", lat)
+    (hx, hy), _ = cam(Pw(q, r, TAPA, lat))
     z = zb + 0.55 * u              # bien cerca: que se lean las dos cartas del tanto
     return z, xb + (hx / W - xb) * u * 0.95, 0.5 + (hy / H - 0.5) * u * 0.95
 
