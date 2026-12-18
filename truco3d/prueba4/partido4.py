@@ -117,7 +117,7 @@ def simular(manos, bazas, trick, orden, mano_eq):
 
 
 class Mano4:
-    def __init__(self, rng, srng, puntos, n, reparte, a=30):
+    def __init__(self, rng, srng, puntos, n, reparte, a=30, cartas=None):
         self.rng, self.puntos, self.n, self.a = rng, puntos, n, a
         self.reparte = reparte
         self.seq = orden_desde(J[(J.index(reparte) + 1) % 4])
@@ -130,6 +130,11 @@ class Mano4:
         for _ in range(3):
             for p in self.seq:
                 self.cartas[p].append(mazo.pop())
+        if cartas:                              # 18/12 (5): se repiten las cartas de un partido ya jugado
+            self.cartas = {p: list(cartas[p]) for p in J}
+        # 18/12 (5): lo que cada uno dijo de tantos en voz alta (lo saben todos): r -> ("=", n) o ("<=", n)
+        self.info = {}
+        self.combo = None
         self.quedan = {p: list(v) for p, v in self.cartas.items()}
         self.jugadas = {p: [] for p in J}
         self.eventos = []
@@ -171,7 +176,19 @@ class Mano4:
         rivales = [p for p in J if EQ[p] != EQ[q]]
         resto = [c for c in MAZO if c not in self.vistas(q)]
         out = []
-        for _ in range(n * 6):
+        f0 = filtro_rival
+        if any(r in self.info for r in rivales):
+            # 18/12 (5): lo que el rival dijo de tantos vale. Si dijo 28 y tiró el 7 de espada y el 7 de basto, la que
+            # le queda es un ancho. Valentín: "no tiene sentido" cantar retruco sin hacer esa cuenta.
+            def filtro_rival(d, f0=f0):
+                for r in rivales:
+                    if r in self.info:
+                        op, v = self.info[r]
+                        e = envido(self.jugadas[r] + d[r])
+                        if (op == "=" and e != v) or (op == "<=" and e > v) or (op == ">=" and e < v):
+                            return False
+                return f0 is None or f0(d)
+        for _ in range(n * (60 if f0 is not filtro_rival else 6)):
             pool = self.rng.sample(resto, sum(len(self.quedan[r]) for r in rivales))
             d, i = {}, 0
             for r in rivales:
@@ -182,6 +199,8 @@ class Mano4:
                 out.append(d)
             if len(out) >= n:
                 break
+        if not out and f0 is not filtro_rival:
+            out = self._sortear_tantos(q, rivales, resto, n)
         if not out:
             for _ in range(n // 2):
                 pool = self.rng.sample(resto, sum(len(self.quedan[r]) for r in rivales))
@@ -189,6 +208,30 @@ class Mano4:
                 for r in rivales:
                     k = len(self.quedan[r]); d[r] = pool[i:i + k]; i += k
                 out.append(d)
+        return out
+
+    def _sortear_tantos(self, q, rivales, resto, n):
+        """Si al azar no sale ninguna mano que cuadre con los tantos dichos, se arman a mano (todas las combinaciones)."""
+        import itertools
+        por = {}
+        for r in rivales:
+            k = len(self.quedan[r])
+            ok = []
+            for comb in itertools.combinations(resto, k):
+                if r in self.info:
+                    op, v = self.info[r]
+                    e = envido(self.jugadas[r] + list(comb))
+                    if (op == "=" and e != v) or (op == "<=" and e > v) or (op == ">=" and e < v):
+                        continue
+                ok.append(list(comb))
+            por[r] = ok
+        out = []
+        for _ in range(n * 20):
+            d = {r: self.rng.choice(por[r]) for r in rivales if por[r]}
+            if len(d) == len(rivales) and not set(d[rivales[0]]) & set(d[rivales[1]]):
+                out.append(d)
+            if len(out) >= n:
+                break
         return out
 
     def p_mano(self, q, filtro_rival=None, n=70):
@@ -250,12 +293,15 @@ class Mano4:
             v += {"envido": 2, "envido envido": 2, "real envido": 3}[c]
         return v
 
-    def ronda_envido(self, q):
+    def ronda_envido(self, q, combo_ok=True):
         """q es pie, todavía no tiró: decide si canta el envido."""
         if self.env_cerrado or self.truco_quiero or self.jugadas[q] or self.pie[EQ[q]] != q:
             return False
         eq = EQ[q]
         e_mio = max(self.env_jugador(q), self.env_jugador(COMP[q]))
+        # 18/12 (5, Valentín): con 29 o más y cartas para el truco, se canta "envido y truco" todo junto
+        if combo_ok and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
+            return self.ronda_combo(q)
         no_canto = self.V(eq)
         opciones = {}
         for canto in ("envido", "real envido", "falta envido"):
@@ -342,6 +388,37 @@ class Mano4:
                 self.env_res = dict(querido=False, valor=v_no, ganador=EQ[cadena[-1][0]], cadena=vals)
             return True
 
+    def ronda_combo(self, q):
+        """ "¡Envido y truco!" Respuestas: "Quiero los dos", "No quiero", "Paso el primero, quiero el segundo"
+        (solo el truco) o "Paso el segundo, quiero el primero" (solo el envido)."""
+        eq = EQ[q]
+        resp = self.pie[OTRO_EQ[eq]]
+        er = EQ[resp]
+        self.ev(q, "canto", canto="ENVIDO Y TRUCO", farol=False, marca=None, chance=round(self.p_mano(q), 2))
+        self.info[q] = (">=", 29)     # todos saben que el que canta envido y truco tiene 29 o más
+        # el envido
+        pw = self.p_envido(resp, lambda su: su >= 26, 120)
+        ev_q = pw * self.V(er, 2) + (1 - pw) * self.V(er, 0, 2)
+        e_r = max(self.env_jugador(resp), self.env_jugador(COMP[resp]))
+        env_si = ev_q >= self.V(er, 0, 1) or e_r >= 28
+        # el truco: lo contesta junto con el envido, antes de oír los tantos
+        pr = self.p_mano(resp, self.filtro_fuerte(eq, PERS[q]["farol"]))
+        truco_si = pr * self.V(er, 2) + (1 - pr) * self.V(er, 0, 2) >= self.V(er, 0, 1)
+        self.ev(resp, "respuesta_doble", envido=env_si, truco=truco_si)
+        self.env_cerrado = True
+        if env_si:
+            gan_eq, gan_p = self.ganador_envido()
+            self.env_res = dict(querido=True, valor=2, ganador=gan_eq, jugador=gan_p, cadena=["envido"], falta=None)
+            self.decir_tantos()
+        else:
+            self.env_res = dict(querido=False, valor=1, ganador=eq, cadena=["envido"])
+        if truco_si:
+            self.truco_val, self.truco_quiero, self.truco_nivel = 2, er, 1
+        else:
+            self.ganador = eq
+            self.valor_final, self.motivo = 1, "no quiso el truco"
+        return True
+
     def p_envido_sin(self, q, thr):
         """Chance de que la otra pareja NO llegue a thr de envido (desde los ojos de q)."""
         return 1 - self._p_rival_llega(q, thr)
@@ -360,22 +437,47 @@ class Mano4:
             ok += mx >= thr
         return ok / n
 
+    def cartas_tanto(self, p):
+        """Las cartas que forman el tanto de p (las dos del mismo palo, o la más alta si no tiene)."""
+        m = self.cartas[p]
+        v = lambda c: 0 if num(c) >= 10 else num(c)
+        e = envido(m)
+        for i in range(3):
+            for j in range(i + 1, 3):
+                a, b = m[i], m[j]
+                if a[-1] == b[-1] and 20 + v(a) + v(b) == e:
+                    return [a, b]
+        return [max(m, key=v)]
+
     def decir_tantos(self):
         """18/12 (Valentín): los tantos se dicen en orden de mano. El primero dice "tengo N"; cada uno de los que
         siguen, si tiene más que el mejor dicho hasta ahí, dice "N son mejores"; si no, "paso". Empate: gana el
         más cerca del mano (el que habló antes), así que con igual se dice "paso"."""
+        # 18/12 (5): el que no puede ganar y su pareja va perdiendo dice "son buenas" (sin decir cuánto tiene).
+        # Si su compañero ya va ganando, dice "paso". Lo que se dice en voz alta lo saben todos (self.info).
         mejor, mejor_p = -1, None
+        ini = len(self.eventos)
         for p in self.seq:
             e = self.env_jugador(p)
             if mejor_p is None:
                 self.ev(p, "tanto", tanto=e)
                 mejor, mejor_p = e, p
+                self.info[p] = ("=", e)
             elif e > mejor:
                 self.ev(p, "son_mejores", tanto=e, contra=mejor)
                 mejor, mejor_p = e, p
-            else:
+                self.info[p] = ("=", e)
+            elif EQ[mejor_p] == EQ[p]:
                 self.ev(p, "paso", tanto=e, contra=mejor)
+            else:
+                self.ev(p, "son_buenas", tanto=e, contra=mejor)
+                self.info[p] = ("<=", mejor)
+        # 18/12 (5): todo envido termina con un "son buenas" del que pierde
+        if not any(e["tipo"] == "son_buenas" for e in self.eventos[ini:]):
+            p = self.pie[OTRO_EQ[EQ[mejor_p]]]
+            self.ev(p, "son_buenas", tanto=self.env_jugador(p), contra=mejor)
         self.ev(mejor_p, "gana_tanto", tanto=mejor)
+        self.tanto_gana = (mejor_p, mejor)
 
     # -------------------------------------------------------------- truco
     def ronda_truco(self, q):
@@ -403,7 +505,7 @@ class Mano4:
             resp = self.pie[OTRO_EQ[EQ[q]]]
             if nivel == 0 and not self.bazas and not self.env_cerrado and not self.jugadas[resp]:
                 n0 = len(self.eventos)
-                if self.ronda_envido(resp):
+                if self.ronda_envido(resp, combo_ok=False):
                     e0 = self.eventos[n0]
                     if e0.get("tipo") == "canto" and e0.get("canto") == "ENVIDO" and e0.get("quien") == resp:
                         e0["primero"] = True     # "¡Pará! El envido está primero" YA es el envido cantado
@@ -476,6 +578,8 @@ class Mano4:
                 if nb == 0 and q in self.seq[2:]:
                     self.ronda_envido(q)
                     self.env_paso.add(q)
+                    if self.ganador:
+                        return
                 self.ronda_truco(q)
                 if self.ganador:
                     return
@@ -496,7 +600,15 @@ class Mano4:
             sale = sale_p
         self.ganador, self.valor_final, self.motivo = self.mano_eq, self.truco_val, "todo pardo"
 
+    def mostrar_tanto(self):
+        """18/12 (5): el que ganó el envido querido muestra las cartas en la mesa ("veintiocho en mesa").
+        Si no las muestra, todo lo cantado va para el rival: acá siempre las muestra."""
+        if self.env_res and self.env_res.get("querido") and getattr(self, "tanto_gana", None):
+            p, t = self.tanto_gana
+            self.ev(p, "muestra", tanto=t, cartas=self.cartas_tanto(p))
+
     def anotar(self):
+        self.mostrar_tanto()
         fin = False
         if self.env_res:
             e = self.env_res
@@ -526,6 +638,9 @@ def texto(m):
         elif t == "tanto": L.append(f"  {q}: {e['tanto']}")
         elif t == "son_mejores": L.append(f"  {q}: {e['tanto']} son mejores")
         elif t == "paso": L.append(f"  {q}: paso ({e['tanto']})")
+        elif t == "son_buenas": L.append(f"  {q}: son buenas ({e['tanto']})")
+        elif t == "muestra": L.append(f"  {q}: {e['tanto']} en mesa {e['cartas']}")
+        elif t == "respuesta_doble": L.append(f"  {q}: envido {'sí' if e['envido'] else 'no'}, truco {'sí' if e['truco'] else 'no'}")
         elif t == "truco_anulado": L.append(f"  ({q}: el truco quedó sin cantar)")
         elif t == "gana_tanto": L.append(f"    → envido para {q} con {e['tanto']}")
         elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!")
@@ -535,15 +650,17 @@ def texto(m):
     return "\n".join(L)
 
 
-def partido(a=30, semilla=None):
+def partido(a=30, semilla=None, repetir=None):
     srng = random.SystemRandom()
+    viejas = [m["cartas"] for m in json.load(open(repetir))["manos"]] if repetir else []
     semilla = semilla if semilla is not None else srng.randrange(10 ** 9)
     rng = random.Random(semilla)
     puntos = {"A": 0, "B": 0}
     reparte = "grok"
     manos = []
     while max(puntos.values()) < a and len(manos) < 80:
-        m = Mano4(rng, srng, puntos, len(manos) + 1, reparte, a)
+        k = len(manos)
+        m = Mano4(rng, srng, puntos, k + 1, reparte, a, viejas[k] if k < len(viejas) else None)
         m.jugar()
         m.anotar()
         manos.append(m.resumen())
@@ -557,8 +674,9 @@ if __name__ == "__main__":
     ap.add_argument("--a", type=int, default=30)
     ap.add_argument("--semilla", type=int)
     ap.add_argument("--salida")
+    ap.add_argument("--repetir", help="partido .json del que se toman las mismas cartas")
     x = ap.parse_args()
-    P = partido(x.a, x.semilla)
+    P = partido(x.a, x.semilla, x.repetir)
     for m in P["manos"]:
         print(texto(m))
     print(f"\nFINAL: A {P['final']['A']} · B {P['final']['B']} — gana {P['ganador']} ({len(P['manos'])} manos)")
