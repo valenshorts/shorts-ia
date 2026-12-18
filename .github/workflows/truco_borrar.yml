@@ -1,0 +1,46 @@
+name: Borrar videos del canal de truco
+
+# Borra de YouTube los videos del canal de truco que se indiquen (ids de cola.json) y los saca de la cola.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Ids de cola.json separados por espacio (ej: T001)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truco_canal
+  cancel-in-progress: false
+
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d/canal
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Borrar y sacar de la cola
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          BORRAR: ${{ github.event.inputs.ids }}
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          set +e
+          python truco3d/canal/borrar.py; r=$?
+          set -e
+          git add truco3d/canal/cola.json truco3d/canal/subidos.json truco3d/canal/borrados.json
+          git commit -m "Canal de truco: borrado $BORRAR" || true
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push && break; sleep 10; done
+          exit $r
