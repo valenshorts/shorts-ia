@@ -1020,7 +1020,7 @@ def fin(lz, t, ov=None):
 
 # ------------------------------------------------------------------ audio (estéreo)
 def pb(x, k):
-    c = np.cumsum(np.insert(x, 0, 0)); y = (c[k:] - c[:-k]) / k
+    c = np.cumsum(np.insert(np.asarray(x, np.float64), 0, 0)); y = (c[k:] - c[:-k]) / k   # float64: en float32 se pierde el fondo después de unos minutos
     return np.concatenate([y, np.zeros(k - 1)]).astype(np.float32)
 
 def murmullo(N, semilla):
