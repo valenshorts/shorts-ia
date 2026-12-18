@@ -615,6 +615,11 @@
   "texto": "Tengo veintiséis."
  },
  {
+  "i": 198,
+  "quien": "grok",
+  "texto": "Veintinueve son mejores."
+ },
+ {
   "i": 200,
   "quien": "gpt",
   "texto": "Paso."
