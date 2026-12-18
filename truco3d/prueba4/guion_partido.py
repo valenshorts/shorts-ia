@@ -39,7 +39,7 @@ def piensa(quien, texto):
 # ---------------------------------------------------------------- líneas propias, por (mano, evento)
 # "antes"/"despues": líneas sueltas; "texto": lo que dice en ese evento (en una tirada, la dice mientras tira)
 # 17/12 (3): cada canto se dice una vez, nadie dice que es el pie, el que pierde el tanto dice "son buenas" y nada más.
-X = {
+X_P6 = {
     (1, 3): dict(antes=[piensa("gemini", "Dos treses y un siete de oro. Esta es nuestra.")]),
     (1, 4): dict(texto="No quiero. Con tres figuras no voy a ningún lado."),
     (2, 3): dict(antes=[piensa("grok", "Un tres y nada más. Pero GPT tiene el ancho de basto.")]),
@@ -103,17 +103,25 @@ X = {
     (11, 17): dict(texto="El ancho de espada."),
     (11, 18): dict(texto="Ancho de basto... no alcanza."),
 }
-INTRO = [
+INTRO_P6 = [
     L(N, "Truco de a cuatro, a treinta puntos. Claude y Gemini contra ChatGPT y Grok.", plano="wide"),
     L("claude", "Yo no juego al truco: lo calculo.", rotulo=("claude", "CLAUDE", "EL CALCULADOR")),
     L("gemini", "Y yo me acuerdo de cada carta que salió.", rotulo=("gemini", "GEMINI", "LA MEMORIOSA")),
     L("gpt", "Yo hablo, hablo... y me terminan creyendo.", rotulo=("gpt", "CHATGPT", "EL CHAMUYERO")),
     L("grok", "Y yo canto truco con un cuatro de copa.", rotulo=("grok", "GROK", "EL PICANTE")),
 ]
-FINAL = [
+FINAL_P6 = [
     L("grok", "¡Treinta! ¡A casa!"),
     L("claude", "Calculé todo... menos ese ancho de espada."),
 ]
+
+# 18/12: el partido p7 trae sus líneas en lineas_p7.py (GUION=lineas_p7)
+if os.environ.get("GUION"):
+    sys.path.insert(0, AQUI)
+    _g = __import__(os.environ["GUION"])
+    X, INTRO, FINAL = _g.X, _g.INTRO, _g.FINAL
+else:
+    X, INTRO, FINAL = X_P6, INTRO_P6, FINAL_P6
 
 # ---------------------------------------------------------------- EV
 EV = [dict(e, tipo="narra" if e["quien"] == N else "linea", intro=True) for e in INTRO]
@@ -168,6 +176,14 @@ for m in P["manos"]:
                            texto=x.get("texto", elegir(QUIERO if t == "quiero" else NOQ, q))))
         elif t == "tanto":
             EV.append(dict(base, tipo="linea", tanto=e["tanto"], texto=x.get("texto", f"Tengo {UNI[e['tanto']]}.")))
+        elif t == "son_mejores":
+            # 18/12: el siguiente en la mano que tiene más dice "N son mejores"; si tiene menos, "Paso"
+            EV.append(dict(base, tipo="linea", tanto=e["tanto"],
+                           texto=x.get("texto", f"{UNI[e['tanto']].capitalize()} son mejores.")))
+        elif t == "paso":
+            EV.append(dict(base, tipo="linea", paso=e["tanto"], texto=x.get("texto", "Paso.")))
+        elif t == "truco_anulado":
+            pass        # el envido borró el truco: lo dicen las líneas de X y el que cantó lo vuelve a cantar
         elif t == "son_buenas":
             EV.append(dict(base, tipo="linea", son_buenas=e["tanto"], texto=x.get("texto", "Son buenas.")))
         elif t == "gana_tanto":
@@ -209,6 +225,37 @@ for m in P["manos"]:
         eq, sale = P4.ganador_baza(t)
         assert (eq or "parda") == bazas[b]["gana"], (m["n"], b)
         k += 4
+
+# 18/12: reglas que pidió Valentín, contra la simulación
+for m in P["manos"]:
+    ev = m["eventos"]
+    best = None
+    for i, e in enumerate(ev):
+        t = e["tipo"]
+        if t == "tanto":
+            best = e["tanto"]
+        elif t == "son_mejores":
+            assert best is not None and e["tanto"] > best, (m["n"], i)
+            best = e["tanto"]
+        elif t == "paso":
+            assert e["tanto"] <= best, (m["n"], i)          # empate: gana el que está antes en la mano
+        elif t == "son_buenas":
+            raise AssertionError(("son_buenas ya no va", m["n"]))
+        elif t == "truco_anulado":
+            # lo anula un envido que se cantó con "el envido está primero" después del truco
+            assert any(x["tipo"] == "envido_primero" for x in ev[:i]), (m["n"], i)
+    # con 28 o más en un equipo, ese equipo canta (lo hace el pie)
+    for eq in "AB":
+        socios = [q for q in J if EQUIPO[q] == eq]
+        if max(m["envido"][q] for q in socios) >= 28:
+            assert any(x["tipo"] == "canto" and "ENVIDO" in x["canto"] for x in ev), (m["n"], eq)
+    # el marcador sigue pasado 30 (el vale cuatro desde 28 llega a 32)
+    mk = [x["marcador"] for x in ev if x["tipo"] == "puntos"]
+    if mk:
+        assert mk[-1] == m["marcador"], m["n"]
+for k, x in X.items():
+    for l in x.get("antes", []) + x.get("despues", []):
+        assert "me callo" not in l["texto"].lower(), k
 
 CARPETA = os.path.join(REPO, "demo", "truco", os.environ.get("CARPETA_VOCES", "prueba6_partido"))
 LINEAS = []

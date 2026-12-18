@@ -138,6 +138,7 @@ class Mano4:
         self.env_res = None
         self.pesca = None
         self.truco_val, self.truco_quiero, self.truco_nivel = 1, None, 0
+        self.truco_anulado = False
         self.bazas, self.trick, self.orden = [], [], []
         self.ganador = None
         self.ev(reparte, "reparte", mano=self.mano)
@@ -284,6 +285,10 @@ class Mano4:
             canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
             canto, farol = ("real envido" if self.rng.random() < 0.6 else "envido"), True
+        if not canto and e_mio >= 28:
+            # 18/12 (Valentín): con 28 o más se canta igual. Si le suben la falta y no le sirve, no quiere y
+            # se lleva los dos del envido.
+            canto = "envido"
         if not canto:
             return False
         cadena = [(q, canto, farol, marca)]
@@ -307,7 +312,7 @@ class Mano4:
                 subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]
                 if self.falta_vale() >= self.a // 2 and e_r < 31:
                     subidas = [x for x in subidas if x != "falta envido"]
-                if pescador:
+                if pescador and subidas:
                     s2 = subidas[-1] if e_r >= 31 or len(subidas) == 1 else subidas[0]
                     cadena.append((resp, s2, False, "pesca")); actual = resp; self.pesca = None
                     continue
@@ -356,16 +361,20 @@ class Mano4:
         return ok / n
 
     def decir_tantos(self):
+        """18/12 (Valentín): los tantos se dicen en orden de mano. El primero dice "tengo N"; cada uno de los que
+        siguen, si tiene más que el mejor dicho hasta ahí, dice "N son mejores"; si no, "paso". Empate: gana el
+        más cerca del mano (el que habló antes), así que con igual se dice "paso"."""
         mejor, mejor_p = -1, None
-        for i, p in enumerate(self.seq):
+        for p in self.seq:
             e = self.env_jugador(p)
-            if mejor_p and EQ[mejor_p] == EQ[p]:
-                continue                                        # mi pareja ya va ganando: me callo
-            if e > mejor:
+            if mejor_p is None:
                 self.ev(p, "tanto", tanto=e)
                 mejor, mejor_p = e, p
-            elif COMP[p] not in self.seq[i + 1:]:
-                self.ev(p, "son_buenas", tanto=e, contra=mejor)  # el último de la pareja que no llega
+            elif e > mejor:
+                self.ev(p, "son_mejores", tanto=e, contra=mejor)
+                mejor, mejor_p = e, p
+            else:
+                self.ev(p, "paso", tanto=e, contra=mejor)
         self.ev(mejor_p, "gana_tanto", tanto=mejor)
 
     # -------------------------------------------------------------- truco
@@ -395,7 +404,15 @@ class Mano4:
             if nivel == 0 and not self.bazas and not self.env_cerrado and not self.jugadas[resp]:
                 n0 = len(self.eventos)
                 if self.ronda_envido(resp):
+                    e0 = self.eventos[n0]
+                    if e0.get("tipo") == "canto" and e0.get("canto") == "ENVIDO" and e0.get("quien") == resp:
+                        e0["primero"] = True     # "¡Pará! El envido está primero" YA es el envido cantado
                     self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+                    # 18/12 (Valentín): el envido resetea todo. El truco cantado antes queda sin efecto; si
+                    # quiere el truco, lo tiene que cantar de nuevo (y lo decide otra vez, con lo que ya sabe).
+                    self.ev(q, "truco_anulado")
+                    self.truco_anulado = True
+                    return self.ronda_truco(q)
             vq, vno = nivel + 2, nivel + 1
             er = EQ[resp]
             pr = self.p_mano(resp, self.filtro_fuerte(EQ[q], PERS[q]["farol"]))
@@ -483,12 +500,12 @@ class Mano4:
         fin = False
         if self.env_res:
             e = self.env_res
-            self.puntos[e["ganador"]] = min(self.a, self.puntos[e["ganador"]] + e["valor"])
+            self.puntos[e["ganador"]] += e["valor"]       # 18/12: se anota todo, aunque pase de 30
             self.ev(e["ganador"], "puntos", suma=e["valor"], por="envido", marcador=dict(self.puntos))
             fin = self.puntos[e["ganador"]] >= self.a
         if not fin:
             g = self.ganador
-            self.puntos[g] = min(self.a, self.puntos[g] + self.valor_final)
+            self.puntos[g] += self.valor_final
             self.ev(g, "puntos", suma=self.valor_final, por="truco" if self.truco_nivel else "mano", marcador=dict(self.puntos))
 
     def resumen(self):
@@ -507,7 +524,9 @@ def texto(m):
         if t == "canto": L.append(f"  {q}: ¡{e['canto']}!" + ("  (farol)" if e.get("farol") else "") + (f"  [{e['marca']}]" if e.get("marca") else ""))
         elif t in ("quiero", "no_quiero"): L.append(f"  {q}: {t.replace('_', ' ')}")
         elif t == "tanto": L.append(f"  {q}: {e['tanto']}")
-        elif t == "son_buenas": L.append(f"  {q}: son buenas ({e['tanto']})")
+        elif t == "son_mejores": L.append(f"  {q}: {e['tanto']} son mejores")
+        elif t == "paso": L.append(f"  {q}: paso ({e['tanto']})")
+        elif t == "truco_anulado": L.append(f"  ({q}: el truco quedó sin cantar)")
         elif t == "gana_tanto": L.append(f"    → envido para {q} con {e['tanto']}")
         elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!")
         elif t == "tirar": L.append(f"  {q} tira {e['nombre']}")
