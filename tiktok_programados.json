@@ -2,125 +2,6 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
-      "cuando": "02/12 13:00",
-      "carpeta": "sal",
-      "id": "074",
-      "titulo": "Por qué la sal derrite el hielo",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "02/12 16:00",
-      "carpeta": "cachalote",
-      "id": "132",
-      "titulo": "El cachalote (pedido de Subaru)",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "02/12 19:00",
-      "carpeta": "cosquillas",
-      "id": "075",
-      "titulo": "Por qué no te podés hacer cosquillas",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "02/12 21:30",
-      "carpeta": "anana",
-      "id": "079",
-      "titulo": "El ananá te come mientras lo comés",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "02/12 22:30",
-      "carpeta": "calamar",
-      "id": "141",
-      "titulo": "El calamar (pedido de Jesko)",
-      "anotado": "2026-12-02"
-    },
-    {
-      "cuando": "03/12 10:00",
-      "carpeta": "erizos",
-      "id": "143",
-      "titulo": "Erizos (pedido de Caro)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 11:00",
-      "carpeta": "foca",
-      "id": "144",
-      "titulo": "Foca (pedido de Vane)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 12:00",
-      "carpeta": "pez_luna",
-      "id": "145",
-      "titulo": "Pez luna (pedido de Francisco)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 13:00",
-      "carpeta": "cerebro",
-      "id": "081",
-      "titulo": "Tu cerebro gasta el 20% de tu energía",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "03/12 14:30",
-      "carpeta": "gato",
-      "id": "146",
-      "titulo": "Gato (pedido de Ian)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 16:00",
-      "carpeta": "perros",
-      "id": "133",
-      "titulo": "Los perros (pedido de Uma)",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "03/12 17:30",
-      "carpeta": "animales_con_sindrome_de",
-      "id": "147",
-      "titulo": "Animales con sindrome de down (pedido de Galo)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 18:15",
-      "carpeta": "gallina_river_boca",
-      "id": "150",
-      "titulo": "La gallina y River (pedido de Agustín y loncho624)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 19:00",
-      "carpeta": "libertad",
-      "id": "083",
-      "titulo": "La Estatua de la Libertad era marrón",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "03/12 20:15",
-      "carpeta": "loro_amazonas_frente_azu",
-      "id": "149",
-      "titulo": "Loro amazonas frente azul (pedido de Frost)",
-      "anotado": "2026-12-03"
-    },
-    {
-      "cuando": "03/12 21:30",
-      "carpeta": "estomago",
-      "id": "086",
-      "titulo": "Tu estómago se renueva cada pocos días",
-      "anotado": "2026-12-01"
-    },
-    {
-      "cuando": "03/12 23:00",
-      "carpeta": "tiburon_blanco",
-      "id": "148",
-      "titulo": "Tiburon blanco (pedido de Indominus)",
-      "anotado": "2026-12-03"
-    },
-    {
       "cuando": "04/12 00:40",
       "carpeta": "airbus_a380",
       "id": "151",
@@ -392,6 +273,13 @@
       "id": "199",
       "titulo": "Pato zambullidor",
       "anotado": "2026-12-16"
+    },
+    {
+      "cuando": "19/12 21:30",
+      "carpeta": "pez_globo",
+      "id": "203",
+      "titulo": "Pez globo",
+      "anotado": "2026-12-18"
     },
     {
       "cuando": "20/12 19:00",
