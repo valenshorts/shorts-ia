@@ -58,3 +58,44 @@ def cara(w, h, frente=True):
 cara(400, 620).save(f"{AQ}/puchos_frente.png")
 Image.new("RGB", (64, 64), (246, 244, 238)).save(f"{AQ}/puchos_lado.png")
 print("ok")
+
+# ---------------------------------------------------------------- 18/12 (6): como las de Santi, sin marca
+# fernet: etiqueta crema grande con un sello redondo oscuro a la izquierda y letras negras inventadas
+W, H = 2048, 900
+im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+for cx in (W // 2,):      # una sola etiqueta grande, centrada en u=0.5 (mira a la mesa)
+    e = Image.new("RGBA", (760, 880), (234, 224, 196, 255)); d = ImageDraw.Draw(e)
+    d.rectangle((6, 6, 753, 873), outline=(40, 34, 28), width=6)
+    d.rectangle((22, 22, 737, 857), outline=(120, 96, 60), width=2)
+    # sello redondo oscuro (lado izquierdo), con un anillo claro y una estrella simple
+    sx, sy, r = 150, 230, 118
+    d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(28, 30, 40))
+    d.ellipse((sx - r + 14, sy - r + 14, sx + r - 14, sy + r - 14), outline=(200, 184, 140), width=5)
+    import math as _m
+    pts = [(sx + (70 if k % 2 == 0 else 28) * _m.cos(_m.pi / 2 + k * _m.pi / 5),
+            sy - (70 if k % 2 == 0 else 28) * _m.sin(_m.pi / 2 + k * _m.pi / 5)) for k in range(10)]
+    d.polygon(pts, fill=(200, 184, 140))
+    # letras: palabra genérica "FERNET" grande y renglones chicos inventados
+    fo = f("play", 96); t = "FERNET"; w = d.textlength(t, font=fo); d.text((290 + (440 - w) / 2, 165), t, font=fo, fill=(26, 22, 20))
+    fo = f("cinzel", 34)
+    for k, t in enumerate(("AMARGO DE HIERBAS", "ELABORACIÓN PROPIA", "DESDE EL PATIO")):
+        w = d.textlength(t, font=fo); d.text((290 + (440 - w) / 2, 330 + 48 * k), t, font=fo, fill=(40, 34, 28))
+    d.line((60, 520, 700, 520), fill=(40, 34, 28), width=4)
+    fo = f("mont", 26)
+    for k, t in enumerate(("hierbas, raíces y cortezas", "macerado en barricas", "servir con hielo y gaseosa",
+                           "agitar antes de servir", "750 ml", "industria argentina")):
+        w = d.textlength(t, font=fo); d.text(((760 - w) / 2, 560 + 44 * k), t, font=fo, fill=(70, 60, 48))
+    im.paste(e.resize((1060, 880)), (cx - 530, 10))
+im.save(f"{AQ}/fernet_et6.png")
+
+# gaseosa: banda roja ancha con una ola blanca (sin letras ni logo)
+W, H = 2048, 360
+c = Image.new("RGB", (W, H), (200, 16, 30)); d = ImageDraw.Draw(c)
+import math as _m
+for y0, gro in ((0.62, 26), (0.70, 10)):
+    pts = [(x, H * y0 + 60 * _m.sin(2 * _m.pi * x / (W / 2))) for x in range(0, W + 8, 8)]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        d.line((x1, y1, x2, y2), fill=(255, 255, 255), width=gro)
+d.rectangle((0, 0, W, 10), fill=(235, 235, 235)); d.rectangle((0, H - 10, W, H), fill=(235, 235, 235))
+c.save(f"{AQ}/cola_et6.png")
+print("ok v6")

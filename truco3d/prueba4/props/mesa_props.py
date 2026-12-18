@@ -124,30 +124,33 @@ def armar(mat, mat_textura, version=4):
     obst = []
     tex = lambda n, f, rug=0.45: _rug(mat_textura(n, os.path.join(AQUI, f)), rug)
 
-    # ------------------------------------------------ fernet (esquina claude/grok)
-    vidrio_f = mat("vidrio_fernet4", (0.025, 0.012, 0.006), 0.08)
-    fx, fy = -0.80, 0.53
-    torno("fernet", [(0.0, 0), (0.040, 0.0), (0.043, 0.006), (0.043, 0.20), (0.040, 0.225), (0.026, 0.255),
-                     (0.016, 0.275), (0.0145, 0.31), (0.016, 0.315), (0.0, 0.316)], vidrio_f, (fx, fy, Z))
-    tubo_uv("fernet_etiqueta", 0.0436, 0.115, tex("et_fernet", "fernet_et.png"), (fx, fy, Z + 0.05),
-            rot_z=math.radians(-45))
-    tubo_uv("fernet_cuello", 0.0152, 0.026, tex("et_fernet_c", "fernet_cuello.png"), (fx, fy, Z + 0.28),
-            rot_z=math.radians(-45))
-    torno("fernet_tapa", [(0.0165, 0), (0.0165, 0.022), (0.0, 0.022)], mat("tapa_f4", (0.45, 0.06, 0.04), 0.35,
-          metal=0.4), (fx, fy, Z + 0.305), tapa_arriba=True)
+    if version >= 6:
+        obst += botellas6(mat, tex)
+    else:
+        # ------------------------------------------------ fernet (esquina claude/grok)
+        vidrio_f = mat("vidrio_fernet4", (0.025, 0.012, 0.006), 0.08)
+        fx, fy = -0.80, 0.53
+        torno("fernet", [(0.0, 0), (0.040, 0.0), (0.043, 0.006), (0.043, 0.20), (0.040, 0.225), (0.026, 0.255),
+                         (0.016, 0.275), (0.0145, 0.31), (0.016, 0.315), (0.0, 0.316)], vidrio_f, (fx, fy, Z))
+        tubo_uv("fernet_etiqueta", 0.0436, 0.115, tex("et_fernet", "fernet_et.png"), (fx, fy, Z + 0.05),
+                rot_z=math.radians(-45))
+        tubo_uv("fernet_cuello", 0.0152, 0.026, tex("et_fernet_c", "fernet_cuello.png"), (fx, fy, Z + 0.28),
+                rot_z=math.radians(-45))
+        torno("fernet_tapa", [(0.0165, 0), (0.0165, 0.022), (0.0, 0.022)], mat("tapa_f4", (0.45, 0.06, 0.04), 0.35,
+              metal=0.4), (fx, fy, Z + 0.305), tapa_arriba=True)
 
-    obst.append((fx, fy, 0.047, Z + 0.33))
-    # ------------------------------------------------ gaseosa de 2,25 (al lado)
-    cx, cy = -0.66, 0.57
-    cola = mat("cola4", (0.03, 0.008, 0.003), 0.06, trans=0.25)
-    torno("cola", [(0.0, 0.0), (0.045, 0.0), (0.054, 0.012), (0.055, 0.03), (0.055, 0.24), (0.05, 0.27),
-                   (0.03, 0.30), (0.016, 0.325), (0.015, 0.335), (0.0, 0.335)], cola, (cx, cy, Z))
-    tubo_uv("cola_etiqueta", 0.0556, 0.075, tex("et_cola", "cola_et.png", 0.3), (cx, cy, Z + 0.12),
-            rot_z=math.radians(-60))
-    torno("cola_tapa", [(0.017, 0), (0.017, 0.018), (0.0, 0.018)], mat("tapa_cola4", (0.75, 0.04, 0.04), 0.4),
-          (cx, cy, Z + 0.333), tapa_arriba=True)
+        obst.append((fx, fy, 0.047, Z + 0.33))
+        # ------------------------------------------------ gaseosa de 2,25 (al lado)
+        cx, cy = -0.66, 0.57
+        cola = mat("cola4", (0.03, 0.008, 0.003), 0.06, trans=0.25)
+        torno("cola", [(0.0, 0.0), (0.045, 0.0), (0.054, 0.012), (0.055, 0.03), (0.055, 0.24), (0.05, 0.27),
+                       (0.03, 0.30), (0.016, 0.325), (0.015, 0.335), (0.0, 0.335)], cola, (cx, cy, Z))
+        tubo_uv("cola_etiqueta", 0.0556, 0.075, tex("et_cola", "cola_et.png", 0.3), (cx, cy, Z + 0.12),
+                rot_z=math.radians(-60))
+        torno("cola_tapa", [(0.017, 0), (0.017, 0.018), (0.0, 0.018)], mat("tapa_cola4", (0.75, 0.04, 0.04), 0.4),
+              (cx, cy, Z + 0.333), tapa_arriba=True)
 
-    obst.append((cx, cy, 0.059, Z + 0.36))
+        obst.append((cx, cy, 0.059, Z + 0.36))
     # ------------------------------------------------ vasos de fernet con coca
     vaso = mat("vaso4", (0.95, 0.95, 0.95), 0.03, trans=0.95)
     fc = mat("fernet_coca4", (0.06, 0.02, 0.008), 0.08, trans=0.15)
@@ -240,6 +243,72 @@ def armar(mat, mat_textura, version=4):
     om.data.materials.append(negro)
     bpy.context.scene.collection.objects.link(om)
     print("mesa v4: fernet, gaseosa, vasos, cigarrillos, cenicero, mate y termo")
+    return obst
+
+
+def _brillo(m, coat=1.0):
+    b = m.node_tree.nodes["Principled BSDF"]
+    for s in b.inputs:
+        if s.name in ("Coat Weight", "Clearcoat"):
+            s.default_value = coat
+        if s.name in ("Coat Roughness", "Clearcoat Roughness"):
+            s.default_value = 0.03
+    return m
+
+
+def mat_pet(nombre):
+    """Plástico transparente fino (botella vacía): refleja la luz pero no deforma lo de atrás."""
+    m = bpy.data.materials.new(nombre)
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.93, 0.97, 1.0, 1)
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.02
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.25
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    mp = nt.nodes.new("ShaderNodeMath"); mp.operation = "MULTIPLY_ADD"
+    mp.inputs[1].default_value = 0.8; mp.inputs[2].default_value = 0.08
+    nt.links.new(lw.outputs["Fresnel"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def botellas6(mat, tex):
+    """18/12 (6): fernet y gaseosa con la forma y los colores de las del video de Santi, sin marcas.
+    Fernet: vidrio verde oscuro brillante, cuello y tapa negros, etiqueta crema grande con sello redondo oscuro.
+    Gaseosa: botella de 2,25 de plástico transparente casi vacía, tapa roja, banda roja ancha con una ola blanca."""
+    obst = []
+    fx, fy = -0.80, 0.53
+    verde = _brillo(mat("vidrio_fernet6", (0.012, 0.11, 0.035), 0.05))
+    torno("fernet", [(0.0, 0), (0.038, 0.0), (0.041, 0.004), (0.041, 0.185), (0.039, 0.205), (0.033, 0.222),
+                     (0.024, 0.236), (0.017, 0.25), (0.0155, 0.265), (0.0155, 0.30), (0.017, 0.303),
+                     (0.017, 0.31), (0.0, 0.31)], verde, (fx, fy, Z), n=64)
+    tubo_uv("fernet_etiqueta", 0.0413, 0.122, tex("et_fernet6", "fernet_et6.png", 0.55), (fx, fy, Z + 0.042),
+            rot_z=math.atan2(-fy, -fx) - math.pi)    # el centro de la etiqueta mira al medio de la mesa
+    negro = _brillo(mat("capsula_f6", (0.012, 0.012, 0.014), 0.25), 0.6)
+    torno("fernet_capsula", [(0.0199, 0.0), (0.0173, 0.012), (0.0166, 0.022), (0.0166, 0.054), (0.0182, 0.058),
+                             (0.0182, 0.072), (0.0, 0.072)], negro, (fx, fy, Z + 0.244), n=48, tapa_abajo=False)
+    obst.append((fx, fy, 0.045, Z + 0.33))
+
+    cx, cy = -0.66, 0.57
+    pet = mat_pet("pet6")
+    torno("cola", [(0.0, 0.004), (0.03, 0.0), (0.046, 0.003), (0.054, 0.014), (0.055, 0.03), (0.055, 0.055),
+                   (0.0525, 0.062), (0.055, 0.07), (0.055, 0.205), (0.0525, 0.212), (0.055, 0.22), (0.054, 0.24),
+                   (0.048, 0.265), (0.036, 0.29), (0.022, 0.31), (0.0165, 0.318), (0.0165, 0.335), (0.0, 0.335)],
+          pet, (cx, cy, Z), n=64)
+    liquido = mat("cola6", (0.035, 0.01, 0.004), 0.05, trans=0.35)
+    torno("cola_liquido", [(0.0, 0.0), (0.042, 0.004), (0.051, 0.014), (0.052, 0.03), (0.052, 0.085),
+                           (0.0, 0.085)], liquido, (cx, cy, Z + 0.001), n=64)
+    tubo_uv("cola_etiqueta", 0.0556, 0.078, tex("et_cola6", "cola_et6.png", 0.3), (cx, cy, Z + 0.112),
+            rot_z=math.atan2(-cy, -cx) + math.pi)    # la unión de la banda queda del lado de afuera
+    torno("cola_tapa", [(0.0178, 0), (0.0178, 0.021), (0.0, 0.021)], _brillo(mat("tapa_cola6", (0.78, 0.02, 0.03),
+          0.35), 0.5), (cx, cy, Z + 0.318), tapa_arriba=True)
+    obst.append((cx, cy, 0.059, Z + 0.36))
+    print("mesa v6: botellas como las de Santi, sin marcas")
     return obst
 
 

@@ -77,6 +77,18 @@ def alta(n, s):
     return f"{OUT}/a_m{n}_{s}.png"
 
 
+def tiro(n, s):
+    return f"{OUT}/tiro_m{n}_{s}.json"
+
+
+def muestra(n):
+    return f"{OUT}/muestra_m{n}.json"
+
+
+def mesa_still(n):
+    return f"{OUT}/mesa_m{n}.png"
+
+
 def giro(n, f):
     return f"{OUT}/g_m{n}_{f:02d}.png"
 
@@ -96,6 +108,21 @@ def trabajos():
                   orden_reparto=[ORD[(ORD.index(m["mano"]) + j) % 4] for j in range(4)]) for f in range(GIRO_N)]
         T = [dict(out=alta(n, s), cam=cam_alta(n), jugadas=t[:s], repartido=True, mazo=mz, mazo_yaw=yw)
              for s in range(len(t) + 1)]
+        if MESA >= 6:
+            # 18/12 (6): cada carta tirada se mueve en 3D (con su sombra real) desde la mano hasta la mesa: se renderiza
+            # solo el recorte que cambia, cuadro por cuadro, y el montaje lo pega sobre la toma alta.
+            T += [dict(out=tiro(n, s), tipo="tiro", carta=t[s - 1], frames=10, cam=cam_alta(n), jugadas=t[:s - 1],
+                       repartido=True, mazo=mz, mazo_yaw=yw) for s in range(1, len(t) + 1)]
+            # "N en mesa": las dos cartas del tanto se separan sobre la mesa y quedan con un brillo que las recuadra
+            k = 0
+            for e in m["eventos"]:
+                if e["tipo"] == "tirar":
+                    k += 1
+                if e["tipo"] == "muestra":
+                    T.append(dict(out=muestra(n), tipo="muestra", muestra=dict(quien=e["quien"], cartas=e["cartas"]),
+                                  mesa=mesa_still(n), frames=12, cam=cam_alta(n), jugadas=t[:k], repartido=True,
+                                  mazo=mz, mazo_yaw=yw))
+                    break
         por_mano[n] = (G, T)
     T = []
     for k in J:
@@ -123,7 +150,7 @@ def pov(n, s, oye, b):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     # los primeros planos no cambian con el partido: se reusan los de la vuelta anterior si están
-    for f in os.listdir("/tmp/r5") if os.path.isdir("/tmp/r5") and not os.environ.get("MESA") else []:
+    for f in [] if MESA >= 6 else os.listdir("/tmp/r5") if os.path.isdir("/tmp/r5") and not os.environ.get("MESA") else []:
         if f.startswith("cu_") and not os.path.exists(f"{OUT}/{f}"):
             os.symlink(f"/tmp/r5/{f}", f"{OUT}/{f}")
     TR = trabajos()

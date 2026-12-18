@@ -239,7 +239,7 @@ else:
             _o.location.x += 0.6
 # 18/12 (4): fernet, gaseosa, vasos, cigarrillos con cenicero, y mate y termo nuevos (props/mesa_props.py)
 OBST = []      # (x, y, radio, z_arriba) de vasos y botellas, para la validación de las cartas
-if G.get("mesa") in (4, 5):
+if G.get("mesa") in (4, 5, 6):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "props"))
     import mesa_props
     OBST = mesa_props.armar(mat, mat_textura, version=G["mesa"]) or []
