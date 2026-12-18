@@ -26,9 +26,14 @@ permissions:
 jobs:
   sonido:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4          # el repo es pesado (videos y voces): solo lo necesario
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+          sparse-checkout-cone-mode: true
       - name: Generar
         env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
@@ -68,6 +73,6 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add -A demo/
+          git add --sparse -A "${{ github.event.inputs.salida }}" "${{ github.event.inputs.salida }}.json"
           git commit -qm "Sonido ElevenLabs: ${{ github.event.inputs.salida }}" || exit 0
           for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
