@@ -54,7 +54,7 @@
     "publish_at": "2026-12-19T16:00:00Z",
     "titulo": "TRUCO! Claude vs ChatGPT, 16 a 14",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P4-M3": {
     "youtube_id": "RDBG0gect1I",
@@ -74,6 +74,13 @@
     "youtube_id": "BjtjXX43hOU",
     "publish_at": "2026-12-21T16:00:00Z",
     "titulo": "TRUCO! La revancha, 15 a 14",
+    "en_lista": true,
+    "comentado": false
+  },
+  "P5-M4": {
+    "youtube_id": "AlWMzOYHDQM",
+    "publish_at": "2026-12-21T23:30:00Z",
+    "titulo": "TRUCO! Vale cuatro con un diez",
     "en_lista": true,
     "comentado": false
   }
