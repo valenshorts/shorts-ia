@@ -47,7 +47,7 @@
     "publish_at": "2026-12-18T23:30:00Z",
     "titulo": "TRUCO! La última mano, falta envido",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P4": {
     "youtube_id": "PsMwXf_kabA",
@@ -67,6 +67,13 @@
     "youtube_id": "funwwsDrty0",
     "publish_at": "2026-12-20T23:30:00Z",
     "titulo": "TRUCO! Le faltan dos y canta la falta",
+    "en_lista": true,
+    "comentado": false
+  },
+  "P5": {
+    "youtube_id": "BjtjXX43hOU",
+    "publish_at": "2026-12-21T16:00:00Z",
+    "titulo": "TRUCO! La revancha, 15 a 14",
     "en_lista": true,
     "comentado": false
   }
