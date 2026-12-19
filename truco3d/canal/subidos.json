@@ -83,5 +83,13 @@
     "titulo": "TRUCO! Vale cuatro con un diez",
     "en_lista": true,
     "comentado": false
+  },
+  "P6": {
+    "youtube_id": "UK3zO7lTJko",
+    "publish_at": "2026-12-20T00:30:00Z",
+    "titulo": "TRUCO! Claude y Gemini vs ChatGPT y Grok",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "ea57b365df59"
   }
 }
