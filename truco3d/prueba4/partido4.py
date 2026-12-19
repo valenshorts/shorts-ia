@@ -14,6 +14,9 @@ Reglas (las del truco argentino de a 4; regla de la casa de Valentín: el envido
 - Truco lo canta cualquiera en su turno. Contesta el pie de la otra pareja. Retruco y vale cuatro solo
   los sube la pareja que tiene el quiero. Con la mano ganada sí o sí, se sube (no hay nada que perder).
 - Las parejas se pasan las cartas por señas: cada uno sabe las suyas y las del compañero.
+  19/12 (Valentín, para los próximos videos): eso cambia. Nadie sabe las cartas del compañero: solo lo que le
+  señó (y la seña la puede ver un rival). Pendiente en el motor: vistas()/sortear() con la mano del compañero
+  sorteada según las señas. Mientras tanto guion_partido.py frena los pensamientos que saben cartas sin seña.
 - Bazas: gana la pareja de la carta más alta; si empatan cartas de distinta pareja, parda.
   Sale en la siguiente el que ganó la baza (en parda, el primero que tiró la carta empatada).
 - Envido antes que truco al anotar. La falta envido vale lo que le falta a la pareja que va ganando para llegar
@@ -26,7 +29,7 @@ Reglas (las del truco argentino de a 4; regla de la casa de Valentín: el envido
 - "Son buenas" lo dice uno solo por pareja; no lo dice el que tiene un compañero que todavía no habló y le gana
   al mejor tanto dicho (ese se calla y deja hablar al compañero).
 - Con 28 o más de tanto, el envido se quiere. Faroles: el último de la primera mano a veces canta la falta sin
-  nada si el otro pie no cantó; con mucho tanto a veces se va a la pesca (se calla y sube) o se disimula
+  nada si el otro pie no cantó (el pie miente, pedido 18/12; ver "roba"); ya no se va a la pesca (19/12); se disimula
   (envido normal en vez de la falta, para que se lo quieran).
 """
 import argparse, json, os, random, sys
@@ -340,9 +343,8 @@ class Mano4:
         mejor = max(opciones, key=opciones.get)
         canto, farol, marca = None, False, None
         otro_pie = self.pie[OTRO_EQ[eq]]
-        if q == self.seq[2] and e_mio >= 30 and self.rng.random() < PERS[q]["pesca"]:
-            self.pesca = q                                  # a la pesca: se calla y espera que el otro cante
-            return False
+        # 19/12 (Valentín, 10:20 de la sexta prueba): con 30 o más en la pareja no se va "a la pesca" cantando truco
+        # primero: se canta los puntos (real envido). Ya no hay pesca.
         if opciones[mejor] > no_canto + 0.002 and e_mio >= 25:
             canto = mejor
             if e_mio >= 30 and canto != "envido" and self.rng.random() < PERS[q]["disimula"]:

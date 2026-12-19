@@ -8,7 +8,7 @@ Pedidos de Valentín del 18/12 01:11 (con capturas del video de Santi), además 
 - Arriba, la carta que va ganando cada mano blanca y brillante; las otras, grises y oscurecidas.
 - Anotador como el de Santi: papel crema angosto, caras arriba, cuadraditos de a 5, línea entre malas y buenas,
   totales chiquitos abajo. Pasa de 30 (si van 28 y ganan un vale cuatro, queda 32).
-- Sin carteles de "no querido +N": alcanza con que cambien los puntos.
+- Al anotar: "+N" con el motivo, y si no fue querido lo dice ("FALTA ENVIDO NO QUERIDA"; pedido 19/12).
 - Final con música propia (compuesta acá) y una pregunta para que comenten.
 
 Partido a 30 de a 4 (17/12, tercera vuelta).
@@ -1093,7 +1093,10 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     f1, f2, f3 = fuente("silkb", 76), fuente("silkb", 26), fuente("silk", 22)
     t1 = f"+{s['suma']}"
     t2 = NOM_EQ[eq]
-    t3 = s.get("motivo", "").replace(" NO QUERIDO", "") or ("ENVIDO" if s["por"] == "envido" else "LA MANO")
+    # 19/12 (Valentín): se tiene que distinguir si fue querido o no ("FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO")
+    t3 = s.get("motivo", "") or ("ENVIDO" if s["por"] == "envido" else "LA MANO")
+    if t3.startswith("FALTA ENVIDO NO QUERIDO"):
+        t3 = t3.replace("NO QUERIDO", "NO QUERIDA")
     texto_borde(d, (xr - d.textlength(t1, font=f1), AY + 60), t1, f1, col + (int(255 * al),), borde=5)
     texto_borde(d, (xr - d.textlength(t2, font=f2), AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
     texto_borde(d, (xr - d.textlength(t3, font=f3), AY + 200), t3, f3, (255, 236, 140, int(255 * al)), borde=3)

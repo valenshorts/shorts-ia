@@ -1,0 +1,75 @@
+# Checklist de los videos de truco (19/12)
+
+Valentín aprobó la sexta prueba del partido de a 4 el 19/12 y pidió que todo lo corregido quede guardado, así cada video nuevo sale bien de entrada. Esta checklist junta todo. Se repasa entera antes de entregar cualquier video de truco. Incluye las especificaciones del 18/12 (*Especificacion videos de truco (18-12).md*, puntos 16.1 a 16.4) y todo lo que pidió hasta el 19/12.
+
+**Cómo se usa:**
+- [auto] = lo frena el código si falla.
+  - Los chequeos de líneas y estrategia están en `truco3d/prueba4/guion_partido.py`. Con `REVISAR=1` lista todas las fallas juntas.
+  - Las jugadas salen de `truco3d/prueba4/partido4.py`.
+  - El lugar del tanto en mesa lo elige `escena4.py`.
+- [video] = se revisa mirando el video renderizado, no el guion. No se da nada por corregido sin verlo en el render.
+
+## 1. Cartas y mesa
+- [video] Las cartas de la mano tienen tamaño real y nunca atraviesan la mesa, el mazo ni a otro jugador.
+- [video] Las cartas jugadas quedan apoyadas sobre la mesa, con sombra acorde, sin sombras raras ni parpadeos, y con la escala constante. La animación al tirar es limpia.
+- [video] Hay un vaso de fernet por jugador y las botellas de fernet y de Coca en la mesa. Tienen la forma y los colores reales, con etiquetas inventadas y sin marca ni logo reales (no se copian aunque él insista). Nada de mate.
+- [auto] "N en mesa": las dos cartas del tanto se separan sobre la mesa, recuadradas con brillo, sin cartel encima. El motor busca un lugar donde ningún vaso, botella, mazo ni mano las tape desde la cámara (rayos desde la cámara) y frena si no lo encuentra.
+- [video] La cámara se acerca y las cartas del tanto se leen.
+
+## 2. Imagen y edición
+- [video] No hay ruido ni bajón de calidad cuando se mueve la cámara, y los ladrillos no se deforman.
+- [video] El ícono de volumen no pisa el recuadro del nombre.
+- [video] Al anotar los puntos:
+  - suena el sonidito, se resalta el puntaje y el resto queda más oscuro;
+  - se ve "+N" con quién sumó y por qué;
+  - si no fue querido, lo dice: "FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO" (19/12). Ya está en `montaje_santi5.py`.
+- [video] La mesa nunca queda 2 segundos quieta y en silencio, y el paso entre manos es fluido.
+- [video] Final: no se toca la pantalla "¿Quién jugó mejor?". De fondo va la música del menú del sitio de truco, más baja que las voces, y no hay cartel "Ganó X y Y".
+- [video] El crédito "Cartas: Basquetteur / Wikimedia Commons (CC BY-SA 3.0)" está siempre.
+
+## 3. Sonido
+- [video] El fondo es de patio argentino (pajaritos), no murmullo de restaurante.
+- [video] La mezcla va así: diálogos, después los sonidos del juego, después el patio y por último la música, sin saltos.
+- [video] Las voces no se aceleran y nunca se usa la voz de Valentín.
+- Antes de gastar créditos de ElevenLabs (regrabar, fondos, música), se le avisa cuántos se van a usar.
+
+## 4. Cantos y habla
+- [auto] Decir "truco", "envido" o "quiero" es cantar: no aparecen ni en los pensamientos ni en la charla. Entre compañeros se habla en código:
+  - "tantos" para el envido;
+  - "el turco" o "el rabón" para el truco;
+  - "Navidad" para 24-25 y "Año Nuevo" para 30-31.
+- [auto] Nadie dice su tanto en voz alta si no está cantado. Se usa "no tengo nada", "tengo poco", "no me alcanza".
+- [auto] Con el envido ya cantado, nadie vuelve a decir "envido".
+- [auto] Los tantos (envido, real envido, falta envido) y el retruco se cantan sin signos de exclamación, en tono normal. El truco puede ir con ¡! (19/12).
+- [auto] Recanto del truco: cuando "el envido está primero" anuló el truco, el que lo había cantado lo vuelve a cantar natural ("Y el truco, ¿van a querer?"). Nada de "vamos de nuevo con lo importante", "ahora lo otro" ni "sigamos con lo otro" (19/12).
+- [auto] Nadie anuncia en voz alta qué carta tira ni nombra cartas: la gente ya lo ve (19/12).
+- [auto] "Son buenas":
+  - lo dice uno solo por pareja;
+  - no lo dice el que tiene un compañero con más tanto que todavía no habló;
+  - después del "son buenas", esa pareja ya no habla más de tantos.
+- [auto] El que gana el envido muestra las cartas y dice "N en mesa". Si no las muestra, todo lo cantado va para el rival.
+- "Envido y truco" juntos se puede. Las respuestas son "No quiero", "Quiero", "Paso el primero, quiero el segundo" y "Paso el segundo, quiero el primero".
+
+## 5. Lo que sabe cada uno
+- Señas (19/12): nadie sabe las cartas de su compañero. Se entera por las señas que se ven en el video (fruncir la nariz, levantar las cejas…), y a veces un rival ve la seña y también se entera.
+  - [auto] Si un pensamiento nombra una carta del compañero que todavía no se jugó, tiene que venir de una seña vista. Si no, el guion frena.
+  - Pendiente en el motor para el próximo video: que las jugadas (`partido4.py`) también se calculen sin conocer la mano del compañero, solo con las señas, y renderizar los gestos de las señas.
+- [auto] Los pensamientos no saben cartas que no se ven. Que el rival tenga 28 no dice qué guarda; como mucho piensa "no me alcanza con lo que ya tiré".
+- [auto] Los pensamientos reflejan lo que tiene el que piensa. Si acepta un envido con 28 o más, lo piensa con su número; no razona como si no tuviera nada (error del 11:20 de la sexta prueba).
+
+## 6. Estrategia (las jugadas se simulan, nunca se deciden a ojo)
+- [auto] Con 29 a 30 se canta siempre la falta envido (si no la quieren, vale 1 y gana). A la pareja que le falta 1 no se le canta truco ni envido, solo la falta.
+- [auto] El que va muy abajo (por ejemplo, 10 a 29) no canta una falta que vale 3 o menos: como mucho real envido.
+- [auto] La pareja que va perdiendo contra un rival que está a 1 punto sube siempre: retruco y vale cuatro.
+- [auto] Con 30 o más de tanto en la pareja, primero van los puntos (real envido) y no el truco. Se sacó la "pesca" del motor (error del 10:20 de la sexta prueba).
+- [auto] Con 28 o más se canta el envido igual.
+- Nada de jugadas sin sentido. Por ejemplo, no se canta retruco cuando el rival cantó 28 y ya tiró el 7 de espada y el 7 de basto (le queda un ancho).
+- El pie a veces miente con los tantos: si nadie cantó en la primera y le toca tirar último, de vez en cuando canta la falta sin nada para rascar un punto. Está en `partido4.py` (marca "roba"), con una chance distinta por personaje.
+- [auto] Las cartas salen al azar de verdad (SystemRandom), y se controlan el orden de las cartas, el envido, las pardas, quién sale y los puntos.
+
+## 7. Antes de entregar
+1. Correr `REVISAR=1 python3 guion_partido.py` con el partido nuevo: tiene que dar 0 fallas.
+2. Renderizar y mirar el video completo: una hoja de contactos cada 6 s y cuadros en cada tanto en mesa, cada anotación de puntos y el final.
+3. Medir el audio: alrededor de -16 LUFS, sin saturar, y escuchar los cantos.
+4. Repasar las secciones 1 a 6 de esta checklist y los puntos 16.1 a 16.4 de la especificación del 18/12.
+5. Entregar un solo mp4 de 16:9 sin publicar. No se sube nada a YouTube, Instagram ni TikTok sin su OK.
