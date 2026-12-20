@@ -1,0 +1,30 @@
+name: Canal de truco (estado, solo lee)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Ids de la cola o de YouTube, separados por espacio"
+        required: true
+
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d/canal
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Estado
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python truco3d/canal/estado.py
