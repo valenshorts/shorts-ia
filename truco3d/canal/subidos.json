@@ -99,6 +99,13 @@
     "publish_at": "2026-12-20T15:00:00Z",
     "titulo": "TRUCO! ChatGPT cantó truco sin nada",
     "en_lista": true,
+    "comentado": true
+  },
+  "P6-M12": {
+    "youtube_id": "cmglAVL03fc",
+    "publish_at": "2026-12-20T19:30:00Z",
+    "titulo": "TRUCO! \"Estoy flojito\", dijo ChatGPT",
+    "en_lista": true,
     "comentado": false
   }
 }
