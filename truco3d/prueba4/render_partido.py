@@ -47,7 +47,15 @@ def tiradas(m):
     return t
 
 
+# 19/12: VERT=1 renderiza en vertical (1080x1920) para los Shorts; MANOS=7,8 solo esas manos (y los primeros planos)
+VERT = bool(os.environ.get("VERT"))
+MANOS_SOLO = {int(x) for x in os.environ.get("MANOS", "").split(",") if x}
+RES = ["1080", "1920", "16"] if VERT else ["1920", "1080", "16"]
+
+
 def cam_alta(n):
+    if VERT:
+        return "VERT" if n % 2 else "VERT2"
     return "ALTA" if n % 2 else "ALTA2"
 
 
@@ -165,8 +173,11 @@ if __name__ == "__main__":
                         os.symlink(giro(hechos[c], f), giro(n, f))
             else:
                 hechos[c] = n
-    for nombre, k, a in (("alta", 1, ["1920", "1080", "16"]), ("giro", 0, giro_res)):   # primero las tomas altas
+    pasos = (("alta", 1, RES),) if VERT else (("alta", 1, RES), ("giro", 0, giro_res))   # vertical: sin giro
+    for nombre, k, a in pasos:   # primero las tomas altas
       for n in sorted(TR):
+        if MANOS_SOLO and n and n not in MANOS_SOLO:
+            continue
         m = P["manos"][max(n, 1) - 1]
         g = f"{OUT}/guion_m{n}.json"
         json.dump(dict(manos=m["cartas"], set="patio", estilo_video="santi", marcas=False,

@@ -535,6 +535,10 @@ CAMS = {
     # 17/12 (3): toma alta en diagonal, como la de Santi (se ve la mesa entera y las sillas)
     "ALTA": ((-2.15, -2.45, 3.35), (0.0, 0.08, 0.72), 27),
     "ALTA2": ((2.25, -2.35, 3.35), (0.0, 0.08, 0.72), 27),
+    # 19/12: vertical de verdad (1080x1920) para los Shorts: la misma diagonal, más alta, con la mesa arriba del
+    # medio y lugar abajo para los subtítulos y las cartas de cada uno
+    "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21),
+    "VERT2": ((1.6, -1.65, 4.5), (0.0, 0.03, 0.72), 21),
 }
 for k in ORDEN:
     CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)

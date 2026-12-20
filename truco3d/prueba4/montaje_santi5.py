@@ -45,7 +45,9 @@ from partido4 import ganador_baza, rank
 VOCES, SALIDA = sys.argv[1], sys.argv[2]
 CARTAS = os.path.join(K, "cartas")
 FUENTES = os.path.join(AQUI, "fuentes")
-W, H, FPS, SR = 1920, 1080, 60, 48000
+# 19/12: VERT=1 arma el video en vertical de verdad (1080x1920) sobre los renders verticales (render_partido VERT=1)
+VERT = bool(os.environ.get("VERT"))
+W, H, FPS, SR = (1080, 1920, 60, 48000) if VERT else (1920, 1080, 60, 48000)
 COL = {"claude": (238, 122, 66), "gpt": (52, 206, 150), "gemini": (110, 156, 255), "grok": (200, 200, 210),
        "narrador": (255, 255, 255)}
 APODO = {"claude": "EL CALCULADOR", "gpt": "EL CHAMUYERO", "gemini": "LA MEMORIOSA", "grok": "EL PICANTE",
@@ -62,7 +64,8 @@ JUG = {"claude": (180, 1.32, .95), "gpt": (-90, 1.08, .66), "gemini": (0, 1.32, 
 MESA_Z = 0.775
 TAPA = 0.77
 CW, CH = 0.24 * ESCALA, 0.37 * ESCALA
-CAMS = {"ALTA": ((-2.15, -2.45, 3.35), (0.0, 0.08, 0.72), 27), "ALTA2": ((2.25, -2.35, 3.35), (0.0, 0.08, 0.72), 27)}
+CAMS = {"ALTA": ((-2.15, -2.45, 3.35), (0.0, 0.08, 0.72), 27), "ALTA2": ((2.25, -2.35, 3.35), (0.0, 0.08, 0.72), 27),
+        "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21), "VERT2": ((1.6, -1.65, 4.5), (0.0, 0.03, 0.72), 21)}
 
 def Pw(k, r=None, z=0.0, lat=0.0):
     th = math.radians(JUG[k][0])
@@ -77,7 +80,7 @@ class Cam:
         self.fw = f / np.linalg.norm(f)
         r = np.cross(self.fw, [0, 0, 1.0]); self.rt = r / np.linalg.norm(r)
         self.up = np.cross(self.rt, self.fw)
-        self.f = lens / 36 * W
+        self.f = lens / 36 * max(W, H)      # el sensor de 36 mm va en el lado largo
 
     def __call__(self, p):
         d = np.asarray(p, float) - self.loc
@@ -209,7 +212,8 @@ def icono(k, s):
         # aro blanco finito (1,5 px), como los de Santi: se dibuja a 4x y se achica
         q = 4
         S = (s + 3) * q
-        cara = foto(cu(k, "n", 0)).crop((585, 125, 1335, 875)).resize((S, S), Image.LANCZOS).convert("RGBA")
+        caja = (125, 455, 875, 1205) if VERT else (585, 125, 1335, 875)     # la cara en el primer plano
+        cara = foto(cu(k, "n", 0)).crop(caja).resize((S, S), Image.LANCZOS).convert("RGBA")
         out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
         ImageDraw.Draw(out).ellipse((0, 0, S - 1, S - 1), fill=(255, 255, 255, 255))
         m = Image.new("L", (S, S), 0)
@@ -453,7 +457,7 @@ def activo_de(s, t):
     return s.get("turno")
 
 # ------------------------------------------------------------------ HUD: paneles de cada pareja
-CP = 100                     # ancho de las cartas de los paneles
+CP = 62 if VERT else 100     # ancho de las cartas de los paneles
 PANEL = {"claude": ("izq", 0), "gemini": ("izq", 1), "gpt": ("der", 0), "grok": ("der", 1)}
 
 PARL_W = 30                  # ancho del ícono de parlante (ondas incluidas)
@@ -461,6 +465,8 @@ PARL_W = 30                  # ancho del ícono de parlante (ondas incluidas)
 def caja_panel(k):
     lado, fila = PANEL[k]
     w = 3 * CP + 2 * 8
+    if VERT:     # abajo, en dos filas: Claude y Gemini a la izquierda, GPT y Grok a la derecha (lejos de los botones)
+        return (30 if lado == "izq" else 560), 1250 + fila * 140, w
     x0 = 26 if lado == "izq" else W - 26 - w
     y0 = 452 + fila * 238
     return x0, y0, w
@@ -514,7 +520,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
             lz.alpha_composite(im, (int(xx), int(yc)))
 
 # ------------------------------------------------------------------ HUD: cartas jugadas arriba a la izquierda
-CJ = 84
+CJ = 64 if VERT else 84
 def lider(baza):
     """La carta que va ganando esa mano (o la que ganó). Parda entre parejas: ninguna."""
     if not baza:
@@ -528,7 +534,7 @@ def lider(baza):
 def jugadas_hud(lz, s, t, jug, baza_viva=None):
     """Arriba a la izquierda, una columna por jugador. Como Santi: la carta que va ganando cada mano, blanca y con
     brillo; las demás de esa mano, grises y oscurecidas."""
-    x0, y0 = 22, 16
+    x0, y0 = (W - 22 - (4 * (CJ + 18) - 18), 225) if VERT else (22, 16)
     for j, k in enumerate(ORDEN):
         cx = x0 + j * (CJ + 18)
         ico = icono(k, 32)
@@ -539,7 +545,7 @@ def jugadas_hud(lz, s, t, jug, baza_viva=None):
         gana = lider(bz)
         for q, c in bz:
             cx = x0 + col[q] * (CJ + 18)
-            y = y0 + 48 + b * 46
+            y = y0 + 48 + b * (40 if VERT else 46)
             if gana and (q, c) == gana:
                 vivo = baza_viva is not None and baza_viva.get("n") == b + 1
                 pul = 0.5 + 0.5 * math.sin((t - baza_viva["t0"]) * 10) if vivo else 0
@@ -556,7 +562,7 @@ def jugadas_hud(lz, s, t, jug, baza_viva=None):
 
 # ------------------------------------------------------------------ HUD: anotador arriba a la derecha
 AW, AH = 186, 404
-AX, AY = W - 22 - AW, 14
+AX, AY = (22, 225) if VERT else (W - 22 - AW, 14)
 PAPEL = (238, 231, 208)
 TINTA = (28, 28, 32)
 _anot_base = None
@@ -624,13 +630,13 @@ def anotador(lz, p, p_ant=None, u=1.0, resalta=None, brillo=0.0):
     lz.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (AX - 20, AY - 20))
     lz.alpha_composite(im, (AX, AY))
 
-def aviso(lz, lineas, rel, dur_s, x=26, y=300, der=False):
+def aviso(lz, lineas, rel, dur_s, x=26, y=None, der=False):
     """Texto chico pixelado (baza, envido, puntos), sin cartel: blanco con borde negro."""
     a = ease(rel / 0.15) * (1 - ease((rel - dur_s + 0.18) / 0.18))
     if a <= 0:
         return
     d = ImageDraw.Draw(lz)
-    yy = y
+    yy = y if y is not None else (1060 if VERT else 300)
     for txt, col, z in lineas:
         f = fuente("silkb", z)
         tw = d.textlength(txt, font=f)
@@ -650,7 +656,7 @@ def lineas_texto(d, palabras, f, ancho):
         out.append(cur)
     return out
 
-def subt(lz, s, t, etiqueta=True, y1=1052):
+def subt(lz, s, t, etiqueta=True, y1=None):
     """'APODO - HABLA' chiquito (nombre en su color) y el texto que se escribe al ritmo de la voz."""
     q = s["quien"]
     texto = s["texto"]
@@ -659,8 +665,10 @@ def subt(lz, s, t, etiqueta=True, y1=1052):
     canto = s.get("canto") and not s.get("respuesta")
     pal = texto.split()
     d = ImageDraw.Draw(lz)
-    f = fuente("vt", 62 if canto else 50)
-    lns = lineas_texto(d, pal, f, 1160)
+    if y1 is None:
+        y1 = 1215 if VERT else 1052
+    f = fuente("vt", (68 if canto else 58) if VERT else (62 if canto else 50))
+    lns = lineas_texto(d, pal, f, 1000 if VERT else 1160)
     vis = palabras_vistas(s, t, len(pal))
     idx, k0 = [], 0
     for ln in lns:
@@ -1018,11 +1026,11 @@ def cuadro(nf):
     hud(ov, s, t, pts, p_ant, u_p, baza_viva=viva)
     if tp == "baza":
         if s["gana"] == "parda":
-            aviso(ov, [(f"{ORDINAL[s['n']]} MANO: PARDA", (255, 236, 140), 26)], tl, D, x=26, y=300, der=False)
+            aviso(ov, [(f"{ORDINAL[s['n']]} MANO: PARDA", (255, 236, 140), 26)], tl, D, x=26, der=False)
         else:
             g = s["jugador"]
             aviso(ov, [(f"{ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), (f"{NOM_EQ[s['gana']]}", COL[g], 26)],
-                  tl, D, x=26, y=300, der=False)
+                  tl, D, x=26, der=False)
     elif tp == "tanto_gana":
         q = s["quien"]
         aviso(ov, [("ENVIDO PARA", (255, 255, 255), 22), (f"{CORTO[q]} CON {s['tanto']}", COL[q], 26)], tl, D)
@@ -1097,6 +1105,12 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     t3 = s.get("motivo", "") or ("ENVIDO" if s["por"] == "envido" else "LA MANO")
     if t3.startswith("FALTA ENVIDO NO QUERIDO"):
         t3 = t3.replace("NO QUERIDO", "NO QUERIDA")
+    if VERT:     # el anotador está a la izquierda: el texto va a su derecha
+        xl = AX + AW + 34 - dx
+        texto_borde(d, (xl, AY + 60), t1, f1, col + (int(255 * al),), borde=5)
+        texto_borde(d, (xl, AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
+        texto_borde(d, (xl, AY + 200), t3, f3, (255, 236, 140, int(255 * al)), borde=3)
+        return
     texto_borde(d, (xr - d.textlength(t1, font=f1), AY + 60), t1, f1, col + (int(255 * al),), borde=5)
     texto_borde(d, (xr - d.textlength(t2, font=f2), AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
     texto_borde(d, (xr - d.textlength(t3, font=f3), AY + 200), t3, f3, (255, 236, 140, int(255 * al)), borde=3)
@@ -1154,6 +1168,7 @@ T_PREGUNTA = 3.6
 def cierre(s, t, ov):
     """Final: festejo de los que ganaron (con papelitos y música propia) y después la pregunta para comentar."""
     tl = t - s["t0"]
+    OY = 420 if VERT else 0       # vertical: todo el cartel baja al centro de la pantalla
     g = EQUIPOS[P["ganador"]]
     fin_ = P["final"]
     cred = "Cartas: Basquetteur / Wikimedia Commons (CC BY-SA 3.0)"
@@ -1168,20 +1183,21 @@ def cierre(s, t, ov):
         k0 = ease(tl / 0.35)
         f = fuente("silk", 28)
         txt = "FIN DEL PARTIDO"
-        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 92 + 12 * (1 - k0)), txt, f,
+        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, OY + 92 + 12 * (1 - k0)), txt, f,
                     (255, 236, 140, int(230 * k0)), borde=2)
         for j, q in enumerate(g):          # retratos que entran de a uno
             a = ease((tl - 0.15 - 0.15 * j) / 0.4)
             if a <= 0:
                 continue
             r = 150
-            cara = foto(cu(q, "sonrisa", 0)).crop((960 - 330, 60, 960 + 330, 720)).resize((2 * r, 2 * r), Image.LANCZOS)
+            cara = (foto(cu(q, "sonrisa", 0)).crop((100, 430, 900, 1230)) if VERT else
+                    foto(cu(q, "sonrisa", 0)).crop((960 - 330, 60, 960 + 330, 720))).resize((2 * r, 2 * r), Image.LANCZOS)
             masc = Image.new("L", (2 * r, 2 * r), 0)
             ImageDraw.Draw(masc).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
             circ = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
             circ.paste(cara.convert("RGBA"), (0, 0), masc)
             cx = W / 2 + (j - 0.5) * 360
-            cy = 345 + 30 * (1 - a)
+            cy = OY + 345 + 30 * (1 - a)
             halo = Image.new("RGBA", (2 * r + 80, 2 * r + 80), (0, 0, 0, 0))
             ImageDraw.Draw(halo).ellipse((26, 26, 2 * r + 54, 2 * r + 54), outline=COL[q] + (int(200 * a),), width=12)
             ov.alpha_composite(halo.filter(ImageFilter.GaussianBlur(10)), (int(cx - r - 40), int(cy - r - 40)))
@@ -1192,13 +1208,13 @@ def cierre(s, t, ov):
                         COL[q] + (int(255 * a),), borde=3)
         a = ease((tl - 0.55) / 0.4)
         if a > 0:
-            f = fuente("silkb", 70)
+            f = fuente("silkb", 60 if VERT else 70)
             txt = f"GANAN {NOM_EQ[eqg]}"
-            texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 590 + 16 * (1 - a)), txt, f,
+            texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, OY + 590 + 16 * (1 - a)), txt, f,
                         (255, 255, 255, int(255 * a)), borde=5)
         a = ease((tl - 0.85) / 0.4)
         if a > 0:          # el resultado: una franja con las dos parejas
-            bw, bh, by = 940, 92, 712
+            bw, bh, by = 940, 92, OY + 712
             bx = W / 2 - bw / 2
             franja = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
             df = ImageDraw.Draw(franja)
@@ -1220,7 +1236,7 @@ def cierre(s, t, ov):
             texto_borde(d, (W / 2 - d.textlength("-", font=fa) / 2, by + 14), "-", fa, (255, 236, 140, int(255 * a)),
                         borde=3)
         f = fuente("silk", 22)
-        texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, 1022), cred, f, (230, 230, 235, 255), borde=3)
+        texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, OY + 1022), cred, f, (230, 230, 235, 255), borde=3)
         if tl > T_PREGUNTA - 0.25:        # se funde a la pregunta
             ov.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * ease((tl - T_PREGUNTA + 0.25) / 0.25)))))
         return fin(lz, t, ov)
@@ -1229,9 +1245,9 @@ def cierre(s, t, ov):
     lz = Image.blend(base, Image.new("RGB", (W, H), (0, 0, 0)), 0.55).convert("RGBA")
     d = ImageDraw.Draw(ov)
     k = ease(u / 0.3)
-    f = fuente("silkb", 74)
+    f = fuente("silkb", 56 if VERT else 74)
     txt = "¿QUIÉN JUGÓ MEJOR?"
-    texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 120 + 30 * (1 - k)), txt, f, (255, 255, 255, int(255 * k)),
+    texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, (430 if VERT else 120) + 30 * (1 - k)), txt, f, (255, 255, 255, int(255 * k)),
                 borde=6)
     for j, q in enumerate(ORDEN):          # las cuatro caras van saliendo de a una, con su apodo
         a = ease((u - 0.25 - 0.16 * j) / 0.3)
@@ -1241,27 +1257,30 @@ def cierre(s, t, ov):
         ico = icono(q, sz)
         sc = 0.6 + 0.4 * salir(min(1, a))
         im = ico.resize((int(ico.width * sc), int(ico.height * sc)), Image.LANCZOS)
-        cx = W / 2 + (j - 1.5) * 380
+        if VERT:     # en dos filas de a dos
+            cx, cy0 = W / 2 + ((j % 2) - 0.5) * 440, 700 + (j // 2) * 330
+        else:
+            cx, cy0 = W / 2 + (j - 1.5) * 380, 470
         late = 6 * math.sin(u * 4 + j) if u > 1.4 else 0
-        lz.alpha_composite(con_alfa(im, a), (int(cx - im.width / 2), int(470 - im.height / 2 + late)))
+        lz.alpha_composite(con_alfa(im, a), (int(cx - im.width / 2), int(cy0 - im.height / 2 + late)))
         f2 = fuente("silkb", 30)
         ap = APODO[q]
-        texto_borde(d, (cx - d.textlength(ap, font=f2) / 2, 600), ap, f2, COL[q] + (int(255 * a),), borde=3)
+        texto_borde(d, (cx - d.textlength(ap, font=f2) / 2, cy0 + 130), ap, f2, COL[q] + (int(255 * a),), borde=3)
         f3 = fuente("silk", 24)
         nm = CORTO[q]
-        texto_borde(d, (cx - d.textlength(nm, font=f3) / 2, 644), nm, f3, (230, 230, 235, int(255 * a)), borde=3)
+        texto_borde(d, (cx - d.textlength(nm, font=f3) / 2, cy0 + 174), nm, f3, (230, 230, 235, int(255 * a)), borde=3)
     a = ease((u - 1.3) / 0.3)
     if a > 0:
-        f = fuente("silkb", 44)
+        f = fuente("silkb", 34 if VERT else 44)
         txt = "DEJÁ TU VOTO EN LOS COMENTARIOS"
-        y = 790 + 8 * math.sin(u * 5)
+        y = (1330 if VERT else 790) + 8 * math.sin(u * 5)
         texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, y), txt, f, (255, 236, 140, int(255 * a)), borde=5)
-        f = fuente("silk", 30)
+        f = fuente("silk", 26 if VERT else 30)
         txt = "¿Querés la revancha? Suscribite y la jugamos."
-        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 870), txt, f, (240, 240, 245, int(255 * ease((u - 1.9) / 0.3))),
+        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 1400 if VERT else 870), txt, f, (240, 240, 245, int(255 * ease((u - 1.9) / 0.3))),
                     borde=3)
     f = fuente("silk", 22)
-    texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, 1022), cred, f, (230, 230, 235, 255), borde=3)
+    texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, 1470 if VERT else 1022), cred, f, (230, 230, 235, 255), borde=3)
     return fin(lz, t, ov)
 
 def fin(lz, t, ov=None):
