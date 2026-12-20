@@ -1078,5 +1078,13 @@
     "date": "2026-12-19",
     "style": "manual",
     "publish_at": "2026-12-19T12:30:00Z"
+  },
+  "202": {
+    "title": "Avispa esmeralda",
+    "youtube_id": "bqgcks68ckU",
+    "date": "2026-12-20",
+    "style": "manual",
+    "publish_at": "2026-12-20T12:30:00Z",
+    "comment_pending": true
   }
 }
