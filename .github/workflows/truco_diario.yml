@@ -10,6 +10,9 @@ on:
     - cron: "15 0 * * *"    # 21:15 AR: solo Instagram (el de las 20:30)
     - cron: "15 1 * * *"    # 22:15 AR: solo Instagram
     - cron: "15 2 * * *"    # 23:15 AR: solo Instagram
+    - cron: "5 15 * * *"    # 12:05 AR: Instagram y borrador de TikTok del Short de las 12:00 (pedido 20/12)
+    - cron: "35 19 * * *"   # 16:35 AR: Instagram y borrador de TikTok del de las 16:30
+    - cron: "35 23 * * *"   # 20:35 AR: Instagram y borrador de TikTok del de las 20:30
   workflow_dispatch:
     inputs:
       cuantos:
@@ -48,7 +51,7 @@ jobs:
           POR_CORRIDA: ${{ github.event.inputs.cuantos }}
           ARREGLAR_DESC: ${{ github.event.inputs.arreglar_desc }}
           # en las corridas de solo Instagram no se sube nada nuevo a YouTube: solo comentarios/listas pendientes
-          SOLO_ARREGLOS: ${{ (github.event.schedule == '15 0 * * *' || github.event.schedule == '15 1 * * *' || github.event.schedule == '15 2 * * *') && '1' || '' }}
+          SOLO_ARREGLOS: ${{ (github.event.schedule == '5 15 * * *' || github.event.schedule == '35 19 * * *' || github.event.schedule == '35 23 * * *' || github.event.schedule == '15 0 * * *' || github.event.schedule == '15 1 * * *' || github.event.schedule == '15 2 * * *') && '1' || '' }}
         run: |
           # lo último de main: si otra corrida acaba de subir algo, no se sube dos veces (pasó con P6 el 19/12)
           git pull -q origin main || true
