@@ -1,0 +1,328 @@
+{
+ "id": "206",
+ "title": "El avestruz tiene el ojo más grande que el cerebro",
+ "nota": "Creado con canal.py nuevo el 19/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El avestruz es el hijo de puta más boludo y peligroso a la vez."
+  },
+  {
+   "key": "ojo",
+   "text": "Tiene el ojo más grande que el cerebro, la concha de la lora."
+  },
+  {
+   "key": "mito",
+   "text": "Y no mete la cabeza en la tierra: baja el pico para dar vuelta los huevos, y de lejos parece, gil de goma."
+  },
+  {
+   "key": "corre",
+   "text": "Corre a setenta kilómetros por hora. Te pasa en la General Paz, forro."
+  },
+  {
+   "key": "patada",
+   "text": "Y la patada puede matar a una persona: tiene una uña como una garra en el dedo, el muy sorete."
+  },
+  {
+   "key": "piedras",
+   "text": "No tiene dientes, así que traga piedras para moler la comida en la panza, el chanta."
+  },
+  {
+   "key": "huevo",
+   "text": "Pone el huevo más grande del mundo: rinde como dos docenas de huevos de gallina, la puta madre."
+  },
+  {
+   "key": "cierre",
+   "text": "Ojo más grande que el cerebro. Como vos cuando ves una milanesa, papafrita."
+  }
+ ],
+ "keywords": [
+  "ojo",
+  "cerebro",
+  "cabeza",
+  "tierra",
+  "huevos",
+  "setenta",
+  "General Paz",
+  "patada",
+  "garra",
+  "piedras",
+  "dos docenas",
+  "milanesa"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "wav",
+   "archivo": "sfx/sting.wav",
+   "escena": 0,
+   "palabra": "peligroso",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/boing.wav",
+   "escena": 1,
+   "palabra": "cerebro",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tierra.wav",
+   "escena": 2,
+   "palabra": "tierra",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/zoom.wav",
+   "escena": 3,
+   "palabra": "setenta",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/patada.wav",
+   "escena": 4,
+   "palabra": "patada",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/piedras.wav",
+   "escena": 5,
+   "palabra": "piedras",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/plop.wav",
+   "escena": 6,
+   "palabra": "huevo",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/ding.wav",
+   "escena": 7,
+   "palabra": "milanesa",
+   "gain": 0.5
+  }
+ ],
+ "idea": {
+  "title": "El avestruz tiene el ojo más grande que el cerebro",
+  "yt_title": "Tiene el ojo más grande que el CEREBRO 🦤",
+  "narration": "Tiene el ojo más grande que el cerebro, la concha de la lora. Y no mete la cabeza en la tierra: baja el pico para dar vuelta los huevos, y de lejos parece, gil de goma. Corre a setenta kilómetros por hora. Te pasa en la General Paz, forro. Y la patada puede matar a una persona: tiene una uña como una garra en el dedo, el muy sorete. No tiene dientes, así que traga piedras para moler la comida en la panza, el chanta. Pone el huevo más grande del mundo: rinde como dos docenas de huevos de gallina, la puta madre. Ojo más grande que el cerebro. Como vos cuando ves una milanesa, papafrita.",
+  "scenes": [
+   {
+    "image": "cartoon el avestruz tiene el ojo"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "avestruz",
+   "animales",
+   "aves",
+   "bichos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "cerebro",
+   "patada"
+  ],
+  "question": "¿Qué bicho querés que putee? 👇",
+  "tiktok": "Este bicho tiene el ojo más grande que el cerebro, traga piedras y te mata de una patada 🦤 Y no, no mete la cabeza en la tierra. ¿Qué bicho querés que putee? 👇 #avestruz #animales #bichos #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-20"
+ }
+}
