@@ -137,7 +137,7 @@ def main():
     retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
     minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
              and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
-    if not pend and not arreglos and not minis and not retit:
+    if not pend and not arreglos and not minis and not retit and not os.environ.get('ARREGLAR_DESC'):
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -160,6 +160,18 @@ def main():
         except Exception as e:
             print(f'  no pude cambiar el título de {k} ({str(e)[:200]})')
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for k in os.environ.get('ARREGLAR_DESC', '').split():  # rehace la descripción (por ejemplo, si cambió el link del partido)
+        if k not in subidos or k not in por_id:
+            continue
+        x = por_id[k]
+        try:
+            sn = yt.videos().list(part='snippet', id=subidos[k]['youtube_id']).execute()['items'][0]['snippet']
+            sn['description'] = links(f"{x.get('descripcion', '')}\n\n{CFG['credito_cartas']}", subidos, x)[:4900]
+            yt.videos().update(part='snippet', body={'id': subidos[k]['youtube_id'], 'snippet': {
+                k2: sn[k2] for k2 in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage') if k2 in sn}}).execute()
+            print(f'  descripción de {k} rehecha')
+        except Exception as e:
+            print(f'  no pude rehacer la descripción de {k} ({str(e)[:200]})')
     for k in minis:
         subidos[k]['miniatura'] = miniatura(yt, subidos[k]['youtube_id'], k)
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -61,7 +61,8 @@
     "publish_at": "2026-12-19T23:30:00Z",
     "titulo": "TRUCO! Falta envido y vale cuatro",
     "en_lista": true,
-    "comentado": false
+    "comentado": true,
+    "nota": "20/12: RDBG0gect1I no aparece en el canal"
   },
   "P4-M10": {
     "youtube_id": "funwwsDrty0",
@@ -85,12 +86,13 @@
     "comentado": false
   },
   "P6": {
-    "youtube_id": "UK3zO7lTJko",
+    "youtube_id": "Tgf_PBPVLJo",
     "publish_at": "2026-12-20T00:30:00Z",
     "titulo": "TRUCO! Claude y Gemini vs ChatGPT y Grok",
     "en_lista": true,
     "comentado": false,
-    "miniatura": "ea57b365df59"
+    "miniatura": "ea57b365df59",
+    "nota": "20/12: la primera subida (UK3zO7lTJko) no aparece en el canal; la que salió es Tgf_PBPVLJo"
   },
   "P6-M7": {
     "youtube_id": "1UfaP_5xNs0",
