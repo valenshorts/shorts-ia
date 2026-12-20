@@ -1,0 +1,328 @@
+{
+ "id": "218",
+ "title": "La hormiga bala: la picadura más dolorosa del mundo",
+ "nota": "Creado con canal.py nuevo el 19/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Esta hija de puta tiene la picadura más dolorosa del mundo, boludo."
+  },
+  {
+   "key": "nombre",
+   "text": "Es la hormiga bala, y le dicen así porque duele como un balazo, la concha de la lora."
+  },
+  {
+   "key": "horas",
+   "text": "El dolor dura hasta veinticuatro horas, en oleadas, la muy turra."
+  },
+  {
+   "key": "schmidt",
+   "text": "Un tipo que se hizo picar por un montón de bichos para medir el dolor la puso primera de la lista, el loco de mierda."
+  },
+  {
+   "key": "guantes",
+   "text": "En el Amazonas, los Sateré-Mawé meten cientos en unos guantes, y los pibes se los ponen para hacerse hombres, la puta madre."
+  },
+  {
+   "key": "minutos",
+   "text": "Diez minutos con la mano adentro, aguantando sin gritar, forro."
+  },
+  {
+   "key": "veces",
+   "text": "Y no es una sola vez: lo repiten unas veinte veces, los muy sacados."
+  },
+  {
+   "key": "cierre",
+   "text": "Y vos llorás porque te picó un mosquito, pelotudo."
+  }
+ ],
+ "keywords": [
+  "dolorosa",
+  "bala",
+  "balazo",
+  "veinticuatro horas",
+  "oleadas",
+  "primera",
+  "Amazonas",
+  "guantes",
+  "hombres",
+  "diez minutos",
+  "veinte veces",
+  "mosquito"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "wav",
+   "archivo": "sfx/sting.wav",
+   "escena": 0,
+   "palabra": "dolorosa",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/disparo.wav",
+   "escena": 1,
+   "palabra": "balazo",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/latido.wav",
+   "escena": 2,
+   "palabra": "oleadas",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/fanfarria.wav",
+   "escena": 3,
+   "palabra": "primera",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/enjambre.wav",
+   "escena": 4,
+   "palabra": "guantes",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/grito.wav",
+   "escena": 5,
+   "palabra": "gritar",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tictac.wav",
+   "escena": 6,
+   "palabra": "veinte",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/mosquito.wav",
+   "escena": 7,
+   "palabra": "mosquito",
+   "gain": 0.5
+  }
+ ],
+ "idea": {
+  "title": "La hormiga bala: la picadura más dolorosa del mundo",
+  "yt_title": "La picadura que duele como un BALAZO por 24 horas 🐜💥",
+  "narration": "Es la hormiga bala, y le dicen así porque duele como un balazo, la concha de la lora. El dolor dura hasta veinticuatro horas, en oleadas, la muy turra. Un tipo que se hizo picar por un montón de bichos para medir el dolor la puso primera de la lista, el loco de mierda. En el Amazonas, los Sateré-Mawé meten cientos en unos guantes, y los pibes se los ponen para hacerse hombres, la puta madre. Diez minutos con la mano adentro, aguantando sin gritar, forro. Y no es una sola vez: lo repiten unas veinte veces, los muy sacados. Y vos llorás porque te picó un mosquito, pelotudo.",
+  "scenes": [
+   {
+    "image": "cartoon la hormiga bala la picad"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "hormiga bala",
+   "insectos",
+   "amazonas",
+   "bichos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "más dolorosa",
+   "balazo"
+  ],
+  "question": "¿Qué bicho querés que putee? 👇",
+  "tiktok": "Este bicho tiene la picadura más dolorosa del mundo: duele como un balazo por 24 horas, y en el Amazonas los pibes se meten cientos en guantes 🐜💥 ¿Qué bicho querés que putee? 👇 #hormigabala #amazonas #bichos #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-20"
+ }
+}
