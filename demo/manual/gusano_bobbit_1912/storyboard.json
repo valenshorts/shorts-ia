@@ -1,0 +1,329 @@
+{
+ "id": "215",
+ "title": "El gusano de Bobbit parte peces a la mitad",
+ "nota": "Creado con canal.py nuevo el 19/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este hijo de puta vive enterrado y te parte un pez a la mitad."
+  },
+  {
+   "key": "largo",
+   "text": "Es el gusano de Bobbit, y puede medir hasta tres metros, la concha de la lora."
+  },
+  {
+   "key": "arena",
+   "text": "Se queda enterrado en la arena con la boca afuera, quieto, esperando, el muy psicópata."
+  },
+  {
+   "key": "tijera",
+   "text": "Cuando pasa un pez, sale de golpe y lo agarra con unas mandíbulas como tijeras. A veces lo corta en dos, la puta madre."
+  },
+  {
+   "key": "nombre",
+   "text": "El nombre viene de Lorena Bobbitt, una yanqui que en 1993 le cortó el pene al marido. Sí, forro."
+  },
+  {
+   "key": "acuario",
+   "text": "En un acuario de Inglaterra uno se coló escondido en una piedra y se morfaba los peces, el sorete."
+  },
+  {
+   "key": "barry",
+   "text": "Le pusieron Barry, y lo encontraron recién cuando desarmaron la pecera, cabeza de termo."
+  },
+  {
+   "key": "cierre",
+   "text": "Tres metros, enterrado y esperando. Y vos con miedo de los tiburones, pelotudo."
+  }
+ ],
+ "keywords": [
+  "enterrado",
+  "mitad",
+  "tres metros",
+  "arena",
+  "boca",
+  "tijeras",
+  "dos",
+  "Lorena Bobbitt",
+  "1993",
+  "acuario",
+  "Inglaterra",
+  "Barry",
+  "tiburones"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tijera.wav",
+   "escena": 0,
+   "palabra": "mitad",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/estira.wav",
+   "escena": 1,
+   "palabra": "metros",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tension.wav",
+   "escena": 2,
+   "palabra": "esperando",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/chomp.wav",
+   "escena": 3,
+   "palabra": "golpe",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tijera.wav",
+   "escena": 4,
+   "palabra": "cortó",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/piedras.wav",
+   "escena": 5,
+   "palabra": "piedra",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/sting.wav",
+   "escena": 6,
+   "palabra": "Barry",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/buzzer.wav",
+   "escena": 7,
+   "palabra": "tiburones",
+   "gain": 0.5
+  }
+ ],
+ "idea": {
+  "title": "El gusano de Bobbit parte peces a la mitad",
+  "yt_title": "El gusano de 3 metros que parte peces a la MITAD 🪱✂️",
+  "narration": "Es el gusano de Bobbit, y puede medir hasta tres metros, la concha de la lora. Se queda enterrado en la arena con la boca afuera, quieto, esperando, el muy psicópata. Cuando pasa un pez, sale de golpe y lo agarra con unas mandíbulas como tijeras. A veces lo corta en dos, la puta madre. El nombre viene de Lorena Bobbitt, una yanqui que en 1993 le cortó el pene al marido. Sí, forro. En un acuario de Inglaterra uno se coló escondido en una piedra y se morfaba los peces, el sorete. Le pusieron Barry, y lo encontraron recién cuando desarmaron la pecera, cabeza de termo. Tres metros, enterrado y esperando. Y vos con miedo de los tiburones, pelotudo.",
+  "scenes": [
+   {
+    "image": "cartoon el gusano de bobbit part"
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "gusano de bobbit",
+   "mar",
+   "animales",
+   "bichos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "la mitad",
+   "tres metros"
+  ],
+  "question": "¿Qué bicho querés que putee? 👇",
+  "tiktok": "Este bicho mide hasta tres metros, vive enterrado con la boca afuera y parte peces a la mitad ✂️ Y el nombre tiene una historia que te va a doler. ¿Qué bicho querés que putee? 👇 #gusanodebobbit #mar #bichos #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-20"
+ }
+}
