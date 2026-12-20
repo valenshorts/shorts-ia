@@ -67,9 +67,18 @@ Valentín aprobó la sexta prueba del partido de a 4 el 19/12 y pidió que todo 
 - El pie a veces miente con los tantos: si nadie cantó en la primera y le toca tirar último, de vez en cuando canta la falta sin nada para rascar un punto. Está en `partido4.py` (marca "roba"), con una chance distinta por personaje.
 - [auto] Las cartas salen al azar de verdad (SystemRandom), y se controlan el orden de las cartas, el envido, las pardas, quién sale y los puntos.
 
+## 8. Shorts verticales (agregado 20/12)
+Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corre `validar_vertical` antes de renderizar y frena si algo falla.
+- [auto] Los paneles de los cuatro jugadores no se pisan: ni el recuadro de turno (con su brillo y el parlante) de uno toca el nombre o las cartas de otro. Pasó en la primera tanda de shorts verticales (El Chamuyero sobre El Picante, El Calculador sobre La Memoriosa).
+- [auto] Los subtítulos no pisan ningún panel.
+- [auto] Todo queda en la zona segura de Shorts: nada debajo de y=1630 (título y canal) ni en los 120 px de la derecha (botones).
+- [auto] Ningún texto queda cortado: cada renglón entra en el ancho, cada pensamiento termina de escribirse (con su paréntesis) antes de irse, y ninguna línea queda partida por el principio, el final o un corte del short.
+- [video] Mirar cuadros sueltos con el recuadro de turno en cada fila (arriba y abajo, izquierda y derecha) antes de armar los shorts enteros.
+
 ## 7. Antes de entregar
 1. Correr `REVISAR=1 python3 guion_partido.py` con el partido nuevo: tiene que dar 0 fallas.
 2. Renderizar y mirar el video completo: una hoja de contactos cada 6 s y cuadros en cada tanto en mesa, cada anotación de puntos y el final.
 3. Medir el audio: alrededor de -16 LUFS, sin saturar, y escuchar los cantos.
 4. Repasar las secciones 1 a 6 de esta checklist y los puntos 16.1 a 16.4 de la especificación del 18/12.
-5. Entregar un solo mp4 de 16:9 sin publicar. No se sube nada a YouTube, Instagram ni TikTok sin su OK.
+5. Si hay shorts verticales: `montaje_vertical.py` tiene que pasar `validar_vertical` (sección 8) y hay que mirar la hoja de contactos de cada short.
+6. Entregar un solo mp4 de 16:9 sin publicar. No se sube nada a YouTube, Instagram ni TikTok sin su OK.

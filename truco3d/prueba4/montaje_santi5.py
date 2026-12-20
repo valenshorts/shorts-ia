@@ -466,7 +466,7 @@ def caja_panel(k):
     lado, fila = PANEL[k]
     w = 3 * CP + 2 * 8
     if VERT:     # abajo, en dos filas: Claude y Gemini a la izquierda, GPT y Grok a la derecha (lejos de los botones)
-        return (30 if lado == "izq" else 560), 1250 + fila * 140, w
+        return (30 if lado == "izq" else 560), 1250 + fila * 202, w     # 202: los recuadros (con su brillo) no se tocan; lo controla validar_vertical
     x0 = 26 if lado == "izq" else W - 26 - w
     y0 = 452 + fila * 238
     return x0, y0, w
@@ -656,6 +656,71 @@ def lineas_texto(d, palabras, f, ancho):
         out.append(cur)
     return out
 
+Y_SUBT = 1205                            # base del último renglón de subtítulos en vertical
+ANCHO_SUBT = 840 if VERT else 1160      # vertical: el texto centrado no llega a la columna de botones de Shorts
+RIEL_SHORTS = 120                        # ancho de la columna de botones (like, comentar...) a la derecha
+PIE_SHORTS = 1630                        # desde acá para abajo van el título y el canal de Shorts
+
+def rect_panel(k):
+    """Lo máximo que ocupa el panel de k: nombre, 3 cartas, recuadro de turno con su brillo y el parlante."""
+    x0, y0, w = caja_panel(k)
+    hc = int(round(CP * 1.54))
+    extra = PARL_W + 12            # el parlante puede salir del lado del nombre
+    lado = PANEL[k][0]
+    g = 9 + 12                     # pad del recuadro + lo que se ve del brillo
+    xa = x0 - g - (0 if lado == "izq" else extra)
+    xb = x0 + w + g + (extra if lado == "izq" else 0)
+    return (xa, y0 - g, xb, y0 + 54 + hc + g)
+
+def _pisa(a, b, margen=0):
+    return not (a[2] + margen <= b[0] or b[2] + margen <= a[0] or a[3] + margen <= b[1] or b[3] + margen <= a[1])
+
+def validar_vertical(desde, hasta, cortes=()):
+    """Pedido de Valentín (20/12): que nunca más se pisen los paneles ni quede un texto cortado en los shorts.
+    Frena el render si algo de esto falla."""
+    assert VERT
+    errores = []
+    rs = {k: rect_panel(k) for k in PANEL}
+    ks = list(PANEL)
+    for i, a in enumerate(ks):
+        for b in ks[i + 1:]:
+            if _pisa(rs[a], rs[b], margen=10):
+                errores.append(f"los paneles de {a} y {b} se pisan: {rs[a]} / {rs[b]}")
+    for k, r in rs.items():
+        if r[0] < 0 or r[2] > W - RIEL_SHORTS or r[3] > PIE_SHORTS:
+            errores.append(f"el panel de {k} sale de la zona segura de Shorts: {r}")
+    # subtítulos: dos renglones de la letra más grande, con la etiqueta encima
+    fz = fuente("vt", 68)
+    paso = int(fz.size * 0.92)
+    y1 = Y_SUBT
+    zona_sub = (W / 2 - ANCHO_SUBT / 2, y1 - 2 * paso - 30, W / 2 + ANCHO_SUBT / 2, y1 + 12)
+    if zona_sub[2] > W - RIEL_SHORTS:
+        errores.append("los subtítulos llegan a los botones de Shorts")
+    for k, r in rs.items():
+        if _pisa(zona_sub, r, margen=4):
+            errores.append(f"los subtítulos pisan el panel de {k}")
+    d = ImageDraw.Draw(Image.new("RGBA", (W, H)))
+    def adentro(t):
+        return desde <= t <= hasta and not any(c0 <= t < c1 for c0, c1 in cortes)
+    for s in SEGS:
+        if s["tipo"] not in ("linea", "tira") or not s.get("texto") or s["quien"] not in COL:
+            continue
+        if not (adentro(s["t0"] + 0.01) or adentro(s["t1"] - 0.01)):
+            continue
+        if not (adentro(s["t0"] + 0.01) and adentro(s["t1"] - 0.05)):
+            errores.append(f"la línea queda cortada por el principio o el final del short: {s['texto']!r}")
+            continue
+        texto = f"({s['texto']})" if s.get("piensa") else s["texto"]
+        pal = texto.split()
+        f = fuente("vt", 68 if (s.get("canto") and not s.get("respuesta")) else 58)
+        for ln in lineas_texto(d, pal, f, ANCHO_SUBT):
+            if d.textlength(" ".join(ln), font=f) > ANCHO_SUBT:
+                errores.append(f"un renglón no entra: {' '.join(ln)!r}")
+        if "voz0" in s and palabras_vistas(s, s["t1"] - 0.05, len(pal)) < len(pal):
+            errores.append(f"el texto no termina de escribirse antes de que se vaya: {texto!r}")
+    assert not errores, "Control de interfaz vertical:\n- " + "\n- ".join(errores)
+    return True
+
 def subt(lz, s, t, etiqueta=True, y1=None):
     """'APODO - HABLA' chiquito (nombre en su color) y el texto que se escribe al ritmo de la voz."""
     q = s["quien"]
@@ -666,9 +731,9 @@ def subt(lz, s, t, etiqueta=True, y1=None):
     pal = texto.split()
     d = ImageDraw.Draw(lz)
     if y1 is None:
-        y1 = 1215 if VERT else 1052
+        y1 = Y_SUBT if VERT else 1052
     f = fuente("vt", (68 if canto else 58) if VERT else (62 if canto else 50))
-    lns = lineas_texto(d, pal, f, 1000 if VERT else 1160)
+    lns = lineas_texto(d, pal, f, ANCHO_SUBT)
     vis = palabras_vistas(s, t, len(pal))
     idx, k0 = [], 0
     for ln in lns:

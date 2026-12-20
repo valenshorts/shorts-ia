@@ -27,6 +27,8 @@ for s in M.SEGS:          # sin el giro del reparto (no está renderizado en ver
     if s["tipo"] == "reparto":
         assert not (s["t0"] <= DESDE < s["t1"] - 1e-6), ("arranca en medio de un reparto", s["t0"], s["t1"])
 
+M.validar_vertical(DESDE, HASTA, CORTES)   # paneles que no se pisan, zona segura de Shorts, ningún texto cortado
+
 def tramos():
     a = DESDE
     for c0, c1 in sorted(CORTES):
