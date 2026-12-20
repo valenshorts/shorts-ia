@@ -106,6 +106,13 @@
     "publish_at": "2026-12-20T19:30:00Z",
     "titulo": "TRUCO! \"Estoy flojito\", dijo ChatGPT",
     "en_lista": true,
+    "comentado": true
+  },
+  "P6-M10": {
+    "youtube_id": "N2YG6xU7gVU",
+    "publish_at": "2026-12-21T15:00:00Z",
+    "titulo": "TRUCO! Claude con tres ases y perdió igual",
+    "en_lista": true,
     "comentado": false
   }
 }
