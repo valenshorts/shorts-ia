@@ -1,0 +1,329 @@
+{
+ "id": "212",
+ "title": "La equidna: mamífera que pone huevos y suda leche",
+ "nota": "Creado con canal.py nuevo el 19/12.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "La equidna es la hija de puta más rara de Australia, y es mamífera."
+  },
+  {
+   "key": "puercoespin",
+   "text": "Parece un puercoespín, pero es pariente del ornitorrinco, la concha de la lora."
+  },
+  {
+   "key": "huevo",
+   "text": "Es mamífera y pone huevos, la muy forra, como si fuera una gallina."
+  },
+  {
+   "key": "bolsa",
+   "text": "El huevo lo guarda en una bolsa de la panza, y la cría nace ahí adentro, el sorete."
+  },
+  {
+   "key": "leche",
+   "text": "Y no tiene pezones: la leche le sale por la piel, como si sudara leche, la puta madre."
+  },
+  {
+   "key": "pene",
+   "text": "Y el macho tiene un pene de cuatro cabezas, y usa dos por vez, el muy chanta."
+  },
+  {
+   "key": "bola",
+   "text": "Cuando se asusta se entierra hecha una bola de pinches, la cagona."
+  },
+  {
+   "key": "cierre",
+   "text": "Pone huevos, suda leche y tiene cuatro cabezas ahí abajo. Y vos con una sola te hacés el galán, gil."
+  }
+ ],
+ "keywords": [
+  "Australia",
+  "mamífera",
+  "puercoespín",
+  "ornitorrinco",
+  "huevos",
+  "gallina",
+  "bolsa",
+  "pezones",
+  "leche",
+  "cuatro cabezas",
+  "dos",
+  "bola",
+  "galán"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ]
+ ],
+ "sfx": [
+  {
+   "tipo": "wav",
+   "archivo": "sfx/sting.wav",
+   "escena": 0,
+   "palabra": "mamífera",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/boing.wav",
+   "escena": 1,
+   "palabra": "ornitorrinco",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/cacareo.wav",
+   "escena": 2,
+   "palabra": "huevos",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/cierre.wav",
+   "escena": 3,
+   "palabra": "bolsa",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/gota.wav",
+   "escena": 4,
+   "palabra": "leche",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/ding.wav",
+   "escena": 5,
+   "palabra": "cuatro",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/tierra.wav",
+   "escena": 6,
+   "palabra": "entierra",
+   "gain": 0.5
+  },
+  {
+   "tipo": "wav",
+   "archivo": "sfx/latigo.wav",
+   "escena": 7,
+   "palabra": "galán",
+   "gain": 0.5
+  }
+ ],
+ "idea": {
+  "title": "La equidna: mamífera que pone huevos y suda leche",
+  "yt_title": "Pone huevos, suda leche y tiene CUATRO cabezas ahí abajo 🦔",
+  "narration": "Parece un puercoespín, pero es pariente del ornitorrinco, la concha de la lora. Es mamífera y pone huevos, la muy forra, como si fuera una gallina. El huevo lo guarda en una bolsa de la panza, y la cría nace ahí adentro, el sorete. Y no tiene pezones: la leche le sale por la piel, como si sudara leche, la puta madre. Y el macho tiene un pene de cuatro cabezas, y usa dos por vez, el muy chanta. Cuando se asusta se entierra hecha una bola de pinches, la cagona. Pone huevos, suda leche y tiene cuatro cabezas ahí abajo. Y vos con una sola te hacés el galán, gil.",
+  "scenes": [
+   {
+    "image": "cartoon la equidna mamifera que "
+   }
+  ],
+  "tags": [
+   "curiosidades",
+   "equidna",
+   "australia",
+   "animales",
+   "bichos"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "mamífera",
+   "cuatro cabezas"
+  ],
+  "question": "¿Qué bicho querés que putee? 👇",
+  "tiktok": "Este bicho es mamífero pero pone huevos, no tiene pezones y la leche le sale por la piel 🦔 Lo de abajo mejor ni te lo cuento. ¿Qué bicho querés que putee? 👇 #equidna #australia #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-20"
+ }
+}
