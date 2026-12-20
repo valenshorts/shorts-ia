@@ -71,7 +71,9 @@ Valentín aprobó la sexta prueba del partido de a 4 el 19/12 y pidió que todo 
 Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corre `validar_vertical` antes de renderizar y frena si algo falla.
 - [auto] Los paneles de los cuatro jugadores no se pisan: ni el recuadro de turno (con su brillo y el parlante) de uno toca el nombre o las cartas de otro. Pasó en la primera tanda de shorts verticales (El Chamuyero sobre El Picante, El Calculador sobre La Memoriosa).
 - [auto] Los subtítulos no pisan ningún panel.
-- [auto] Todo queda en la zona segura de Shorts: nada debajo de y=1630 (título y canal) ni en los 120 px de la derecha (botones).
+- [auto] Todo queda en la zona segura de TikTok y Shorts (pedido 20/12, medida con su captura de TikTok): nada importante en la columna de botones (x>880 entre y=900 y y=1750: perfil, like, comentar, guardar, compartir), ni debajo de y=1650 (nombre y descripción), ni arriba de y=235 (pestañas), ni en los 60 px de cada costado (TikTok recorta los bordes en los teléfonos largos). Cada texto que se dibuja se controla cuadro por cuadro y el render frena si alguno cae ahí. Lo centrado va centrado en la zona libre (x=465), no en el medio de la pantalla.
+- [video] Mirar cuadros con la zona de TikTok marcada encima (en especial el cierre y la votación) antes de subir.
+- Sin marcas reales en ningún video (botellas sin etiqueta real). Los shorts viejos de recuadro tenían la botella con el logo de Coca-Cola.
 - [auto] Ningún texto queda cortado: cada renglón entra en el ancho, cada pensamiento termina de escribirse (con su paréntesis) antes de irse, y ninguna línea queda partida por el principio, el final o un corte del short.
 - [video] Mirar cuadros sueltos con el recuadro de turno en cada fila (arriba y abajo, izquierda y derecha) antes de armar los shorts enteros.
 

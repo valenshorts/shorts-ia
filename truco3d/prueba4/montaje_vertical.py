@@ -38,7 +38,10 @@ def tramos():
 
 def vertical(nf, a, b):
     t = nf / M.FPS
+    M.FUERA_ZONA.clear()
     im = M.cuadro(nf).convert("RGBA")
+    # pedido 20/12: nada importante debajo de los botones de TikTok y Shorts, ni en los bordes que se recortan
+    assert not M.FUERA_ZONA, f"t={t:.2f}: texto fuera de la zona segura de TikTok y Shorts: {M.FUERA_ZONA[:3]}"
     tl, tr = t - a, b - t
     if a == DESDE and tl < 0.25:
         im.alpha_composite(Image.new("RGBA", im.size, (0, 0, 0, int(255 * (1 - tl / 0.25)))))

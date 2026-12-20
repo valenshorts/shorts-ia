@@ -132,8 +132,29 @@ def salir(x):
     c = 1.7
     return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 
+# ------------------------------------------------------------------ zona segura de TikTok y Shorts (pedido 20/12)
+# Medida sobre una captura de TikTok de Valentín (iPhone): el video llena el alto y se recorta ~47 px por lado; los
+# botones (perfil, like, comentar, guardar, compartir) ocupan la derecha desde x=880 entre y=900 y y=1750; abajo van
+# el nombre y la descripción (desde y=1650) y arriba las pestañas (hasta y=235).
+SEG_IZQ, SEG_DER, SEG_ARR, SEG_ABA = 60, 1020, 235, 1650
+BOTONES = (880, 900, W, 1750)
+CX = (SEG_IZQ + BOTONES[0]) / 2 if VERT else W / 2     # centro de lo que va centrado en vertical
+FUERA_ZONA = []                                          # textos fuera de la zona segura (validar_vertical los frena)
+
+def en_zona(r):
+    """r = (x0, y0, x1, y1). ¿Queda entero dentro de la zona segura y lejos de los botones?"""
+    x0, y0, x1, y1 = r
+    if x0 < SEG_IZQ or x1 > SEG_DER or y0 < SEG_ARR or y1 > SEG_ABA:
+        return False
+    bx0, by0, bx1, by1 = BOTONES
+    return x1 <= bx0 or y1 <= by0 or y0 >= by1
+
 def texto_borde(d, xy, txt, f, fill, borde=3, sombra=True):
     x, y = xy
+    if VERT and txt.strip() and (len(fill) < 4 or fill[3] > 20):
+        r = (x - borde, y - borde, x + d.textlength(txt, font=f) + borde, y + f.size + borde)
+        if not en_zona(r):
+            FUERA_ZONA.append((txt, tuple(int(v) for v in r)))
     if sombra:
         d.text((x + 2, y + 3), txt, font=f, fill=(0, 0, 0, 170), stroke_width=borde, stroke_fill=(0, 0, 0, 170))
     d.text((x, y), txt, font=f, fill=fill, stroke_width=borde, stroke_fill=(0, 0, 0, 255))
@@ -466,7 +487,7 @@ def caja_panel(k):
     lado, fila = PANEL[k]
     w = 3 * CP + 2 * 8
     if VERT:     # abajo, en dos filas: Claude y Gemini a la izquierda, GPT y Grok a la derecha (lejos de los botones)
-        return (30 if lado == "izq" else 560), 1250 + fila * 202, w     # 202: los recuadros (con su brillo) no se tocan; lo controla validar_vertical
+        return (82 if lado == "izq" else 560), 1250 + fila * 202, w     # 202: los recuadros (con su brillo) no se tocan; lo controla validar_vertical
     x0 = 26 if lado == "izq" else W - 26 - w
     y0 = 452 + fila * 238
     return x0, y0, w
@@ -534,7 +555,7 @@ def lider(baza):
 def jugadas_hud(lz, s, t, jug, baza_viva=None):
     """Arriba a la izquierda, una columna por jugador. Como Santi: la carta que va ganando cada mano, blanca y con
     brillo; las demás de esa mano, grises y oscurecidas."""
-    x0, y0 = (W - 22 - (4 * (CJ + 18) - 18), 225) if VERT else (22, 16)
+    x0, y0 = (W - 70 - (4 * (CJ + 18) - 18), 250) if VERT else (22, 16)
     for j, k in enumerate(ORDEN):
         cx = x0 + j * (CJ + 18)
         ico = icono(k, 32)
@@ -562,7 +583,7 @@ def jugadas_hud(lz, s, t, jug, baza_viva=None):
 
 # ------------------------------------------------------------------ HUD: anotador arriba a la derecha
 AW, AH = 186, 404
-AX, AY = (22, 225) if VERT else (W - 22 - AW, 14)
+AX, AY = (70, 250) if VERT else (W - 22 - AW, 14)
 PAPEL = (238, 231, 208)
 TINTA = (28, 28, 32)
 _anot_base = None
@@ -630,7 +651,7 @@ def anotador(lz, p, p_ant=None, u=1.0, resalta=None, brillo=0.0):
     lz.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (AX - 20, AY - 20))
     lz.alpha_composite(im, (AX, AY))
 
-def aviso(lz, lineas, rel, dur_s, x=26, y=None, der=False):
+def aviso(lz, lineas, rel, dur_s, x=None, y=None, der=False):
     """Texto chico pixelado (baza, envido, puntos), sin cartel: blanco con borde negro."""
     a = ease(rel / 0.15) * (1 - ease((rel - dur_s + 0.18) / 0.18))
     if a <= 0:
@@ -640,7 +661,8 @@ def aviso(lz, lineas, rel, dur_s, x=26, y=None, der=False):
     for txt, col, z in lineas:
         f = fuente("silkb", z)
         tw = d.textlength(txt, font=f)
-        xx = (W - 26 - tw) if der and x is None else (x if x is not None else 26)
+        borde_x = 70 if VERT else 26
+        xx = (W - borde_x - tw) if der and x is None else (x if x is not None else borde_x)
         dy = int(8 * (1 - ease_out(rel / 0.25)))
         texto_borde(d, (xx, yy + dy), txt, f, col + (int(255 * a),), borde=3)
         yy += int(z * 1.35)
@@ -657,9 +679,8 @@ def lineas_texto(d, palabras, f, ancho):
     return out
 
 Y_SUBT = 1205                            # base del último renglón de subtítulos en vertical
-ANCHO_SUBT = 840 if VERT else 1160      # vertical: el texto centrado no llega a la columna de botones de Shorts
-RIEL_SHORTS = 120                        # ancho de la columna de botones (like, comentar...) a la derecha
-PIE_SHORTS = 1630                        # desde acá para abajo van el título y el canal de Shorts
+ANCHO_SUBT = 760 if VERT else 1160      # vertical: el texto no llega a la columna de botones de TikTok y Shorts
+CX_SUBT = CX                              # centro de los subtítulos (vertical: corrido a la izquierda)
 
 def rect_panel(k):
     """Lo máximo que ocupa el panel de k: nombre, 3 cartas, recuadro de turno con su brillo y el parlante."""
@@ -687,15 +708,19 @@ def validar_vertical(desde, hasta, cortes=()):
             if _pisa(rs[a], rs[b], margen=10):
                 errores.append(f"los paneles de {a} y {b} se pisan: {rs[a]} / {rs[b]}")
     for k, r in rs.items():
-        if r[0] < 0 or r[2] > W - RIEL_SHORTS or r[3] > PIE_SHORTS:
-            errores.append(f"el panel de {k} sale de la zona segura de Shorts: {r}")
+        if not en_zona(r):
+            errores.append(f"el panel de {k} sale de la zona segura de TikTok y Shorts: {r}")
+    for nombre, r in (("anotador", (AX, AY, AX + AW, AY + AH)),
+                      ("cartas jugadas", (W - 70 - (4 * (CJ + 18) - 18), 250, W - 70, 250 + 40 + int(CJ * 1.54) + 2 * 40))):
+        if not en_zona(r):
+            errores.append(f"el {nombre} sale de la zona segura de TikTok y Shorts: {r}")
     # subtítulos: dos renglones de la letra más grande, con la etiqueta encima
     fz = fuente("vt", 68)
     paso = int(fz.size * 0.92)
     y1 = Y_SUBT
-    zona_sub = (W / 2 - ANCHO_SUBT / 2, y1 - 2 * paso - 30, W / 2 + ANCHO_SUBT / 2, y1 + 12)
-    if zona_sub[2] > W - RIEL_SHORTS:
-        errores.append("los subtítulos llegan a los botones de Shorts")
+    zona_sub = (CX_SUBT - ANCHO_SUBT / 2, y1 - 2 * paso - 30, CX_SUBT + ANCHO_SUBT / 2, y1 + 12)
+    if not en_zona(zona_sub):
+        errores.append(f"los subtítulos salen de la zona segura de TikTok y Shorts: {zona_sub}")
     for k, r in rs.items():
         if _pisa(zona_sub, r, margen=4):
             errores.append(f"los subtítulos pisan el panel de {k}")
@@ -753,7 +778,7 @@ def subt(lz, s, t, etiqueta=True, y1=None):
             ap = APODO[s["a"]]
             lab2 = " LE HABLA " + ("AL " + ap[3:] if ap.startswith("EL ") else "A " + ap)
         tw = d.textlength(lab1 + lab2, font=fl)
-        xl, yl = W / 2 - tw / 2, y0 - 30
+        xl, yl = CX_SUBT - tw / 2, y0 - 30
         texto_borde(d, (xl, yl), lab1, fl, COL[q] + (int(255 * a),), borde=2)
         texto_borde(d, (xl + d.textlength(lab1, font=fl), yl), lab2, fl, (255, 255, 255, int(255 * a)), borde=2)
     for j, (k0, ln) in enumerate(mostrar):
@@ -761,7 +786,7 @@ def subt(lz, s, t, etiqueta=True, y1=None):
         if n <= 0:
             continue
         frase = " ".join(ln[:n])
-        x = W / 2 - d.textlength(" ".join(ln), font=f) / 2
+        x = CX_SUBT - d.textlength(" ".join(ln), font=f) / 2
         texto_borde(d, (x, y0 + j * paso), frase, f, (255, 255, 255, int(255 * a)), borde=4)
 
 # ------------------------------------------------------------------ cartas que vuelan, con perspectiva
@@ -1091,11 +1116,11 @@ def cuadro(nf):
     hud(ov, s, t, pts, p_ant, u_p, baza_viva=viva)
     if tp == "baza":
         if s["gana"] == "parda":
-            aviso(ov, [(f"{ORDINAL[s['n']]} MANO: PARDA", (255, 236, 140), 26)], tl, D, x=26, der=False)
+            aviso(ov, [(f"{ORDINAL[s['n']]} MANO: PARDA", (255, 236, 140), 26)], tl, D, der=False)
         else:
             g = s["jugador"]
             aviso(ov, [(f"{ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), (f"{NOM_EQ[s['gana']]}", COL[g], 26)],
-                  tl, D, x=26, der=False)
+                  tl, D, der=False)
     elif tp == "tanto_gana":
         q = s["quien"]
         aviso(ov, [("ENVIDO PARA", (255, 255, 255), 22), (f"{CORTO[q]} CON {s['tanto']}", COL[q], 26)], tl, D)
@@ -1123,7 +1148,7 @@ def muestra_cartas(lz, ov, s, t):
     ims = [bordeada(carta(c, cw), (255, 255, 255), 3) for c in s["muestra"]]
     tot = sum(im.width for im in ims) + 24 * (len(ims) - 1)
     sc = 0.8 + 0.2 * salir(min(1, rel / 0.35))
-    x = W / 2 - tot * sc / 2
+    x = CX - tot * sc / 2
     y = 330
     for j, im in enumerate(ims):
         im2 = im.resize((int(im.width * sc), int(im.height * sc)), Image.BICUBIC)
@@ -1135,7 +1160,7 @@ def muestra_cartas(lz, ov, s, t):
     d = ImageDraw.Draw(ov)
     f = fuente("silkb", 44)
     txt = f"{s['tanto']} EN MESA"
-    texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, y - 74), txt, f, COL[q] + (int(255 * a),), borde=4)
+    texto_borde(d, (CX - d.textlength(txt, font=f) / 2, y - 74), txt, f, COL[q] + (int(255 * a),), borde=4)
 
 def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     """Al contar los puntos: el resto de la pantalla se oscurece, el anotador brilla con el color de la pareja que
@@ -1248,7 +1273,7 @@ def cierre(s, t, ov):
         k0 = ease(tl / 0.35)
         f = fuente("silk", 28)
         txt = "FIN DEL PARTIDO"
-        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, OY + 92 + 12 * (1 - k0)), txt, f,
+        texto_borde(d, (CX - d.textlength(txt, font=f) / 2, OY + 92 + 12 * (1 - k0)), txt, f,
                     (255, 236, 140, int(230 * k0)), borde=2)
         for j, q in enumerate(g):          # retratos que entran de a uno
             a = ease((tl - 0.15 - 0.15 * j) / 0.4)
@@ -1261,7 +1286,7 @@ def cierre(s, t, ov):
             ImageDraw.Draw(masc).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
             circ = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
             circ.paste(cara.convert("RGBA"), (0, 0), masc)
-            cx = W / 2 + (j - 0.5) * 360
+            cx = CX + (j - 0.5) * 360
             cy = OY + 345 + 30 * (1 - a)
             halo = Image.new("RGBA", (2 * r + 80, 2 * r + 80), (0, 0, 0, 0))
             ImageDraw.Draw(halo).ellipse((26, 26, 2 * r + 54, 2 * r + 54), outline=COL[q] + (int(200 * a),), width=12)
@@ -1275,12 +1300,12 @@ def cierre(s, t, ov):
         if a > 0:
             f = fuente("silkb", 60 if VERT else 70)
             txt = f"GANAN {NOM_EQ[eqg]}"
-            texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, OY + 590 + 16 * (1 - a)), txt, f,
+            texto_borde(d, (CX - d.textlength(txt, font=f) / 2, OY + 590 + 16 * (1 - a)), txt, f,
                         (255, 255, 255, int(255 * a)), borde=5)
         a = ease((tl - 0.85) / 0.4)
         if a > 0:          # el resultado: una franja con las dos parejas
-            bw, bh, by = 940, 92, OY + 712
-            bx = W / 2 - bw / 2
+            bw, bh, by = (800 if VERT else 940), 92, OY + 712
+            bx = CX - bw / 2
             franja = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
             df = ImageDraw.Draw(franja)
             df.rectangle((0, 0, bw - 1, bh - 1), fill=(14, 14, 20, int(215 * a)))
@@ -1294,14 +1319,14 @@ def cierre(s, t, ov):
                 c_ = (255, 255, 255, int(255 * a)) if eq_ == eqg else (175, 175, 185, int(255 * a))
                 if lado == 0:
                     texto_borde(d, (bx + 30, by + 30), nom, fb, c_, borde=2)
-                    texto_borde(d, (W / 2 - 34 - d.textlength(num, font=fa), by + 14), num, fa, c_, borde=3)
+                    texto_borde(d, (CX - 34 - d.textlength(num, font=fa), by + 14), num, fa, c_, borde=3)
                 else:
                     texto_borde(d, (bx + bw - 30 - d.textlength(nom, font=fb), by + 30), nom, fb, c_, borde=2)
-                    texto_borde(d, (W / 2 + 34, by + 14), num, fa, c_, borde=3)
-            texto_borde(d, (W / 2 - d.textlength("-", font=fa) / 2, by + 14), "-", fa, (255, 236, 140, int(255 * a)),
+                    texto_borde(d, (CX + 34, by + 14), num, fa, c_, borde=3)
+            texto_borde(d, (CX - d.textlength("-", font=fa) / 2, by + 14), "-", fa, (255, 236, 140, int(255 * a)),
                         borde=3)
         f = fuente("silk", 22)
-        texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, OY + 1022), cred, f, (230, 230, 235, 255), borde=3)
+        texto_borde(d, (CX - d.textlength(cred, font=f) / 2, OY + 1022), cred, f, (230, 230, 235, 255), borde=3)
         if tl > T_PREGUNTA - 0.25:        # se funde a la pregunta
             ov.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * ease((tl - T_PREGUNTA + 0.25) / 0.25)))))
         return fin(lz, t, ov)
@@ -1310,9 +1335,9 @@ def cierre(s, t, ov):
     lz = Image.blend(base, Image.new("RGB", (W, H), (0, 0, 0)), 0.55).convert("RGBA")
     d = ImageDraw.Draw(ov)
     k = ease(u / 0.3)
-    f = fuente("silkb", 56 if VERT else 74)
+    f = fuente("silkb", 52 if VERT else 74)
     txt = "¿QUIÉN JUGÓ MEJOR?"
-    texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, (430 if VERT else 120) + 30 * (1 - k)), txt, f, (255, 255, 255, int(255 * k)),
+    texto_borde(d, (CX - d.textlength(txt, font=f) / 2, (430 if VERT else 120) + 30 * (1 - k)), txt, f, (255, 255, 255, int(255 * k)),
                 borde=6)
     for j, q in enumerate(ORDEN):          # las cuatro caras van saliendo de a una, con su apodo
         a = ease((u - 0.25 - 0.16 * j) / 0.3)
@@ -1323,9 +1348,9 @@ def cierre(s, t, ov):
         sc = 0.6 + 0.4 * salir(min(1, a))
         im = ico.resize((int(ico.width * sc), int(ico.height * sc)), Image.LANCZOS)
         if VERT:     # en dos filas de a dos
-            cx, cy0 = W / 2 + ((j % 2) - 0.5) * 440, 700 + (j // 2) * 330
+            cx, cy0 = CX + ((j % 2) - 0.5) * 440, 700 + (j // 2) * 330
         else:
-            cx, cy0 = W / 2 + (j - 1.5) * 380, 470
+            cx, cy0 = CX + (j - 1.5) * 380, 470
         late = 6 * math.sin(u * 4 + j) if u > 1.4 else 0
         lz.alpha_composite(con_alfa(im, a), (int(cx - im.width / 2), int(cy0 - im.height / 2 + late)))
         f2 = fuente("silkb", 30)
@@ -1336,16 +1361,16 @@ def cierre(s, t, ov):
         texto_borde(d, (cx - d.textlength(nm, font=f3) / 2, cy0 + 174), nm, f3, (230, 230, 235, int(255 * a)), borde=3)
     a = ease((u - 1.3) / 0.3)
     if a > 0:
-        f = fuente("silkb", 34 if VERT else 44)
+        f = fuente("silkb", 31 if VERT else 44)
         txt = "DEJÁ TU VOTO EN LOS COMENTARIOS"
         y = (1330 if VERT else 790) + 8 * math.sin(u * 5)
-        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, y), txt, f, (255, 236, 140, int(255 * a)), borde=5)
+        texto_borde(d, (CX - d.textlength(txt, font=f) / 2, y), txt, f, (255, 236, 140, int(255 * a)), borde=5)
         f = fuente("silk", 26 if VERT else 30)
         txt = "¿Querés la revancha? Suscribite y la jugamos."
-        texto_borde(d, (W / 2 - d.textlength(txt, font=f) / 2, 1400 if VERT else 870), txt, f, (240, 240, 245, int(255 * ease((u - 1.9) / 0.3))),
+        texto_borde(d, (CX - d.textlength(txt, font=f) / 2, 1400 if VERT else 870), txt, f, (240, 240, 245, int(255 * ease((u - 1.9) / 0.3))),
                     borde=3)
     f = fuente("silk", 22)
-    texto_borde(d, (W / 2 - d.textlength(cred, font=f) / 2, 1470 if VERT else 1022), cred, f, (230, 230, 235, 255), borde=3)
+    texto_borde(d, (CX - d.textlength(cred, font=f) / 2, 1470 if VERT else 1022), cred, f, (230, 230, 235, 255), borde=3)
     return fin(lz, t, ov)
 
 def fin(lz, t, ov=None):
