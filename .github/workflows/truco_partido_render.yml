@@ -2,7 +2,8 @@ name: Truco partido en 1080 (render repartido)
 # Render 3D NATIVO 1920x1080 de un partido "truco en el patio" (truco3d/guiones/<partido>/mNN.json), repartido en
 # varios jobs para no pasar las 6 h de GitHub: cada mano se parte en <partes> jobs de render, después un job por mano
 # hace el montaje (con las voces de demo/truco/<partido>/voces) y al final se junta el largo.
-# Resultado (commit en main): demo/truco/<partido>/video/<partido>.mp4.partNN (partes de 90 MB) + hojas de control.
+# Resultado (commit en la rama desde la que se lanzó): demo/truco/<partido>/video/<partido>_completo.mp4.partNN
+# (partes de 90 MB), cada mano suelta en <base>.mp4.partNN (45 MB) + hojas de control.
 on:
   workflow_dispatch:
     inputs:
@@ -169,8 +170,10 @@ jobs:
           rm -f $D/*
           split -b 90M -d "_v/${P}_completo.mp4" "$D/${P}_completo.mp4.part"
           cp _v/*_hoja.jpg $D/
+          # cada mano suelta (sirve como Short): partes de 45 MB para que GitHub no las rechace
+          for f in _v/*.mp4; do b=$(basename "$f"); [ "$b" = "${P}_completo.mp4" ] && continue; split -b 45M -d "$f" "$D/$b.part"; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $D
           git commit -qm "Truco: $P en 1080 nativo (partes)"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 10; done
