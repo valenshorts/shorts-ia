@@ -23,6 +23,8 @@ def sh(*c, **kw):
     return subprocess.run(list(map(str, c)), check=True, **kw)
 
 def voces():
+    # 15/12: antes de gastar voces, el puntaje tiene que cerrar (falta envido, marcadores dichos, pensamientos)
+    sh(sys.executable, f"{REPO}/truco3d/revisar_puntos.py", f"{REPO}/truco3d/guiones/{PART}")
     sh("git", "-C", REPO, "pull", "-q", "--rebase", "--autostash")       # primero traer lo nuevo, después escribir
     carpeta = f"demo/truco/{PART}"
     os.makedirs(f"{REPO}/{carpeta}", exist_ok=True)
@@ -32,6 +34,7 @@ def voces():
         G = json.load(open(g))
         # clave = mano*1000 + i; los pensamientos con voz van en i+300 (antes de la línea) e i+600 (después)
         for i, e in enumerate(G["eventos"]):
+            i = e.get("idx", i)      # 16/12: clave fija (ver santi_plan)
             if "texto" in e:
                 lineas.append({"i": gi * 1000 + i, "quien": e["quien"], "texto": e["texto"]})
             if G.get("formato") == "h":

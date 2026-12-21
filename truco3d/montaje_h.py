@@ -153,6 +153,17 @@ if G.get("intro"):
     plan.append({"tipo": "portada", "t0": t, "t1": t + 2.6, "est": 0, "puntos": dict(puntos), "prob": 50})
     t += 2.6
 TOTAL = t
+# Valentín 15/12: las cartas de cada uno se muestran en pantalla recién cuando terminó el reparto (las 3 a cada uno).
+# Ventana sin cartas: desde el título de la mano hasta el final del plano de reparto (el cold open no cuenta).
+_tit = next((p["t0"] for p in plan if p["tipo"] == "titulo"), 0.0)
+_rep = next((p["t1"] for p in plan if p["tipo"] == "reparto"), None)
+T_SIN_CARTAS = (_tit, _rep) if _rep is not None else (0.0, 0.0)
+def alfa_cartas(tt):
+    """0 = todavía se está repartiendo (no se muestran), 1 = ya las tienen; aparecen con un fundido corto."""
+    a, b = T_SIN_CARTAS
+    if a <= tt < b:
+        return 0.0
+    return min(1.0, max(0.0, (tt - b) / 0.3)) if tt >= b and b > 0 else 1.0
 print(f"duración: {TOTAL:.1f} s")
 
 # ------------------------------------------------------------------ imágenes
@@ -342,8 +353,9 @@ def _texto_c_simple(d, x, y, txt, f, fill):
 def _texto_orig_o_normal(d, xy, txt, f, fill):
     (_texto_orig if MINIMAL else ImageDraw.ImageDraw.text)(d, xy, txt, fill=fill, font=f)
 
-def paneles(lz, vistas, quien_habla=None):
-    """A cada costado: el nombre y las 3 cartas de cada uno (las tiradas, apagadas). El espectador ve todo."""
+def paneles(lz, vistas, quien_habla=None, alfa=1.0):
+    """A cada costado: el nombre y las 3 cartas de cada uno (las tiradas, apagadas). El espectador ve todo.
+    alfa 0 = todavía se reparte: el recuadro va vacío (las cartas aparecen cuando las tienen los dos)."""
     d = ImageDraw.Draw(lz)
     for q, x0 in (("claude", 34), ("gpt", 1920 - 34 - 3 * 84 - 12)):
         x1 = x0 + 3 * 84 + 12
@@ -359,10 +371,13 @@ def paneles(lz, vistas, quien_habla=None):
             f = fz(F_ARCH, 16); tw = d.textlength("MANO", font=f)
             caja(lz, (x1 - tw - 30, 34, x1 - 12, 58), AMARILLO + (255,), r=10)
             d.text((x1 - tw - 21, 36), "MANO", font=f, fill=(15, 15, 15))
+        if alfa <= 0:
+            continue
         for i, n in enumerate(G["manos"][q]):
             c = CARTA_MINI[n]
-            if n in vistas:
-                c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v: int(v * 0.28)))
+            k = (0.28 if n in vistas else 1.0) * alfa
+            if k < 1:
+                c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v, k=k: int(v * k)))
             lz.alpha_composite(c, (x0 + 12 + i * 84, 72))
 
 def subtitulo(lz, p, t, col_txt=None):
@@ -600,10 +615,10 @@ def cuadro(n):
     if tipo in ("linea", "pensamiento", "reparto"):
         (anotador_papel if MINIMAL else anotador)(lz, p, tt)
         vis_p = jug_vis(p.get("est_post", est) if ("tira" in p and tt >= p.get("t_tiro", 1e9)) else est)
-        paneles(lz, vis_p, p.get("quien"))
+        paneles(lz, vis_p, p.get("quien"), alfa_cartas(tt))
     if tipo == "linea":
-        if p.get("canto") and tl < 1.15:
-            canto(lz, p, tt)
+        if p.get("canto"):
+            canto(lz, p, tt)            # Valentín 15/12: con el cartel grande del canto NO va subtítulo (toda la línea)
         else:
             subtitulo(lz, p, tt)
     elif tipo == "pensamiento":

@@ -56,10 +56,16 @@ voces con ElevenLabs en GitHub. Ya salieron: **175** (mano 1, gana GPT) y **176*
 - Voces: Claude = voz clonada de Valentín; ChatGPT = voz de stock. Para otros personajes (Gemini, Grok) hay que
   agregar su voz al workflow `voces_truco.yml` (hoy solo sabe `claude` y `gpt`) y su color/nombre en escena y montaje.
 
-## Reglas del truco que hay que chequear siempre (1 vs 1, sin flor, a 30)
+## Reglas del truco que hay que chequear siempre (1 vs 1, sin flor, a 15 o a 30)
 - Orden: 1e > 1b > 7e > 7o > 3 > 2 > 1c/1o > 12 > 11 > 10 > 7c/7b > 6 > 5 > 4.
 - Envido: dos del mismo palo = 20 + valores (10-12 valen 0); si no, la carta más alta. Mentir se descubre al final.
-- Falta envido: vale lo que le falta al que va ganando para llegar a 30 (si está en las buenas).
+- Falta envido: vale lo que le falta al que va ganando para llegar al final. A 15: siempre eso (12-7 → vale 3; si la
+  gana el de 7 queda 10-12, NO pasa adelante; Valentín 15/12). A 30: en las malas (líder < 15) vale el partido.
+  No querida de entrada: 1; después de otros cantos: lo querido antes. Fuente: reglamento oficial de los Juegos
+  Bonaerenses (regla 9.2) y pagat.com/put/truco_ar.html.
+- **Antes de grabar voces:** `python3 truco3d/revisar_puntos.py truco3d/guiones/<partido>` (lo corre solo
+  `partido_video.py … voces`): calcula cuánto vale cada falta con el marcador, controla los marcadores dichos en voz
+  alta y frena si un pensamiento dice "quedo arriba"/"gano el partido" cuando la cuenta no da.
 - Truco 2, retruco 3, vale cuatro 4 (si se quiere). Gana la mano quien gana 2 de 3; el que gana una baza sale en la siguiente.
 
 ## Montaje v3 — IMPLEMENTADO 08/12 (pedido de Valentín: "hay demasiadas cosas en pantalla, subtítulos muy grandes")
@@ -88,6 +94,16 @@ manos caen en el texto de abajo y la mano de GPT bajo los botones.
   roja, cerveza, sifón, limonero, sillas blancas) y usa `CAMS_H` (WIDE, MESA, CU_*, POV_*); `hacer.py` renderiza 960x540
   y monta con `montaje_h.py` (1920x1080): paneles a los costados con las 3 cartas de cada uno, anotador con palitos arriba,
   subtítulos abajo, cantos grandes.
+- **Patio v2 (15/12, pedido de Valentín: "más decorado, que se vea la parrilla, cosas argentinas, reposeras")**:
+  `patio_deco.py` (lo llama `escena.py` solo): parrilla abierta con brasas y asado (tira, vacío, chorizos, morcillas,
+  provoleta), leña, pala y atizador, bandera en la campana, guirnalda de lamparitas, soga con camiseta celeste y blanca,
+  toalla y repasador, malvones y macetas colgadas, manguera, farol, conservadora, cajón de cerveza, reposera de fondo y
+  sillas de lona a rayas. `"decorado": 1` en el guion = el patio viejo.
+- **Bebida de la mesa** (campo `"bebida"` del guion, igual en todas las manos): `"fernet"` (fernet con coca),
+  `"mate"` (mate, termo, yerba y bizcochitos), `"quilmes"` (litros ámbar, etiqueta celeste y blanca, sin logo) o
+  `"cerveza"` (la vieja con sifón). Si falta, se elige sola por el nombre de la carpeta del partido. Ir variando.
+- **Cantos**: si la línea tiene cartel grande de canto (verde/naranja), NO lleva subtítulo en ningún momento (15/12).
+- **Cartas en pantalla**: los paneles con las cartas de cada uno aparecen recién al terminar el reparto (15/12).
 - **Pensamientos con voz**: `pensamiento_antes` / `pensamiento` se mandan al workflow como líneas `i+300` / `i+600`
   (`partido_video.py`), se ven en plano punto de vista (`pov_<q>_J<n>.png`: el rival enfrente y las cartas propias en
   primer plano) con el globo del lado del que piensa. La voz va un poco apagada, sin reverb. `montaje.py` (vertical)
@@ -98,6 +114,19 @@ manos caen en el texto de abajo y la mano de GPT bajo los botones.
   mano) y `cortes.py` (v03, v08, v09 = Shorts verticales con cold open, mismas voces y mismo set).
 - Correr: `python3 truco3d/partido_video.py partido2 voces|render|montaje`. Los cortes: copiar `voces/` de la mano y
   `CU_DIR=…/partido2v_cu python3 truco3d/hacer.py truco3d/guiones/partido2/vNN.json render` + `final`.
+
+## Estilo Santi (15/12, Valentín lo eligió para el partido 4)
+- Guion con `"estilo_video": "santi"` (además de `formato: h`, `set: patio`, `bebida`, `apodos`). `hacer.py` usa
+  `trabajos_santi.py` + `montaje_santi.py`; el plan de tomas está en `santi_plan.py` (lo comparten los dos).
+- Tomas en PRIMERA PERSONA con cámara quieta (`POVS_claude` / `POVS_gpt` en escena.py): cuando habla uno se ve con los
+  ojos del otro (sus cartas en la mano, abajo, del lado contrario a las botellas); los pensamientos, con los ojos del
+  que piensa; al tirar, la carta vuela vista por el rival; después de un canto con tensión, reacción del otro.
+  Cada imagen se renderiza una vez (boca cerrada/abierta); el montaje pone el movimiento. Las cartas en vuelo sí van
+  cuadro por cuadro: una mano de 60 s son ~125 renders.
+- HUD: apodos con las 3 cartas a los costados (después del reparto), anotador de papel arriba a la derecha,
+  parlante en el que habla, subtítulos chicos del lado libre, cantos grandes SIN subtítulo, globo de pensamiento abajo.
+- Partido 4: `guiones/partido4/armar.py` (semilla 931931, gana Claude 15-14). Render: workflow "Truco partido en 1080"
+  con `partido=partido4` (el job de montaje ya elige trabajos_santi.py).
 
 ## Publicar (como 175 y 176)
 - Carpeta `demo/plugin/<base>/` con `video.mp4`, `plugin.json` ({"base","id"}) y `qa.txt` vacío; `demo/manual/<base>/storyboard.json`

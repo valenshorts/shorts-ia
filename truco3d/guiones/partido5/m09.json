@@ -1,0 +1,239 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido5_m09",
+ "titulo": "Truco en el patio, mano 9",
+ "titulo_mano": "MANO 9",
+ "dur_titulo": 1.1,
+ "subtitulo": "LA ÚLTIMA",
+ "puntos_inicio": {
+  "claude": 14,
+  "gpt": 14
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "1o",
+   "12b",
+   "5o"
+  ],
+  "claude": [
+   "3o",
+   "1b",
+   "1c"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Catorce iguales. La última. Reparto",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 1
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Falta envido!",
+   "canto": "FALTA ENVIDO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "veintiséis. La falta vale el partido. Que la quiera, si se anima",
+   "idx": 2
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "tres de envido. Si no la quiero, ya ganó. No hay nada que pensar",
+   "idx": 3
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintiséis",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 4
+  },
+  {
+   "quien": "claude",
+   "texto": "Son buenas…",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "idx": 5
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Y truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 6
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 7
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Quiero retruco!",
+   "canto": "RETRUCO",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "pensamiento_antes": "ancho de basto, un tres y el ancho falso. Si se va sin mostrar los tantos, no valen",
+   "idx": 8
+  },
+  {
+   "quien": "gpt",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 9
+  },
+  {
+   "quien": "gpt",
+   "texto": "Ancho de oro",
+   "accion": "tirar",
+   "carta": "1o",
+   "idx": 10
+  },
+  {
+   "quien": "claude",
+   "texto": "Tres de oro",
+   "accion": "tirar",
+   "carta": "3o",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 11
+  },
+  {
+   "quien": "claude",
+   "texto": "Ancho de copa",
+   "accion": "tirar",
+   "carta": "1c",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 12
+  },
+  {
+   "quien": "gpt",
+   "texto": "Me voy al mazo",
+   "pose": {
+    "mirada": 1
+   },
+   "pensamiento_antes": "un doce y un cinco. Este partido ya lo tengo",
+   "idx": 13
+  },
+  {
+   "quien": "claude",
+   "texto": "¡Pará! Mostrá los tantos, que si no, no valen",
+   "pose": {
+    "ceja": 1
+   },
+   "tension": 1,
+   "idx": 14
+  },
+  {
+   "quien": "gpt",
+   "texto": "Veintiséis en mesa",
+   "accion": "mostrar",
+   "cartas": [
+    "5o"
+   ],
+   "tanto": 26,
+   "puntos": {
+    "gpt": 1
+   },
+   "idx": 900,
+   "pose": {
+    "sonrisa": 1
+   }
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Quince a catorce! Los tantos se anotan primero, Calculador",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "idx": 15
+  },
+  {
+   "tipo": "cierre"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ],
+  [
+   16,
+   46
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "15 A 14",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido5 (semilla 124802), mano 9: jugadas del cerebro sin tocar."
+}

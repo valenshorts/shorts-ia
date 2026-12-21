@@ -16,6 +16,7 @@ GUION = os.path.abspath(sys.argv[1])
 PASO = sys.argv[2] if len(sys.argv) > 2 else "todo"
 G = json.load(open(GUION))
 BASE = G["base"]
+SANTI = G.get("estilo_video") == "santi"      # 15/12: primera persona, cámara quieta (santi_plan.py)
 TR = f"{os.environ.get('TRUCO_TRABAJO', '/home/claude/truco3d_trabajo')}/{BASE}"
 REND, VOC = f"{TR}/renders", f"{TR}/voces"
 os.makedirs(REND, exist_ok=True)
@@ -62,7 +63,7 @@ def render():
         import bpy  # noqa
     except ImportError:
         sh(sys.executable, "-m", "pip", "install", "-q", "bpy", "--break-system-packages")
-    sh(sys.executable, f"{K}/trabajos.py", GUION, REND, TR)
+    sh(sys.executable, f"{K}/{'trabajos_santi.py' if SANTI else 'trabajos.py'}", GUION, REND, TR)
     env = dict(os.environ, GUION=GUION)
     resol = (("trab_alta.json", ("960", "540", "14")), ("trab_baja.json", ("768", "432", "7"))) if G.get("formato") == "h" else \
             (("trab_alta.json", ("540", "960", "14")), ("trab_baja.json", ("432", "768", "7")))
@@ -94,7 +95,8 @@ def montar(final):
                PRESET="slow" if final else "veryfast", CRF="16" if final else "20")
     salida = f"{TR}/{BASE}{'' if final else '_prueba'}.mp4"
     shutil.rmtree(f"{TR}/control", ignore_errors=True)
-    sh(sys.executable, f"{K}/{'montaje_h.py' if G.get('formato') == 'h' else 'montaje.py'}", salida, VOC if os.path.exists(f"{VOC}/tiempos.json") else "", env=env)
+    script = "montaje_santi.py" if SANTI else "montaje_h.py" if G.get("formato") == "h" else "montaje.py"
+    sh(sys.executable, f"{K}/{script}", salida, VOC if os.path.exists(f"{VOC}/tiempos.json") else "", env=env)
     from PIL import Image
     fs = sorted(glob.glob(f"{TR}/control/*.jpg"))
     tw, th = (320, 180) if G.get("formato") == "h" else (180, 320)

@@ -136,6 +136,17 @@ for i, e in enumerate(EV):
         plan.append({"tipo": "reparto", "t0": t, "t1": t + 1.5, "est": 0, "puntos": dict(puntos), "prob": pr})
         t += 1.5
 TOTAL = t
+# Valentín 15/12: las cartas de cada uno se muestran en pantalla recién cuando terminó el reparto (las 3 a cada uno).
+# Ventana sin cartas: desde el título de la mano hasta el final del plano de reparto (el cold open no cuenta).
+_tit = next((p["t0"] for p in plan if p["tipo"] == "titulo"), 0.0)
+_rep = next((p["t1"] for p in plan if p["tipo"] == "reparto"), None)
+T_SIN_CARTAS = (_tit, _rep) if _rep is not None else (0.0, 0.0)
+def alfa_cartas(tt):
+    """0 = todavía se está repartiendo (no se muestran), 1 = ya las tienen; aparecen con un fundido corto."""
+    a, b = T_SIN_CARTAS
+    if a <= tt < b:
+        return 0.0
+    return min(1.0, max(0.0, (tt - b) / 0.3)) if tt >= b and b > 0 else 1.0
 print(f"duración: {TOTAL:.1f} s")
 
 # ------------------------------------------------------------------ imágenes
@@ -458,16 +469,20 @@ def carta_detalle(lz, n, k):
     lz.alpha_composite(c, (int(520 - c.width / 2), int(820 - c.height / 2)))
 
 CARTA_MINI = {n: c.resize((62, 95), Image.LANCZOS) for n, c in CARTA_IM.items()}
-def panel_manos(lz, vistas):
-    """Las cartas de cada uno, chiquitas, debajo del marcador: el espectador ve todo (como en la tele)."""
+def panel_manos(lz, vistas, alfa=1.0):
+    """Las cartas de cada uno, chiquitas, debajo del marcador: el espectador ve todo (como en la tele).
+    alfa 0 = todavía se reparte: recuadro vacío (las cartas aparecen cuando las tienen los dos)."""
     d = ImageDraw.Draw(lz)
     for q, x0 in (("claude", 84), ("gpt", 1000 - 3 * 68 - 4)):
         d.rounded_rectangle((x0 - 10, 312, x0 + 3 * 68 + 4, 440), radius=16, fill=(0, 0, 0, 150))
         d.text((x0, 316), "CLAUDE" if q == "claude" else "GPT", font=fz(F_ARCH, 18), fill=COL[q])
+        if alfa <= 0:
+            continue
         for i, n in enumerate(G["manos"][q]):
             c = CARTA_MINI[n]
-            if n in vistas:
-                c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v: int(v * 0.28)))
+            k = (0.28 if n in vistas else 1.0) * alfa
+            if k < 1:
+                c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v, k=k: int(v * k)))
             lz.alpha_composite(c, (x0 + i * 68, 340))
 
 def jug_vis(est):
@@ -563,14 +578,14 @@ def cuadro(n):
     elif tipo not in ("titulo", "rebobina", "cierre"):
         hud(lz, p, tt)
         vis_p = jug_vis(p.get("est_post", est) if ("tira" in p and tt >= p.get("t_tiro", 1e9)) else est)
-        panel_manos(lz, vis_p)
+        panel_manos(lz, vis_p, alfa_cartas(tt))
     # 2) un solo elemento más
     if tipo in ("cold", "linea"):
         if detalle:
             carta_detalle(lz, *detalle)
         elif p.get("mostrar") and mostrar_envido(lz, p, tt):
             pass
-        elif p.get("canto") and (tl < 1.1 or portada):
+        elif p.get("canto"):          # 15/12: con cartel de canto, nada de subtítulo en toda la línea
             canto(lz, p, tt, desde_ya=(tipo == "cold"))
         elif not portada:
             subtitulo(lz, p, tt)
