@@ -1,8 +1,8 @@
 """Miniatura de video LARGO (partido completo) a 1280x720, sobre renders limpios del set (sin HUD).
 Estilos: "versus" (Claude | GPT en primer plano, VS al medio), "mesa" (plano general del set) y "cara" (una cara grande).
 Para la cola del canal (lo que hay que correr con cada partido largo nuevo):
-  python3 largo.py cola <id> <guion.json> "LÍNEA 1" "LÍNEA 2" [versus|mesa|cara]
-  → renderiza el set (~7 min) y deja truco3d/canal/miniaturas/<id>.jpg; subir.py la carga sola con thumbnails.set.
+  python3 largo.py cola <id> <guion.json>
+  → estilo "cartas" (pedido de Valentín 09/12: SIN TEXTO, mesa baja + cartas grandes de la mano del ganador). Renderiza el set (~7 min) y deja truco3d/canal/miniaturas/<id>.jpg; subir.py la carga sola con thumbnails.set.
 Uso suelto: python3 largo.py salida.jpg estilo carpeta_renders "LÍNEA 1" "LÍNEA 2" ["SELLO"] [cara=gpt|claude]
 Renders esperados en la carpeta: wide.png, cu_claude.png, cu_gpt.png (los arma renders_largo() con escena.py)."""
 import sys, os, json, subprocess
@@ -51,9 +51,17 @@ def _logo(im, x, y, ancho=210, anchor="rb"):
     py = y - lg.height if anchor[1] == "b" else y
     pegar(im, lg, (int(px), int(py)), off=(0, 6), blur=10, op=170)
 
-def miniatura_largo(salida, R, l1="A 15 PUNTOS", l2="¿QUIÉN GANA?", sello="CLAUDE vs GPT", estilo="versus", cara="gpt"):
+def miniatura_largo(salida, R, l1="A 15 PUNTOS", l2="¿QUIÉN GANA?", sello="CLAUDE vs GPT", estilo="cartas", cara="gpt",
+                    cartas=("3o", "7e", "1e")):
     r = lambda n: os.path.join(R, n)
-    if estilo == "versus":
+    if estilo == "cartas":  # EL DE SIEMPRE (Valentín, 09/12): sin texto, mesa baja y cartas grandes en primer plano
+        im = _abrir(r("baja.png"), W, H, .5, .5, 1.0)
+        im = ImageEnhance.Color(im).enhance(1.15)
+        im = vineta(im, .35).convert("RGBA")
+        for i, (n, a) in enumerate(zip(cartas, (14, 2, -10))):
+            c = carta(n, 430, a)
+            pegar(im, c, (int(230 + i * 115 - c.width / 2), int(610 - c.height / 2)), off=(10, 18), blur=18, op=170)
+    elif estilo == "versus":
         im = Image.new("RGBA", (W, H))
         a = _abrir(r("cu_claude.png"), 700, H, .42, .47, 1.1)
         b = _abrir(r("cu_gpt.png"), 700, H, .58, .44, 1.1)
@@ -116,21 +124,24 @@ def renders_largo(guion, carpeta, muestras=40, ancho=1920, alto=1080):
         {"out": os.path.join(carpeta, "cu_claude.png"), "cam": "CU_claude", "jugadas": [mc[0]], "repartido": True,
          "pose": {"claude": {"ceja": 1}}, "boca": {"claude": 1}},
     ]
+    trab.append({"out": os.path.join(carpeta, "baja.png"), "cam": [[-0.35, -1.45, 0.98], [0.75, 0.15, 1.05], 24, 0],
+                 "jugadas": [mc[0], mg[0], mc[1], mg[1]], "repartido": True, "pose": pose})
     tp = os.path.join(carpeta, "trabajos.json"); json.dump(trab, open(tp, "w"))
     subprocess.run([sys.executable, os.path.join(TRUCO3D, "escena.py"), tp, os.path.join(TRUCO3D, "cartas"),
                     str(ancho), str(alto), str(muestras)], check=True, env={**os.environ, "GUION": gp})
     return carpeta
 
-def para_cola(vid, guion_path, l1, l2, estilo="versus", sello="CLAUDE vs GPT", cara="gpt"):
+def para_cola(vid, guion_path, l1="", l2="", estilo="cartas", sello="", cara="gpt"):
     """Renderiza los fondos con las cartas del guion y deja truco3d/canal/miniaturas/<vid>.jpg (subir.py la carga sola)."""
     g = json.load(open(guion_path))
     R = renders_largo(g, f"/tmp/miniatura_{vid}")
     dest = os.path.join(TRUCO3D, "canal", "miniaturas"); os.makedirs(dest, exist_ok=True)
-    return miniatura_largo(os.path.join(dest, f"{vid}.jpg"), R, l1, l2, sello, estilo, cara)
+    mano = g["manos"].get(g.get("ganador", "claude"), ["3o", "7e", "1e"])
+    return miniatura_largo(os.path.join(dest, f"{vid}.jpg"), R, l1, l2, sello, estilo, cara, tuple(mano))
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] == "cola":  # python3 largo.py cola <id> <guion.json> "LÍNEA 1" "LÍNEA 2" [estilo] [sello]
-        print(para_cola(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else "versus", a[6] if len(a) > 6 else "CLAUDE vs GPT"))
+    if a and a[0] == "cola":  # python3 largo.py cola <id> <guion.json>   (sin texto; estilos con texto: ver miniatura_largo)
+        print(para_cola(a[1], a[2]))
         sys.exit()
     miniatura_largo(a[0], a[2], a[3], a[4], a[5] if len(a) > 5 else "CLAUDE vs GPT", a[1], a[6] if len(a) > 6 else "gpt")
