@@ -1,0 +1,39 @@
+# Escucha de earshot: avestruz (id 206)
+
+Lo que reconocen los modelos de earshot (no es gusto: el chiste lo juzga Valentín).
+
+## Mezcla
+-14.0 LUFS, pico -2.2 dBTP, rango 2.1 LU, recortes: 0, estéreo: sí
+
+## Sincronía y eventos (timeline)
+video.mp4: 0:00.00-0:37.44 (37.4 s). Loudness -14.0 LUFS integrated, true peak -2.2 dBTP, LRA 2.1 LU; loudest 0:07.50-0:10.50 (-12.7 LUFS short-term). Quiet tail 0.5 s (drop). No steady beat grid (pulse clarity 0.07 < 0.15). 3 section(s): 0:00.00-0:12.50 voice: voice-over narration; 0:12.50-0:27.30 funk music, vocal chop, confident and cool | also: narration, monologue, speech synthesizer (AST) | voice: voice-over narration; 0:27.30-0:37.44 funk music, vocal chop, confident and cool | also: ding, ping (AST) | voice: voice-over narration. 268 events (7.2/s); 20 tagged (14 ui, 3 voice, 1 note, 1 hit, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:20.78 +38 dB, 0:23.15 +37 dB, 0:24.51 +37 dB. Sync to 23 cuts: 56% have an onset within 1 frame (chance 46%), 100% within 100 ms, median |offset| 27 ms; 22% land on a strong accent (>= 14 dB over the bed) within 1 frame (chance 9%). Sync to 8 cues: 62% have an onset within 40 ms (chance 53%), 100% within 100 ms, median |offset| 34 ms; 0% land on a strong accent (>= 14 dB over the bed) within 40 ms (chance 10%).
+
+## Puntaje general (critique)
+video.mp4 vs 7 reference films (bundled launch films): launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues. Fix first: thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-27.0 dB share, refs -16.2 dB .. -4.1 dB).
+
+## Cada efecto
+
+- **sfx/sting.wav** en «peligroso» (2.56 s)
+  - solo: 0.81 s busy, 11.1 onsets/s (attack 257 ms, decays in 124 ms). Sounds most like: a fast whoosh (z +3.3), a record scratch (z +2.9), a punchy impact hit (z +2.6) [clear reading]. AudioSet tagger unsure (Bicycle 0.10, Vehicle 0.06, Hum 0.05). peak -5.5 dBFS, -20.1 LUFS, brightness 6.9 kHz, bandwidth 20.5 kHz, mono.
+  - en la mezcla: 0.75 s busy, 8.0 onsets/s (attack 16 ms). Sounds most like: a squishy wet squelch (z +2.4), bubbles underwater (z +2.4), footsteps on gravel (z +2.1) [weak reading]. Other readings: digging in soil (nature, z +2.1), keys jingling (everyday, z +1.9). AudioSet: Speech 0.57, Music 0.07. peak -2.6 dBFS, -13.9 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, side/mid -24 dB.
+- **sfx/boing.wav** en «cerebro» (5.2 s)
+  - solo: 0.71 s busy, 14.1 onsets/s (attack 10 ms, decays in 576 ms). Sounds most like: a kalimba note (z +4.1), a sustained glass harp tone (z +3.0), a cork pop (z +2.6) [clear reading]. Other readings: a snare hit (impacts, z +2.6). AudioSet: Boing 0.56, Sound effect 0.19, Music 0.11. peak -4.4 dBFS, -21.3 LUFS, brightness 534 Hz, bandwidth 1.6 kHz, mono.
+  - en la mezcla: 0.75 s busy, 10.7 onsets/s (attack 296 ms). Sounds most like: bubbles underwater (z +2.7), footsteps on gravel (z +2.1), a body falling on the ground (z +2.1) [plausible reading]. Other readings: keys jingling (everyday, z +1.9). AudioSet: Speech 0.57, Music 0.33. peak -2.4 dBFS, -12.9 LUFS, brightness 1.5 kHz, bandwidth 12.9 kHz, side/mid -22 dB.
+- **sfx/tierra.wav** en «tierra» (8.24 s)
+  - solo: 1.59 s busy, 5.0 onsets/s (attack 164 ms, decays in 183 ms). Sounds most like: a squishy wet squelch (z +3.3), a record scratch (z +3.0), walking through dry leaves (z +2.5) [clear reading]. Unvalidated hint: a snare roll (z +3.2). AudioSet tagger unsure (Explosion 0.07). peak -2.4 dBFS, -16.2 LUFS, brightness 2.9 kHz, bandwidth 12.9 kHz, noise floor -38 dBFS, mono.
+  - en la mezcla: 0.75 s busy, 10.7 onsets/s (attack 266 ms, decays in 349 ms). Sounds most like: a punchy impact hit (z +2.7), a snare hit (z +2.4), a body falling on the ground (z +2.1) [plausible reading]. Other readings: a box lid closing (foley, z +2.1), digging in soil (nature, z +2.1). AudioSet: Speech 0.57. peak -2.7 dBFS, -13.4 LUFS, brightness 2.3 kHz, bandwidth 12.9 kHz, side/mid -27 dB.
+- **sfx/zoom.wav** en «setenta» (13.52 s)
+  - solo: 1.48 s short one-shot (attack 109 ms, decays in 520 ms). Sounds most like: a fast whoosh (z +4.5), a stick swung fast through the air (z +3.9), a swoosh passing by (z +3.4) [clear reading]. AudioSet: Whoosh, swoosh, swish 0.40, Sound effect 0.20, Music 0.06. peak -6.2 dBFS, -19.3 LUFS, brightness 633 Hz, bandwidth 8.1 kHz, noise floor -64 dBFS, mono.
+  - en la mezcla: 0.75 s busy, 5.3 onsets/s (attack 190 ms). Sounds most like: high heels walking (z +2.2), digging in soil (z +2.1), a chat message pop (z +2.1) [weak reading]. AudioSet: Speech 0.70, Music 0.20, Male speech, man speaking 0.07. peak -2.3 dBFS, -12.6 LUFS, brightness 1.3 kHz, bandwidth 8.1 kHz, side/mid -27 dB.
+- **sfx/patada.wav** en «patada» (17.6 s)
+  - solo: 0.39 s short one-shot (attack 20 ms, decays in 148 ms). Sounds most like: a punchy impact hit (z +4.9), a kick drum (z +3.1), a heavy thud (z +2.7) [clear reading]. Other readings: a box lid closing (foley, z +2.6). Unvalidated hint: a punchy kick drum pattern (z +3.4). Character: punchy. AudioSet tagger unsure (Slap, smack 0.11, Whack, thwack 0.11, Slam 0.09). peak -1.3 dBFS, brightness 2.3 kHz, bandwidth 20.5 kHz, mono.
+  - en la mezcla: 0.75 s busy, 6.7 onsets/s (attack 64 ms, decays in 347 ms). No sound-effect description stands out (closest: a metallic clang z +1.9, a chat message pop z +1.9; tentative). Unvalidated hint: a vocal chop (z +3.1). Character: satisfying. AudioSet: Speech 0.80, Male speech, man speaking 0.14, Narration, monologue 0.06. peak -2.3 dBFS, -12.0 LUFS, brightness 1.2 kHz, bandwidth 16.3 kHz, side/mid -22 dB.
+- **sfx/piedras.wav** en «piedras» (24.36 s)
+  - solo: 0.99 s busy, 4.0 onsets/s (attack 6 ms, decays in 366 ms). Sounds most like: a snare hit (z +3.9), an explosion (z +2.7), dominoes falling (z +2.5) [clear reading]. Unvalidated hint: a snare roll (z +3.2). AudioSet tagger unsure (Sound effect 0.18, Bang 0.11, Burst, pop 0.05). peak -1.3 dBFS, -19.7 LUFS, brightness 2.8 kHz, bandwidth 16.3 kHz, mono.
+  - en la mezcla: 0.75 s busy, 5.3 onsets/s (attack 259 ms, decays in 267 ms). Sounds most like: a dog barking (z +2.2), footsteps on gravel (z +2.2), a wooden block hit (z +2.0) [weak reading]. Other readings: a chat message pop (ui, z +2.0). Unvalidated hint: a man shouting (z +3.2). AudioSet: Speech 0.62, Male speech, man speaking 0.06, Single-lens reflex camera 0.05. peak -2.2 dBFS, -11.5 LUFS, brightness 1.2 kHz, bandwidth 12.9 kHz, side/mid -20 dB.
+- **sfx/plop.wav** en «huevo» (27.6 s)
+  - solo: 0.41 s short transient (attack 10 ms, decays in 219 ms). Sounds most like: a cork pop (z +3.8), a suction cup pop (z +3.1), a wooden block hit (z +3.1) [clear reading]. AudioSet: Sound effect 0.25, Creak 0.05. peak -2.9 dBFS, -14.4 LUFS, brightness 1.7 kHz, bandwidth 20.5 kHz, mono.
+  - en la mezcla: 0.75 s busy, 8.0 onsets/s, tonal, pitch ~204 Hz (Ab3) (attack 187 ms). Sounds most like: bubbles underwater (z +2.5), a stick swung fast through the air (z +2.2), a cow mooing (z +1.9) [plausible reading]. AudioSet: Speech 0.78, Male speech, man speaking 0.12. peak -2.2 dBFS, -11.2 LUFS, brightness 942 Hz, bandwidth 12.9 kHz, side/mid -24 dB.
+- **sfx/ding.wav** en «milanesa» (35.6 s)
+  - solo: 2.42 s short transient, tonal, pitch ~2004 Hz (B6) (attack 6 ms, decays in 957 ms). Sounds most like: a triangle hit (z +3.5), a glass ting (z +3.3), a bicycle bell (z +3.3) [clear reading]. AudioSet: Bicycle bell 0.62, Bell 0.10. peak -6.1 dBFS, -21.0 LUFS, brightness 3.3 kHz, bandwidth 20.5 kHz, noise floor -62 dBFS, mono.
+  - en la mezcla: 0.75 s busy, 9.3 onsets/s (attack 209 ms). Sounds most like: a glass ting (z +2.9), a notification ding (z +2.6), a triangle hit (z +2.4) [plausible reading]. Character: satisfying. AudioSet: Speech 0.54, Ding 0.18, Music 0.09. peak -3.3 dBFS, -13.6 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, side/mid -25 dB.
