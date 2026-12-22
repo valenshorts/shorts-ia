@@ -1,4 +1,4 @@
 PARTIDO=a6_partido.json
 MANOS=
 POV_JSON=
-# lanzado 22/12 03:27
+# render final con montaje, 22/12 04:16
