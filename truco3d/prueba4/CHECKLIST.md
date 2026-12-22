@@ -84,3 +84,8 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 4. Repasar las secciones 1 a 6 de esta checklist y los puntos 16.1 a 16.4 de la especificación del 18/12.
 5. Si hay shorts verticales: `montaje_vertical.py` tiene que pasar `validar_vertical` (sección 8) y hay que mirar la hoja de contactos de cada short.
 6. Entregar un solo mp4 de 16:9 sin publicar. No se sube nada a YouTube, Instagram ni TikTok sin su OK.
+
+## Agregado 22/12 (idea de Valentín para los próximos partidos)
+- [auto] Irse al mazo: si un rival tiene una carta que mata todo lo que les queda, primero uno le pregunta al compañero si tiene para darle ("che, ¿tenés para darle a eso?"). Si no, se van al mazo: dan vuelta las cartas boca abajo y dicen "me voy al mazo", sin mostrarlas.
+- [auto] De vez en cuando mienten en ese caso: no tienen nada para matarlo, pero retrucan igual.
+- [video] Las voces nunca son la de Valentín (la voz "Valentin" del secreto ELEVEN_VOICE_ID): voces_truco frena si Claude la usaría.
