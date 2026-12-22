@@ -250,10 +250,15 @@ def leer_voz(i, carpeta=None):
 # ------------------------------------------------------------------ plan: segmentos con el estado de la mesa
 TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO")
 NIVEL = {"TRUCO": "TRUCO", "QUIERO RETRUCO": "RETRUCO", "QUIERO VALE CUATRO": "VALE CUATRO"}
-# 22/12 (Valentín: "mucho silencio, más dinámico"): el reparto va al doble y entre línea y línea casi no queda aire
-GIRO_FPS = 60
+# 22/12 (Valentín): la primera versión tenía "mucho silencio" y la ágil quedó "muy acelerada, algo más sutil". El ritmo
+# por defecto es el punto medio. RITMO=agil deja el de los shorts del 22/12 (el mismo RITMO en agilizar_voces.py).
+AGIL = os.environ.get("RITMO") == "agil"
+def rit(medio, agil):
+    return agil if AGIL else medio
+if AGIL:
+    GIRO_FPS = 60
 D_REPARTO = GIRO_N / GIRO_FPS + 0.2
-D_CIERRE = 8.0
+D_CIERRE = rit(8.5, 8.0)
 D_TIRO = 0.33          # 18/12 (6): 10 cuadros del tiro 3D a 30 fps
 
 def cara_de(e):
@@ -293,35 +298,35 @@ for i, e in enumerate(EV):
         st = dict(pend=None, juego="", noq="", env=[], env_q=None, mazo=None)
         s.update(mano_n=mano, est=0, d=D_REPARTO)
     elif tp == "tira":
-        s.update(d=0.6, t_tiro=t + 0.08, d_vuelo=D_TIRO)
+        s.update(d=rit(0.7, 0.6), t_tiro=t + 0.08, d_vuelo=D_TIRO)
     elif tp in ("linea", "narra"):
         dv = dur(e)
-        pre = 0.06
+        pre = rit(0.09, 0.06)
         if "tira" in e:
             s.update(t_tiro=t + 0.08, d_vuelo=D_TIRO, plano="alta")
-            s["d"] = max(0.85, pre + dv + 0.12)
+            s["d"] = max(rit(0.92, 0.85), pre + dv + rit(0.24, 0.12))
         elif tp == "narra" or (e.get("intro") and e.get("plano")):
             s["plano"] = "intro" if e.get("intro") else "mesa" if e.get("antes") else "alta"
-            s["d"] = pre + dv + 0.2
+            s["d"] = pre + dv + rit(0.32, 0.2)
         elif e.get("piensa"):
             s["plano"] = "pov"
-            s["d"] = pre + dv + 0.1
+            s["d"] = pre + dv + rit(0.22, 0.1)
         elif e.get("muestra"):
             s["plano"] = "alta"
-            s["d"] = max(2.0, pre + dv + 0.7)          # que se lleguen a ver las cartas
+            s["d"] = max(rit(2.3, 2.0), pre + dv + rit(0.95, 0.7))          # que se lleguen a ver las cartas
         else:
             s["plano"] = "cu"
-            s["d"] = pre + dv + 0.1
+            s["d"] = pre + dv + rit(0.2, 0.1)
         if e.get("rotulo"):
             s["d"] = max(s["d"], 2.4)
         s["voz0"] = t + pre
         s["dv"] = dv
     elif tp == "baza":
-        s["d"] = 0.7
+        s["d"] = rit(0.9, 0.7)
     elif tp == "tanto_gana":
-        s["d"] = 1.0
+        s["d"] = rit(1.15, 1.0)
     elif tp == "puntos":
-        s["d"] = 1.25
+        s["d"] = rit(1.4, 1.25)
         s["pts_nuevos"] = dict(e["marcador"])
         # por qué
         if e["por"] == "envido":
@@ -950,8 +955,8 @@ def toma_alta(s, t, tl, D):
         else:
             base = foto(mesa_still(n))
     # deriva lenta y continua (depende del tiempo del video, no del segmento): la mesa nunca queda quieta
-    zb = (1.015 + 0.015 * math.sin(t * 0.8)) if VERT else (1.045 + 0.04 * math.sin(t * 0.8))
-    xb = 0.5 + 0.012 * math.sin(t * 0.5)
+    zb = (1.015 + 0.015 * math.sin(t * 0.8)) if VERT else (1.04 + 0.033 * math.sin(t * rit(0.55, 0.8)))
+    xb = 0.5 + 0.012 * math.sin(t * rit(0.35, 0.5))
     if s.get("muestra"):         # se acerca a las dos cartas del tanto, separadas en la mesa
         z, cx, cy = zoom_muestra(s, cam, zb, xb, ease(tl / max(D, 0.5)))
     elif s["tipo"] == "puntos" and sm is not None and SEGS.index(s) > SEGS.index(sm):
@@ -971,7 +976,7 @@ def toma_alta(s, t, tl, D):
 def corte_pensamiento(s):
     """22/12 (Valentín: "hay tomas que se quedan muy quietas"): si el pensamiento es largo, al empezar una frase o una
     palabra del medio se corta de la primera persona a la cara del que piensa. None si es corto."""
-    if s["dv"] < 2.6:
+    if s["dv"] < rit(3.8, 2.6):
         return None
     ws = tiempos.get(str(s["i"]), {}).get("palabras") or []
     c = [(abs(w[0] / s["dv"] - 0.55) - (0.2 if ws[j - 1][2][-1] in ".,:" else 0), w[0]) for j, w in enumerate(ws)
@@ -985,9 +990,9 @@ def toma_pov(s, t, tl, D):
     if tc is not None and t >= tc:
         u = (t - tc) / max(s["t1"] - tc, 0.5)
         pose = "ceja" if s["idx"] + 1 < len(EV) and EV[s["idx"] + 1].get("canto") else "n"
-        return zoom(foto(cu(q, pose, 0)), 1.03 + 0.09 * u, 0.5, 0.42).convert("RGBA")
+        return zoom(foto(cu(q, pose, 0)), 1.03 + rit(0.06, 0.09) * u, 0.5, 0.42).convert("RGBA")
     ruta = pov(n, est, q)
-    return zoom(foto(ruta if os.path.exists(ruta) else alta(n, est)), 1.0 + 0.07 * min(1, tl / max((tc or s["t1"]) - s["t0"], 0.5)), 0.5, 0.42).convert("RGBA")
+    return zoom(foto(ruta if os.path.exists(ruta) else alta(n, est)), 1.0 + rit(0.05, 0.07) * min(1, tl / max((tc or s["t1"]) - s["t0"], 0.5)), 0.5, 0.42).convert("RGBA")
 
 def parlante_cabeza(lz, cam, mz, k, t):
     cz = _cam_zoom(cam, mz)
@@ -1044,7 +1049,7 @@ def cuadro(nf):
         b = boca(s, t)
         key = ((cara, 0) if not b else ("n", 1)) if cara in ("sonrisa", "sorpresa", "piensa") else (cara, b)
         base = foto(cu(q, *key))
-        z = 1.02 + 0.07 * tl / D
+        z = 1.02 + rit(0.05, 0.07) * tl / D
         dx, flash = 0, False
         if s.get("canto") and not s.get("respuesta"):
             z += 0.09 * max(0, 1 - tl / 0.22)

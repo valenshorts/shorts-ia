@@ -1,7 +1,7 @@
 name: Truco mano a mano (montaje ágil del largo y shorts verticales)
 # Vuelve a montar el largo con las voces ágiles (agilizar_voces.py) usando los renders horizontales que ya hizo la corrida
 # RENDER de "Truco mano a mano (render 1080...)", y hace los shorts verticales (render 1080x1920 propio) de las manos que
-# están en truco3d/prueba4/shorts_<PARTIDO>.json. Se lanza al cambiar truco3d/prueba4/shorts_duelo.txt en una rama
+# están en truco3d/prueba4/shorts_<PARTIDO>.json (SHORTS=no hace solo el largo). Se lanza al cambiar truco3d/prueba4/shorts_duelo.txt en una rama
 # claude/**. Deja todo en la misma rama: demo/truco/<PARTIDO>/video y demo/truco/<PARTIDO>/shorts. No publica nada.
 on:
   push:
@@ -24,6 +24,7 @@ jobs:
       partido: ${{ steps.d.outputs.partido }}
       manos: ${{ steps.d.outputs.manos }}
       lista: ${{ steps.d.outputs.lista }}
+      shorts: ${{ steps.d.outputs.shorts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,10 +34,11 @@ jobs:
         run: |
           . truco3d/prueba4/shorts_duelo.txt
           M=$(jq -c 'keys_unsorted' truco3d/prueba4/shorts_$PARTIDO.json)
-          { echo "render=$RENDER"; echo "partido=$PARTIDO"; echo "manos=$M"; echo "lista=$(echo $M | jq -r 'join(",")')"; } >> "$GITHUB_OUTPUT"
+          { echo "render=$RENDER"; echo "partido=$PARTIDO"; echo "manos=$M"; echo "shorts=${SHORTS:-si}"; echo "lista=$(echo $M | jq -r 'join(",")')"; } >> "$GITHUB_OUTPUT"
 
   render:
     needs: datos
+    if: needs.datos.outputs.shorts == 'si'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -161,6 +163,7 @@ jobs:
 
   guardar:
     needs: [datos, largo, short]
+    if: always() && needs.largo.result == 'success' && (needs.short.result == 'success' || needs.short.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -189,6 +192,7 @@ jobs:
           path: s
           merge-multiple: true
       - uses: actions/download-artifact@v4
+        if: needs.short.result == 'success'
         with:
           pattern: sh-*
           path: sh
@@ -198,13 +202,13 @@ jobs:
           mkdir -p r
           UNIR=1 python3 truco3d/prueba4/montaje_duelo.py va s/$PARTIDO.mp4
           D=demo/truco/$PARTIDO
-          rm -rf $D/video $D/shorts; mkdir -p $D/video $D/shorts
+          rm -rf $D/video; mkdir -p $D/video
           split -b 45M -d -a 2 s/$PARTIDO.mp4 $D/video/$PARTIDO.mp4.part
-          cp sh/*.mp4 $D/shorts/
-          ls -la $D/video $D/shorts
+          if ls sh/*.mp4 >/dev/null 2>&1; then rm -rf $D/shorts; mkdir -p $D/shorts; cp sh/*.mp4 $D/shorts/; fi
+          ls -la $D/video
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add $D/video $D/shorts
-          git commit -qm "Largo ágil y shorts del partido $PARTIDO (sin publicar)"
+          git add -A $D
+          git commit -qm "Largo del partido $PARTIDO (sin publicar)"
           for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
           exit 1

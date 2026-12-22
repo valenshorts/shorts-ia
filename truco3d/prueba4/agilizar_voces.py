@@ -2,7 +2,7 @@
 
   python3 agilizar_voces.py <voces> <voces_agiles>
 
-Saca el aire del principio y del final de cada línea, deja las pausas de adentro en 0,16 s como mucho y acelera un poco
+Saca el aire del principio y del final de cada línea, acorta las pausas largas de adentro y acelera un poco
 lo que se piensa (sin cambiar el tono). Corrige tiempos.json para que el texto y la boca sigan en su lugar.
 """
 import json, os, subprocess, sys, wave
@@ -12,8 +12,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from guion_duelo import EV
 
-PAUSA, BORDE = 0.16, 0.03
-TEMPO = {"piensa": 1.10, "habla": 1.04}
+# Por defecto, el punto medio que pidió Valentín el 22/12 ("algo más sutil"); RITMO=agil es la versión acelerada
+AGIL = os.environ.get("RITMO") == "agil"
+PAUSA, BORDE = (0.16, 0.03) if AGIL else (0.32, 0.08)
+TEMPO = {"piensa": 1.10, "habla": 1.04} if AGIL else {"piensa": 1.04, "habla": 1.0}
 PASO = 0.01
 
 
