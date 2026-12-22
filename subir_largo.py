@@ -20,11 +20,18 @@ else:
     while r is None:
         _, r = req.next_chunk(num_retries=5)
     vid = r["id"]; print("Subido (privado):", vid)
-mini = "ok"
-try:
-    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(ficha.parent / f["miniatura"]))).execute()
-except Exception as e:
-    mini = str(e)[:300]
+ch = yt.channels().list(part="snippet,status", mine=True).execute()["items"][0]
+# longUploadsStatus: "allowed" = teléfono verificado; "eligible" = todavía falta verificarlo en youtube.com/verify
+print("Canal:", ch["snippet"]["title"], ch["snippet"].get("customUrl"), ch["id"], "| verificación:", ch["status"].get("longUploadsStatus"), flush=True)
+for n in range(int(f.get("reintentos_miniatura", 8))):
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(ficha.parent / f["miniatura"]))).execute()
+        mini = "ok"; break
+    except Exception as e:
+        mini = str(e)[:300]
+        if "permissions" not in mini or not dup:
+            break
+        print("todavía no:", n + 1, flush=True); time.sleep(75)
 print("Miniatura:", mini)
 est = {}
 for _ in range(50):
