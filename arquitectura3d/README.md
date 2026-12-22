@@ -1,4 +1,5 @@
 # Videos de arquitectura 3D (prueba del 22/12)
+**Video 2, casa en un lote** (main4.js, index4.html, film4.py, mix4.py; 22/12): nueve errores, 1:50, sin línea de progreso (a Valentín no le gusta). Voz: `demo/b3d/arq_lote/voces/01.wav`, ya pagada; words4g.js tiene los tiempos con las pausas de los rebobinados.
 **Versión que vale: la 3** (main3.js, index3.html, film3.py, mix3.py), con el lenguaje del video de referencia: cámara elevada, casa sin techo, piezas que caen, rebobinado VHS, una palabra por vez. La 2 es la primera prueba.
 Three.js filmado con Chromium. Voz: `demo/b3d/arq_norte/voces/01.wav` (ElevenLabs, ya pagada: NO regenerar).
 1. `npm i three@0.170 esbuild && npx esbuild main2.js --bundle --minify --outfile=b2.js`
