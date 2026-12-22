@@ -22,7 +22,9 @@ ESCALA = 0.55
 J = {"claude": (180, 0.95), "gpt": (0, 0.95)}      # ángulo y borde de la mesa, igual que escena_duelo.py
 POSES = {"n": ({}, (0, 1)), "ceja": ({"ceja": 1}, (0, 1)), "sonrisa": ({"sonrisa": 1}, (0,)),
          "sudor": ({"sudor": 1, "ceja": -1}, (0, 1))}
-RES = os.environ.get("RES", "1920,1080,16").split(",")      # RES=480,270,2 para probar todo rápido
+# VERT=1: vertical de verdad (1080x1920) para los Shorts, con cámaras propias y sin el giro del reparto
+VERT = bool(os.environ.get("VERT"))
+RES = os.environ.get("RES", "1080,1920,16" if VERT else "1920,1080,16").split(",")      # RES=480,270,2 para probar todo rápido
 MANOS = {m["n"]: m for m in P["manos"]}
 
 
@@ -39,6 +41,8 @@ def tiradas(m):
 
 
 def cam_alta(n):
+    if VERT:
+        return "VERT" if n % 2 else "VERT2"
     return "ALTA" if n % 2 else "ALTA2"
 
 
@@ -126,9 +130,9 @@ def grupos():
         G.append(("tiro", n, T))
         G.append(("giro", n, [dict(out=giro(n, f), cam=giro_cam(n, f), jugadas=[], repartido=False, mazo=mz, mazo_yaw=yw,
                                    reparto_t=reparto_t(f), orden_reparto=orden_reparto(n)) for f in range(GIRO_N)]))
-        G.append(("pov", n, [dict(base, out=pov(n, s, q), cam="POV_" + q, jugadas=t[:s])
+        G.append(("pov", n, [dict(base, out=pov(n, s, q), cam=("VPOV_" if VERT else "POV_") + q, jugadas=t[:s])
                              for n_, s, q in tomas_pov() if n_ == n]))
-    G.append(("cu", 1, [dict(out=cu(k, pn, b), cam="CU_" + k, jugadas=[], repartido=False, sin_mazo=True,
+    G.append(("cu", 1, [dict(out=cu(k, pn, b), cam=("VCU_" if VERT else "CU_") + k, jugadas=[], repartido=False, sin_mazo=True,
                              pose={k: pose}, boca={k: b})
                         for k in ORD for pn, (pose, bocas) in POSES.items() for b in bocas]))
     return [g for g in G if g[2]]
@@ -174,7 +178,8 @@ def enlazar_giros(G):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    G = enlazar_giros(grupos())
+    G = grupos()
+    G = [g for g in G if g[0] != "giro"] if VERT else enlazar_giros(G)
     if os.environ.get("SOLO") == "enlaces":
         sys.exit()
     # trozos parejos, para repartir entre varias máquinas
@@ -182,6 +187,12 @@ if __name__ == "__main__":
     for tipo, n, T in G:
         tam = {"giro": 12, "tiro": 4}.get(tipo, 8)
         trozos += [(tipo, n, T[i:i + tam], f"_{i // tam}") for i in range(0, len(T), tam)]
+    # MANOS y TIPOS se filtran antes de repartir; los primeros planos sirven para todas las manos
+    if os.environ.get("MANOS"):
+        solo = {int(x) for x in os.environ["MANOS"].split(",")}
+        trozos = [t for t in trozos if t[1] in solo or t[0] == "cu"]
+    if os.environ.get("TIPOS"):
+        trozos = [t for t in trozos if t[0] in os.environ["TIPOS"].split(",")]
     if os.environ.get("SOLO") == "plan":
         c = {}
         for tipo, n, T, _ in trozos:
@@ -197,11 +208,6 @@ if __name__ == "__main__":
             if j == k:
                 mios.append(tr)
         trozos = mios
-    if os.environ.get("MANOS"):
-        solo = {int(x) for x in os.environ["MANOS"].split(",")}
-        trozos = [t for t in trozos if t[1] in solo]
-    if os.environ.get("TIPOS"):
-        trozos = [t for t in trozos if t[0] in os.environ["TIPOS"].split(",")]
     for tr in trozos:
         correr(*tr)
     print("listo", flush=True)

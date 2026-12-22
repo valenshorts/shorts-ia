@@ -1,0 +1,210 @@
+name: Truco mano a mano (montaje ágil del largo y shorts verticales)
+# Vuelve a montar el largo con las voces ágiles (agilizar_voces.py) usando los renders horizontales que ya hizo la corrida
+# RENDER de "Truco mano a mano (render 1080...)", y hace los shorts verticales (render 1080x1920 propio) de las manos que
+# están en truco3d/prueba4/shorts_<PARTIDO>.json. Se lanza al cambiar truco3d/prueba4/shorts_duelo.txt en una rama
+# claude/**. Deja todo en la misma rama: demo/truco/<PARTIDO>/video y demo/truco/<PARTIDO>/shorts. No publica nada.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/prueba4/shorts_duelo.txt]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: truco-duelo-shorts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  datos:
+    runs-on: ubuntu-24.04
+    outputs:
+      render: ${{ steps.d.outputs.render }}
+      partido: ${{ steps.d.outputs.partido }}
+      manos: ${{ steps.d.outputs.manos }}
+      lista: ${{ steps.d.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d/prueba4
+          filter: blob:none
+      - id: d
+        run: |
+          . truco3d/prueba4/shorts_duelo.txt
+          M=$(jq -c 'keys_unsorted' truco3d/prueba4/shorts_$PARTIDO.json)
+          { echo "render=$RENDER"; echo "partido=$PARTIDO"; echo "manos=$M"; echo "lista=$(echo $M | jq -r 'join(",")')"; } >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: datos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      PARTIDO: ${{ needs.datos.outputs.partido }}
+      MANOS: ${{ needs.datos.outputs.lista }}
+      VERT: "1"
+      R6: ${{ github.workspace }}/r
+      SHARD: ${{ matrix.k }}/12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - run: |
+          python3 truco3d/prueba4/render_duelo.py
+          rm -f r/trab_*.json r/guion_*.json r/log_*.txt
+          cat r/FALLAS* 2>/dev/null || echo "sin fallas"
+          test -z "$(ls r/FALLAS* 2>/dev/null)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v-${{ matrix.k }}
+          path: r/
+          retention-days: 7
+          compression-level: 0
+
+  largo:
+    needs: datos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        partes: ["0,1,2,3", "4,5,6,7", "8,9,10,11", "12,13,14,15", "16,17,18,19"]
+    env:
+      PARTIDO: ${{ needs.datos.outputs.partido }}
+      R6: ${{ github.workspace }}/r
+      PARTES: "20"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/sonidos
+            demo/truco/${{ needs.datos.outputs.partido }}/voces
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 truco3d/prueba4/agilizar_voces.py demo/truco/$PARTIDO/voces va
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          path: r
+          merge-multiple: true
+          run-id: ${{ needs.datos.outputs.render }}
+          github-token: ${{ github.token }}
+      - name: Montaje de estas partes
+        env:
+          SOLO_PARTES: ${{ matrix.partes }}
+        run: |
+          SOLO=enlaces python3 truco3d/prueba4/render_duelo.py
+          mkdir -p s && python3 truco3d/prueba4/montaje_duelo.py va s/$PARTIDO.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ strategy.job-index }}
+          path: s/*.mp4
+          retention-days: 7
+          compression-level: 0
+
+  short:
+    needs: [datos, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mano: ${{ fromJSON(needs.datos.outputs.manos) }}
+    env:
+      PARTIDO: ${{ needs.datos.outputs.partido }}
+      R6: ${{ github.workspace }}/r
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/sonidos
+            demo/truco/${{ needs.datos.outputs.partido }}/voces
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 truco3d/prueba4/agilizar_voces.py demo/truco/$PARTIDO/voces va
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v-*
+          path: r
+          merge-multiple: true
+      - name: Audio del largo y short
+        run: |
+          mkdir -p a sh
+          SOLO_AUDIO=1 python3 truco3d/prueba4/montaje_duelo.py va a/largo.mp4
+          python3 truco3d/prueba4/short_duelo.py va a/largo.mp4.wav sh ${{ matrix.mano }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sh-${{ matrix.mano }}
+          path: sh/*.mp4
+          retention-days: 7
+          compression-level: 0
+
+  guardar:
+    needs: [datos, largo, short]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PARTIDO: ${{ needs.datos.outputs.partido }}
+      R6: ${{ github.workspace }}/r
+      PARTES: "20"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            truco3d
+            demo/truco/sonidos
+            demo/truco/${{ needs.datos.outputs.partido }}
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 truco3d/prueba4/agilizar_voces.py demo/truco/$PARTIDO/voces va
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          path: s
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sh-*
+          path: sh
+          merge-multiple: true
+      - name: Unir el largo y guardar todo en la rama
+        run: |
+          mkdir -p r
+          UNIR=1 python3 truco3d/prueba4/montaje_duelo.py va s/$PARTIDO.mp4
+          D=demo/truco/$PARTIDO
+          rm -rf $D/video $D/shorts; mkdir -p $D/video $D/shorts
+          split -b 45M -d -a 2 s/$PARTIDO.mp4 $D/video/$PARTIDO.mp4.part
+          cp sh/*.mp4 $D/shorts/
+          ls -la $D/video $D/shorts
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add $D/video $D/shorts
+          git commit -qm "Largo ágil y shorts del partido $PARTIDO (sin publicar)"
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
+          exit 1

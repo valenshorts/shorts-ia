@@ -518,13 +518,16 @@ for k in ORDEN:
     opuesto = ORDEN[1 - ORDEN.index(k)]
     # primera persona del que piensa: el rival enfrente y TODAS las cartas tiradas a la vista, arriba de los subtítulos
     CAMS["POV_" + k] = (tuple(P(k, JUG[k]["R"] + 0.12, 1.86)), tuple(P(opuesto, 0.72, 0.77)), 24)
+    # lo mismo para los Shorts: la cara más lejos (entra entera con la boina o el sombrero) y las cartas propias adelante
+    CAMS["VCU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.75, 1.12, 0.3)), tuple(P(k, JUG[k]["R"], 1.02)), 28)
+    CAMS["VPOV_" + k] = (tuple(P(k, JUG[k]["R"] + 0.12, 1.5)), tuple(P(opuesto, 0.42, 0.40)), 18)
 def poner_cam(nombre):
     # 17/12 (3): un trabajo puede traer la cámara a mano, [loc, mira, lente] (para el giro del reparto)
     loc, mira, lens = CAMS[nombre] if isinstance(nombre, str) else nombre
     cam.location = loc
     cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     cd.lens = lens
-    cd.dof.use_dof = isinstance(nombre, str) and nombre.startswith("CU")
+    cd.dof.use_dof = isinstance(nombre, str) and nombre.startswith(("CU", "VCU"))
     cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
     cd.dof.aperture_fstop = 2.8
 
@@ -900,7 +903,8 @@ for tr in TRAB:
     MAZO_YAW = math.radians(tr.get("mazo_yaw", math.degrees(MAZO_YAW)))
     if not isinstance(camn, str):
         camn = [tuple(camn[0]), tuple(camn[1]), camn[2]]
-    pov = camn[4:] if isinstance(camn, str) and camn.startswith("POV_") else None
+    pov = camn.split("POV_")[1] if isinstance(camn, str) and "POV_" in camn else None
+    vert = isinstance(camn, str) and camn.startswith("V")
     vuelo = tr.get("vuelo")
     vc = vuelo["carta"] if vuelo else None
     for _k, _o in CARTA.values():
@@ -915,7 +919,7 @@ for tr in TRAB:
             dest = CAMS[dest][0] if dest in CAMS else tuple(P(dest))
         elif pov and k != pov:
             dest = tuple(P(pov))
-        elif isinstance(camn, str) and camn.startswith("CU_") and camn[3:] == k:
+        elif isinstance(camn, str) and camn.endswith("CU_" + k):
             dest = CAMS[camn][0]
         else:
             dest = (0, 0, 0)
@@ -945,7 +949,9 @@ for tr in TRAB:
                 for c in o.children:           # las cartas pegadas a la cámara no hacen sombra en la mesa
                     c.visible_shadow = False
                 o.parent = cam
-                o.location = tuple(ESC * v for v in (lado * 0.545 + a * 0.165, -0.262 - abs(a) * 0.02, -1.12 - 0.006 * i))
+                # en vertical van al medio y bien abajo: los subtítulos y los paneles quedan entre la mesa y las cartas
+                x_, y_, z_ = (-0.07, -0.60, -0.87) if vert else (lado * 0.545, -0.262, -1.12)
+                o.location = tuple(ESC * v for v in (x_ + a * 0.165, y_ - abs(a) * 0.02, z_ - 0.006 * i))
                 o.rotation_euler = (math.radians(-12), math.radians(a * -6), math.radians(-a * 9 - lado * 2))
         hechas = [n for n in jugadas if CARTA[n][0] == k]
         for i, n in enumerate(hechas):
@@ -970,6 +976,10 @@ for tr in TRAB:
         o = CARTA[vc][1]
         o.location = ini.lerp(dest, e) + Vector((0, 0, 0.3 * math.sin(math.pi * u)))
         o.rotation_euler = (math.pi * (1 - e), 0, yaw_d + math.radians(160) * (1 - e))
+    for o in bpy.data.objects:                 # en vertical la cámara mira hacia abajo: tampoco se ven la panza ni los brazos
+        mt = o.active_material.name.split("_") if o.type == "MESH" and o.active_material else [""]
+        if mt[0] in ("cuerpo", "guante"):
+            o.hide_render = bool(vert and pov) and mt[1] == pov
     for k, c in CARAS.items():
         for o in c["grupo"].children:          # en primera persona no se ve la cabeza propia (ni su sombra)
             o.hide_render = k == pov
