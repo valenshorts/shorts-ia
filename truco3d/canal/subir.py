@@ -143,10 +143,20 @@ def desprogramar(yt, subidos, k, espera=900):
                 print(f"::error::{k}: la versión nueva no está lista ({st}); la anterior sigue programada")
                 return False
             time.sleep(20)
-        # update sin publishAt = privado y sin programar
-        yt.videos().update(part='status', body={'id': viejo, 'status': {
-            'privacyStatus': 'private', 'selfDeclaredMadeForKids': False}}).execute()
-        st = yt.videos().list(part='status', id=viejo).execute()['items'][0]['status']
+        def estado(**kw):
+            """Aplica el estado a la versión anterior y devuelve el que quedó (YouTube puede tardar unos segundos)."""
+            yt.videos().update(part='status', body={'id': viejo, 'status': {'selfDeclaredMadeForKids': False, **kw}}).execute()
+            for _ in range(4):
+                time.sleep(5)
+                st = yt.videos().list(part='status', id=viejo).execute()['items'][0]['status']
+                if st['privacyStatus'] == kw['privacyStatus'] and not st.get('publishAt'):
+                    break
+            return st
+
+        # con solo mandarlo privado, YouTube conserva publishAt (pasó el 22/12): "no listado" lo borra y después va a privado
+        st = estado(privacyStatus='unlisted')
+        assert not st.get('publishAt'), st
+        st = estado(privacyStatus='private')
         assert st['privacyStatus'] == 'private' and not st.get('publishAt'), st
         print(f"  {k}: la versión anterior ({viejo}) quedó privada y sin programar; sale {v['youtube_id']}")
         return True
