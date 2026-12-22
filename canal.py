@@ -1474,8 +1474,9 @@ if __name__ == '__main__':
     elif cmd == 'resumen': resumen()
     elif cmd == 'pedido' and args[:1] == ['hecho'] and len(args) > 1: pedido_hecho(' '.join(args[1:]))
     elif cmd == 'tt' and args[:1] == ['plan']: tt_plan(args[1:])
-    elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:])
-    elif cmd == 'tt' and args[:1] == ['archivo'] and len(args) > 1: tt_archivo(args[1:])
+    # (22/12) --forzar se perdía acá arriba y estos dos comandos nunca lo veían: se les vuelve a pasar
+    elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:] + ['--forzar'] * forzar)
+    elif cmd == 'tt' and args[:1] == ['archivo'] and len(args) > 1: tt_archivo(args[1:] + ['--forzar'] * forzar)
     elif cmd == 'tt' and args[:1] == ['manual'] and len(args) > 1: tt_manual(args[1:])
     elif cmd == 'tt' and args[:1] == ['borrar'] and len(args) == 3: tt_borrar(args[1], args[2])
     else:
