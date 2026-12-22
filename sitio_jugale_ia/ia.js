@@ -4,9 +4,12 @@
 // los textos lo dicen así a propósito. Se carga antes de app.js; las funciones se usan recién cuando corre el router.
 window.MODO_IA = true;
 
-// Dónde se guardan los mails de "Avisame cuando salga el online". Mientras sea null no se guarda NADA
-// (el formulario avisa que es una prueba). Para activarlo, ver LEEME.md.
-window.LISTA_ESPERA = null;
+// Dónde se guardan los mails de "Avisame cuando salga el online". Con null no se guarda NADA (el formulario avisa
+// que es una prueba). Los mails caen en las respuestas del formulario.
+window.LISTA_ESPERA = { // Formulario de Google "Proyecto Truco: avisame cuando salga el online" (cuenta de Valentín, 22/12)
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSeLsLiAuqgpJOUxQB9HfmnupR5WA4i2hye6SHm3KsFonoKYRw/formResponse',
+  campo: 'entry.1013346924',
+};
 
 const IA = {
   rivales: ['nuevo', 'veterano'],
@@ -69,7 +72,7 @@ const IA = {
     try {
       // Google Forms: se manda al formulario y la respuesta cae en su planilla (no se puede leer la respuesta: no-cors).
       const { url, campo } = window.LISTA_ESPERA, fd = new FormData(); fd.append(campo, mail);
-      await fetch(url, { method: 'POST', mode: 'no-cors', body: fd });
+      await fetch(url, { method: 'POST', mode: 'no-cors', body: fd, credentials: 'omit' });
       E.anotadoEspera = true; guardar();
       msg.textContent = '¡Listo! Te avisamos cuando salga el online.';
     } catch { msg.textContent = 'No se pudo anotar. Probá de nuevo en un rato.'; }
