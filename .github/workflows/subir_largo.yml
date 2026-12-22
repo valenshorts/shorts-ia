@@ -26,7 +26,7 @@ jobs:
         with: {ref: "${{ github.event.inputs.rama }}", path: tramos}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q google-api-python-client google-auth numpy pillow requests && sudo apt-get install -y -q ffmpeg >/dev/null
+      - run: pip install -q google-api-python-client google-auth numpy pillow requests && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
       - name: Unir y revisar
         run: |
           cd tramos && for f in [0-9]*.mp4; do echo "file '$f'"; done > lista.txt
