@@ -250,12 +250,14 @@ def leer_voz(i, carpeta=None):
 # ------------------------------------------------------------------ plan: segmentos con el estado de la mesa
 TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO")
 NIVEL = {"TRUCO": "TRUCO", "QUIERO RETRUCO": "RETRUCO", "QUIERO VALE CUATRO": "VALE CUATRO"}
-# 22/12 (Valentín): la primera versión tenía "mucho silencio" y la ágil quedó "muy acelerada, algo más sutil". El ritmo
-# por defecto es el punto medio. RITMO=agil deja el de los shorts del 22/12 (el mismo RITMO en agilizar_voces.py).
-AGIL = os.environ.get("RITMO") == "agil"
+# Ritmo (Valentín, 22/12). Por defecto "vivo", el de los PRÓXIMOS videos: para gente acostumbrada a ver shorts, sin aire
+# muerto y con cortes seguidos, pero que se sienta un partido real (nadie habla acelerado). RITMO=medio es el del largo de
+# opus1 (10:06) y RITMO=agil el que le pareció exagerado (8:26; quedó en los shorts de opus1).
+RITMO = os.environ.get("RITMO", "vivo")
+assert RITMO in ("vivo", "medio", "agil"), RITMO
 def rit(medio, agil):
-    return agil if AGIL else medio
-if AGIL:
+    return {"medio": medio, "agil": agil, "vivo": medio + 0.6 * (agil - medio)}[RITMO]
+if RITMO != "medio":
     GIRO_FPS = 60
 D_REPARTO = GIRO_N / GIRO_FPS + 0.2
 D_CIERRE = rit(8.5, 8.0)

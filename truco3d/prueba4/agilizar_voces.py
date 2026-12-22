@@ -12,10 +12,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from guion_duelo import EV
 
-# Por defecto, el punto medio que pidió Valentín el 22/12 ("algo más sutil"); RITMO=agil es la versión acelerada
-AGIL = os.environ.get("RITMO") == "agil"
-PAUSA, BORDE = (0.16, 0.03) if AGIL else (0.32, 0.08)
-TEMPO = {"piensa": 1.10, "habla": 1.04} if AGIL else {"piensa": 1.04, "habla": 1.0}
+# Mismo RITMO que en montaje_duelo.py. "vivo" (por defecto) saca casi todo el silencio pero nadie habla acelerado
+PAUSA, BORDE, PIENSA, HABLA = {"vivo": (0.20, 0.04, 1.04, 1.0), "medio": (0.32, 0.08, 1.04, 1.0),
+                               "agil": (0.16, 0.03, 1.10, 1.04)}[os.environ.get("RITMO", "vivo")]
+TEMPO = {"piensa": PIENSA, "habla": HABLA}
 PASO = 0.01
 
 

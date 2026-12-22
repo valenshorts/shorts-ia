@@ -1,7 +1,7 @@
 name: Truco mano a mano (montaje ágil del largo y shorts verticales)
 # Vuelve a montar el largo con las voces ágiles (agilizar_voces.py) usando los renders horizontales que ya hizo la corrida
 # RENDER de "Truco mano a mano (render 1080...)", y hace los shorts verticales (render 1080x1920 propio) de las manos que
-# están en truco3d/prueba4/shorts_<PARTIDO>.json (SHORTS=no hace solo el largo). Se lanza al cambiar truco3d/prueba4/shorts_duelo.txt en una rama
+# están en truco3d/prueba4/shorts_<PARTIDO>.json (SHORTS=no hace solo el largo; RITMO=vivo|medio|agil, ver montaje_duelo.py). Se lanza al cambiar truco3d/prueba4/shorts_duelo.txt en una rama
 # claude/**. Deja todo en la misma rama: demo/truco/<PARTIDO>/video y demo/truco/<PARTIDO>/shorts. No publica nada.
 on:
   push:
@@ -25,6 +25,7 @@ jobs:
       manos: ${{ steps.d.outputs.manos }}
       lista: ${{ steps.d.outputs.lista }}
       shorts: ${{ steps.d.outputs.shorts }}
+      ritmo: ${{ steps.d.outputs.ritmo }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +35,7 @@ jobs:
         run: |
           . truco3d/prueba4/shorts_duelo.txt
           M=$(jq -c 'keys_unsorted' truco3d/prueba4/shorts_$PARTIDO.json)
-          { echo "render=$RENDER"; echo "partido=$PARTIDO"; echo "manos=$M"; echo "shorts=${SHORTS:-si}"; echo "lista=$(echo $M | jq -r 'join(",")')"; } >> "$GITHUB_OUTPUT"
+          { echo "render=$RENDER"; echo "partido=$PARTIDO"; echo "manos=$M"; echo "shorts=${SHORTS:-si}"; echo "ritmo=${RITMO:-vivo}"; echo "lista=$(echo $M | jq -r 'join(",")')"; } >> "$GITHUB_OUTPUT"
 
   render:
     needs: datos
@@ -81,6 +82,7 @@ jobs:
         partes: ["0,1,2,3", "4,5,6,7", "8,9,10,11", "12,13,14,15", "16,17,18,19"]
     env:
       PARTIDO: ${{ needs.datos.outputs.partido }}
+      RITMO: ${{ needs.datos.outputs.ritmo }}
       R6: ${{ github.workspace }}/r
       PARTES: "20"
     steps:
@@ -128,6 +130,7 @@ jobs:
         mano: ${{ fromJSON(needs.datos.outputs.manos) }}
     env:
       PARTIDO: ${{ needs.datos.outputs.partido }}
+      RITMO: ${{ needs.datos.outputs.ritmo }}
       R6: ${{ github.workspace }}/r
     steps:
       - uses: actions/checkout@v4
@@ -168,6 +171,7 @@ jobs:
     timeout-minutes: 40
     env:
       PARTIDO: ${{ needs.datos.outputs.partido }}
+      RITMO: ${{ needs.datos.outputs.ritmo }}
       R6: ${{ github.workspace }}/r
       PARTES: "20"
     steps:
