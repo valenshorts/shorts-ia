@@ -51,7 +51,7 @@ jobs:
           path: todo
           merge-multiple: true
       - run: |
-          sudo apt-get install -y -q ffmpeg > /dev/null
+          sudo apt-get update -q > /dev/null; sudo apt-get install -y -q ffmpeg > /dev/null
           mkdir sal; ls todo | sort > sal/cuadros.txt; wc -l sal/cuadros.txt
           ffmpeg -v error -framerate 30 -pattern_type glob -i 'todo/*.jpg' -c:v libx264 -crf 11 -preset fast -g 30 -pix_fmt yuv420p base.mp4
           ls -la base.mp4; split -b 45m -d base.mp4 sal/base.mp4.part

@@ -1,0 +1,36 @@
+name: Arquitectura 3D (juntar cuadros ya renderizados)
+# Solo en arq-prueba, cuando cambia arquitectura3d/juntar.txt (= id de la corrida que tiene los cuadros). No vuelve a renderizar.
+on:
+  push:
+    branches: [arq-prueba]
+    paths: [arquitectura3d/juntar.txt]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  juntar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: arquitectura3d/juntar.txt
+          sparse-checkout-cone-mode: false
+      - id: r
+        run: echo "id=$(cat arquitectura3d/juntar.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c-*
+          path: todo
+          merge-multiple: true
+          run-id: ${{ steps.r.outputs.id }}
+          github-token: ${{ github.token }}
+      - run: |
+          pip install -q --break-system-packages imageio-ffmpeg
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          mkdir sal; ls todo | sort > sal/cuadros.txt; wc -l sal/cuadros.txt
+          $FF -v error -framerate 30 -pattern_type glob -i 'todo/*.jpg' -c:v libx264 -crf 11 -preset fast -g 30 -pix_fmt yuv420p base.mp4
+          ls -la base.mp4; split -b 45m -d base.mp4 sal/base.mp4.part
+          cd sal; git init -q -b arq-render; git config user.name shorts-bot; git config user.email shorts-bot@users.noreply.github.com
+          git add .; git commit -qm "Render base de arquitectura 3D"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arq-render
