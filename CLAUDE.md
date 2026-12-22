@@ -51,6 +51,35 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - Cierre que se da vuelta hacia el espectador ("y esta forra sigue acá, en tu cocina", "vos estás bien, gil").
 - El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.
 
+## Lo que pega (análisis del 22/12, Valentín: "suma todo lo que se pueda sumar")
+Detalle y números en `stats/analisis_22-12.md`. TikTok del 06/12 al 21/12: estrella de mar 155 mil, pollo Mike 94 mil,
+arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25 mil; curiosidades sin bicho 9-15 mil.
+- **El dato toca al espectador en las dos primeras frases:** tu cara, tu playa, tu cocina, tu vieja ("viven en TU cara
+  y ahora mismo están cogiendo", "esa arena donde te tirás es caca de pez"). `validar` avisa si en las frases 0-1 no hay
+  "tu/vos/te".
+- **Cierre contra vos, completo y en una línea:** "tiene menos cerebro que vos, y mirá que es difícil", "a vos no te
+  festejan ni el cumpleaños", "hay más acción en tu cara que en tu vida". `validar` da ERROR (ids 219+) si la última frase
+  termina cortada ("porque", "…", coma, sin punto) y avisa si no le habla al espectador o pasa ~30 palabras.
+- **Ritmo estrella de mar:** al menos 2 remates de 1-3 palabras por video ("Cero.", "Cuarenta.", "Dieciocho.") y ninguna
+  frase de más de 20 palabras en las tres primeras escenas. `validar` avisa.
+- **Prioridad de temas: sexo, caca o mito roto**, dichos sin vueltas (cogen en tu cara, la arena es caca, el pito de 42 cm,
+  las tripas por el culo, el jugo de tomate no sirve, Nemo es mentira). En `ideas_bichos.md` van marcados con 🔥.
+  Curiosidades sin bicho (cuerpo, espacio, historia) solo si hay un bicho o el espectador en el centro.
+- **Formato "bicho famoso" (1 de cada 5):** un caso real con nombre propio, como Mike el pollo: año, lugar, qué hizo,
+  gira/fama, final absurdo, y el cierre contra vos. Lista en `ideas_bichos.md` (sección Bichos famosos).
+- **Nunca dos videos a la misma hora en TikTok** (pato y bagre salieron juntos el 19/12 19:00: 8-9 mil en TikTok contra
+  180 mil y 66 mil del mismo video en Instagram). `tt archivo` y `tt marcar` frenan si el horario ya está anotado
+  (`--forzar` solo si se borró el otro en TikTok Studio). Antes de programar, mirar también TikTok Studio: el registro
+  puede no tener todo.
+- **Respuestas a comentarios con video:** solo cuando el tema es fuerte (bicho o nicho argentino: Bora 47 mil, calamar de
+  Platense 383 mil; agujero negro 9 mil y mate 11 mil no). Respuestas en texto: borrador primero, Valentín las ve antes.
+- **Señal temprana = compartidos:** compartidos cada 100 vistas (zángano 9, estrella de mar 5, pato 3,8). Si pasa 3 en el
+  primer día, candidato a parte 2. `resumen.py` lo muestra.
+- **TikTok en el resumen de los lunes:** mientras falten los permisos de la API, el resumen lee `stats/tiktok_publico.json`
+  (perfil público; se actualiza con vidIQ `vidiq_tiktok_profile_videos`, 5 créditos por página de 10, o desde TikTok Studio).
+- La duración (38-49 s) y el texto de la publicación no explican qué pega: la estrella de mar salió con el texto
+  "estrella_de_mar" y es la más vista del mes.
+
 ## Mejoras del 08/12 (Valentín: "hacelas todas"; detalle en claude/PROPUESTAS_08-12.md del proyecto)
 - ~~YouTube = corto~~ (del 10/12 al 22/12). **Dado de baja el 22/12 por Valentín**: en YouTube van completos, como en
   las demás plataformas ("suena mucho más natural, si no está todo cortado y queda feo").
@@ -62,8 +91,9 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - **Títulos de YouTube sin "(pedido de X)"** (generate.py los saca solo). El nombre va en el video de TikTok.
 - **Las 19:00 son para el fuerte del día:** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
   los manda primero a esa franja. Pruebas y temas flojos: 13/16/21:30.
-- **Partes 2** de cualquiera que pase 300 mil en TikTok (cucaracha 2, panda 2): mismo personaje, datos nuevos,
-  arranque tipo "¿Te acordás de la hija de puta sin cabeza? Hay más."
+- **Partes 2** de cualquiera que pase **100 mil** en TikTok o en Instagram (bajado de 300 mil el 22/12, Valentín):
+  mismo personaje, datos nuevos, arranque tipo "¿Te acordás de la hija de puta sin cabeza? Hay más." Ya califican
+  (22/12): estrella de mar (155 mil TT), pollo Mike (94 mil TT, casi), pato zambullidor (180 mil IG). `resumen.py` las lista.
 - **Guiño local** en 1 de cada 4 (el calamar de Platense hizo 383 mil).
 - **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
 

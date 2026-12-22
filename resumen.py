@@ -75,6 +75,39 @@ if igv:
     for v in sorted(igv, key=lambda v: v['instagram']['vistas'], reverse=True)[:3]:
         i = v['instagram']
         L.append(f'- {v["id"]} {v["titulo"][:48]}: {fmt(i["vistas"])} vistas, {i.get("compartidos", 0)} compartidos')
+# 22/12: TikTok (perfil público, mientras falten los permisos de la API) + compartidos cada 100 vistas + partes 2
+ttp = ROOT / 'stats/tiktok_publico.json'
+cand = []
+if ttp.exists():
+    tj = json.loads(ttp.read_text(encoding='utf-8'))
+    tv = [v for v in tj.get('videos', []) if v.get('id')]
+    if tv:
+        L += ['', f'## TikTok (perfil público, leído {tj.get("leido", "?")[:10]})']
+        for v in sorted(tv, key=lambda v: v['vistas'], reverse=True)[:5]:
+            L.append(f'- {v["id"]} {v["video"][:40]}: {fmt(v["vistas"])} vistas, '
+                     f'{v["compartidos"] * 100 / max(v["vistas"], 1):.1f} compartidos cada 100')
+        flojos = sorted(tv, key=lambda v: v['vistas'])[:3]
+        L.append('- Los más flojos: ' + ', '.join(f'{v["id"]} {v["video"][:25]} ({fmt(v["vistas"])})' for v in flojos))
+        cand += [(v['id'], v['video'][:30], 'TikTok', v['vistas']) for v in tv if v['vistas'] >= 100000]
+        rapidos = [v for v in tv if v['compartidos'] * 100 / max(v['vistas'], 1) >= 3 and v['vistas'] < 100000]
+        if rapidos:
+            L.append('- Se comparten mucho (3+ cada 100, ojo para parte 2): ' +
+                     ', '.join(f'{v["id"]} {v["video"][:25]}' for v in rapidos[:6]))
+for v in igv:
+    if v['instagram']['vistas'] >= 100000:
+        cand.append((v['id'], v['titulo'][:30], 'Instagram', v['instagram']['vistas']))
+hechas = ' '.join(x.get('title', '').lower() for x in ideas.values())
+clave = lambda t: next((w for w in t.lower().split() if w not in {'el', 'la', 'los', 'las'}), '')
+cand = [c for c in cand if 'parte 2' not in c[1].lower()]
+if cand:
+    L += ['', '## Candidatos a parte 2 (100 mil o más en TikTok o Instagram)']
+    vistos = set()
+    for i, t, red, n in sorted(cand, key=lambda c: -c[3]):
+        if i in vistos: continue
+        vistos.add(i)
+        ya = 'ya tiene parte 2' if f'{clave(t)} parte 2' in hechas else 'sin parte 2'
+        L.append(f'- {i} {t}: {fmt(n)} en {red} ({ya})')
+
 if d.get('avisos'):
     L += ['', '## Avisos'] + [f'- {a}' for a in d['avisos']]
 

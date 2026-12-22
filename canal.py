@@ -78,6 +78,11 @@ VACIAS = set('de la el los las un una y o que en es se por con para del al su su
 TITULAR_INSULTO = (r"p.ta|p.to\b|f.rr|b.lud|pel.tud|c.ncha|s.rete|m.erda|\bgil|termo|salame|hdp|garca|chanta|"
                    r"mamerto|pelandr|zapallo|papafrita|\borto|pajer|carajo|choto|cag[oó]n|mog.lic|turr|otario|tarad|nabo")
 SERIE_PLAYLIST = 'El bicho más hijo de puta'
+# 22/12 (análisis semanal, Valentín aprobó): los que más pegaron le hablan al espectador ("viven en TU cara",
+# "te revolcaste en caca", "tiene menos cerebro que VOS") y cierran humillándolo en una línea completa.
+VOS = set('vos te tu tus ti tuyo tuya tuyos tuyas sos tenes sabes estas mira acordate imaginate fijate '
+          'agarrate hiciste tomas comes comiste vivis naciste querés queres podes estás tenés sabés mirá'.split())
+NUEVAS_REGLAS_DESDE = 219   # ids desde acá: las reglas del 22/12 son ERROR; los anteriores solo avisan
 FALTA = 'ESCRIBIR'          # marca que deja `nuevo`; validar no deja subir mientras quede alguna
 
 
@@ -502,6 +507,29 @@ def validar(carpetas, solo_guion=False):
             E('no tiene ninguna puteada (regla: ningún video sin puteadas)')
         elif len(ins) < len(esc) * 0.6:
             A(f'pocas puteadas: {len(ins)} en {len(esc)} escenas (la regla es casi una por frase)')
+        # 22/12 (análisis semanal): reglas de lo que pega. Para ids viejos solo avisa (no frena la tanda 204-218).
+        R = E if num(cid) >= NUEVAS_REGLAS_DESDE else A
+        habla_a_vos = lambda t: any(norm(w) in {norm(v) for v in VOS} for w in palabras(t))
+        if not habla_a_vos(' '.join(s['text'] for s in esc[:2])):
+            A('el dato no le habla al espectador en las dos primeras frases (sin "tu/vos/te"): los hits lo meten '
+              'adentro ("viven en TU cara", "te revolcaste en caca")')
+        ultima = esc[-1]['text'].strip()
+        if re.search(r'(\bporque|\.\.\.|…|,)\s*$', ultima, re.I) or not re.search(r'[.!?]\s*$', ultima):
+            R(f'el cierre termina cortado («…{ultima[-40:]}»): remate completo contra el espectador, sin loop')
+        elif not habla_a_vos(ultima):
+            A(f'el cierre no humilla al espectador («…{ultima[-50:]}»): los hits terminan contra vos '
+              '("tiene menos cerebro que vos", "a vos no te festejan ni el cumpleaños")')
+        if len(palabras(ultima)) > 30:
+            A(f'el cierre tiene {len(palabras(ultima))} palabras: tiene que entrar en una línea (máx. ~30)')
+        frases = [f for f in re.split(r'[.!?]+', texto) if palabras(f)]
+        cortitas = [f.strip() for f in frases if len(palabras(f)) <= 3]
+        if len(cortitas) < 2:
+            A(f'ritmo: {len(cortitas)} remate(s) de 1-3 palabras; poné al menos 2 ("Cero.", "Cuarenta.", "Y vive igual.")')
+        for i, s_ in enumerate(esc[:3]):
+            for f in re.split(r'[.!?]+', s_['text']):
+                if len(palabras(f)) > 20:
+                    A(f'escena {i}: frase de {len(palabras(f))} palabras en el arranque (máx. 20): cortala')
+                    break
         for k in sb.get('keywords', []):
             if norm(k) not in tn:
                 A(f'la palabra clave "{k}" no aparece en el guion (no se va a pintar)')
@@ -976,6 +1004,8 @@ def tt_archivo(args):
     """Plan B directo (el fetch del repo falla dentro de TikTok): comprime, deja el archivo listo para file_upload
     e imprime la línea JS de __auto y el tt marcar. Uso: tt archivo c [DD/MM HH:MM] [c2 [DD/MM HH:MM] …]
     Sin fecha usa el próximo hueco libre de la grilla. Acepta cualquier horario (ej. hoy 18:15)."""
+    forzar = '--forzar' in args
+    args = [a for a in args if a != '--forzar']
     pull()
     reg = tt_reg()
     ocupados = {p['cuando'] for p in reg['programados']}
@@ -1001,8 +1031,11 @@ def tt_archivo(args):
             if not libres:
                 print(f'{c}: no hay huecos libres en la grilla, pasale fecha y hora'); continue
             cuando = libres.pop(0)
-        elif cuando in ocupados:
-            print(f'  ojo: {cuando} ya tiene algo anotado')
+        elif cuando in ocupados and not forzar:
+            # 22/12: pato y bagre salieron juntos el 19/12 19:00 y se comieron entre ellos en TikTok (8-9 mil vs
+            # 180 mil y 66 mil del mismo video en Instagram). Nunca dos en el mismo horario.
+            otro = next(p['carpeta'] for p in reg['programados'] if p['cuando'] == cuando)
+            print(f'{c}: NO. {cuando} ya lo tiene {otro}. Elegí otro horario (o --forzar si de verdad lo querés ahí)'); continue
         dd, mm_, hh, mi = map(int, re.split(r'[/ :]', cuando))
         rutas, total = tt_partes(c)
         desc = tt_desc(c) or 'DESCRIPCIÓN'
@@ -1027,6 +1060,8 @@ def tt_cuando(fecha, hora):
 
 
 def tt_marcar(args):
+    forzar = '--forzar' in args
+    args = [a for a in args if a != '--forzar']
     if len(args) % 3:
         sys.exit('uso: canal.py tt marcar carpeta DD/MM HH:MM [carpeta DD/MM HH:MM …]')
     pull()
@@ -1035,6 +1070,12 @@ def tt_marcar(args):
     for i in range(0, len(args), 3):
         c, fecha, hora = args[i:i + 3]
         cuando = tt_cuando(fecha, hora)
+        # 22/12: antes pisaba en silencio lo que ya estaba a esa hora (así se perdió el bagre del registro y salieron
+        # dos juntos el 19/12 19:00). Ahora frena: si de verdad se reemplaza, --forzar.
+        otro = next((p['carpeta'] for p in reg['programados'] if p['cuando'] == cuando and p['carpeta'] != c), None)
+        if otro and not forzar:
+            sys.exit(f'tt marcar: {cuando} ya lo tiene {otro}. Nunca dos en el mismo horario: elegí otro '
+                     '(o --forzar si borraste el otro en TikTok Studio)')
         reg['programados'] = [p for p in reg['programados'] if p['cuando'] != cuando]
         pj = plugin(c) or {}
         reg['programados'].append({'cuando': cuando, 'carpeta': c, 'id': str(pj.get('id', '')),
