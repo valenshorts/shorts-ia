@@ -1,4 +1,4 @@
 PARTIDO=a6b_partido.json
 MANOS=
 POV_JSON=
-# partido corregido (a6b), 22/12
+# partido corregido (a6b), 22/12; mazo lejos de las cartas propias

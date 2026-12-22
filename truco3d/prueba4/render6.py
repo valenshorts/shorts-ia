@@ -66,8 +66,21 @@ def mazo(k):
         if any(math.hypot(x - a, y - b) < 0.2 for a, b in JUGADAS_XY):
             continue
         # las cartas que se reparten boca abajo delante de cada uno
-        if any(math.hypot(x - a, y - b) < 0.26 for q in J if q != k for a, b in [_xy(q, J[q][1] - 0.15, -0.03)]):
+        # (22/12: también las propias del que reparte: en el pica pica de ChatGPT y Mistral se enciman con el mazo)
+        if any(math.hypot(x - a, y - b) < 0.26 for q in J for a, b in [_xy(q, J[q][1] - 0.15, -0.03)]):
             continue
+        return [round(x, 3), round(y, 3)], th - 90 + 8
+    # 22/12: si ninguno de los de siempre sirve, el lugar libre más cercano a su derecha
+    libres = []
+    for r in [edge - 0.2 - 0.02 * i for i in range(16)]:
+        for lat in [-0.7 + 0.05 * j for j in range(29)]:
+            x, y = _xy(k, r, lat)
+            if (any(math.hypot(x - a, y - b) < 0.2 for a, b in VASOS + BOTELLAS + JUGADAS_XY)
+                    or any(math.hypot(x - a, y - b) < 0.26 for q in J for a, b in [_xy(q, J[q][1] - 0.15, -0.03)])):
+                continue
+            libres.append((abs(lat - 0.36) + abs(r - (edge - 0.30)), x, y))
+    if libres:
+        _, x, y = min(libres)
         return [round(x, 3), round(y, 3)], th - 90 + 8
     raise SystemExit(f"no hay lugar para el mazo de {k}")
 
