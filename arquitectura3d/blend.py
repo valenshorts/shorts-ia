@@ -257,7 +257,7 @@ def shot(f,path):
     grgb.outputs[0].default_value=gm_[1].outputs[0].default_value;rob.hide_render=not f['rain']
     if f['rain']: lluvia(f,e[12:15])
     lo=OB[625];cortar(-lo.matrix_world.translation.y if not lo.hide_render and abs(lo.matrix_world.translation.z+.58)<.12 and abs(lo.matrix_world.translation.x)<.1 else None)
-    for g in GR: g.hide_render=bool(f['dt'] or g['no'])
+    for g in GR: g.hide_render=bool(f['dt'] or g.get('no',0))
     for g in FD: g.hide_render=f['dt']
     for q,(o,x,y,z,en) in enumerate(IN):
         o.location=CV@Vector((x,y+f['HY'],z+f['HZ']));o.data.energy=en*(2.2 if md in('noc','fie') else 1);o.hide_render=f['dt'] or f['nr'] or f['t']<2.1
