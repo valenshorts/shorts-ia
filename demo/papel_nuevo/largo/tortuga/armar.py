@@ -10,17 +10,28 @@ def tit(k,d):
 for n in (1,2):
     x,_=sf.read(f'{R}tortuga_larga_{n}/v.wav') if False else (np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{R}tortuga_larga_{n}/voz_sola.m4a','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32),SR)
     d=json.load(open(f'{R}tortuga_larga_{n}/timeline.json')); W=d['words']
+    h=int(.005*SR); e_=20*np.log10(np.sqrt(np.convolve(x**2,np.ones(4*h)/(4*h),'same')[::h]).clip(1e-6)); um=np.percentile(e_,90)-28
+    CORTE=[]   # corte real: 45 ms antes de que termine el silencio que separa las dos tomas
+    for i in range(1,len(d['scenes'])):
+        p=[w for w in W if w['s']==i-1][-1]; q=[w for w in W if w['s']==i][0]; i0=int((p['e']-.5)*SR/h); s_=e_[i0:int((q['t']+.12)*SR/h)]<um; best=None; st=None
+        for k,v in enumerate(list(s_)+[False]):
+            if v and st is None: st=k
+            if not v and st is not None:
+                if k-st>=30: best=(i0+k)*h/SR
+                st=None
+        assert best,(n,i); CORTE.append(min(best-.045,q['t']))
     for i,s in enumerate(d['scenes']):
         ws=[w for w in W if w['s']==i]; a=max(0,ws[0]['t']-.06); prev=[w for w in W if w['s']==i-1]; nx=[w for w in W if w['s']==i+1]
         a=max(a,(prev[-1]['e']+ws[0]['t'])/2 if prev else 0); b=min((ws[-1]['e']+nx[0]['t'])/2 if nx else d['total'],ws[-1]['e']+.25)
-        seg=x[int(a*SR):int(b*SR)].copy(); f=int(.012*SR); seg[:f]*=np.linspace(0,1,f); seg[-f:]*=np.linspace(1,0,f); out.append((t,seg)); off=t-a
+        a2=CORTE[i-1] if i else a; b2=CORTE[i] if nx else b
+        seg=x[int(a2*SR):int(b2*SR)].copy(); f=int(.012*SR); seg[:f]*=np.linspace(0,1,f); seg[-f:]*=np.linspace(1,0,f); out.append((t+a2-a,seg)); off=t-a
         g=GAP[s['key']]; w2=[dict(x=w['x'],n=re.sub(r'[^\wáéíóúñü]','',w['x'].lower()),t=round(w['t']+off,3),e=round(w['e']+off,3)) for w in ws]
         for j,w in enumerate(w2):
             c=MAL.get(w['n'])
             if w['n']=='hija' and s['key']!='F7': c=None
             if c:
                 for v in w2[j:j+c]: v['tap']=1
-                tapa.append((w['t'],w2[min(len(w2)-1,j+c-1)]['e']))
+                dr=dict(G5=.21,F7=.12,C7=.18,A3=.13).get(s['key'],0); tapa.append((round(w['t']-dr,3),round(w2[min(len(w2)-1,j+c-1)]['e']-dr*(dict(F7=.8,C7=.55).get(s['key'],0)),3)))
         L=b-a+g; shots.append(dict(k=s['key'],a=round(t,3),d=round(L,3),w=[dict(n=w['n'],t=round(w['t']-t,3)) for w in w2]))
         cur=[]
         gr=[];cur=[]

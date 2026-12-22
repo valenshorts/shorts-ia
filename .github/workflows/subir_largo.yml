@@ -1,0 +1,45 @@
+name: Subir largo a YouTube
+
+# Largos horizontales ("Sos el bicho"). Los tramos en calidad máxima viven en una rama aparte (no engordan main):
+# rama <rama> con 000.mp4, 001.mp4… + mezcla.m4a. La ficha (título, descripción, miniatura) está en main, en <carpeta>/youtube_ficha.json.
+on:
+  workflow_dispatch:
+    inputs:
+      carpeta: {description: "Carpeta con youtube_ficha.json", required: true, default: "demo/papel_nuevo/largo/tortuga"}
+      rama: {description: "Rama con los tramos", required: true, default: "largo-tortuga"}
+permissions: {contents: write}
+concurrency: {group: subir-largo, cancel-in-progress: false}
+jobs:
+  subir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {CARPETA: "${{ github.event.inputs.carpeta }}", RAMA: "${{ github.event.inputs.rama }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /*.json
+            /demo/papel_nuevo/largo/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.inputs.rama }}", path: tramos}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q google-api-python-client google-auth numpy pillow requests && sudo apt-get install -y -q ffmpeg >/dev/null
+      - name: Unir y revisar
+        run: |
+          cd tramos && for f in [0-9]*.mp4; do echo "file '$f'"; done > lista.txt
+          ffmpeg -v error -y -f concat -safe 0 -i lista.txt -i mezcla.m4a -map 0:v -map 1:a -c copy -movflags +faststart ../largo.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of default=nw=1 ../largo.mp4
+      - name: Subir
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python subir_largo.py largo.mp4 "$CARPETA/youtube_ficha.json"
+      - name: Guardar
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add "$CARPETA/youtube.json" && git commit -m "Largo subido a YouTube" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done; exit 1
