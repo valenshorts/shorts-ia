@@ -43,12 +43,12 @@ def cam_alta(n):
 
 
 def giro_cam(n, f):
-    a0, a1 = (-152, -116) if n % 2 else (-64, -28)
+    a0, a1 = (-150, -122) if n % 2 else (-58, -30)
     u = f / (GIRO_N - 1)
     u = u * u * (3 - 2 * u)
     t = math.radians(a0 + (a1 - a0) * u)
-    r, z = 3.05 - 0.25 * u, 2.25 - 0.15 * u
-    return [[round(r * math.cos(t), 4), round(r * math.sin(t), 4), round(z, 4)], [0, 0, 0.8], 24]
+    r, z = 3.6 - 0.2 * u, 3.0 - 0.15 * u
+    return [[round(r * math.cos(t), 4), round(r * math.sin(t), 4), round(z, 4)], [0, 0, 0.8], 21]       # abierto: los paneles de los costados no tapan a nadie
 
 
 def reparto_t(f):

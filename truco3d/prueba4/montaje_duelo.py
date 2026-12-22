@@ -39,7 +39,7 @@ JUG = {"claude": (180, 1.32, .95), "gpt": (0, 1.32, .95)}
 MESA_Z = 0.775
 TAPA = 0.77
 CW, CH = 0.24 * ESCALA, 0.37 * ESCALA
-CAMS = {"ALTA": ((-2.0, -2.5, 3.1), (-0.02, 0.06, 0.80), 29), "ALTA2": ((2.05, -2.45, 3.1), (0.02, 0.06, 0.80), 29)}
+CAMS = {"ALTA": ((-2.0, -2.5, 3.1), (-0.02, 0.06, 0.80), 23), "ALTA2": ((2.05, -2.45, 3.1), (0.02, 0.06, 0.80), 23)}
 
 def Pw(k, r=None, z=0.0, lat=0.0):
     th = math.radians(JUG[k][0])
@@ -835,7 +835,7 @@ def zoom_muestra(s, cam, zb, xb, u):
         d = json.load(open(mesa_js(s["mano_n"])))
         r, lat = d.get("r", r), d.get("lat", lat)
     (hx, hy), _ = cam(Pw(q, r, TAPA, lat))
-    z = zb + 0.55 * u              # bien cerca: que se lean las dos cartas del tanto
+    z = zb + 0.72 * u              # bien cerca: que se lean las dos cartas del tanto
     return z, xb + (hx / W - xb) * u * 0.95, 0.5 + (hy / H - 0.5) * u * 0.95
 
 def toma_alta(s, t, tl, D):
@@ -861,7 +861,10 @@ def toma_alta(s, t, tl, D):
     if s.get("muestra"):         # se acerca a las dos cartas del tanto, separadas en la mesa
         z, cx, cy = zoom_muestra(s, cam, zb, xb, ease(tl / max(D, 0.5)))
     elif s["tipo"] == "puntos" and sm is not None and SEGS.index(s) > SEGS.index(sm):
-        z, cx, cy = zoom_muestra(sm, cam, zb, xb, 1.0)          # sigue en el mismo lugar: sin salto
+        # si viene pegado a la muestra, vuelve suave a la mesa entera (el "+1" no queda arriba de una boina)
+        pegado = SEGS[SEGS.index(s) - 1] is sm or SEGS[SEGS.index(s) - 1].get("tramo") == s["tramo"]
+        u = 1 - ease(min(max((t - s["tramo"][0]) / 0.7, 0), 1)) if pegado else 0.0
+        z, cx, cy = zoom_muestra(sm, cam, zb, xb, u)
     elif s["tipo"] == "puntos":    # al contar los puntos la cámara sigue empujando despacio: nada queda congelado
         a, b = s["tramo"]
         u = ease((t - a) / max(b - a, 0.5))

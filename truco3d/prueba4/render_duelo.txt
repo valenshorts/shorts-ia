@@ -1,1 +1,2 @@
 PARTIDO=opus1
+# v2: tomas de mesa y reparto más abiertas (los paneles ya no pisan sombreros)

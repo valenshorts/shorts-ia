@@ -506,8 +506,8 @@ CAMS = {
     "WIDE": ((-2.4, -2.9, 2.85), (0.05, 0.15, 0.85), 27),
     "WIDE2": ((2.55, -3.05, 2.25), (-0.05, 0.1, 0.92), 27),
     # 17/12 (3): toma alta en diagonal, como la de Santi (se ve la mesa entera y las sillas)
-    "ALTA": ((-2.0, -2.5, 3.1), (-0.02, 0.06, 0.80), 29),
-    "ALTA2": ((2.05, -2.45, 3.1), (0.02, 0.06, 0.80), 29),
+    "ALTA": ((-2.0, -2.5, 3.1), (-0.02, 0.06, 0.80), 23),
+    "ALTA2": ((2.05, -2.45, 3.1), (0.02, 0.06, 0.80), 23),
     # 19/12: vertical de verdad (1080x1920) para los Shorts: la misma diagonal, más alta, con la mesa arriba del
     # medio y lugar abajo para los subtítulos y las cartas de cada uno
     "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21),
