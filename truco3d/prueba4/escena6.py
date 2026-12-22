@@ -650,6 +650,42 @@ sc.view_settings.exposure = -0.25
 def ease(x):
     return x * x * (3 - 2 * x)
 
+def desvio_reparto(ini, fin):
+    """22/12 (de a 6): si el vuelo recto de una carta del reparto pasa por un vaso o una botella (más bajo que su
+    tope), devuelve el punto de control de una curva que lo rodea; si no, None (vuelo recto, como siempre)."""
+    marg = 0.5 * math.hypot(CW, CH) + 0.02
+    peor = None
+    for i in range(1, 40):
+        u = i / 40
+        e = ease(u)
+        q = ini.lerp(fin, e)
+        z = q.z + 0.2 * math.sin(math.pi * u)
+        for (ox, oy, rr, zt) in OBST:
+            d = math.hypot(q.x - ox, q.y - oy)
+            if d < rr + marg and z - 0.5 * CH < zt and (peor is None or d - rr < peor[0]):
+                peor = (d - rr, ox, oy, rr)
+    if peor is None:
+        return None
+    _, ox, oy, rr = peor
+    print(f"desvío del reparto: ({ini.x:.2f},{ini.y:.2f})->({fin.x:.2f},{fin.y:.2f}) rodea ({ox:.2f},{oy:.2f})", flush=True)
+    dx, dy = fin.x - ini.x, fin.y - ini.y
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    # de qué lado del camino queda el obstáculo: la curva se va para el otro
+    lado = -1.0 if (ox - ini.x) * nx + (oy - ini.y) * ny > 0 else 1.0
+    for empuje in (0.12, 0.18, 0.25, 0.32, 0.4, 0.5):
+        C = (ini + fin) * 0.5 + Vector((lado * nx * empuje * 2, lado * ny * empuje * 2, 0))
+        ok = True
+        for i in range(1, 40):
+            u = i / 40; e = ease(u)
+            q = (1 - e) ** 2 * ini + 2 * (1 - e) * e * C + e * e * fin
+            z = q.z + 0.2 * math.sin(math.pi * u)
+            if any(math.hypot(q.x - a, q.y - b) < r + marg and z - 0.5 * CH < t for a, b, r, t in OBST):
+                ok = False; break
+        if ok:
+            return C
+    return C
+
 # 18/12 (5): validación geométrica antes de cada render (pedido de Valentín: ninguna carta atraviesa la mesa,
 # el mazo no se encima con las cartas repartidas, nada atraviesa vasos ni botellas). Si falla, no se renderiza.
 MESA_X, MESA_Y = MESA_L / 2, MESA_A / 2
@@ -1047,7 +1083,12 @@ for tr in TRAB:
                 pos, yaw = lugar_mesa(k, idx)
                 ini = Vector((MAZO_POS[0], MAZO_POS[1], MESA_Z + 0.04))
                 e = ease(u)
-                poner(CARTA[n][1], ini.lerp(pos, e) + Vector((0, 0, 0.2 * math.sin(math.pi * u))), MAZO_YAW + (yaw - MAZO_YAW) * e, False)
+                C = desvio_reparto(ini, pos)
+                if C is None:
+                    p = ini.lerp(pos, e)
+                else:       # 22/12: la carta rodea el vaso o la botella que tiene en el camino (curva en el plano)
+                    p = (1 - e) ** 2 * ini + 2 * (1 - e) * e * C + e * e * pos
+                poner(CARTA[n][1], p + Vector((0, 0, 0.2 * math.sin(math.pi * u))), MAZO_YAW + (yaw - MAZO_YAW) * e, False)
         elif repartido and k != pov:
             for i, n in enumerate(quedan):
                 pos, rot = lugar_abanico(k, i, len(quedan))

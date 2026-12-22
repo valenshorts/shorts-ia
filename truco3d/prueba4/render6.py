@@ -261,6 +261,9 @@ if __name__ == "__main__":
     if os.environ.get("MANOS"):          # MANOS=2,6 para probar solo esas manos
         solo = {int(x) for x in os.environ["MANOS"].split(",")}
         trozos = [t for t in trozos if t[1] in solo]
+    if os.environ.get("TIPOS"):          # TIPOS=giro,tiro para rehacer solo esas tomas
+        tipos = set(os.environ["TIPOS"].split(","))
+        trozos = [t for t in trozos if t[0] in tipos]
     for nombre, n, T, suf in trozos:
         correr(nombre, n, T, suf)
     print("listo", flush=True)
