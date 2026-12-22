@@ -1,4 +1,4 @@
-PARTIDO=a6_partido.json
+PARTIDO=a6b_partido.json
 MANOS=
 POV_JSON=
-# render final con montaje, 22/12 04:16
+# partido corregido (a6b), 22/12

@@ -42,14 +42,28 @@ VASOS = [_xy(k, J[k][1] - 0.15, -0.36) for k in J]
 BOTELLAS = [(-0.06, 0.585), (0.1, 0.6)]
 
 
+R_SILLA = {"claude": 1.5, "qwen": 1.5, "deepseek": 1.1, "gpt": 1.1, "gemini": 1.1, "mistral": 1.1}
+JUGADAS_XY = []
+for _q in R_SILLA:
+    _sx, _sy = _xy(_q, R_SILLA[_q], 0.0)
+    _a = math.atan2(_sy, _sx)
+    for _i in range(3):
+        JUGADAS_XY.append(((0.36 + 0.075 * _i) * math.cos(_a) - math.sin(_a) * 0.03 * (_i - 1),
+                           (0.2 + 0.045 * _i) * math.sin(_a) + math.cos(_a) * 0.03 * (_i - 1)))
+
+
 def mazo(k):
     """El mazo a la derecha de quien reparte (o a la izquierda si ahí hay un vaso, una botella o las cartas de otro):
     se busca el primer lugar libre."""
     th, edge, off = J[k]
     for r, lat in ((edge - 0.30, 0.36), (edge - 0.30, 0.46), (edge - 0.36, 0.30), (edge - 0.30, -0.42),
-                   (edge - 0.36, -0.5), (edge - 0.42, 0.36)):
+                   (edge - 0.36, -0.5), (edge - 0.42, 0.36), (edge - 0.30, -0.15), (edge - 0.30, 0.15),
+                   (edge - 0.30, 0.0), (edge - 0.26, -0.2), (edge - 0.26, 0.2)):
         x, y = _xy(k, r, lat)
         if any(math.hypot(x - a, y - b) < 0.2 for a, b in VASOS + BOTELLAS):
+            continue
+        # 22/12: ni sobre las cartas jugadas, que van en ronda alrededor del centro
+        if any(math.hypot(x - a, y - b) < 0.2 for a, b in JUGADAS_XY):
             continue
         # las cartas que se reparten boca abajo delante de cada uno
         if any(math.hypot(x - a, y - b) < 0.26 for q in J if q != k for a, b in [_xy(q, J[q][1] - 0.15, -0.03)]):
@@ -134,6 +148,10 @@ def cu(k, pose, b=0):
     return f"{OUT}/cu_{k}_{pose}{b}.png"
 
 
+def alta_mazo(n):
+    return f"{OUT}/a_m{n}_mazo.png"
+
+
 def sena(k, g):
     return f"{OUT}/sena_{k}_{g}.png"
 
@@ -152,6 +170,9 @@ def grupos():
         sc = sin_cartas(n)
         base = dict(repartido=True, mazo=mz, mazo_yaw=yw, sin_cartas=sc, cam=cam_alta(n))
         T = [dict(base, out=alta(n, s), jugadas=t[:s]) for s in range(len(t) + 1)]
+        am = next((e for e in m["eventos"] if e["tipo"] == "al_mazo"), None)
+        if am:      # 22/12: se fueron al mazo: las cartas que les quedan, boca abajo
+            T.append(dict(base, out=alta_mazo(n), jugadas=t, boca_abajo=am["con"]))
         G.append(("alta", n, T))
         T = [dict(base, out=tiro(n, s), tipo="tiro", carta=t[s - 1], frames=10, jugadas=t[:s - 1])
              for s in range(1, len(t) + 1)]
@@ -161,7 +182,7 @@ def grupos():
                 k += 1
             if e["tipo"] == "muestra":
                 T.append(dict(base, out=muestra(n), tipo="muestra", muestra=dict(quien=e["quien"], cartas=e["cartas"]),
-                              mesa=mesa_still(n), frames=12, jugadas=t[:k]))
+                              mesa=mesa_still(n), frames=40, jugadas=t[:k]))
                 break
         G.append(("tiro", n, T))
         if con_giro(n):
@@ -176,7 +197,8 @@ def grupos():
                 T.append(dict(out=cu(k, pn, b), cam="CU_" + k, jugadas=[], repartido=False, sin_mazo=True,
                               pose={k: pose}, boca={k: b}))
     G.append(("cu", 1, T))
-    gestos = sorted({(e["quien"], e["gesto"]) for m in P["manos"] for e in m["eventos"] if e["tipo"] == "sena"})
+    gestos = sorted({(e["quien"], e["gesto"]) for m in P["manos"] for e in m["eventos"]
+                     if e["tipo"] == "sena" and (e["vio"] or e.get("mentira"))})   # 22/12: solo las que se ven
     T = [dict(out=sena(k, g), cam="SENA_" + k, jugadas=[], repartido=False, sin_mazo=True, pose={k: {"gesto": g}})
          for k, g in gestos]
     T += [dict(out=sena(k, "n"), cam="SENA_" + k, jugadas=[], repartido=False, sin_mazo=True, pose={k: {}})

@@ -280,6 +280,7 @@ def P(k, r=None, z=0.0, lat=0.0):
 
 M_SILLA = mat("silla_plastico", (0.88, 0.88, 0.86), 0.4)
 CARAS = {}
+BRAZO = {}
 for k, j in JUG.items():
     th = math.radians(j["th"]); R = j["R"]
     c0 = P(k)
@@ -302,10 +303,13 @@ for k, j in JUG.items():
         bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=d.length, location=(hombro + mano) / 2)
         o = bpy.context.active_object; o.data.materials.append(M_CUERPO)
         o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); bpy.ops.object.shade_smooth()
+        o_brazo = o
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=hombro)
         bpy.context.active_object.data.materials.append(M_CUERPO)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, location=mano)
         o = bpy.context.active_object; o.scale = (1.2, 1, 0.7); o.data.materials.append(M_GUANTE); bpy.ops.object.shade_smooth()
+        if hy < 0:      # 22/12: la mano libre, la que agarra las cartas del tanto y las pone en la mesa
+            BRAZO[k] = dict(cil=o_brazo, guante=o, hombro=hombro.copy(), mano=mano.copy(), largo=d.length)
     grupo = bpy.data.objects.new("jug_" + k, None)
     col.objects.link(grupo)
     grupo.location = tuple(P(k, R, 1.34))
@@ -532,10 +536,15 @@ for i in range(8):
     mazo.append(o)
 
 def lugar_jugada(k, i):
-    # como Santi: en cruz en el centro, cada carta delante de quien la tiró (la nueva arriba, un poco más afuera)
-    if ESC < 1:     # 18/12 (5): cartas chicas apoyadas en la tapa (sin hueco abajo)
-        return P(k, 0.19 + 0.065 * i, TAPA + 0.003 + 0.0012 * i, 0.03 * (i - 1)), math.radians(JUG[k]["th"] - 90 + (i - 1) * 7)
-    return P(k, 0.3 + 0.075 * i, MESA_Z + 0.004 + 0.003 * i, 0.035 * (i - 1)), math.radians(JUG[k]["th"] - 90 + (i - 1) * 7)
+    # 22/12 (Valentín): las cartas jugadas quedan en ronda, como la mesa (antes quedaban en forma de H): cada una en
+    # la dirección de su dueño sobre una elipse alrededor del centro, la nueva un poco más afuera.
+    s = P(k)
+    a = math.atan2(s.y, s.x)
+    ax, ay = 0.36 + 0.075 * i, 0.2 + 0.045 * i
+    t = Vector((-math.sin(a), math.cos(a), 0))
+    z = TAPA + 0.003 + 0.0012 * i if ESC < 1 else MESA_Z + 0.004 + 0.003 * i
+    pos = Vector((ax * math.cos(a), ay * math.sin(a), z)) + t * (0.03 * (i - 1))
+    return pos, a - math.pi / 2 + math.radians((i - 1) * 7)
 
 def lugar_mesa(k, idx):
     if ESC < 1:
@@ -951,6 +960,26 @@ def plan_secuencia(tr):
         plan[n] = (ini, (p, Euler((0, 0, y))))
     return plan, set(cartas), (0.03 if all(n in hechas for n in cartas) else 0.06), 0
 
+def poner_brazo(k, pos=None):
+    """La mano libre de k en pos (o en su lugar de siempre) y el brazo estirado desde el hombro hasta ahí."""
+    b = BRAZO[k]
+    m = b["mano"] if pos is None else Vector(pos)
+    d = m - b["hombro"]
+    b["guante"].location = m
+    b["cil"].location = (b["hombro"] + m) / 2
+    b["cil"].rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    b["cil"].scale = (1, 1, d.length / b["largo"])
+
+def mano_muestra(plan, mover, u):
+    """22/12 (Valentín): al mostrar los tantos, el personaje agarra las cartas y las pone en la mesa.
+    u 0-0.22: la mano va hasta las cartas; 0.22-0.75: las lleva; 0.75-1: vuelve. Devuelve (u de las cartas, mano)."""
+    uc = min(max((u - 0.22) / 0.53, 0.0), 1.0)
+    def centro(v):
+        ps = [mezcla(plan[n][0], plan[n][1], v, 0.0, 0.0, salida=True)[0] for n in mover]
+        c = sum(ps, Vector((0, 0, 0))) / len(ps)
+        return Vector((c.x, c.y, c.z + 0.035))
+    return uc, centro
+
 def aplicar(plan, mover, u, alto, giro, brillo=0.0, cartas_brillo=()):
     for n, (a, b) in plan.items():
         p, r_ = mezcla(a, b, u, alto if n in mover else 0.0, giro if n in mover else 0.0, salida=n in mover)
@@ -987,16 +1016,33 @@ def secuencia(tr):
     if tr["tipo"] == "muestra":
         elegir_muestra(tr)
     plan, mover, alto0, giro = plan_secuencia(tr)
+    quien = tr["muestra"]["quien"] if tr["tipo"] == "muestra" else None
+    def estado(u, alto_, brillo=0.0, cb_=()):
+        """Aplica el cuadro u; en la muestra, con la mano que agarra y lleva las cartas."""
+        if quien is None:
+            aplicar(plan, mover, u, alto_, giro, brillo, cb_)
+            return
+        uc, centro = mano_muestra(plan, mover, u)
+        aplicar(plan, mover, uc, alto_, giro, brillo, cb_)
+        reposo = BRAZO[quien]["mano"]
+        if u < 0.22:
+            poner_brazo(quien, reposo.lerp(centro(0.0), ease(u / 0.22)))
+        elif u < 0.75:
+            c = centro(uc)
+            poner_brazo(quien, Vector((c.x, c.y, CARTA[next(iter(mover))][1].location.z + 0.035)))
+        else:
+            poner_brazo(quien, centro(1.0).lerp(reposo, ease((u - 0.75) / 0.25)))
+        bpy.context.view_layer.update()
     N = tr["frames"]
     muestra = tr["tipo"] == "muestra"
     cb = tr["muestra"]["cartas"] if muestra else ()
     def br(u):
-        return min(max((u - 0.55) / 0.45, 0), 1) if muestra else 0.0
+        return min(max((u - 0.8) / 0.2, 0), 1) if muestra else 0.0
     alto = None
     for alt in (alto0, alto0 * 2, alto0 * 3, alto0 * 4):
         mal = []
         for f in range(N + 1):
-            aplicar(plan, mover, f / N, alt, giro)
+            estado(f / N, alt)
             mal += errores_cartas(mover)
         if not mal:
             alto = alt; break
@@ -1006,8 +1052,12 @@ def secuencia(tr):
     objs = [CARTA[n][1] for n in plan]
     pts = []
     for f in range(N + 1):
-        aplicar(plan, mover, f / N, alto, giro, br(f / N), cb)
+        estado(f / N, alto, br(f / N), cb)
         pts += _puntos_mueven(objs)
+        if quien:       # el brazo que se mueve (y donde está quieto) entra en el recorte
+            b = BRAZO[quien]
+            pts += [b["hombro"], b["guante"].location.copy(), b["mano"],
+                    b["guante"].location + Vector((0, 0, -b["guante"].location.z + TAPA))]
         for g in BRILLOS:
             if g.location.z > -10:
                 pts += [g.matrix_world @ Vector((x, y, 0)) for x in (-0.5, 0.5) for y in (-0.5, 0.5)]
@@ -1017,7 +1067,7 @@ def secuencia(tr):
     y0 = max(0, int(min(p[1] for p in px)) - m); y1 = min(H, int(max(p[1] for p in px)) + m)
     base = tr["out"][:-5]
     if muestra and tr.get("mesa") and not os.path.exists(tr["mesa"]):
-        aplicar(plan, mover, 1.0, alto, giro, 1.0, cb)
+        estado(1.0, alto, 1.0, cb)
         validar_cartas(tr["mesa"])
         r.use_border = False
         r.filepath = tr["mesa"]
@@ -1027,10 +1077,12 @@ def secuencia(tr):
     r.border_min_y, r.border_max_y = (H - y1) / H, (H - y0) / H
     for f in range(N):
         u = (f + 1) / N
-        aplicar(plan, mover, u, alto, giro, br(u), cb)
+        estado(u, alto, br(u), cb)
         r.filepath = f"{base}_{f:02d}.png"
         bpy.ops.render.render(write_still=True)
     r.use_border = False
+    if quien:
+        poner_brazo(quien)
     extra = {}
     if muestra:
         extra = dict(r=MUESTRA_POS[tr["muestra"]["quien"]][0], lat=MUESTRA_POS[tr["muestra"]["quien"]][1])
@@ -1072,6 +1124,12 @@ for tr in TRAB:
     for k in ORDEN:
         quedan = [n for n in MANOS[k] if n not in jugadas and n != vc]
         if k in tr.get("sin_cartas", []):
+            quedan = []
+        if k in tr.get("boca_abajo", []):
+            # 22/12 (Valentín): se fueron al mazo: dan vuelta las cartas que les quedan, sin mostrarlas
+            for idx, n in enumerate(quedan):
+                pos, yaw = lugar_mesa(k, idx)
+                poner(CARTA[n][1], pos, yaw, False)
             quedan = []
         if rt is not None:
             for idx, n in enumerate(MANOS[k]):

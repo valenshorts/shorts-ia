@@ -1,7 +1,7 @@
 name: Truco de a 6 (solo montaje)
 # Rearma el video de a 6 con los renders de una corrida anterior de "Truco de a 6 (render 1080 repartido y montaje)":
 # truco3d/prueba4/montaje6.txt dice RUN=<id de esa corrida>. Sirve para cambios del montaje (carteles, sonido) sin
-# volver a renderizar. Resultado: lo mismo que la otra (partes de 90 MB y hojas en demo/truco/a6_partido/video).
+# volver a renderizar. Resultado: lo mismo que la otra (partes de 90 MB y hojas en demo/truco/a6b_partido/video).
 on:
   push:
     branches: [truco-a6-render]
@@ -20,9 +20,9 @@ jobs:
         with:
           sparse-checkout: |
             truco3d
-            demo/truco/a6_partido/lineas.json
-            demo/truco/a6_partido/voces
-            demo/truco/a6_partido/video
+            demo/truco/a6b_partido/lineas.json
+            demo/truco/a6b_partido/voces
+            demo/truco/a6b_partido/video
             demo/truco/sonidos
           filter: blob:none
       - uses: actions/setup-python@v5
@@ -43,21 +43,21 @@ jobs:
       - name: Montaje
         env:
           R6: ${{ github.workspace }}/r6
-          PARTIDO: a6_partido.json
-          GUION: lineas_a6
-          CARPETA_VOCES: a6_partido
+          PARTIDO: a6b_partido.json
+          GUION: lineas_a6b
+          CARPETA_VOCES: a6b_partido
           PARTES: "4"
         run: |
           (cd truco3d/prueba4 && MANOS=999 python3 render6.py)
           mkdir -p salida
-          V=demo/truco/a6_partido/voces
+          V=demo/truco/a6b_partido/voces
           HOJA=1 python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
           python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 salida/a6.mp4
           ffmpeg -hide_banner -nostats -i salida/a6.mp4 -af ebur128 -f null - 2>&1 | tail -12
       - name: Guardar
         run: |
-          D=demo/truco/a6_partido/video
+          D=demo/truco/a6b_partido/video
           rm -rf $D; mkdir -p $D/control
           split -b 90M -d -a 2 salida/a6.mp4 $D/a6.mp4.part
           python3 - <<'PY'
@@ -68,7 +68,7 @@ jobs:
               im = Image.new("RGB", (480 * 6, 270 * 8))
               for i, f in enumerate(fs[h:h + 48]):
                   im.paste(Image.open(f), ((i % 6) * 480, (i // 6) * 270))
-              im.save(f"demo/truco/a6_partido/video/control/hoja_{h // 48:02d}.jpg", quality=80)
+              im.save(f"demo/truco/a6b_partido/video/control/hoja_{h // 48:02d}.jpg", quality=80)
           PY
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"

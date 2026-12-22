@@ -1,0 +1,1182 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Truco de a seis, a treinta, con pica pica. Los yanquis contra el resto del mundo."
+ },
+ {
+  "i": 1,
+  "quien": "narrador",
+  "texto": "De un lado, Claude, ChatGPT y Gemini. Del otro, DeepSeek, Qwen y Mistral."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Yo no juego a las cartas: las calculo."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Yo hablo, hablo... y me terminan creyendo."
+ },
+ {
+  "i": 4,
+  "quien": "gemini",
+  "texto": "Y yo me acuerdo de cada carta que salió."
+ },
+ {
+  "i": 5,
+  "quien": "deepseek",
+  "texto": "Yo hago lo mismo que ustedes, pero gastando la mitad."
+ },
+ {
+  "i": 6,
+  "quien": "qwen",
+  "texto": "Yo no hablo mucho. Pero miro todo."
+ },
+ {
+  "i": 7,
+  "quien": "mistral",
+  "texto": "Y yo soy como el viento de mi tierra: llego y me llevo todo."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Tranquilos, muchachos: esto se queda en casa."
+ },
+ {
+  "i": 9,
+  "quien": "mistral",
+  "texto": "¿En casa? Ustedes se creen que inventaron todo."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Las señas son para los compañeros. Pero a veces, un rival las ve."
+ },
+ {
+  "i": 11,
+  "quien": "qwen",
+  "texto": "ChatGPT movió la boca para la izquierda. Tiene el siete de oro."
+ },
+ {
+  "i": 12,
+  "quien": "gemini",
+  "texto": "ChatGPT frunció la nariz. Les pregunto por los tantos."
+ },
+ {
+  "i": 13,
+  "quien": "gemini",
+  "texto": "¿Tienen tantos?"
+ },
+ {
+  "i": 14,
+  "quien": "claude",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 15,
+  "quien": "gpt",
+  "texto": "Tengo Año Nuevo."
+ },
+ {
+  "i": 16,
+  "quien": "gemini",
+  "texto": "ChatGPT tiene Año Nuevo. Hay que subirle."
+ },
+ {
+  "i": 17,
+  "quien": "gemini",
+  "texto": "Real envido."
+ },
+ {
+  "i": 18,
+  "quien": "mistral",
+  "texto": "Veintiséis contra eso no alcanza."
+ },
+ {
+  "i": 19,
+  "quien": "mistral",
+  "texto": "No quiero."
+ },
+ {
+  "i": 20,
+  "quien": "gemini",
+  "texto": "Tengo un dos, y ChatGPT tiene el siete de oro. Está para cantarle."
+ },
+ {
+  "i": 21,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 22,
+  "quien": "mistral",
+  "texto": "DeepSeek se mordió el labio y Qwen levantó las cejas. Que sople."
+ },
+ {
+  "i": 23,
+  "quien": "mistral",
+  "texto": "Quiero, voilà."
+ },
+ {
+  "i": 24,
+  "quien": "mistral",
+  "texto": "Qwen guarda el ancho de espada. Hay que subirle."
+ },
+ {
+  "i": 25,
+  "quien": "mistral",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 26,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 27,
+  "quien": "mistral",
+  "texto": "¿Le podés dar a eso?"
+ },
+ {
+  "i": 28,
+  "quien": "deepseek",
+  "texto": "Sí, dejá."
+ },
+ {
+  "i": 29,
+  "quien": "gemini",
+  "texto": "Contra eso no hay nada, ¿no?"
+ },
+ {
+  "i": 30,
+  "quien": "claude",
+  "texto": "Nada. Vamos."
+ },
+ {
+  "i": 31,
+  "quien": "gemini",
+  "texto": "Al mazo."
+ },
+ {
+  "i": 32,
+  "quien": "mistral",
+  "texto": "Primera vuelta, y ya sopla para este lado."
+ },
+ {
+  "i": 33,
+  "quien": "gpt",
+  "texto": "Tranquilos, que el chamuyo recién arranca."
+ },
+ {
+  "i": 34,
+  "quien": "gpt",
+  "texto": "Mistral les guiñó a los suyos. Tiene el ancho de basto."
+ },
+ {
+  "i": 35,
+  "quien": "mistral",
+  "texto": "Qwen frunció la nariz. Les pregunto por los tantos."
+ },
+ {
+  "i": 36,
+  "quien": "mistral",
+  "texto": "¿Tantos, muchachos?"
+ },
+ {
+  "i": 37,
+  "quien": "deepseek",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 38,
+  "quien": "qwen",
+  "texto": "Tengo Año Nuevo."
+ },
+ {
+  "i": 39,
+  "quien": "mistral",
+  "texto": "Real envido."
+ },
+ {
+  "i": 40,
+  "quien": "claude",
+  "texto": "Veintidós, y ellos tienen Año Nuevo. Las cuentas no dan."
+ },
+ {
+  "i": 41,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 42,
+  "quien": "mistral",
+  "texto": "El ancho de basto y un tres. Está para cantarle."
+ },
+ {
+  "i": 43,
+  "quien": "mistral",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 44,
+  "quien": "claude",
+  "texto": "Tengo un dos, y ChatGPT se mordió el labio: tiene un tres. Se puede."
+ },
+ {
+  "i": 45,
+  "quien": "claude",
+  "texto": "Quiero, vamos."
+ },
+ {
+  "i": 46,
+  "quien": "gpt",
+  "texto": "Mistral todavía guarda el ancho de basto. Tiro igual."
+ },
+ {
+  "i": 47,
+  "quien": "qwen",
+  "texto": "¿Alguno tiene para darle a eso?"
+ },
+ {
+  "i": 48,
+  "quien": "mistral",
+  "texto": "Tengo, tranquilo."
+ },
+ {
+  "i": 49,
+  "quien": "claude",
+  "texto": "Ancho de basto. Mi dos no le hace nada."
+ },
+ {
+  "i": 50,
+  "quien": "claude",
+  "texto": "Nos vamos al mazo."
+ },
+ {
+  "i": 51,
+  "quien": "deepseek",
+  "texto": "Vamos ganando, y sin gastar nada."
+ },
+ {
+  "i": 52,
+  "quien": "gemini",
+  "texto": "Me acuerdo de cada carta, DeepSeek. Ya vas a ver."
+ },
+ {
+  "i": 53,
+  "quien": "narrador",
+  "texto": "Pica pica: cada uno juega un mano a mano contra el que tiene enfrente. Los puntos van para el equipo."
+ },
+ {
+  "i": 54,
+  "quien": "mistral",
+  "texto": "Veintinueve, el dos y el tres de espada. Viene la tormenta."
+ },
+ {
+  "i": 55,
+  "quien": "mistral",
+  "texto": "Envido y truco."
+ },
+ {
+  "i": 56,
+  "quien": "gpt",
+  "texto": "No quiero. Con esto no chamuyo a nadie."
+ },
+ {
+  "i": 57,
+  "quien": "mistral",
+  "texto": "Otra para el resto del mundo."
+ },
+ {
+  "i": 58,
+  "quien": "claude",
+  "texto": "Seis de tanto, una figura y nada más. Mejor callado."
+ },
+ {
+  "i": 59,
+  "quien": "claude",
+  "texto": "As de oro. Con un seis no hay cuenta que me salve."
+ },
+ {
+  "i": 60,
+  "quien": "claude",
+  "texto": "Al mazo."
+ },
+ {
+  "i": 61,
+  "quien": "qwen",
+  "texto": "Callada y ganando."
+ },
+ {
+  "i": 62,
+  "quien": "claude",
+  "texto": "Estadísticamente, era esperable."
+ },
+ {
+  "i": 63,
+  "quien": "deepseek",
+  "texto": "Ancho de basto, y me tiró un cuatro. Está para cantarle."
+ },
+ {
+  "i": 64,
+  "quien": "deepseek",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 65,
+  "quien": "gemini",
+  "texto": "Un siete de copa y una figura. No me acuerdo de nada que me salve."
+ },
+ {
+  "i": 66,
+  "quien": "gemini",
+  "texto": "No quiero."
+ },
+ {
+  "i": 67,
+  "quien": "deepseek",
+  "texto": "Barato, barato."
+ },
+ {
+  "i": 68,
+  "quien": "narrador",
+  "texto": "Termina el pica pica, y el resto del mundo se escapa: diez a uno."
+ },
+ {
+  "i": 69,
+  "quien": "gpt",
+  "texto": "Ahora una seña de mentira, para que la vean ellos."
+ },
+ {
+  "i": 70,
+  "quien": "narrador",
+  "texto": "Y a veces, la seña es mentira: la hacen para que la vea el rival."
+ },
+ {
+  "i": 71,
+  "quien": "qwen",
+  "texto": "ChatGPT movió la boca para la izquierda. Tiene el siete de oro."
+ },
+ {
+  "i": 72,
+  "quien": "deepseek",
+  "texto": "ChatGPT tiene el siete de oro. Anotado."
+ },
+ {
+  "i": 73,
+  "quien": "deepseek",
+  "texto": "Treinta y tres. Lo máximo. Pregunto igual."
+ },
+ {
+  "i": 74,
+  "quien": "deepseek",
+  "texto": "¿Tantos?"
+ },
+ {
+  "i": 75,
+  "quien": "qwen",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 76,
+  "quien": "mistral",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 77,
+  "quien": "deepseek",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 78,
+  "quien": "gpt",
+  "texto": "Gemini y Claude fruncieron la nariz, pero son veinte puntos. No me la juego."
+ },
+ {
+  "i": 79,
+  "quien": "gpt",
+  "texto": "No quiero... ya fue."
+ },
+ {
+  "i": 80,
+  "quien": "gpt",
+  "texto": "Claude tiene el ancho de espada y Gemini el siete de oro. Está para cantarle."
+ },
+ {
+  "i": 81,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 82,
+  "quien": "deepseek",
+  "texto": "Y encima ChatGPT tiene el siete de oro. No gasto."
+ },
+ {
+  "i": 83,
+  "quien": "deepseek",
+  "texto": "No quiero, no me cierra."
+ },
+ {
+  "i": 84,
+  "quien": "gpt",
+  "texto": "¿Me creíste la seña, DeepSeek? Chamuyo puro."
+ },
+ {
+  "i": 85,
+  "quien": "deepseek",
+  "texto": "Igual pagué barato."
+ },
+ {
+  "i": 86,
+  "quien": "gemini",
+  "texto": "Ancho de basto. Está para cantarle."
+ },
+ {
+  "i": 87,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 88,
+  "quien": "deepseek",
+  "texto": "Treinta y uno. Primero los puntos."
+ },
+ {
+  "i": 89,
+  "quien": "deepseek",
+  "texto": "Pará, el envido está primero."
+ },
+ {
+  "i": 90,
+  "quien": "gemini",
+  "texto": "No quiero, gracias."
+ },
+ {
+  "i": 91,
+  "quien": "gemini",
+  "texto": "Y el truco, ¿van a querer?"
+ },
+ {
+  "i": 92,
+  "quien": "deepseek",
+  "texto": "Para lo otro no tengo nada."
+ },
+ {
+  "i": 93,
+  "quien": "deepseek",
+  "texto": "No quiero."
+ },
+ {
+  "i": 94,
+  "quien": "mistral",
+  "texto": "Cuatro de tanto. Pero el viento no avisa."
+ },
+ {
+  "i": 95,
+  "quien": "mistral",
+  "texto": "Real envido."
+ },
+ {
+  "i": 96,
+  "quien": "gpt",
+  "texto": "Veintiséis contra eso... no da."
+ },
+ {
+  "i": 97,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 98,
+  "quien": "gpt",
+  "texto": "Un dos de espada. Está para cantarle."
+ },
+ {
+  "i": 99,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 100,
+  "quien": "mistral",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 101,
+  "quien": "mistral",
+  "texto": "Te soplé un punto, Chamuyero."
+ },
+ {
+  "i": 102,
+  "quien": "gpt",
+  "texto": "Y yo me llevé otro. Quedamos a mano."
+ },
+ {
+  "i": 103,
+  "quien": "claude",
+  "texto": "Treinta y dos. La probabilidad de perder es casi cero."
+ },
+ {
+  "i": 104,
+  "quien": "claude",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 105,
+  "quien": "qwen",
+  "texto": "Veintitrés. Mejor no."
+ },
+ {
+  "i": 106,
+  "quien": "qwen",
+  "texto": "No quiero."
+ },
+ {
+  "i": 107,
+  "quien": "qwen",
+  "texto": "Un tres contra un cinco. Está para cantarle."
+ },
+ {
+  "i": 108,
+  "quien": "qwen",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 109,
+  "quien": "claude",
+  "texto": "Un as de copa y un siete de basto. No alcanza."
+ },
+ {
+  "i": 110,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 111,
+  "quien": "narrador",
+  "texto": "Termina otro pica pica. Catorce a cinco: el resto del mundo se escapa."
+ },
+ {
+  "i": 112,
+  "quien": "qwen",
+  "texto": "Mistral frunció la nariz. Les pregunto."
+ },
+ {
+  "i": 113,
+  "quien": "qwen",
+  "texto": "¿Tienen tantos?"
+ },
+ {
+  "i": 114,
+  "quien": "deepseek",
+  "texto": "Nada."
+ },
+ {
+  "i": 115,
+  "quien": "mistral",
+  "texto": "Tengo Año Nuevo."
+ },
+ {
+  "i": 116,
+  "quien": "qwen",
+  "texto": "Real envido."
+ },
+ {
+  "i": 117,
+  "quien": "gemini",
+  "texto": "Treinta y tres. Me acuerdo de todas las cartas, y esta la gano yo."
+ },
+ {
+  "i": 118,
+  "quien": "gemini",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 119,
+  "quien": "qwen",
+  "texto": "Veintiocho, y Mistral con Año Nuevo. Vamos."
+ },
+ {
+  "i": 120,
+  "quien": "qwen",
+  "texto": "Quiero."
+ },
+ {
+  "i": 121,
+  "quien": "mistral",
+  "texto": "Tengo treinta y dos."
+ },
+ {
+  "i": 122,
+  "quien": "claude",
+  "texto": "Paso."
+ },
+ {
+  "i": 123,
+  "quien": "deepseek",
+  "texto": "Paso."
+ },
+ {
+  "i": 124,
+  "quien": "gpt",
+  "texto": "Paso."
+ },
+ {
+  "i": 125,
+  "quien": "qwen",
+  "texto": "Paso."
+ },
+ {
+  "i": 126,
+  "quien": "gemini",
+  "texto": "Treinta y tres son mejores."
+ },
+ {
+  "i": 127,
+  "quien": "qwen",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 128,
+  "quien": "mistral",
+  "texto": "Treinta y dos, y me ganan por uno. El viento cambió."
+ },
+ {
+  "i": 129,
+  "quien": "gemini",
+  "texto": "El siete de espada, y Claude se mordió el labio. Está para cantarle."
+ },
+ {
+  "i": 130,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 131,
+  "quien": "qwen",
+  "texto": "DeepSeek tiene el ancho de basto. Vamos."
+ },
+ {
+  "i": 132,
+  "quien": "qwen",
+  "texto": "Quiero."
+ },
+ {
+  "i": 133,
+  "quien": "qwen",
+  "texto": "DeepSeek todavía guarda el ancho de basto. Hay que subirle."
+ },
+ {
+  "i": 134,
+  "quien": "qwen",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 135,
+  "quien": "gemini",
+  "texto": "Claude se mordió el labio: le queda un tres."
+ },
+ {
+  "i": 136,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 137,
+  "quien": "gpt",
+  "texto": "¿Alguno tiene para darle a eso?"
+ },
+ {
+  "i": 138,
+  "quien": "gemini",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 139,
+  "quien": "claude",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 140,
+  "quien": "gpt",
+  "texto": "Al mazo."
+ },
+ {
+  "i": 141,
+  "quien": "gemini",
+  "texto": "Treinta y tres en mesa."
+ },
+ {
+  "i": 142,
+  "quien": "gpt",
+  "texto": "¡Volvimos, muchachos!"
+ },
+ {
+  "i": 143,
+  "quien": "mistral",
+  "texto": "Ese viento lo trajimos nosotros, eh."
+ },
+ {
+  "i": 144,
+  "quien": "narrador",
+  "texto": "Con la falta envido, los yanquis pasan adelante: veintiuno a diecisiete."
+ },
+ {
+  "i": 145,
+  "quien": "claude",
+  "texto": "Real envido."
+ },
+ {
+  "i": 146,
+  "quien": "qwen",
+  "texto": "Treinta y uno. Calladita, pero subo."
+ },
+ {
+  "i": 147,
+  "quien": "qwen",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 148,
+  "quien": "claude",
+  "texto": "Veintiocho. Si tiene más, me cuesta nueve puntos. Me la juego."
+ },
+ {
+  "i": 149,
+  "quien": "claude",
+  "texto": "Quiero, veintiocho."
+ },
+ {
+  "i": 150,
+  "quien": "qwen",
+  "texto": "Treinta y uno son mejores."
+ },
+ {
+  "i": 151,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 152,
+  "quien": "claude",
+  "texto": "Siete de oro y un as. Está para cantarle."
+ },
+ {
+  "i": 153,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 154,
+  "quien": "qwen",
+  "texto": "Tengo un siete bravo, pero nada más. No arriesgo."
+ },
+ {
+  "i": 155,
+  "quien": "qwen",
+  "texto": "No quiero."
+ },
+ {
+  "i": 156,
+  "quien": "qwen",
+  "texto": "Treinta y uno en mesa."
+ },
+ {
+  "i": 157,
+  "quien": "qwen",
+  "texto": "Calladita, pero con puntos."
+ },
+ {
+  "i": 158,
+  "quien": "claude",
+  "texto": "Eso no estaba en mis cálculos."
+ },
+ {
+  "i": 159,
+  "quien": "deepseek",
+  "texto": "Envido."
+ },
+ {
+  "i": 160,
+  "quien": "gemini",
+  "texto": "Veintisiete. Si empatamos, gana él por mano. Igual voy."
+ },
+ {
+  "i": 161,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 162,
+  "quien": "deepseek",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 163,
+  "quien": "gemini",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 164,
+  "quien": "deepseek",
+  "texto": "Empate, y gano yo por ser mano. Barato."
+ },
+ {
+  "i": 165,
+  "quien": "gemini",
+  "texto": "Un as de copa. No es gran cosa, pero está para cantarle."
+ },
+ {
+  "i": 166,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 167,
+  "quien": "deepseek",
+  "texto": "Un tres y un diez. No gasto."
+ },
+ {
+  "i": 168,
+  "quien": "deepseek",
+  "texto": "No quiero."
+ },
+ {
+  "i": 169,
+  "quien": "deepseek",
+  "texto": "Veintisiete en mesa."
+ },
+ {
+  "i": 170,
+  "quien": "gpt",
+  "texto": "El ancho de espada. Está para cantarle."
+ },
+ {
+  "i": 171,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 172,
+  "quien": "mistral",
+  "texto": "Ancho de basto y un tres. Que sople."
+ },
+ {
+  "i": 173,
+  "quien": "mistral",
+  "texto": "Quiero, voilà."
+ },
+ {
+  "i": 174,
+  "quien": "gpt",
+  "texto": "Hablo, hablo... y al final, tengo."
+ },
+ {
+  "i": 175,
+  "quien": "mistral",
+  "texto": "Lo mejor contra lo mejor, y ganó el yanqui."
+ },
+ {
+  "i": 176,
+  "quien": "narrador",
+  "texto": "Veinticinco a veintiocho. Al resto del mundo le faltan dos."
+ },
+ {
+  "i": 177,
+  "quien": "mistral",
+  "texto": "DeepSeek frunció la nariz. Les pregunto por los tantos."
+ },
+ {
+  "i": 178,
+  "quien": "mistral",
+  "texto": "¿Tantos, muchachos?"
+ },
+ {
+  "i": 179,
+  "quien": "deepseek",
+  "texto": "Año Nuevo, tranquilo."
+ },
+ {
+  "i": 180,
+  "quien": "qwen",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 181,
+  "quien": "mistral",
+  "texto": "Con lo de DeepSeek nos alcanza. Pido poco, que no se asusten."
+ },
+ {
+  "i": 182,
+  "quien": "mistral",
+  "texto": "Envido."
+ },
+ {
+  "i": 183,
+  "quien": "claude",
+  "texto": "Veintitrés, y ChatGPT y Gemini no hicieron nada. Si perdemos, se termina."
+ },
+ {
+  "i": 184,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 185,
+  "quien": "claude",
+  "texto": "Siete de oro y un tres. Está para cantarle."
+ },
+ {
+  "i": 186,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 187,
+  "quien": "mistral",
+  "texto": "Dos cincos y un diez. Con esto no soplo."
+ },
+ {
+  "i": 188,
+  "quien": "mistral",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 189,
+  "quien": "narrador",
+  "texto": "Veintiséis a veintinueve. Al resto del mundo le falta un punto."
+ },
+ {
+  "i": 190,
+  "quien": "claude",
+  "texto": "Las cuentas todavía no están cerradas."
+ },
+ {
+  "i": 191,
+  "quien": "mistral",
+  "texto": "Un soplido y se terminó."
+ },
+ {
+  "i": 192,
+  "quien": "claude",
+  "texto": "Gemini frunció la nariz. Les pregunto por los tantos."
+ },
+ {
+  "i": 193,
+  "quien": "claude",
+  "texto": "¿Tienen tantos, muchachos?"
+ },
+ {
+  "i": 194,
+  "quien": "gpt",
+  "texto": "No tengo nada."
+ },
+ {
+  "i": 195,
+  "quien": "gemini",
+  "texto": "Tengo algo, eh."
+ },
+ {
+  "i": 196,
+  "quien": "claude",
+  "texto": "Real envido."
+ },
+ {
+  "i": 197,
+  "quien": "deepseek",
+  "texto": "Cuatro de tanto. Pero nos falta uno: con la falta, si pierdo, pago uno solo."
+ },
+ {
+  "i": 198,
+  "quien": "deepseek",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 199,
+  "quien": "claude",
+  "texto": "Gemini tiene algo, y la falta vale un punto. Vamos."
+ },
+ {
+  "i": 200,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 201,
+  "quien": "gpt",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 202,
+  "quien": "qwen",
+  "texto": "Veintidós son mejores."
+ },
+ {
+  "i": 203,
+  "quien": "gemini",
+  "texto": "Veintinueve son mejores."
+ },
+ {
+  "i": 204,
+  "quien": "mistral",
+  "texto": "Paso."
+ },
+ {
+  "i": 205,
+  "quien": "claude",
+  "texto": "Paso."
+ },
+ {
+  "i": 206,
+  "quien": "deepseek",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 207,
+  "quien": "claude",
+  "texto": "ChatGPT tiene el siete de oro, y yo un tres. Está para cantarle."
+ },
+ {
+  "i": 208,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 209,
+  "quien": "deepseek",
+  "texto": "Un tres solo. No les regalo dos."
+ },
+ {
+  "i": 210,
+  "quien": "deepseek",
+  "texto": "No quiero."
+ },
+ {
+  "i": 211,
+  "quien": "gemini",
+  "texto": "Veintinueve en mesa."
+ },
+ {
+  "i": 212,
+  "quien": "narrador",
+  "texto": "Veintiocho a veintinueve. Al que gane la próxima, le alcanza."
+ },
+ {
+  "i": 213,
+  "quien": "gpt",
+  "texto": "Muchachos, esto se da vuelta."
+ },
+ {
+  "i": 214,
+  "quien": "deepseek",
+  "texto": "Claude movió la boca para la izquierda. Tiene el siete de oro."
+ },
+ {
+  "i": 215,
+  "quien": "deepseek",
+  "texto": "Ahora una seña de mentira, para que la vean."
+ },
+ {
+  "i": 216,
+  "quien": "gemini",
+  "texto": "DeepSeek levantó las cejas. Tiene el ancho de espada."
+ },
+ {
+  "i": 217,
+  "quien": "claude",
+  "texto": "DeepSeek tiene el ancho de espada. Cuidado."
+ },
+ {
+  "i": 218,
+  "quien": "deepseek",
+  "texto": "Un punto de tanto. Pero si me dicen que no, ganamos."
+ },
+ {
+  "i": 219,
+  "quien": "deepseek",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 220,
+  "quien": "gpt",
+  "texto": "Claude frunció la nariz. Y si decimos que no, perdemos el partido."
+ },
+ {
+  "i": 221,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 222,
+  "quien": "qwen",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 223,
+  "quien": "gemini",
+  "texto": "Veintitrés son mejores."
+ },
+ {
+  "i": 224,
+  "quien": "mistral",
+  "texto": "Veinticuatro son mejores."
+ },
+ {
+  "i": 225,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 226,
+  "quien": "deepseek",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 227,
+  "quien": "mistral",
+  "texto": "Ganaron la primera, y a ese tres de oro no lo mato nadie. Se terminó el viento."
+ },
+ {
+  "i": 228,
+  "quien": "mistral",
+  "texto": "Al mazo."
+ },
+ {
+  "i": 229,
+  "quien": "claude",
+  "texto": "Veintiocho en mesa."
+ },
+ {
+  "i": 230,
+  "quien": "gpt",
+  "texto": "¡Ganamos! Y eso que nos llevaban un montón."
+ },
+ {
+  "i": 231,
+  "quien": "gemini",
+  "texto": "Me acuerdo de todo. De esta vuelta, más que nada."
+ },
+ {
+  "i": 232,
+  "quien": "claude",
+  "texto": "Por un punto. Justo como lo calculé."
+ },
+ {
+  "i": 233,
+  "quien": "mistral",
+  "texto": "Por un punto... el viento nos dejó tirados."
+ },
+ {
+  "i": 234,
+  "quien": "deepseek",
+  "texto": "Estábamos a nada... y se nos escapó."
+ },
+ {
+  "i": 235,
+  "quien": "qwen",
+  "texto": "La revancha la miro de cerca."
+ }
+]

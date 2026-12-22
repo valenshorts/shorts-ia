@@ -20,6 +20,14 @@ on:
         description: "17/12 personajes extra: JSON quien->voz (ID, argentina_mujer o argentina_3), ej. {\"gemini\":\"argentina_mujer\"}"
         required: false
         default: ""
+      reusar:
+        description: "22/12: carpeta de un video anterior con las mismas voces; las líneas iguales (quien y texto) copian su audio sin gastar créditos"
+        required: false
+        default: ""
+      max_caracteres:
+        description: "22/12: tope de caracteres a generar (los créditos aprobados); si el guion pide más, frena sin gastar"
+        required: false
+        default: ""
       estabilidad:
         description: "Estabilidad de la voz (más baja = más expresiva y natural; 0.5 es la de siempre)"
         required: false
@@ -45,6 +53,8 @@ jobs:
           VOZ_NARRADOR: ${{ github.event.inputs.voz_narrador }}
           VOCES_EXTRA: ${{ github.event.inputs.voces_extra }}
           CARPETA: ${{ github.event.inputs.carpeta }}
+          REUSAR: ${{ github.event.inputs.reusar }}
+          MAX_CAR: ${{ github.event.inputs.max_caracteres }}
           ELEVEN_STAB: ${{ github.event.inputs.estabilidad || '0.5' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
@@ -56,6 +66,23 @@ jobs:
           lineas = json.loads((base / "lineas.json").read_text(encoding="utf-8"))
           out = base / "voces"; out.mkdir(parents=True, exist_ok=True)
           tiempos = {}
+          # 22/12: audio ya grabado con las mismas voces (misma persona y mismo texto) se copia en vez de generarse;
+          # dentro del mismo guion, una línea repetida se genera una sola vez
+          hecho = {}
+          if os.environ.get("REUSAR", "").strip():
+              rb = Path(os.environ["REUSAR"].strip())
+              rl = json.loads((rb / "lineas.json").read_text(encoding="utf-8"))
+              rt = json.loads((rb / "voces" / "tiempos.json").read_text(encoding="utf-8"))
+              for l in rl:
+                  t = rt.get(str(l["i"]))
+                  w0 = rb / "voces" / f"{l['i']:02d}.wav"
+                  if t and w0.exists():
+                      hecho.setdefault((l["quien"], l["texto"]), (w0, t))
+          nuevas = {(l["quien"], l["texto"]) for l in lineas} - set(hecho)
+          car = sum(len(t) for _, t in nuevas)
+          print("reusadas:", sum((l["quien"], l["texto"]) in hecho for l in lineas), "líneas; a generar:", len(nuevas), "textos,", car, "caracteres")
+          if os.environ.get("MAX_CAR", "").strip() and car > int(os.environ["MAX_CAR"]):
+              raise SystemExit(f"el guion pide {car} caracteres y el tope aprobado es {os.environ['MAX_CAR']}: no se gasta nada")
           # voz_gpt = "argentina": busca una voz argentina en la libreria publica de ElevenLabs y la suma a la cuenta
           import urllib.request, urllib.parse
           H = {"xi-api-key": os.environ["ELEVEN_API_KEY"].strip(), "Content-Type": "application/json"}
@@ -128,6 +155,11 @@ jobs:
               # cada línea en su propio pedido: si van todas juntas, la voz lee un monólogo y cada frase
               # termina con tono de "sigo hablando" (se nota el corte). Así cada una cierra como frase.
               for l in mias:
+                  k = (quien, l["texto"])
+                  if k in hecho:
+                      shutil.copy(hecho[k][0], out / f"{l['i']:02d}.wav")
+                      tiempos[l["i"]] = hecho[k][1]
+                      continue
                   w = Path(tempfile.mkdtemp())
                   try:
                       full, grupos = eleven.guion([l["texto"]], w)
@@ -141,6 +173,7 @@ jobs:
                   (wav, pal), = eleven.cortar(full, grupos, w, prefijo=quien)
                   shutil.copy(wav, out / f"{l['i']:02d}.wav")
                   tiempos[l["i"]] = {"quien": quien, "dur": eleven._dur(wav), "palabras": pal}
+                  hecho[k] = (out / f"{l['i']:02d}.wav", tiempos[l["i"]])
           (out / "tiempos.json").write_text(json.dumps(tiempos, ensure_ascii=False, indent=1), encoding="utf-8")
           print("ok", len(tiempos), "líneas")
           PY

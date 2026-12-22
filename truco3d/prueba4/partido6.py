@@ -59,15 +59,15 @@ GESTO_CARTA = {"cejas": "el ancho de espada", "guino": "el ancho de basto", "boc
 # personalidad: umbrales de chance de ganar la mano para cantar truco/retruco/vale4, faroles y qué tan atento es a
 # las señas de los rivales (OJO)
 PERS = {
-    "claude":   dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.12, disimula=0.6, ojo=0.04),
-    "gpt":      dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06, farol_falta=0.3, disimula=0.4, ojo=0.03),
-    "gemini":   dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02, farol_falta=0.12, disimula=0.5, ojo=0.1),
+    "claude":   dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.12, disimula=0.6, mentira=0.03, ojo=0.04),
+    "gpt":      dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06, farol_falta=0.3, disimula=0.4, mentira=0.12, ojo=0.03),
+    "gemini":   dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02, farol_falta=0.12, disimula=0.5, mentira=0.05, ojo=0.1),
     # DeepSeek, el Gasolero: juega barato y gana igual (canta con poco, rara vez farolea)
-    "deepseek": dict(truco=(0.6, 0.74, 0.88), farol=0.05, farol_env=0.03, farol_falta=0.2, disimula=0.6, ojo=0.05),
+    "deepseek": dict(truco=(0.6, 0.74, 0.88), farol=0.05, farol_env=0.03, farol_falta=0.2, disimula=0.6, mentira=0.06, ojo=0.05),
     # Qwen, la Paciente: espera, casi nunca miente
-    "qwen":     dict(truco=(0.7, 0.8, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.1, disimula=0.7, ojo=0.05),
+    "qwen":     dict(truco=(0.7, 0.8, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.1, disimula=0.7, mentira=0.03, ojo=0.05),
     # Mistral, el Ventarrón: canta todo, de una
-    "mistral":  dict(truco=(0.52, 0.68, 0.82), farol=0.16, farol_env=0.08, farol_falta=0.35, disimula=0.3, ojo=0.03),
+    "mistral":  dict(truco=(0.52, 0.68, 0.82), farol=0.16, farol_env=0.08, farol_falta=0.35, disimula=0.3, mentira=0.12, ojo=0.03),
 }
 
 def nombre(c):
@@ -210,7 +210,7 @@ class Mano6:
                 gestos.append(("nariz", None))
             for g, c in gestos:
                 vio = [r for r in self.rivales(q) if self.rng.random() < PERS[r]["ojo"]]
-                self.ev(q, "sena", gesto=g, carta=c, a=list(SOCIOS[q]), vio=vio)
+                self.ev(q, "sena", gesto=g, carta=c, a=list(SOCIOS[q]), vio=vio, mentira=False)
                 for p in SOCIOS[q] + vio:
                     s = self.sabe[p].setdefault(q, dict(cartas=set(), cota=None, nariz=None))
                     if c:
@@ -218,6 +218,23 @@ class Mano6:
                         s["cota"] = rank(c)          # es su mejor carta: las otras no la pasan
                     else:
                         s["nariz"] = True
+            # 22/12 (Valentín): a veces una seña de mentira, hecha para que la vean los rivales. Los compañeros saben
+            # que es mentira; el rival que la ve se la cree (salvo que esa carta la tenga él).
+            if self.rng.random() < PERS[q].get("mentira", 0.06):
+                falsas = [c for c in BRAVAS if c not in self.cartas[q]
+                          and (not senables or rank(c) > rank(senables[0]))]
+                if falsas:
+                    c = self.rng.choice(falsas)
+                    vio = [r for r in self.rivales(q) if self.rng.random() < 0.55]
+                    if vio:
+                        self.ev(q, "sena", gesto=sena_de(c), carta=c, a=[], vio=vio, mentira=True,
+                                descubre=[r for r in vio if c in self.cartas[r]])
+                        for r in vio:
+                            if c in self.cartas[r]:
+                                continue
+                            s = self.sabe[r].setdefault(q, dict(cartas=set(), cota=None, nariz=None))
+                            s["cartas"].add(c)
+                            s["cota"] = max(s.get("cota") or 0, rank(c))
 
     # -------------------------------------------------------------- valores (chance de ganar el partido)
     def base(self):
@@ -246,11 +263,13 @@ class Mano6:
         return {c for v in self.jugadas.values() for c in v}
 
     def conocidas(self, q, p):
-        """Cartas de p que q conoce y que p todavía tiene en la mano."""
+        """Cartas de p que q cree que p todavía tiene (por señas; puede ser una seña de mentira)."""
         if p == q:
             return list(self.quedan[q])
         s = self.sabe[q].get(p)
-        return [c for c in (s["cartas"] if s else ()) if c in self.quedan[p]]
+        fuera = self.jugadas_todas() | set(self.cartas[q])
+        cs = [c for c in (s["cartas"] if s else ()) if c not in fuera]
+        return sorted(cs, key=rank, reverse=True)[:len(self.quedan[p])]
 
     def vistas(self, q):
         v = set(self.cartas[q]) | self.jugadas_todas()
@@ -350,11 +369,29 @@ class Mano6:
                 return EQ[p], p
 
     def e_mio(self, q):
-        """El tanto del equipo según q: el suyo, o 27 si un compañero frunció la nariz y él tiene menos."""
+        """El tanto del equipo según q: el suyo, o lo que le dijeron sus compañeros (en clave) o la nariz."""
         e = self.env_jugador(q)
-        if any(self.sabe[q].get(p, {}).get("nariz") for p in self.socios(q)):
-            e = max(e, 27)
+        for p in self.socios(q):
+            s = self.sabe[q].get(p, {})
+            if s.get("nariz"):
+                e = max(e, 27)
+            if s.get("env_min") is not None:
+                e = max(e, s["env_min"])
         return e
+
+    def preguntar_tantos(self, q):
+        """22/12 (Valentín): siempre se les pregunta a los compañeros si tienen tantos. Contestan en clave:
+        24-25 "Navidad", 27-29 "algo tengo", 30 o más "Año Nuevo", lo demás "nada"."""
+        socios = [p for p in self.socios(q)]
+        if not socios or getattr(self, "pregunto", None) == EQ[q]:
+            return
+        self.pregunto = EQ[q]
+        self.ev(q, "pregunta_tantos", a=socios)
+        for p in socios:
+            e = self.env_jugador(p)
+            cod, lo = ("anio_nuevo", 30) if e >= 30 else ("algo", 27) if e >= 27 else ("navidad", 24) if e in (24, 25) else ("nada", 0)
+            self.ev(p, "responde_tantos", codigo=cod, tanto=e, a=q)
+            self.sabe[q].setdefault(p, dict(cartas=set(), cota=None, nariz=None))["env_min"] = lo
 
     def nariz_socio(self, q):
         return any(self.sabe[q].get(p, {}).get("nariz") for p in self.socios(q))
@@ -400,11 +437,13 @@ class Mano6:
             v += {"envido": 2, "envido envido": 2, "real envido": 3}[c]
         return v
 
-    def ronda_envido(self, q, combo_ok=True):
+    def ronda_envido(self, q, combo_ok=True, preguntar=True):
         """q es pie, todavía no tiró: decide si canta el envido."""
         if self.env_cerrado or self.truco_quiero or self.jugadas[q] or self.pie[EQ[q]] != q:
             return False
         eq = EQ[q]
+        if preguntar and not self.a_uno(eq):
+            self.preguntar_tantos(q)
         e_mio = self.e_mio(q)
         if self.a_uno(eq) and not self.a_uno(OTRO_EQ[eq]):
             return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
@@ -436,8 +475,8 @@ class Mano6:
             canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
             canto, farol = ("real envido" if self.rng.random() < 0.6 else "envido"), True
-        if not canto and (self.env_jugador(q) >= 28 or self.nariz_socio(q)):
-            canto = "envido"       # con 28 o más (o un compañero con buenos tantos) se canta igual
+        if not canto and e_mio >= 27:
+            canto = "envido"       # 22/12: con 27 o más (suyo o de un compañero) se canta el envido
         if not canto:
             return False
         return self._cadena_envido(q, canto, farol, marca)
@@ -477,7 +516,11 @@ class Mano6:
             if sube:
                 cadena.append((resp, sube, False, None)); actual = resp
                 continue
-            quiere = ev_q >= ev_no or (ult in ("envido", "real envido") and self.env_jugador(resp) >= 28)
+            quiere = ev_q >= ev_no or (ult in ("envido", "real envido") and self.e_mio(resp) >= 28)
+            # 22/12: un real envido no se quiere con menos de 27, ni una falta que vale mucho con menos de 28
+            if not self.desesperado(er) and ((ult == "real envido" and e_r < 27) or
+                                             (ult == "falta envido" and v_q > 2 and e_r < 28)):
+                quiere = False
             self.env_cerrado = True
             for (p, c, f, m) in cadena:
                 self.ev(p, "canto", canto=c.upper(), farol=f, marca=m)
@@ -504,7 +547,8 @@ class Mano6:
         ev_q = pw * self.V(er, 2) + (1 - pw) * self.V(er, 0, 2)
         env_si = ev_q >= self.V(er, 0, 1) or self.env_jugador(resp) >= 28
         pr = self.p_mano(resp, self.filtro_fuerte(eq, PERS[q]["farol"]))
-        truco_si = pr * self.V(er, 2) + (1 - pr) * self.V(er, 0, 2) >= self.V(er, 0, 1)
+        truco_si = (pr * self.V(er, 2) + (1 - pr) * self.V(er, 0, 2) >= self.V(er, 0, 1)
+                    and (self.con_cartas(resp) or pr >= 0.75 or self.desesperado(er)))
         self.ev(resp, "respuesta_doble", envido=env_si, truco=truco_si)
         self.env_cerrado = True
         if env_si:
@@ -562,6 +606,16 @@ class Mano6:
         self.tanto_gana = (mejor_p, mejor)
 
     # -------------------------------------------------------------- truco
+    def con_cartas(self, q):
+        """22/12 (Valentín): no se quiere un truco "sin nada" (3-sota-10, sota-rey-6, 5-6-caballo). Hace falta una
+        brava, o dos cartas del dos para arriba, en lo que le queda a q más lo que sabe de sus compañeros; o una del dos
+        para arriba con una baza ya ganada."""
+        eq = EQ[q]
+        mias = list(self.quedan[q]) + [c for p in self.socios(q) for c in self.conocidas(q, p)]
+        altas = [c for c in mias if rank(c) >= R2]
+        ganadas = [b["eq"] for b in self.bazas].count(eq)
+        return any(c in BRAVAS for c in mias) or len(altas) >= 2 or (ganadas and altas)
+
     def ronda_truco(self, q):
         eq = EQ[q]
         if self.ganador or self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != eq):
@@ -571,6 +625,8 @@ class Mano6:
             return
         if self.a_uno(eq):
             return
+        if self.truco_nivel and self.base()[eq] + self.truco_val >= self.a:
+            return                      # 22/12: lo querido ya le alcanza para ganar: subir regala un punto
         pt = self.p_mano(q)
         nivel = self.truco_nivel
         segura = pt >= 0.999
@@ -590,7 +646,7 @@ class Mano6:
             resp = self.pie[OTRO_EQ[EQ[q]]]
             if nivel == 0 and not self.bazas and not self.env_cerrado and not self.jugadas[resp]:
                 n0 = len(self.eventos)
-                if self.ronda_envido(resp, combo_ok=False):
+                if self.ronda_envido(resp, combo_ok=False, preguntar=False):
                     e0 = self.eventos[n0]
                     if e0.get("tipo") == "canto" and e0.get("canto") == "ENVIDO" and e0.get("quien") == resp:
                         e0["primero"] = True
@@ -605,12 +661,13 @@ class Mano6:
             pr = self.p_mano(resp, self.filtro_fuerte(EQ[q], PERS[q]["farol"]))
             ev_q = pr * self.V(er, vq) + (1 - pr) * self.V(er, 0, vq)
             ev_n = self.V(er, 0, vno)
-            if nivel < 2 and not self.a_uno(er) and (pr >= 0.999 or pr >= PERS[resp]["truco"][nivel + 1]
-                                                     or self.desesperado(er)):
+            alcanza = self.base()[er] + vq >= self.a      # 22/12: si con querer ya gana, no sube (regala un punto)
+            if nivel < 2 and not self.a_uno(er) and not alcanza and (pr >= 0.999 or self.desesperado(er) or (
+                    pr >= PERS[resp]["truco"][nivel + 1] and self.con_cartas(resp))):
                 q, nivel, farol, pt = resp, nivel + 1, False, pr
                 self.truco_val, self.truco_quiero, self.truco_nivel = nivel + 1, er, nivel
                 continue
-            if ev_q >= ev_n:
+            if ev_q >= ev_n and (self.con_cartas(resp) or pr >= 0.75 or self.desesperado(er)):
                 self.ev(resp, "quiero")
                 self.truco_val, self.truco_quiero, self.truco_nivel = vq, er, nivel + 1
                 return
@@ -655,6 +712,59 @@ class Mano6:
                 mejor, pm = c, p
         return mejor
 
+    def ver_mazo(self, q, nb):
+        """22/12 (Valentín): si en la mesa hay una carta del rival que le gana a todo lo que le queda a q y perder esta
+        baza es perder la mano, primero le pregunta a un compañero que todavía juega ("¿tenés para darle a eso?"). Si
+        nadie tiene, se van al mazo (dan vuelta las cartas, sin mostrarlas). A veces mienten y suben el truco igual."""
+        if not self.trick or (nb == 0 and not self.env_cerrado):
+            return False
+        eq = EQ[q]
+        top_p, top = max(self.trick, key=lambda x: rank(x[1]))
+        if EQ[top_p] == eq or any(rank(c) >= rank(top) for c in self.quedan[q]):
+            return False
+        if resolver([b["eq"] for b in self.bazas] + [OTRO_EQ[eq]], self.mano_eq) != OTRO_EQ[eq]:
+            return False
+        if any(EQ[p] == eq and rank(c) == rank(top) for p, c in self.trick):
+            return False
+        despues = [p for p in self.orden[1:] if EQ[p] == eq]
+        clave = (len(self.bazas), eq)
+        if despues and clave in getattr(self, "ya_pregunto", set()):
+            return False             # ya preguntaron en esta baza y un compañero dijo que tiene
+        if despues:
+            self.ya_pregunto = getattr(self, "ya_pregunto", set()) | {clave}
+            self.ev(q, "pregunta_mazo", a=despues, carta=top)
+            for p in despues:
+                tiene = any(rank(c) > rank(top) for c in self.quedan[p])
+                self.ev(p, "responde_mazo", si=tiene, a=q)
+                if tiene:
+                    return False
+        # mentira: suben el truco sin nada (si el truco está en sus manos)
+        # (nunca con una brava del rival en la mesa, ni hasta el vale cuatro: regalaría un punto)
+        puede_subir = (self.truco_nivel < 2 and rank(top) < 11 and (self.truco_quiero in (None, eq)) and not self.a_uno(eq)
+                       and not (self.truco_nivel and self.base()[eq] + self.truco_val >= self.a))
+        if puede_subir and self.rng.random() < PERS[q]["farol"] * 2.5:
+            nivel = self.truco_nivel
+            canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]
+            self.ev(q, "canto", canto=canto if nivel == 0 else "QUIERO " + canto, farol=True, chance=0.0, marca="sin_nada")
+            resp = self.pie[OTRO_EQ[eq]]
+            er = EQ[resp]
+            vq, vno = nivel + 2, nivel + 1
+            pr = self.p_mano(resp, self.filtro_fuerte(eq, 0.5))
+            if pr * self.V(er, vq) + (1 - pr) * self.V(er, 0, vq) >= self.V(er, 0, vno):
+                self.ev(resp, "quiero")
+                self.truco_val, self.truco_quiero, self.truco_nivel = vq, er, nivel + 1
+                return False
+            self.ev(resp, "no_quiero")
+            self.ganador = eq
+            self.valor_final, self.motivo = vno, "no quiso el " + canto.lower()
+            return True
+        if self.rng.random() < 0.85:
+            self.ev(q, "al_mazo", con=[p for p in self.seq if EQ[p] == eq])
+            self.ganador = OTRO_EQ[eq]
+            self.valor_final, self.motivo = self.truco_val, "se fueron al mazo"
+            return True
+        return False
+
     def jugar(self):
         sale = self.mano
         pies = set(self.pie.values())
@@ -669,6 +779,8 @@ class Mano6:
                         return
                 self.ronda_truco(q)
                 if self.ganador or self.gano_con_envido():
+                    return
+                if self.ver_mazo(q, nb):
                     return
                 c = self.elegir_carta(q)
                 self.quedan[q].remove(c)
@@ -729,7 +841,7 @@ def texto(m):
         L.append(f"  {q:8s} [{EQ[q]}]: {', '.join(nombre(c) for c in m['cartas'][q])}  [envido {m['envido'][q]}]")
     for e in m["eventos"]:
         q, t = e["quien"], e["tipo"]
-        if t == "sena": L.append(f"  {q} {GESTO_TXT[e['gesto']]}" + (f"  (lo vio {', '.join(e['vio'])})" if e["vio"] else ""))
+        if t == "sena": L.append(f"  {q} {GESTO_TXT[e['gesto']]}" + ("  [MENTIRA]" if e.get("mentira") else "") + (f"  (lo vio {', '.join(e['vio'])})" if e["vio"] else ""))
         elif t == "canto": L.append(f"  {q}: ¡{e['canto']}!" + ("  (farol)" if e.get("farol") else "") + (f"  [{e['marca']}]" if e.get("marca") else ""))
         elif t in ("quiero", "no_quiero"): L.append(f"  {q}: {t.replace('_', ' ')}")
         elif t == "tanto": L.append(f"  {q}: {e['tanto']}")
@@ -743,6 +855,11 @@ def texto(m):
         elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!")
         elif t == "tirar": L.append(f"  {q} tira {e['nombre']}")
         elif t == "baza": L.append(f"    → baza {e['n']}: {e['gana']} ({e['jugador']})")
+        elif t == "pregunta_tantos": L.append(f"  {q}: ¿tienen tantos? (a {', '.join(e['a'])})")
+        elif t == "responde_tantos": L.append(f"  {q}: {e['codigo']} ({e['tanto']})")
+        elif t == "pregunta_mazo": L.append(f"  {q} a {', '.join(e['a'])}: ¿tenés para darle a eso? ({e['carta']})")
+        elif t == "responde_mazo": L.append(f"  {q}: {'sí' if e['si'] else 'no'}")
+        elif t == "al_mazo": L.append(f"  {q}: me voy al mazo")
         elif t == "puntos": L.append(f"  +{e['suma']} {q} ({e['por']}) → A {e['marcador']['A']} · B {e['marcador']['B']}")
     return "\n".join(L)
 

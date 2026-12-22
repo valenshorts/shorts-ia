@@ -50,7 +50,7 @@ K = os.path.dirname(AQUI)
 REPO = os.path.dirname(K)
 sys.path.insert(0, AQUI)
 from guion_partido6 import EV, P, EQUIPO
-from render6 import (alta, giro, cu, cam_alta, mazo as mazo_de, GIRO_N, GIRO_FPS, reparto_t, ESCALA, OUT as R6, pov,
+from render6 import (alta, alta_mazo, giro, cu, cam_alta, mazo as mazo_de, GIRO_N, GIRO_FPS, reparto_t, ESCALA, OUT as R6, pov,
                      sena, con_giro, orden_reparto)
 from partido6 import ganador_baza, rank, GESTO_CARTA
 
@@ -104,9 +104,13 @@ class Cam:
 CAM = {n: Cam(n) for n in CAMS}
 
 def lugar_jugada(k, i):
-    if ESCALA < 1:
-        return Pw(k, 0.19 + 0.065 * i, TAPA + 0.003 + 0.0012 * i, 0.03 * (i - 1)), math.radians(JUG[k][0] - 90 + (i - 1) * 7)
-    return Pw(k, 0.3 + 0.075 * i, MESA_Z + 0.004 + 0.003 * i, 0.035 * (i - 1)), math.radians(JUG[k][0] - 90 + (i - 1) * 7)
+    # 22/12: en ronda, como la mesa (igual que escena6.lugar_jugada)
+    s = Pw(k)
+    a = math.atan2(s[1], s[0])
+    ax, ay = 0.36 + 0.075 * i, 0.2 + 0.045 * i
+    z = TAPA + 0.003 + 0.0012 * i if ESCALA < 1 else MESA_Z + 0.004 + 0.003 * i
+    pos = np.array([ax * math.cos(a) - math.sin(a) * 0.03 * (i - 1), ay * math.sin(a) + math.cos(a) * 0.03 * (i - 1), z])
+    return pos, a - math.pi / 2 + math.radians((i - 1) * 7)
 
 def lugar_mano(k):
     if ESCALA < 1:
@@ -373,7 +377,9 @@ for i, e in enumerate(EV):
         s["d"] = 1.5
         s["pts_nuevos"] = dict(e["marcador"])
         # por qué
-        if e["por"] == "envido":
+        if e.get("motivo") == "se fueron al mazo":
+            s["motivo"] = "SE FUERON AL MAZO"
+        elif e["por"] == "envido":
             c = st["env"][-1] if st["env"] else "ENVIDO"
             s["motivo"] = (c if st["env_q"] else c + " NO QUERIDO")
         elif st["noq"]:
@@ -959,7 +965,7 @@ def hud(lz, s, t, pts, p_ant=None, u=1.0, pop=None, quedan=None, jug=None, baza_
     for k in ORDEN:
         panel(lz, k, s, t, quedan, act, hab if s["quien"] == k else None, pop)
 
-D_MUESTRA = 0.6
+D_MUESTRA = 1.6        # 22/12: la mano agarra las cartas y las pone (40 cuadros)
 
 def tiro_js(n, k):
     return f"{R6}/tiro_m{n}_{k}.json"
@@ -1013,6 +1019,9 @@ def toma_alta(s, t, tl, D):
     est = s["est"] + (1 if "tira" in s and t >= s["t_tiro"] + s["d_vuelo"] else 0)
     cam = CAM[cam_alta(n)]
     base = foto(alta(n, est))
+    am = next((x for x in SEGS if x.get("mano_n") == n and x.get("al_mazo")), None)
+    if am is not None and SEGS.index(s) > SEGS.index(am) and os.path.exists(alta_mazo(n)):
+        base = foto(alta_mazo(n))          # 22/12: se fueron al mazo, las cartas boca abajo
     sm = seg_muestra(n)
     if "tira" in s and 0 <= t - s["t_tiro"] < s["d_vuelo"] and os.path.exists(tiro_js(n, s["est"] + 1)):
         # 18/12 (6): la carta tirada es 3D (sombra y luz reales), cuadro por cuadro, pegada sobre la toma alta
@@ -1186,13 +1195,13 @@ def cuadro_sena(s, t, tl, D, ov, pts):
     a = ease((tl - 0.2) / 0.2) * (1 - ease((tl - D + 0.2) / 0.2))
     if a > 0:
         fl = fuente("silkb", 22)
-        lab1, lab2 = APODO[q], " - LE HACE UNA SEÑA A SUS COMPAÑEROS"
+        lab1, lab2 = APODO[q], (" - HACE UNA SEÑA DE MENTIRA" if s.get("mentira") else " - LE HACE UNA SEÑA A SUS COMPAÑEROS")
         tw = d.textlength(lab1 + lab2, font=fl)
         x, y = CX - tw / 2, 930
         texto_borde(d, (x, y), lab1, fl, COL[q] + (int(255 * a),), borde=2)
         texto_borde(d, (x + d.textlength(lab1, font=fl), y), lab2, fl, (255, 255, 255, int(255 * a)), borde=2)
         f = fuente("vt", 64)
-        txt = ("SEÑA: " + GESTO_CARTA[g]).upper()
+        txt = ("SEÑA: " + GESTO_CARTA[g] + (" (NO LO TIENE)" if s.get("mentira") else "")).upper()
         texto_borde(d, (CX - d.textlength(txt, font=f) / 2, 966), txt, f, (255, 236, 140, int(255 * a)), borde=4)
     if s.get("vio"):
         av = ease((tl - 0.9) / 0.25) * (1 - ease((tl - D + 0.2) / 0.2))
@@ -1646,7 +1655,7 @@ def audio():
         if "tira" in s:
             mezclar(pista, roce * 0.22, s["t_tiro"])
             mezclar(pista, carta_s * 0.6, s["t_tiro"] + s["d_vuelo"] - 0.03)
-        if s["tipo"] == "reparto":
+        if s["tipo"] == "reparto" and con_giro(s["mano_n"]):   # 22/12: en el pica pica 2 y 3 no se reparte
             for c, (k, ta) in llegada_reparto(s["mano_n"]).items():
                 mezclar(pista, carta_s * 0.22, s["t0"] + ta - 0.04)
         if s.get("canto") and not s.get("respuesta"):

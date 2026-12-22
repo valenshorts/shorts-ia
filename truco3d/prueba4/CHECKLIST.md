@@ -89,3 +89,15 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] Irse al mazo: si un rival tiene una carta que mata todo lo que les queda, primero uno le pregunta al compañero si tiene para darle ("che, ¿tenés para darle a eso?"). Si no, se van al mazo: dan vuelta las cartas boca abajo y dicen "me voy al mazo", sin mostrarlas.
 - [auto] De vez en cuando mienten en ese caso: no tienen nada para matarlo, pero retrucan igual.
 - [video] Las voces nunca son la de Valentín (la voz "Valentin" del secreto ELEVEN_VOICE_ID): voces_truco frena si Claude la usaría.
+
+## Agregado 22/12 08:18 UTC (correcciones del partido de a 6)
+- [video] Cartas jugadas en círculo sobre la mesa, cada una frente a su dueño, como la mesa (nunca en forma de H).
+- [auto] Señas en pantalla: solo las que ve un rival (que después lo piensa) y alguna mentirosa. No se muestra cada seña entre compañeros.
+- [video] Al mostrar los tantos, la mano del personaje agarra y apoya las cartas.
+- [video] Sin sonido de reparto en el pica pica 2 y 3 de 3.
+- [auto] "Quiero, veintinueve." en una sola línea cuando el que quiere el envido es el primero en cantar los tantos.
+- [auto] Pensamientos sin "me gustan los puntos" ni "nadie me frunció la nariz"; siempre se pregunta a los compañeros por los tantos.
+- [auto] Con 27 o más se canta envido (salvo a uno de ganar o si el compañero ya cantó).
+- [auto] No se quiere truco sin cartas: sin brava ni dos cartas entre el 3 y el 2 propias o señadas, no se quiere (salvo desesperado o la mano ya ganada).
+- [auto] Nadie menciona la seña de una carta que ya se jugó.
+- [auto] No se sube (retruco o vale cuatro) si lo ya querido alcanza para ganar.
