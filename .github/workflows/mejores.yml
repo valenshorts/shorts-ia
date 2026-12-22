@@ -23,7 +23,7 @@ concurrency:
 jobs:
   mejores:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 45   # baja los videos del repo (~10 GB, 10 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

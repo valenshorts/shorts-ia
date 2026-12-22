@@ -1317,7 +1317,8 @@ def estado(imprimir=True):
             a = dt.datetime.fromisoformat(pa.replace('Z', '+00:00')).astimezone(AR)
             if a > t:
                 prog.setdefault(a.strftime('%d/%m'), []).append(f'{a:%H:%M} {k}')
-    pend = [x for x in ideas if str(x['id']) not in done]
+    pausados = [str(x['id']) for x in ideas if str(x['id']) not in done and x.get('pausa')]
+    pend = [x for x in ideas if str(x['id']) not in done and not x.get('pausa')]
     cola = {}
     for x in pend:
         cola.setdefault(x.get('desde') or 'ya', []).append(str(x['id']))
@@ -1337,6 +1338,8 @@ def estado(imprimir=True):
     desdes = [dt.date.fromisoformat(d) for d in cola if d != 'ya']
     hasta = max([t.date() + dt.timedelta(days=dias)] + desdes)
     dias = (hasta - t.date()).days
+    if pausados:
+        L.append(f'En pausa (no salen): {", ".join(pausados)}')
     L.append(f'Hay material hasta el {hasta:%d/%m} ({dias} días)' + ('  ⚠️ se está por vaciar' if dias < 3 else ''))
     arm = []
     for c in carpetas_plugin():

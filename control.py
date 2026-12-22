@@ -29,11 +29,15 @@ def ar(iso):
 
 
 # 1) corridas que fallaron en las últimas 24 h
-runs = json.loads(gh('run', 'list', '-R', REPO, '-L', '60', '--json', 'name,conclusion,createdAt,url') or '[]')
+runs = json.loads(gh('run', 'list', '-R', REPO, '-L', '60', '--json', 'name,conclusion,createdAt,updatedAt,event,url') or '[]')
 lim = (ahora - timedelta(hours=24)).isoformat()[:19]
 for r in runs:
     if r['conclusion'] == 'failure' and r['createdAt'][:19] >= lim and r['name'] != 'Control diario':
         problemas.append(f'Falló «{r["name"]}» ({ar(r["createdAt"]):%d/%m %H:%M}): {r["url"]}')
+    # GitHub marca como «cancelled» lo que se corta por tiempo: si era automática y corrió más de 5 min, es una falla
+    elif (r['conclusion'] in ('cancelled', 'timed_out') and r.get('event') == 'schedule' and r['createdAt'][:19] >= lim
+          and (ar(r['updatedAt']) - ar(r['createdAt'])).total_seconds() > 300):
+        problemas.append(f'Se cortó por tiempo «{r["name"]}» ({ar(r["createdAt"]):%d/%m %H:%M}): {r["url"]}')
 
 # 2) YouTube: lo programado para hoy, ¿está público?
 hoy_yt = {k: v for k, v in done.items() if v.get('publish_at') and ar(v['publish_at']).date() == hoy
@@ -74,7 +78,7 @@ for nombre, reg in (('Instagram', ig_done), ('TikTok (borradores)', tt_done)):
         problemas.append(f'{nombre}: hoy no subió nada y hay {len(cola)} en cola')
 
 # 4) ¿queda material?
-pend = [x for x in ideas if str(x['id']) not in done]
+pend = [x for x in ideas if str(x['id']) not in done and not x.get('pausa')]   # en pausa (desde 2099) no es material
 fechas = [ar(v['publish_at']).date() for v in done.values() if v.get('publish_at')]
 fechas += [date.fromisoformat(x['desde']) for x in pend if x.get('desde')]
 hasta = max(fechas + [hoy])
