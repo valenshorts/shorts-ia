@@ -53,8 +53,8 @@ def videos_completos():
             continue
         if v.get('publish_at', '') > ahora:
             continue
-        if v.get('date', '') >= '2026-12-10':
-            continue  # desde el 10/12 a YouTube va el corto (manual/yt/): la curva no corresponde al timeline completo
+        if '2026-12-10' <= v.get('date', '') <= '2026-12-22':
+            continue  # del 10/12 al 22/12 a YouTube fue el corto (manual/yt/): la curva no corresponde al timeline completo
         c, b = por_id[i]
         if (ROOT / 'demo' / 'manual' / b / 'timeline.json').exists():
             out.append((i, v['youtube_id'], c, b))

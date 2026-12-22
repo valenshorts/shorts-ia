@@ -947,10 +947,19 @@ def make_idea(idea, done, slot, hechos):
         work.mkdir(parents=True, exist_ok=True)
         OUT.mkdir(exist_ok=True)
         out = OUT / f"short_{idea['id']}.mp4"
-        corto = manual_dir / "yt" / f"{idea['id']}.mp4"  # 08/12: versión YouTube de 25-32 s (corto.py), si hay
-        if corto.exists():
+        # 22/12 (Valentín): YouTube lleva el video COMPLETO, igual que TikTok e Instagram. El corto de 25-32 s
+        # (manual/yt/, corto.py) solo se usa si config.json tiene "yt_corto": true. Una prueba de ganchos
+        # (canal.py gancho) deja su versión en manual/yt_gancho/<id>.mp4 y esa sí reemplaza a la de YouTube.
+        gancho = manual_dir / "yt_gancho" / f"{idea['id']}.mp4"
+        corto = manual_dir / "yt" / f"{idea['id']}.mp4"
+        elegido = manual_dir / f"{idea['id']}.mp4"
+        if gancho.exists():
+            log("Versión de la prueba de ganchos para YouTube (manual/yt_gancho/)")
+            elegido = gancho
+        elif CFG.get("yt_corto") and corto.exists():
             log("Versión corta para YouTube (manual/yt/)")
-        shutil.copy(corto if corto.exists() else manual_dir / f"{idea['id']}.mp4", out)
+            elegido = corto
+        shutil.copy(elegido, out)
         return publish_ready(idea, done, slot, work, out, "manual")
     work = ROOT / "work" / idea["id"]
     # lo ya generado de esta idea (en un intento anterior) se reutiliza; lo de ideas viejas se borra

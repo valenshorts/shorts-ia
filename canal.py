@@ -12,9 +12,9 @@ Video nuevo:
   canal.py recopilado [carpetas…]   video largo "Los 10 bichos más hijos de puta" con los ya hechos (#10→#1),
                                     sin voz nueva; lo deja en la cola de YouTube (sin #shorts)
   canal.py gancho   c "arranque nuevo"   prueba de ganchos: copia el video con otra primera frase (base nueva:
-                                    gasta la voz entera en ElevenLabs) y esa versión va al corto de YouTube
+                                    gasta la voz entera en ElevenLabs) y esa versión va a YouTube en lugar del original
   canal.py corto    carpetas…       versión YouTube de 25-32 s (sin saludo ni las escenas más flojas), CERO
-                                    ElevenLabs: recorta el video armado. publicar ya la hace sola (manual/yt/<id>.mp4)
+                                    ElevenLabs: recorta el video armado. Desde el 22/12 NO se sube (YouTube va completo)
   canal.py dibujos palabra…         busca dibujos ya hechos en los film.js (perro, mar, cerebro…) y los imprime
   canal.py dibujos                  catálogo: qué dibujos hay y en qué carpeta
   canal.py repetido "tema" …        ¿ya hay un video de esto?
@@ -1219,7 +1219,7 @@ def recopilado(carpetas):
 
 
 def gancho(c, texto):
-    """Prueba de ganchos: <c>_g con la primera frase cambiada. Al publicarla, su corto reemplaza al de YouTube de <c>."""
+    """Prueba de ganchos: <c>_g con la primera frase cambiada. Al publicarla, su video reemplaza al de YouTube de <c>."""
     pull()
     pj = plugin(c)
     if not pj:
@@ -1237,7 +1237,7 @@ def gancho(c, texto):
     escribir(f'demo/manual/{nb}/storyboard.json', sb)
     escribir(f'demo/plugin/{nc}/plugin.json', {'base': nb, 'id': f'{pj["id"]}g', 'yt_de': pj['id']})
     print(f'gancho: {nc} (arranque: «{texto}»). Ojo: el film.js usa cue(0, …) de la frase vieja: revisar la escena 0.')
-    print(f'  después: canal.py todo {nc} y canal.py publicar {nc} (va solo al corto de YouTube del {pj["id"]})')
+    print(f'  después: canal.py todo {nc} y canal.py publicar {nc} (va solo a YouTube, en lugar del {pj["id"]})')
 
 
 def notas():

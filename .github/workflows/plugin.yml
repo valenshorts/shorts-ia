@@ -79,10 +79,10 @@ jobs:
               ID=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['id'])")
               YTDE=$(python3 -c "import json;print(json.load(open('$D/plugin.json')).get('yt_de',''))")
               if [ -n "$YTDE" ]; then   # prueba de ganchos (canal.py gancho): solo reemplaza el corto de YouTube de otro
-                mkdir -p manual/yt && { python3 corto.py "$D" "manual/yt/$YTDE.mp4" | grep -q "^OK" || cp "$D/video.mp4" "manual/yt/$YTDE.mp4"; } && echo "Gancho B: manual/yt/$YTDE.mp4"
+                if [ "$(python3 -c "import json;print(json.load(open('config.json')).get('yt_corto',False))")" = "True" ]; then mkdir -p manual/yt && { python3 corto.py "$D" "manual/yt/$YTDE.mp4" | grep -q "^OK" || cp "$D/video.mp4" "manual/yt/$YTDE.mp4"; } && echo "Gancho B: manual/yt/$YTDE.mp4"; else mkdir -p manual/yt_gancho && cp "$D/video.mp4" "manual/yt_gancho/$YTDE.mp4" && echo "Gancho B (completo): manual/yt_gancho/$YTDE.mp4"; fi
               else
               mkdir -p manual && cp "$D/video.mp4" "manual/$ID.mp4" && echo "En cola (ya estaba armado): manual/$ID.mp4"
-              mkdir -p manual/yt && python3 corto.py "$D" "manual/yt/$ID.mp4" || true   # versión YouTube 25-32 s (sin ElevenLabs)
+              if [ "$(python3 -c "import json;print(json.load(open('config.json')).get('yt_corto',False))")" = "True" ]; then mkdir -p manual/yt && python3 corto.py "$D" "manual/yt/$ID.mp4" || true; fi   # 22/12: YouTube va completo; el corto solo con "yt_corto": true
               python3 demo/plugin/encolar.py "$D" || true
               fi
               git add manual/ ideas.json && git commit -qm "Plugin: $c (publicar)" || true
@@ -115,10 +115,10 @@ jobs:
               else ID=$(python3 -c "import json;print(json.load(open('$D/plugin.json'))['id'])")
                 YTDE=$(python3 -c "import json;print(json.load(open('$D/plugin.json')).get('yt_de',''))")
                 if [ -n "$YTDE" ]; then
-                  mkdir -p manual/yt && { python3 corto.py "$D" "manual/yt/$YTDE.mp4" | grep -q "^OK" || cp "$D/video.mp4" "manual/yt/$YTDE.mp4"; } && echo "Gancho B: manual/yt/$YTDE.mp4"
+                  if [ "$(python3 -c "import json;print(json.load(open('config.json')).get('yt_corto',False))")" = "True" ]; then mkdir -p manual/yt && { python3 corto.py "$D" "manual/yt/$YTDE.mp4" | grep -q "^OK" || cp "$D/video.mp4" "manual/yt/$YTDE.mp4"; } && echo "Gancho B: manual/yt/$YTDE.mp4"; else mkdir -p manual/yt_gancho && cp "$D/video.mp4" "manual/yt_gancho/$YTDE.mp4" && echo "Gancho B (completo): manual/yt_gancho/$YTDE.mp4"; fi
                 else
                   mkdir -p manual && cp "$D/video.mp4" "manual/$ID.mp4" && echo "En cola: manual/$ID.mp4"; python3 demo/plugin/encolar.py "$D" || true
-                  mkdir -p manual/yt && python3 corto.py "$D" "manual/yt/$ID.mp4" || true
+                  if [ "$(python3 -c "import json;print(json.load(open('config.json')).get('yt_corto',False))")" = "True" ]; then mkdir -p manual/yt && python3 corto.py "$D" "manual/yt/$ID.mp4" || true; fi   # 22/12: YouTube va completo; el corto solo con "yt_corto": true
                 fi
               fi
             fi

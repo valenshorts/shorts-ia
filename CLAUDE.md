@@ -22,10 +22,10 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
    (`/tmp/as`, `node engine/render.js sheet`) y una voz `--fake` para corregir el dibujo.
 3. `python3 canal.py todo <c>` (valida, sube, arma, espera, revisa). Mirar `hoja.png` solo si dice MIRAR
    o para chequear una vez el dibujo. Valentín ve el video antes de publicar si es un estilo nuevo.
-4. `python3 canal.py publicar <c>` (también marca hecho el pedido). El workflow deja además la **versión corta para
-   YouTube** en `manual/yt/<id>.mp4` (corto.py: 25-32 s, sin el saludo ni las escenas más flojas, CERO ElevenLabs).
-   YouTube sube esa; TikTok e Instagram, el completo. Para forzar qué sale: `"yt_saltear": ["clave"]` en el storyboard.
-   A mano: `python3 canal.py corto <c>`.
+4. `python3 canal.py publicar <c>` (también marca hecho el pedido). **Desde el 22/12 (Valentín) YouTube sube el video
+   COMPLETO, igual que TikTok e Instagram**: el corte quedaba feo y le pareció que anduvo peor. El corto de `corto.py`
+   (25-32 s) ya no se hace al publicar; solo vuelve si `config.json` tiene `"yt_corto": true` (no tocarlo sin su OK).
+   `canal.py corto <c>` sigue andando a mano, pero no se sube.
 5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …`. Desde 04/12 sube el video ORIGINAL en calidad máxima,
    cortado en partes de 3,5 MB (file_upload no acepta más de ~3,8 MB). NUNCA volver a comprimir a 720p: se veía mal.
    Por video: pestaña nueva en tiktokstudio/upload → correr `js a` (crea inputs "parte N") → `find "parte N"` +
@@ -52,8 +52,8 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - El llamado "Escuchame, forro:" es opcional: los tres mejores no lo tienen.
 
 ## Mejoras del 08/12 (Valentín: "hacelas todas"; detalle en claude/PROPUESTAS_08-12.md del proyecto)
-- **YouTube = corto.** Los números: en YouTube los de 25-30 s retienen 75-95% y rompen el piso de ~1.000 vistas; los
-  de 40-50 s quedan en 40-55%. Por eso YouTube lleva el corte de `corto.py` (automático al publicar).
+- ~~YouTube = corto~~ (del 10/12 al 22/12). **Dado de baja el 22/12 por Valentín**: en YouTube van completos, como en
+  las demás plataformas ("suena mucho más natural, si no está todo cortado y queda feo").
 - **Insulto también EN PANTALLA desde el primer segundo:** el titular de la escena 0 putea (censura con `#`: "Este hijo
   de p#ta / *vive sin cabeza*"; el `*` sigue siendo la palabra amarilla). `validar` da ERROR si no.
 - **Cierre: remate gracioso y punto** (Valentín 15/12: el loop NO lo convenció). Nada de empalmar con el arranque ni
@@ -78,8 +78,8 @@ Leer los guiones (`demo/manual/{cucaracha,panda,ornitorrinco}_putead*/storyboard
 - **Corte de YouTube con datos reales:** `retencion.py` (workflow "Retención por escena", los lunes) cruza la curva de
   retención de YouTube con las escenas → `stats/escenas.json` y `stats/retencion.md` (qué rasgo espanta: sin puteada,
   escena larga, número, pregunta…). `corto.py` usa ese modelo cuando hay 40+ escenas; si no, cuenta puteadas.
-- **Prueba de ganchos** (`canal.py gancho <c> "arranque nuevo"`): copia con otra primera frase; al publicarla, su corto
-  reemplaza el de YouTube y TikTok/IG siguen con el original. Gasta la voz ENTERA (la voz se genera de una para que
+- **Prueba de ganchos** (`canal.py gancho <c> "arranque nuevo"`): copia con otra primera frase; al publicarla, su video
+  (completo, en `manual/yt_gancho/<id>.mp4`) reemplaza el de YouTube y TikTok/IG siguen con el original. Gasta la voz ENTERA (la voz se genera de una para que
   suene natural): usar de a una, con OK de Valentín.
 - **Saldo de ElevenLabs** en `canal.py estado` (workflow "Saldo de ElevenLabs", todos los días → stats/eleven.json).
 - **Ranking de pedidos** en `canal.py estado`: qué bichos piden más en los comentarios.
