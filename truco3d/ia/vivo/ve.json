@@ -1,5 +1,5 @@
 {
  "partida": "opus1",
- "n": 40,
- "texto": "TURNO 40\nMANO 11. Marcador: vos (Opus 5.5) 14 — Opus 5.6 14 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 3 de basto, 12 de oro, 5 de oro. Tu envido: 25.\nBaza 1 en curso: Opus 5.6 tiró 12 de basto.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"Callado. Cantá vos si te animás, que te estoy esperando.\"\n  Vos: \"¡Envido! Me animo, papá. Decí.\"\n  Opus 5.6: \"¡Falta envido! Caíste. Todo o nada, che.\"\nManos anteriores: mano 7: no quiso el retruco, quedó Opus 5.6 13 - Opus 5.5 7 | mano 8: no quiso el truco, quedó Opus 5.6 13 - Opus 5.5 10 | mano 9: se fue al mazo, quedó Opus 5.6 14 - Opus 5.5 12 | mano 10: no quiso el truco, quedó Opus 5.6 14 - Opus 5.5 14\n\nOpus 5.6 te cantó FALTA ENVIDO (cadena: envido / falta envido; querido vale 1).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero"
+ "n": 41,
+ "texto": "FIN DEL PARTIDO: GANASTE. Opus 5.6 14 - Opus 5.5 15.\n--- Terminó la mano 11: el envido le dio el partido ---\n  Opus 5.6: tira 12 de basto «Callado. Cantá vos si te animás, que te estoy esperando.»\n  vos: ENVIDO «¡Envido! Me animo, papá. Decí.»\n  Opus 5.6: FALTA ENVIDO «¡Falta envido! Caíste. Todo o nada, che.»\n  vos: quiero «Quiero. Que se termine acá.»\n  Opus 5.6: tanto «Tengo 4.»\n  vos: tanto «25 son mejores.»\n  vos: muestra 12 de oro, 5 de oro (25 en mesa)\n  vos: +1 (envido)"
 }
