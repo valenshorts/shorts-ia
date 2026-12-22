@@ -4,12 +4,14 @@
 Cola: truco3d/canal/cola.json, una entrada por video:
   {"id": "T001", "archivo": "truco3d/canal/videos/T001.mp4" (los videos del canal van en esa carpeta), "titulo": "...", "descripcion": "...",
    "tags": [...], "largo": true|false, "playlist": "Partidos completos" | "Manos picantes" | "Torneo de IAs",
-   "desde": "AAAA-MM-DD" (opcional)}
+   "desde": "AAAA-MM-DD" (opcional), "version": 2 (opcional)}
+Para cambiar un video ya programado que todavía no salió: reemplazar el mp4 y subirle "version". Se sube el nuevo en el mismo
+horario y, cuando YouTube terminó de procesarlo, el anterior queda privado y sin programar (no se borra).
 Sube UNO por corrida como programado (privado + publishAt) en el próximo horario libre de config.json, lo agrega a su
 lista y anota en subidos.json. Token: truco3d/canal/yt_token_truco.enc (lo crea el workflow "Conectar canal de truco").
 Sin token, avisa y no hace nada (el canal de Boludatos no se toca nunca desde acá).
 """
-import datetime as dt, json, os, re, subprocess, sys
+import datetime as dt, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -121,15 +123,49 @@ def comentar(yt, vid, texto):
         return False
 
 
+def a_reemplazar(x, subidos, ahora_z):
+    """¿Hay una versión nueva de un video que está subido pero todavía no salió?"""
+    v = subidos.get(x['id'])
+    return bool(v) and x.get('version', 1) > v.get('version', 1) and v.get('publish_at', '') > ahora_z
+
+
+def desprogramar(yt, subidos, k, espera=900):
+    """Saca de la programación la versión anterior de k, recién cuando la nueva está procesada. True si ya no queda pendiente."""
+    v = subidos[k]
+    viejo, fin = v['desprogramar'], time.time() + espera
+    try:
+        while True:
+            it = yt.videos().list(part='status', id=v['youtube_id']).execute().get('items', [])
+            st = it[0]['status'] if it else {}
+            if st.get('uploadStatus') == 'processed' and (st.get('publishAt') or st.get('privacyStatus') == 'public'):
+                break
+            if st.get('uploadStatus') in (None, 'failed', 'rejected', 'deleted') or time.time() > fin:
+                print(f"::error::{k}: la versión nueva no está lista ({st}); la anterior sigue programada")
+                return False
+            time.sleep(20)
+        # update sin publishAt = privado y sin programar
+        yt.videos().update(part='status', body={'id': viejo, 'status': {
+            'privacyStatus': 'private', 'selfDeclaredMadeForKids': False}}).execute()
+        st = yt.videos().list(part='status', id=viejo).execute()['items'][0]['status']
+        assert st['privacyStatus'] == 'private' and not st.get('publishAt'), st
+        print(f"  {k}: la versión anterior ({viejo}) quedó privada y sin programar; sale {v['youtube_id']}")
+        return True
+    except Exception as e:
+        print(f"::error::{k}: no pude desprogramar la versión anterior {viejo} ({str(e)[:200]})")
+        return False
+
+
 def main():
     cola = json.loads((C / 'cola.json').read_text(encoding='utf-8'))
     sp = C / 'subidos.json'
     subidos = json.loads(sp.read_text(encoding='utf-8'))
     hoy = dt.datetime.now(AR).date().isoformat()
-    pend = [x for x in cola if x['id'] not in subidos and x.get('desde', '') <= hoy and archivo(x)]
+    ahora_z = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    pend = [x for x in cola if (x['id'] not in subidos or a_reemplazar(x, subidos, ahora_z))
+            and x.get('desde', '') <= hoy and archivo(x)]
     if os.environ.get('SOLO_ARREGLOS'):
         pend = []
-    ahora_z = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    sacar = [k for k, v in subidos.items() if v.get('desprogramar')]
     por_id = {x['id']: x for x in cola}
     # lo que no se pudo con el video privado (comentario) o falló (lista): se reintenta cuando ya es público
     arreglos = [k for k, v in subidos.items() if k in por_id and v.get('publish_at', '') <= ahora_z
@@ -137,7 +173,7 @@ def main():
     retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
     minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
              and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
-    if not pend and not arreglos and not minis and not retit and not os.environ.get('ARREGLAR_DESC'):
+    if not pend and not arreglos and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC'):
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -148,6 +184,10 @@ def main():
     from googleapiclient.http import MediaFileUpload
     yt = build('youtube', 'v3', credentials=Credentials(None, refresh_token=rt, client_id=os.environ['YT_CLIENT_ID'],
                client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token'))
+    for k in sacar:
+        if desprogramar(yt, subidos, k, espera=0):
+            subidos[k]['reemplaza_a'] = subidos[k].pop('desprogramar')
+            sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for k in retit:  # cambió el título en la cola: se actualiza en YouTube (sin tocar descripción ni etiquetas)
         x = por_id[k]
         try:
@@ -205,10 +245,18 @@ def main():
         vid = res['id']
         print(f"Canal de truco: {x['id']} subido ({vid}), sale {pa}")
         en_lista = lista(yt, vid, x.get('playlist'))
+        antes = subidos.get(x['id'])
         subidos[x['id']] = {'youtube_id': vid, 'publish_at': pa, 'titulo': x['titulo'],
                             'en_lista': en_lista, 'comentado': False}
         if (C / 'miniaturas' / f"{x['id']}.jpg").exists():
             subidos[x['id']]['miniatura'] = miniatura(yt, vid, x['id'])
+        if x.get('version'):
+            subidos[x['id']]['version'] = x['version']
+        if antes:
+            subidos[x['id']]['desprogramar'] = antes['youtube_id']
+            sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            if desprogramar(yt, subidos, x['id']):
+                subidos[x['id']]['reemplaza_a'] = subidos[x['id']].pop('desprogramar')
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
