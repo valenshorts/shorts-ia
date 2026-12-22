@@ -117,7 +117,7 @@ def palito(nombre, p0, p1, r, m, n=16):
     return o
 
 
-def armar(mat, mat_textura, version=4):
+def armar(mat, mat_textura, version=4, vasos=None, botellas=None, sin_puchos=False):
     """version 5 (18/12, quinta prueba): sin mate ni termo, un vaso de fernet por jugador.
     Devuelve los obstáculos (x, y, radio, z de arriba) para validar que ninguna carta los atraviese."""
     sacar_mate_viejo()
@@ -125,7 +125,7 @@ def armar(mat, mat_textura, version=4):
     tex = lambda n, f, rug=0.45: _rug(mat_textura(n, os.path.join(AQUI, f)), rug)
 
     if version >= 6:
-        obst += botellas6(mat, tex)
+        obst += botellas6(mat, tex, botellas)
     else:
         # ------------------------------------------------ fernet (esquina claude/grok)
         vidrio_f = mat("vidrio_fernet4", (0.025, 0.012, 0.006), 0.08)
@@ -159,6 +159,8 @@ def armar(mat, mat_textura, version=4):
     # v5: uno por jugador, del lado de la mano izquierda (lejos del abanico y del mazo)
     VASOS = (((-0.80, 0.36), (-0.36, -0.51), (0.80, -0.36), (0.36, 0.51)) if version >= 5
              else ((-0.52, 0.56), (0.40, -0.58)))
+    if vasos:                    # 20/12: de a 6, los vasos los ubica escena6.py (uno por jugador)
+        VASOS = tuple(vasos)
     for i, (x, y) in enumerate(VASOS):
         obst.append((x, y, 0.05, Z + 0.19))
         torno(f"vaso{i}", [(0.0, 0), (0.036, 0.0), (0.037, 0.004), (0.046, 0.17), (0.044, 0.17), (0.034, 0.006),
@@ -170,6 +172,9 @@ def armar(mat, mat_textura, version=4):
             caja(f"hielo{i}{k}", (x - 0.012 + 0.024 * k, y + 0.006 * (k - 0.5), Z + 0.15), (0.022, 0.022, 0.02),
                  hielo, rot=(0.3, 0.2, 0.7 * k))
 
+    if sin_puchos:               # 20/12: de a 6 no hay lugar para el cenicero
+        print("mesa de a 6: fernet, gaseosa y", len(VASOS), "vasos")
+        return obst
     # ------------------------------------------------ cigarrillos (esquina gemini/gpt)
     px, py = 0.80, -0.53
     blanco = mat("pucho_blanco", (0.95, 0.94, 0.9), 0.6)
@@ -277,12 +282,12 @@ def mat_pet(nombre):
     return m
 
 
-def botellas6(mat, tex):
+def botellas6(mat, tex, botellas=None):
     """18/12 (6): fernet y gaseosa con la forma y los colores de las del video de Santi, sin marcas.
     Fernet: vidrio verde oscuro brillante, cuello y tapa negros, etiqueta crema grande con sello redondo oscuro.
     Gaseosa: botella de 2,25 de plástico transparente casi vacía, tapa roja, banda roja ancha con una ola blanca."""
     obst = []
-    fx, fy = -0.80, 0.53
+    fx, fy = botellas[0] if botellas else (-0.80, 0.53)
     verde = _brillo(mat("vidrio_fernet6", (0.012, 0.11, 0.035), 0.05))
     torno("fernet", [(0.0, 0), (0.038, 0.0), (0.041, 0.004), (0.041, 0.185), (0.039, 0.205), (0.033, 0.222),
                      (0.024, 0.236), (0.017, 0.25), (0.0155, 0.265), (0.0155, 0.30), (0.017, 0.303),
@@ -294,7 +299,7 @@ def botellas6(mat, tex):
                              (0.0182, 0.072), (0.0, 0.072)], negro, (fx, fy, Z + 0.244), n=48, tapa_abajo=False)
     obst.append((fx, fy, 0.045, Z + 0.33))
 
-    cx, cy = -0.66, 0.57
+    cx, cy = botellas[1] if botellas else (-0.66, 0.57)
     pet = mat_pet("pet6")
     torno("cola", [(0.0, 0.004), (0.03, 0.0), (0.046, 0.003), (0.054, 0.014), (0.055, 0.03), (0.055, 0.055),
                    (0.0525, 0.062), (0.055, 0.07), (0.055, 0.205), (0.0525, 0.212), (0.055, 0.22), (0.054, 0.24),

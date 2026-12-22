@@ -1,0 +1,386 @@
+"""Partido de a 6 (3 contra 3, con pica pica y señas), a 30: le pone las líneas encima a la simulación y arma EV.
+
+La partida sale de truco3d/partidos/$PARTIDO (a6_partido.json; partido6.py). Las líneas propias vienen de $GUION
+(lineas_a6.py). Chequea todas las reglas de la checklist (truco/reglas/Checklist videos de truco (19-12).md) más lo
+nuevo de a 6:
+- SEÑAS (19/12): nadie sabe las cartas de sus compañeros. Un pensamiento solo puede nombrar cartas propias, cartas
+  ya jugadas o cartas que el que piensa conoce por una seña que vio (de un compañero, o de un rival si la espió).
+  Si un pensamiento dice que alguien hizo un gesto ("frunció la nariz", "levantó las cejas"...), ese gesto tuvo que
+  pasar y el que piensa lo tuvo que ver.
+- Pica pica: en el mano a mano juegan dos; nadie más habla de la mano (los otros pueden comentar después).
+
+  REVISAR=1 GUION=lineas_a6 PARTIDO=a6_partido.json CARPETA_VOCES=a6_partido python3 guion_partido6.py
+"""
+import json, os, re, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(AQUI))
+PARTIDO = os.environ.get("PARTIDO", "a6_partido.json")
+P = json.load(open(os.path.join(REPO, "truco3d", "partidos", PARTIDO)))
+sys.path.insert(0, AQUI)
+import partido6 as P6
+J = P6.J
+EQUIPO = P6.EQ
+N = "narrador"
+
+UNI = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce",
+       "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno",
+       "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho",
+       "veintinueve", "treinta", "treinta y uno", "treinta y dos", "treinta y tres"]
+
+# 19/12: los tantos (envido, real, falta) y el retruco se cantan sin ¡!, en tono normal; el truco puede ir con ¡!
+CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "Envido, envido.", "REAL ENVIDO": "Real envido.",
+             "FALTA ENVIDO": "Falta envido.", "TRUCO": "¡Truco!", "QUIERO RETRUCO": "Quiero retruco.",
+             "QUIERO VALE CUATRO": "¡Quiero vale cuatro!", "ENVIDO Y TRUCO": "Envido y truco."}
+RECANTO = ["Y el truco, ¿van a querer?", "Y el truco, ¿lo quieren?", "¿Y el truco? ¿Van a querer?"]
+FORZADO = ("lo importante", "ahora lo otro", "con lo otro", "con la otra", "de nuevo", "sigamos con", "pasaron los puntos")
+DOBLE_TXT = {(True, True): "Quiero.", (False, False): "No quiero.",
+             (False, True): "Paso el primero, quiero el segundo.", (True, False): "Paso el segundo, quiero el primero."}
+QUIERO = {"claude": ["Quiero.", "Quiero, vamos."], "gemini": ["Quiero.", "Quiero, dale."],
+          "gpt": ["Quiero.", "Quiero, ¿qué vas a tener?"], "deepseek": ["Quiero.", "Quiero. Vamos a ver."],
+          "qwen": ["Quiero.", "Quiero."], "mistral": ["Quiero.", "Quiero, voilà."]}
+NOQ = {"claude": ["No quiero."], "gemini": ["No quiero.", "No quiero, gracias."],
+       "gpt": ["No quiero.", "No quiero... ya fue."], "deepseek": ["No quiero.", "No quiero, no me cierra."],
+       "qwen": ["No quiero."], "mistral": ["No quiero.", "No quiero, andá."]}
+
+sys.path.insert(0, AQUI)
+_g = __import__(os.environ.get("GUION", "lineas_a6"))
+X, INTRO, FINAL = _g.X, _g.INTRO, _g.FINAL
+CANTO_OK = getattr(_g, "CANTO_OK", set())
+
+# ---------------------------------------------------------------- EV
+EV = [dict(e, tipo="narra" if e["quien"] == N else "linea", intro=True) for e in INTRO]
+_rot = {}
+def elegir(tabla, q):
+    _rot[q] = _rot.get(q, -1) + 1
+    return tabla[q][_rot[q] % len(tabla[q])]
+
+def extras(lst, mano, ev=None):
+    return [dict(e, tipo="narra" if e["quien"] == N else "linea", mano=mano, **({} if ev is None else {"ev": ev}))
+            for e in lst]
+
+usados = set()
+anulado_usados = []
+for m in P["manos"]:
+    n = m["n"]
+    cortar = False
+    eventos = list(m["eventos"])
+    for i, e in enumerate(eventos):
+        if e["tipo"] == "gana_tanto":
+            pe = next(x for x in eventos if x["tipo"] == "puntos" and x["por"] == "envido")
+            if pe["marcador"][pe["quien"]] >= P["a"]:
+                mu = [x for x in eventos if x["tipo"] == "muestra"]
+                eventos = eventos[:i + 1] + mu + [pe]
+                break
+    anulado = set()
+    for i, e in enumerate(eventos):
+        x = X.get((n, i), {})
+        if x:
+            usados.add((n, i))
+        EV.extend(extras(x.get("antes", []), n, i))
+        q, t = e["quien"], e["tipo"]
+        base = dict(mano=n, ev=i, quien=q)
+        if t == "reparte":
+            EV.append(dict(base, tipo="reparto", reparte=q, es_mano=e["mano"], pies=m["pies"], cartas=m["cartas"],
+                           act=m["act"], duelo=m["duelo"], vuelta=m["vuelta"]))
+        elif t == "sena":
+            EV.append(dict(base, tipo="sena", gesto=e["gesto"], carta=e["carta"], a=e["a"], vio=e["vio"]))
+        elif t == "tirar":
+            d = dict(base, tipo="linea" if "texto" in x else "tira", tira=e["carta"], baza=e["baza"])
+            if "texto" in x:
+                d["texto"] = x["texto"]
+            EV.append(d)
+        elif t == "canto":
+            prim = i and eventos[i - 1]["tipo"] == "envido_primero"
+            txt = x.get("texto") or ("Pará, el envido está primero." if prim and e["canto"] == "ENVIDO"
+                                     else (f"Pará. {e['canto'].capitalize()}." if prim else CANTO_TXT[e["canto"]]))
+            if e["canto"] == "TRUCO" and q in anulado and "texto" not in x:
+                txt = RECANTO[len(anulado_usados) % len(RECANTO)]
+                anulado_usados.append(n)
+            EV.append(dict(base, tipo="linea", canto=e["canto"], farol=e.get("farol", False), marca=e.get("marca"),
+                           texto=txt))
+        elif t == "envido_primero":
+            sig = eventos[i + 1]
+            assert sig["tipo"] == "canto" and sig["quien"] == q and "ENVIDO" in sig["canto"], (n, i)
+        elif t == "respuesta_doble":
+            EV.append(dict(base, tipo="linea", respuesta="doble", envido=e["envido"], truco=e["truco"],
+                           canto="QUIERO" if e["truco"] else "NO QUIERO",
+                           texto=x.get("texto", DOBLE_TXT[(e["envido"], e["truco"])])))
+        elif t == "muestra":
+            EV.append(dict(base, tipo="linea", muestra=e["cartas"], tanto=e["tanto"],
+                           texto=x.get("texto", f"{UNI[e['tanto']].capitalize()} en mesa.")))
+        elif t in ("quiero", "no_quiero"):
+            EV.append(dict(base, tipo="linea", respuesta=t, canto="QUIERO" if t == "quiero" else "NO QUIERO",
+                           texto=x.get("texto", elegir(QUIERO if t == "quiero" else NOQ, q))))
+        elif t == "tanto":
+            EV.append(dict(base, tipo="linea", tanto=e["tanto"], texto=x.get("texto", f"Tengo {UNI[e['tanto']]}.")))
+        elif t == "son_mejores":
+            EV.append(dict(base, tipo="linea", tanto=e["tanto"],
+                           texto=x.get("texto", f"{UNI[e['tanto']].capitalize()} son mejores.")))
+        elif t == "paso":
+            EV.append(dict(base, tipo="linea", paso=e["tanto"], texto=x.get("texto", "Paso.")))
+        elif t == "truco_anulado":
+            anulado.add(q)
+        elif t == "son_buenas":
+            EV.append(dict(base, tipo="linea", son_buenas=e["tanto"], texto=x.get("texto", "Son buenas.")))
+        elif t == "gana_tanto":
+            EV.append(dict(base, tipo="tanto_gana", tanto=e["tanto"]))
+        elif t == "baza":
+            EV.append(dict(base, tipo="baza", n=e["n"], gana=e["gana"], jugador=e["jugador"]))
+        elif t == "puntos":
+            EV.append(dict(base, tipo="puntos", eq=q, suma=e["suma"], por=e["por"], marcador=e["marcador"],
+                           querido=e.get("querido"), cadena=e.get("cadena"), motivo=e.get("motivo")))
+            if max(e["marcador"].values()) >= P["a"]:
+                cortar = True
+        EV.extend(extras(x.get("despues", []), n, i))
+        if cortar:
+            break
+EV.extend(dict(e, tipo="linea", final=True) for e in FINAL)
+EV.append(dict(tipo="cierre", ganador=P["ganador"], marcador=P["final"]))
+assert usados == set(X), set(X) - usados
+
+# ---------------------------------------------------------------- chequeos contra la simulación
+for m in P["manos"]:
+    act = m["act"]
+    ciclo = [p for p in J if p in act]
+    tir = [(e["quien"], e["carta"]) for e in m["eventos"] if e["tipo"] == "tirar"]
+    for q, c in tir:
+        assert c in m["cartas"][q] and q in act
+    assert len({c for _, c in tir}) == len(tir)
+    for q in J:
+        assert P6.envido(m["cartas"][q]) == m["envido"][q], (m["n"], q)
+    for e in m["eventos"]:
+        if e["tipo"] == "canto" and "ENVIDO" in e["canto"]:
+            assert m["pies"][EQUIPO[e["quien"]]] == e["quien"], (m["n"], e)      # solo el pie
+        if e["tipo"] not in ("reparte", "baza", "puntos", "gana_tanto"):
+            assert e["quien"] in act, (m["n"], e)
+    sale, k = m["mano"], 0
+    bazas = [e for e in m["eventos"] if e["tipo"] == "baza"]
+    nact = len(ciclo)
+    for b in range(len(bazas)):
+        t = tir[k:k + nact]
+        i0 = ciclo.index(sale)
+        assert [q for q, _ in t] == [ciclo[(i0 + j) % nact] for j in range(len(t))], (m["n"], b, t)
+        eq, sale = P6.ganador_baza(t)
+        assert (eq or "parda") == bazas[b]["gana"], (m["n"], b)
+        k += nact
+    # señas solo en la redonda; los que la reciben son los compañeros
+    for e in m["eventos"]:
+        if e["tipo"] == "sena":
+            assert m["tipo"] == "redonda", (m["n"], "seña en la pica pica")
+            assert set(e["a"]) == set(P6.SOCIOS[e["quien"]]), (m["n"], e)
+            if e["carta"]:
+                assert e["carta"] in m["cartas"][e["quien"]] and P6.sena_de(e["carta"]) == e["gesto"]
+            else:
+                assert e["gesto"] == "nariz" and m["envido"][e["quien"]] >= 27
+
+for m in P["manos"]:
+    ev = m["eventos"]
+    best = None
+    for i, e in enumerate(ev):
+        t = e["tipo"]
+        if t == "tanto":
+            best = e["tanto"]
+        elif t == "son_mejores":
+            assert best is not None and e["tanto"] > best, (m["n"], i)
+            best = e["tanto"]
+        elif t == "paso":
+            assert e["tanto"] <= best, (m["n"], i)
+        elif t == "son_buenas":
+            assert best is not None and e["tanto"] <= best, (m["n"], i)
+        elif t == "truco_anulado":
+            assert any(x["tipo"] == "envido_primero" for x in ev[:i]), (m["n"], i)
+    for eq in "AB":
+        socios = [q for q in m["act"] if EQUIPO[q] == eq]
+        if max(m["envido"][q] for q in socios) >= 28:
+            assert any(x["tipo"] == "canto" and "ENVIDO" in x["canto"] for x in ev), (m["n"], eq)
+    mk = [x["marcador"] for x in ev if x["tipo"] == "puntos"]
+    if mk:
+        assert mk[-1] == m["marcador"], m["n"]
+    if any(x["tipo"] == "gana_tanto" for x in ev):
+        assert any(x["tipo"] == "son_buenas" for x in ev), (m["n"], "falta son buenas")
+        assert any(x["tipo"] == "muestra" for x in ev), (m["n"], "falta mostrar")
+
+_pts = {"A": 0, "B": 0}
+_TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO", "ENVIDO Y TRUCO")
+for m in P["manos"]:
+    ev, a = m["eventos"], P["a"]
+    envsum = next(((x["quien"], x["suma"]) for x in ev if x["tipo"] == "puntos" and x["por"] == "envido"), None)
+    gano_env, nsb, hablaron, ult = False, 0, set(), None
+    for i, e in enumerate(ev):
+        t = e["tipo"]
+        if t == "gana_tanto":
+            gano_env = True
+        b = dict(_pts)
+        if gano_env and envsum:
+            b[envsum[0]] += envsum[1]
+        if t == "canto":
+            eq = EQUIPO[e["quien"]]
+            if b[eq] >= a - 1:
+                assert e["canto"] == "FALTA ENVIDO", (m["n"], i, "a 1 punto solo se canta la falta", e)
+            if e["canto"] == "FALTA ENVIDO":
+                assert not (_pts[eq] < max(_pts.values()) and a - max(_pts.values()) <= 3), (m["n"], i, "falta inútil")
+            ult = e
+        elif t == "quiero" and ult and ult["canto"] in _TRUCOS[:2]:
+            eq = EQUIPO[e["quien"]]
+            otro = "B" if eq == "A" else "A"
+            assert not (b[otro] >= a - 1 and b[eq] < a - 1), (m["n"], i, "tenía que subir")
+        elif t in ("tanto", "son_mejores", "paso"):
+            assert nsb == 0, (m["n"], i, "nadie habla después de son buenas")
+            hablaron.add(e["quien"])
+        elif t == "son_buenas":
+            nsb += 1
+            hablaron.add(e["quien"])
+            socios = [q for q in m["act"] if EQUIPO[q] == EQUIPO[e["quien"]] and q != e["quien"]]
+            mejor = max(x["tanto"] for x in ev[:i] if x["tipo"] in ("tanto", "son_mejores"))
+            for s_ in socios:
+                assert s_ in hablaron or m["envido"][s_] <= mejor, (m["n"], i, "el compañero tenía más")
+    assert nsb <= 1, (m["n"], "un solo son buenas")
+    _pts = dict(m["marcador"])
+
+# ---------------------------------------------------------------- reglas de las líneas (18/12 y 19/12)
+CANTOS_RE = re.compile(r"\b(truco|retruco|envido|vale cuatro|quiero|quiere|quer[ée]s)\b", re.I)
+NUM_RE = re.compile(r"\b(veinti\w*|treinta\w*|\d+)\b", re.I)
+PALO = {"oro": "o", "copa": "c", "basto": "b", "espada": "e"}
+NUMW = {"ancho": 1, "uno": 1, "as": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+        "diez": 10, "sota": 10, "once": 11, "caballo": 11, "doce": 12, "rey": 12}
+CARTA_RE = re.compile(r"\b(ancho|uno|as|dos|tres|cuatro|cinco|seis|siete|diez|sota|once|caballo|doce|rey|\d+)\s+de\s+"
+                      r"(oro|copa|basto|espada)s?\b", re.I)
+NOMBRE = {"claude": r"claude", "gpt": r"(gpt|chatgpt)", "gemini": r"gemini", "deepseek": r"deepseek",
+          "qwen": r"qwen", "mistral": r"mistral"}
+GESTO_RE = {"nariz": r"(frunc\w*|nariz)", "cejas": r"(ceja\w*)", "guino": r"(guiñ\w*)",
+            "boca_der": r"(boca\b[^.]{0,30}derecha)", "boca_izq": r"(boca\b[^.]{0,30}izquierda)",
+            "labio": r"(labio|mordi\w*|muerd\w*)", "trompita": r"(trompita|besito)"}
+# lo que quiere decir cada seña (lo que puede saber el que la vio)
+SENA_CARTAS = {"cejas": {"1e"}, "guino": {"1b"}, "boca_der": {"7e"}, "boca_izq": {"7o"},
+               "labio": {"3o", "3c", "3e", "3b"}, "trompita": {"2o", "2c", "2e", "2b"}}
+
+def cartas_dichas(tx):
+    out = set()
+    for nm, pl in CARTA_RE.findall(tx):
+        nm = nm.lower()
+        v = int(nm) if nm.isdigit() else NUMW[nm]
+        out.add(f"{v}{PALO[pl.lower()]}")
+    return out
+
+FALLAS = []
+def regla(ok, info):
+    if ok:
+        return
+    if os.environ.get("REVISAR"):
+        FALLAS.append(info)
+    else:
+        raise AssertionError(info)
+
+for k, x in X.items():
+    for l in x.get("antes", []) + x.get("despues", []):
+        tx = l["texto"].lower()
+        regla("me callo" not in tx, ("me callo", k))
+        regla("borr" not in tx and "se te cayó" not in tx, ("borró", k, l["texto"]))
+        if l["quien"] != N:
+            # decir "truco", "envido" o "quiero" es cantar: ni en pensamientos ni en charla (clave: tantos, el turco)
+            regla(not CANTOS_RE.search(tx), ("palabra de canto", k, l["texto"]))
+            if not l.get("piensa"):
+                regla(not NUM_RE.search(tx), ("número en voz alta", k, l["texto"]))
+    if "texto" in x and k not in CANTO_OK:
+        regla(not re.search(r"\btruco\b", x["texto"].lower()), ("truco en un texto", k, x["texto"]))
+for l in INTRO + FINAL:
+    if l["quien"] != N:
+        regla(not CANTOS_RE.search(l["texto"]) and not NUM_RE.search(l["texto"]), ("intro/final", l["texto"]))
+
+MANOS_N = {m["n"]: m for m in P["manos"]}
+for e in EV:
+    if e.get("tipo") not in ("linea", "narra") or e.get("intro") or e.get("final") or e["quien"] == N:
+        continue
+    tx, q, m = e["texto"], e["quien"], MANOS_N.get(e.get("mano"))
+    low = tx.lower()
+    if not e.get("piensa"):
+        regla(not cartas_dichas(tx) and "ancho" not in low, ("no se anuncia la carta", e["mano"], tx))
+    if e.get("canto") and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
+        regla("¡" not in tx and "!" not in tx, ("tantos sin ¡!", e["mano"], tx))
+    regla(not any(f in low for f in FORZADO), ("recanto forzado", e["mano"], tx))
+    if m is None:
+        continue
+    # en la pica pica, de la mano solo hablan los dos que juegan (los demás comentan al final de la mano)
+    if m["tipo"] == "pica" and e.get("ev") is not None and e["ev"] < len(m["eventos"]) - 1:
+        ult_p = max(i for i, x in enumerate(m["eventos"]) if x["tipo"] == "puntos")
+        if e["ev"] < ult_p:
+            regla(q in m["act"], ("en la pica pica habla uno que no juega", m["n"], q, tx))
+    if e.get("piensa"):
+        hasta = m["eventos"][:e.get("ev", len(m["eventos"])) + 1]
+        vistas = {x["carta"] for x in hasta if x["tipo"] == "tirar"}
+        mias = set(m["cartas"][q])
+        conoce, gestos_vistos = set(), set()
+        for x in hasta:
+            if x["tipo"] == "sena" and (q in x["a"] or q in x["vio"]):
+                gestos_vistos.add((x["quien"], x["gesto"]))
+                if x["carta"]:
+                    conoce.add(x["carta"])
+        dichas = cartas_dichas(tx)
+        # señas: solo cartas propias, jugadas o conocidas por una seña que vio (19/12 07:02)
+        ajenas = dichas - mias - vistas - conoce
+        regla(not ajenas, ("piensa cartas que no puede saber", m["n"], q, sorted(ajenas), tx))
+        # un gesto que nombra en el pensamiento tuvo que pasar y lo tuvo que ver
+        for frase in re.split(r"[.;:]", low):
+            # cada gesto es de los que se nombran entre el gesto anterior y él ("Mistral guiñó y DeepSeek levantó las
+            # cejas": el guiño es de Mistral y las cejas de DeepSeek; "Gemini y Claude fruncieron": de los dos)
+            gs = sorted((mt.start(), mt.end(), g) for g, gp in GESTO_RE.items() for mt in re.finditer(gp, frase))
+            desde = 0
+            for a0, a1, g in gs:
+                tramo = frase[desde:a0]
+                for p, pat in NOMBRE.items():
+                    if p != q and re.search(r"\b" + pat + r"\b", tramo):
+                        regla((p, g) in gestos_vistos, ("piensa un gesto que no vio", m["n"], q, p, g, tx))
+                desde = a1
+        # "X tiene el ancho / un tres": de un compañero o un rival, solo si lo sabe por seña o ya se jugó
+        for p, pat in NOMBRE.items():
+            if p == q:
+                continue
+            mm = re.search(r"\b" + pat + r"\b[^.]{0,14}\b(tiene|guarda|tenía)\b[^.]{0,12}\b(el ancho|ancho|un as|el as|"
+                           r"un dos|el dos|un tres|el tres|siete|figura)", low)
+            if mm:
+                vis = {g for (pp, g) in gestos_vistos if pp == p}
+                regla(bool(vis - {"nariz"}), ("dice qué carta tiene otro sin seña", m["n"], q, p, tx))
+# estrategia (10:20 de la sexta): con 30 o más en la pareja no se canta truco antes que los puntos
+for m in P["manos"]:
+    env_canto = False
+    for e in m["eventos"]:
+        if e["tipo"] == "canto" and "ENVIDO" in e["canto"]:
+            env_canto = True
+        if e["tipo"] == "tirar" and e["baza"] > 1:
+            break
+        if e["tipo"] == "canto" and e["canto"] == "TRUCO" and not env_canto:
+            eq = EQUIPO[e["quien"]]
+            # con señas: lo que sabe el que canta (su tanto, y 27 si un compañero frunció la nariz)
+            pareja = m["envido"][e["quien"]]
+            regla(pareja < 30, ("con 30 o más primero los puntos", m["n"], e["quien"], pareja))
+# el que acepta un envido con 28 o más lo piensa con su número (11:20 de la sexta)
+for i, e in enumerate(EV):
+    if e.get("respuesta") == "quiero" and e.get("mano") in MANOS_N:
+        m = MANOS_N[e["mano"]]
+        prev = [x for x in m["eventos"][:e["ev"]] if x["tipo"] == "canto"]
+        if prev and "ENVIDO" in prev[-1]["canto"] and m["envido"][e["quien"]] >= 28:
+            pens = [x for x in EV[max(0, i - 3):i] if x.get("piensa") and x["quien"] == e["quien"]]
+            num = UNI[m["envido"][e["quien"]]]
+            regla(not pens or any(num in x["texto"].lower() for x in pens),
+                  ("el pensamiento no refleja su tanto", e["mano"], e["quien"], [x["texto"] for x in pens]))
+if FALLAS:
+    from collections import Counter
+    print("REGLAS:", len(FALLAS), "fallas", dict(Counter(f[0] for f in FALLAS)))
+    for f in FALLAS:
+        print("  ", f)
+    sys.exit(1)
+
+CARPETA = os.path.join(REPO, "demo", "truco", os.environ.get("CARPETA_VOCES", "a6_partido"))
+LINEAS = []
+for e in EV:
+    if e["tipo"] in ("linea", "narra"):
+        e["i"] = len(LINEAS)
+        LINEAS.append(dict(i=e["i"], quien=e["quien"], texto=e["texto"]))
+
+if __name__ == "__main__":
+    os.makedirs(CARPETA, exist_ok=True)
+    json.dump(LINEAS, open(os.path.join(CARPETA, "lineas.json"), "w"), ensure_ascii=False, indent=1)
+    from collections import Counter
+    print(len(EV), "eventos,", len(LINEAS), "líneas", dict(Counter(l["quien"] for l in LINEAS)))
+    print(sum(len(l["texto"]) for l in LINEAS), "caracteres")
