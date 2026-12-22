@@ -47,7 +47,8 @@ def mk(i,d):
     k,c=d['k'],d['c']
     if not k:
         k='img' if d['img'] else 'basic' if d['b'] else 'tierra' if c in TIERRA else 'maderaL' if c in MAD else 'cemento' if c in CEM else 'pintado'
-    if k=='foquito' or k=='luz': pass
+    if d['b'] and c==0xf4c42c: k='rayo'
+    if d['b'] and c==0x4aa8ff and i<700: k='chorro'
     m=bpy.data.materials.new(f'{k}_{i}');n=N(m);rgb=n.n('ShaderNodeRGB');rgb.outputs[0].default_value=(*lin(c),1);C=rgb.outputs[0];val=n.n('ShaderNodeValue');val.outputs[0].default_value=d['o'];AL=val.outputs[0]
     uv=n.n('ShaderNodeUVMap',uv_map='BX').outputs[0]
     p=n.n('ShaderNodeBsdfPrincipled');pi=p.inputs
@@ -117,6 +118,8 @@ def mk(i,d):
         if k=='img': pi['Emission Strength'].default_value=.5;pi['Emission Color'].default_value=(1,1,1,1)
     if k in('basic','luz'):
         e=n.n('ShaderNodeEmission');n.l(C,e.inputs[0]);e.inputs[1].default_value=1.0 if k=='basic' else .95;tr=n.n('ShaderNodeBsdfTransparent');mx=n.n('ShaderNodeMixShader');n.l(AL,mx.inputs[0]);n.l(tr.outputs[0],mx.inputs[1]);n.l(e.outputs[0],mx.inputs[2]);out_=mx.outputs[0]
+    if k in('rayo','chorro'):
+        lw=n.n('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;f=n.math('POWER',n.math('SUBTRACT',1.0,lw.outputs['Facing']),1.5 if k=='rayo' else .5);e=n.n('ShaderNodeEmission');e.inputs[0].default_value=(1,.60,.15,1) if k=='rayo' else (.55,.80,.95,1);e.inputs[1].default_value=1.25 if k=='rayo' else .9;tr=n.n('ShaderNodeBsdfTransparent');mx=n.n('ShaderNodeMixShader');n.l(n.math('MULTIPLY',n.math('MULTIPLY',f,AL),.62 if k=='rayo' else .7),mx.inputs[0]);n.l(tr.outputs[0],mx.inputs[1]);n.l(e.outputs[0],mx.inputs[2]);out_=mx.outputs[0]
     if isinstance(base,tuple): pi['Base Color'].default_value=(*base,1)
     else: n.l(base,pi['Base Color'])
     pi['Roughness'].default_value=ro;n.l(out_,n.o.inputs[0]);m['k']=k;MATS.append((m,rgb,val,k))
@@ -141,7 +144,23 @@ def mesh(gi,mi):
     key=(gi,tuple(mi))
     if key in MESH: return MESH[key]
     g=SC['G'][gi];ks=[MATS[m][3] for m in mi];pr=g['p']
+    nv=len(g['v'])*3//4//12
+    def tubo(r1,r2,h,ax=1,seg=48,tapas=True):
+        V_=[];n_=seg
+        for y,r in((h/2,r1),(-h/2,r2)):
+            for q in range(n_):
+                a=6.283185*q/n_;p_=[r*math.cos(a),y,r*math.sin(a)]
+                if ax==0: p_=[p_[1],p_[0],p_[2]]
+                if ax==2: p_=[p_[0],p_[2],p_[1]]
+                V_.append(p_)
+        Q=[(q,(q+1)%n_,n_+(q+1)%n_,n_+q) for q in range(n_)]+([tuple(range(n_)),tuple(range(2*n_-1,n_-1,-1))] if tapas else []);me=bpy.data.meshes.new('t');me.from_pydata(V_,[],Q);bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+        if tapas and min(h,r1,r2)>.03: bmesh.ops.bevel(bm,geom=[e for e in bm.edges if any(len(f.verts)>4 for f in e.link_faces)],offset=min(.012,h*.2),segments=2,profile=.5,affect='EDGES')
+        bm.to_mesh(me);bm.free();return me
     if ks[0]=='hojas': me=leaves(pr['radius'],gi)
+    elif ks[0] in('rayo','chorro') and g['t']=='BoxGeometry':
+        dm=[pr['width'],pr['height'],pr['depth']];ax=dm.index(max(dm));r=min(dm)*(.95 if ks[0]=='rayo' else .6);me=tubo(r,r,dm[ax],ax,24,False)
+    elif g['t']=='CylinderGeometry' and 30<nv<130:
+        v=arr(g['v'],'<f4').reshape(-1,3);y=v[:,1];r1,r2=[float(np.hypot(v[abs(y-e)<1e-4][:,0],v[abs(y-e)<1e-4][:,2]).max()) for e in(y.max(),y.min())];me=tubo(r1,r2,float(y.max()-y.min()));mi=mi[:1] if len(set(mi))==1 else mi
     else:
         v=arr(g['v'],'<f4').reshape(-1,3);ix=arr(g['i'],'<u4').reshape(-1,3) if g['i'] else np.arange(len(v)).reshape(-1,3);me=bpy.data.meshes.new('m');me.from_pydata(v.tolist(),[],ix.tolist())
         if g['uv'] and ks[0] in('mancha','img'):
@@ -150,7 +169,7 @@ def mesh(gi,mi):
             bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-4)
             if g['t']=='BoxGeometry':
                 bmesh.ops.dissolve_limit(bm,angle_limit=.02,verts=bm.verts,edges=bm.edges);md=min(pr['width'],pr['height'],pr['depth']);soft=ks[0]=='pintado' and .08<md<.6 and max(pr['width'],pr['height'],pr['depth'])<4;w=min(.012 if ks[0] in('plaster','techo','madera') else .03 if not soft else .055,md*(.42 if soft else .2))
-                if md>.015 and ks[0] not in('basic','luz','tierra'): bmesh.ops.bevel(bm,geom=bm.edges[:],offset=w,segments=4 if soft else 2,profile=.5,affect='EDGES')
+                if md>.015 and ks[0] not in('basic','luz','tierra','rayo','chorro'): bmesh.ops.bevel(bm,geom=bm.edges[:],offset=w,segments=4 if soft else 2,profile=.5,affect='EDGES')
             bm.to_mesh(me);bm.free()
     me.update();boxuv(me)
     for m in mi: me.materials.append(MATS[m][0])
@@ -162,20 +181,37 @@ def mesh(gi,mi):
 OB=[]
 for i,o in enumerate(SC['O']):
     ob=bpy.data.objects.new(f'o{i}',mesh(o['g'],o['m']));col.objects.link(ob);ob.hide_render=True;k=MATS[o['m'][0]][3]
-    if k in('basic','luz','humo','img','mancha'): ob.visible_shadow=False;ob.visible_diffuse=False
-    if k in('basic','img'): ob.visible_glossy=False
+    if k in('basic','luz','humo','img','mancha','rayo','chorro'): ob.visible_shadow=False;ob.visible_diffuse=False
+    if k in('basic','img','rayo','chorro'): ob.visible_glossy=False
     if k=='vidrio': ob.visible_shadow=False
     OB.append(ob)
 # ---------- pasto en matas instanciadas
 gm_=next(m for m in MATS if m[3]=='pasto');ti=1.5;n=2300;V_=[];T_=[]
 for q in range(n):
     x,z=rng.uniform(0,ti,2);a=rng.uniform(0,6.283);h=rng.uniform(.045,.105);w=rng.uniform(.008,.014);lx,lz=rng.normal(0,.035,2);dx,dz=math.cos(a)*w,math.sin(a)*w;k=len(V_);V_+=[(x-dx,0,z-dz),(x+dx,0,z+dz),(x+lx*.4+dx*.6,h*.6,z+lz*.4+dz*.6),(x+lx*.4-dx*.6,h*.6,z+lz*.4-dz*.6),(x+lx,h,z+lz)];T_+=[(k,k+1,k+2,k+3),(k+3,k+2,k+4)]
-gme=bpy.data.meshes.new('pasto');gme.from_pydata(V_,[],T_);gmat=bpy.data.materials.new('brizna');nn=N(gmat);grgb=nn.n('ShaderNodeRGB');gi=nn.n('ShaderNodeNewGeometry');p=nn.n('ShaderNodeBsdfPrincipled');tn=nn.n('ShaderNodeTexNoise');tn.inputs['Scale'].default_value=.35;nn.l(gi.outputs['Position'],tn.inputs['Vector']);C=grgb.outputs[0];b1=nn.mix(gi.outputs['Random Per Island'],nn.mix(1.0,C,(.50,.56,.62),'MULTIPLY'),nn.mix(1.0,C,(1.05,.98,1.15),'MULTIPLY'));nn.l(nn.mix(nn.math('MULTIPLY',tn.outputs[0],.45),b1,nn.mix(1.0,b1,(.75,.9,.6),'MULTIPLY')),p.inputs['Base Color']);p.inputs['Roughness'].default_value=.6;nn.l(p.outputs[0],nn.o.inputs[0]);gme.materials.append(gmat);GR=[]
+gme=bpy.data.meshes.new('pasto');gme.from_pydata(V_,[],T_);gmat=bpy.data.materials.new('brizna');nn=N(gmat);grgb=nn.n('ShaderNodeRGB');gi=nn.n('ShaderNodeNewGeometry');p=nn.n('ShaderNodeBsdfPrincipled');tn=nn.n('ShaderNodeTexNoise');tn.inputs['Scale'].default_value=.35;nn.l(gi.outputs['Position'],tn.inputs['Vector']);C=grgb.outputs[0];b1=nn.mix(gi.outputs['Random Per Island'],nn.mix(1.0,C,(.50,.56,.62),'MULTIPLY'),nn.mix(1.0,C,(1.05,.98,1.15),'MULTIPLY'));nn.l(nn.mix(nn.math('MULTIPLY',tn.outputs[0],.45),b1,nn.mix(1.0,b1,(.75,.9,.6),'MULTIPLY')),p.inputs['Base Color']);p.inputs['Roughness'].default_value=.6;nn.l(p.outputs[0],nn.o.inputs[0]);gme.materials.append(gmat);GR=[];GX=[]
 for i in range(-18,18):
     for j in range(-20,9 if True else 0):
         x,z=i*ti,j*ti
         if z>14.2: continue
-        o=bpy.data.objects.new('g',gme);o.matrix_world=CV@Matrix.Translation((x,0,z));col.objects.link(o);GR.append(o)
+        o=bpy.data.objects.new('g',gme);o.matrix_world=CV@Matrix.Translation((x,0,z));col.objects.link(o);GR.append(o);GX.append((x,z))
+BL=[(V_[q*5][0]/2+V_[q*5+1][0]/2,V_[q*5][2]) for q in range(n)];TC={};LZ=[None]
+def cortar(hz):
+    # el pasto no crece debajo de la losa de la casa (hz=None: sin casa apoyada)
+    hz=None if hz is None else round(hz,1)
+    if hz==LZ[0]: return
+    LZ[0]=hz
+    for o,(x,z) in zip(GR,GX):
+        o['no']=0
+        if hz is None or x+ti<-7.05 or x>7.05 or z+ti<hz-4.05 or z>hz+4.05: o.data=gme;continue
+        ky=(round(x,2),round(z-hz,1))
+        if ky not in TC:
+            kp=[q for q,(bx,bz) in enumerate(BL) if not(abs(x+bx)<7.08 and abs(z+bz-hz)<4.08)]
+            if kp:
+                m=bpy.data.meshes.new('pc');m.from_pydata([V_[q*5+r] for q in kp for r in range(5)],[],[tuple(5*w_+r for r in fc) for w_ in range(len(kp)) for fc in((0,1,2,3),(3,2,4))]);m.materials.append(gmat);TC[ky]=m
+            else: TC[ky]=None
+        if TC[ky]: o.data=TC[ky]
+        else: o['no']=1
 # ---------- arboleda de fondo
 hm=[m for m in MATS if m[3]=='hojas'][0];BG=[]
 for v in range(3):
@@ -187,11 +223,11 @@ for q in range(300):
     s_=rng.uniform(1.8,3.8);o=bpy.data.objects.new('fd',BG[q%3]);o.matrix_world=CV@Matrix.Translation((x,s_*.85,z))@Matrix.Diagonal((s_,s_*1.15,s_,1));col.objects.link(o);FD.append(o)
 # ---------- lluvia
 JS=[]  # misma secuencia pseudoaleatoria no hace falta: gotas propias
-rr=rng.uniform(size=(1100,3))*np.array([30,16,36])+np.array([-15,0,-19]);rme=bpy.data.meshes.new('lluvia');rme.from_pydata([(0,0,0)]*(1100*4),[],[(4*i,4*i+1,4*i+2,4*i+3) for i in range(1100)]);rob=bpy.data.objects.new('lluvia',rme);col.objects.link(rob);rob.visible_shadow=False;rm=bpy.data.materials.new('gota');nn=N(rm);e=nn.n('ShaderNodeEmission');e.inputs[0].default_value=(.75,.85,.92,1);e.inputs[1].default_value=.8;tr=nn.n('ShaderNodeBsdfTransparent');mx=nn.n('ShaderNodeMixShader');mx.inputs[0].default_value=.42;nn.l(tr.outputs[0],mx.inputs[1]);nn.l(e.outputs[0],mx.inputs[2]);nn.l(mx.outputs[0],nn.o.inputs[0]);rme.materials.append(rm)
+rr=rng.uniform(size=(3000,3))*np.array([30,16,36])+np.array([-15,0,-19]);rme=bpy.data.meshes.new('lluvia');rme.from_pydata([(0,0,0)]*(3000*4),[],[(4*i,4*i+1,4*i+2,4*i+3) for i in range(3000)]);rob=bpy.data.objects.new('lluvia',rme);col.objects.link(rob);rob.visible_shadow=False;rm=bpy.data.materials.new('gota');nn=N(rm);e=nn.n('ShaderNodeEmission');e.inputs[0].default_value=(.75,.85,.92,1);e.inputs[1].default_value=.8;tr=nn.n('ShaderNodeBsdfTransparent');mx=nn.n('ShaderNodeMixShader');mx.inputs[0].default_value=.42;nn.l(tr.outputs[0],mx.inputs[1]);nn.l(e.outputs[0],mx.inputs[2]);nn.l(mx.outputs[0],nn.o.inputs[0]);rme.materials.append(rm)
 def lluvia(f,cam):
     t=f['t'];y=(rr[:,1]-t*17)%16;x=rr[:,0]+y*.06;z=rr[:,2]+4;lz=z-f['HZ'];ax=abs(x);over=(ax<7.1)&(lz>-4.2)&(lz<np.where(ax<3.2,5,4.2))&(y<3.2+f['HY']);
     if f['nr']: over|=(ax<7.1)&(abs(lz)<4.2)
-    d=np.sqrt((x-cam[0])**2+(y-cam[1])**2+(z-cam[2])**2);y=np.where(over|(d<6),-60,y);rt=np.array([cam[2]-z,0*z,-(cam[0]-x)]);rt=rt/np.linalg.norm(rt,axis=0)*.0045*np.clip(d/12,.7,2.2);h=.42;P=np.stack([np.stack([x-rt[0],y,z-rt[2]],1),np.stack([x+rt[0],y,z+rt[2]],1),np.stack([x+rt[0]+.03,y+h,z+rt[2]],1),np.stack([x-rt[0]+.03,y+h,z-rt[2]],1)],1).reshape(-1,3);rme.vertices.foreach_set('co',P.astype('f').ravel());rme.update();rob.matrix_world=CV
+    d=np.sqrt((x-cam[0])**2+(y-cam[1])**2+(z-cam[2])**2);y=np.where(over|(d<6),-60,y);rt=np.array([cam[2]-z,0*z,-(cam[0]-x)]);rt=rt/np.linalg.norm(rt,axis=0)*.0055*np.clip(d/12,.7,2.2);h=.42;P=np.stack([np.stack([x-rt[0],y,z-rt[2]],1),np.stack([x+rt[0],y,z+rt[2]],1),np.stack([x+rt[0]+.03,y+h,z+rt[2]],1),np.stack([x-rt[0]+.03,y+h,z-rt[2]],1)],1).reshape(-1,3);rme.vertices.foreach_set('co',P.astype('f').ravel());rme.update();rob.matrix_world=CV
 # ---------- luces, camara, mundo
 sl=bpy.data.lights.new('sol','SUN');sl.angle=math.radians(1.6);so=bpy.data.objects.new('sol',sl);col.objects.link(so);pl=bpy.data.lights.new('lamp','POINT');pl.color=(1,.66,.34);pl.shadow_soft_size=.25;po=bpy.data.objects.new('lamp',pl);col.objects.link(po)
 IN=[]
@@ -205,12 +241,13 @@ try: sn.view_settings.look='AgX - Medium High Contrast'
 except Exception as e: print(e)
 sn.render.image_settings.file_format='JPEG';sn.render.image_settings.quality=95
 EXPO={'noc':.6,'fie':.75,'llu':.25};SUNK={'noc':.7,'fie':.7}
+JT=[((i*7)%23)*.0005*(MATS[o['m'][0]][3] in('plaster','techo','azulejo','cemento')) for i,o in enumerate(SC['O'])]
 def apply(f):
     for i,m in f['c']:
         o=OB[i]
         if m==0: o.hide_render=True
         else:
-            o.hide_render=False;o.matrix_world=CV@Matrix(((m[0],m[3],m[6],m[9]),(m[1],m[4],m[7],m[10]),(m[2],m[5],m[8],m[11]),(0,0,0,1)))
+            j=JT[i];o.hide_render=False;o.matrix_world=CV@Matrix(((m[0],m[3],m[6],m[9]+j*.6),(m[1],m[4],m[7],m[10]+j),(m[2],m[5],m[8],m[11]),(0,0,0,1)))
     for i,c,op in f['m']:
         MATS[i][1].outputs[0].default_value=(*lin(c),1);MATS[i][2].outputs[0].default_value=op
 def shot(f,path):
@@ -219,7 +256,9 @@ def shot(f,path):
     po.location=CV@Vector(f['lp'][:3]);pl.energy=f['lp'][3]*9;po.hide_render=f['lp'][3]<=0
     grgb.outputs[0].default_value=gm_[1].outputs[0].default_value;rob.hide_render=not f['rain']
     if f['rain']: lluvia(f,e[12:15])
-    for g in GR+FD: g.hide_render=f['dt']
+    lo=OB[625];cortar(-lo.matrix_world.translation.y if not lo.hide_render and abs(lo.matrix_world.translation.z+.58)<.12 and abs(lo.matrix_world.translation.x)<.1 else None)
+    for g in GR: g.hide_render=bool(f['dt'] or g['no'])
+    for g in FD: g.hide_render=f['dt']
     for q,(o,x,y,z,en) in enumerate(IN):
         o.location=CV@Vector((x,y+f['HY'],z+f['HZ']));o.data.energy=en*(2.2 if md in('noc','fie') else 1);o.hide_render=f['dt'] or f['nr'] or f['t']<2.1
     for v_ in VN: v_.default_value=1.1 if md in('noc','fie') else 0
