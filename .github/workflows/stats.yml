@@ -25,6 +25,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Solo lo que usa (22/12): el repo pesa ~10 GB y bajarlo entero tarda 9-10 min, que cortaba la corrida antes de guardar.
+          sparse-checkout: |
+            /*
+            !/*/
+            /stats/
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v5
         with:

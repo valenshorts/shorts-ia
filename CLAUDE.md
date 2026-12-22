@@ -1,6 +1,7 @@
 # Boludatos (ex "El Porqué de Todo") — lo único que hay que leer al arrancar
 
-Canal de Shorts de curiosidades con puteadas argentinas (YouTube @elxqdetodoyt, IG/TikTok @elporquedetodo.ok).
+Canal de Shorts de curiosidades con puteadas argentinas (YouTube @elxqdetodoyt, IG @elporquedetodo.ok, TikTok @boludatos.ok).
+**Terror y truco están cancelados para este canal** (Valentín, 18/12): todo lo de truco va a Proyecto Truco. Los loops, también dados de baja.
 Todo lo mecánico lo hace `canal.py` (está en este repo). **Primer comando de cada chat: `python3 canal.py estado`**
 (cola de YouTube, id libre, día libre, grilla de TikTok, pedidos, corridas en rojo y notas pendientes).
 No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual: el estado y las reglas viven acá.
@@ -116,7 +117,7 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
 - **Canal aparte de truco:** todo en `truco3d/CANAL.md` (cola propia en truco3d/canal/, workflows "Conectar canal de
   truco" y "Canal de truco (subida diaria)"). No toca Boludatos.
 
-## Videos de truco 3D (Claude vs ChatGPT, serie)
+## Videos de truco 3D (para Proyecto Truco: en Boludatos NO se publican más)
 Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Blender + montaje
 (`python3 truco3d/hacer.py truco3d/guiones/<base>.json todo`). Ya salieron 175 y 176. Lo próximo: la final con el
 "montaje v3" (menos cosas en pantalla, zona segura). Las cartas son CC BY-SA 3.0: crédito siempre (campo `credito`).
@@ -167,6 +168,11 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
 
 ## Cómo hablarle
 Rioplatense, directo, con humor. Pasos listos para copiar y pegar. Un solo archivo para mostrar videos.
+
+## Workflows: bajar solo lo que se usa (22/12)
+El repo pesa ~10 GB y un `checkout` entero tarda 9-10 min. Todo workflow que no necesite los videos lleva `sparse-checkout`
+(copiar el de `stats.yml`); el que los necesite, `timeout-minutes` de 40 o más. Lo que se corta por tiempo figura como
+«cancelled», no como «failure», y puede perder lo que estaba guardando (por ejemplo, el token de TikTok o de Instagram).
 
 ## Trucos que siguen valiendo
 - `gh workflow run` no anda: canal.py usa la API REST. Un workflow recién pusheado da 404 unos segundos.
