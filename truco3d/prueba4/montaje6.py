@@ -1206,15 +1206,19 @@ def cuadro_sena(s, t, tl, D, ov, pts):
     if s.get("vio"):
         av = ease((tl - 0.9) / 0.25) * (1 - ease((tl - D + 0.2) / 0.2))
         if av > 0:
-            r_ = s["vio"][0]
-            ico = icono(r_, 74)
+            # 22/12: si la vieron dos, aparecen los dos ("LA VIERON QWEN Y DEEPSEEK")
+            vs = s["vio"]
+            icos = [icono(r_, 74) for r_ in vs]
             f = fuente("silkb", 30)
-            txt = f"LA VIO {CORTO[r_]}"
+            txt = ("LA VIO " if len(vs) == 1 else "LA VIERON ") + " Y ".join(CORTO[r_] for r_ in vs)
             tw = d.textlength(txt, font=f)
-            x = CX - (ico.width + 16 + tw) / 2
+            iw = sum(i.width for i in icos) + 8 * (len(icos) - 1)
+            x = CX - (iw + 16 + tw) / 2
             y = 160 + int(10 * (1 - ease_out((tl - 0.9) / 0.3)))
-            ov.alpha_composite(con_alfa(ico, av), (int(x), y))
-            texto_borde(d, (x + ico.width + 16, y + 20), txt, f, COL[r_] + (int(255 * av),), borde=3)
+            xi = x
+            for ico in icos:
+                ov.alpha_composite(con_alfa(ico, av), (int(xi), y)); xi += ico.width + 8
+            texto_borde(d, (x + iw + 16, y + 20), txt, f, COL[vs[0]] + (int(255 * av),), borde=3)
     return fin(lz, t, ov)
 
 def muestra_cartas(lz, ov, s, t):
