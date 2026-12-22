@@ -1,0 +1,60 @@
+name: Arquitectura 3D (render en Blender)
+# Solo corre en la rama arq-prueba cuando cambia arquitectura3d/lanzar.txt: "ancho alto muestras". Reparte los cuadros en 17
+# maquinas y deja el video sin textos en la rama arq-render (partes de 45 MB). No toca main ni Boludatos.
+on:
+  push:
+    branches: [arq-prueba]
+    paths: [arquitectura3d/lanzar.txt]
+permissions:
+  contents: write
+concurrency:
+  group: arq_render
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: arquitectura3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q bpy==5.3.1 numpy
+      - run: |
+          read W H S < arquitectura3d/lanzar.txt
+          python3 -W ignore arquitectura3d/blend.py arquitectura3d/esc5.xz out ${{ matrix.k }}/17 $W $H $S 2>&1 | grep -E "^[0-9]+ [0-9.]+$|rror|total|armado"
+          ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-${{ matrix.k }}
+          path: out/
+          retention-days: 3
+          compression-level: 0
+  juntar:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: arquitectura3d/lanzar.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c-*
+          path: todo
+          merge-multiple: true
+      - run: |
+          sudo apt-get install -y -q ffmpeg > /dev/null
+          mkdir sal; ls todo | sort > sal/cuadros.txt; wc -l sal/cuadros.txt
+          ffmpeg -v error -framerate 30 -pattern_type glob -i 'todo/*.jpg' -c:v libx264 -crf 11 -preset fast -g 30 -pix_fmt yuv420p base.mp4
+          ls -la base.mp4; split -b 45m -d base.mp4 sal/base.mp4.part
+          cd sal; git init -q -b arq-render; git config user.name shorts-bot; git config user.email shorts-bot@users.noreply.github.com
+          git add .; git commit -qm "Render base de arquitectura 3D"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arq-render
