@@ -2,8 +2,10 @@
 
   python3 truco3d/ia/pdf_duelo.py <nombre> <salida.pdf> ["bajada opcional"]
 """
-import base64, html, json, subprocess, sys
+import base64, html, io, json, subprocess, sys
 from pathlib import Path
+
+from PIL import Image
 
 AQUI = Path(__file__).resolve().parent
 e = html.escape
@@ -12,8 +14,14 @@ e = html.escape
 def main(nombre, salida, bajada=""):
     d = json.loads((AQUI.parent / "partidos" / f"{nombre}.json").read_text(encoding="utf-8"))
     N, fin = d["nombres"], d["final"]
-    img = lambda c: (f'<img src="data:image/png;base64,'
-                     f'{base64.b64encode((AQUI.parent / "cartas" / f"{c}.png").read_bytes()).decode()}">')
+    def img(c):
+        im = Image.open(AQUI.parent / "cartas" / f"{c}.png").convert("RGBA")
+        fondo = Image.new("RGB", im.size, "white")
+        fondo.paste(im, mask=im.getchannel("A"))
+        fondo.thumbnail((220, 340))
+        b = io.BytesIO()
+        fondo.save(b, "JPEG", quality=85)
+        return f'<img src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}">'
     filas, secciones, antes = [], [], {"claude": 0, "gpt": 0}
     for m in d["manos"]:
         ev_html = []
