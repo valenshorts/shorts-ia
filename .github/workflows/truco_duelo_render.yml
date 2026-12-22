@@ -1,0 +1,142 @@
+name: Truco mano a mano (render 1080 repartido y montaje)
+# Video de un partido real mano a mano (truco3d/partidos/<PARTIDO>.json, jugado con truco3d/ia/duelo.py): render 3D
+# 1920x1080 en 16 máquinas, montaje a 60 fps en 5 y unión con el audio. Las voces tienen que estar antes en
+# demo/truco/<PARTIDO>/voces (workflow "Voces del truco"). Se lanza al cambiar truco3d/prueba4/render_duelo.txt en una rama
+# claude/**. Resultado, en la misma rama: demo/truco/<PARTIDO>/video/<PARTIDO>.mp4.partNN (se juntan con cat) y hojas de
+# control. No publica nada.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/prueba4/render_duelo.txt]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truco-duelo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 16)
+        run: |
+          set -a; . truco3d/prueba4/render_duelo.txt; set +a
+          SHARD=${{ matrix.k }}/16 R6="$GITHUB_WORKSPACE/r" python3 truco3d/prueba4/render_duelo.py
+          find r -type l -delete
+          rm -f r/trab_*.json r/guion_*.json r/log_*.txt
+          cat r/FALLAS* 2>/dev/null || echo "sin fallas"
+          test -z "$(ls r/FALLAS* 2>/dev/null)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.k }}
+          path: r/
+          retention-days: 7
+          compression-level: 0
+
+  montaje:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      matrix:
+        partes: ["0,1,2,3", "4,5,6,7", "8,9,10,11", "12,13,14,15", "16,17,18,19"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}        # lo último de la rama: las voces pueden llegar mientras se renderiza
+          sparse-checkout: |
+            truco3d
+            demo/truco/sonidos
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          path: r
+          merge-multiple: true
+      - name: Montaje (partes ${{ matrix.partes }} de 20)
+        env:
+          R6: ${{ github.workspace }}/r
+          PARTES: "20"
+          SOLO_PARTES: ${{ matrix.partes }}
+        run: |
+          set -a; . truco3d/prueba4/render_duelo.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO
+          SOLO=enlaces python3 truco3d/prueba4/render_duelo.py
+          mkdir -p s
+          python3 truco3d/prueba4/montaje_duelo.py demo/truco/$PARTIDO/voces s/$PARTIDO.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ strategy.job-index }}
+          path: s/*.mp4
+          retention-days: 7
+          compression-level: 0
+
+  unir:
+    needs: montaje
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}        # lo último de la rama: las voces pueden llegar mientras se renderiza
+          sparse-checkout: |
+            truco3d
+            demo/truco/sonidos
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          path: r
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          path: s
+          merge-multiple: true
+      - name: Unir, medir y sacar la hoja de control
+        env:
+          R6: ${{ github.workspace }}/r
+          PARTES: "20"
+        run: |
+          set -a; . truco3d/prueba4/render_duelo.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO
+          SOLO=enlaces python3 truco3d/prueba4/render_duelo.py
+          UNIR=1 python3 truco3d/prueba4/montaje_duelo.py demo/truco/$PARTIDO/voces s/$PARTIDO.mp4
+          D=demo/truco/$PARTIDO/video
+          rm -rf $D; mkdir -p $D
+          split -b 45M -d -a 2 s/$PARTIDO.mp4 $D/$PARTIDO.mp4.part
+          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 s/$PARTIDO.mp4
+          ffmpeg -hide_banner -nostats -i s/$PARTIDO.mp4 -vn -af ebur128 -f null - 2>&1 | tail -12
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add $D
+          git commit -qm "Video del partido $PARTIDO (sin publicar)"
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
+          exit 1

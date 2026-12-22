@@ -506,8 +506,8 @@ CAMS = {
     "WIDE": ((-2.4, -2.9, 2.85), (0.05, 0.15, 0.85), 27),
     "WIDE2": ((2.55, -3.05, 2.25), (-0.05, 0.1, 0.92), 27),
     # 17/12 (3): toma alta en diagonal, como la de Santi (se ve la mesa entera y las sillas)
-    "ALTA": ((-2.0, -2.5, 3.1), (0.02, 0.06, 0.80), 30),
-    "ALTA2": ((2.05, -2.45, 3.1), (-0.02, 0.06, 0.80), 30),
+    "ALTA": ((-2.0, -2.5, 3.1), (-0.02, 0.06, 0.80), 29),
+    "ALTA2": ((2.05, -2.45, 3.1), (0.02, 0.06, 0.80), 29),
     # 19/12: vertical de verdad (1080x1920) para los Shorts: la misma diagonal, más alta, con la mesa arriba del
     # medio y lugar abajo para los subtítulos y las cartas de cada uno
     "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21),
@@ -517,7 +517,7 @@ for k in ORDEN:
     CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)
     opuesto = ORDEN[1 - ORDEN.index(k)]
     # primera persona del que piensa: el rival enfrente y TODAS las cartas tiradas a la vista, arriba de los subtítulos
-    CAMS["POV_" + k] = (tuple(P(k, JUG[k]["R"] + 0.12, 1.86)), tuple(P(opuesto, 0.72, 0.84)), 24)
+    CAMS["POV_" + k] = (tuple(P(k, JUG[k]["R"] + 0.12, 1.86)), tuple(P(opuesto, 0.72, 0.77)), 24)
 def poner_cam(nombre):
     # 17/12 (3): un trabajo puede traer la cámara a mano, [loc, mira, lente] (para el giro del reparto)
     loc, mira, lens = CAMS[nombre] if isinstance(nombre, str) else nombre
