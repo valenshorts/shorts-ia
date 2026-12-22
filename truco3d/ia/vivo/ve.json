@@ -1,6 +1,5 @@
 {
- "partida": "prueba",
+ "partida": "opus1",
  "n": 1,
- "texto": "TURNO 1\nEs una prueba de conexión.\n\nJugadas legales (copiá una EXACTA):\n- hola\n- chau",
- "i": 2
+ "texto": "TURNO 1\nMANO 1. Marcador: vos (Opus 5.5) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 1 de copa, 11 de oro, 5 de basto. Tu envido: 5.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Envido! Arranquemos con ganas, che.\"\n\nOpus 5.6 te cantó ENVIDO (cadena: envido; querido vale 2).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero\n- cantar envido\n- cantar real envido\n- cantar falta envido"
 }
