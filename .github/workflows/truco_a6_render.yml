@@ -1,0 +1,49 @@
+name: Truco de a 6 (render 1080 repartido)
+# Render 3D 1920x1080 del partido de a 6 (truco3d/prueba4/render6.py), repartido en 20 máquinas.
+# Se lanza al subir a la rama truco-a6-render (el archivo render6.txt dice qué partido y qué manos).
+# Cada parte deja sus PNG como artifact r6-<k> (los giros repetidos se enlazan al bajarlos, no se suben dos veces).
+on:
+  push:
+    branches: [truco-a6-render]
+    paths: [truco3d/prueba4/render6.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar Blender (bpy)
+        run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 20)
+        run: |
+          set -a; . truco3d/prueba4/render6.txt; set +a
+          mkdir -p "$GITHUB_WORKSPACE/r6"
+          [ -n "${POV_JSON:-}" ] && cp "truco3d/prueba4/$POV_JSON" "$GITHUB_WORKSPACE/r6/pov.json"
+          cd truco3d/prueba4
+          SHARD=${{ matrix.k }}/20 R6="$GITHUB_WORKSPACE/r6" python3 render6.py
+          find "$GITHUB_WORKSPACE/r6" -type l -delete
+          rm -f "$GITHUB_WORKSPACE"/r6/trab_*.json
+          ls "$GITHUB_WORKSPACE/r6" | wc -l
+          cat "$GITHUB_WORKSPACE/r6/FALLAS.txt" 2>/dev/null | tail -40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r6-${{ matrix.k }}
+          path: r6/
+          retention-days: 7
+          compression-level: 0

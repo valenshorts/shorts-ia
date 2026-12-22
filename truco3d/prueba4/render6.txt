@@ -1,0 +1,3 @@
+PARTIDO=a6_partido.json
+MANOS=
+POV_JSON=
