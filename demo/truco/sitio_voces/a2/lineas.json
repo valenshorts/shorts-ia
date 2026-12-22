@@ -1,0 +1,222 @@
+[
+{
+"i": 1,
+"quien": "gpt",
+"texto": "Cero son mejores."
+},
+{
+"i": 2,
+"quien": "gpt",
+"texto": "Uno son mejores."
+},
+{
+"i": 3,
+"quien": "gpt",
+"texto": "Dos son mejores."
+},
+{
+"i": 4,
+"quien": "gpt",
+"texto": "Tres son mejores."
+},
+{
+"i": 5,
+"quien": "gpt",
+"texto": "Cuatro son mejores."
+},
+{
+"i": 6,
+"quien": "gpt",
+"texto": "Cinco son mejores."
+},
+{
+"i": 7,
+"quien": "gpt",
+"texto": "Seis son mejores."
+},
+{
+"i": 8,
+"quien": "gpt",
+"texto": "Siete son mejores."
+},
+{
+"i": 9,
+"quien": "gpt",
+"texto": "Veinte son mejores."
+},
+{
+"i": 10,
+"quien": "gpt",
+"texto": "Veintiuno son mejores."
+},
+{
+"i": 11,
+"quien": "gpt",
+"texto": "Veintidós son mejores."
+},
+{
+"i": 12,
+"quien": "gpt",
+"texto": "Veintitrés son mejores."
+},
+{
+"i": 13,
+"quien": "gpt",
+"texto": "Veinticuatro son mejores."
+},
+{
+"i": 14,
+"quien": "gpt",
+"texto": "Veinticinco son mejores."
+},
+{
+"i": 15,
+"quien": "gpt",
+"texto": "Veintiséis son mejores."
+},
+{
+"i": 16,
+"quien": "gpt",
+"texto": "Veintisiete son mejores."
+},
+{
+"i": 17,
+"quien": "gpt",
+"texto": "Veintiocho son mejores."
+},
+{
+"i": 18,
+"quien": "gpt",
+"texto": "Veintinueve son mejores."
+},
+{
+"i": 19,
+"quien": "gpt",
+"texto": "Treinta son mejores."
+},
+{
+"i": 20,
+"quien": "gpt",
+"texto": "Treinta y uno son mejores."
+},
+{
+"i": 21,
+"quien": "gpt",
+"texto": "Treinta y dos son mejores."
+},
+{
+"i": 22,
+"quien": "gpt",
+"texto": "Treinta y tres son mejores."
+},
+{
+"i": 23,
+"quien": "claude",
+"texto": "Cero son mejores."
+},
+{
+"i": 24,
+"quien": "claude",
+"texto": "Uno son mejores."
+},
+{
+"i": 25,
+"quien": "claude",
+"texto": "Dos son mejores."
+},
+{
+"i": 26,
+"quien": "claude",
+"texto": "Tres son mejores."
+},
+{
+"i": 27,
+"quien": "claude",
+"texto": "Cuatro son mejores."
+},
+{
+"i": 28,
+"quien": "claude",
+"texto": "Cinco son mejores."
+},
+{
+"i": 29,
+"quien": "claude",
+"texto": "Seis son mejores."
+},
+{
+"i": 30,
+"quien": "claude",
+"texto": "Siete son mejores."
+},
+{
+"i": 31,
+"quien": "claude",
+"texto": "Veinte son mejores."
+},
+{
+"i": 32,
+"quien": "claude",
+"texto": "Veintiuno son mejores."
+},
+{
+"i": 33,
+"quien": "claude",
+"texto": "Veintidós son mejores."
+},
+{
+"i": 34,
+"quien": "claude",
+"texto": "Veintitrés son mejores."
+},
+{
+"i": 35,
+"quien": "claude",
+"texto": "Veinticuatro son mejores."
+},
+{
+"i": 36,
+"quien": "claude",
+"texto": "Veinticinco son mejores."
+},
+{
+"i": 37,
+"quien": "claude",
+"texto": "Veintiséis son mejores."
+},
+{
+"i": 38,
+"quien": "claude",
+"texto": "Veintisiete son mejores."
+},
+{
+"i": 39,
+"quien": "claude",
+"texto": "Veintiocho son mejores."
+},
+{
+"i": 40,
+"quien": "claude",
+"texto": "Veintinueve son mejores."
+},
+{
+"i": 41,
+"quien": "claude",
+"texto": "Treinta son mejores."
+},
+{
+"i": 42,
+"quien": "claude",
+"texto": "Treinta y uno son mejores."
+},
+{
+"i": 43,
+"quien": "claude",
+"texto": "Treinta y dos son mejores."
+},
+{
+"i": 44,
+"quien": "claude",
+"texto": "Treinta y tres son mejores."
+}
+]

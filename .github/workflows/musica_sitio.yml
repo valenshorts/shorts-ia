@@ -1,0 +1,46 @@
+name: Música del sitio de truco (ElevenLabs Music)
+# Genera la música de fondo del sitio de torneos con Eleven Music. Lee demo/truco/sitio_musica/musica.json
+# ([{nombre, ms, prompt}]) y guarda <nombre>.mp3 al lado. Corre al pushear ese json (o a mano).
+on:
+  workflow_dispatch:
+  push:
+    paths: ["demo/truco/sitio_musica/musica.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  musica:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar
+        env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from pathlib import Path
+          base = Path("demo/truco/sitio_musica")
+          for t in json.loads((base / "musica.json").read_text(encoding="utf-8")):
+              out = base / (t["nombre"] + ".mp3")
+              if out.exists():
+                  print("ya está", out); continue
+              body = {"prompt": t["prompt"], "music_length_ms": t["ms"], "model_id": "music_v1", "force_instrumental": True}
+              req = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128",
+                  data=json.dumps(body).encode(), headers={"xi-api-key": os.environ["ELEVEN_API_KEY"].strip(), "Content-Type": "application/json"})
+              try:
+                  out.write_bytes(urllib.request.urlopen(req, timeout=600).read()); print("ok", out, out.stat().st_size)
+              except urllib.error.HTTPError as e:
+                  msg = e.read()[:500]
+                  print("ERROR", t["nombre"], e.code, msg)
+                  if b"music_generation" in msg:
+                      print("::warning::La API key de ElevenLabs no tiene el permiso music_generation. Activarlo en elevenlabs.io > API Keys y volver a correr.")
+                      raise SystemExit(0)
+                  raise SystemExit(1)
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add demo/truco/sitio_musica/*.mp3 && git commit -m "Música del sitio de truco (Eleven Music)" && git push || echo "nada nuevo"
