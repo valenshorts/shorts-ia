@@ -6,3 +6,9 @@ Three.js filmado con Chromium. Voz: `demo/b3d/arq_norte/voces/01.wav` (ElevenLab
 2. `python3 film2.py still 5 10 20` (hoja de control) o `film2.py full 0 1908` (video sin audio). La ruta está fija en /home/claude/arqtest.
 3. `python3 mix.py` (voz + música + efectos de earshot en `a/`) y unir con ffmpeg.
 Sol con ángulos reales de Buenos Aires: 18 h de enero 24°, mediodía de diciembre 79°, mediodía de junio 32°.
+
+## Terminación (22/12)
+1. `blend.py` se renderiza en GitHub (`lanzar.txt`). Si falla solo la unión, poner el id de la corrida en `juntar.txt`: no re-renderiza.
+2. Bajar `base.mp4.part*` y `cuadros.txt` de `arq-render`, extraer a `base/` (cada cuadro lleva el número de `cuadros.txt` + 1).
+3. `ov.py` + `ov.html` + `comp.py`: subtítulos, carteles y capítulos. `musica5.py` + `mix5.py`: música y mezcla.
+La voz ya está paga (`demo/b3d/arq_lote/voces/01.wav`): no regenerarla.
