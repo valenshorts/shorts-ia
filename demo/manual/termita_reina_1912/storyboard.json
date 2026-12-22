@@ -1,328 +1,328 @@
 {
- "id": "213",
- "title": "La reina de las termitas pone 20 mil huevos por día",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "Esta hija de puta es la reina de las termitas, la gorda más servida del reino."
-  },
-  {
-   "key": "panza",
-   "text": "Tiene la panza tan hinchada que no se puede ni mover, la concha de la lora."
-  },
-  {
-   "key": "huevos",
-   "text": "Pone hasta veinte mil huevos por día: uno cada cuatro segundos, la muy máquina."
-  },
-  {
-   "key": "servida",
-   "text": "Las obreras le dan de comer en la boca y la limpian enterita, la muy chanta."
-  },
-  {
-   "key": "rey",
-   "text": "Y tiene un rey que se queda al lado toda la vida, no como el zángano, forro."
-  },
-  {
-   "key": "vida",
-   "text": "Ella puede vivir veinte años, y las obreras se mueren en un par, la puta madre."
-  },
-  {
-   "key": "casa",
-   "text": "Y su ejército se morfa la madera de tu casa desde adentro, sin que te des cuenta, sorete."
-  },
-  {
-   "key": "cierre",
-   "text": "No se mueve, la atienden y come en la cama. Sos vos un domingo, papafrita."
-  }
- ],
- "keywords": [
-  "gorda",
-  "reino",
-  "panza",
-  "veinte mil",
-  "cuatro segundos",
-  "obreras",
-  "boca",
-  "rey",
-  "veinte años",
-  "madera",
-  "casa",
-  "domingo"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/tuba.wav",
-   "escena": 0,
-   "palabra": "gorda",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/infla.wav",
-   "escena": 1,
-   "palabra": "hinchada",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/tictac.wav",
-   "escena": 2,
-   "palabra": "segundos",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/nam.wav",
-   "escena": 3,
-   "palabra": "boca",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/fanfarria.wav",
-   "escena": 4,
-   "palabra": "rey",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/campana.wav",
-   "escena": 5,
-   "palabra": "mueren",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/mordisqueo.wav",
-   "escena": 6,
-   "palabra": "madera",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ronquido.wav",
-   "escena": 7,
-   "palabra": "domingo",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "213",
   "title": "La reina de las termitas pone 20 mil huevos por día",
-  "yt_title": "Pone 20.000 huevos por día y no se levanta de la cama 👑",
-  "narration": "Tiene la panza tan hinchada que no se puede ni mover, la concha de la lora. Pone hasta veinte mil huevos por día: uno cada cuatro segundos, la muy máquina. Las obreras le dan de comer en la boca y la limpian enterita, la muy chanta. Y tiene un rey que se queda al lado toda la vida, no como el zángano, forro. Ella puede vivir veinte años, y las obreras se mueren en un par, la puta madre. Y su ejército se morfa la madera de tu casa desde adentro, sin que te des cuenta, sorete. No se mueve, la atienden y come en la cama. Sos vos un domingo, papafrita.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon la reina de las termitas"
-   }
+    {
+      "key": "hook",
+      "text": "Esta hija de puta es la reina de las termitas, la gorda más servida del reino."
+    },
+    {
+      "key": "panza",
+      "text": "Tiene la panza tan hinchada que no se puede ni mover, la concha de la lora."
+    },
+    {
+      "key": "huevos",
+      "text": "Pone hasta veinte mil huevos por día: uno cada cuatro segundos, la muy máquina."
+    },
+    {
+      "key": "servida",
+      "text": "Las obreras le dan de comer en la boca y la limpian enterita, la muy chanta."
+    },
+    {
+      "key": "rey",
+      "text": "Y tiene un rey que se queda al lado toda la vida, no como el zángano, forro."
+    },
+    {
+      "key": "vida",
+      "text": "Ella puede vivir veinte años, y las obreras se mueren en un par, la puta madre."
+    },
+    {
+      "key": "casa",
+      "text": "Y su ejército se morfa la madera de tu casa desde adentro, sin que te des cuenta, sorete."
+    },
+    {
+      "key": "cierre",
+      "text": "No se mueve, la atienden y come en la cama. Sos vos un domingo, papafrita."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "termitas",
-   "reina",
-   "insectos",
-   "bichos"
+  "keywords": [
+    "gorda",
+    "reino",
+    "panza",
+    "veinte mil",
+    "cuatro segundos",
+    "obreras",
+    "boca",
+    "rey",
+    "veinte años",
+    "madera",
+    "casa",
+    "domingo"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "gorda",
-   "veinte mil"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho tiene la panza tan inflada que no se mueve, pone un huevo cada 4 segundos y lo atienden en la cama 👑 Sos vos un domingo. ¿Qué bicho querés que putee? 👇 #termitas #insectos #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/tuba.wav",
+      "escena": 0,
+      "palabra": "gorda",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/infla.wav",
+      "escena": 1,
+      "palabra": "hinchada",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/tictac.wav",
+      "escena": 2,
+      "palabra": "segundos",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/nam.wav",
+      "escena": 3,
+      "palabra": "boca",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/fanfarria.wav",
+      "escena": 4,
+      "palabra": "rey",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/campana.wav",
+      "escena": 5,
+      "palabra": "mueren",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/mordisqueo.wav",
+      "escena": 6,
+      "palabra": "madera",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ronquido.wav",
+      "escena": 7,
+      "palabra": "domingo",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "La reina de las termitas pone 20 mil huevos por día",
+    "yt_title": "Pone 20.000 huevos por día y no se levanta de la cama 👑",
+    "narration": "Tiene la panza tan hinchada que no se puede ni mover, la concha de la lora. Pone hasta veinte mil huevos por día: uno cada cuatro segundos, la muy máquina. Las obreras le dan de comer en la boca y la limpian enterita, la muy chanta. Y tiene un rey que se queda al lado toda la vida, no como el zángano, forro. Ella puede vivir veinte años, y las obreras se mueren en un par, la puta madre. Y su ejército se morfa la madera de tu casa desde adentro, sin que te des cuenta, sorete. No se mueve, la atienden y come en la cama. Sos vos un domingo, papafrita.",
+    "scenes": [
+      {
+        "image": "cartoon la reina de las termitas"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "termitas",
+      "reina",
+      "insectos",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "gorda",
+      "veinte mil"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho tiene la panza tan inflada que no se mueve, pone un huevo cada 4 segundos y lo atienden en la cama 👑 Sos vos un domingo. ¿Qué bicho querés que putee? 👇 #termitas #insectos #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2027-01-04"
+  }
 }

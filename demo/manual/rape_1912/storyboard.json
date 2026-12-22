@@ -1,329 +1,329 @@
 {
- "id": "207",
- "title": "El rape abisal: el macho se pega a la hembra y se derrite",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "Este hijo de puta del fondo del mar tiene el amor más tóxico del planeta."
-  },
-  {
-   "key": "cana",
-   "text": "Es el rape abisal: vive donde no llega la luz y lleva una caña con una lucecita en la cabeza para pescar, la muy chanta."
-  },
-  {
-   "key": "macho",
-   "text": "Esa es la hembra. El macho es un bichito diminuto, la concha de la lora."
-  },
-  {
-   "key": "muerde",
-   "text": "Cuando la encuentra, le muerde la panza y no la suelta nunca más, el pegote de mierda."
-  },
-  {
-   "key": "funde",
-   "text": "Se le funde el cuerpo con el de ella: comparten hasta la sangre, forro."
-  },
-  {
-   "key": "saquito",
-   "text": "Se le atrofian los ojos y casi todos los órganos, y queda colgando como un saquito de esperma, la puta madre."
-  },
-  {
-   "key": "varios",
-   "text": "Y la hembra puede tener varios machos colgados a la vez, la muy turra."
-  },
-  {
-   "key": "cierre",
-   "text": "Se pegó a la mina y se le borró la personalidad. Te suena, ¿no, pollerudo?"
-  }
- ],
- "keywords": [
-  "tóxico",
-  "luz",
-  "caña",
-  "lucecita",
-  "hembra",
-  "diminuto",
-  "panza",
-  "sangre",
-  "ojos",
-  "órganos",
-  "saquito",
-  "varios",
-  "personalidad"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/sting.wav",
-   "escena": 0,
-   "palabra": "tóxico",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ding.wav",
-   "escena": 1,
-   "palabra": "lucecita",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/chirrido.wav",
-   "escena": 2,
-   "palabra": "diminuto",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/mordida.wav",
-   "escena": 3,
-   "palabra": "muerde",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/slime.wav",
-   "escena": 4,
-   "palabra": "funde",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/desinfla.wav",
-   "escena": 5,
-   "palabra": "saquito",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/campana.wav",
-   "escena": 6,
-   "palabra": "varios",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/latigo.wav",
-   "escena": 7,
-   "palabra": "pollerudo",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "207",
   "title": "El rape abisal: el macho se pega a la hembra y se derrite",
-  "yt_title": "El macho se pega a la mina y SE DERRITE 🐟💀",
-  "narration": "Es el rape abisal: vive donde no llega la luz y lleva una caña con una lucecita en la cabeza para pescar, la muy chanta. Esa es la hembra. El macho es un bichito diminuto, la concha de la lora. Cuando la encuentra, le muerde la panza y no la suelta nunca más, el pegote de mierda. Se le funde el cuerpo con el de ella: comparten hasta la sangre, forro. Se le atrofian los ojos y casi todos los órganos, y queda colgando como un saquito de esperma, la puta madre. Y la hembra puede tener varios machos colgados a la vez, la muy turra. Se pegó a la mina y se le borró la personalidad. Te suena, ¿no, pollerudo?",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el rape abisal el macho "
-   }
+    {
+      "key": "hook",
+      "text": "Este hijo de puta del fondo del mar tiene el amor más tóxico del planeta."
+    },
+    {
+      "key": "cana",
+      "text": "Es el rape abisal: vive donde no llega la luz y lleva una caña con una lucecita en la cabeza para pescar, la muy chanta."
+    },
+    {
+      "key": "macho",
+      "text": "Esa es la hembra. El macho es un bichito diminuto, la concha de la lora."
+    },
+    {
+      "key": "muerde",
+      "text": "Cuando la encuentra, le muerde la panza y no la suelta nunca más, el pegote de mierda."
+    },
+    {
+      "key": "funde",
+      "text": "Se le funde el cuerpo con el de ella: comparten hasta la sangre, forro."
+    },
+    {
+      "key": "saquito",
+      "text": "Se le atrofian los ojos y casi todos los órganos, y queda colgando como un saquito de esperma, la puta madre."
+    },
+    {
+      "key": "varios",
+      "text": "Y la hembra puede tener varios machos colgados a la vez, la muy turra."
+    },
+    {
+      "key": "cierre",
+      "text": "Se pegó a la mina y se le borró la personalidad. Te suena, ¿no, pollerudo?"
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "rape abisal",
-   "pez",
-   "mar profundo",
-   "bichos"
+  "keywords": [
+    "tóxico",
+    "luz",
+    "caña",
+    "lucecita",
+    "hembra",
+    "diminuto",
+    "panza",
+    "sangre",
+    "ojos",
+    "órganos",
+    "saquito",
+    "varios",
+    "personalidad"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "tóxico",
-   "pollerudo"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho del fondo del mar se pega a la mina, se derrite y termina siendo un saquito colgando 🐟💀 El amor más tóxico del planeta. ¿Qué bicho querés que putee? 👇 #rape #peces #mar #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/sting.wav",
+      "escena": 0,
+      "palabra": "tóxico",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 1,
+      "palabra": "lucecita",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/chirrido.wav",
+      "escena": 2,
+      "palabra": "diminuto",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/mordida.wav",
+      "escena": 3,
+      "palabra": "muerde",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/slime.wav",
+      "escena": 4,
+      "palabra": "funde",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/desinfla.wav",
+      "escena": 5,
+      "palabra": "saquito",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/campana.wav",
+      "escena": 6,
+      "palabra": "varios",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/latigo.wav",
+      "escena": 7,
+      "palabra": "pollerudo",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El rape abisal: el macho se pega a la hembra y se derrite",
+    "yt_title": "El macho se pega a la mina y SE DERRITE 🐟💀",
+    "narration": "Es el rape abisal: vive donde no llega la luz y lleva una caña con una lucecita en la cabeza para pescar, la muy chanta. Esa es la hembra. El macho es un bichito diminuto, la concha de la lora. Cuando la encuentra, le muerde la panza y no la suelta nunca más, el pegote de mierda. Se le funde el cuerpo con el de ella: comparten hasta la sangre, forro. Se le atrofian los ojos y casi todos los órganos, y queda colgando como un saquito de esperma, la puta madre. Y la hembra puede tener varios machos colgados a la vez, la muy turra. Se pegó a la mina y se le borró la personalidad. Te suena, ¿no, pollerudo?",
+    "scenes": [
+      {
+        "image": "cartoon el rape abisal el macho "
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "rape abisal",
+      "pez",
+      "mar profundo",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "tóxico",
+      "pollerudo"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho del fondo del mar se pega a la mina, se derrite y termina siendo un saquito colgando 🐟💀 El amor más tóxico del planeta. ¿Qué bicho querés que putee? 👇 #rape #peces #mar #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-28"
+  }
 }

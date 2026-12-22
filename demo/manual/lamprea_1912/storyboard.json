@@ -1,330 +1,330 @@
 {
- "id": "209",
- "title": "La lamprea: chupasangre más vieja que los dinosaurios",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "La lamprea es la hija de puta más fea que vas a ver hoy."
-  },
-  {
-   "key": "boca",
-   "text": "No tiene mandíbula: tiene una ventosa redonda llena de dientes en círculos, la concha de la lora."
-  },
-  {
-   "key": "chupa",
-   "text": "Se pega a un pez, le raspa la piel con la lengua y le chupa la sangre, la muy vampira."
-  },
-  {
-   "key": "vieja",
-   "text": "Existe hace más de trescientos millones de años: es más vieja que los dinosaurios, la vieja de mierda."
-  },
-  {
-   "key": "huesos",
-   "text": "Y no tiene huesos: es todo cartílago, como tu oreja, gil de goma."
-  },
-  {
-   "key": "rey",
-   "text": "Dicen que un rey de Inglaterra se murió por morfar demasiadas lampreas, el muy goloso."
-  },
-  {
-   "key": "reina",
-   "text": "Y para la coronación de la reina Isabel le hicieron un pastel de lamprea, la puta madre."
-  },
-  {
-   "key": "cierre",
-   "text": "Fea, chupasangre y la comen los reyes. Como tu ex, papafrita."
-  }
- ],
- "keywords": [
-  "fea",
-  "mandíbula",
-  "ventosa",
-  "dientes",
-  "sangre",
-  "trescientos millones",
-  "dinosaurios",
-  "cartílago",
-  "oreja",
-  "rey",
-  "Inglaterra",
-  "reina",
-  "pastel",
-  "ex"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/buzzer.wav",
-   "escena": 0,
-   "palabra": "fea",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ventosa.wav",
-   "escena": 1,
-   "palabra": "ventosa",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/slurp.wav",
-   "escena": 2,
-   "palabra": "chupa",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/rugido.wav",
-   "escena": 3,
-   "palabra": "dinosaurios",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/boing.wav",
-   "escena": 4,
-   "palabra": "oreja",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/campana.wav",
-   "escena": 5,
-   "palabra": "murió",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/fanfarria.wav",
-   "escena": 6,
-   "palabra": "reina",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/latigo.wav",
-   "escena": 7,
-   "palabra": "ex",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "209",
   "title": "La lamprea: chupasangre más vieja que los dinosaurios",
-  "yt_title": "La chupasangre más vieja que los DINOSAURIOS 🩸",
-  "narration": "No tiene mandíbula: tiene una ventosa redonda llena de dientes en círculos, la concha de la lora. Se pega a un pez, le raspa la piel con la lengua y le chupa la sangre, la muy vampira. Existe hace más de trescientos millones de años: es más vieja que los dinosaurios, la vieja de mierda. Y no tiene huesos: es todo cartílago, como tu oreja, gil de goma. Dicen que un rey de Inglaterra se murió por morfar demasiadas lampreas, el muy goloso. Y para la coronación de la reina Isabel le hicieron un pastel de lamprea, la puta madre. Fea, chupasangre y la comen los reyes. Como tu ex, papafrita.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon la lamprea chupasangre m"
-   }
+    {
+      "key": "hook",
+      "text": "La lamprea es la hija de puta más fea que vas a ver hoy."
+    },
+    {
+      "key": "boca",
+      "text": "No tiene mandíbula: tiene una ventosa redonda llena de dientes en círculos, la concha de la lora."
+    },
+    {
+      "key": "chupa",
+      "text": "Se pega a un pez, le raspa la piel con la lengua y le chupa la sangre, la muy vampira."
+    },
+    {
+      "key": "vieja",
+      "text": "Existe hace más de trescientos millones de años: es más vieja que los dinosaurios, la vieja de mierda."
+    },
+    {
+      "key": "huesos",
+      "text": "Y no tiene huesos: es todo cartílago, como tu oreja, gil de goma."
+    },
+    {
+      "key": "rey",
+      "text": "Dicen que un rey de Inglaterra se murió por morfar demasiadas lampreas, el muy goloso."
+    },
+    {
+      "key": "reina",
+      "text": "Y para la coronación de la reina Isabel le hicieron un pastel de lamprea, la puta madre."
+    },
+    {
+      "key": "cierre",
+      "text": "Fea, chupasangre y la comen los reyes. Como tu ex, papafrita."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "lamprea",
-   "pez",
-   "bichos",
-   "animales"
+  "keywords": [
+    "fea",
+    "mandíbula",
+    "ventosa",
+    "dientes",
+    "sangre",
+    "trescientos millones",
+    "dinosaurios",
+    "cartílago",
+    "oreja",
+    "rey",
+    "Inglaterra",
+    "reina",
+    "pastel",
+    "ex"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "fea",
-   "chupa la sangre"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho no tiene mandíbula, tiene una ventosa llena de dientes, chupa sangre y es más viejo que los dinosaurios 🩸 Y los reyes lo comían. ¿Qué bicho querés que putee? 👇 #lamprea #peces #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/buzzer.wav",
+      "escena": 0,
+      "palabra": "fea",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ventosa.wav",
+      "escena": 1,
+      "palabra": "ventosa",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/slurp.wav",
+      "escena": 2,
+      "palabra": "chupa",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/rugido.wav",
+      "escena": 3,
+      "palabra": "dinosaurios",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/boing.wav",
+      "escena": 4,
+      "palabra": "oreja",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/campana.wav",
+      "escena": 5,
+      "palabra": "murió",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/fanfarria.wav",
+      "escena": 6,
+      "palabra": "reina",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/latigo.wav",
+      "escena": 7,
+      "palabra": "ex",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "La lamprea: chupasangre más vieja que los dinosaurios",
+    "yt_title": "La chupasangre más vieja que los DINOSAURIOS 🩸",
+    "narration": "No tiene mandíbula: tiene una ventosa redonda llena de dientes en círculos, la concha de la lora. Se pega a un pez, le raspa la piel con la lengua y le chupa la sangre, la muy vampira. Existe hace más de trescientos millones de años: es más vieja que los dinosaurios, la vieja de mierda. Y no tiene huesos: es todo cartílago, como tu oreja, gil de goma. Dicen que un rey de Inglaterra se murió por morfar demasiadas lampreas, el muy goloso. Y para la coronación de la reina Isabel le hicieron un pastel de lamprea, la puta madre. Fea, chupasangre y la comen los reyes. Como tu ex, papafrita.",
+    "scenes": [
+      {
+        "image": "cartoon la lamprea chupasangre m"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "lamprea",
+      "pez",
+      "bichos",
+      "animales"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "fea",
+      "chupa la sangre"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho no tiene mandíbula, tiene una ventosa llena de dientes, chupa sangre y es más viejo que los dinosaurios 🩸 Y los reyes lo comían. ¿Qué bicho querés que putee? 👇 #lamprea #peces #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-31"
+  }
 }

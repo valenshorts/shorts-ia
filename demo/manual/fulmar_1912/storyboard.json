@@ -1,329 +1,329 @@
 {
- "id": "210",
- "title": "El fulmar: el pichón te vomita aceite podrido",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "Este hijo de puta te vomita encima apenas te acercás, boludo."
-  },
-  {
-   "key": "pichon",
-   "text": "Es el fulmar, un pájaro de mar, y el pichón es una bolita de plumas re tierna, la concha de la lora."
-  },
-  {
-   "key": "chorro",
-   "text": "Pero si te acercás al nido, te tira un chorro de vómito naranja en la cara, el muy chancho."
-  },
-  {
-   "key": "aceite",
-   "text": "Y no es vómito común: es un aceite del estómago que apesta a pescado podrido, forro de mierda."
-  },
-  {
-   "key": "plumas",
-   "text": "A otros pájaros les engrasa las plumas y no pueden volar más. A veces se mueren, la puta madre."
-  },
-  {
-   "key": "olor",
-   "text": "Y el olor te queda encima por semanas, el sorete."
-  },
-  {
-   "key": "nombre",
-   "text": "Fulmar viene del nórdico antiguo y quiere decir gaviota podrida. Ni los vikingos lo bancaban."
-  },
-  {
-   "key": "cierre",
-   "text": "Un bebé que te vomita cuando lo querés alzar. Como tu sobrino, gil de goma."
-  }
- ],
- "keywords": [
-  "vomita",
-  "pájaro",
-  "tierna",
-  "nido",
-  "naranja",
-  "aceite",
-  "podrido",
-  "plumas",
-  "volar",
-  "semanas",
-  "gaviota podrida",
-  "vikingos",
-  "sobrino"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/vomito.wav",
-   "escena": 0,
-   "palabra": "vomita",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/aww.wav",
-   "escena": 1,
-   "palabra": "tierna",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/chorro.wav",
-   "escena": 2,
-   "palabra": "chorro",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/moscas.wav",
-   "escena": 3,
-   "palabra": "podrido",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/caida.wav",
-   "escena": 4,
-   "palabra": "volar",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/buzzer.wav",
-   "escena": 5,
-   "palabra": "semanas",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/cuerno.wav",
-   "escena": 6,
-   "palabra": "vikingos",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/risa_bebe.wav",
-   "escena": 7,
-   "palabra": "sobrino",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "210",
   "title": "El fulmar: el pichón te vomita aceite podrido",
-  "yt_title": "El pichón que te VOMITA aceite podrido 🤮",
-  "narration": "Es el fulmar, un pájaro de mar, y el pichón es una bolita de plumas re tierna, la concha de la lora. Pero si te acercás al nido, te tira un chorro de vómito naranja en la cara, el muy chancho. Y no es vómito común: es un aceite del estómago que apesta a pescado podrido, forro de mierda. A otros pájaros les engrasa las plumas y no pueden volar más. A veces se mueren, la puta madre. Y el olor te queda encima por semanas, el sorete. Fulmar viene del nórdico antiguo y quiere decir gaviota podrida. Ni los vikingos lo bancaban. Un bebé que te vomita cuando lo querés alzar. Como tu sobrino, gil de goma.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el fulmar el pichon te v"
-   }
+    {
+      "key": "hook",
+      "text": "Este hijo de puta te vomita encima apenas te acercás, boludo."
+    },
+    {
+      "key": "pichon",
+      "text": "Es el fulmar, un pájaro de mar, y el pichón es una bolita de plumas re tierna, la concha de la lora."
+    },
+    {
+      "key": "chorro",
+      "text": "Pero si te acercás al nido, te tira un chorro de vómito naranja en la cara, el muy chancho."
+    },
+    {
+      "key": "aceite",
+      "text": "Y no es vómito común: es un aceite del estómago que apesta a pescado podrido, forro de mierda."
+    },
+    {
+      "key": "plumas",
+      "text": "A otros pájaros les engrasa las plumas y no pueden volar más. A veces se mueren, la puta madre."
+    },
+    {
+      "key": "olor",
+      "text": "Y el olor te queda encima por semanas, el sorete."
+    },
+    {
+      "key": "nombre",
+      "text": "Fulmar viene del nórdico antiguo y quiere decir gaviota podrida. Ni los vikingos lo bancaban."
+    },
+    {
+      "key": "cierre",
+      "text": "Un bebé que te vomita cuando lo querés alzar. Como tu sobrino, gil de goma."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "fulmar",
-   "aves",
-   "mar",
-   "bichos"
+  "keywords": [
+    "vomita",
+    "pájaro",
+    "tierna",
+    "nido",
+    "naranja",
+    "aceite",
+    "podrido",
+    "plumas",
+    "volar",
+    "semanas",
+    "gaviota podrida",
+    "vikingos",
+    "sobrino"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "vomita",
-   "podrida"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho es una bolita de plumas re tierna hasta que te acercás: te tira un chorro de aceite podrido que no se va por semanas 🤮 ¿Qué bicho querés que putee? 👇 #fulmar #aves #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/vomito.wav",
+      "escena": 0,
+      "palabra": "vomita",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/aww.wav",
+      "escena": 1,
+      "palabra": "tierna",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/chorro.wav",
+      "escena": 2,
+      "palabra": "chorro",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/moscas.wav",
+      "escena": 3,
+      "palabra": "podrido",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/caida.wav",
+      "escena": 4,
+      "palabra": "volar",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/buzzer.wav",
+      "escena": 5,
+      "palabra": "semanas",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/cuerno.wav",
+      "escena": 6,
+      "palabra": "vikingos",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/risa_bebe.wav",
+      "escena": 7,
+      "palabra": "sobrino",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El fulmar: el pichón te vomita aceite podrido",
+    "yt_title": "El pichón que te VOMITA aceite podrido 🤮",
+    "narration": "Es el fulmar, un pájaro de mar, y el pichón es una bolita de plumas re tierna, la concha de la lora. Pero si te acercás al nido, te tira un chorro de vómito naranja en la cara, el muy chancho. Y no es vómito común: es un aceite del estómago que apesta a pescado podrido, forro de mierda. A otros pájaros les engrasa las plumas y no pueden volar más. A veces se mueren, la puta madre. Y el olor te queda encima por semanas, el sorete. Fulmar viene del nórdico antiguo y quiere decir gaviota podrida. Ni los vikingos lo bancaban. Un bebé que te vomita cuando lo querés alzar. Como tu sobrino, gil de goma.",
+    "scenes": [
+      {
+        "image": "cartoon el fulmar el pichon te v"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "fulmar",
+      "aves",
+      "mar",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "vomita",
+      "podrida"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho es una bolita de plumas re tierna hasta que te acercás: te tira un chorro de aceite podrido que no se va por semanas 🤮 ¿Qué bicho querés que putee? 👇 #fulmar #aves #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2027-01-01"
+  }
 }

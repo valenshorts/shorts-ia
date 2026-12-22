@@ -1,327 +1,327 @@
 {
- "id": "204",
- "title": "El loris perezoso: cara de peluche y el único primate venenoso",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "Este hijo de puta tiene cara de peluche y es venenoso, boludo."
-  },
-  {
-   "key": "primate",
-   "text": "El loris perezoso es el único primate venenoso del mundo, la concha de la lora."
-  },
-  {
-   "key": "codo",
-   "text": "Tiene una glándula en el codo: se la chupa y el veneno se le mezcla con la saliva, el muy chanta."
-  },
-  {
-   "key": "mordida",
-   "text": "Una mordida te puede mandar al hospital con un shock alérgico, la puta madre."
-  },
-  {
-   "key": "pelo",
-   "text": "Y se pasa el veneno por el pelo con los dientes, para que nadie lo toque, forro de mierda."
-  },
-  {
-   "key": "cosquillas",
-   "text": "Esos videos donde le hacen cosquillas y levanta los bracitos, ¿viste? No se está riendo, gil de goma."
-  },
-  {
-   "key": "miedo",
-   "text": "Está cagado hasta las patas y sacando el veneno del codo, el sorete."
-  },
-  {
-   "key": "cierre",
-   "text": "Y vos le diste like, pelotudo."
-  }
- ],
- "keywords": [
-  "peluche",
-  "venenoso",
-  "primate",
-  "codo",
-  "saliva",
-  "hospital",
-  "pelo",
-  "cosquillas",
-  "bracitos",
-  "veneno",
-  "like"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/sting.wav",
-   "escena": 0,
-   "palabra": "venenoso",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/mono.wav",
-   "escena": 1,
-   "palabra": "primate",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/slurp.wav",
-   "escena": 2,
-   "palabra": "chupa",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/sirena.wav",
-   "escena": 3,
-   "palabra": "hospital",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/peine.wav",
-   "escena": 4,
-   "palabra": "dientes",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/risitas.wav",
-   "escena": 5,
-   "palabra": "cosquillas",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/temblor.wav",
-   "escena": 6,
-   "palabra": "cagado",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/click.wav",
-   "escena": 7,
-   "palabra": "like",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "204",
   "title": "El loris perezoso: cara de peluche y el único primate venenoso",
-  "yt_title": "Tiene cara de peluche y es VENENOSO 🐒☠️",
-  "narration": "El loris perezoso es el único primate venenoso del mundo, la concha de la lora. Tiene una glándula en el codo: se la chupa y el veneno se le mezcla con la saliva, el muy chanta. Una mordida te puede mandar al hospital con un shock alérgico, la puta madre. Y se pasa el veneno por el pelo con los dientes, para que nadie lo toque, forro de mierda. Esos videos donde le hacen cosquillas y levanta los bracitos, ¿viste? No se está riendo, gil de goma. Está cagado hasta las patas y sacando el veneno del codo, el sorete. Y vos le diste like, pelotudo.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el loris perezoso cara d"
-   }
+    {
+      "key": "hook",
+      "text": "Este hijo de puta tiene cara de peluche y es venenoso, boludo."
+    },
+    {
+      "key": "primate",
+      "text": "El loris perezoso es el único primate venenoso del mundo, la concha de la lora."
+    },
+    {
+      "key": "codo",
+      "text": "Tiene una glándula en el codo: se la chupa y el veneno se le mezcla con la saliva, el muy chanta."
+    },
+    {
+      "key": "mordida",
+      "text": "Una mordida te puede mandar al hospital con un shock alérgico, la puta madre."
+    },
+    {
+      "key": "pelo",
+      "text": "Y se pasa el veneno por el pelo con los dientes, para que nadie lo toque, forro de mierda."
+    },
+    {
+      "key": "cosquillas",
+      "text": "Esos videos donde le hacen cosquillas y levanta los bracitos, ¿viste? No se está riendo, gil de goma."
+    },
+    {
+      "key": "miedo",
+      "text": "Está cagado hasta las patas y sacando el veneno del codo, el sorete."
+    },
+    {
+      "key": "cierre",
+      "text": "Y vos le diste like, pelotudo."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "loris perezoso",
-   "primate venenoso",
-   "animales",
-   "bichos"
+  "keywords": [
+    "peluche",
+    "venenoso",
+    "primate",
+    "codo",
+    "saliva",
+    "hospital",
+    "pelo",
+    "cosquillas",
+    "bracitos",
+    "veneno",
+    "like"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "venenoso",
-   "cosquillas"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho tiene cara de peluche, se chupa el codo y te manda al hospital de un mordisco 🐒☠️ Y vos le hacías cosquillas. ¿Qué bicho querés que putee? 👇 #loris #animales #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/sting.wav",
+      "escena": 0,
+      "palabra": "venenoso",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/mono.wav",
+      "escena": 1,
+      "palabra": "primate",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/slurp.wav",
+      "escena": 2,
+      "palabra": "chupa",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/sirena.wav",
+      "escena": 3,
+      "palabra": "hospital",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/peine.wav",
+      "escena": 4,
+      "palabra": "dientes",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/risitas.wav",
+      "escena": 5,
+      "palabra": "cosquillas",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/temblor.wav",
+      "escena": 6,
+      "palabra": "cagado",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/click.wav",
+      "escena": 7,
+      "palabra": "like",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El loris perezoso: cara de peluche y el único primate venenoso",
+    "yt_title": "Tiene cara de peluche y es VENENOSO 🐒☠️",
+    "narration": "El loris perezoso es el único primate venenoso del mundo, la concha de la lora. Tiene una glándula en el codo: se la chupa y el veneno se le mezcla con la saliva, el muy chanta. Una mordida te puede mandar al hospital con un shock alérgico, la puta madre. Y se pasa el veneno por el pelo con los dientes, para que nadie lo toque, forro de mierda. Esos videos donde le hacen cosquillas y levanta los bracitos, ¿viste? No se está riendo, gil de goma. Está cagado hasta las patas y sacando el veneno del codo, el sorete. Y vos le diste like, pelotudo.",
+    "scenes": [
+      {
+        "image": "cartoon el loris perezoso cara d"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "loris perezoso",
+      "primate venenoso",
+      "animales",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "venenoso",
+      "cosquillas"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho tiene cara de peluche, se chupa el codo y te manda al hospital de un mordisco 🐒☠️ Y vos le hacías cosquillas. ¿Qué bicho querés que putee? 👇 #loris #animales #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-24"
+  }
 }

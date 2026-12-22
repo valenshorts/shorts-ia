@@ -1,330 +1,330 @@
 {
- "id": "216",
- "title": "La ballena azul: lengua de elefante y caca naranja",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "La ballena azul es la hija de puta más grande que existió jamás."
-  },
-  {
-   "key": "dinos",
-   "text": "Es el animal más grande que se conoce, más que cualquier dinosaurio, la concha de la lora."
-  },
-  {
-   "key": "lengua",
-   "text": "Solo la lengua pesa como un elefante, la muy jetona."
-  },
-  {
-   "key": "corazon",
-   "text": "Y el corazón pesa casi doscientos kilos: más que vos y tu primo juntos, gordo."
-  },
-  {
-   "key": "krill",
-   "text": "Come unos bichitos chiquititos, el krill, y en temporada se manda hasta dieciséis toneladas por día, la tragona."
-  },
-  {
-   "key": "caca",
-   "text": "Y como el krill es rosado, caga naranja: una nube de caca naranja en el medio del mar, la puta madre."
-  },
-  {
-   "key": "abono",
-   "text": "Esa caca es abono del mar: alimenta al plancton que fabrica parte del oxígeno que respirás, forro."
-  },
-  {
-   "key": "cierre",
-   "text": "O sea que parte del aire que respirás se lo debés a un sorete de ballena, gil."
-  }
- ],
- "keywords": [
-  "grande",
-  "dinosaurio",
-  "lengua",
-  "elefante",
-  "corazón",
-  "doscientos kilos",
-  "primo",
-  "krill",
-  "dieciséis toneladas",
-  "naranja",
-  "abono",
-  "oxígeno",
-  "aire",
-  "ballena"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/tuba.wav",
-   "escena": 0,
-   "palabra": "grande",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/rugido.wav",
-   "escena": 1,
-   "palabra": "dinosaurio",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/trompeta.wav",
-   "escena": 2,
-   "palabra": "elefante",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/latido.wav",
-   "escena": 3,
-   "palabra": "corazón",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/trago.wav",
-   "escena": 4,
-   "palabra": "toneladas",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/pedo_agua.wav",
-   "escena": 5,
-   "palabra": "naranja",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/burbujas.wav",
-   "escena": 6,
-   "palabra": "oxígeno",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/canto.wav",
-   "escena": 7,
-   "palabra": "ballena",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "216",
   "title": "La ballena azul: lengua de elefante y caca naranja",
-  "yt_title": "Parte del aire que respirás es gracias a la CACA de ballena 🐋",
-  "narration": "Es el animal más grande que se conoce, más que cualquier dinosaurio, la concha de la lora. Solo la lengua pesa como un elefante, la muy jetona. Y el corazón pesa casi doscientos kilos: más que vos y tu primo juntos, gordo. Come unos bichitos chiquititos, el krill, y en temporada se manda hasta dieciséis toneladas por día, la tragona. Y como el krill es rosado, caga naranja: una nube de caca naranja en el medio del mar, la puta madre. Esa caca es abono del mar: alimenta al plancton que fabrica parte del oxígeno que respirás, forro. O sea que parte del aire que respirás se lo debés a un sorete de ballena, gil.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon la ballena azul lengua d"
-   }
+    {
+      "key": "hook",
+      "text": "La ballena azul es la hija de puta más grande que existió jamás."
+    },
+    {
+      "key": "dinos",
+      "text": "Es el animal más grande que se conoce, más que cualquier dinosaurio, la concha de la lora."
+    },
+    {
+      "key": "lengua",
+      "text": "Solo la lengua pesa como un elefante, la muy jetona."
+    },
+    {
+      "key": "corazon",
+      "text": "Y el corazón pesa casi doscientos kilos: más que vos y tu primo juntos, gordo."
+    },
+    {
+      "key": "krill",
+      "text": "Come unos bichitos chiquititos, el krill, y en temporada se manda hasta dieciséis toneladas por día, la tragona."
+    },
+    {
+      "key": "caca",
+      "text": "Y como el krill es rosado, caga naranja: una nube de caca naranja en el medio del mar, la puta madre."
+    },
+    {
+      "key": "abono",
+      "text": "Esa caca es abono del mar: alimenta al plancton que fabrica parte del oxígeno que respirás, forro."
+    },
+    {
+      "key": "cierre",
+      "text": "O sea que parte del aire que respirás se lo debés a un sorete de ballena, gil."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "ballena azul",
-   "mar",
-   "animales",
-   "bichos"
+  "keywords": [
+    "grande",
+    "dinosaurio",
+    "lengua",
+    "elefante",
+    "corazón",
+    "doscientos kilos",
+    "primo",
+    "krill",
+    "dieciséis toneladas",
+    "naranja",
+    "abono",
+    "oxígeno",
+    "aire",
+    "ballena"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "más grande",
-   "caga naranja"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho tiene una lengua que pesa como un elefante, morfa 16 toneladas por día y caga naranja 🐋 Y gracias a esa caca respirás. ¿Qué bicho querés que putee? 👇 #ballenaazul #mar #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/tuba.wav",
+      "escena": 0,
+      "palabra": "grande",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/rugido.wav",
+      "escena": 1,
+      "palabra": "dinosaurio",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/trompeta.wav",
+      "escena": 2,
+      "palabra": "elefante",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/latido.wav",
+      "escena": 3,
+      "palabra": "corazón",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/trago.wav",
+      "escena": 4,
+      "palabra": "toneladas",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pedo_agua.wav",
+      "escena": 5,
+      "palabra": "naranja",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/burbujas.wav",
+      "escena": 6,
+      "palabra": "oxígeno",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/canto.wav",
+      "escena": 7,
+      "palabra": "ballena",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "La ballena azul: lengua de elefante y caca naranja",
+    "yt_title": "Parte del aire que respirás es gracias a la CACA de ballena 🐋",
+    "narration": "Es el animal más grande que se conoce, más que cualquier dinosaurio, la concha de la lora. Solo la lengua pesa como un elefante, la muy jetona. Y el corazón pesa casi doscientos kilos: más que vos y tu primo juntos, gordo. Come unos bichitos chiquititos, el krill, y en temporada se manda hasta dieciséis toneladas por día, la tragona. Y como el krill es rosado, caga naranja: una nube de caca naranja en el medio del mar, la puta madre. Esa caca es abono del mar: alimenta al plancton que fabrica parte del oxígeno que respirás, forro. O sea que parte del aire que respirás se lo debés a un sorete de ballena, gil.",
+    "scenes": [
+      {
+        "image": "cartoon la ballena azul lengua d"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "ballena azul",
+      "mar",
+      "animales",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "más grande",
+      "caga naranja"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho tiene una lengua que pesa como un elefante, morfa 16 toneladas por día y caga naranja 🐋 Y gracias a esa caca respirás. ¿Qué bicho querés que putee? 👇 #ballenaazul #mar #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2027-01-05"
+  }
 }

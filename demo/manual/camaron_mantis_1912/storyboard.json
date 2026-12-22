@@ -1,330 +1,330 @@
 {
- "id": "205",
- "title": "El camarón mantis pega como una bala y rompe vidrios",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "Este hijo de puta mide diez centímetros y te rompe un vidrio de un sopapo."
-  },
-  {
-   "key": "pina",
-   "text": "El camarón mantis tira una piña con la aceleración de una bala calibre 22, la concha de la lora."
-  },
-  {
-   "key": "burbuja",
-   "text": "Es tan rápida que el agua hace una burbuja que explota a miles de grados, forro de mierda."
-  },
-  {
-   "key": "doble",
-   "text": "O sea, el pobre caracol se come dos golpes: la piña y la explosión. Pobre gil."
-  },
-  {
-   "key": "pecera",
-   "text": "Hay acuarios que lo meten en peceras especiales porque revienta el vidrio, el sorete."
-  },
-  {
-   "key": "ojos",
-   "text": "Y tiene hasta dieciséis tipos de receptores de color en los ojos. Vos tenés tres, cabeza de termo."
-  },
-  {
-   "key": "chanta",
-   "text": "Pero un estudio mostró que distingue los colores peor que vos, el muy chanta."
-  },
-  {
-   "key": "cierre",
-   "text": "Diez centímetros, piña de bala y no sabe qué es el rojo. Igual te caga a trompadas, pelotudo."
-  }
- ],
- "keywords": [
-  "diez",
-  "vidrio",
-  "sopapo",
-  "piña",
-  "bala",
-  "burbuja",
-  "grados",
-  "caracol",
-  "explosión",
-  "acuarios",
-  "dieciséis",
-  "tres",
-  "colores",
-  "trompadas"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/vidrio.wav",
-   "escena": 0,
-   "palabra": "sopapo",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/disparo.wav",
-   "escena": 1,
-   "palabra": "bala",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/burbuja.wav",
-   "escena": 2,
-   "palabra": "explota",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/golpe.wav",
-   "escena": 3,
-   "palabra": "explosión",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/crack.wav",
-   "escena": 4,
-   "palabra": "vidrio",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ding.wav",
-   "escena": 5,
-   "palabra": "tres",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/buzzer.wav",
-   "escena": 6,
-   "palabra": "chanta",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/pina.wav",
-   "escena": 7,
-   "palabra": "trompadas",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "205",
   "title": "El camarón mantis pega como una bala y rompe vidrios",
-  "yt_title": "Mide 10 cm y pega como una BALA 🦐💥",
-  "narration": "El camarón mantis tira una piña con la aceleración de una bala calibre 22, la concha de la lora. Es tan rápida que el agua hace una burbuja que explota a miles de grados, forro de mierda. O sea, el pobre caracol se come dos golpes: la piña y la explosión. Pobre gil. Hay acuarios que lo meten en peceras especiales porque revienta el vidrio, el sorete. Y tiene hasta dieciséis tipos de receptores de color en los ojos. Vos tenés tres, cabeza de termo. Pero un estudio mostró que distingue los colores peor que vos, el muy chanta. Diez centímetros, piña de bala y no sabe qué es el rojo. Igual te caga a trompadas, pelotudo.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el camaron mantis pega c"
-   }
+    {
+      "key": "hook",
+      "text": "Este hijo de puta mide diez centímetros y te rompe un vidrio de un sopapo."
+    },
+    {
+      "key": "pina",
+      "text": "El camarón mantis tira una piña con la aceleración de una bala calibre 22, la concha de la lora."
+    },
+    {
+      "key": "burbuja",
+      "text": "Es tan rápida que el agua hace una burbuja que explota a miles de grados, forro de mierda."
+    },
+    {
+      "key": "doble",
+      "text": "O sea, el pobre caracol se come dos golpes: la piña y la explosión. Pobre gil."
+    },
+    {
+      "key": "pecera",
+      "text": "Hay acuarios que lo meten en peceras especiales porque revienta el vidrio, el sorete."
+    },
+    {
+      "key": "ojos",
+      "text": "Y tiene hasta dieciséis tipos de receptores de color en los ojos. Vos tenés tres, cabeza de termo."
+    },
+    {
+      "key": "chanta",
+      "text": "Pero un estudio mostró que distingue los colores peor que vos, el muy chanta."
+    },
+    {
+      "key": "cierre",
+      "text": "Diez centímetros, piña de bala y no sabe qué es el rojo. Igual te caga a trompadas, pelotudo."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "camaron mantis",
-   "mar",
-   "animales",
-   "bichos"
+  "keywords": [
+    "diez",
+    "vidrio",
+    "sopapo",
+    "piña",
+    "bala",
+    "burbuja",
+    "grados",
+    "caracol",
+    "explosión",
+    "acuarios",
+    "dieciséis",
+    "tres",
+    "colores",
+    "trompadas"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "bala",
-   "vidrio"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho mide lo que tu dedo y tira piñas con la aceleración de una bala: revienta peceras 🦐💥 Encima ve colores peor que vos. ¿Qué bicho querés que putee? 👇 #camaronmantis #mar #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/vidrio.wav",
+      "escena": 0,
+      "palabra": "sopapo",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/disparo.wav",
+      "escena": 1,
+      "palabra": "bala",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/burbuja.wav",
+      "escena": 2,
+      "palabra": "explota",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/golpe.wav",
+      "escena": 3,
+      "palabra": "explosión",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/crack.wav",
+      "escena": 4,
+      "palabra": "vidrio",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 5,
+      "palabra": "tres",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/buzzer.wav",
+      "escena": 6,
+      "palabra": "chanta",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pina.wav",
+      "escena": 7,
+      "palabra": "trompadas",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El camarón mantis pega como una bala y rompe vidrios",
+    "yt_title": "Mide 10 cm y pega como una BALA 🦐💥",
+    "narration": "El camarón mantis tira una piña con la aceleración de una bala calibre 22, la concha de la lora. Es tan rápida que el agua hace una burbuja que explota a miles de grados, forro de mierda. O sea, el pobre caracol se come dos golpes: la piña y la explosión. Pobre gil. Hay acuarios que lo meten en peceras especiales porque revienta el vidrio, el sorete. Y tiene hasta dieciséis tipos de receptores de color en los ojos. Vos tenés tres, cabeza de termo. Pero un estudio mostró que distingue los colores peor que vos, el muy chanta. Diez centímetros, piña de bala y no sabe qué es el rojo. Igual te caga a trompadas, pelotudo.",
+    "scenes": [
+      {
+        "image": "cartoon el camaron mantis pega c"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "camaron mantis",
+      "mar",
+      "animales",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "bala",
+      "vidrio"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho mide lo que tu dedo y tira piñas con la aceleración de una bala: revienta peceras 🦐💥 Encima ve colores peor que vos. ¿Qué bicho querés que putee? 👇 #camaronmantis #mar #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-25"
+  }
 }

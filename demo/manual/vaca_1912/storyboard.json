@@ -1,332 +1,332 @@
 {
- "id": "217",
- "title": "La vaca eructa cientos de litros de metano por día",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "La vaca es la hija de puta más eructona del planeta, y no es joda."
-  },
-  {
-   "key": "estomago",
-   "text": "Tiene un estómago con cuatro compartimentos, la concha de la lora: traga el pasto casi sin masticar."
-  },
-  {
-   "key": "rumia",
-   "text": "Después lo vuelve a subir a la boca y lo mastica de nuevo. Hasta ocho horas por día, la muy chancha."
-  },
-  {
-   "key": "bichos",
-   "text": "Adentro tiene billones de microbios que fermentan el pasto: es una fábrica de gases con patas, sorete."
-  },
-  {
-   "key": "eructo",
-   "text": "Y casi todo ese gas lo larga eructando, no por el orto como pensabas, cabeza de termo."
-  },
-  {
-   "key": "metano",
-   "text": "Una sola vaca larga cientos de litros de metano por día, la puta madre."
-  },
-  {
-   "key": "pais",
-   "text": "Si las vacas fueran un país, estarían entre los que más calientan el planeta, forra de mierda."
-  },
-  {
-   "key": "cierre",
-   "text": "Y vos igual te comés el asado tranquilo, papafrita."
-  }
- ],
- "keywords": [
-  "eructona",
-  "cuatro",
-  "pasto",
-  "boca",
-  "ocho horas",
-  "microbios",
-  "gases",
-  "eructando",
-  "orto",
-  "cientos de litros",
-  "metano",
-  "país",
-  "planeta",
-  "asado"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/eructo.wav",
-   "escena": 0,
-   "palabra": "eructona",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ding.wav",
-   "escena": 1,
-   "palabra": "cuatro",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/masticar.wav",
-   "escena": 2,
-   "palabra": "mastica",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/burbujas.wav",
-   "escena": 3,
-   "palabra": "gases",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/eructo2.wav",
-   "escena": 4,
-   "palabra": "eructando",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/gas.wav",
-   "escena": 5,
-   "palabra": "metano",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/alarma.wav",
-   "escena": 6,
-   "palabra": "planeta",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/parrilla.wav",
-   "escena": 7,
-   "palabra": "asado",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "217",
   "title": "La vaca eructa cientos de litros de metano por día",
-  "yt_title": "La vaca eructa cientos de litros de METANO por día 🐄💨",
-  "narration": "Tiene un estómago con cuatro compartimentos, la concha de la lora: traga el pasto casi sin masticar. Después lo vuelve a subir a la boca y lo mastica de nuevo. Hasta ocho horas por día, la muy chancha. Adentro tiene billones de microbios que fermentan el pasto: es una fábrica de gases con patas, sorete. Y casi todo ese gas lo larga eructando, no por el orto como pensabas, cabeza de termo. Una sola vaca larga cientos de litros de metano por día, la puta madre. Si las vacas fueran un país, estarían entre los que más calientan el planeta, forra de mierda. Y vos igual te comés el asado tranquilo, papafrita.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon la vaca eructa cientos d"
-   }
+    {
+      "key": "hook",
+      "text": "La vaca es la hija de puta más eructona del planeta, y no es joda."
+    },
+    {
+      "key": "estomago",
+      "text": "Tiene un estómago con cuatro compartimentos, la concha de la lora: traga el pasto casi sin masticar."
+    },
+    {
+      "key": "rumia",
+      "text": "Después lo vuelve a subir a la boca y lo mastica de nuevo. Hasta ocho horas por día, la muy chancha."
+    },
+    {
+      "key": "bichos",
+      "text": "Adentro tiene billones de microbios que fermentan el pasto: es una fábrica de gases con patas, sorete."
+    },
+    {
+      "key": "eructo",
+      "text": "Y casi todo ese gas lo larga eructando, no por el orto como pensabas, cabeza de termo."
+    },
+    {
+      "key": "metano",
+      "text": "Una sola vaca larga cientos de litros de metano por día, la puta madre."
+    },
+    {
+      "key": "pais",
+      "text": "Si las vacas fueran un país, estarían entre los que más calientan el planeta, forra de mierda."
+    },
+    {
+      "key": "cierre",
+      "text": "Y vos igual te comés el asado tranquilo, papafrita."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "vaca",
-   "metano",
-   "animales",
-   "argentina",
-   "bichos"
+  "keywords": [
+    "eructona",
+    "cuatro",
+    "pasto",
+    "boca",
+    "ocho horas",
+    "microbios",
+    "gases",
+    "eructando",
+    "orto",
+    "cientos de litros",
+    "metano",
+    "país",
+    "planeta",
+    "asado"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "eructona",
-   "metano"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho vomita el pasto para masticarlo de nuevo, eructa cientos de litros de gas por día y calienta el planeta 🐄💨 Y vos igual con el asado. ¿Qué bicho querés que putee? 👇 #vaca #asado #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- },
- "estrella": true
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/eructo.wav",
+      "escena": 0,
+      "palabra": "eructona",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 1,
+      "palabra": "cuatro",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/masticar.wav",
+      "escena": 2,
+      "palabra": "mastica",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/burbujas.wav",
+      "escena": 3,
+      "palabra": "gases",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/eructo2.wav",
+      "escena": 4,
+      "palabra": "eructando",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/gas.wav",
+      "escena": 5,
+      "palabra": "metano",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/alarma.wav",
+      "escena": 6,
+      "palabra": "planeta",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/parrilla.wav",
+      "escena": 7,
+      "palabra": "asado",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "La vaca eructa cientos de litros de metano por día",
+    "yt_title": "La vaca eructa cientos de litros de METANO por día 🐄💨",
+    "narration": "Tiene un estómago con cuatro compartimentos, la concha de la lora: traga el pasto casi sin masticar. Después lo vuelve a subir a la boca y lo mastica de nuevo. Hasta ocho horas por día, la muy chancha. Adentro tiene billones de microbios que fermentan el pasto: es una fábrica de gases con patas, sorete. Y casi todo ese gas lo larga eructando, no por el orto como pensabas, cabeza de termo. Una sola vaca larga cientos de litros de metano por día, la puta madre. Si las vacas fueran un país, estarían entre los que más calientan el planeta, forra de mierda. Y vos igual te comés el asado tranquilo, papafrita.",
+    "scenes": [
+      {
+        "image": "cartoon la vaca eructa cientos d"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "vaca",
+      "metano",
+      "animales",
+      "argentina",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "eructona",
+      "metano"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho vomita el pasto para masticarlo de nuevo, eructa cientos de litros de gas por día y calienta el planeta 🐄💨 Y vos igual con el asado. ¿Qué bicho querés que putee? 👇 #vaca #asado #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2027-01-02"
+  },
+  "estrella": true
 }

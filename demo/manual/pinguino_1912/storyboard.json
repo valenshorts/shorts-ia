@@ -1,329 +1,329 @@
 {
- "id": "211",
- "title": "El pingüino caga a presión a más de un metro",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "El pingüino es el hijo de puta que caga a presión, y no es joda."
-  },
-  {
-   "key": "cola",
-   "text": "Para no ensuciar el nido, levanta la cola y la tira para afuera, el muy forro."
-  },
-  {
-   "key": "metro",
-   "text": "Un estudio calculó que la puede tirar a más de un metro, la concha de la lora."
-  },
-  {
-   "key": "estrella",
-   "text": "Por eso el nido queda limpito y alrededor queda todo pintado de caca, como un sol, el sorete."
-  },
-  {
-   "key": "espacio",
-   "text": "Hay colonias con tanta caca que se ven desde el espacio, la puta madre."
-  },
-  {
-   "key": "piedra",
-   "text": "Y para levantarse una mina le regala una piedra que muchas veces le afanó al vecino, el chanta."
-  },
-  {
-   "key": "frac",
-   "text": "Todo eso vestido de frac, como si fuera a un casamiento, cabeza de termo."
-  },
-  {
-   "key": "cierre",
-   "text": "No vuela, caga a un metro y tiene más levante que vos, pelotudo."
-  }
- ],
- "keywords": [
-  "presión",
-  "nido",
-  "cola",
-  "un metro",
-  "caca",
-  "sol",
-  "espacio",
-  "piedra",
-  "afanó",
-  "frac",
-  "casamiento",
-  "levante"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/manguera.wav",
-   "escena": 0,
-   "palabra": "presión",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/splat.wav",
-   "escena": 1,
-   "palabra": "afuera",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/regla.wav",
-   "escena": 2,
-   "palabra": "metro",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/pintura.wav",
-   "escena": 3,
-   "palabra": "sol",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/espacio.wav",
-   "escena": 4,
-   "palabra": "espacio",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/robo.wav",
-   "escena": 5,
-   "palabra": "afanó",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/campana.wav",
-   "escena": 6,
-   "palabra": "casamiento",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ding.wav",
-   "escena": 7,
-   "palabra": "levante",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "211",
   "title": "El pingüino caga a presión a más de un metro",
-  "yt_title": "El pingüino caga a presión a MÁS DE UN METRO 🐧💩",
-  "narration": "Para no ensuciar el nido, levanta la cola y la tira para afuera, el muy forro. Un estudio calculó que la puede tirar a más de un metro, la concha de la lora. Por eso el nido queda limpito y alrededor queda todo pintado de caca, como un sol, el sorete. Hay colonias con tanta caca que se ven desde el espacio, la puta madre. Y para levantarse una mina le regala una piedra que muchas veces le afanó al vecino, el chanta. Todo eso vestido de frac, como si fuera a un casamiento, cabeza de termo. No vuela, caga a un metro y tiene más levante que vos, pelotudo.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el pinguino caga a presi"
-   }
+    {
+      "key": "hook",
+      "text": "El pingüino es el hijo de puta que caga a presión, y no es joda."
+    },
+    {
+      "key": "cola",
+      "text": "Para no ensuciar el nido, levanta la cola y la tira para afuera, el muy forro."
+    },
+    {
+      "key": "metro",
+      "text": "Un estudio calculó que la puede tirar a más de un metro, la concha de la lora."
+    },
+    {
+      "key": "estrella",
+      "text": "Por eso el nido queda limpito y alrededor queda todo pintado de caca, como un sol, el sorete."
+    },
+    {
+      "key": "espacio",
+      "text": "Hay colonias con tanta caca que se ven desde el espacio, la puta madre."
+    },
+    {
+      "key": "piedra",
+      "text": "Y para levantarse una mina le regala una piedra que muchas veces le afanó al vecino, el chanta."
+    },
+    {
+      "key": "frac",
+      "text": "Todo eso vestido de frac, como si fuera a un casamiento, cabeza de termo."
+    },
+    {
+      "key": "cierre",
+      "text": "No vuela, caga a un metro y tiene más levante que vos, pelotudo."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "pinguino",
-   "animales",
-   "aves",
-   "bichos"
+  "keywords": [
+    "presión",
+    "nido",
+    "cola",
+    "un metro",
+    "caca",
+    "sol",
+    "espacio",
+    "piedra",
+    "afanó",
+    "frac",
+    "casamiento",
+    "levante"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "a presión",
-   "un metro"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho de frac caga a presión a más de un metro y hay tanta caca que se ve desde el espacio 🐧💩 Encima levanta más que vos. ¿Qué bicho querés que putee? 👇 #pinguino #animales #bichos #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- },
- "estrella": true
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/manguera.wav",
+      "escena": 0,
+      "palabra": "presión",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/splat.wav",
+      "escena": 1,
+      "palabra": "afuera",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/regla.wav",
+      "escena": 2,
+      "palabra": "metro",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pintura.wav",
+      "escena": 3,
+      "palabra": "sol",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/espacio.wav",
+      "escena": 4,
+      "palabra": "espacio",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/robo.wav",
+      "escena": 5,
+      "palabra": "afanó",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/campana.wav",
+      "escena": 6,
+      "palabra": "casamiento",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 7,
+      "palabra": "levante",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El pingüino caga a presión a más de un metro",
+    "yt_title": "El pingüino caga a presión a MÁS DE UN METRO 🐧💩",
+    "narration": "Para no ensuciar el nido, levanta la cola y la tira para afuera, el muy forro. Un estudio calculó que la puede tirar a más de un metro, la concha de la lora. Por eso el nido queda limpito y alrededor queda todo pintado de caca, como un sol, el sorete. Hay colonias con tanta caca que se ven desde el espacio, la puta madre. Y para levantarse una mina le regala una piedra que muchas veces le afanó al vecino, el chanta. Todo eso vestido de frac, como si fuera a un casamiento, cabeza de termo. No vuela, caga a un metro y tiene más levante que vos, pelotudo.",
+    "scenes": [
+      {
+        "image": "cartoon el pinguino caga a presi"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "pinguino",
+      "animales",
+      "aves",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "a presión",
+      "un metro"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho de frac caga a presión a más de un metro y hay tanta caca que se ve desde el espacio 🐧💩 Encima levanta más que vos. ¿Qué bicho querés que putee? 👇 #pinguino #animales #bichos #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-27"
+  },
+  "estrella": true
 }

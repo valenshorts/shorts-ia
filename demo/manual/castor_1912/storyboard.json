@@ -1,331 +1,331 @@
 {
- "id": "208",
- "title": "El castor invadió Tierra del Fuego y su culo sabe a vainilla",
- "nota": "Creado con canal.py nuevo el 19/12.",
- "pause": 0.12,
- "tail": 0.3,
- "scenes": [
-  {
-   "key": "hook",
-   "text": "El castor es el hijo de puta más rompe bolas de Tierra del Fuego."
-  },
-  {
-   "key": "dientes",
-   "text": "Tiene los dientes naranjas porque tienen hierro, y no le paran de crecer, la concha de la lora."
-  },
-  {
-   "key": "arboles",
-   "text": "Por eso se la pasa royendo: puede voltear un arbolito en una sola noche, el muy forro."
-  },
-  {
-   "key": "dique",
-   "text": "Y con los troncos arma diques que inundan bosques enteros, el sorete."
-  },
-  {
-   "key": "1946",
-   "text": "En 1946 soltaron unos pocos castores canadienses en Tierra del Fuego para hacer tapados de piel."
-  },
-  {
-   "key": "miles",
-   "text": "Hoy son decenas de miles y están destrozando el bosque nativo, la puta madre."
-  },
-  {
-   "key": "orto",
-   "text": "Y atenti: tiene unas glándulas al lado del orto cuyo jugo se usó como saborizante de vainilla, papafrita."
-  },
-  {
-   "key": "cierre",
-   "text": "O sea que capaz te comiste un helado con gusto a culo de castor, gil de goma."
-  }
- ],
- "keywords": [
-  "Tierra del Fuego",
-  "naranjas",
-  "hierro",
-  "noche",
-  "diques",
-  "bosques",
-  "1946",
-  "canadienses",
-  "miles",
-  "bosque",
-  "orto",
-  "vainilla",
-  "helado",
-  "castor"
- ],
- "caption_replace": [
-  [
-   "uno ocho te",
-   "1.8T"
-  ],
-  [
-   "puta",
-   "p*ta"
-  ],
-  [
-   "puto",
-   "p*to"
-  ],
-  [
-   "putas",
-   "p*tas"
-  ],
-  [
-   "putos",
-   "p*tos"
-  ],
-  [
-   "boludo",
-   "b*ludo"
-  ],
-  [
-   "boluda",
-   "b*luda"
-  ],
-  [
-   "concha",
-   "c*ncha"
-  ],
-  [
-   "pelotudo",
-   "pel*tudo"
-  ],
-  [
-   "pelotuda",
-   "pel*tuda"
-  ],
-  [
-   "forro",
-   "f*rro"
-  ],
-  [
-   "forra",
-   "f*rra"
-  ],
-  [
-   "turra",
-   "t*rra"
-  ],
-  [
-   "turro",
-   "t*rro"
-  ],
-  [
-   "cagar",
-   "c*gar"
-  ],
-  [
-   "cagada",
-   "c*gada"
-  ],
-  [
-   "mierda",
-   "m*erda"
-  ],
-  [
-   "reconcha",
-   "rec*ncha"
-  ],
-  [
-   "orto",
-   "o*to"
-  ],
-  [
-   "pedo",
-   "p*do"
-  ],
-  [
-   "cagón",
-   "c*gón"
-  ],
-  [
-   "cagamos",
-   "c*gamos"
-  ],
-  [
-   "cagarse",
-   "c*garse"
-  ],
-  [
-   "pelotudos",
-   "pel*tudos"
-  ],
-  [
-   "mierdita",
-   "m*erdita"
-  ],
-  [
-   "forros",
-   "f*rros"
-  ],
-  [
-   "caga",
-   "c*ga"
-  ],
-  [
-   "soretes",
-   "s*retes"
-  ],
-  [
-   "sorete",
-   "s*rete"
-  ],
-  [
-   "cagando",
-   "c*gando"
-  ],
-  [
-   "boludeces",
-   "b*ludeces"
-  ],
-  [
-   "pedos",
-   "p*dos"
-  ],
-  [
-   "carajo",
-   "c*rajo"
-  ],
-  [
-   "boludos",
-   "b*ludos"
-  ],
-  [
-   "cagarte",
-   "c*garte"
-  ],
-  [
-   "putea",
-   "p*tea"
-  ],
-  [
-   "putean",
-   "p*tean"
-  ],
-  [
-   "puteada",
-   "p*teada"
-  ],
-  [
-   "culo",
-   "c*lo"
-  ],
-  [
-   "cagó",
-   "c*gó"
-  ],
-  [
-   "cagan",
-   "c*gan"
-  ],
-  [
-   "mea",
-   "m*a"
-  ],
-  [
-   "reputa",
-   "rep*ta"
-  ],
-  [
-   "pendejo",
-   "p*ndejo"
-  ],
-  [
-   "cogiendo",
-   "c*giendo"
-  ],
-  [
-   "garchar",
-   "g*rchar"
-  ],
-  [
-   "putear",
-   "p*tear"
-  ]
- ],
- "sfx": [
-  {
-   "tipo": "wav",
-   "archivo": "sfx/viento.wav",
-   "escena": 0,
-   "palabra": "Fuego",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/metal.wav",
-   "escena": 1,
-   "palabra": "hierro",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/tronco.wav",
-   "escena": 2,
-   "palabra": "noche",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/agua.wav",
-   "escena": 3,
-   "palabra": "inundan",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/vieja.wav",
-   "escena": 4,
-   "palabra": "1946",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/motosierra.wav",
-   "escena": 5,
-   "palabra": "destrozando",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/ding.wav",
-   "escena": 6,
-   "palabra": "vainilla",
-   "gain": 0.5
-  },
-  {
-   "tipo": "wav",
-   "archivo": "sfx/pedito.wav",
-   "escena": 7,
-   "palabra": "castor",
-   "gain": 0.5
-  }
- ],
- "idea": {
+  "id": "208",
   "title": "El castor invadió Tierra del Fuego y su culo sabe a vainilla",
-  "yt_title": "Te comiste un helado con gusto a culo de castor 🦫🍦",
-  "narration": "Tiene los dientes naranjas porque tienen hierro, y no le paran de crecer, la concha de la lora. Por eso se la pasa royendo: puede voltear un arbolito en una sola noche, el muy forro. Y con los troncos arma diques que inundan bosques enteros, el sorete. En 1946 soltaron unos pocos castores canadienses en Tierra del Fuego para hacer tapados de piel. Hoy son decenas de miles y están destrozando el bosque nativo, la puta madre. Y atenti: tiene unas glándulas al lado del orto cuyo jugo se usó como saborizante de vainilla, papafrita. O sea que capaz te comiste un helado con gusto a culo de castor, gil de goma.",
+  "nota": "Creado con canal.py nuevo el 19/12.",
+  "pause": 0.12,
+  "tail": 0.3,
   "scenes": [
-   {
-    "image": "cartoon el castor invadio tierra"
-   }
+    {
+      "key": "hook",
+      "text": "El castor es el hijo de puta más rompe bolas de Tierra del Fuego."
+    },
+    {
+      "key": "dientes",
+      "text": "Tiene los dientes naranjas porque tienen hierro, y no le paran de crecer, la concha de la lora."
+    },
+    {
+      "key": "arboles",
+      "text": "Por eso se la pasa royendo: puede voltear un arbolito en una sola noche, el muy forro."
+    },
+    {
+      "key": "dique",
+      "text": "Y con los troncos arma diques que inundan bosques enteros, el sorete."
+    },
+    {
+      "key": "1946",
+      "text": "En 1946 soltaron unos pocos castores canadienses en Tierra del Fuego para hacer tapados de piel."
+    },
+    {
+      "key": "miles",
+      "text": "Hoy son decenas de miles y están destrozando el bosque nativo, la puta madre."
+    },
+    {
+      "key": "orto",
+      "text": "Y atenti: tiene unas glándulas al lado del orto cuyo jugo se usó como saborizante de vainilla, papafrita."
+    },
+    {
+      "key": "cierre",
+      "text": "O sea que capaz te comiste un helado con gusto a culo de castor, gil de goma."
+    }
   ],
-  "tags": [
-   "curiosidades",
-   "castor",
-   "tierra del fuego",
-   "animales",
-   "argentina",
-   "bichos"
+  "keywords": [
+    "Tierra del Fuego",
+    "naranjas",
+    "hierro",
+    "noche",
+    "diques",
+    "bosques",
+    "1946",
+    "canadienses",
+    "miles",
+    "bosque",
+    "orto",
+    "vainilla",
+    "helado",
+    "castor"
   ],
-  "playlist": "Curiosidades",
-  "highlight": [
-   "Tierra del Fuego",
-   "vainilla"
+  "caption_replace": [
+    [
+      "uno ocho te",
+      "1.8T"
+    ],
+    [
+      "puta",
+      "p*ta"
+    ],
+    [
+      "puto",
+      "p*to"
+    ],
+    [
+      "putas",
+      "p*tas"
+    ],
+    [
+      "putos",
+      "p*tos"
+    ],
+    [
+      "boludo",
+      "b*ludo"
+    ],
+    [
+      "boluda",
+      "b*luda"
+    ],
+    [
+      "concha",
+      "c*ncha"
+    ],
+    [
+      "pelotudo",
+      "pel*tudo"
+    ],
+    [
+      "pelotuda",
+      "pel*tuda"
+    ],
+    [
+      "forro",
+      "f*rro"
+    ],
+    [
+      "forra",
+      "f*rra"
+    ],
+    [
+      "turra",
+      "t*rra"
+    ],
+    [
+      "turro",
+      "t*rro"
+    ],
+    [
+      "cagar",
+      "c*gar"
+    ],
+    [
+      "cagada",
+      "c*gada"
+    ],
+    [
+      "mierda",
+      "m*erda"
+    ],
+    [
+      "reconcha",
+      "rec*ncha"
+    ],
+    [
+      "orto",
+      "o*to"
+    ],
+    [
+      "pedo",
+      "p*do"
+    ],
+    [
+      "cagón",
+      "c*gón"
+    ],
+    [
+      "cagamos",
+      "c*gamos"
+    ],
+    [
+      "cagarse",
+      "c*garse"
+    ],
+    [
+      "pelotudos",
+      "pel*tudos"
+    ],
+    [
+      "mierdita",
+      "m*erdita"
+    ],
+    [
+      "forros",
+      "f*rros"
+    ],
+    [
+      "caga",
+      "c*ga"
+    ],
+    [
+      "soretes",
+      "s*retes"
+    ],
+    [
+      "sorete",
+      "s*rete"
+    ],
+    [
+      "cagando",
+      "c*gando"
+    ],
+    [
+      "boludeces",
+      "b*ludeces"
+    ],
+    [
+      "pedos",
+      "p*dos"
+    ],
+    [
+      "carajo",
+      "c*rajo"
+    ],
+    [
+      "boludos",
+      "b*ludos"
+    ],
+    [
+      "cagarte",
+      "c*garte"
+    ],
+    [
+      "putea",
+      "p*tea"
+    ],
+    [
+      "putean",
+      "p*tean"
+    ],
+    [
+      "puteada",
+      "p*teada"
+    ],
+    [
+      "culo",
+      "c*lo"
+    ],
+    [
+      "cagó",
+      "c*gó"
+    ],
+    [
+      "cagan",
+      "c*gan"
+    ],
+    [
+      "mea",
+      "m*a"
+    ],
+    [
+      "reputa",
+      "rep*ta"
+    ],
+    [
+      "pendejo",
+      "p*ndejo"
+    ],
+    [
+      "cogiendo",
+      "c*giendo"
+    ],
+    [
+      "garchar",
+      "g*rchar"
+    ],
+    [
+      "putear",
+      "p*tear"
+    ]
   ],
-  "question": "¿Qué bicho querés que putee? 👇",
-  "tiktok": "Este bicho llegó a Tierra del Fuego en 1946, se morfó el bosque y encima su culo se usó para hacer saborizante de vainilla 🦫🍦 ¿Qué bicho querés que putee? 👇 #castor #tierradelfuego #animales #datoscuriosos #boludatos #argentina",
-  "desde": "2026-12-20"
- }
+  "sfx": [
+    {
+      "tipo": "wav",
+      "archivo": "sfx/viento.wav",
+      "escena": 0,
+      "palabra": "Fuego",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/metal.wav",
+      "escena": 1,
+      "palabra": "hierro",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/tronco.wav",
+      "escena": 2,
+      "palabra": "noche",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/agua.wav",
+      "escena": 3,
+      "palabra": "inundan",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/vieja.wav",
+      "escena": 4,
+      "palabra": "1946",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/motosierra.wav",
+      "escena": 5,
+      "palabra": "destrozando",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/ding.wav",
+      "escena": 6,
+      "palabra": "vainilla",
+      "gain": 0.5
+    },
+    {
+      "tipo": "wav",
+      "archivo": "sfx/pedito.wav",
+      "escena": 7,
+      "palabra": "castor",
+      "gain": 0.5
+    }
+  ],
+  "idea": {
+    "title": "El castor invadió Tierra del Fuego y su culo sabe a vainilla",
+    "yt_title": "Te comiste un helado con gusto a culo de castor 🦫🍦",
+    "narration": "Tiene los dientes naranjas porque tienen hierro, y no le paran de crecer, la concha de la lora. Por eso se la pasa royendo: puede voltear un arbolito en una sola noche, el muy forro. Y con los troncos arma diques que inundan bosques enteros, el sorete. En 1946 soltaron unos pocos castores canadienses en Tierra del Fuego para hacer tapados de piel. Hoy son decenas de miles y están destrozando el bosque nativo, la puta madre. Y atenti: tiene unas glándulas al lado del orto cuyo jugo se usó como saborizante de vainilla, papafrita. O sea que capaz te comiste un helado con gusto a culo de castor, gil de goma.",
+    "scenes": [
+      {
+        "image": "cartoon el castor invadio tierra"
+      }
+    ],
+    "tags": [
+      "curiosidades",
+      "castor",
+      "tierra del fuego",
+      "animales",
+      "argentina",
+      "bichos"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "Tierra del Fuego",
+      "vainilla"
+    ],
+    "question": "¿Qué bicho querés que putee? 👇",
+    "tiktok": "Este bicho llegó a Tierra del Fuego en 1946, se morfó el bosque y encima su culo se usó para hacer saborizante de vainilla 🦫🍦 ¿Qué bicho querés que putee? 👇 #castor #tierradelfuego #animales #datoscuriosos #boludatos #argentina",
+    "desde": "2026-12-29"
+  }
 }
