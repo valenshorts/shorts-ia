@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jugale a la IA · Proyecto Truco</title>
+<meta name="claude:search" content="Truco argentino gratis contra El Nuevo y El Veterano, los personajes del canal Proyecto Truco: partidos a 15 o a 30, con o sin flor, con voces y música de acordeón. Sin registro ni monedas, con lista de espera para el juego online.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="preload" href="fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-jugar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="15" rx="2"/><path d="M15.5 6.5 20 8l-4 13-3.5-1.1"/></symbol>
+  <symbol id="i-copas" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.5a2.5 2.5 0 0 0 2.6 3.9M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9M12 13v4M8.5 20.5h7M10 17h4"/></symbol>
+  <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
+  <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-cfg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/></symbol>
+  <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+</svg>
+<header class="barra">
+  <a href="#/" class="logo-link"><img class="logo" src="img/logo.webp" alt="Proyecto Truco"></a>
+  <nav>
+    <a href="#/" data-r="">Jugar</a>
+    <a href="#/aprender" data-r="aprender">Aprender</a>
+    <a href="#/avisame" data-r="avisame">Online: avisame</a>
+  </nav>
+  <button class="cfg-btn musica-btn" id="musicaBtn" aria-label="Apagar la música" title="Apagar la música"><svg><use href="#i-nota"/></svg></button>
+  <button class="cfg-btn" id="cfgBtn" aria-label="Configuración" title="Configuración"><svg><use href="#i-cfg"/></svg></button>
+</header>
+<main id="app"></main>
+<nav class="pestañas">
+  <a href="#/" data-r=""><svg><use href="#i-jugar"/></svg>Jugar</a>
+  <a href="#/aprender" data-r="aprender"><svg><use href="#i-inicio"/></svg>Aprender</a>
+  <a href="#/avisame" data-r="avisame"><svg><use href="#i-sobre"/></svg>Online</a>
+</nav>
+<script src="audio.js"></script>
+<script src="motor.js"></script>
+<script src="torneos.js"></script>
+<script src="pagos.js"></script>
+<script src="ia.js"></script>
+<script src="app.js"></script>
+<script src="mesa4.js"></script>
+<script src="online-config.js"></script>
+<script src="red.js"></script>
+</body>
+</html>
