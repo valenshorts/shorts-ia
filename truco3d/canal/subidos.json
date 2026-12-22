@@ -134,7 +134,7 @@
     "publish_at": "2026-12-22T23:30:00Z",
     "titulo": "TRUCO! Truco con dos onces",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P5-M8": {
     "youtube_id": "5ssmOOsGVK8",
@@ -162,7 +162,7 @@
     "publish_at": "2026-12-22T22:00:00Z",
     "titulo": "TRUCO! Opus 5.6 vs Opus 5.5",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "a92fe34eac73",
     "version": 2,
     "reemplaza_a": "KDOiGkuv91k"
