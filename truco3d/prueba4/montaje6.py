@@ -1684,6 +1684,10 @@ if __name__ == "__main__":
     CTRL = os.path.join(os.path.dirname(os.path.abspath(SALIDA)), "control")
     os.makedirs(CTRL, exist_ok=True)
     print(f"{TOTAL:.1f} s, {len(SEGS)} segmentos", flush=True)
+    if os.environ.get("POVS"):             # lista de tomas en primera persona para render6 (pov.json)
+        L = sorted({(x["mano_n"], x["est"], x["a"], x["quien"]) for x in SEGS if x.get("plano") == "pov"})
+        json.dump([list(x) for x in L], open(os.environ["POVS"], "w"))
+        print(len(L), "tomas POV ->", os.environ["POVS"]); sys.exit()
     preparar_giros()
     solo = os.environ.get("SOLO")
     if solo:
