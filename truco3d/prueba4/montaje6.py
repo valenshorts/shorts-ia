@@ -1107,14 +1107,14 @@ def cuadro(nf):
         if not con_giro(n):        # 2do y 3er mano a mano: la mesa como quedó, y el cartel de quién juega
             lz, cam, mz = toma_alta(s, t, tl, D)
             hud(ov, dict(s, turno=None), t, pts)
-            aviso(ov, lin, tl, D, y=470)
+            aviso(ov, lin, tl, D)
             return fin(lz, t, ov)
         lz = cuadro_giro(n, tl).copy().convert("RGBA")
         lleg = llegada_reparto(n)
         pop = {c: (tl - ta) / 0.35 for c, (k, ta) in lleg.items() if 0 <= tl - ta < 0.35}
         quedan = {c for c, (k, ta) in lleg.items() if tl >= ta}
         hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[])
-        aviso(ov, lin, tl, D, y=470)
+        aviso(ov, lin, tl, D)   # 22/12: arriba de los paneles (en 470 pisaba al Calculador)
         return fin(lz, t, ov)
     if tp == "sena":
         return cuadro_sena(s, t, tl, D, ov, pts)
