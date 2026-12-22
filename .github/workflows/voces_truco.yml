@@ -64,12 +64,20 @@ jobs:
               return json.loads(urllib.request.urlopen(req, timeout=60).read())
           def resolver(pedido, defecto):
               pedido = (pedido or "").strip()
-              if pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator", "argentina_3"):
+              import re
+              # 22/12 (truco de a 6): argentina_N / argentina_mujer_N = la N-ésima voz argentina de la librería (desde 1),
+              # así cada personaje nuevo tiene una voz distinta de las de siempre (argentina=1, relator=2, argentina_3=3)
+              m = re.fullmatch(r"argentina(_mujer)?_(\d+)", pedido.lower())
+              if not m and pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator", "argentina_3"):
                   return pedido or defecto
-              genero = "female" if pedido.lower().endswith("mujer") else "male"
-              prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR",
-                         "argentina_3": "Truco GROK AR"}[pedido.lower()]
-              salto = {"argentina_relator": 1, "argentina_3": 2}.get(pedido.lower(), 0)   # cada personaje con su voz
+              genero = "female" if (m and m.group(1)) or pedido.lower().endswith("mujer") else "male"
+              if m:
+                  prefijo = "Truco " + pedido.upper().replace("ARGENTINA", "AR")
+                  salto = int(m.group(2)) - 1
+              else:
+                  prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR",
+                             "argentina_3": "Truco GROK AR"}[pedido.lower()]
+                  salto = {"argentina_relator": 1, "argentina_3": 2}.get(pedido.lower(), 0)   # cada personaje con su voz
               try:
                   mias = api("/v1/voices").get("voices", [])
                   ya = next((v["voice_id"] for v in mias if v["name"].startswith(prefijo)), None)
@@ -101,6 +109,17 @@ jobs:
           EXTRA = json.loads(os.environ.get("VOCES_EXTRA") or "{}")
           EXTRA = {q: resolver(v, "") for q, v in EXTRA.items() if any(l["quien"] == q for l in lineas)}
           print("extra:", EXTRA)
+          # nunca la voz de Valentín en los videos de truco (checklist 19/12): si la de Claude se llama así, se frena acá
+          try:
+              nom = api(f"/v1/voices/{os.environ['VOZ_CLAUDE'].strip()}").get("name", "")
+          except Exception as e:
+              nom = ""; print("no pude leer el nombre de la voz de Claude:", e)
+          print("voz de Claude:", nom or "(sin nombre)")
+          if "valent" in nom.lower():
+              raise SystemExit("la voz de Claude es la de Valentín: no se usa en los videos de truco")
+          usadas = [os.environ["VOZ_GPT"], VOZ_NAR] + list(EXTRA.values())
+          if len(set(v for v in usadas if v)) < len([v for v in usadas if v]):
+              raise SystemExit(f"dos personajes con la misma voz: {usadas}")
           for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])) + tuple(EXTRA.items()):
               mias = [l for l in lineas if l["quien"] == quien]
               os.environ["ELEVEN_VOICE_ID"] = voz

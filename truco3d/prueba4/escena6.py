@@ -811,6 +811,8 @@ def _dist_rect(px, py, poli):
         best = min(best, math.hypot(px - x1 - t * vx, py - y1 - t * vy))
     return best
 
+TAPAN = set()
+
 def problemas_muestra(cartas):
     """Con las cartas del tanto ya apoyadas: (choques en la mesa, puntos tapados vistos desde la cámara).
     18/12 (6b): en la sexta prueba un vaso quedaba delante de una carta del tanto y la mano de Claude tapaba otra."""
@@ -850,7 +852,9 @@ def problemas_muestra(cartas):
                 d = p - org; L = d.length
                 hit, loc, nor, idx, ob, mt = sc.ray_cast(dg, org, d.normalized(), distance=L - 0.006)
                 if hit and ob.name not in nombres and getattr(ob, "original", ob).name not in nombres:
-                    tapados += 1
+                    tapados += 1; TAPAN.add(ob.name)
+    if fuera:
+        TAPAN.add(f"fuera de cuadro x{fuera}")
     return choques, tapados + fuera
 
 def elegir_muestra(tr):
@@ -859,15 +863,17 @@ def elegir_muestra(tr):
     k = tr["muestra"]["quien"]; cartas = tr["muestra"]["cartas"]
     r0, l0 = muestra_base(k)
     mejor = None
-    for dr in (0.0, -0.05, -0.10, 0.05, -0.15, 0.10, -0.20):
-        for lc in (-0.10, -0.05, 0.0, -0.15, 0.05, 0.10, -0.20, 0.18, -0.26, 0.26):
+    for dr in (0.0, -0.05, -0.10, 0.05, -0.15, 0.10, -0.20, -0.08, -0.12, 0.03, 0.08, -0.03):
+        for lc in (-0.10, -0.05, 0.0, -0.15, 0.05, 0.10, -0.20, 0.18, -0.26, 0.26, -0.23, 0.22, -0.18, 0.14, -0.30, 0.30):
             r = r0 + dr
             if r < 0.30 or r > JUG[k]["edge"] - 0.17:
                 continue
             MUESTRA_POS[k] = (r, lc)
             pl, mv, al, gi = plan_secuencia(tr)
             aplicar(pl, mv, 1.0, 0.0, 0.0, 1.0, cartas)
+            TAPAN.clear()
             ch, tp = problemas_muestra(cartas)
+            print("  muestra prueba", round(r, 2), lc, len(ch), tp, sorted(TAPAN), ch, flush=True)
             puntaje = 1000 * len(ch) + tp + abs(dr) * 10 + abs(lc - l0) * 10
             if mejor is None or puntaje < mejor[0]:
                 mejor = (puntaje, r, lc, ch, tp)
@@ -877,7 +883,7 @@ def elegir_muestra(tr):
             break
     _, r, lc, ch, tp = mejor
     if ch or tp:
-        raise SystemExit(f"MUESTRA: no hay lugar limpio para {cartas} de {k}: {ch[:3]} tapados {tp}")
+        raise SystemExit(f"MUESTRA: no hay lugar limpio para {cartas} de {k}: {ch[:3]} tapados {tp} (tapan: {sorted(TAPAN)[:8]})")
     MUESTRA_POS[k] = (r, lc)
     print(f"muestra de {k}: r {r:.2f} lat {lc:+.2f} (sin choques ni nada que tape)", flush=True)
 

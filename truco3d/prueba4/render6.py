@@ -258,6 +258,9 @@ if __name__ == "__main__":
             if j == k:
                 mios.append(tr)
         trozos = mios
+    if os.environ.get("MANOS"):          # MANOS=2,6 para probar solo esas manos
+        solo = {int(x) for x in os.environ["MANOS"].split(",")}
+        trozos = [t for t in trozos if t[1] in solo]
     for nombre, n, T, suf in trozos:
         correr(nombre, n, T, suf)
     print("listo", flush=True)
