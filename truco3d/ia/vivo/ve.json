@@ -1,5 +1,5 @@
 {
  "partida": "opus1",
- "n": 1,
- "texto": "TURNO 1\nMANO 1. Marcador: vos (Opus 5.5) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 1 de copa, 11 de oro, 5 de basto. Tu envido: 5.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Envido! Arranquemos con ganas, che.\"\n\nOpus 5.6 te cantó ENVIDO (cadena: envido; querido vale 2).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero\n- cantar envido\n- cantar real envido\n- cantar falta envido"
+ "n": 2,
+ "texto": "TURNO 2\nMANO 1. Marcador: vos (Opus 5.5) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 1 de copa, 11 de oro, 5 de basto. Tu envido: 5.\nBaza 1 en curso: Opus 5.6 tiró 10 de copa.\nEnvido (envido) no querido → 1 para Opus 5.6.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Envido! Arranquemos con ganas, che.\"\n  Vos: \"No quiero, arrancá vos nomás.\"\n  Opus 5.6: \"Uno para la libreta. Ahí tenés, matá si podés.\"\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 1c (1 de copa)\n- tirar 11o (11 de oro)\n- tirar 5b (5 de basto)\n- cantar truco\n- irse al mazo"
 }
