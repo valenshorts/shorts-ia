@@ -1,0 +1,8 @@
+{"sounds":[
+{"name":"sarten","want":"a frying pan hit, metal clang"},{"name":"yunque","want":"a heavy anvil clang, big metal hit"},{"name":"metal","want":"a metal thing dropped","sound":"metal/drop"},
+{"name":"boom","want":"a deep impact","sound":"impact/car"},{"name":"explo","want":"a big explosion"},{"name":"explof","want":"a far explosion","sound":"explosion/far"},{"name":"trueno","want":"distant thunder rumble","sound":"thunder/distant"},
+{"name":"arena","want":"footsteps on sand","events":1,"n":4},{"name":"vasoc","want":"a glass clinking"},{"name":"verter","want":"water poured into a glass, 2 seconds"},{"name":"chicharras","want":"cicadas or insects in summer heat, 7 seconds, no loop"},
+{"name":"bajoagua","want":"underwater ambience, 5 seconds, no loop","sound":"underwater/deep"},{"name":"reloj","want":"a clock ticking"},{"name":"rugido","want":"a lion roaring"},{"name":"oso","want":"a bear growling","sound":"bear/growl"},{"name":"elef","want":"elephant trumpet","sound":"elephant/trumpet"},
+{"name":"selva","want":"jungle, 5 seconds, no loop"},{"name":"fuego","want":"fire crackling, 3 seconds, no loop"},{"name":"huesos","want":"wooden sticks falling, clattering"},{"name":"tela","want":"a cloth shaken"},{"name":"llave","want":"a light switch flipped"},{"name":"papas","want":"eating crunchy chips"},
+{"name":"respiro","want":"a person breathing"},{"name":"vidrio","want":"a squeak on glass"},{"name":"slide","want":"a panel sliding","sound":"slide/panel"},{"name":"pizz","want":"a single pizzicato note on strings"},{"name":"marimba","want":"a single marimba note"},{"name":"chasquido","want":"a finger snap"},{"name":"shaker","want":"a shaker hit"},{"name":"kick","want":"a soft kick drum"},{"name":"piano","want":"a single felt piano note"}
+]}

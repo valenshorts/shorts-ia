@@ -1,0 +1,41 @@
+# Papel nuevo (22/12): cómo se hicieron el pingüino (211) y el camarón mantis (205)
+
+Estilo aprobado por Valentín el 22/12: papel con capas de profundidad y cámara, sin titulares ni palabras sueltas,
+subtítulo "limpio" (A) o "documental" (D), efectos de sonido por acción y música grabada editada a los cortes.
+
+**OJO:** `demo/plugin/camaron_mantis/video.mp4` y `demo/plugin/pinguino/video.mp4` ya son estas versiones.
+No correr `canal.py armar` ni `todo` sobre esas dos carpetas: las pisaría con el estilo viejo.
+
+## Imagen (carpeta 2d/)
+- Motor de dibujo: animation-studio (`engine/`, link a `skills/animation-studio/engine`) + `kit.js` (capas, cámara, brazos y patas
+  con cinemática inversa, trazos de grosor variable). Fuente: `assets/Montserrat.ttf`.
+- Un archivo por video: `ping.js` / `mant.js` (8 escenas) + `d_*.js` (subtítulos con tiempos de la voz; `prep.py` los arma, `^` marca la palabra clave).
+- `estilos.js`: los 4 subtítulos (A limpio, B una palabra, C marcador, D documental).
+- Filmar: `OUT=fping FPS=30 A=0 B=1164 node shoot.js ping` (cuadros JPG) y después ffmpeg.
+
+## Sonido (carpeta sonido/)
+- `s*.json`: pedidos de earshot para fabricar los efectos. `cues_*.py`: qué efecto va en cada momento.
+- `mezclar.py v_ping.json funk salida.wav`: voz (`voz_sola.m4a`, no se paga de nuevo) + efectos + música. La música y los efectos
+  le abren lugar a la voz solo en la banda de la palabra, así se sienten el bajo y los golpes sin tapar lo que dice.
+
+## Música (carpeta musica/)
+A Valentín no le gustó la primera (cuerditas sueltas, sin batería, que frenaba a cada rato: "es como medio rara"). Reglas que quedaron:
+1. Tema grabado con batería y bajo, ritmo parejo desde el primer segundo, con la parte más llena en el gancho.
+2. Pocas frenadas y solo en los golpes grandes. Cada tramo vuelve a entrar en el primer tiempo del compás, justo en el corte.
+3. La música hace chistes: suena apagada abajo del agua o en el espacio, y en el casamiento entra la marcha nupcial con órgano de iglesia.
+4. Solo música CC0 (dominio público), con la licencia chequeada en la página del tema.
+
+- `pistas.py ping,mant funk`: corta el tema a los tramos de cada video (`TRAMOS`, `COMP` = compás donde arranca cada uno), lo estira menos de 3% y deja la cola de sala.
+- `boda.py`: marcha nupcial (Wagner, 1850) con el órgano de VCSL (CC0).
+- `entiende.py` / `falta.py`: un reconocedor de voz (whisper, sherpa-onnx) dice qué palabras no se entienden en la mezcla.
+- `pasada1.py` / `pasada3.py`: el casting automático que escuchó casi 3.000 temas CC0.
+
+| Opción | Tema | Autor | BPM | Licencia |
+|---|---|---|---|---|
+| funk (la puesta) | Make Funk | HoliznaCC0 | 99 | CC0, freemusicarchive.org/music/holiznacc0/bassic/make-funk/ |
+| hiphop | High on Loungin' | Wax Lyricist | 88 | CC0, freemusicarchive.org/music/wax-lyricist/the-wax-lyricist/high-on-loungin/ |
+| swing | Swingin' Richards | HoliznaCC0 | 95 | CC0, freemusicarchive.org/music/holiznacc0/orphaned-media/swingin-richards/ (usa samples de discos viejos: más chance de reclamo en YouTube) |
+| soul | I Guess What I'm Trying to Say | Bryan Teoh | 90 | dominio público (FreePD) |
+
+Los mp3 están en github.com/SoundSafari/CC0-1.0-Music y github.com/0lhi/FreePD.
+Las rutas de los scripts son las del chat donde se hicieron (`/home/claude/m` y `/home/claude/mus/b`): ajustarlas o copiar ahí.

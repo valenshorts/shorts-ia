@@ -1,0 +1,4 @@
+{"sounds":[
+{"name":"anvil","want":"a hammer striking an anvil","sound":"anvil/strike"},{"name":"bajo","want":"an upright bass note","sound":"note/upright_bass"},{"name":"dados","want":"dice thrown","sound":"dice/throw","n":3},{"name":"roca","want":"a rock crumbling","sound":"break/rock"},{"name":"corcho","want":"a pop with the lips","sound":"pop/mouth","n":3},
+{"name":"laser","want":"a laser beam","sound":"laser/beam"},{"name":"sube","want":"a breath of air growing","sound":"rise/breath"},{"name":"vientod","want":"wind over open land, 7 seconds, no loop","sound":"wind/open"},{"name":"robin","want":"a robin chirping","sound":"chirp/robin"},{"name":"trote","want":"a footstep on an old wooden floor","sound":"step/floorboard","n":3},{"name":"punch","want":"a punch","sound":"hit/punch"},{"name":"cup","want":"a glass set down","sound":"cup/set"},{"name":"brillo","want":"a short tonal pop","sound":"pro_pop/chirp"}
+]}

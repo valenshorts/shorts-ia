@@ -1,0 +1,12 @@
+{"sounds":[
+{"name":"lapiz","want":"a pencil writing on paper","sound":"pencil/write"},
+{"name":"succion","want":"a short inward suck of air","sound":"suck/in"},
+{"name":"eructo","want":"a person burping","sound":"burp/person"},
+{"name":"profundo","want":"a deep low whoosh","sound":"whoosh/deep"},
+{"name":"crujido","want":"dry twigs snapped","sound":"twigs/snap"},
+{"name":"burb","want":"bubbles rising in water","sound":"bubble/rise","n":3},
+{"name":"madera","want":"a hard knock on wood","sound":"hit/wood"},
+{"name":"boing","want":"a springy boing","sound":"jump/spring"},
+{"name":"paso","want":"tiny wooden tick","sound":"tock/wood","n":4},
+{"name":"gota","want":"a water drop falling into water","sound":"drip/bubble","n":2}
+]}
