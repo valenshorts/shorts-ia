@@ -38,10 +38,10 @@ def git(*a, entrada=None, env=None):
 
 
 def traer(rama):
-    """Deja en refs/buzon la punta de la rama (o de main si la rama todavía no existe). Solo árboles, sin bajar archivos."""
+    """Deja en refs/buzon la punta de la rama (o de main si la rama todavía no existe)."""
     for r in (rama, "main"):
         try:
-            git("fetch", "-q", "--depth=1", "--filter=blob:none", "origin", f"+refs/heads/{r}:refs/buzon")
+            git("fetch", "-q", "--filter=blob:none", "origin", f"+refs/heads/{r}:refs/buzon")
             return
         except RuntimeError as e:
             if "couldn't find remote ref" not in str(e):
@@ -52,10 +52,10 @@ def traer(rama):
 def escribir(rama, ruta, dato, msg):
     """Commit de un solo archivo y push a la rama, desde un repo mínimo aparte (no toca la carpeta de trabajo)."""
     if not (BUZON / ".git").exists():
-        BUZON.mkdir(parents=True, exist_ok=True)
-        git("init", "-q")
-        git("remote", "add", "origin", subprocess.run(["git", "-C", CLON, "remote", "get-url", "origin"],
-                                                      capture_output=True, text=True, check=True).stdout.strip())
+        # clon con toda la historia pero sin archivos; --missing-ok evita que write-tree los baje uno por uno
+        url = subprocess.run(["git", "-C", CLON, "remote", "get-url", "origin"], capture_output=True, text=True, check=True).stdout.strip()
+        subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", "--single-branch", "--branch", "main",
+                        url, str(BUZON)], check=True)
         traer(rama)
     quien = {f"GIT_{x}_{y}": v for x in ("AUTHOR", "COMMITTER") for y, v in (("NAME", "Claude"), ("EMAIL", "noreply@anthropic.com"))}
     error = None
@@ -66,7 +66,7 @@ def escribir(rama, ruta, dato, msg):
             blob = git("hash-object", "-w", "--stdin", entrada=json.dumps(dato, ensure_ascii=False, indent=1))
             git("read-tree", "refs/buzon")
             git("update-index", "--add", "--cacheinfo", f"100644,{blob},{ruta}")
-            c = git("commit-tree", git("write-tree"), "-p", "refs/buzon", "-m", msg, env=quien)
+            c = git("commit-tree", git("write-tree", "--missing-ok"), "-p", "refs/buzon", "-m", msg, env=quien)
             git("push", "-q", "origin", f"{c}:refs/heads/{rama}")
             git("update-ref", "refs/buzon", c)
             return
