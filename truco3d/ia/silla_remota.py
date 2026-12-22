@@ -1,4 +1,4 @@
-"""Puente para que un jugador de duelo.py juegue desde OTRA sesión de Claude, usando el repo como mensajero (gh api).
+"""Puente para que un jugador de duelo.py juegue desde OTRA sesión de Claude, usando el repo como mensajero (lee con gh api, escribe con git push).
 
   mesa:     python3 silla_remota.py puente <clave> <rama_mesa> <rama_jugador> <partida>
   jugador:  python3 silla_remota.py ver   <rama_mesa> <rama_jugador> <partida>
@@ -6,15 +6,17 @@
 
 Por el repo solo viaja lo que ve ESE jugador (vivo/ve.json) y lo que contesta (vivo/juega.json).
 """
-import base64, http.client, json, re, subprocess, sys, time
+import base64, http.client, json, os, re, subprocess, sys, time
+from pathlib import Path
 
 REPO = "valenshorts/shorts-ia"
+CLON = "/home/user/shorts-ia"          # solo para copiarle la dirección del remoto
+BUZON = Path("/tmp/truco_buzon")
 VE, JUEGA = "truco3d/ia/vivo/ve.json", "truco3d/ia/vivo/juega.json"
 
 
-def gh(*a, cuerpo=None):
-    return subprocess.run(["gh", "api", *a] + (["--input", "-"] if cuerpo else []), capture_output=True, text=True,
-                          input=json.dumps(cuerpo) if cuerpo else None)
+def gh(*a):
+    return subprocess.run(["gh", "api", *a], capture_output=True, text=True)
 
 
 def leer(rama, ruta):
@@ -27,18 +29,51 @@ def leer(rama, ruta):
     return json.loads(base64.b64decode(d["content"])), d["sha"]
 
 
-def escribir(rama, ruta, dato, msg):
-    for i in range(6):
-        sha = leer(rama, ruta)[1]
-        c = dict(message=msg, branch=rama, content=base64.b64encode(json.dumps(dato, ensure_ascii=False, indent=1).encode()).decode())
-        r = gh("-X", "PUT", f"repos/{REPO}/contents/{ruta}", cuerpo=dict(c, sha=sha) if sha else c)
-        if r.returncode == 0:
+def git(*a, entrada=None, env=None):
+    r = subprocess.run(["git", "-C", str(BUZON), *a], capture_output=True, text=True, input=entrada,
+                       env=dict(os.environ, **env) if env else None)
+    if r.returncode:
+        raise RuntimeError(f"git {a[0]}: {r.stderr.strip()[-400:]}")
+    return r.stdout.strip()
+
+
+def traer(rama):
+    """Deja en refs/buzon la punta de la rama (o de main si la rama todavía no existe). Solo árboles, sin bajar archivos."""
+    for r in (rama, "main"):
+        try:
+            git("fetch", "-q", "--depth=1", "--filter=blob:none", "origin", f"+refs/heads/{r}:refs/buzon")
             return
-        if "Branch" in r.stdout and "not found" in r.stdout:
-            base = json.loads(gh(f"repos/{REPO}/git/ref/heads/main").stdout)["object"]["sha"]
-            gh("-X", "POST", f"repos/{REPO}/git/refs", cuerpo=dict(ref=f"refs/heads/{rama}", sha=base))
-        time.sleep(2 * (i + 1))
-    raise SystemExit("no pude escribir: " + (r.stdout + r.stderr)[:400])
+        except RuntimeError as e:
+            if "couldn't find remote ref" not in str(e):
+                raise
+    raise SystemExit("no encontré la rama ni main")
+
+
+def escribir(rama, ruta, dato, msg):
+    """Commit de un solo archivo y push a la rama, desde un repo mínimo aparte (no toca la carpeta de trabajo)."""
+    if not (BUZON / ".git").exists():
+        BUZON.mkdir(parents=True, exist_ok=True)
+        git("init", "-q")
+        git("remote", "add", "origin", subprocess.run(["git", "-C", CLON, "remote", "get-url", "origin"],
+                                                      capture_output=True, text=True, check=True).stdout.strip())
+        traer(rama)
+    quien = {f"GIT_{x}_{y}": v for x in ("AUTHOR", "COMMITTER") for y, v in (("NAME", "Claude"), ("EMAIL", "noreply@anthropic.com"))}
+    error = None
+    for i in range(6):
+        try:
+            if i:
+                traer(rama)
+            blob = git("hash-object", "-w", "--stdin", entrada=json.dumps(dato, ensure_ascii=False, indent=1))
+            git("read-tree", "refs/buzon")
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{ruta}")
+            c = git("commit-tree", git("write-tree"), "-p", "refs/buzon", "-m", msg, env=quien)
+            git("push", "-q", "origin", f"{c}:refs/heads/{rama}")
+            git("update-ref", "refs/buzon", c)
+            return
+        except RuntimeError as e:
+            error = e
+            time.sleep(2 * (i + 1))
+    raise SystemExit(f"no pude escribir: {error}")
 
 
 def mesa(**d):
