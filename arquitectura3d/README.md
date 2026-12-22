@@ -1,0 +1,6 @@
+# Videos de arquitectura 3D (prueba del 22/12)
+Three.js filmado con Chromium. Voz: `demo/b3d/arq_norte/voces/01.wav` (ElevenLabs, ya pagada: NO regenerar).
+1. `npm i three@0.170 esbuild && npx esbuild main2.js --bundle --minify --outfile=b2.js`
+2. `python3 film2.py still 5 10 20` (hoja de control) o `film2.py full 0 1908` (video sin audio). La ruta está fija en /home/claude/arqtest.
+3. `python3 mix.py` (voz + música + efectos de earshot en `a/`) y unir con ffmpeg.
+Sol con ángulos reales de Buenos Aires: 18 h de enero 24°, mediodía de diciembre 79°, mediodía de junio 32°.
