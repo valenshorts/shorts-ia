@@ -1,0 +1,427 @@
+[
+ {
+  "i": 2,
+  "quien": "gemini",
+  "texto": "Y yo me acuerdo de cada carta que salió."
+ },
+ {
+  "i": 4,
+  "quien": "grok",
+  "texto": "Y yo canto truco con un cuatro de copa."
+ },
+ {
+  "i": 7,
+  "quien": "gemini",
+  "texto": "Ancho de basto y un tres. Y Claude dice que tiene."
+ },
+ {
+  "i": 8,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 9,
+  "quien": "grok",
+  "texto": "Treinta y tres. El envido está primero, y voy por todo."
+ },
+ {
+  "i": 10,
+  "quien": "grok",
+  "texto": "¡Pará! Falta envido."
+ },
+ {
+  "i": 11,
+  "quien": "gemini",
+  "texto": "¿Falta envido en la primera mano? Ese tiene treinta y pico."
+ },
+ {
+  "i": 13,
+  "quien": "gemini",
+  "texto": "No quiero."
+ },
+ {
+  "i": 14,
+  "quien": "grok",
+  "texto": "Y tu truco se borró, Memoriosa. Si lo querés, cantalo de nuevo."
+ },
+ {
+  "i": 15,
+  "quien": "gemini",
+  "texto": "Lo canto de nuevo: ¡truco!"
+ },
+ {
+  "i": 16,
+  "quien": "grok",
+  "texto": "GPT, ¿vos tenés algo?"
+ },
+ {
+  "i": 18,
+  "quien": "grok",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 19,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 20,
+  "quien": "gemini",
+  "texto": "Ancho de basto. Uno a uno."
+ },
+ {
+  "i": 24,
+  "quien": "gemini",
+  "texto": "Claude, yo vengo bien, eh."
+ },
+ {
+  "i": 27,
+  "quien": "grok",
+  "texto": "¿Vos tenés tanto?"
+ },
+ {
+  "i": 29,
+  "quien": "grok",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 31,
+  "quien": "grok",
+  "texto": "Tiré el tres y me quedé con nada."
+ },
+ {
+  "i": 32,
+  "quien": "grok",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 34,
+  "quien": "grok",
+  "texto": "Cuatro de espada. Tranquilos, que tengo más."
+ },
+ {
+  "i": 39,
+  "quien": "gemini",
+  "texto": "Yo poquito, eh."
+ },
+ {
+  "i": 45,
+  "quien": "grok",
+  "texto": "Un uno de copa. El falso."
+ },
+ {
+  "i": 50,
+  "quien": "gemini",
+  "texto": "Uno de envido. Ni lo cuento."
+ },
+ {
+  "i": 51,
+  "quien": "gemini",
+  "texto": "Entonces no quiero."
+ },
+ {
+  "i": 52,
+  "quien": "grok",
+  "texto": "Ahora canta la Memoriosa. Algo se acordó."
+ },
+ {
+  "i": 53,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 57,
+  "quien": "grok",
+  "texto": "¡Envido!"
+ },
+ {
+  "i": 59,
+  "quien": "gemini",
+  "texto": "Y yo seis."
+ },
+ {
+  "i": 60,
+  "quien": "gemini",
+  "texto": "No quiero."
+ },
+ {
+  "i": 61,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 62,
+  "quien": "gemini",
+  "texto": "Un dos de espada arriba y yo con un diez y un seis."
+ },
+ {
+  "i": 63,
+  "quien": "gemini",
+  "texto": "No quiero, gracias."
+ },
+ {
+  "i": 64,
+  "quien": "grok",
+  "texto": "Veintinueve. Real envido, sin pensarlo."
+ },
+ {
+  "i": 65,
+  "quien": "grok",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 68,
+  "quien": "grok",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 69,
+  "quien": "gemini",
+  "texto": "Queréselo, Claude. Yo te banco."
+ },
+ {
+  "i": 71,
+  "quien": "gemini",
+  "texto": "Tres de basto. Uno a uno."
+ },
+ {
+  "i": 72,
+  "quien": "grok",
+  "texto": "¿Y ahora qué, Memoriosa?"
+ },
+ {
+  "i": 73,
+  "quien": "gemini",
+  "texto": "¡Quiero retruco!"
+ },
+ {
+  "i": 75,
+  "quien": "grok",
+  "texto": "Más seguro que nunca."
+ },
+ {
+  "i": 76,
+  "quien": "grok",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 79,
+  "quien": "grok",
+  "texto": "El ancho de espada. ¿Alguna pregunta?"
+ },
+ {
+  "i": 82,
+  "quien": "gemini",
+  "texto": "Claude, estoy re pelada. Arreglate vos."
+ },
+ {
+  "i": 86,
+  "quien": "grok",
+  "texto": "¿No estabas pelada vos?"
+ },
+ {
+  "i": 87,
+  "quien": "gemini",
+  "texto": "Mentí. ¡Truco!"
+ },
+ {
+  "i": 92,
+  "quien": "gemini",
+  "texto": "Veintiuno, y Claude tiró un cinco. No da."
+ },
+ {
+  "i": 93,
+  "quien": "gemini",
+  "texto": "No quiero, gracias."
+ },
+ {
+  "i": 96,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 97,
+  "quien": "gemini",
+  "texto": "Ancho de basto."
+ },
+ {
+  "i": 99,
+  "quien": "grok",
+  "texto": "Un doce. Con un doce se gana, viste."
+ },
+ {
+  "i": 100,
+  "quien": "grok",
+  "texto": "Tenías el dos de espada y lo regalaste."
+ },
+ {
+  "i": 103,
+  "quien": "gemini",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 104,
+  "quien": "grok",
+  "texto": "Yo tengo cuatro, pero GPT tiene veintisiete."
+ },
+ {
+  "i": 105,
+  "quien": "grok",
+  "texto": "¡Pará! El envido está primero."
+ },
+ {
+  "i": 106,
+  "quien": "gemini",
+  "texto": "Veintisiete."
+ },
+ {
+  "i": 107,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 110,
+  "quien": "gemini",
+  "texto": "Paso."
+ },
+ {
+  "i": 111,
+  "quien": "gemini",
+  "texto": "Veintisiete también, pero él está antes."
+ },
+ {
+  "i": 112,
+  "quien": "grok",
+  "texto": "Paso."
+ },
+ {
+  "i": 114,
+  "quien": "gemini",
+  "texto": "Lo canto otra vez: ¡truco!"
+ },
+ {
+  "i": 115,
+  "quien": "grok",
+  "texto": "¿Le quiero?"
+ },
+ {
+  "i": 117,
+  "quien": "grok",
+  "texto": "Quiero."
+ },
+ {
+  "i": 118,
+  "quien": "gemini",
+  "texto": "Uno de oro."
+ },
+ {
+  "i": 120,
+  "quien": "gemini",
+  "texto": "Claude, no tengo nada. Hacé lo que quieras."
+ },
+ {
+  "i": 121,
+  "quien": "grok",
+  "texto": "Si ella no tiene nada... ¡truco!"
+ },
+ {
+  "i": 124,
+  "quien": "grok",
+  "texto": "Si ella está pelada, el que tiene es él."
+ },
+ {
+  "i": 126,
+  "quien": "grok",
+  "texto": "No quiero."
+ },
+ {
+  "i": 128,
+  "quien": "grok",
+  "texto": "Lo canto de nuevo, Calculador: ¡truco!"
+ },
+ {
+  "i": 131,
+  "quien": "grok",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 134,
+  "quien": "grok",
+  "texto": "Siete de oro. Uno a uno."
+ },
+ {
+  "i": 136,
+  "quien": "gemini",
+  "texto": "Te avisó y lo quisiste igual."
+ },
+ {
+  "i": 142,
+  "quien": "gemini",
+  "texto": "Tengo veintitrés."
+ },
+ {
+  "i": 143,
+  "quien": "grok",
+  "texto": "Veintiséis son mejores."
+ },
+ {
+  "i": 146,
+  "quien": "grok",
+  "texto": "Por uno, Calculador. Por uno."
+ },
+ {
+  "i": 148,
+  "quien": "gemini",
+  "texto": "Queréselo. Yo algo tengo."
+ },
+ {
+  "i": 151,
+  "quien": "gemini",
+  "texto": "Tres de basto."
+ },
+ {
+  "i": 158,
+  "quien": "grok",
+  "texto": "Veintiocho, muchachos. Dos puntos y nos vamos."
+ },
+ {
+  "i": 160,
+  "quien": "gemini",
+  "texto": "Quedan dos puntos, Claude."
+ },
+ {
+  "i": 163,
+  "quien": "gemini",
+  "texto": "Está flojito, lo dijo él."
+ },
+ {
+  "i": 164,
+  "quien": "gemini",
+  "texto": "Quiero."
+ },
+ {
+  "i": 167,
+  "quien": "grok",
+  "texto": "Ahí va..."
+ },
+ {
+  "i": 169,
+  "quien": "gemini",
+  "texto": "Ganamos la primera y tengo el tres de espada."
+ },
+ {
+  "i": 170,
+  "quien": "gemini",
+  "texto": "Quiero, dale."
+ },
+ {
+  "i": 173,
+  "quien": "grok",
+  "texto": "¡Treinta y dos! ¡Vale cuatro y a casa!"
+ },
+ {
+  "i": 174,
+  "quien": "gemini",
+  "texto": "¿Flojito? Te creí todo."
+ }
+]

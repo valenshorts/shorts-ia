@@ -1,0 +1,4 @@
+PARTIDO=a6_partido.json
+MANOS=
+POV_JSON=
+# render final con montaje, 22/12 04:16

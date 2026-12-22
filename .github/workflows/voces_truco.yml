@@ -1,5 +1,5 @@
 name: Voces del truco (Claude vs ChatGPT)
-# Genera las voces de un video de truco: Claude con la voz clonada de Valentín, ChatGPT con una voz de stock de ElevenLabs.
+# Genera las voces de un video de truco. Claude: voces_extra {"claude": ...} (la voz del secreto es la de Valentín y se frena).
 # Lee <carpeta>/lineas.json ([{i, quien, texto}]) y guarda un wav por línea + tiempos por palabra en <carpeta>/voces/.
 on:
   workflow_dispatch:
@@ -14,6 +14,10 @@ on:
         default: "nPczCjzI2devNBz1zQrb"
       voz_narrador:
         description: "Voz del narrador (lineas con quien=narrador): ID, argentina_relator, argentina_mujer o vacio"
+        required: false
+        default: ""
+      voces_extra:
+        description: "17/12 personajes extra: JSON quien->voz (ID, argentina_mujer o argentina_3), ej. {\"gemini\":\"argentina_mujer\"}"
         required: false
         default: ""
       estabilidad:
@@ -39,6 +43,7 @@ jobs:
           VOZ_CLAUDE: ${{ secrets.ELEVEN_VOICE_ID }}
           VOZ_GPT: ${{ github.event.inputs.voz_gpt }}
           VOZ_NARRADOR: ${{ github.event.inputs.voz_narrador }}
+          VOCES_EXTRA: ${{ github.event.inputs.voces_extra }}
           CARPETA: ${{ github.event.inputs.carpeta }}
           ELEVEN_STAB: ${{ github.event.inputs.estabilidad || '0.5' }}
         run: |
@@ -59,11 +64,20 @@ jobs:
               return json.loads(urllib.request.urlopen(req, timeout=60).read())
           def resolver(pedido, defecto):
               pedido = (pedido or "").strip()
-              if pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator"):
+              import re
+              # 22/12 (truco de a 6): argentina_N / argentina_mujer_N = la N-ésima voz argentina de la librería (desde 1),
+              # así cada personaje nuevo tiene una voz distinta de las de siempre (argentina=1, relator=2, argentina_3=3)
+              m = re.fullmatch(r"argentina(_mujer)?_(\d+)", pedido.lower())
+              if not m and pedido.lower() not in ("argentina", "argentina_mujer", "argentina_relator", "argentina_3"):
                   return pedido or defecto
-              genero = "female" if pedido.lower().endswith("mujer") else "male"
-              prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR"}[pedido.lower()]
-              salto = 1 if pedido.lower() == "argentina_relator" else 0      # el relator no es la misma voz que ChatGPT
+              genero = "female" if (m and m.group(1)) or pedido.lower().endswith("mujer") else "male"
+              if m:
+                  prefijo = "Truco " + pedido.upper().replace("ARGENTINA", "AR")
+                  salto = int(m.group(2)) - 1
+              else:
+                  prefijo = {"argentina": "Truco GPT AR", "argentina_mujer": "Truco MUJER AR", "argentina_relator": "Truco RELATOR AR",
+                             "argentina_3": "Truco GROK AR"}[pedido.lower()]
+                  salto = {"argentina_relator": 1, "argentina_3": 2}.get(pedido.lower(), 0)   # cada personaje con su voz
               try:
                   mias = api("/v1/voices").get("voices", [])
                   ya = next((v["voice_id"] for v in mias if v["name"].startswith(prefijo)), None)
@@ -92,7 +106,23 @@ jobs:
           os.environ["VOZ_GPT"] = resolver(os.environ["VOZ_GPT"], "nPczCjzI2devNBz1zQrb")
           print("ChatGPT:", os.environ["VOZ_GPT"])
           VOZ_NAR = resolver(os.environ.get("VOZ_NARRADOR", ""), "") if any(l["quien"] == "narrador" for l in lineas) else ""
-          for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])):
+          EXTRA = json.loads(os.environ.get("VOCES_EXTRA") or "{}")
+          EXTRA = {q: resolver(v, "") for q, v in EXTRA.items() if any(l["quien"] == q for l in lineas)}
+          if "claude" in EXTRA:          # 22/12: Claude con una voz de la librería (nunca la de Valentín)
+              os.environ["VOZ_CLAUDE"] = EXTRA.pop("claude")
+          print("extra:", EXTRA)
+          # nunca la voz de Valentín en los videos de truco (checklist 19/12): si la de Claude se llama así, se frena acá
+          try:
+              nom = api(f"/v1/voices/{os.environ['VOZ_CLAUDE'].strip()}").get("name", "")
+          except Exception as e:
+              nom = ""; print("no pude leer el nombre de la voz de Claude:", e)
+          print("voz de Claude:", nom or "(sin nombre)")
+          if "valent" in nom.lower():
+              raise SystemExit("la voz de Claude es la de Valentín: no se usa en los videos de truco")
+          usadas = [os.environ["VOZ_CLAUDE"], os.environ["VOZ_GPT"], VOZ_NAR] + list(EXTRA.values())
+          if len(set(v for v in usadas if v)) < len([v for v in usadas if v]):
+              raise SystemExit(f"dos personajes con la misma voz: {usadas}")
+          for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])) + tuple(EXTRA.items()):
               mias = [l for l in lineas if l["quien"] == quien]
               os.environ["ELEVEN_VOICE_ID"] = voz
               # cada línea en su propio pedido: si van todas juntas, la voz lee un monólogo y cada frase

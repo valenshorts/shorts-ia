@@ -143,13 +143,16 @@ class Mano:
             umbral = pr["acepta_env"] + (2 if ult == "falta envido" else 1 if ult == "real envido" else 0)
             if ult == "falta envido" and self.puntos[actual] + self.falta_vale() >= self.a:
                 umbral = max(umbral, 31)       # si la pierdo, pierdo el partido: solo con mucho
+            if not sube and ult == "envido" and len(cadena) == 1 and pw < 0.35 and self.miente(resp, 0.02):
+                sube = "real envido"              # 16/12: correrlo con poco: subir a real envido para que arrugue
+                self.faroles_env = getattr(self, "faroles_env", set()) | {1}
             if sube:
                 cadena.append((resp, sube)); actual = resp
                 continue
             quiere = er >= umbral or (self.rng.random() < 0.12 and ult == "envido")
             self.env_cerrado = True
-            for q, c in cadena:
-                self.ev(q, "canto", canto=c.upper())
+            for j, (q, c) in enumerate(cadena):
+                self.ev(q, "canto", canto=c.upper(), farol=j in getattr(self, "faroles_env", set()))
             valor_querido = self.valor_envido([c for _, c in cadena])
             valor_no = max(1, self.valor_envido([c for _, c in cadena[:-1]])) if len(cadena) > 1 else 1
             if quiere:
@@ -345,7 +348,7 @@ class Mano:
         for q, v, que in orden:
             if self.fin_partido:
                 break
-            self.puntos[q] = min(self.a, self.puntos[q] + v)
+            self.puntos[q] += v          # 16/12: el truco suma entero aunque pase de 15 (16 a 14)
             self.puntos_mano[q] += v
             self.ev(q, "puntos", suma=v, por=que, marcador=dict(self.puntos))
             if self.puntos[q] >= self.a:
@@ -376,7 +379,9 @@ class Mano:
 import cerebro as CB
 
 # personalidad: cuánto miente cada uno y cuánta chance de partido está dispuesto a regalar por mentir
-MENTIRA = {"claude": dict(prob=0.10, costo=0.015), "gpt": dict(prob=0.25, costo=0.035)}
+MENTIRA = {"claude": dict(prob=0.12, costo=0.025), "gpt": dict(prob=0.24, costo=0.045)}
+# 16/12 (Valentín: "más viveza"): ir a la pesca con mano brava (callarse y esperar que el otro cante para subirle)
+PESCA = {"claude": 0.45, "gpt": 0.30}
 
 class ManoCerebro(Mano):
     """Misma mano y mismas reglas, pero cada decisión maximiza la chance de ganar el PARTIDO (ver cerebro.py)."""
@@ -429,6 +434,11 @@ class ManoCerebro(Mano):
             pw = CB.p_envido(self.rng, self.cartas[quien], self.vistas(quien), mano, lambda m, t=thr: CB.envido(m) >= t)
             opciones[canto] = q_acc * (pw * self.V(quien, val) + (1 - pw) * self.V(quien, 0, val)) + (1 - q_acc) * self.V(quien, 1)
         e_mio = CB.envido(self.cartas[quien])
+        nadie_canto = not self.env_cantado and self.truco_nivel == 0
+        if nadie_canto and e_mio >= 31 and not getattr(self, "pesco_env", False) and self.rng.random() < PESCA[quien]:
+            self.pesco_env = True                 # a la pesca: me callo con 31 o más y espero que cante el otro
+            self.ev(quien, "pesca", que="envido", tanto=e_mio)
+            return
         # como juega una persona: la falta solo con mucho tanto (o si vale poco), el real con algo; los faroles, con envido
         if not (e_mio >= 28 or self.valor_envido(["falta envido"]) <= 3):
             opciones.pop("falta envido")
@@ -441,7 +451,11 @@ class ManoCerebro(Mano):
         if opciones[mejor] > no_canto + 0.002 and (e_mio >= 24 or mejor == "envido" and opciones[mejor] > no_canto + 0.02):
             canto = mejor
         elif self.miente(quien, max(0.0, no_canto - opciones["envido"])):
-            canto = "envido"
+            # 16/12: el farol de envido va con real o falta (envido pelado con nada no asusta a nadie)
+            r = self.rng.random()
+            falta_ok = self.valor_envido(["falta envido"]) <= 5
+            canto = "falta envido" if (falta_ok and r < 0.3) else "real envido" if r < 0.75 else "envido"
+            self.faroles_env = getattr(self, "faroles_env", set()) | {0}
         if not canto:
             return
         self.env_cantado = True
@@ -463,17 +477,22 @@ class ManoCerebro(Mano):
                           (["real envido"] if ult in ("envido", "envido envido") else []) + ["falta envido"]
                 for s2 in subidas:
                     v2 = self.valor_envido(vals + [s2])
+                    if v2 <= v_q:
+                        continue      # 15/12: subir a una falta que vale MENOS que lo ya cantado es regalar puntos
                     ev2 = 0.5 * (pw * self.V(resp, v2) + (1 - pw) * self.V(resp, 0, v2)) + 0.5 * self.V(resp, v_q)
                     if ev2 > max(ev_q, ev_no) + 0.01:
                         sube = s2
                         break
+            if not sube and ult == "envido" and len(cadena) == 1 and pw < 0.35 and self.miente(resp, 0.02):
+                sube = "real envido"              # 16/12: correrlo con poco: subir a real envido para que arrugue
+                self.faroles_env = getattr(self, "faroles_env", set()) | {1}
             if sube:
                 cadena.append((resp, sube)); actual = resp
                 continue
             quiere = ev_q >= ev_no
             self.env_cerrado = True
-            for q, c in cadena:
-                self.ev(q, "canto", canto=c.upper())
+            for j, (q, c) in enumerate(cadena):
+                self.ev(q, "canto", canto=c.upper(), farol=j in getattr(self, "faroles_env", set()))
             if quiere:
                 self.ev(resp, "quiero")
                 em, ep = CB.envido(self.cartas[self.mano]), CB.envido(self.cartas[OTRO[self.mano]])
@@ -535,6 +554,12 @@ class ManoCerebro(Mano):
                     else self.V(quien, v) for _, g, pe in mu) / len(mu)
         farol = False
         obligado = self.truco_nivel == 0 and self.a - self.base()[el] <= 1   # el rival está a un punto: hay que cantar
+        brava = any(c in ("1e", "1b", "7e", "7o") for c in self.quedan[quien])
+        if (self.truco_nivel == 0 and not obligado and pt >= 0.8 and brava and len(self.bazas) < 2
+                and not getattr(self, "pesco_tr", False) and self.rng.random() < PESCA[quien]):
+            self.pesco_tr = True                  # a la pesca: con la mano ganada no canto, que cante él y le retruco
+            self.ev(quien, "pesca", que="truco", chance=round(pt, 2))
+            return
         if ev_si <= ev_no + 0.003 and not obligado:
             if self.truco_nivel >= 1 or not self.miente(quien, ev_no - ev_si):
                 return
@@ -636,6 +661,7 @@ def texto(m):
         elif t == "baza": L.append(f"    → baza {e['n']}: {e['gana']}")
         elif t == "envido_primero": L.append(f"  {q}: ¡El envido está primero!")
         elif t == "mazo": L.append(f"  {q}: Me voy al mazo.")
+        elif t == "pesca": L.append(f"  ({q} va a la pesca con el {e['que']})")
         elif t == "mostrar": L.append(f"  {q} muestra el {e['tanto']}")
         elif t == "puntos": L.append(f"  +{e['suma']} {q} ({e['por']}) → claude {e['marcador']['claude']} · gpt {e['marcador']['gpt']}")
     L.append(f"  picante: {m['picante']}")

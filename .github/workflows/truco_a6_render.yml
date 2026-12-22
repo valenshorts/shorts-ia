@@ -1,0 +1,117 @@
+name: Truco de a 6 (render 1080 repartido y montaje)
+# Render 3D 1920x1080 del partido de a 6 (truco3d/prueba4/render6.py), repartido en 20 máquinas, y después el montaje
+# (montaje6.py) con las voces de demo/truco/a6_partido/voces. Se lanza al cambiar truco3d/prueba4/render6.txt en la
+# rama truco-a6-render. Resultado (commit en la misma rama): demo/truco/a6_partido/video/a6.mp4.partNN (partes de
+# 90 MB, se juntan con cat) + hojas de control. No publica nada.
+on:
+  push:
+    branches: [truco-a6-render]
+    paths: [truco3d/prueba4/render6.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: truco3d
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar Blender (bpy)
+        run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 20)
+        run: |
+          set -a; . truco3d/prueba4/render6.txt; set +a
+          mkdir -p "$GITHUB_WORKSPACE/r6"
+          cd truco3d/prueba4
+          SHARD=${{ matrix.k }}/20 R6="$GITHUB_WORKSPACE/r6" python3 render6.py
+          find "$GITHUB_WORKSPACE/r6" -type l -delete
+          rm -f "$GITHUB_WORKSPACE"/r6/trab_*.json
+          ls "$GITHUB_WORKSPACE/r6" | wc -l
+          cat "$GITHUB_WORKSPACE/r6/FALLAS.txt" 2>/dev/null | tail -40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r6-${{ matrix.k }}
+          path: r6/
+          retention-days: 7
+          compression-level: 0
+
+  montaje:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/a6_partido
+            demo/truco/sonidos
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar
+        run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r6-*
+          path: r6
+          merge-multiple: true
+      - name: Fallas del render
+        run: |
+          cat r6/FALLAS.txt 2>/dev/null | grep -a "^[a-z]* m[0-9_]*:" || echo "sin fallas"
+          ls r6/*.png | wc -l
+      - name: Montaje
+        env:
+          R6: ${{ github.workspace }}/r6
+          PARTIDO: a6_partido.json
+          GUION: lineas_a6
+          CARPETA_VOCES: a6_partido
+          PARTES: "4"
+        run: |
+          set -a; . truco3d/prueba4/render6.txt; set +a
+          (cd truco3d/prueba4 && MANOS=999 python3 render6.py)        # solo enlaza los giros repetidos
+          mkdir -p salida
+          V=demo/truco/a6_partido/voces
+          HOJA=1 python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
+          python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 salida/a6.mp4
+          ffmpeg -hide_banner -nostats -i salida/a6.mp4 -af ebur128 -f null - 2>&1 | tail -12
+      - name: Guardar (partes de 90 MB y hojas de control)
+        run: |
+          D=demo/truco/a6_partido/video
+          mkdir -p $D/control
+          split -b 90M -d -a 2 salida/a6.mp4 $D/a6.mp4.part
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          fs = sorted(glob.glob("salida/control/*.jpg"))
+          for h in range(0, len(fs), 48):
+              im = Image.new("RGB", (480 * 6, 270 * 8))
+              for i, f in enumerate(fs[h:h + 48]):
+                  im.paste(Image.open(f), ((i % 6) * 480, (i // 6) * 270))
+              im.save(f"demo/truco/a6_partido/video/control/hoja_{h // 48:02d}.jpg", quality=80)
+          PY
+          cp r6/FALLAS.txt $D/control/ 2>/dev/null || true
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add $D
+          git commit -qm "Truco de a 6: video armado (sin publicar)"
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
+          exit 1
