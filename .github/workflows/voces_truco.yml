@@ -1,5 +1,5 @@
 name: Voces del truco (Claude vs ChatGPT)
-# Genera las voces de un video de truco: Claude con la voz clonada de Valentín, ChatGPT con una voz de stock de ElevenLabs.
+# Genera las voces de un video de truco. Claude: voces_extra {"claude": ...} (la voz del secreto es la de Valentín y se frena).
 # Lee <carpeta>/lineas.json ([{i, quien, texto}]) y guarda un wav por línea + tiempos por palabra en <carpeta>/voces/.
 on:
   workflow_dispatch:
@@ -108,6 +108,8 @@ jobs:
           VOZ_NAR = resolver(os.environ.get("VOZ_NARRADOR", ""), "") if any(l["quien"] == "narrador" for l in lineas) else ""
           EXTRA = json.loads(os.environ.get("VOCES_EXTRA") or "{}")
           EXTRA = {q: resolver(v, "") for q, v in EXTRA.items() if any(l["quien"] == q for l in lineas)}
+          if "claude" in EXTRA:          # 22/12: Claude con una voz de la librería (nunca la de Valentín)
+              os.environ["VOZ_CLAUDE"] = EXTRA.pop("claude")
           print("extra:", EXTRA)
           # nunca la voz de Valentín en los videos de truco (checklist 19/12): si la de Claude se llama así, se frena acá
           try:
@@ -117,7 +119,7 @@ jobs:
           print("voz de Claude:", nom or "(sin nombre)")
           if "valent" in nom.lower():
               raise SystemExit("la voz de Claude es la de Valentín: no se usa en los videos de truco")
-          usadas = [os.environ["VOZ_GPT"], VOZ_NAR] + list(EXTRA.values())
+          usadas = [os.environ["VOZ_CLAUDE"], os.environ["VOZ_GPT"], VOZ_NAR] + list(EXTRA.values())
           if len(set(v for v in usadas if v)) < len([v for v in usadas if v]):
               raise SystemExit(f"dos personajes con la misma voz: {usadas}")
           for quien, voz in (("claude", os.environ["VOZ_CLAUDE"]), ("gpt", os.environ["VOZ_GPT"]), ("narrador", VOZ_NAR or os.environ["VOZ_GPT"])) + tuple(EXTRA.items()):
