@@ -1,3 +1,4 @@
 PARTIDO=a6_partido.json
 MANOS=
 POV_JSON=
+# lanzado 22/12 03:27
