@@ -52,7 +52,7 @@ def main(nombre, salida, bajada=""):
         secciones.append(f'<section><h2>Mano {m["n"]} <small>es mano {N[m["mano"]]}</small></h2><div class="cartas">{manos}</div>'
                          f'{"".join(ev_html)}<div class="marc">{N["claude"]} {mar["claude"]} · {N["gpt"]} {mar["gpt"]}</div></section>')
     doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
-@page {{ size: 120mm 210mm; margin: 9mm 8mm; }}
+@page {{ size: 120mm 262mm; margin: 9mm 8mm; }}
 body {{ font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; line-height: 1.4; color: #1b1b1b; margin: 0; }}
 h1 {{ font-size: 19pt; line-height: 1.15; margin: 0 0 3mm; }} .res {{ font-size: 13pt; font-weight: bold; margin-bottom: 2mm; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 8.5pt; margin-top: 4mm; }} td, th {{ text-align: left; padding: 1.3mm 1mm; border-bottom: 1px solid #ddd; }}
