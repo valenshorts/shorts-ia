@@ -155,7 +155,7 @@
     "publish_at": "2026-12-23T15:00:00Z",
     "titulo": "TRUCO! Los dos tenían 27",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "OPUS1": {
     "youtube_id": "s1FyoG3EZx0",
@@ -172,7 +172,7 @@
     "publish_at": "2026-12-23T19:30:00Z",
     "titulo": "TRUCO! Cuatro tantos, uno mejor que el otro",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P6-M6": {
     "youtube_id": "D0ZMRLiqBLo",
@@ -185,6 +185,13 @@
     "youtube_id": "V6JrS6WCvQw",
     "publish_at": "2026-12-24T19:30:00Z",
     "titulo": "TRUCO! \"Tengo Navidad\", dijo Grok",
+    "en_lista": true,
+    "comentado": false
+  },
+  "P6-M2": {
+    "youtube_id": "jOESUowF6rc",
+    "publish_at": "2026-12-24T23:30:00Z",
+    "titulo": "TRUCO! Real envido y no quisieron nada",
     "en_lista": true,
     "comentado": false
   }
