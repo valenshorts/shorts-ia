@@ -1458,3 +1458,23 @@ tr.clasif td:first-child{color:#2ee68a}
 .ia-form{display:flex;gap:8px;margin-top:12px}
 .ia-form input{flex:1;min-width:0;background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:12px;color:var(--texto);font:inherit;font-size:16px}
 .ia-espera .chico{margin-top:8px}
+
+/* Envido en mesa (23/12): abanico de las cartas del tanto + chapa dorada con el número, sin franja encima */
+.tanto-mesa.tm2{display:flex;flex-direction:row;align-items:center;gap:14px;animation:none;left:50%;transform:translateX(-50%)}
+.tanto-mesa.tm2.t-abajo{top:auto;bottom:4%}
+.tanto-mesa.tm2.t-arriba{bottom:auto;top:4%;flex-direction:row-reverse}
+.tanto-mesa.tm2 .tm-cartas{display:flex;gap:0;transform:none}
+.tanto-mesa.tm2 .carta{width:70px;border-radius:7px;rotate:var(--rot,0deg);translate:0 var(--alto,0px);
+  box-shadow:0 0 0 2px var(--amarillo),0 10px 18px rgba(0,0,0,.55);animation:none}
+.tanto-mesa.tm2 .carta+.carta{margin-left:-16px}
+.tm-chapa{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#ffe15a,#f2b705);color:#1a1404;
+  border-radius:14px;padding:6px 12px 6px 10px;box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 -3px 0 rgba(0,0,0,.18);
+  animation:chapaTanto .45s cubic-bezier(.3,1.6,.5,1) .55s both}
+.tm-chapa b{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:.9;font-weight:400}
+.tm-chapa span{font-family:'Bebas Neue',sans-serif;font-size:15px;line-height:1;letter-spacing:.5px;text-transform:uppercase;text-align:left}
+@keyframes chapaTanto{from{opacity:0;transform:scale(.3) rotate(-10deg)}to{opacity:1;transform:none}}
+@media (max-width:720px){.tanto-mesa.tm2 .carta{width:58px}.tanto-mesa.tm2 .carta+.carta{margin-left:-13px}.tm-chapa b{font-size:38px}}
+body.sin-anim .tm-chapa{animation:none}
+.tanto-mesa.tm2.t-arriba{left:4%;top:3%;transform:none;flex-direction:column-reverse;align-items:flex-start;gap:8px}
+.tanto-mesa.tm2.t-arriba .tm-chapa{padding:4px 10px 4px 8px}
+.tanto-mesa.tm2.t-arriba .tm-chapa b{font-size:32px}
