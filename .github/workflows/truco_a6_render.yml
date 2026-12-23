@@ -61,6 +61,10 @@ jobs:
             demo/truco/a6c_partido
             demo/truco/sonidos
           filter: blob:none
+      - name: Traer lo último de la rama de trabajo (voces, guion y montaje)
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin truco-a6-yanquis
+          git checkout FETCH_HEAD -- truco3d demo/truco/a6c_partido/lineas.json demo/truco/a6c_partido/voces
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

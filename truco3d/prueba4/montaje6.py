@@ -669,7 +669,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     lab = APODO[k]
     ico = icono(k, 36)
     # 23/12 (Valentín): al lado del apodo, el nombre entre paréntesis, chiquito, para que la gente se oriente
-    f2 = fuente("silkb", 15)
+    f2 = fuente("vt", 28)          # esta letra tiene minúsculas: "(Claude)"
     lab_n = f" ({NOMBRE_REAL[k]})"
     tw1 = d.textlength(lab, font=f)
     tw = tw1 + d.textlength(lab_n, font=f2)
@@ -698,7 +698,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
         d.rectangle(bx, outline=COL[k] + (255,), width=4)
     lz.alpha_composite(con_alfa(ico, 0.45) if afuera else ico, (int(xi), int(y0)))
     texto_borde(d, (xt, y0 + 9), lab, f, (COL[k] + (110,)) if afuera else (COL[k] + (255,)), borde=2)
-    texto_borde(d, (xt + tw1, y0 + 13), lab_n, f2, (235, 235, 235, 110 if afuera else 235), borde=2)
+    texto_borde(d, (xt + tw1, y0 + 6), lab_n, f2, (235, 235, 235, 110 if afuera else 235), borde=2)
     if hab and hab != "PIENSA":
         if act == k:
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"
