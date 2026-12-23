@@ -1478,3 +1478,29 @@ body.sin-anim .tm-chapa{animation:none}
 .tanto-mesa.tm2.t-arriba{left:4%;top:3%;transform:none;flex-direction:column-reverse;align-items:flex-start;gap:8px}
 .tanto-mesa.tm2.t-arriba .tm-chapa{padding:4px 10px 4px 8px}
 .tanto-mesa.tm2.t-arriba .tm-chapa b{font-size:32px}
+
+/* 23/12: cantos en una franja finita y translúcida que no tapa las cartas de la mesa: la del rival pasa por
+   arriba de la mesa, la tuya por debajo de las bazas, las del sistema al medio */
+.globo.franja{font-size:26px;padding:5px 0 3px;line-height:1;background:linear-gradient(90deg,rgba(8,10,14,0),rgba(8,10,14,.62) 18%,rgba(8,10,14,.62) 82%,rgba(8,10,14,0))}
+.globo.franja small{font-size:10px;display:block;margin-bottom:1px}
+.globo.franja.arriba{top:23%}
+.globo.franja.abajo{top:66%}
+.globo.franja.sistema{top:46%;font-size:24px}
+@media (min-width:721px){.globo.franja{font-size:32px}.globo.franja.arriba{top:21%}.globo.franja.abajo{top:70%}}
+/* respuesta en una sola fila; las opciones del envido se abren arriba */
+.acciones.pills{flex-direction:column;gap:8px}
+.acciones.pills .env-sub{animation:sube-m .18s ease-out}
+.acciones.pills .btn.env-abre.abierto{box-shadow:0 0 0 2px var(--amarillo)}
+/* celu: tu círculo de MANO no pisa tu primera carta */
+@media (max-width:720px){
+  .paño:not(.p4)>.jugador.abajo .av.m{width:36px;height:36px;font-size:18px}
+  .paño:not(.p4)>.mano.mia{padding-left:34px}
+}
+.acciones.pills .fila-pill.una{flex-wrap:nowrap}
+@media (max-width:720px){
+  .acciones.pills .fila-pill.una{gap:5px}
+  .acciones.pills .fila-pill.una .btn{padding:11px 10px 10px;font-size:12.5px}
+  .paño:not(.p4)>.mano.mia{padding-left:56px}
+}
+@media (max-width:720px){.paño:not(.p4)>.mano.mia{padding-left:46px}.paño:not(.p4)>.mano.mia .carta{width:90px}}
+@media (max-width:370px){.paño:not(.p4)>.mano.mia .carta{width:82px}}
