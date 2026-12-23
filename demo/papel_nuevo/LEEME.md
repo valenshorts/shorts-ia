@@ -52,8 +52,12 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 205 | camarón mantis | Make Funk (HoliznaCC0) | A |
 | 206 | avestruz | Dirty shoes blues (Loyalty Freak Music) | A |
 | 207 | rape | High on Loungin' (Wax Lyricist) | D |
+| 208 | castor | Bouncy Gypsy Beats (John Bartmann) | A |
+| 214 | hiena | Lost In The Jungle (HoliznaCC0) | D |
+| 209 | lamprea | Ghost Surf Rock (Loyalty Freak Music) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
-Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 de "Dirty shoes blues" figura
-en esa colección, pero no se pudo confirmar en la página del tema.
-FALTAN (por fecha de salida): castor, hiena, lamprea, fulmar, vaca, equidna, termita_reina, ballena_azul, gusano_bobbit, hormiga_bala, pez_globo, loris; después los ya publicados (falta decidir cómo).
+Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
+no se confirmó en la página de cada tema (Dirty shoes blues, Loungin, Bouncy Gypsy Beats, Lost In The Jungle, Ghost Surf Rock).
+FALTAN (por fecha de salida): fulmar, vaca, equidna, termita_reina, ballena_azul, gusano_bobbit, hormiga_bala, pez_globo, loris; después los ya publicados (falta decidir cómo).
+Valentín (22/12, 22:56): el rape le encantó; seguir con la música libre (no gastar ElevenLabs en música).
