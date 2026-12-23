@@ -64,6 +64,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 216 | ballena_azul | Komiku Surfing (3115cf23) | D |
 | 215 | gusano_bobbit | 50 Over The Speed Limit (5909b28e) | A |
 | 218 | hormiga_bala | Balkan Gypsy Party (d87e71f4) | D |
+| 203 | pez_globo | Back In The 80s (e97672ca) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
