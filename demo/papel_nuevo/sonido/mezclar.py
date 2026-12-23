@@ -45,7 +45,7 @@ def lento(e,at,re):   # sube rapido, baja lento
 e=env(v,60); e/=np.percentile(e,92); ev=lento(np.clip(e*1.6,0,1),.03,.28); ev=np.roll(ev,-int(.04*SR))
 v*=10**((-15-lufs(v))/20)
 fx=FX*.64*V['fxg']*(1-.25*np.clip(e,0,1))[:,None]; fx=fx*10**(np.interp(tt,[39.46,39.54,40.24,40.33],[0,-4.5,-4.5,0])/20)[:,None] if vn=='mant' else fx; q_=filt(filt(fx,600,'high'),5200); fx=fx-q_+q_*(10**(-8.5*np.clip(np.roll(lento(np.clip(e*1.8,0,1),.012,.10),-int(.025*SR)),0,1)/20))[:,None]; ef=env(fx,40); ef=lento(np.clip((ef-.035)/.12,0,1),.01,.22)
-G=V.get('mus',-19.5); tm*=10**((G+20)/20)
+G=V.get('mus',-25.5); tm*=10**((G+20)/20)
 lo=filt(tm,350,o=2); hi=filt(tm,4500,'high',o=2); me=tm-lo-hi
 D=lambda x:10**(x/20)
 MU=lo*D(-2.5*ev)[:,None]+me*D(-5.5*ev)[:,None]+hi*D(-4*ev)[:,None]; MU=MU*D(-5.5*ef)[:,None]

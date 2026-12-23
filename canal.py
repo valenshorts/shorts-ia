@@ -653,6 +653,11 @@ def ultima_corrida(wf='plugin.yml'):
 
 
 def lanzar(carpetas, accion):
+    # (22/12) los hechos en papel nuevo se filman aparte: armarlos de nuevo los pisaria con el estilo viejo
+    if accion == 'armar':
+        nuevos = [c for c in carpetas if os.path.exists(os.path.join(REPO, 'demo/plugin', c, 'PAPEL_NUEVO'))]
+        if nuevos:
+            sys.exit(f'armar: {", ".join(nuevos)} ya está en papel nuevo (ver demo/papel_nuevo/LEEME.md). No se rehace con el motor viejo.')
     antes = ultima_corrida()
     for intento in range(4):
         r = subprocess.run(['gh', 'api', '-X', 'POST',

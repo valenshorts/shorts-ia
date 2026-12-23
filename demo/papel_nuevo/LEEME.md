@@ -39,3 +39,21 @@ A Valentín no le gustó la primera (cuerditas sueltas, sin batería, que frenab
 
 Los mp3 están en github.com/SoundSafari/CC0-1.0-Music y github.com/0lhi/FreePD.
 Las rutas de los scripts son las del chat donde se hicieron (`/home/claude/m` y `/home/claude/mus/b`): ajustarlas o copiar ahí.
+
+## Tanda de reemplazo (22/12, noche): cómo se hace uno
+Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude/mus/b`), link `engine/` y efectos con `earshot make --spec sN.json -o sfx --format wav` (s, s2…s6).
+1. `python3 prep2.py <carpeta> <corto> palabra,clave,…`: subtítulos desde `timeline.json` + html.
+2. `<corto>.js`: 8 escenas (`VID={T,END,ES,est,col}`), usando `kit.js` y `comun.js` (VOS, minaCara, ojo, boca, solapa, polvo, mascara, oscuro, corazon…).
+3. `bash hoja.sh <corto> t1 t2 …`: cuadros de prueba. 4. `cues_<corto>.py` + `v_<corto>.json` (tema y tramos).
+5. `python3 mezcla2.py v_<corto>.json` (la música elige sola el compás). 6. `bash hacer.sh <corto>`: filma y junta.
+
+| id | video | tema | subtítulo |
+|---|---|---|---|
+| 205 | camarón mantis | Make Funk (HoliznaCC0) | A |
+| 206 | avestruz | Dirty shoes blues (Loyalty Freak Music) | A |
+| 207 | rape | High on Loungin' (Wax Lyricist) | D |
+| 211 | pingüino | Make Funk (HoliznaCC0) | D |
+
+Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 de "Dirty shoes blues" figura
+en esa colección, pero no se pudo confirmar en la página del tema.
+FALTAN (por fecha de salida): castor, hiena, lamprea, fulmar, vaca, equidna, termita_reina, ballena_azul, gusano_bobbit, hormiga_bala, pez_globo, loris; después los ya publicados (falta decidir cómo).

@@ -6,6 +6,12 @@ Todo lo mecánico lo hace `canal.py` (está en este repo). **Primer comando de c
 (cola de YouTube, id libre, día libre, grilla de TikTok, pedidos, corridas en rojo y notas pendientes).
 No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual: el estado y las reglas viven acá.
 
+## Papel nuevo = estilo fijo (Valentín, 22/12)
+- TODOS los videos se están rehaciendo con el estilo de `demo/papel_nuevo/` (piso: el camarón mantis; "siempre mejor"). Receta y
+  estado en `demo/papel_nuevo/LEEME.md`. Carpeta con archivo `PAPEL_NUEVO` = ya hecha; `canal.py armar` se niega a pisarla.
+- **Música BAJA:** Valentín dijo que estaba "bastante alta" en la mayoría. Queda ~13,5 dB debajo de la voz (`mus` -25,5). No subirla.
+- **Alternar temas** según el video (nunca dos seguidos iguales) y reusar siempre la voz pagada (`voz_sola.m4a`).
+
 ## Hacer un video (pedido de Valentín o de un seguidor)
 1. `python3 canal.py nuevo "tema" [--pedido Nombre] [--serie] [--estrella]` → arma carpeta, ids, día, censura y playlist.
    `--serie`: "El bicho más hijo de puta #N" (numera solo con `serie_bichos` de config.json). Temas: `ideas_bichos.md`.
