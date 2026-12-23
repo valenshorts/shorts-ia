@@ -462,6 +462,39 @@ for k, j in JUG.items():
     bpy.ops.mesh.primitive_cube_add(location=(0, -0.112, 0.055))
     dientes = bpy.context.active_object; dientes.scale = (0.055, 0.013, 0.008); dientes.data.materials.append(M_DIENTE)
     partes.append(dientes)
+    # 23/12 (Valentín, "mejorá algunas escenas"): más expresiones: párpados (pestañeo), risa, enojo y boca a medio abrir
+    parpados, ojos_risa = [], []
+    for ex in (-0.13, 0.13):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.077, location=(ex, 0.08, 0.04), segments=24, ring_count=12)
+        o = bpy.context.active_object; o.scale = (1.02, 1.27, 0.36); o.data.materials.append(M_D); partes.append(o); parpados.append(o)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cube_add(location=(ex, 0.055, 0.069))
+        o = bpy.context.active_object; o.scale = (0.066, 0.007, 0.006); o.data.materials.append(M_NEGRO); partes.append(o); parpados.append(o)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.062, minor_radius=0.013, location=(ex, 0.045, 0.06), major_segments=32, minor_segments=8)
+        o = bpy.context.active_object; o.data.materials.append(M_NEGRO); partes.append(o); ojos_risa.append(o)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="DESELECT"); bpy.ops.object.mode_set(mode="OBJECT")
+        for v in o.data.vertices:
+            v.select = v.co.y < 0.012
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.delete(type="VERT"); bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(0, -0.125, 0.04))
+    semi = bpy.context.active_object; semi.scale = (0.95, 0.34, 0.25); semi.data.materials.append(M_BOCA); partes.append(semi)
+    # boca de risa: media luna abierta con los dientes de arriba y la lengua
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.15, depth=0.02, location=(0, -0.07, 0.045))
+    risa = bpy.context.active_object; risa.scale = (1, 0.95, 1); risa.data.materials.append(M_BOCA); partes.append(risa)
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.bisect(plane_co=risa.matrix_world.translation, plane_no=(0, 1, 0), clear_outer=True, use_fill=True)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.mesh.primitive_cube_add(location=(0, -0.088, 0.053))
+    risa_d = bpy.context.active_object; risa_d.scale = (0.112, 0.016, 0.006); risa_d.data.materials.append(M_DIENTE); partes.append(risa_d)
+    M_LENGUA = mat("lengua_" + k, (0.75, 0.16, 0.16), 0.5)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(0, -0.185, 0.05), segments=24, ring_count=12)
+    risa_l = bpy.context.active_object; risa_l.scale = (1.15, 0.42, 0.15); risa_l.data.materials.append(M_LENGUA); partes.append(risa_l)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.016, location=(0, -0.2, 0.04), major_segments=32, minor_segments=8)
+    triste = bpy.context.active_object; triste.data.materials.append(M_BOCA); partes.append(triste)
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="DESELECT"); bpy.ops.object.mode_set(mode="OBJECT")
+    for v in triste.data.vertices:
+        v.select = v.co.y < 0.035
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.delete(type="VERT"); bpy.ops.object.mode_set(mode="OBJECT")
     for p in partes:
         p.parent = grupo
     grupo.scale = (0.8, 0.8, 0.8)
@@ -469,7 +502,8 @@ for k, j in JUG.items():
     blancos = [o for o in partes if o.data and o.data.materials and o.data.materials[0] == M_BLANCO]
     CARAS[k] = {"cerrada": cerrada, "abierta": abierta, "cejas": cejas, "grupo": grupo, "ojos": ojos,
                 "sonrisa": sonrisa, "bocao": bocao, "gotas": gotas, "z0": grupo.location.z,
-                "nariz": nariz, "arrugas": arrugas, "guino": guino, "dientes": dientes, "blancos": blancos}
+                "nariz": nariz, "arrugas": arrugas, "guino": guino, "dientes": dientes, "blancos": blancos, "parpados": parpados, "ojos_risa": ojos_risa,
+                "semi": semi, "risa": (risa, risa_d, risa_l), "triste": triste}
 
 def mirar(k, destino):
     g = CARAS[k]["grupo"]
@@ -579,6 +613,10 @@ if PATIO:
         cielo.sun_disc = False; cielo.air_density = 1.2
     except Exception:
         pass
+    # 23/12: en Blender 5 el cielo ya no se llama NISHITA y el bloque de arriba no corría: el cielo traía su propio sol, que
+    # entraba por encima de la pared y les cortaba la frente a ChatGPT y DeepSeek con una mancha blanca. Sin ese disco.
+    if hasattr(cielo, "sun_disc") and G.get("caras_parejas", True):
+        cielo.sun_disc = False
     nt.links.new(cielo.outputs["Color"], nt.nodes["Background"].inputs[0])
     nt.nodes["Background"].inputs[1].default_value = 0.22
     if SANTI:
@@ -610,6 +648,40 @@ if PATIO:
     o.rotation_euler = (Vector((0, 0, 0.9)) - o.location).to_track_quat("-Z", "Y").to_euler()
     o.visible_glossy = False
 
+# 23/12: la hora avanza con el partido (G["hora"]: 0 tarde, 1 atardecer, 2 noche con la guirnalda prendida)
+HORA = int(G.get("hora", 0))
+if PATIO and SANTI:
+    def luz(tipo, nombre, loc, energia, color, tam=1.0, a=None):
+        l = bpy.data.lights.new(nombre, tipo)
+        l.energy, l.color = energia, color
+        if tipo == "AREA":
+            l.size = tam
+        else:
+            l.shadow_soft_size = tam
+        o = bpy.data.objects.new(nombre, l); col.objects.link(o); o.location = loc
+        if a is not None:
+            o.rotation_euler = (Vector(a) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        o.visible_glossy = False
+        return o
+    # relleno para ChatGPT y DeepSeek, que miran para el lado contrario al sol
+    luz("AREA", "relleno_norte", (0.0, 2.3, 2.3), (55, 60, 34)[HORA], ((1.0, 0.95, 0.88), (1.0, 0.75, 0.55), (1.0, 0.72, 0.45))[HORA], 3.0, (0, -1.1, 1.3))
+    if HORA:
+        sol.energy = (0, 2.4, 0.22)[HORA]
+        sol.color = ((1, 1, 1), (1.0, 0.55, 0.28), (0.5, 0.62, 1.0))[HORA]
+        nt.nodes["Background"].inputs[1].default_value = (0, 0.13, 0.03)[HORA]
+        lr.energy, lr.color = (0, 60, 22)[HORA], ((1, 1, 1), (1.0, 0.72, 0.62), (0.55, 0.65, 1.0))[HORA]
+        ramp.color_ramp.elements[0].color = ((0, 0, 0, 1), (1.0, 0.42, 0.16, 1), (0.03, 0.045, 0.12, 1))[HORA]
+        ramp.color_ramp.elements[1].color = ((0, 0, 0, 1), (0.3, 0.2, 0.45, 1), (0.006, 0.01, 0.035, 1))[HORA]
+        if HORA == 1:
+            ramp.color_ramp.elements[1].position = 0.72
+        for _m in bpy.data.materials:
+            if _m.name.startswith("lamparita"):
+                entrada(_m.node_tree.nodes["Principled BSDF"], "Emission Strength").default_value = (0, 16, 30)[HORA]
+    if HORA == 2:
+        luz("AREA", "guirnalda_mesa", (0.0, 0.1, 2.75), 95, (1.0, 0.76, 0.48), 1.6, (0, 0, 0.7))
+        for _x, _y in ((-2.4, 1.6), (2.4, 1.6), (-2.2, -2.0), (2.2, -2.0)):
+            luz("POINT", "guirnalda_%.1f_%.1f" % (_x, _y), (_x, _y, 2.3), 38, (1.0, 0.7, 0.4), 0.25)
+        luz("AREA", "parrilla_luz", (0.0, 3.0, 1.3), 18, (1.0, 0.35, 0.1), 1.4, (0, 0, 1.0))
 # ---------------------------------------------------------------- cámaras
 cd = bpy.data.cameras.new("cam")
 cam = bpy.data.objects.new("cam", cd)
@@ -631,17 +703,30 @@ for k in ORDEN:
     CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)
     # 20/12 (de a 6): primer plano cerrado de la cara, para las señas
     CAMS["SENA_" + k] = (tuple(P(k, JUG[k]["R"] - 1.12, 1.36, 0.0)), tuple(P(k, JUG[k]["R"], 1.33)), 30)
+    # 23/12: mano a mano del pica pica, por arriba del hombro del que tiene enfrente
+    _f = ORDEN[(ORDEN.index(k) + 3) % 6]
+    _l, _b, _ln = {"claude": (-0.55, 0.62, 40), "qwen": (0.55, 0.62, 40), "deepseek": (-0.9, 0.7, 34), "gemini": (-0.9, 0.7, 34),
+                   "gpt": (0.9, 0.7, 34), "mistral": (0.9, 0.7, 34)}[k]
+    if k in ("claude", "qwen"):
+        _c = P(_f, JUG[_f]["R"] + _b, 1.72, _l)
+    else:   # los del lado largo se miran en diagonal: la cámara va atrás del rival siguiendo esa diagonal, corrida para afuera
+        _d = P(_f) - P(k); _d.normalize()
+        _q = Vector((-_d.y, _d.x, 0)); _q = _q if _q.x * P(_f).x > 0 else -_q
+        _c = P(_f) + _d * 0.62 + _q * 0.74 + Vector((0, 0, 1.68))
+    CAMS["OTS_" + k] = (tuple(_c), tuple(P(k, JUG[k]["R"] - 0.1, 1.2, 0.0)), _ln)
     # primera persona del que escucha: mira al compañero que le habla (de a 6 no está enfrente)
     for h in ORDEN:
         if h != k:
             CAMS["POV_" + k + "_" + h] = (tuple(P(k, JUG[k]["R"] - 0.2, 1.52)), tuple(P(h, JUG[h]["R"], 0.95)), 21)
+CAMS["FEST_A"] = ((2.75, -2.55, 2.35), (-0.15, 0.1, 1.1), 27)
+CAMS["FEST_B"] = ((-2.75, -2.55, 2.35), (0.15, 0.1, 1.1), 27)
 def poner_cam(nombre):
     # 17/12 (3): un trabajo puede traer la cámara a mano, [loc, mira, lente] (para el giro del reparto)
     loc, mira, lens = CAMS[nombre] if isinstance(nombre, str) else nombre
     cam.location = loc
     cam.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     cd.lens = lens
-    cd.dof.use_dof = isinstance(nombre, str) and (nombre.startswith("CU") or nombre.startswith("SENA"))
+    cd.dof.use_dof = isinstance(nombre, str) and nombre.startswith(("CU", "SENA", "OTS"))
     cd.dof.focus_distance = (Vector(mira) - Vector(loc)).length
     cd.dof.aperture_fstop = 2.8
 
@@ -1089,6 +1174,59 @@ def secuencia(tr):
     json.dump(dict(x0=x0, y0=y0, x1=x1, y1=y1, frames=N, alto=alto, **extra), open(tr["out"], "w"))
     print("secuencia OK", tr["out"], (x0, y0, x1, y1), flush=True)
 
+def cam_lenta(dest, k, excluir):
+    """Cámara baja y cerca del lugar donde cae la carta, del lado de enfrente del que tira; busca un lugar desde el que
+    nada tape la carta (vasos, botellas, manos)."""
+    mejor = None
+    for lat in (0.22, -0.22, 0.34, -0.34, 0.1, -0.1, 0.46, -0.46):
+        for atras, alto in ((0.62, 0.46), (0.55, 0.55), (0.7, 0.4), (0.5, 0.65)):
+            loc = Vector(dest) - U(k) * atras + V(k) * lat + Vector((0, 0, alto))
+            if any(math.hypot(loc.x - ox, loc.y - oy) < rr + 0.12 and loc.z < zt + 0.1 for ox, oy, rr, zt in OBST):
+                continue
+            dg = bpy.context.evaluated_depsgraph_get()
+            tap = 0
+            for dx, dy in ((0, 0), (0.05, 0.08), (-0.05, 0.08), (0.05, -0.08), (-0.05, -0.08)):
+                p = Vector(dest) + Vector((dx, dy, 0.004)); d = p - loc
+                hit, l_, n_, i_, ob, m_ = sc.ray_cast(dg, loc, d.normalized(), distance=d.length - 0.01)
+                tap += bool(hit and ob.name not in excluir)
+            if mejor is None or tap < mejor[0]:
+                mejor = (tap, loc)
+            if tap == 0:
+                return loc, 0
+    return mejor[1], mejor[0]
+
+def lenta(tr):
+    """23/12 (Valentín, mejorar escenas): la carta que define, de cerca y en cámara lenta, con el que la tira atrás."""
+    plan, mover, alto, giro = plan_secuencia(dict(tr, tipo="tiro"))
+    N = tr["frames"]; vc = tr["carta"]; k = CARTA[vc][0]
+    for alt in (0.1, 0.16, 0.24, 0.34):
+        mal = []
+        for f in range(N + 1):
+            aplicar(plan, mover, f / N, alt, giro); mal += errores_cartas(mover)
+        if not mal:
+            alto = alt; break
+    else:
+        raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {tr['out']}: " + "; ".join(sorted(set(mal))))
+    aplicar(plan, mover, 1.0, alto, giro)
+    dest = CARTA[vc][1].location.copy()
+    exc = {c.name for c in CARTA[vc][1].children} | {CARTA[vc][1].name}
+    loc, tap = cam_lenta(dest, k, exc)
+    print("lenta", tr["out"], "cámara", [round(x, 2) for x in loc], "tapados", tap, flush=True)
+    base = tr["out"][:-5]
+    for f in range(N):
+        u = (f + 1) / N
+        aplicar(plan, mover, u, alto, giro)
+        e = ease(u)
+        l2 = loc + (dest - loc) * 0.1 * e                       # empuja apenas hacia la carta
+        mira = dest + Vector((0, 0, 0.16 * (1 - e) + 0.03)) + U(k) * 0.1 * (1 - e)
+        cam.location = l2
+        cam.rotation_euler = (mira - l2).to_track_quat("-Z", "Y").to_euler()
+        cd.lens = 32; cd.dof.use_dof = True
+        cd.dof.focus_distance = (CARTA[vc][1].location - l2).length; cd.dof.aperture_fstop = 4.0
+        r.filepath = f"{base}_{f:02d}.png"
+        bpy.ops.render.render(write_still=True)
+    json.dump(dict(frames=N, tapados=tap), open(tr["out"], "w"))
+
 import os as _os
 for tr in TRAB:
     if _os.path.exists(tr["out"]):
@@ -1115,7 +1253,7 @@ for tr in TRAB:
             dest = CAMS[dest][0] if dest in CAMS else tuple(P(dest))
         elif pov and k != pov:
             dest = tuple(P(pov))
-        elif isinstance(camn, str) and (camn.startswith("CU_") or camn.startswith("SENA_")) and camn.split("_", 1)[1] == k:
+        elif isinstance(camn, str) and (camn.startswith("CU_") or camn.startswith("SENA_") or camn.startswith("OTS_")) and camn.split("_", 1)[1] == k:
             dest = CAMS[camn][0]
         else:
             dest = (0, 0, 0)
@@ -1232,7 +1370,58 @@ for tr in TRAB:
             c["cerrada"].location.y = -0.12
             c["bocao"].scale = (0.9, 1.2, 1)
         c["dientes"].hide_render = g != "labio"
+        # 23/12: expresiones nuevas. cara = risa | enojo | picaro; pesta = ojos cerrados; boca 0.5 = a medio abrir;
+        # ladeo / cabeceo / giro en grados y mx (para dónde miran los ojos): la cabeza no queda dura cuando habla
+        cara = pz.get("cara")
+        cerrados = bool(pz.get("pesta")) and cara != "risa"
+        for o in c["parpados"]:
+            o.hide_render = not cerrados
+        for o in c["ojos_risa"]:
+            o.hide_render = cara != "risa"
+        if cerrados or cara == "risa":
+            for o in c["ojos"] + c["blancos"]:
+                o.hide_render = True
+        for o in c["ojos"]:
+            o.location.x += 0.028 * pz.get("mx", 0)
+        bocas = {"cerrada", "abierta", "sonrisa", "bocao"}
+        c["semi"].hide_render = True
+        for o in c["risa"]:
+            o.hide_render = True
+        c["triste"].hide_render = True
+        def solo(*nm):
+            for x in bocas:
+                c[x].hide_render = x not in nm
+        if b == 0.5 and cara != "risa":
+            solo(); c["semi"].hide_render = False
+        c["sonrisa"].location.x = 0.0; c["sonrisa"].rotation_euler = (0, 0, 0)
+        if cara == "risa":
+            solo()
+            for o in c["risa"]:
+                o.hide_render = False
+            f_ = {0: 0.62, 0.5: 0.82, 1: 1.0}[b]
+            c["risa"][0].scale.y = 0.95 * f_
+            c["risa"][2].location.y = -0.07 - 0.115 * f_
+            c["risa"][2].hide_render = b == 0
+            for o in c["cejas"]:
+                o.location.y = 0.235; o.rotation_euler = (0, 0, math.radians(10 if o["ceja_x"] < 0 else -10))
+        elif cara == "enojo":
+            if not b:
+                solo(); c["triste"].hide_render = False
+            for o in c["cejas"]:
+                o.location.y = 0.178; o.rotation_euler = (0, 0, math.radians(-20 if o["ceja_x"] < 0 else 20))
+        elif cara == "picaro":
+            if not b:
+                solo("sonrisa"); c["sonrisa"].location.x = 0.035; c["sonrisa"].rotation_euler = (0, 0, math.radians(14))
+            for o in c["cejas"]:
+                iz = o["ceja_x"] < 0
+                o.location.y = 0.185 if iz else 0.262; o.rotation_euler = (0, 0, math.radians(-14 if iz else -6))
+        gr = c["grupo"]; yaw = gr.rotation_euler.z + math.radians(pz.get("giro", 0))
+        gr.rotation_euler = (Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(math.radians(90 + pz.get("cabeceo", 0)), 3, "X")
+                             @ Matrix.Rotation(math.radians(pz.get("ladeo", 0)), 3, "Z")).to_euler()
     poner_cam(camn)
+    if tr.get("tipo") == "lenta":
+        lenta(tr)
+        continue
     if tr.get("tipo") in ("tiro", "muestra"):
         secuencia(tr)
         continue

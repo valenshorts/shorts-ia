@@ -60,6 +60,8 @@ def revisar(P):
                 # 1. perder esta baza era perder la mano, y tenía una que la ganaba (La Calladita, mano 16 del a6b)
                 pre = [x if x != "parda" else None for x in bz]
                 necesita = P6.resolver(pre + [OTRO[eq]], EQ[m["mano"]]) == OTRO[eq]
+                if gb == "parda" and P6.resolver(pre + [None], EQ[m["mano"]]) == OTRO[eq] and any(rank(x) > riv for x in otras):
+                    F(f"carta: tiró {c}, empardó y con {[x for x in otras if rank(x) > riv][0]} seguía viva la mano", 3)
                 if gb == OTRO[eq] and any(rank(x) > riv for x in otras):
                     cual = [x for x in otras if rank(x) > riv][0]
                     if necesita:
@@ -75,6 +77,9 @@ def revisar(P):
                 # 3. gastó una brava arriba de una de su equipo que ya ganaba
                 if rank(c) >= 11 and antes_m > max(antes_r, 8) and riv < antes_m and any(rank(x) < rank(c) for x in otras):
                     F(f"desperdicio: tiró {c} y la baza ya era de su equipo", 2)
+                # 3b. una brava en la primera cuando alcanzaba con otra (el ancho de espada contra un 5)
+                if e["baza"] == 1 and trick and rank(c) >= 11 and antes_r < 9 and any(max(antes_r, antes_m) < rank(x) < rank(c) for x in otras):
+                    F(f"desperdicio: tiró {c} contra poco", 2)
                 # 4. en una baza que ya no podía ganar, no tiró la más chica
                 if ultimo and rank(c) < antes_r and any(rank(x) < rank(c) for x in otras):
                     F(f"desperdicio: no ganaba y tiró {c}", 2)
@@ -112,6 +117,10 @@ def revisar(P):
                         top_m = max([rank(c) for p in m["act"] if EQ[p] == eq for c in quedan[p]] + [mesa])
                         if top_m < top_r - 3 and not gan and e["canto"] != "TRUCO":
                             F(f"{e['canto']} con todo en contra", 2)
+                    # subir o mentir cuando, si se la quieren y pierde, se termina el partido (y no estaba perdido igual)
+                    vq = {"TRUCO": 2, "QUIERO RETRUCO": 3, "QUIERO VALE CUATRO": 4}.get(e["canto"], 2)
+                    if fin == OTRO[eq] and b[OTRO[eq]] + vq >= a > b[OTRO[eq]] + (val if e["canto"] != "TRUCO" else 1) and e.get("chance", 1) < 0.7:
+                        F(f"{e['canto']} que podía regalar el partido", 3)
             elif t in ("quiero", "no_quiero") and ult:
                 eq = EQ[q]
                 desesp = b[OTRO[eq]] + val >= a

@@ -349,13 +349,14 @@ class Mano6:
                 e = max(e, s["env_min"])
         return e
 
-    def preguntar_tantos(self, q):
+    def preguntar_tantos(self, q, contesta=False):
         """22/12 (Valentín): siempre se les pregunta a los compañeros si tienen tantos. Contestan en clave:
         24-25 "Navidad", 26-29 "algo tengo", 30 o más "Año Nuevo", lo demás "nada"."""
         socios = [p for p in self.socios(q)]
-        if not socios or getattr(self, "pregunto", None) == EQ[q]:
+        self.pregunto = getattr(self, "pregunto", set())
+        if not socios or EQ[q] in self.pregunto:
             return
-        self.pregunto = EQ[q]
+        self.pregunto.add(EQ[q])
         self.ev(q, "pregunta_tantos", a=socios)
         eq = EQ[q]
         for p in socios:
@@ -367,7 +368,7 @@ class Mano6:
             # (y si el pie rival todavía no habló: si no, no hay a quién pescar)
             pesca = (e >= 30 and self.sabe[q].get(p, {}).get("nariz") and not self.a_uno(eq)
                      and not self.a_uno(OTRO_EQ[eq]) and self.pie[OTRO_EQ[eq]] not in self.env_paso
-                     and self.rng.random() < 0.45)
+                     and not contesta and self.rng.random() < 0.45)
             if pesca:
                 cod = "nada"
                 self.pesca = eq
@@ -470,8 +471,12 @@ class Mano6:
     def _cadena_envido(self, q, canto, farol, marca):
         cadena = [(q, canto, farol, marca)]
         actual = q
+        self.ev(q, "canto", canto=canto.upper(), farol=farol, marca=marca)
         while True:
             resp = self.pie[OTRO_EQ[EQ[actual]]]
+            # 23/12: el que tiene que contestar también les pregunta a los compañeros (si todavía no lo hizo)
+            if not self.a_uno(EQ[resp]) and not self.desesperado(EQ[resp]):
+                self.preguntar_tantos(resp, contesta=True)
             ult = cadena[-1][1]
             vals = [c[1] for c in cadena]
             v_q = self.valor_envido(vals)
@@ -489,6 +494,7 @@ class Mano6:
             if (ult != "falta envido" and self.a_uno(er) and not self.a_uno(EQ[actual])
                     and self.falta_vale() <= max(v_q, 1)):
                 cadena.append((resp, "falta envido", False, "le_falta_uno")); actual = resp
+                self.ev(resp, "canto", canto="FALTA ENVIDO", farol=False, marca="le_falta_uno")
                 continue
             if ult != "falta envido" and pw > 0.62:
                 subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]
@@ -504,6 +510,7 @@ class Mano6:
                         break
             if sube:
                 cadena.append((resp, sube, False, None)); actual = resp
+                self.ev(resp, "canto", canto=sube.upper(), farol=False, marca=None)
                 continue
             quiere = ev_q >= ev_no or (ult in ("envido", "real envido") and self.e_mio(resp) >= 28)
             # 22/12: un real envido no se quiere con menos de 27, ni una falta que vale mucho con menos de 28
@@ -511,8 +518,6 @@ class Mano6:
                                              (ult == "falta envido" and v_q > 2 and e_r < 28)):
                 quiere = False
             self.env_cerrado = True
-            for (p, c, f, m) in cadena:
-                self.ev(p, "canto", canto=c.upper(), farol=f, marca=m)
             if quiere:
                 self.ev(resp, "quiero")
                 gan_eq, gan_p = self.ganador_envido()
@@ -649,7 +654,7 @@ class Mano6:
             pass
         elif (nivel == 0 and pt < 0.42 and not any(rank(c) >= 11 for p in self.rivales(q) for c in self.jugadas[p])
               and [b["eq"] for b in self.bazas].count(otro) == 0 and (self.bazas or self.trick)
-              and self.rng.random() < PERS[q]["farol"]):
+              and self.base()[otro] + 2 < self.a and self.rng.random() < PERS[q]["farol"]):
             farol = True
         else:
             return
@@ -719,12 +724,15 @@ class Mano6:
         ev = self.evaluar_cartas(q)
         if not self.duelo and not self.trick and not self.bazas:      # de a 4 o 6 no se abre con una brava si no hace falta
             ev = [(c, p - (0.08 if rank(c) >= 11 else 0), g) for c, p, g in ev]
+        elif not self.bazas and self.trick and len(self.orden) > 1:   # ni se gasta una brava en la primera si alcanza con otra
+            top = max(rank(c) for _, c in self.trick)
+            ev = [(c, p - (0.06 if rank(c) >= 11 and any(top < rank(x) < rank(c) for x in mano) else 0), g) for c, p, g in ev]
         # 23/12 (La Calladita tiró el 2 en vez del 7 de espada): si perder esta baza es perder la mano, a igual chance
         # va la que más chance tiene de ganar la baza; si no, a igual chance se guarda la buena
         necesita = resolver([b["eq"] for b in self.bazas] + [OTRO_EQ[eq]], self.mano_eq) == OTRO_EQ[eq]
         pm = max(p for _, p, _ in ev)
-        if pm < 0.004:
-            return mano[0]
+        if pm < 0.004:           # ya no la gana: si por lo menos puede llevarse la baza, que se vea que la pelea
+            return max(ev, key=lambda x: (x[2] > 0.5, -rank(x[0])))[0] if necesita else mano[0]
         floja = bool(self.duelo) and pm < 0.12        # con cartas de nada, en el mano a mano, por lo menos hacer primera
         buenas = [x for x in ev if x[1] >= pm - (0.03 if necesita or floja else 0.012)]
         if necesita or floja:
@@ -767,6 +775,8 @@ class Mano6:
         puede_subir = (self.truco_nivel < (3 if perdidos else 2) and (rank(top) < 11 or perdidos)
                        and (self.truco_quiero in (None, eq)) and not self.a_uno(eq) and tapada
                        and not (self.truco_nivel and self.base()[eq] + self.truco_val >= self.a))
+        if not perdidos and self.base()[OTRO_EQ[eq]] + self.truco_nivel + 2 >= self.a:
+            puede_subir = False                    # si se la quieren, regala el partido: no se miente ahí
         if puede_subir and (perdidos or self.rng.random() < PERS[q]["farol"] * 2.5):
             nivel = self.truco_nivel
             canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]

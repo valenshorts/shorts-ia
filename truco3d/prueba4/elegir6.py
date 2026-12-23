@@ -20,6 +20,10 @@ def datos(P):
                 if "RETRUCO" in u: d["retruco"] += 1
                 if "CUATRO" in u: d["vale4"] += 1
     d["pesca"] = c(lambda e, m: bool(e.get("pesca")))
+    # la pesca que salió: el compañero dijo "nada", el rival cantó el envido y lo perdió
+    d["pesca_ok"] = sum(1 for m in P["manos"] if any(e.get("pesca") for e in m["eventos"]) and any(
+        e["tipo"] == "gana_tanto" and P6.EQ[e["quien"]] == P6.EQ[next(x["quien"] for x in m["eventos"] if x.get("pesca"))]
+        for e in m["eventos"]))
     d["apretar"] = c(lambda e, m: e.get("marca") == "apretar")
     d["sin_nada"] = c(lambda e, m: e.get("marca") == "sin_nada")
     d["roba"] = c(lambda e, m: e.get("marca") == "roba")
@@ -43,7 +47,7 @@ def nota(d):
     n += {13: 1, 14: 3, 15: 4, 16: 4, 17: 3, 18: 1}.get(d["manos"], -6)
     n += 4 if d["dif"] <= 2 else 2 if d["dif"] <= 5 else -4
     n += min(4, d["quiero"]) * 1.2 + min(2, d["retruco"]) * 1.5 + min(2, d["vale4"]) * 1.5 + min(4, d["env_q"])
-    n += min(1, d["falta6"]) * 4 + min(1, d["pesca"]) * 4 + min(1, d["apretar"]) * 3 + min(2, d["vistas"]) + min(1, d["mentiras"]) * 2
+    n += min(1, d["falta6"]) * 4 + min(1, d["pesca"]) * 2 + min(1, d["pesca_ok"]) * 5 + min(1, d["apretar"]) * 3 + min(2, d["vistas"]) + min(1, d["mentiras"]) * 2
     n -= max(0, d["vistas"] + d["mentiras"] - 5)
     n += min(1, d["roba"]) + min(1, d["farol"]) + min(3, d["mazo"]) * 0.7 + min(1, d["doble"]) + min(8, d["remonta"]) * 0.4 + min(3, d["cambios"]) * 0.7
     n += min(6, d["tercera"]) * 0.6 - max(0, d["uni"] - 4) * 0.7 - max(0, d["farol"] + d["sin_nada"] - 2) * 2
