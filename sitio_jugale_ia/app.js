@@ -1167,7 +1167,7 @@ function arrancarMesa(cfg) {
       <button class="icono" id="mesaSonido" aria-label="Sonido"><svg><use href="#i-${Sonido.cfg.mudo ? 'mudo' : 'sonido'}"/></svg></button></div>
     <div class="paño" id="paño">
       <div class="tabla" aria-hidden="true"><div class="tapa"></div></div>
-      <div class="jugador arriba" id="jug1"><span class="anillo">${caraRival}<span class="es-mano" id="mano1">MANO</span></span><div class="info"><b class="elipsis">${esc(cfg.rival)}${ctx.modo === 'bot' ? ' <span class="chip">BOT</span>' : ''}</b><span class="chapa" id="chapa1"></span><span class="tanto" id="tanto1"></span></div>
+      <div class="jugador arriba" id="jug1"><span class="anillo">${caraRival}<span class="es-mano" id="mano1">MANO</span></span><div class="info"><b class="elipsis">${esc(cfg.rival)}${ctx.modo === 'bot' && !window.MODO_IA ? ' <span class="chip">BOT</span>' : ''}</b><span class="chapa" id="chapa1"></span><span class="tanto" id="tanto1"></span></div>
         <div class="marca"><span class="anotador" id="a1"></span></div><div class="reloj-j" id="reloj1"><i></i></div></div>
       <div class="mano rival" id="manoRival"></div>
       <div class="centro" id="centro"></div>
@@ -1297,18 +1297,30 @@ const TEXTO_CANTO = { 'ENVIDO!': 'Envido', 'REAL ENVIDO!': 'Real envido', 'FALTA
   // contra un truco en la primera: "el envido está primero" ya es cantar envido (18/12)
   'PRIMERO ENVIDO!': 'Pará, el envido está primero', 'PRIMERO REAL ENVIDO!': 'Pará, real envido', 'PRIMERO FALTA ENVIDO!': 'Pará, falta envido' };
 
-// El que ganó el envido muestra sus cartas ARRIBA DE LA MESA, de su lado (pedido 18/12: "las cartas tienen que estar en la mesa")
+// El que ganó el envido muestra sus cartas en la mesa (18/12). Rehecho 23/12 ("la animación del envido en mesa es
+// bastante fea"): sin franja negra encima de las cartas. Las que tenía en la mano vuelan a la mesa (las del rival
+// se dan vuelta en el aire), las que ya había tirado se levantan de su baza, quedan en abanico de su lado y arriba
+// aparece una chapa dorada con los tantos.
 function mostrarTantos(mu) {
   const pa = $('#paño'); if (!pa || !mu) return;
-  // las que quedaban en la mano salen de la mano y se apoyan en la mesa (las ya tiradas quedan como están)
-  const enMano = new Set(P.cartas[mu.j].map(c => c.id));
-  const apoya = mu.cartas.filter(c => enMano.has(c.id));
-  const ids = new Set(apoya.map(c => c.id));
-  if (mu.j) $('#manoRival').innerHTML = P.cartas[1].filter(c => !ids.has(c.id)).map(() => `<img class="carta" src="${DORSO}" alt="">`).join('');
-  else $('#manoMia').innerHTML = P.cartas[0].filter(c => !ids.has(c.id)).map(c => `<img class="carta" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
+  const mano = $(mu.j ? '#manoRival' : '#manoMia');
+  const enMano = P.cartas[mu.j].map(c => c.id);
+  const desde = {};
+  [...mano.querySelectorAll('.carta')].forEach((x, i) => { if (enMano[i] !== undefined) desde[enMano[i]] = { r: x.getBoundingClientRect(), dorso: !!mu.j }; });
+  $('#centro').querySelectorAll('.carta[data-id]').forEach(x => {
+    if (mu.cartas.some(c => String(c.id) === x.dataset.id)) { desde[x.dataset.id] = { r: x.getBoundingClientRect(), dorso: false }; x.classList.add('del-tanto'); }
+  });
+  $('#centro').classList.add('con-tanto');
+  // la mano ya terminó: la mano del que muestra se vacía y sus cartas del tanto pasan a la mesa
+  mano.innerHTML = '';
   pa.querySelector('.tanto-mesa')?.remove();
-  pa.insertAdjacentHTML('beforeend', `<div data-tanto="${mu.tanto}" class="tanto-mesa ${mu.j ? 't-arriba' : 't-abajo'}"><div class="tm-cartas">${apoya.map((c, i) => `<img class="carta gira" style="animation-delay:${i * .12}s" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('')}</div></div>`);
-  globo(mu.j, 'En mesa'); // como en trucogame: la franja "EN MESA" y las cartas apoyadas, sin carteles
+  const n = mu.cartas.length, quien = mu.j ? esc(ctx.rival) : 'Vos';
+  pa.insertAdjacentHTML('beforeend', `<div data-tanto="${mu.tanto}" class="tanto-mesa tm2 ${mu.j ? 't-arriba' : 't-abajo'}">
+    <div class="tm-chapa"><b>${mu.tanto}</b><span>${quien}<br>en mesa</span></div>
+    <div class="tm-cartas">${mu.cartas.map((c, i) => `<img class="carta" data-id="${c.id}" style="--rot:${(i - (n - 1) / 2) * 9}deg;--alto:${Math.abs(i - (n - 1) / 2) * 7}px" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('')}</div></div>`);
+  const tm = pa.querySelector('.tanto-mesa');
+  tm.querySelectorAll('.carta').forEach((el, i) => { const d = desde[el.dataset.id]; if (d) volar(el, d.r, { dorso: d.dorso, dur: 560, demora: 120 + i * 140 }); });
+  Sonido.efecto('tirar', { vol: .5, demora: .15 });
 }
 
 function alEvento(ev) {
@@ -1365,19 +1377,49 @@ function alEvento(ev) {
   render();
 }
 
+// Vuelo de una carta: arranca donde estaba (rect "desde") y aterriza en su lugar actual, con un arco, un giro y la
+// sombra que se achica al apoyarse. Con dorso: sale boca abajo y se da vuelta a mitad de camino.
+const VUELO = 460, vuelos = {};
+function volar(el, desde, { dorso = false, dur = VUELO, demora = 0, giro, ya = 0 } = {}) {
+  if (document.body.classList.contains('sin-anim') || !el.animate) return null;
+  const a = el.getBoundingClientRect(); if (!a.width || !desde.width) return null;
+  // una imagen que todavía no cargó mide 0 de alto: se usa la proporción de la carta
+  const alto = r => r.height || r.width * 1.54;
+  const dx = desde.left + desde.width / 2 - (a.left + a.width / 2), dy = desde.top + alto(desde) / 2 - (a.top + alto(a) / 2);
+  const s = desde.width / a.width, g = giro ?? (dx > 0 ? 14 : -14);
+  el.style.animation = 'none';
+  const sombra = '0 22px 26px rgba(0,0,0,.45)';
+  const ry = v => dorso ? ` rotateY(${v}deg)` : '';
+  const kf = [
+    { transform: `translate(${dx}px,${dy}px) rotate(${g * .4}deg) scale(${s})${ry(0)}`, boxShadow: sombra, offset: 0 },
+    { transform: `translate(${dx * .45}px,${dy * .45 - 26}px) rotate(${-g * .6}deg) scale(${(s + 1.18) / 2})${ry(90)}`, boxShadow: sombra, offset: .5 },
+    { transform: `translate(0px,-3px) rotate(${g * .08}deg) scale(1.04)${ry(0)}`, offset: .82 },
+    { transform: `translate(0px,0px) rotate(0deg) scale(1)${ry(0)}` }];
+  const real = el.getAttribute('src');
+  const vuelta = demora - ya + dur * .5;
+  if (dorso && vuelta > 0) { el.src = DORSO; setTimeout(() => { el.src = real; }, vuelta); }
+  const an = el.animate(kf, { duration: dur, delay: demora - ya, easing: 'cubic-bezier(.25,.8,.3,1)', fill: 'backwards' });
+  el.style.position = 'relative'; el.style.zIndex = 40; // que vuele por encima de las otras cartas
+  an.onfinish = an.oncancel = () => { el.style.animation = ''; el.style.zIndex = ''; el.style.position = ''; };
+  return an;
+}
+
 const ETIQ = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', quiero: 'Quiero', noquiero: 'No quiero', mazo: 'Al mazo' };
 function render() {
   if (!P || !$('#paño')) return;
   [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.meta); });
   const reparte = manoAnimada !== P.inicial; manoAnimada = P.inicial;
   const anim = i => (reparte ? ` reparte" style="animation-delay:${.15 + i * .1}s` : '');
+  // dónde estaban las cartas en la mano antes de redibujar: la que se tira sale volando desde ahí (pedido 23/12)
+  const antes = { mia: {}, rival: [...document.querySelectorAll('#manoRival .carta')].map(x => x.getBoundingClientRect()) };
+  document.querySelectorAll('#manoMia .carta[data-id]').forEach(x => antes.mia[x.dataset.id] = x.getBoundingClientRect());
   ['#manoRival', '#manoMia'].forEach(s => $(s).classList.remove('mostrando')); $('#centro').classList.remove('con-tanto');
   if (!P.manoTerminada) $('#paño .tanto-mesa')?.remove();
   $('#manoRival').innerHTML = P.cartas[1].map((_, i) => `<img class="carta${anim(i * 2)}" src="${DORSO}" alt="">`).join('');
   const puede = P.opciones(0).includes('jugar');
   const mm = $('#manoMia');
   mm.classList.toggle('puede', puede);
-  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta${anim(i * 2 + 1)}" data-i="${i}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
+  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta${anim(i * 2 + 1)}" data-i="${i}" data-id="${c.id}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
   mm.querySelectorAll('.carta').forEach(im => im.onclick = () => { if (P.opciones(0).includes('jugar')) { ctx.demoras = 0; P.accion(0, 'jugar', +im.dataset.i); } });
   if (!P.mesa[0].length && !P.mesa[1].length) vistas.clear();
   $('#centro').innerHTML = [0, 1, 2].map(k => {
@@ -1386,6 +1428,20 @@ function render() {
     const pe = (c, j) => r !== undefined && r !== 'p' && r !== j ? ' perdio' : '';
     return `<div class="baza${r === 1 ? ' arriba-gana' : ''}">${im(a, r === 1, 'de-arriba', pe(a, 1))}<div class="res">${r === undefined ? '' : r === 'p' ? 'parda' : r === 0 ? 'tuya' : 'suya'}</div>${im(b, r === 0, 'de-abajo', pe(b, 0))}</div>`;
   }).join('');
+  // la carta nueva vuela desde la mano de quien la tiró hasta su lugar en la mesa (la del rival se da vuelta en el aire)
+  // Ojo: render() corre varias veces seguidas tras una jugada y rehace la mesa; el vuelo se guarda y se retoma
+  // donde iba (por eso antes la animación de tirar no se veía nunca).
+  $('#centro').querySelectorAll('.carta[data-id]').forEach(el => {
+    const id = el.dataset.id;
+    if (el.classList.contains('tirada') && !vuelos[id]) {
+      const mia = el.classList.contains('de-abajo');
+      const r = mia ? antes.mia[id] : antes.rival[Math.floor(antes.rival.length / 2)];
+      if (r) vuelos[id] = { r, dorso: !mia, t0: performance.now() };
+    }
+    const v = vuelos[id]; if (!v) return;
+    const ya = performance.now() - v.t0;
+    if (ya < VUELO) volar(el, v.r, { dorso: v.dorso, ya }); else delete vuelos[id];
+  });
   [...P.mesa[0], ...P.mesa[1]].forEach(c => vistas.add(c.id));
 
   // Botones en tres columnas fijas: Quiero a la izquierda, cantos (envido, truco, retruco, vale cuatro) en el medio,

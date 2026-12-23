@@ -115,8 +115,9 @@ const Truco = (() => {
       if (this.bazaActual() > 0) return false;
       if (this.truco.nivel > 0 && !this.truco.pend) return false; // truco ya querido
       if (this.truco.pend && this.truco.pend.nivel > 1) return false;
-      // ya tiraste tu carta: solo te queda "el envido está primero" si te cantan truco en la primera (18/12)
-      if (this.mesa[j].length > 0 && !this.truco.pend) return false;
+      // ya tiraste tu carta: no hay envido ni "el envido está primero", aunque te canten truco (Valentín 23/12).
+      // Solo puede el que todavía no tiró la suya.
+      if (this.mesa[j].length > 0) return false;
       return true;
     }
     puedeTruco(j) {
