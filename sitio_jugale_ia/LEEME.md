@@ -12,3 +12,8 @@ Nombre: Proyecto Truco. Falta el OK para publicarlo y la dirección.
 Lista de espera: CONECTADA (22/12) al Formulario de Google de Valentín (valenwohlfeiler): ver ia.js. Con null no guarda nada:
 `window.LISTA_ESPERA = { url: 'https://docs.google.com/forms/d/e/<ID>/formResponse', campo: 'entry.<número>' };`
 Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
+
+## Publicación (23/12)
+- En línea: https://proyectotruco.vercel.app/ (Vercel, equipo proyecto-truco, proyecto proyectotruco).
+- Vercel publica desde la rama liviana `web-proyectotruco` (solo esta carpeta), no desde main: cada cambio al juego
+  hay que llevarlo también a esa rama.
