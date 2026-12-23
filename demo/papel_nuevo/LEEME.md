@@ -55,7 +55,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 208 | castor | Bouncy Gypsy Beats (John Bartmann) | A |
 | 214 | hiena | Lost In The Jungle (HoliznaCC0) | D |
 | 209 | lamprea | Ghost Surf Rock (Loyalty Freak Music) | A |
-| 210 | fulmar | Robot Gypsy Jazz (hash a2a61a2b) | A |
+| 210 | fulmar | Robot Gypsy Jazz (hash a2a61a2b) | D |
 | 217 | vaca | Western ShowDown (813bf2df) | A |
 | 212 | equidna | Sambaal (2d865ba9) | A |
 | 219 | leopardo (nuevo, pedido de Ángel) | Breeze Funk (a83d0dcc) | D |
