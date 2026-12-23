@@ -386,6 +386,10 @@ if __name__ == "__main__":
     if os.environ.get("TIPOS"):          # TIPOS=giro,tiro para rehacer solo esas tomas
         tipos = set(os.environ["TIPOS"].split(","))
         trozos = [t for t in trozos if t[0] in tipos]
+    if os.environ.get("NECESITO"):       # NECESITO=lista.json: solo esas imágenes (para armar un tramo de prueba)
+        falta = set(json.load(open(os.environ["NECESITO"])))
+        trozos = [(a_, n_, [t for t in T_ if t["out"] in falta], s_) for a_, n_, T_, s_ in trozos]
+        trozos = [t for t in trozos if t[2]]
     for nombre, n, T, suf in trozos:
         correr(nombre, n, T, suf)
     print("listo", flush=True)

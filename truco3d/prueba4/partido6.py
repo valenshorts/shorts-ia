@@ -860,13 +860,13 @@ class Mano6:
         fin = False
         if self.env_res:
             e = self.env_res
-            self.puntos[e["ganador"]] = min(self.a, self.puntos[e["ganador"]] + e["valor"])
+            self.puntos[e["ganador"]] += e["valor"]      # 18/12: el anotador muestra todo lo que ganó, aunque pase de 30
             self.ev(e["ganador"], "puntos", suma=e["valor"], por="envido", querido=e["querido"],
                     cadena=e["cadena"], marcador=dict(self.puntos))
             fin = self.puntos[e["ganador"]] >= self.a
         if not fin:
             g = self.ganador
-            self.puntos[g] = min(self.a, self.puntos[g] + self.valor_final)
+            self.puntos[g] += self.valor_final
             self.ev(g, "puntos", suma=self.valor_final, por="truco" if self.truco_nivel else "mano",
                     motivo=self.motivo, marcador=dict(self.puntos))
 

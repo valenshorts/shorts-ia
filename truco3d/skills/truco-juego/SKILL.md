@@ -27,7 +27,7 @@ De mayor a menor: ancho de espada · ancho de basto · siete de espada · siete 
 | Real envido | 3 (o 3 más lo ya cantado) | 1 (o lo ya cantado) |
 | Falta envido | lo que le falta al que va ganando para llegar a 30 | 1 (o lo ya cantado) |
 | **Falta envido en el pica pica** | **6, siempre** | 1 (o lo ya cantado) |
-- Mano sin cantar: 1. Se juega a 30 y el anotador no pasa de 30. Primero se anota el envido, después el truco: si el envido alcanza, termina ahí.
+- Mano sin cantar: 1. Se juega a 30; si con lo que gana se pasa, el anotador muestra todo (28 y un vale cuatro: 32). Primero se anota el envido, después el truco: si el envido alcanza, termina ahí.
 
 ## 4. Envido
 - Dos cartas del mismo palo: 20 + lo que valen (figuras 0). Si no, la carta más alta. Empate: gana el más cercano al mano.
@@ -66,6 +66,7 @@ Cada jugador decide **solo** con sus cartas, lo que está en la mesa, lo que se 
 
 **Según el anotador**
 - Con 29: falta envido, siempre (si no la quieren, ese punto gana el partido). Nada de truco ni de envido común.
+- **29 iguales:** la falta se quiere siempre, con lo que haya: decir que no es perder. Se canta solo si es más probable ganarla que ganar la mano.
 - **El rival con 29: apretar.** Se canta truco con lo que sea y se sube, porque perder la mano es perder igual.
 - El que va muy abajo no canta una falta que vale 3 o menos.
 

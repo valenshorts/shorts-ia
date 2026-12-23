@@ -579,6 +579,11 @@ def _cabeza(ruta):
         bb = im.getchannel("A").point(lambda v: 255 if v > 3 else 0).getbbox() or (0, 0, 2, 2)
         # el borde semitransparente viene oscurecido por el render: se afina un poco
         im.putalpha(im.getchannel("A").point(lambda v: min(255, max(0, int((v - 70) * 255 / 150)))))
+        if bb[1] == 0:                        # el sombrero se corta con el borde de arriba: se estira, así al moverse no se ve el corte
+            c0 = im.crop(bb); al_ = Image.new("RGBA", (c0.width, c0.height + 40))
+            al_.paste(c0.crop((0, 0, c0.width, 1)).resize((c0.width, 40)), (0, 0)); al_.paste(c0, (0, 40))
+            _cab[ruta] = (al_, (bb[0], -40, bb[2], bb[3]), (px * esc, py * esc))
+            return _cab[ruta]
         _cab[ruta] = (im.crop(bb), bb, (px * esc, py * esc))
     return _cab[ruta]
 

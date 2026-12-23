@@ -3,7 +3,7 @@
  "semilla": 112760965138697,
  "ganador": "A",
  "final": {
-  "A": 30,
+  "A": 35,
   "B": 29
  },
  "manos": [
@@ -3637,7 +3637,7 @@
       "falta envido"
      ],
      "marcador": {
-      "A": 30,
+      "A": 35,
       "B": 29
      }
     }
@@ -3646,7 +3646,7 @@
    "valor": 0,
    "motivo": "ganó el partido con el envido",
    "marcador": {
-    "A": 30,
+    "A": 35,
     "B": 29
    },
    "vuelta": 9

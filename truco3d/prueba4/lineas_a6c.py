@@ -2,7 +2,7 @@
 
 Pedido de Valentín del 23/12: charla de verdad entre los seis (chicanas, mentiras, chamuyo), menos pensamientos, nada de
 frases repetidas ("está para cantarle"), y nadie habla de tantos que no puede saber. Partido jugado con el motor nuevo.
-Se juegan el asado: el que pierde lo paga (abre y cierra el video). Final 30 a 29, con la falta en 29 iguales.
+Se juegan el asado: el que pierde lo paga (abre y cierra el video). Final 35 a 29, con la falta en 29 iguales.
 
 Claves de X: (mano, índice del evento en a6c_partido.json). Cómo se filma cada línea (montaje6.py):
   cara = n | ceja | sudor | sorpresa | risa | picaro | enojo;  hacia = a quién le habla (gira la cabeza)
@@ -197,7 +197,7 @@ FINAL = [
     L("gpt", "¡Ganamos! Y eso que nos llevaban un montón.", fest="A"),
     L("mistral", "¿Cuánto tenías, DeepSeek?", cara="enojo", hacia="deepseek"),
     L("deepseek", "Tres. Pero muy bien administrados.", cara="sudor", hacia="mistral", oye=("mistral", "enojo")),
-    L("claude", "Por un punto. Justo como lo calculé.", cara="picaro"),
+    L("claude", "Calculado.", cara="picaro"),
     L("gemini", "Che, Gasolero: ¿y el asado?", cara="picaro", hacia="deepseek"),
     L("deepseek", "¿Les gusta la ensalada?", cara="sudor", hacia="gemini"),
     R("gpt", "risa"),

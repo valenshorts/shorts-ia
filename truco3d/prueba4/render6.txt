@@ -1,4 +1,3 @@
-PARTIDO=a6b_partido.json
+PARTIDO=a6c_partido.json
 MANOS=
-POV_JSON=
-# partido corregido (a6b), 22/12; mazo lejos de las cartas propias
+# partido nuevo (a6c), 23/12: cabezas aparte, caras nuevas, tarde/atardecer/noche, cámara lenta y festejos

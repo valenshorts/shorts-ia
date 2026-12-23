@@ -1219,14 +1219,23 @@ def lenta(tr):
         aplicar(plan, mover, u, alto, giro)
         e = ease(u)
         l2 = loc + (dest - loc) * 0.1 * e                       # empuja apenas hacia la carta
-        mira = dest + Vector((0, 0, 0.16 * (1 - e) + 0.03)) + U(k) * 0.1 * (1 - e)
+        # arranca abierto, con la cara del que la tira, y se va cerrando sobre la carta
+        w_ = 1 - ease(min(1.0, u / 0.8))
+        mira = (dest + Vector((0, 0, 0.03))).lerp(P(k, None, 1.22), 0.62 * w_)
         cam.location = l2
         cam.rotation_euler = (mira - l2).to_track_quat("-Z", "Y").to_euler()
-        cd.lens = 32; cd.dof.use_dof = True
-        cd.dof.focus_distance = (CARTA[vc][1].location - l2).length; cd.dof.aperture_fstop = 4.0
+        cd.lens = 34 - 11 * w_; cd.dof.use_dof = True
+        cd.dof.focus_distance = (CARTA[vc][1].location - l2).length; cd.dof.aperture_fstop = 5.6
         r.filepath = f"{base}_{f:02d}.png"
         bpy.ops.render.render(write_still=True)
     json.dump(dict(frames=N, tapados=tap), open(tr["out"], "w"))
+
+def _vidrio(o):
+    for m_ in getattr(o.data, "materials", []) or []:
+        b_ = m_ and m_.node_tree and m_.node_tree.nodes.get("Principled BSDF")
+        if b_ and (b_.inputs["Transmission Weight"].default_value > 0 or b_.inputs["Alpha"].default_value < 1):
+            return True
+    return False
 
 _CAPA = []
 def capa(c):
@@ -1255,7 +1264,7 @@ def capa(c):
         _CAPA.append((o, o.visible_camera, o.is_holdout, o.hide_render))
         if modo == "cabeza" and cue:
             o.hide_render = True            # sin el cuerpo: si no, la parte del pelo que él tapa sale negra al girar la cabeza
-        elif modo == "fondo" or (modo == "cuerpo" and cab):
+        elif modo == "fondo" or (modo == "cuerpo" and cab) or _vidrio(o):      # el vidrio como recorte deja una mancha con ruido
             o.visible_camera = False
         else:
             o.is_holdout = True
