@@ -59,15 +59,15 @@ GESTO_CARTA = {"cejas": "el ancho de espada", "guino": "el ancho de basto", "boc
 # personalidad: umbrales de chance de ganar la mano para cantar truco/retruco/vale4, faroles y qué tan atento es a
 # las señas de los rivales (OJO)
 PERS = {
-    "claude":   dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.12, disimula=0.6, mentira=0.03, ojo=0.04),
-    "gpt":      dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06, farol_falta=0.3, disimula=0.4, mentira=0.12, ojo=0.03),
-    "gemini":   dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02, farol_falta=0.12, disimula=0.5, mentira=0.05, ojo=0.1),
+    "claude":   dict(truco=(0.66, 0.78, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.12, disimula=0.6, mentira=0.015, ojo=0.028),
+    "gpt":      dict(truco=(0.58, 0.72, 0.86), farol=0.13, farol_env=0.06, farol_falta=0.3, disimula=0.4, mentira=0.06, ojo=0.021),
+    "gemini":   dict(truco=(0.64, 0.76, 0.88), farol=0.04, farol_env=0.02, farol_falta=0.12, disimula=0.5, mentira=0.025, ojo=0.07),
     # DeepSeek, el Gasolero: juega barato y gana igual (canta con poco, rara vez farolea)
-    "deepseek": dict(truco=(0.6, 0.74, 0.88), farol=0.05, farol_env=0.03, farol_falta=0.2, disimula=0.6, mentira=0.06, ojo=0.05),
+    "deepseek": dict(truco=(0.6, 0.74, 0.88), farol=0.05, farol_env=0.03, farol_falta=0.2, disimula=0.6, mentira=0.03, ojo=0.035),
     # Qwen, la Paciente: espera, casi nunca miente
-    "qwen":     dict(truco=(0.7, 0.8, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.1, disimula=0.7, mentira=0.03, ojo=0.05),
+    "qwen":     dict(truco=(0.7, 0.8, 0.9), farol=0.02, farol_env=0.01, farol_falta=0.1, disimula=0.7, mentira=0.015, ojo=0.035),
     # Mistral, el Ventarrón: canta todo, de una
-    "mistral":  dict(truco=(0.52, 0.68, 0.82), farol=0.16, farol_env=0.08, farol_falta=0.35, disimula=0.3, mentira=0.12, ojo=0.03),
+    "mistral":  dict(truco=(0.52, 0.68, 0.82), farol=0.16, farol_env=0.08, farol_falta=0.35, disimula=0.3, mentira=0.06, ojo=0.021),
 }
 
 def nombre(c):
@@ -247,6 +247,9 @@ class Mano6:
         return CB.valor(self.base(), eq, self.a, mio, suyo)
 
     def falta_vale(self):
+        # 23/12 (Valentín): en el pica pica la falta envido vale 6 puntos
+        if self.duelo:
+            return 6
         return self.a - max(self.puntos.values())
 
     def a_uno(self, eq):
@@ -291,6 +294,12 @@ class Mano6:
                 return False
             if s.get("nariz") is False and envido(full) >= 27:
                 return False
+            # 23/12: lo que dijo en voz alta al compañero ("nada", "Navidad", "algo", "Año Nuevo"); el rival se lo cree
+            d = s.get("env_dicho")
+            if d is not None:
+                e = envido(full)
+                if (d == 0 and e >= 24) or (d == 24 and e not in (24, 25)) or (d == 27 and not 27 <= e <= 29) or (d == 30 and e < 30):
+                    return False
         if p in self.info:
             op, v = self.info[p]
             e = envido(full)
@@ -387,11 +396,29 @@ class Mano6:
             return
         self.pregunto = EQ[q]
         self.ev(q, "pregunta_tantos", a=socios)
+        eq = EQ[q]
         for p in socios:
             e = self.env_jugador(p)
             cod, lo = ("anio_nuevo", 30) if e >= 30 else ("algo", 27) if e >= 27 else ("navidad", 24) if e in (24, 25) else ("nada", 0)
-            self.ev(p, "responde_tantos", codigo=cod, tanto=e, a=q)
+            # 23/12 (Valentín): a veces el que tiene mucho dice "nada" para ir a la pesca (que los rivales canten y
+            # subirles). Solo si ya le frunció la nariz al que pregunta (así su compañero sabe que es mentira), si
+            # nadie está a uno y si la falta no es un regalo
+            pesca = (e >= 30 and self.sabe[q].get(p, {}).get("nariz") and not self.a_uno(eq)
+                     and not self.a_uno(OTRO_EQ[eq]) and self.rng.random() < 0.35)
+            if pesca:
+                cod = "nada"
+                self.pesca = eq
+            self.ev(p, "responde_tantos", codigo=cod, tanto=e, a=q, pesca=bool(pesca))
             self.sabe[q].setdefault(p, dict(cartas=set(), cota=None, nariz=None))["env_min"] = lo
+            if not pesca:
+                # lo que dice en voz alta lo oyen todos (los rivales también)
+                for r in self.seq:
+                    if EQ[r] != eq:
+                        self.sabe[r].setdefault(p, dict(cartas=set(), cota=None, nariz=None))["env_dicho"] = lo
+            else:
+                for r in self.seq:
+                    if EQ[r] != eq:
+                        self.sabe[r].setdefault(p, dict(cartas=set(), cota=None, nariz=None))["env_dicho"] = 0
 
     def nariz_socio(self, q):
         return any(self.sabe[q].get(p, {}).get("nariz") for p in self.socios(q))
@@ -447,6 +474,8 @@ class Mano6:
         e_mio = self.e_mio(q)
         if self.a_uno(eq) and not self.a_uno(OTRO_EQ[eq]):
             return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
+        if getattr(self, "pesca", None) == eq:
+            return False          # 23/12: el compañero fue a la pesca: se calla y espera que canten los rivales
         # con 29 o más y cartas para el truco, "envido y truco" todo junto
         if combo_ok and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
             return self.ronda_combo(q)
@@ -498,7 +527,10 @@ class Mano6:
             ev_no = self.V(er, 0, v_no)
             sube = None
             e_r = self.e_mio(resp)
-            if ult != "falta envido" and self.a_uno(er) and not self.a_uno(EQ[actual]):
+            # (a uno de ganar: subir a la falta solo si la falta no vale más que lo que ya está cantado; en el pica
+            # pica vale 6 y no conviene)
+            if (ult != "falta envido" and self.a_uno(er) and not self.a_uno(EQ[actual])
+                    and self.falta_vale() <= max(v_q, 1)):
                 cadena.append((resp, "falta envido", False, "le_falta_uno")); actual = resp
                 continue
             if ult != "falta envido" and pw > 0.62:
@@ -623,7 +655,8 @@ class Mano6:
         pies = set(self.pie.values())
         if not self.bazas and not self.env_cerrado and len(self.env_paso) < 2 and q not in pies:
             return
-        if self.a_uno(eq):
+        apretar = self.a_uno(OTRO_EQ[eq])          # 23/12 (Valentín): rival a uno de ganar: hay que apretarlos
+        if self.a_uno(eq) and not apretar:
             return
         if self.truco_nivel and self.base()[eq] + self.truco_val >= self.a:
             return                      # 22/12: lo querido ya le alcanza para ganar: subir regala un punto
@@ -632,7 +665,7 @@ class Mano6:
         segura = pt >= 0.999
         farol = False
         buenas = [c for p in [q] + self.socios(q) for c in self.conocidas(q, p)]
-        if segura or self.desesperado(eq):
+        if segura or self.desesperado(eq) or apretar:
             pass
         elif pt >= PERS[q]["truco"][nivel] and (nivel == 0 or any(c in BRAVAS for c in buenas) or self.bazas):
             pass
@@ -642,7 +675,8 @@ class Mano6:
             return
         while True:
             canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]
-            self.ev(q, "canto", canto=canto if nivel == 0 else "QUIERO " + canto, farol=farol, chance=round(pt, 2))
+            self.ev(q, "canto", canto=canto if nivel == 0 else "QUIERO " + canto, farol=farol, chance=round(pt, 2),
+                    marca="apretar" if apretar and not segura else None)
             resp = self.pie[OTRO_EQ[EQ[q]]]
             if nivel == 0 and not self.bazas and not self.env_cerrado and not self.jugadas[resp]:
                 n0 = len(self.eventos)
@@ -689,11 +723,24 @@ class Mano6:
             gana = [c for c in mano if rank(c) > rank(top[1])]
             if gana:
                 return gana[0]
-        mu = self.sortear(q, 120)
+        mu = self.sortear(q, 300)
+        # 23/12 (Valentín: La Calladita tiró el 2 en vez del 7 de espada y perdieron): además de la chance de ganar la
+        # mano, cuenta la chance de ganar esta baza cuando perderla es perder la mano
+        necesita = resolver([b["eq"] for b in self.bazas] + [OTRO_EQ[eq]], self.mano_eq) == OTRO_EQ[eq]
         mejor, pm = None, -1
         for c in mano:
-            g = 0
+            g = gb = 0
             for d in mu:
+                if necesita:
+                    mm = {k: list(v) for k, v in d.items()}
+                    tr = self.trick + [(q, c)]
+                    od = list(self.orden[1:])
+                    while od:
+                        x = od.pop(0)
+                        cx = greedy(x, mm[x], tr, od)
+                        mm[x].remove(cx)
+                        tr.append((x, cx))
+                    gb += ganador_baza(tr)[0] == eq
                 manos = dict(d)
                 manos[q] = [x for x in self.quedan[q] if x != c]
                 trick = self.trick + [(q, c)]
@@ -707,8 +754,8 @@ class Mano6:
                     if r is None and any(manos[p] for p in self.ciclo):
                         r = simular(manos, bz, [], self.orden_desde(sale), self.mano_eq, self.ciclo)
                     g += (r or self.mano_eq) == eq
-            p = g / len(mu)
-            if p > pm + 0.02:
+            p = g / len(mu) + (0.15 * gb / len(mu) if necesita else 0.0)
+            if p > pm + 0.01:
                 mejor, pm = c, p
         return mejor
 

@@ -247,6 +247,11 @@ _TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO", "ENVIDO Y TRUCO")
 for m in P["manos"]:
     ev, a = m["eventos"], P["a"]
     envsum = next(((x["quien"], x["suma"]) for x in ev if x["tipo"] == "puntos" and x["por"] == "envido"), None)
+    # 23/12 (Valentín, 9:35 del a6b): en el pica pica la falta envido querida vale 6, ni más ni menos
+    if m.get("duelo"):
+        for x in ev:
+            if x["tipo"] == "puntos" and x["por"] == "envido" and x.get("querido") and "falta envido" in x.get("cadena", []):
+                assert x["suma"] == 6, (m["n"], "la falta del pica pica vale 6", x["suma"])
     gano_env, nsb, hablaron, ult = False, 0, set(), None
     for i, e in enumerate(ev):
         t = e["tipo"]
@@ -260,7 +265,8 @@ for m in P["manos"]:
             if b[eq] >= a - 1:
                 assert e["canto"] == "FALTA ENVIDO", (m["n"], i, "a 1 punto solo se canta la falta", e)
             if e["canto"] == "FALTA ENVIDO":
-                assert not (_pts[eq] < max(_pts.values()) and a - max(_pts.values()) <= 3), (m["n"], i, "falta inútil")
+                _fv = 6 if m.get("duelo") else a - max(_pts.values())     # 23/12: en el pica pica la falta vale 6
+                assert not (_pts[eq] < max(_pts.values()) and _fv <= 3), (m["n"], i, "falta inútil")
             ult = e
         elif t == "quiero" and ult and ult["canto"] in _TRUCOS[:2]:
             eq = EQUIPO[e["quien"]]

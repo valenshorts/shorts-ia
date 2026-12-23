@@ -62,6 +62,8 @@ VERT = bool(os.environ.get("VERT"))
 W, H, FPS, SR = (1080, 1920, 60, 48000) if VERT else (1920, 1080, 60, 48000)
 COL = {"claude": (238, 122, 66), "gpt": (52, 206, 150), "gemini": (110, 156, 255), "deepseek": (40, 196, 222),
        "qwen": (180, 125, 255), "mistral": (245, 200, 60), "narrador": (255, 255, 255)}
+NOMBRE_REAL = {"claude": "Claude", "gpt": "ChatGPT", "gemini": "Gemini", "deepseek": "DeepSeek", "qwen": "Qwen",
+               "mistral": "Mistral"}
 APODO = {"claude": "EL CALCULADOR", "gpt": "EL CHAMUYERO", "gemini": "LA MEMORIOSA", "deepseek": "EL GASOLERO",
          "qwen": "LA CALLADITA", "mistral": "EL VENTARRÓN", "narrador": "EL RELATOR"}
 CORTO = {"claude": "CLAUDE", "gpt": "GPT", "gemini": "GEMINI", "deepseek": "DEEPSEEK", "qwen": "QWEN", "mistral": "MISTRAL"}
@@ -378,7 +380,8 @@ for i, e in enumerate(EV):
         s["pts_nuevos"] = dict(e["marcador"])
         # por qué
         if e.get("motivo") == "se fueron al mazo":
-            s["motivo"] = "SE FUERON AL MAZO"
+            # 23/12 (Valentín): en qué estaba la mano cuando se fueron
+            s["motivo"] = "AL MAZO EN EL " + st["juego"] if st["juego"] else "AL MAZO SIN CANTAR"
         elif e["por"] == "envido":
             c = st["env"][-1] if st["env"] else "ENVIDO"
             s["motivo"] = (c if st["env_q"] else c + " NO QUERIDO")
@@ -526,7 +529,11 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     f = fuente("silkb", 20)
     lab = APODO[k]
     ico = icono(k, 36)
-    tw = d.textlength(lab, font=f)
+    # 23/12 (Valentín): al lado del apodo, el nombre entre paréntesis, chiquito, para que la gente se oriente
+    f2 = fuente("silkb", 15)
+    lab_n = f" ({NOMBRE_REAL[k]})"
+    tw1 = d.textlength(lab, font=f)
+    tw = tw1 + d.textlength(lab_n, font=f2)
     if lado == "izq":
         xi, xt = x0, x0 + ico.width + 10
     else:
@@ -552,6 +559,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
         d.rectangle(bx, outline=COL[k] + (255,), width=4)
     lz.alpha_composite(con_alfa(ico, 0.45) if afuera else ico, (int(xi), int(y0)))
     texto_borde(d, (xt, y0 + 9), lab, f, (COL[k] + (110,)) if afuera else (COL[k] + (255,)), borde=2)
+    texto_borde(d, (xt + tw1, y0 + 13), lab_n, f2, (235, 235, 235, 110 if afuera else 235), borde=2)
     if hab and hab != "PIENSA":
         if act == k:
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"
