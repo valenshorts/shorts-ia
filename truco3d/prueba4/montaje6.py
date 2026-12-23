@@ -51,7 +51,8 @@ REPO = os.path.dirname(K)
 sys.path.insert(0, AQUI)
 from guion_partido6 import EV, P, EQUIPO
 from render6 import (alta, alta_mazo, giro, cu, cam_alta, mazo as mazo_de, GIRO_N, GIRO_FPS, reparto_t, ESCALA, OUT as R6, pov,
-                     sena, con_giro, orden_reparto)
+                     sena, con_giro, orden_reparto, hora, fondo, cuerpo, cabeza_img, bocas_de, festejo, lenta, N_FEST, N_LENTA, F_TOMAS)
+import guion_partido6 as _guion
 from partido6 import ganador_baza, rank, GESTO_CARTA
 
 VOCES, SALIDA = sys.argv[1], sys.argv[2]
@@ -303,7 +304,15 @@ D_TIRO = 0.33          # 18/12 (6): 10 cuadros del tiro 3D a 30 fps
 D_DUELO = 1.9          # 20/12: cartel del segundo y tercer mano a mano de la pica pica
 D_SENA = 1.45          # 20/12: primer plano de cada seña
 
+# 23/12 (Valentín, "mejorá algunas escenas"): la carta que define, en cámara lenta: {(mano, número de carta tirada)}
+LENTAS = set(getattr(_guion._g, "LENTAS", ()))
+FPS_LENTA = 30
+D_LENTA = N_LENTA / FPS_LENTA
+D_REAC = 0.95          # cara de otro reaccionando, sin hablar
+
 def cara_de(e):
+    if e.get("cara"):
+        return e["cara"]
     if e.get("respuesta") == "no_quiero" or "son_buenas" in e:
         return "sudor"
     if e.get("respuesta") == "doble" and not (e.get("envido") or e.get("truco")):
@@ -311,10 +320,34 @@ def cara_de(e):
     if e.get("canto") or e.get("respuesta") == "quiero":
         return "ceja"
     if e.get("final") and e["quien"] in EQUIPOS[P["ganador"]]:
-        return "sonrisa"
+        return "risa"
     if e.get("final"):
-        return "sudor"
+        return "enojo"
     return "n"
+
+def giro_hacia(cam, q, a):
+    """Para qué lado gira la cabeza q (mirando a la cámara) cuando le habla a a: -1, 0 o 1."""
+    if not a or a not in JUG or cam.startswith(("OTS", "POV")):
+        return 0
+    K_, A_ = Pw(q), Pw(a)
+    C_ = Pw(q, JUG[q][1] - 1.45, 0, 0.3)
+    a1 = math.atan2(C_[1] - K_[1], C_[0] - K_[0]); a2 = math.atan2(A_[1] - K_[1], A_[0] - K_[0])
+    d = (math.degrees(a2 - a1) + 180) % 360 - 180
+    return 0 if abs(d) < 15 else 1 if d > 0 else -1
+
+def enfrente(q):
+    return ORDEN[(ORDEN.index(q) + 3) % 6]
+
+_alterna = {}
+def camara_cara(e, n):
+    """Primer plano, o por arriba del hombro del rival: en el pica pica se alternan; en la redonda, si le habla al de enfrente."""
+    q = e["quien"]
+    if e.get("camara"):
+        return f"{e['camara']}_{q}"
+    if n and MANOS[n]["duelo"] and q in MANOS[n]["act"]:
+        _alterna[n] = _alterna.get(n, 0) + 1
+        return ("CU_" if _alterna[n] % 2 else "OTS_") + q
+    return ("OTS_" if e.get("hacia") == enfrente(q) else "CU_") + q
 
 SEGS = []
 t = 0.0
@@ -344,8 +377,14 @@ for i, e in enumerate(EV):
         s.update(mano_n=mano, est=0, d=D_REPARTO if con_giro(mano) else D_DUELO)
     elif tp == "sena":
         s.update(d=D_SENA + (0.75 if e["vio"] else 0.0))
+    elif tp == "tira" and (mano, est + 1) in LENTAS:
+        s.update(d=D_LENTA + 0.55, t_tiro=t, d_vuelo=D_LENTA, plano="lenta")
     elif tp == "tira":
         s.update(d=0.8, t_tiro=t + 0.08, d_vuelo=D_TIRO)
+    elif tp == "reac":
+        s.update(d=e.get("d", D_REAC), plano="cu")
+    elif tp == "festejo":
+        s.update(d=e.get("d", 1.7), plano="fest", quien=EQUIPOS[e["eq"]][0])
     elif tp in ("linea", "narra"):
         dv = dur(e)
         pre = 0.12
@@ -361,6 +400,9 @@ for i, e in enumerate(EV):
         elif e.get("muestra"):
             s["plano"] = "alta"
             s["d"] = max(2.6, pre + dv + 1.2)          # que se lleguen a ver las cartas
+        elif e.get("fest"):
+            s["plano"] = "fest"; s["eq"] = e["fest"]
+            s["d"] = pre + dv + 0.4
         elif e.get("a"):
             s["plano"] = "pov"
             s["d"] = pre + dv + 0.35
@@ -421,6 +463,16 @@ for i, e in enumerate(EV):
         elif p_ and "ENVIDO" in p_:
             st["env_q"] = e["respuesta"] == "quiero"
         st["pend"] = None
+    # 23/12: qué toma de cara va (hora, cámara, quién, expresión, para dónde gira) y la del que escucha, si se corta a él
+    h_ = hora(mano) if mano else 0
+    if s.get("plano") == "cu" or (s.get("intro") and s.get("rotulo")):
+        cam_ = camara_cara(e, mano)
+        s["toma"] = (h_, cam_, e["quien"], cara_de(e), giro_hacia(cam_, e["quien"], e.get("hacia")))
+    elif s.get("plano") == "pov":
+        s["toma"] = (h_, f"POV_{e['a']}_{e['quien']}", e["quien"], cara_de(e), 0)
+    if e.get("oye"):
+        q2, pose2 = e["oye"]
+        s["toma2"] = (h_, "CU_" + q2, q2, pose2, giro_hacia("CU_", q2, e["quien"]))
     s["turno"] = siguiente(i) if mano else None
     s["d"] = round(s["d"] * FPS) / FPS
     s["t1"] = t + s["d"]
@@ -484,6 +536,88 @@ def boca(s, t):
         k = int(rel * 24)
         return int(k < len(env) and env[k] > 0.22)
     return int(rel < s["dv"] and (int(rel * 24) // 3) % 3 != 2)
+
+def boca3(s, t):
+    """Tres aperturas de boca según el volumen de la voz: "0" cerrada, "5" a medio abrir, "1" abierta (a 12 por segundo)."""
+    if s.get("piensa") or "voz0" not in s:
+        return "0"
+    rel = t - s["voz0"]
+    if rel < 0 or rel > s["dv"] + 0.1:
+        return "0"
+    env = ENV.get(s["i"])
+    k = int(rel * 12) * 2
+    if env is None:
+        return ("1", "5", "1", "0", "5")[int(rel * 12) % 5]
+    v = float(env[k:k + 2].max()) if k < len(env) else 0.0
+    return "1" if v > 0.5 else "5" if v > 0.17 else "0"
+
+def energia(s, t):
+    """0 a 1: qué tan fuerte viene hablando (suavizado), para que la cabeza acompañe."""
+    env = ENV.get(s.get("i"))
+    if env is None or "voz0" not in s:
+        return 0.0
+    k = int((t - s["voz0"]) * 24)
+    if k < 0 or k >= len(env):
+        return 0.0
+    return float(env[max(0, k - 5):k + 1].mean())
+
+def pestanea(k, t):
+    """Pestañeo corto (0,13 s) cada tres segundos y pico, a destiempo entre los seis."""
+    per = 3.1 + 0.37 * ORDEN.index(k)
+    return (t + 1.3 * ORDEN.index(k)) % per < 0.13
+
+_cab, _silueta = {}, {}
+def _cabeza(ruta):
+    if ruta not in _cab:
+        if len(_cab) > 80:
+            _cab.clear()
+        im = Image.open(ruta).convert("RGBA")
+        esc = W / im.width
+        if im.size != (W, H):
+            im = im.resize((W, H), Image.LANCZOS)
+        px, py = json.load(open(ruta[:-4] + ".json")) if os.path.exists(ruta[:-4] + ".json") else (0, 0)
+        bb = im.getchannel("A").point(lambda v: 255 if v > 3 else 0).getbbox() or (0, 0, 2, 2)
+        # el borde semitransparente viene oscurecido por el render: se afina un poco
+        im.putalpha(im.getchannel("A").point(lambda v: min(255, max(0, int((v - 70) * 255 / 150)))))
+        _cab[ruta] = (im.crop(bb), bb, (px * esc, py * esc))
+    return _cab[ruta]
+
+def con_cabeza(base, toma, b, t, en=0.0, habla=False):
+    """Pega la cabeza (renderizada aparte) sobre la toma, girando apenas sobre el cuello: 60 cuadros por segundo de verdad."""
+    h, cam_, k, pose, gi = toma
+    if b == "0" and pestanea(k, t):
+        b = "p"
+    if b not in bocas_de(pose):
+        b = "0"
+    ruta = cabeza_img(h, cam_, k, pose, gi, b)
+    out = base.copy()
+    if not os.path.exists(ruta):
+        ImageDraw.Draw(out).text((500, 500), "FALTA " + os.path.basename(ruta), font=fuente("silk", 30), fill=(255, 60, 60))
+        return out
+    im, bb, (px, py) = _cabeza(ruta)
+    fa = 1.7 * ORDEN.index(k)
+    amp = 1.0 if habla else 0.5
+    ang = amp * (2.1 * math.sin(t * 1.7 + fa) + 1.1 * math.sin(t * 3.3 + 2.1 * fa))
+    if pose == "risa":
+        ang += 1.6 * math.sin(t * 17)                    # se sacude al reírse
+    esc = 1 + 0.012 * en
+    dy = -7 * en + 2.5 * math.sin(t * 2.3 + fa) + (5 * abs(math.sin(t * 17)) if pose == "risa" else 0)
+    m = 46
+    x0, y0 = max(0, bb[0] - m), max(0, bb[1] - m)
+    x1, y1 = min(W, bb[2] + m), min(H, bb[3] + m)
+    c, sn = math.cos(math.radians(ang)) / esc, math.sin(math.radians(ang)) / esc
+    # de la salida (con origen x0,y0) a la imagen recortada (con origen bb)
+    ox, oy = x0 - px, y0 - py - dy
+    co = (c, sn, c * ox + sn * oy + px - bb[0], -sn, c, -sn * ox + c * oy + py - bb[1])
+    cab = im.transform((x1 - x0, y1 - y0), Image.AFFINE, co, Image.BICUBIC)
+    out.paste(cab.convert("RGB"), (x0, y0), cab.getchannel("A"))
+    rc = cuerpo(h, cam_, k)                    # el cuello y los hombros van adelante: el pelo pasa por atrás
+    if os.path.exists(rc):
+        cu_, bc, _ = _cabeza(rc)               # solo la silueta (un píxel más chica, sin borde oscuro): los colores son los de la toma
+        if rc not in _silueta:
+            _silueta[rc] = cu_.getchannel("A").filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(0.8))
+        out.paste(base.crop(bc), (bc[0], bc[1]), _silueta[rc])
+    return out
 
 def palabras_vistas(s, t, n):
     rel = t - s["voz0"]
@@ -1066,13 +1200,19 @@ def toma_alta(s, t, tl, D):
 def toma_pov(s, t, tl, D):
     """Primera persona del que escucha: sus cartas adelante y el compañero enfrente, hablándole."""
     n, est, oye, habla = s["mano_n"], s["est"], s["a"], s["quien"]
-    b = boca(s, t)
-    ruta = pov(n, est, oye, habla, b)
-    if not os.path.exists(ruta):                     # por las dudas: el estado más cercano que haya
-        hay = [e for e in range(est, -1, -1) if os.path.exists(pov(n, e, oye, habla, b))]
-        ruta = pov(n, hay[0], oye, habla, b) if hay else alta(n, est)
     z = 1.01 + 0.035 * ease(tl / max(D, 0.5))
-    return zoom(foto(ruta), z, 0.5, 0.42).convert("RGBA")
+    im = con_cabeza(foto(pov(n, est, oye, habla)), s["toma"], boca3(s, t), t, energia(s, t), True)
+    return zoom(im, z, 0.5, 0.42).convert("RGBA")
+
+def toma_lenta(s, t, tl):
+    """La carta que define, de cerca y en cámara lenta, con franjas de cine y sin nada encima."""
+    n, k = s["mano_n"], s["est"] + 1
+    f = min(N_LENTA - 1, int(tl * FPS_LENTA))
+    lz = zoom(foto(lenta(n, k, f)), 1.0 + 0.03 * max(0.0, tl - D_LENTA)).convert("RGBA")
+    al = int(92 * ease(tl / 0.25))
+    d = ImageDraw.Draw(lz)
+    d.rectangle((0, 0, W, al), fill=(0, 0, 0, 255)); d.rectangle((0, H - al, W, H), fill=(0, 0, 0, 255))
+    return lz
 
 def parlante_cabeza(lz, cam, mz, k, t):
     cz = _cam_zoom(cam, mz)
@@ -1136,12 +1276,23 @@ def cuadro(nf):
     if tp == "sena":
         return cuadro_sena(s, t, tl, D, ov, pts)
     plano = s.get("plano", "alta")
+    if plano == "lenta" and tp == "tira":
+        return fin(toma_lenta(s, t, tl), t)
+    if plano == "fest":
+        lz = zoom(foto(festejo(hora(n), s["eq"], int(tl * 24) % N_FEST)), 1.0 + 0.05 * tl / D).convert("RGBA")
+        if tp == "linea":
+            subt(ov, s, t)
+        return fin(lz, t, ov)
+    if tp == "reac":
+        lz = zoom(con_cabeza(foto(fondo(*s["toma"][:3])), s["toma"], "1" if s["toma"][3] == "risa" else "0", t), 1.02 + 0.05 * tl / D).convert("RGBA")
+        hud(ov, s, t, pts)
+        return fin(lz, t, ov)
     if tp == "linea" and plano == "cu":
         q = s["quien"]
-        cara = cara_de(s)
-        b = boca(s, t)
-        key = ((cara, 0) if not b else ("n", 1)) if cara in ("sonrisa", "sorpresa", "piensa") else (cara, b)
-        base = foto(cu(q, *key))
+        # si la línea es larga, a mitad de camino se ve la cara del que escucha
+        corta = "toma2" in s and t > s["voz0"] + 0.55 * s["dv"]
+        tm = s["toma2"] if corta else s["toma"]
+        base = con_cabeza(foto(fondo(*tm[:3])), tm, "0" if corta else boca3(s, t), t, 0 if corta else energia(s, t), not corta)
         z = 1.02 + 0.03 * tl / D
         dx, flash = 0, False
         if s.get("canto") and not s.get("respuesta"):
@@ -1193,7 +1344,7 @@ def cuadro_sena(s, t, tl, D, ov, pts):
     """20/12 (de a 6): la seña, en primer plano. La cara arranca quieta y hace el gesto; abajo, lo que quiere decir.
     Si un rival la ve, aparece su cara: "LA VIO QWEN"."""
     q, g = s["quien"], s["gesto"]
-    ruta = sena(q, g) if tl >= 0.22 else sena(q, "n")
+    ruta = sena(q, g if tl >= 0.22 else "n", hora(s["mano_n"]))
     z = 1.0 + 0.04 * tl / D
     if tl >= 0.22 and tl < 0.34:             # el gesto entra con un empujoncito
         z += 0.03 * (1 - (tl - 0.22) / 0.12)
@@ -1303,7 +1454,7 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
 def intro(s, t, tl, D, ov):
     if s.get("rotulo"):
         q = s["quien"]
-        base = foto(cu(q, "n", boca(s, t)))
+        base = con_cabeza(foto(fondo(*s["toma"][:3])), s["toma"], boca3(s, t), t, energia(s, t), True)
         lz = zoom(base, 1.03 + 0.04 * tl / D).convert("RGBA")
         rotulo(lz, s, t)
         subt(ov, s, t, etiqueta=False)
@@ -1667,6 +1818,13 @@ def audio():
         if "tira" in s:
             mezclar(pista, roce * 0.22, s["t_tiro"])
             mezclar(pista, carta_s * 0.6, s["t_tiro"] + s["d_vuelo"] - 0.03)
+            if s.get("plano") == "lenta":      # 23/12: un soplido grave que crece y un golpe sordo cuando la carta toca la mesa
+                n_ = int(D_LENTA * SR); u_ = np.arange(n_) / n_
+                sop = pb(pb(np.random.default_rng(3).normal(0, 1, n_).astype(np.float32), 60), 40)
+                mezclar(pista, sop / (np.abs(sop).max() + 1e-6) * (u_ ** 2) * 0.22, s["t0"])
+                tb = np.arange(int(0.7 * SR)) / SR
+                mezclar(pista, (np.sin(2 * np.pi * (46 * tb + 9 * np.exp(-tb * 18))) * np.exp(-tb * 6)).astype(np.float32) * 0.5,
+                        s["t_tiro"] + D_LENTA - 0.04)
         if s["tipo"] == "reparto" and con_giro(s["mano_n"]):   # 22/12: en el pica pica 2 y 3 no se reparte
             for c, (k, ta) in llegada_reparto(s["mano_n"]).items():
                 mezclar(pista, carta_s * 0.22, s["t0"] + ta - 0.04)
@@ -1705,10 +1863,14 @@ if __name__ == "__main__":
     CTRL = os.path.join(os.path.dirname(os.path.abspath(SALIDA)), "control")
     os.makedirs(CTRL, exist_ok=True)
     print(f"{TOTAL:.1f} s, {len(SEGS)} segmentos", flush=True)
-    if os.environ.get("POVS"):             # lista de tomas en primera persona para render6 (pov.json)
-        L = sorted({(x["mano_n"], x["est"], x["a"], x["quien"]) for x in SEGS if x.get("plano") == "pov"})
-        json.dump([list(x) for x in L], open(os.environ["POVS"], "w"))
-        print(len(L), "tomas POV ->", os.environ["POVS"]); sys.exit()
+    if os.environ.get("TOMAS"):            # TOMAS=1: escribe lo que render6 tiene que renderizar (partidos/<x>_tomas.json)
+        caras = sorted({x[k_] for x in SEGS for k_ in ("toma", "toma2") if k_ in x})
+        T_ = dict(caras=[list(x) for x in caras],
+                  povs=[list(x) for x in sorted({(x["mano_n"], x["est"], x["a"], x["quien"]) for x in SEGS if x.get("plano") == "pov"})],
+                  lentas=sorted([list(x) for x in LENTAS]),
+                  festejos=[list(x) for x in sorted({(hora(x["mano_n"]), x["eq"]) for x in SEGS if x.get("plano") == "fest"})])
+        json.dump(T_, open(F_TOMAS, "w"))
+        print({k_: len(v) for k_, v in T_.items()}, "->", F_TOMAS); sys.exit()
     preparar_giros()
     solo = os.environ.get("SOLO")
     if solo:

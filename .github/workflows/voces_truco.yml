@@ -70,14 +70,14 @@ jobs:
           # dentro del mismo guion, una línea repetida se genera una sola vez
           hecho = {}
           if os.environ.get("REUSAR", "").strip():
-              rb = Path(os.environ["REUSAR"].strip())
-              rl = json.loads((rb / "lineas.json").read_text(encoding="utf-8"))
-              rt = json.loads((rb / "voces" / "tiempos.json").read_text(encoding="utf-8"))
-              for l in rl:
-                  t = rt.get(str(l["i"]))
-                  w0 = rb / "voces" / f"{l['i']:02d}.wav"
-                  if t and w0.exists():
-                      hecho.setdefault((l["quien"], l["texto"]), (w0, t))
+              for rb in (Path(x.strip()) for x in os.environ["REUSAR"].split(",") if x.strip()):     # 23/12: varias carpetas, con comas
+                  rl = json.loads((rb / "lineas.json").read_text(encoding="utf-8"))
+                  rt = json.loads((rb / "voces" / "tiempos.json").read_text(encoding="utf-8"))
+                  for l in rl:
+                      t = rt.get(str(l["i"]))
+                      w0 = rb / "voces" / f"{l['i']:02d}.wav"
+                      if t and w0.exists():
+                          hecho.setdefault((l["quien"], l["texto"]), (w0, t))
           nuevas = {(l["quien"], l["texto"]) for l in lineas} - set(hecho)
           car = sum(len(t) for _, t in nuevas)
           print("reusadas:", sum((l["quien"], l["texto"]) in hecho for l in lineas), "líneas; a generar:", len(nuevas), "textos,", car, "caracteres")

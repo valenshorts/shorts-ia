@@ -42,25 +42,41 @@ def hora(n):
     return 0 if v <= round(tot * 0.4) else 1 if v <= round(tot * 0.7) else 2
 
 
-FASES = {0: dict(ladeo=0, cabeceo=0), 1: dict(ladeo=3.2, cabeceo=-1.5), 2: dict(ladeo=-3.2, cabeceo=1.5)}
 CARA_POSE = {"n": {}, "ceja": {"ceja": 1}, "sudor": {"sudor": 1, "ceja": -1}, "sorpresa": {"sorpresa": 1},
              "risa": {"cara": "risa"}, "picaro": {"cara": "picaro"}, "enojo": {"cara": "enojo"}, "sonrisa": {"sonrisa": 1}}
+BOCAS = {"0": 0, "5": 0.5, "1": 1, "p": 0}          # cerrada, a medio abrir, abierta, pestañeo
 
 
-def cara(h, plano, k, pose, gi, f, b):
-    """b: 0 cerrada, 5 a medio abrir, 1 abierta, p pestañeo."""
-    return f"{OUT}/c{h}_{plano}_{k}_{pose}{gi:+d}_{f}{b}.png"
+def bocas_de(pose):
+    return ["0"] if pose == "sorpresa" else ["0", "5", "1"] + (["p"] if pose != "risa" else [])
+
+
+def fondo(h, cam, k):
+    """La toma sin la cabeza de k (el montaje la pone encima y la mueve)."""
+    return f"{OUT}/fondo{h}_{cam}_{k}.png"
+
+
+def cuerpo(h, cam, k):
+    """El cuerpo solo, con transparencia: va encima de la cabeza (el cuello y los hombros tapan el pelo)."""
+    return f"{OUT}/cue{h}_{cam}_{k}.png"
+
+
+def cabeza_img(h, cam, k, pose, gi, b):
+    return f"{OUT}/cab{h}_{cam}_{k}_{pose}{gi:+d}_{b}.png"
+
+
+N_FEST = 16
 
 
 def festejo(h, eq, f):
-    return f"{OUT}/fest{h}_{eq}_{f}.png"
+    return f"{OUT}/fest{h}_{eq}_{f:02d}.png"
 
 
-def lenta(n, s, f=None):
-    return f"{OUT}/lenta_m{n}_{s}.json" if f is None else f"{OUT}/lenta_m{n}_{s}_{f:02d}.png"
+N_LENTA = 48
 
 
-N_LENTA = 40
+def lenta(n, s, f):
+    return f"{OUT}/lenta_m{n}_{s}_{f:02d}.png"
 
 
 def _xy(k, r, lat):
@@ -202,8 +218,8 @@ def sena(k, g, h=0):
     return f"{OUT}/sena{h}_{k}_{g}.png"
 
 
-def pov(n, s, oye, habla, b):
-    return f"{OUT}/pov_m{n}_{s}_{oye}_{habla}{b}.png"
+def pov(n, s, oye, habla):
+    return f"{OUT}/pov_m{n}_{s}_{oye}_{habla}.png"
 
 
 def grupos():
@@ -239,7 +255,9 @@ def grupos():
     T = []
     for k in ORD:
         for pn, (pose, bocas) in POSES.items():
-            for b in bocas:
+            if pn not in ("n", "sonrisa"):          # 23/12: estas quedan para los íconos y el cierre; las que hablan van en TOMAS
+                continue
+            for b in (0,):
                 T.append(dict(out=cu(k, pn, b), cam="CU_" + k, jugadas=[], repartido=False, sin_mazo=True,
                               pose={k: pose}, boca={k: b}))
     G.append(("cu", 1, T))
@@ -251,22 +269,30 @@ def grupos():
              for hh, k, g in gestos if hh == h]
         T += [dict(out=sena(k, "n", h), cam="SENA_" + k, jugadas=[], repartido=False, sin_mazo=True, pose={k: {}})
               for k in sorted({k for hh, k, _ in gestos if hh == h})]
-        for hh, plano, k, pose, gi in sorted(tuple(x) for x in TOMAS["caras"]):
+        for hh, cam_, k, pose, gi in sorted(tuple(x) for x in TOMAS["caras"]):
             if hh != h:
                 continue
-            for f in FASES:
-                bs = ["0"] if pose == "sorpresa" else ["0", "5", "1"] + (["p"] if pose in ("n", "ceja", "picaro", "sudor", "enojo") else [])
-                for b in bs:
-                    pz = dict(CARA_POSE[pose], **FASES[f], giro=16 * gi, mx=gi, pesta=int(b == "p"))
-                    T.append(dict(out=cara(h, plano, k, pose, gi, f, b), cam=f"{plano}_{k}", jugadas=[], repartido=False,
-                                  sin_mazo=True, pose={k: pz}, boca={k: {"0": 0, "5": 0.5, "1": 1, "p": 0}[b]}))
+            comun = dict(cam=cam_, jugadas=[], repartido=False, sin_mazo=True)
+            if cuerpo(h, cam_, k) not in {t["out"] for t in T}:
+                T.append(dict(comun, out=cuerpo(h, cam_, k), capa=["cuerpo", k], muestras=8))
+            if not cam_.startswith("POV") and fondo(h, cam_, k) not in {t["out"] for t in T}:
+                T.append(dict(comun, out=fondo(h, cam_, k), capa=["fondo", k]))
+            for b in bocas_de(pose):
+                T.append(dict(comun, out=cabeza_img(h, cam_, k, pose, gi, b), capa=["cabeza", k], boca={k: BOCAS[b]},
+                              pose={k: dict(CARA_POSE[pose], giro=16 * gi, mx=gi, pesta=int(b == "p"))}))
         for hh, eq in sorted(tuple(x) for x in TOMAS["festejos"]):
             if hh == h:
-                for f in FASES:
-                    T.append(dict(out=festejo(h, eq, f), cam="FEST_" + eq, jugadas=[], repartido=False, sin_mazo=True,
-                                  pose={k: (dict(CARA_POSE["risa"], **FASES[f], salto=0.12 * (f % 2)) if P["equipos"][k] == eq
-                                            else dict(CARA_POSE["enojo" if i % 2 else "sudor"], ladeo=2 * f, cabeceo=8)) for i, k in enumerate(ORD)},
-                                  boca={k: 1 if P["equipos"][k] == eq else 0 for k in ORD}))
+                for f in range(N_FEST):
+                    ps, bo = {}, {}
+                    for i, k in enumerate(ORD):
+                        w = 2 * math.pi * (f / N_FEST + i * 0.17)
+                        if P["equipos"][k] == eq:
+                            ps[k] = dict(CARA_POSE["risa"], ladeo=6 * math.sin(w), salto=0.45 * abs(math.sin(w)))
+                            bo[k] = 1 if math.sin(2 * w) > -0.3 else 0.5
+                        else:
+                            ps[k] = dict(CARA_POSE["enojo" if i % 2 else "sudor"], cabeceo=6 + 2 * math.sin(w), ladeo=2 * math.sin(w))
+                            bo[k] = 0
+                    T.append(dict(out=festejo(h, eq, f), cam="FEST_" + eq, jugadas=[], repartido=False, sin_mazo=True, pose=ps, boca=bo))
         if T:
             G.append(("cara", -1 - h, T))
     # 23/12: la carta que define, en cámara lenta y de cerca
@@ -275,18 +301,18 @@ def grupos():
         mz, yw = mazo(m["reparte"])
         t = tiradas(m)
         q = next(e["quien"] for e in m["eventos"] if e.get("carta") == t[s - 1] and e["tipo"] == "tirar")
-        G.append(("lenta", n, [dict(repartido=True, mazo=mz, mazo_yaw=yw, sin_cartas=sin_cartas(n), cam="ALTA", tipo="lenta",
-                                    out=lenta(n, s), carta=t[s - 1], frames=N_LENTA, jugadas=t[:s - 1], pose={q: {"ceja": 1}})]))
-    pj = os.path.join(OUT, "pov.json")
-    if os.path.exists(pj):
+        for f0 in range(0, N_LENTA, 8):
+            G.append(("lenta", n, [dict(repartido=True, mazo=mz, mazo_yaw=yw, sin_cartas=sin_cartas(n), cam="ALTA", tipo="lenta",
+                                        out=f"{OUT}/lenta_m{n}_{s}_p{f0}.json", base=lenta(n, s, 0)[:-7], rango=[f0, f0 + 8],
+                                        carta=t[s - 1], frames=N_LENTA, jugadas=t[:s - 1], pose={q: {"ceja": 1}})]))
+    if TOMAS.get("povs"):
         T = {}
-        for n, s, oye, habla in json.load(open(pj)):
+        for n, s, oye, habla in TOMAS["povs"]:
             m = MANOS[n]
             mz, yw = mazo(m["reparte"])
-            for b in (0, 1):
-                T.setdefault(n, []).append(dict(out=pov(n, s, oye, habla, b), cam=f"POV_{oye}_{habla}",
-                                                jugadas=tiradas(m)[:s], repartido=True, mazo=mz, mazo_yaw=yw,
-                                                boca={habla: b}, sin_cartas=sin_cartas(n)))
+            T.setdefault(n, []).append(dict(out=pov(n, s, oye, habla), cam=f"POV_{oye}_{habla}", capa=["fondo", habla],
+                                            jugadas=tiradas(m)[:s], repartido=True, mazo=mz, mazo_yaw=yw,
+                                            sin_cartas=sin_cartas(n)))
         G += [("pov", n, T[n]) for n in sorted(T)]
     return G
 
@@ -312,7 +338,7 @@ def correr(nombre, n, T, sufijo=""):
             f.write(f"{nombre} m{n}{sufijo}: " + open(f"{OUT}/log_{nombre}_m{n}{sufijo}.txt").read()[-600:] + "\n")
 
 
-PESO = {"alta": 1.0, "tiro": 0.25, "giro": 0.45, "cu": 0.8, "sena": 0.6, "pov": 1.0, "cara": 0.7, "lenta": 30.0}
+PESO = {"alta": 1.0, "tiro": 0.25, "giro": 0.45, "cu": 0.8, "sena": 0.6, "pov": 1.0, "cara": 0.45, "lenta": 8.0}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

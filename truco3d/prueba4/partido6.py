@@ -432,6 +432,10 @@ class Mano6:
         e_mio = self.e_mio(q)
         if self.a_uno(eq) and not self.a_uno(OTRO_EQ[eq]):
             return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
+        if self.a_uno(eq):       # 23/12: 29 iguales. Nadie puede decir que no: se canta la falta solo si es más probable ganarla
+            if self.p_envido(q) > max(0.6, self.p_mano(q)):
+                return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
+            return False
         if getattr(self, "pesca", None) == eq:
             return False          # 23/12: el compañero fue a la pesca: se calla y espera que canten los rivales
         # con 29 o más y cartas para el truco, "envido y truco" todo junto
@@ -517,6 +521,9 @@ class Mano6:
             if not self.desesperado(er) and ((ult == "real envido" and e_r < 27) or e_r < 26 or
                                              (ult == "falta envido" and v_q > 2 and e_r < 28)):
                 quiere = False
+            # 23/12: si decir que no les da el partido, se quiere con lo que haya
+            if self.base()[OTRO_EQ[er]] + v_no >= self.a:
+                quiere = True
             self.env_cerrado = True
             if quiere:
                 self.ev(resp, "quiero")

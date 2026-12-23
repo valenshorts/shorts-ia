@@ -1199,6 +1199,7 @@ def lenta(tr):
     """23/12 (Valentín, mejorar escenas): la carta que define, de cerca y en cámara lenta, con el que la tira atrás."""
     plan, mover, alto, giro = plan_secuencia(dict(tr, tipo="tiro"))
     N = tr["frames"]; vc = tr["carta"]; k = CARTA[vc][0]
+    f0, f1 = tr.get("rango", (0, N))
     for alt in (0.1, 0.16, 0.24, 0.34):
         mal = []
         for f in range(N + 1):
@@ -1212,8 +1213,8 @@ def lenta(tr):
     exc = {c.name for c in CARTA[vc][1].children} | {CARTA[vc][1].name}
     loc, tap = cam_lenta(dest, k, exc)
     print("lenta", tr["out"], "cámara", [round(x, 2) for x in loc], "tapados", tap, flush=True)
-    base = tr["out"][:-5]
-    for f in range(N):
+    base = tr["base"]
+    for f in range(f0, f1):
         u = (f + 1) / N
         aplicar(plan, mover, u, alto, giro)
         e = ease(u)
@@ -1226,6 +1227,41 @@ def lenta(tr):
         r.filepath = f"{base}_{f:02d}.png"
         bpy.ops.render.render(write_still=True)
     json.dump(dict(frames=N, tapados=tap), open(tr["out"], "w"))
+
+_CAPA = []
+def capa(c):
+    """23/12: la cabeza y el fondo por separado, así en el montaje la cabeza se mueve suave a 60 cuadros.
+    ("fondo", k): todo menos la cabeza de k (que igual hace sombra). ("cabeza", k): solo su cabeza, con transparencia, sin
+    recortarle el cuello ni los hombros. ("cuerpo", k): solo su cuerpo: va encima de la cabeza (el pelo queda atrás)."""
+    for o, vc_, ho, hr in _CAPA:
+        o.visible_camera = vc_; o.is_holdout = ho; o.hide_render = hr
+    _CAPA.clear()
+    r.film_transparent = False
+    r.image_settings.color_mode = "RGB"
+    if not c:
+        return
+    modo, k = c
+    propios = set(CARAS[k]["grupo"].children_recursive) | {CARAS[k]["grupo"]}
+    del_cuerpo = {p_ + k for p_ in ("cuerpo_", "guante_", "bufanda_", "raya_")}        # la bufanda queda quieta con el cuerpo
+    suyo = lambda o: any(m_ and m_.name.split(".")[0] in del_cuerpo for m_ in getattr(o.data, "materials", []) or [])
+    propios = {o for o in propios if o.type == "EMPTY" or not suyo(o)}
+    for o in sc.objects:
+        if o.type in ("LIGHT", "CAMERA", "EMPTY"):
+            continue
+        cab, cue = o in propios, suyo(o)
+        ver = not cab if modo == "fondo" else cab if modo == "cabeza" else cue
+        if ver:
+            continue
+        _CAPA.append((o, o.visible_camera, o.is_holdout, o.hide_render))
+        if modo == "cabeza" and cue:
+            o.hide_render = True            # sin el cuerpo: si no, la parte del pelo que él tapa sale negra al girar la cabeza
+        elif modo == "fondo" or (modo == "cuerpo" and cab):
+            o.visible_camera = False
+        else:
+            o.is_holdout = True
+    if modo != "fondo":
+        r.film_transparent = True
+        r.image_settings.color_mode = "RGBA"
 
 import os as _os
 for tr in TRAB:
@@ -1432,5 +1468,13 @@ for tr in TRAB:
     if ESC < 1:
         validar_cartas(tr["out"])
     r.filepath = tr["out"]
+    capa(tr.get("capa"))
     bpy.ops.render.render(write_still=True)
+    if tr.get("capa") and tr["capa"][0] == "cabeza":     # dónde está el cuello en la imagen: sobre ese punto gira el montaje
+        from bpy_extras.object_utils import world_to_camera_view as _w2c
+        bpy.context.view_layer.update()
+        k = tr["capa"][1]
+        q = _w2c(sc, cam, CARAS[k]["grupo"].matrix_world @ Vector((0, -0.36, 0)))
+        json.dump([q.x * W, (1 - q.y) * H], open(tr["out"][:-4] + ".json", "w"))
+    capa(None)
 print("OK", len(TRAB))

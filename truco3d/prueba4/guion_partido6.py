@@ -66,8 +66,11 @@ def elegir(tabla, q):
     _rot[q] = _rot.get(q, -1) + 1
     return tabla[q][_rot[q] % len(tabla[q])]
 
+EXTRA = ("cara", "hacia", "oye", "camara", "fest")       # 23/12: cómo se filma cada línea (montaje6.py)
+
 def extras(lst, mano, ev=None):
-    return [dict(e, tipo="narra" if e["quien"] == N else "linea", mano=mano, **({} if ev is None else {"ev": ev}))
+    # las reacciones (tipo "reac": la cara de otro, sin hablar) y los festejos vienen con su tipo puesto
+    return [dict(e, tipo=e.get("tipo") or ("narra" if e["quien"] == N else "linea"), mano=mano, **({} if ev is None else {"ev": ev}))
             for e in lst]
 
 usados = set()
@@ -91,7 +94,7 @@ for m in P["manos"]:
             usados.add((n, i))
         EV.extend(extras(x.get("antes", []), n, i))
         q, t = e["quien"], e["tipo"]
-        base = dict(mano=n, ev=i, quien=q)
+        base = dict(mano=n, ev=i, quien=q, **{k_: x[k_] for k_ in EXTRA if k_ in x})
         if t == "reparte":
             EV.append(dict(base, tipo="reparto", reparte=q, es_mano=e["mano"], pies=m["pies"], cartas=m["cartas"],
                            act=m["act"], duelo=m["duelo"], vuelta=m["vuelta"]))
@@ -174,7 +177,7 @@ for m in P["manos"]:
         EV.extend(extras(x.get("despues", []), n, i))
         if cortar:
             break
-EV.extend(dict(e, tipo="linea", final=True) for e in FINAL)
+EV.extend(dict(e, tipo=e.get("tipo", "linea"), final=True) for e in FINAL)
 EV.append(dict(tipo="cierre", ganador=P["ganador"], marcador=P["final"]))
 assert usados == set(X), set(X) - usados
 
@@ -321,6 +324,8 @@ def regla(ok, info):
 
 for k, x in X.items():
     for l in x.get("antes", []) + x.get("despues", []):
+        if "texto" not in l:
+            continue
         tx = l["texto"].lower()
         regla("me callo" not in tx, ("me callo", k))
         regla("borr" not in tx and "se te cayó" not in tx, ("borró", k, l["texto"]))
@@ -332,7 +337,7 @@ for k, x in X.items():
     if "texto" in x and k not in CANTO_OK:
         regla(not re.search(r"\btruco\b", x["texto"].lower()), ("truco en un texto", k, x["texto"]))
 for l in INTRO + FINAL:
-    if l["quien"] != N:
+    if "texto" in l and l["quien"] != N:
         regla(not CANTOS_RE.search(l["texto"]) and not NUM_RE.search(l["texto"]), ("intro/final", l["texto"]))
 
 MANOS_N = {m["n"]: m for m in P["manos"]}
@@ -459,6 +464,44 @@ for i, e in enumerate(EV):
             num = UNI[m["envido"][e["quien"]]]
             regla(not pens or any(num in x["texto"].lower() for x in pens),
                   ("el pensamiento no refleja su tanto", e["mano"], e["quien"], [x["texto"] for x in pens]))
+# 23/12 (Valentín, "suena robótico"): sin muletillas ni frases repetidas; la charla es distinta cada vez
+MULETILLAS = ("está para cantarle", "me gustan los puntos", "hay que subirle", "les pregunto por los tantos", "les pregunto.")
+_fr, _cortas = {}, {}
+for e in EV:
+    if e.get("tipo") not in ("linea", "narra"):
+        continue
+    propia = not any(e.get(k_) is not None for k_ in ("canto", "respuesta", "pregunta", "responde", "tanto", "paso", "son_buenas", "muestra", "al_mazo"))
+    low = e["texto"].lower()
+    regla(not any(x_ in low for x_ in MULETILLAS), ("muletilla", e.get("mano"), e["texto"]))
+    if propia:
+        ps = re.findall(r"[a-záéíóúñü]+", low)
+        ant = _cortas.setdefault(" ".join(ps), e)
+        regla(ant is e, ("línea repetida", e.get("mano"), e["quien"], e["texto"]))
+        if e["quien"] != N:
+            for j in range(len(ps) - 3):
+                g4 = " ".join(ps[j:j + 4])
+                if re.search(r"\bde (oro|espada|basto|copa)|(siete|ancho|dos|tres) de\b", g4):       # el nombre de una carta no es muletilla
+                    continue
+                ant = _fr.setdefault(g4, e)
+                regla(ant is e, ("frase repetida", e.get("mano"), g4, ant["texto"], e["texto"]))
+# 23/12 (Valentín, 10:00 del a6b): nadie piensa ni dice algo que dependa de los tantos del rival antes de que se digan
+TANTO_AJENO = re.compile(r"(empat|empate|por uno\b|me gan[aóo]|le gan[oé]|tiene (más|menos)|tenía (más|menos)|le alcanza)", re.I)
+for e in EV:
+    if e.get("tipo") != "linea" or e.get("mano") not in MANOS_N or e["quien"] == N:
+        continue
+    evs = MANOS_N[e["mano"]]["eventos"]
+    cant = next((j for j, x in enumerate(evs) if x["tipo"] == "canto" and "ENVIDO" in x["canto"]), None)
+    if cant is None or e["ev"] < cant:
+        continue
+    dichos = [x["quien"] for x in evs[:e["ev"] + 1] if x["tipo"] in ("tanto", "son_mejores")]
+    if not {EQUIPO[q_] for q_ in dichos} >= {"A", "B"}:
+        regla(not TANTO_AJENO.search(e["texto"]), ("habla de tantos que no sabe", e["mano"], e["quien"], e["texto"]))
+# 23/12: el que dice que no tiene tantos teniendo muchos se va de pesca: que se note (lo piensa él o un compañero)
+for m in P["manos"]:
+    for j, x in enumerate(m["eventos"]):
+        if x["tipo"] == "responde_tantos" and x["codigo"] == "nada" and m["envido"][x["quien"]] >= 27:
+            regla(any(y.get("piensa") and y["quien"] == x["quien"] and y.get("mano") == m["n"] and y.get("ev") == j for y in EV),
+                  ("mentira al compañero sin explicar", m["n"], x["quien"]))
 if FALLAS:
     from collections import Counter
     print("REGLAS:", len(FALLAS), "fallas", dict(Counter(f[0] for f in FALLAS)))
