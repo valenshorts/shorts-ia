@@ -69,7 +69,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
 no se confirmó en la página de cada tema (Dirty shoes blues, Loungin, Bouncy Gypsy Beats, Lost In The Jungle, Ghost Surf Rock).
-FALTAN (por fecha de salida): pez_globo; después los ya publicados (falta decidir cómo).
+COMPLETO (23/12): los 17 de la cola están en papel nuevo. Falta decidir qué se hace con los ya publicados.
 Valentín (22/12, 22:56): el rape le encantó; seguir con la música libre (no gastar ElevenLabs en música).
 
 Ojo al terminar: medir el pico del mp4 ya armado (`ebur128=peak=true`); el leopardo salió en +0,2 y hubo que pasarle `alimiter=limit=0.78` solo al audio.
