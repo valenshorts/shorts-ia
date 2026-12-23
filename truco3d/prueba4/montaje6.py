@@ -1129,10 +1129,13 @@ def seg_muestra(n):
         _SM[n] = next((x for x in SEGS if x.get("mano_n") == n and x.get("muestra") and x.get("tipo") != "cierre"), None)
     return _SM[n]
 
+ESC_PRUEBA = float(os.environ.get("ESC_PRUEBA", "1"))
 _MASK = {}
 def parche(base, js, u):
     """Pega el cuadro del recorte renderizado en 3D (tiro o muestra) sobre la toma, con el borde fundido."""
     d = json.load(open(js))
+    if ESC_PRUEBA != 1:                    # renders de prueba más chicos que 1920x1080
+        d.update({q_: int(round(d[q_] * ESC_PRUEBA)) for q_ in ("x0", "y0", "x1", "y1")})
     N = d["frames"]
     f = min(N - 1, max(0, int(u * N)))
     ruta = js[:-5] + f"_{f:02d}.png"

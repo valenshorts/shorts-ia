@@ -101,3 +101,16 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] No se quiere truco sin cartas: sin brava ni dos cartas entre el 3 y el 2 propias o señadas, no se quiere (salvo desesperado o la mano ya ganada).
 - [auto] Nadie menciona la seña de una carta que ya se jugó.
 - [auto] No se sube (retruco o vale cuatro) si lo ya querido alcanza para ganar.
+
+## Agregado 23/12 22:06 a 22:21 UTC (correcciones del a 6 corregido)
+- [auto] En el pica pica la falta envido querida vale 6, siempre.
+- [video] Panel: alias y nombre chiquito entre paréntesis, "EL CALCULADOR (Claude)".
+- [video] Al anotar un "se fueron al mazo", dice en qué estaba la mano: "AL MAZO SIN CANTAR", "AL MAZO EN EL TRUCO / RETRUCO / VALE CUATRO".
+- [auto] El partido tiene que dar cero marcas en `revisar6.py` (mira todas las cartas: la carta que salvaba la mano, trucos sin cartas, brava gastada, subidas que regalan el partido) y además se lee entero a mano.
+- [auto] Con el rival en 29 se canta truco y se aprieta. Con 29 iguales, la falta se quiere siempre.
+- [auto] Nadie piensa ni dice nada que dependa de los tantos del rival antes de que se canten ("si empatamos", "empate", "por uno").
+- [auto] Sin muletillas ("está para cantarle", "hay que subirle", "les pregunto por los tantos") ni frases repetidas en todo el video.
+- [auto] A la pesca: el compañero que dice "no tengo nada" con mucho tanto lo explica con un pensamiento.
+- [video] Charla de verdad: chicanas, mentiras y chamuyo entre compañeros y rivales, y pocos pensamientos.
+- [video] Escenas: la luz avanza de tarde a noche, las cabezas se mueven al hablar, hay reacciones, tomas por arriba del hombro en el pica pica y como mucho dos cámaras lentas.
+- Cómo se hace cada cosa: skills truco-juego, truco-guion y truco-render (`/mnt/project-files/truco/skills/`).
