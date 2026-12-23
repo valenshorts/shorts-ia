@@ -1,0 +1,3 @@
+for v in "$@"; do python3 mezcla2.py v_$v.json 2>&1 | tail -9; [ -f $v.wav ] && ffmpeg -v error -y -framerate 30 -i fr/f_$v/%04d.jpg -i $v.wav -af "volume=2,alimiter=limit=0.78:level=false:attack=2:release=60" -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -color_range tv -vf "scale=in_range=pc:out_range=tv" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest out_$v.mp4
+ffprobe -v error -show_entries format=duration,size -of csv=p=0 out_$v.mp4; ffmpeg -hide_banner -i out_$v.mp4 -af ebur128=peak=true -vf "freezedetect=n=0.002:d=0.7,blackdetect=d=0.2" -f null - 2>&1 | grep -E "I:|Peak:|freeze_start|black_start" | tail -4
+ffmpeg -v error -y -i out_$v.mp4 -vf "fps=2.5,scale=170:-1,tile=15x5" -frames:v 1 fr/t_$v.jpg; done

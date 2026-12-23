@@ -65,6 +65,8 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 215 | gusano_bobbit | 50 Over The Speed Limit (5909b28e) | A |
 | 218 | hormiga_bala | Balkan Gypsy Party (d87e71f4) | D |
 | 203 | pez_globo | Back In The 80s (e97672ca) | A |
+| 220 | consejo_sombra (solo YouTube) | Bohemian Groove (b80b2fb9) | A |
+| 221 | consejo_microondas (solo YouTube) | Kaotik ice cream truck reggae (cbc2b7e5) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
@@ -73,3 +75,10 @@ COMPLETO (23/12): los 17 de la cola están en papel nuevo. Falta decidir qué se
 Valentín (22/12, 22:56): el rape le encantó; seguir con la música libre (no gastar ElevenLabs en música).
 
 Ojo al terminar: medir el pico del mp4 ya armado (`ebur128=peak=true`); el leopardo salió en +0,2 y hubo que pasarle `alimiter=limit=0.78` solo al audio.
+
+## Consejos absurdos (23/12)
+Van 2 por día, solo a YouTube. `2d/cons.js` tiene lo que se repite: `espec` (el especialista del "Esto es un error"), `sil` (sombra viva), `calle`.
+Personajes para reusar: flamenco, semáforo y ventilador (`somb.js`); microondas, gallina, milanesa, licuadora, diván, playa y taxi (`micr.js`).
+En el html va `cons.js` antes de `<corto>.js`. `junta.sh <corto>` mezcla el sonido y arma el mp4 si los cuadros ya están filmados.
+El insulto se hace literal en el dibujo: "zapallos" = cabeza de zapallo, "cabeza de termo" = cabeza de termo.
+Hace falta: `pip install librosa soxr pedalboard soundfile` y `npm i puppeteer-core`.
