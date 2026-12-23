@@ -1,0 +1,43 @@
+ad('grillos',0,-15,bus=BED,dur=4.0,fo=.1); ad('grillos',5.48,-17,bus=BED,dur=4.9,fo=.3); ad('grillos',11.04,-16,bus=BED,dur=3.5,fo=.2)
+def mata(a,b,g=-5):
+    t=a;i=0
+    while t<b: ad('hoja_%d'%(i%3+1),t,g,r=1.1+.12*(i%3),dur=.13,fo=.04,pan=-.3); ad('crujido',t+.03,g-5,r=1.4,dur=.08,fo=.03,pan=-.3); t+=.115; i+=1
+def boing2(a,b,p=.23,g=-9):
+    t=a;i=0
+    while t<b: ad('boing',t,g,r=1.0+.12*(i%2),dur=.2,fo=.08,pan=-.3); t+=p; i+=1
+mata(.02,2.75,-4); boing2(.1,2.7,.23,-10); ad('oso',.75,-1,r=1.2,dur=.7,fo=.2)
+for i in range(26): ad('tiza' if 0 else 'tick',.25+i*.122,-12,r=1.5+.1*(i%5),pan=.5)
+ad('sweep',2.78,-9,pk=True); ad('respiro',2.95,-3,r=1.1,dur=.7,fo=.2); ad('campana',3.4,-9,r=1.5,dur=.5,fo=.3)
+ad('slide',4.05,-7,pk=True); ad('grillos',4.1,-7,dur=1.38,fo=.1); ad('sweep',4.72,-12,pk=True,r=1.5); ad('juguete_1',4.95,-14,r=2.0); ad('gota_1',5.2,-10)
+for i in range(4): ad('tick',5.6+i*.4,-9,r=.9+.15*(i%2))
+for i in range(5):
+    t=7.18+i*.62; ad('campana',t,-5,r=1.2,dur=.4,fo=.2,pan=.4); ad('juguete_2',t+.04,-8,r=1.7,pan=.4); ad('sweep',t+.12,-11,pk=True); mata(t+.17,t+.48,-4); ad('boing',t+.2,-9,r=1.1,dur=.25,fo=.08)
+for i in range(12): ad('tick',8.45+i*.12,-13,r=1.6)
+for i in range(3): ad('respiro',9.85+i*.4,-4,r=1.0+.1*i,dur=.38,fo=.1)
+ad('tick',11.4,-3,r=1.4,pk=True); ad('llave',11.92,-2,pk=True); mata(11.95,13.98,-4); boing2(12.0,13.95,.2,-8)
+for i in range(8): ad('reloj' if 0 else 'tick',12.0+i*.25,-5,r=1.1+.3*(i%2),pan=.4)
+ad('campana',14.05,1,r=1.6,dur=.7,fo=.4); ad('llave',14.05,-2,pk=True); ad('corcho_1',14.06,-3,pk=True)
+for i in range(3): ad('filo',14.08+i*.1,-7,pk=True,r=1.2+.15*i)
+ad('sweep',14.7,-10,pk=True); ad('grillos',14.75,-9,dur=2.0,fo=.2); ad('slide',15.3,-10,pk=True); ad('trago',15.55,-4); ad('vidrio',16.2,-11,r=.8,dur=.35,fo=.1); ad('globo',16.2,-18,r=.4)
+ad('popb_1',17.1,-11); ad('corcho_2',17.82,0,pk=True); ad('filo',17.84,-4,pk=True)
+for i in range(5): ad('brillo',17.86+i*.05,-11,r=1.6+.2*i)
+ad('sube',18.9,-8,pk=True,r=1.8); ad('corcho_3',18.98,1,pk=True,r=.7); ad('rugido',19.0,-1,r=1.7,dur=.6,fo=.2); ad('crit',19.0,-5,pk=True,r=1.2,dur=.2,fo=.1)
+for i,t in enumerate((20.2,20.46,20.72,20.98,21.2)): ad('whoosh',t-.02,-6,pk=True,r=1.3); ad('ojota',t,3,pk=True,r=1+.08*i); ad('punch',t,-1,pk=True,r=.9+.05*i); ad('juguete_%d'%(i%3+1),t+.06,-11,r=.8+.1*i)
+ad('robin',21.4,-6,r=1.5,dur=.4,fo=.1)
+ad('sweep',22.2,-10,pk=True); ad('golpe',22.64,2,pk=True,r=.55); ad('madera',22.64,-3,pk=True,r=.5); ad('boing',22.68,-6,r=.6); ad('juguete_2',22.95,-10,r=1.4)
+for i in range(7): ad('crujido',23.72+i*.24,-3,r=.9+.05*i,dur=.18,fo=.05); ad('madera',23.72+i*.24,-6,pk=True,r=1.1+.04*i); ad('oso',23.8+i*.48 if i<3 else 25,-9,r=1.3,dur=.35,fo=.1)
+ad('golpe',25.35,-1,pk=True,r=.7); ad('hoja_1',25.4,-6); ad('respiro',25.5,-8,r=1.1,dur=.4,fo=.1)
+ad('sube',26.05,-9,r=.8,dur=.6,fo=.05); ad('golpe',26.7,2,pk=True,r=.6); ad('madera',26.72,-4,pk=True,r=.5); ad('boing',26.74,-7,r=.55); ad('crujido',26.85,-4,r=.6)
+ad('vidrio',27.3,-13,r=.5,dur=.5,fo=.1); ad('sweep',27.72,-7,pk=True,r=.7); ad('golpe',27.9,-7,pk=True,r=.7); ad('elef',28.72,-9,r=1.3,dur=.6,fo=.2)
+ad('calle',29.68,-11,bus=BED,dur=4.7,fo=.2); ad('bocina',30.05,-6,r=1.5,pan=.6); ad('bocina',30.2,-7,r=1.5,pan=.5); ad('laser',30.0,-20,r=.4,dur=2.2,fo=.4); ad('whoosh',31.1,-6,pk=True,r=.8)
+for i in range(6): ad('nievep_%d'%(i%4+1),29.8+i*.52,-14,r=.8)
+ad('cup',31.95,-2,pk=True); ad('tela',31.92,-6); ad('succion',32.35,-6); ad('huesos',32.5,-10,r=1.4,dur=.3,fo=.1); ad('rugido',33.05,0,r=1.2,dur=.6,fo=.2)
+for i in range(9): ad('juguete_%d'%(i%3+1),33.12+i*.13,-6,r=.9+.12*((i*5)%4),pan=.5)
+for i in range(9): ad(f'grava_{i%4+1}',33.1+i*.13,-7,pk=True)
+for i,m in enumerate((0,4,7,12,16)): ad('arpa',34.42+i*.06,-7,r=2**(m/12),dur=1.1,fo=.7)
+ad('campana',34.95,-6,r=1.7,dur=.7,fo=.4); ad('brillo',34.96,-6,r=1.5); ad('chasquido',35.0,-5)
+for i in range(8): ad('crujido',35.65+i*.23,-5,r=1+.05*i,dur=.16,fo=.05,pan=.5); ad('madera',35.65+i*.23,-9,pk=True,r=1.2+.03*i,pan=.5)
+for i in range(3): ad('trote_%d'%(i%3+1),37.45+i*.33,-4,pk=True,r=.9-.06*i); ad('respiro',37.5+i*.33,-7,r=.9,dur=.32,fo=.1)
+ad('vidrio',38.25,-9,r=.5,dur=.4,fo=.1); ad('golpe',38.3,-5,pk=True); ad('robin',38.5,-9,r=1.5,dur=.6,fo=.2)
+for i in range(3): ad('respiro',38.6+i*.55,-3,r=.8,dur=.5,fo=.15)
+ad('slide',39.2,-5,pk=True,r=1.3); ad('campana',39.3,-7,r=1.4,dur=.5,fo=.3); ad('juguete_1',39.6,-9,r=1.8); ad('golpe',40.6,-9,pk=True); ad('juguete_3',40.7,-10,r=.6)
