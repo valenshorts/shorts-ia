@@ -12,3 +12,9 @@ Sol con ángulos reales de Buenos Aires: 18 h de enero 24°, mediodía de diciem
 2. Bajar `base.mp4.part*` y `cuadros.txt` de `arq-render`, extraer a `base/` (cada cuadro lleva el número de `cuadros.txt` + 1).
 3. `ov.py` + `ov.html` + `comp.py`: subtítulos, carteles y capítulos. `musica5.py` + `mix5.py`: música y mezcla.
 La voz ya está paga (`demo/b3d/arq_lote/voces/01.wav`): no regenerarla.
+
+## Videos sueltos (v3, v1, v4): motor reutilizable
+Cada video es una carpeta con `escena.js` (la escena), `conf.py` (título, palabras clave, música, efectos) y `words.js` (tiempos de la voz ya paga).
+Orden: `palabras.py N` → `armar.py v3` → `hoja.py v3 t1 t2…` (vista rápida) → `exportar.py v3` → `blend6.py v3/esc.xz v3/base 0:N:1 810 1440 8`
+→ `ov7.py v3` → `comp7.py v3 full 0 N` → `musica7.py v3` → `mix7.py v3`. El render se hace en el chat (unos 21 s por cuadro) y sigue donde quedó.
+Los personajes son Nico y Juli. La brújula nunca va detrás de los subtítulos.
