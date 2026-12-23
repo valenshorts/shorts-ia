@@ -64,7 +64,7 @@ jobs:
           fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
           pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
           manual = os.environ.get("VIDEOS", "").strip()
-          largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo")}
+          largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo") or i.get("solo_youtube")}
           pend = [k for k in pend if k not in largos]
           print(f"[ig] Pendientes en la cola ({len(pend)}): {pend or 'ninguno'}")
           # Minutos desde la última subida (ts lo anota crosspost.py desde el 10/12; los viejos no tienen y cuentan como viejos)
@@ -119,7 +119,7 @@ jobs:
           if not want:  # cola: el más viejo que falte y que todavía se pueda bajar (GitHub guarda 14 días)
               now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())  # solo los que ya son públicos en YouTube
               fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
-              largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo")}  # 09/12: los recopilados largos no van a Reels
+              largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo") or i.get("solo_youtube")}  # 09/12: los recopilados largos no van a Reels
               pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and k not in largos and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
               for k in pend:
                   if k not in found:

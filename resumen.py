@@ -19,24 +19,25 @@ def fmt(n):
     return f'{n:,.0f}'.replace(',', '.')
 
 
-# semana anterior (el historial más nuevo que no sea esta misma semana)
+# semana anterior: la que terminó justo antes de que empiece esta (o la más cercana que no se pise). Hasta el 23/12
+# tomaba el historial más nuevo con otra fecha de inicio, aunque compartiera 6 días, y el "vs la anterior" daba cualquier cosa.
 prev = None
 for f in sorted(glob.glob(str(ROOT / 'stats/historial/*.json')), reverse=True):
     h = json.loads(Path(f).read_text(encoding='utf-8'))
-    if h.get('semana', {}).get('desde') != sem['desde']:
-        prev = h['resumen']; break
+    if (h.get('semana', {}).get('hasta') or '9999') < sem['desde']:
+        prev = dict(h['resumen'], desde=h['semana']['desde'], hasta=h['semana']['hasta']); break
 
 L = [f'# Semana {sem["desde"][8:]}/{sem["desde"][5:7]} – {sem["hasta"][8:]}/{sem["hasta"][5:7]}', '']
 ys = r.get('youtube_vistas_semana') or 0
 linea = f'- YouTube: {fmt(ys)} vistas en la semana'
 if prev and prev.get('youtube_vistas_semana'):
     p = prev['youtube_vistas_semana']
-    linea += f' ({"+" if ys >= p else ""}{(ys - p) / p * 100:.0f}% vs la anterior: {fmt(p)})'
+    linea += f' ({"+" if ys >= p else ""}{(ys - p) / p * 100:.0f}% vs {prev["desde"][8:]}/{prev["desde"][5:7]}-{prev["hasta"][8:]}/{prev["hasta"][5:7]}: {fmt(p)})'
 L.append(linea + f'; {fmt(r.get("youtube_vistas_total", 0))} en total, {r.get("videos_youtube", 0)} videos.')
 it = r.get('instagram_vistas_total') or 0
 linea = f'- Instagram: {fmt(it)} vistas en total, {r.get("videos_instagram", 0)} reels'
 if prev and prev.get('instagram_vistas_total'):
-    linea += f' (+{fmt(it - prev["instagram_vistas_total"])} en la semana)'
+    linea += f' (+{fmt(it - prev["instagram_vistas_total"])} desde el {prev["hasta"][8:]}/{prev["hasta"][5:7]})'
 L.append(linea + '.')
 pub = r.get('publicados_esta_semana', [])
 L.append(f'- Publicados esta semana: {len(pub)}.')

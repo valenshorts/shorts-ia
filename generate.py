@@ -485,15 +485,16 @@ def youtube_title(idea):
 
 
 def youtube_description(idea):
-    hook = sentences(idea["narration"])[0]
-    if ":" in hook[:45]:  # el llamado del gancho ("Escuchame, forro: ...") no va en la descripción
+    hook = idea.get("descripcion") or sentences(idea["narration"])[0]  # 23/12: "descripcion" para los que no son un dato (consejos)
+    if not idea.get("descripcion") and ":" in hook[:45]:  # el llamado del gancho ("Escuchame, forro: ...") no va en la descripción
         hook = hook.split(":", 1)[1].strip()
         hook = hook[:1].upper() + hook[1:]
     tags = [re.sub(r"[^\wáéíóúñü]", "", t.lower()) for t in idea.get("tags", [])]
     hashtags = " ".join(f"#{t}" for t in dict.fromkeys(tags + ["curiosidades", "sabiasque", "datoscuriosos", "shorts"]) if t)
     credito = f"{idea['credito']}\n\n" if idea.get("credito") else ""  # créditos que pide una licencia (ej. CC BY-SA)
     return (f"{hook}\n\n"
-            "🤔 ¿Lo sabías? Contalo en los comentarios 👇\n"
+            + (f"{idea['question']} Contalo en los comentarios 👇\n" if idea.get("descripcion") and idea.get("question")
+               else "🤔 ¿Lo sabías? Contalo en los comentarios 👇\n") +
             "🔔 Suscribite: un dato nuevo todos los días.\n\n"
             f"{credito}{hashtags}")
 

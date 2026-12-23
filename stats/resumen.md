@@ -1,7 +1,7 @@
 # Semana 15/12 – 21/12
 
-- YouTube: 23.523 vistas en la semana (-22% vs la anterior: 30.104); 171.769 en total, 161 videos.
-- Instagram: 1.019.699 vistas en total, 154 reels (+88.601 en la semana).
+- YouTube: 23.523 vistas en la semana (+42% vs 08/12-14/12: 16.612); 171.769 en total, 161 videos.
+- Instagram: 1.019.699 vistas en total, 154 reels (+500.987 desde el 14/12).
 - Publicados esta semana: 20.
 - Retención promedio YouTube: 84% (29 s vistos).
 

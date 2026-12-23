@@ -1,0 +1,221 @@
+{
+ "id": "220",
+ "title": "Consejo absurdo: si tu sombra renunció y labura con otro",
+ "formato": "consejo",
+ "nota": "Consejo absurdo en papel nuevo (23/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "problema",
+   "text": "Si tu sombra renunció y ahora labura con otro, no llores, papafrita."
+  },
+  {
+   "key": "mayoria",
+   "text": "La mayoría sale solo de noche, para que nadie se dé cuenta. Zapallos."
+  },
+  {
+   "key": "error",
+   "text": "Esto es un error."
+  },
+  {
+   "key": "paso1",
+   "text": "Primero: ponele traje a un flamenco y que te siga a todos lados."
+  },
+  {
+   "key": "paso2",
+   "text": "Segundo: invitá a un semáforo a comer un asado hasta que te dé la razón."
+  },
+  {
+   "key": "paso3",
+   "text": "Tercero: declarale tu amor a un ventilador. En paracaídas."
+  },
+  {
+   "key": "cierre",
+   "text": "Listo. Tu sombra volvió. Pero ahora la que manda es ella, y vos vas arrastrándote por el piso, sorete."
+  }
+ ],
+ "keywords": [
+  "sombra",
+  "flamenco",
+  "semáforo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Consejo absurdo: si tu sombra renunció y labura con otro",
+  "yt_title": "Qué hacer si tu sombra renunció 👤",
+  "narration": "Si tu sombra renunció y ahora labura con otro, no llores, papafrita. La mayoría sale solo de noche, para que nadie se dé cuenta. Zapallos. Esto es un error. Primero: ponele traje a un flamenco y que te siga a todos lados. Segundo: invitá a un semáforo a comer un asado hasta que te dé la razón. Tercero: declarale tu amor a un ventilador. En paracaídas. Listo. Tu sombra volvió. Pero ahora la que manda es ella, y vos vas arrastrándote por el piso, sorete.",
+  "descripcion": "Tu sombra renunció y ahora sigue a otro. Tranquilo: son tres pasos, un flamenco y un semáforo.",
+  "scenes": [
+   {
+    "image": "cartoon consejo_sombra"
+   }
+  ],
+  "tags": [
+   "consejos",
+   "humor",
+   "absurdo",
+   "boludatos",
+   "sombra",
+   "flamenco",
+   "semáforo"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "error"
+  ],
+  "question": "¿Qué otro problema absurdo te resuelvo?",
+  "solo_youtube": true,
+  "desde": "2026-12-26"
+ }
+}

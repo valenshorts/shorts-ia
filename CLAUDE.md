@@ -12,6 +12,18 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - **Música BAJA:** Valentín dijo que estaba "bastante alta" en la mayoría. Queda ~13,5 dB debajo de la voz (`mus` -25,5). No subirla.
 - **Alternar temas** según el video (nunca dos seguidos iguales) y reusar siempre la voz pagada (`voz_sola.m4a`).
 
+## Cambios del 23/12 (Valentín aprobó el análisis de la semana 14-20/12)
+Números de TikTok Studio, YouTube Studio e Insights: doc `claude/ANALISIS_SEMANAL_14-20_12.md` del proyecto. OJO: el perfil
+público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana, entre ellos los 3 más vistos. Mirar TikTok Studio.
+- **Texto de TikTok sin "hijo de puta"** (ni "El bicho más hijo de puta #N"): arranca con "Este bicho…". La serie con esa frase
+  hizo ~10 mil de mediana contra ~70 mil del resto, y medusa y zángano casi no salieron en Para ti. Es una sospecha, no está
+  probado (ácaros y avispa hicieron 50 y 44 mil). El insulto sigue en la voz y en el video. `validar` da ERROR si aparece.
+- **El fuerte del día va a las 13:00** (prueba de una semana desde el 28/12; antes 19:00): `TT_FUERTE` en canal.py.
+- **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van SOLO a YouTube (`"solo_youtube": true` en
+  el bloque idea: Instagram y `tt plan` los saltean). Son lo más visto en YouTube y de lo menos visto en Instagram.
+- **Consejo absurdo:** `"formato": "consejo"` en el storyboard y `"descripcion"` en idea (es lo que se lee en YouTube: en 167
+  y 168 salió publicada la nota interna del guion). Se dibuja en papel nuevo. Valentín los mira antes de publicar.
+
 ## Hacer un video (pedido de Valentín o de un seguidor)
 1. `python3 canal.py nuevo "tema" [--pedido Nombre] [--serie] [--estrella]` → arma carpeta, ids, día, censura y playlist.
    `--serie`: "El bicho más hijo de puta #N" (numera solo con `serie_bichos` de config.json). Temas: `ideas_bichos.md`.
@@ -96,8 +108,8 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
   "y mientras tanto…": la última frase es el chiste que se da vuelta hacia el espectador, y ahí termina.
 - **`tiktok` termina en pregunta** (mejor si pide un bicho: "¿Qué bicho querés que putee? 👇"). `validar` avisa si no.
 - **Títulos de YouTube sin "(pedido de X)"** (generate.py los saca solo). El nombre va en el video de TikTok.
-- **Las 19:00 son para el fuerte del día:** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
-  los manda primero a esa franja. Pruebas y temas flojos: 13/16/21:30.
+- **Las 13:00 son para el fuerte del día (desde el 23/12; antes 19:00):** storyboard `"estrella": true` (lo pone `--serie`/`--estrella`) y `tt plan`
+  los manda primero a esa franja. Pruebas y temas flojos: 19:00 y 21:30.
 - **Partes 2** de cualquiera que pase **100 mil** en TikTok o en Instagram (bajado de 300 mil el 22/12, Valentín):
   mismo personaje, datos nuevos, arranque tipo "¿Te acordás de la hija de puta sin cabeza? Hay más." Ya califican
   (22/12): estrella de mar (155 mil TT), pollo Mike (94 mil TT, casi), pato zambullidor (180 mil IG). `resumen.py` las lista.
@@ -111,7 +123,7 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
   dicen que el próximo número lo eligen los subs (beneficio "Elegís el tema" de Forro de Oro).
 - **Portadas** (`canal.py portada <c>`): cuadro del gancho + "#N" enorme si es de la serie. Van en el paquete semanal.
 - **Paquete semanal de TikTok** (`canal.py tt semana [N]`): video original + portada + semana.txt con descripción y
-  horario (los "estrella" a las 19:00). Valentín programa todo de una sentada; después `tt marcar`.
+  horario (los "estrella" a las 13:00). Valentín programa todo de una sentada; después `tt marcar`.
 - **Corte de YouTube con datos reales:** `retencion.py` (workflow "Retención por escena", los lunes) cruza la curva de
   retención de YouTube con las escenas → `stats/escenas.json` y `stats/retencion.md` (qué rasgo espanta: sin puteada,
   escena larga, número, pregunta…). `corto.py` usa ese modelo cuando hay 40+ escenas; si no, cuenta puteadas.
@@ -133,7 +145,7 @@ Todo en `truco3d/` (leer `truco3d/README.md`): un comando hace voces + render Bl
 - Puteadas casi en cada frase, re picantes y variadas (la concha de la lora, la puta madre, forro de mierda, sorete,
   cabeza de termo, gil de goma, papafrita, zapallo, mamerto, pelandrún, chanta…). No repetir nabo/tarado/otario.
 - Datos reales y verificados, de todos los temas. Rioplatense con voseo. El "random" de tautologías (135) quedó rechazado.
-- Formato "consejo absurdo" (08/12, referencia de Valentín: @don_limpio_fit, 120 mil likes, 18 s, 3D): todavía SIN probar.
+- Formato "consejo absurdo" (08/12, referencia de Valentín: @don_limpio_fit, 120 mil likes, 18 s, 3D): aprobado; desde el 23/12, 2 por día solo en YouTube.
   1) Problema surrealista dicho como si fuera normal ("Si tu aspiradora está paseando a tu vecino con correa…"),
   2) "la mayoría de la gente hace" otra pavada, 3) "Esto es un error." mirando a cámara, 4) 3 pasos de lógica de sueño
   con total autoridad (meter a Drácula en una valija, cosquillas a una momia hasta que te da una pileta, pedirle

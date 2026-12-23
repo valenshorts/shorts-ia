@@ -7,7 +7,7 @@ Video nuevo:
   canal.py nuevo "tema" [--pedido Nombre] [--carpeta x] [--serie] [--estrella]   arma carpeta, plugin.json,
                                     storyboard y film.js con id libre, día libre, caption_replace y playlist; solo
                                     queda escribir (ESCRIBIR). --serie: "El bicho más hijo de puta #N" (numera solo,
-                                    y va a las 19:00 de TikTok). --estrella: el fuerte del día (19:00 de TikTok)
+                                    y va a las 13:00 de TikTok). --estrella: el fuerte del día (13:00 de TikTok)
   canal.py portada  carpetas…       portada para TikTok (cuadro del gancho + "#N" grande si es de la serie)
   canal.py recopilado [carpetas…]   video largo "Los 10 bichos más hijos de puta" con los ya hechos (#10→#1),
                                     sin voz nueva; lo deja en la cola de YouTube (sin #shorts)
@@ -45,7 +45,7 @@ TikTok (registro en tiktok_programados.json del repo):
   canal.py tt archivo c [DD/MM HH:MM] [c2 …]   corta el video ORIGINAL en partes de 3,5 MB (calidad intacta),
                                     imprime js a (inputs), las partes para file_upload, js c (pega y programa) y el
                                     tt marcar. Acepta cualquier horario (ej. hoy). Ya no se comprime a 720p.
-  canal.py tt semana [N]            paquete semanal para subir a mano: los N próximos (los "estrella" a las 19:00),
+  canal.py tt semana [N]            paquete semanal para subir a mano: los N próximos (los "estrella" a las 13:00),
                                     cada uno con video original + portada + descripción y horario en semana.txt
   canal.py tt manual c [c2 …]       copia el video original a outputs + descripción, para que Valentín suba a mano
   canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
@@ -62,8 +62,9 @@ AR = dt.timezone(dt.timedelta(hours=-3))
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 RAW = 'https://raw.githubusercontent.com/valenshorts/shorts-ia'
 PALABRAS_SEG = 3.0          # medido en 36 puteadores: 2,7–3,3 palabras por segundo
+TT_FUERTE = '13:00'  # 23/12: hora del video fuerte del día (prueba desde el 28/12; antes 19:00). Ver CLAUDE.md
 TT_HORAS = ['13:00', '19:00', '21:30']  # 15/12: Valentín pidió 3 por día
-YT_POR_DIA = 2              # videos nuevos por día en la cola de YouTube (campo "desde")
+YT_POR_DIA = 3              # videos nuevos por día en la cola de YouTube (campo "desde")
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre',
          'Noviembre', 'Diciembre']
 SFX_TIPOS = {'bajada', 'boom', 'boom_grande', 'brillo', 'campana', 'clics', 'grave', 'subida', 'whoosh', 'wav'}
@@ -318,7 +319,7 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
     if nserie:
         sb['serie'] = nserie
         sb['estrella'] = True
-        sb['idea']['tiktok'] = (f'El bicho más hijo de puta #{nserie}: {FALTA} ¿Qué bicho querés que putee? 👇 '
+        sb['idea']['tiktok'] = (f'Este bicho {FALTA} ¿Qué bicho querés que putee? 👇 '
                                 f'El #{nserie + 1} lo eligen los subs 👑')
         sb['idea']['playlist'] = SERIE_PLAYLIST
         sb['idea']['question'] = f'¿Qué bicho querés que putee en el #{nserie + 1}? 👇'
@@ -491,7 +492,10 @@ def validar(carpetas, solo_guion=False):
         # 08/12: el llamado ("Escuchame, forro:") es opcional; lo que no puede faltar es una puteada en la primera frase
         # (fórmula de los mejores: dato fuerte + puteada al protagonista, como cucaracha/panda/ornitorrinco)
         frase1 = re.split(r'[.!?]', primera)[0]
-        if not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero', 'chanta'}
+        if sb.get('formato') == 'consejo':   # 23/12: arranca con el problema surrealista y putea al final de la frase
+            if not any(norm(w) in {norm(i) for i in INSULTOS} for w in palabras(esc[0]['text'])):
+                A('el problema del consejo no putea al que mira')
+        elif not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero', 'chanta'}
                    for w in palabras(frase1)):
             E('la primera frase tiene que pegar: dato fuerte + puteada (al protagonista o un llamado tipo "Escuchame, forro:"). '
               f'Arranca: «{primera[:50]}»')
@@ -554,6 +558,9 @@ def validar(carpetas, solo_guion=False):
                 E('al bloque "idea" le falta: ' + ', '.join(falta))
             if not idea.get('tiktok'):
                 A('falta "tiktok" en el bloque idea (la descripción de TikTok)')
+            elif re.search(r'hij[oa] de p|\bhdp\b', idea['tiktok'], re.I) and num(cid) >= NUEVAS_REGLAS_DESDE:
+                # 23/12: la serie con "hijo de puta" en el texto quedó en ~10 mil (medusa 22 % en Para ti) y los demás en ~70 mil
+                E('"tiktok" dice "hijo de puta": en el TEXTO de TikTok no va (arrancá con "Este bicho…"); el insulto queda en el video')
             elif '?' not in idea['tiktok']:
                 A('"tiktok" sin pregunta: terminala con una (ej. "¿Qué bicho querés que putee?") para sumar comentarios')
             if re.search(r'\(pedido', idea.get('yt_title', ''), re.I):
@@ -888,7 +895,8 @@ def tt_plan(carpetas):
         carpetas = []
         for c in carpetas_plugin():
             pj = plugin(c) or {}
-            if num(pj.get('id')) > tope and str(pj.get('id')) not in map(str, reg['no_publicar']):
+            if (num(pj.get('id')) > tope and str(pj.get('id')) not in map(str, reg['no_publicar'])
+                    and not ((storyboard(c) or {}).get('idea') or {}).get('solo_youtube')):
                 carpetas.append(c)
         carpetas.sort(key=lambda c: num(plugin(c)['id']))
     listos, problemas = [], []
@@ -910,11 +918,11 @@ def tt_plan(carpetas):
     if not listos:
         print('No hay videos listos para programar.'); return
     print('\nEn tiktokstudio/upload (una pestaña nueva por video), correr la línea "js". Después leer window.__st.')
-    # 08/12: todos los de +100 mil salieron a las 19:00 → los "estrella" (serie o --estrella) van primero a esa franja
+    # los "estrella" (serie o --estrella) van primero a la hora fuerte (TT_FUERTE; hasta el 23/12 era las 19:00)
     estrellas = [c for c in listos if (storyboard(c) or {}).get('estrella')]
     resto = [c for c in listos if c not in estrellas]
-    l19 = [t for t in libres if t.strftime('%H:%M') == '19:00']
-    lot = [t for t in libres if t.strftime('%H:%M') != '19:00']
+    l19 = [t for t in libres if t.strftime('%H:%M') == TT_FUERTE]
+    lot = [t for t in libres if t.strftime('%H:%M') != TT_FUERTE]
     pares = list(zip(estrellas, l19)) + list(zip(resto, lot + l19[len(estrellas):]))
     sobran = [c for c in estrellas[len(l19):]]
     pares += list(zip(sobran, [t for t in lot if t not in {x[1] for x in pares}]))
@@ -1195,14 +1203,14 @@ def portada(carpetas, destino=None):
 
 
 def tt_pares(listos):
-    """Reparte videos en los huecos de TikTok: los "estrella" primero a las 19:00 (como tt plan)."""
+    """Reparte videos en los huecos de TikTok: los "estrella" primero a TT_FUERTE (como tt plan)."""
     reg = tt_reg()
     ocupados = {p['cuando'] for p in reg['programados']}
     libres = [t for t in tt_slots() if t.strftime('%d/%m %H:%M') not in ocupados]
     estrellas = [c for c in listos if (storyboard(c) or {}).get('estrella')]
     resto = [c for c in listos if c not in estrellas]
-    l19 = [t for t in libres if t.strftime('%H:%M') == '19:00']
-    lot = [t for t in libres if t.strftime('%H:%M') != '19:00']
+    l19 = [t for t in libres if t.strftime('%H:%M') == TT_FUERTE]
+    lot = [t for t in libres if t.strftime('%H:%M') != TT_FUERTE]
     pares = list(zip(estrellas, l19)) + list(zip(resto, lot + l19[len(estrellas):]))
     usados = {x[1] for x in pares}
     pares += list(zip(estrellas[len(l19):], [t for t in lot if t not in usados]))
@@ -1220,7 +1228,8 @@ def tt_semana(args):
     for c in sorted(carpetas_plugin(), key=lambda c: num((plugin(c) or {}).get('id'))):
         pj = plugin(c) or {}
         qa = f'{REPO}/demo/plugin/{c}/qa.txt'
-        if (c in hechos or num(pj.get('id')) <= tope or str(pj.get('id')) in map(str, reg['no_publicar'])
+        if (c in hechos or num(pj.get('id')) <= tope or ((storyboard(c) or {}).get('idea') or {}).get('solo_youtube')
+                or str(pj.get('id')) in map(str, reg['no_publicar'])
                 or not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4') or (os.path.exists(qa) and open(qa).read().strip())):
             continue
         listos.append(c)
