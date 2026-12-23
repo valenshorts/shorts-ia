@@ -1455,8 +1455,13 @@ function render() {
   // un solo botón Envido: al apretarlo saltan envido, real envido y falta envido (pedido 18/12)
   if (!env.length) envAbierto = false;
   // botonera como trucogame (18/12): pastillas en una fila, solo lo que se puede; envido, real y falta sueltos
-  const fila = env.map(o => b(o, P.truco.pend && o === 'envido' ? 'El envido está primero' : ETIQ[o], 'canto'));
+  // Respondiendo (hay Quiero): todo en UNA fila, Quiero a la izquierda, No quiero a la derecha y el envido en un
+  // solo botón al medio ("Subir" si te cantaron envido, "Envido" si te cantaron truco) que abre las opciones arriba (23/12).
+  const junta = env.length && op.includes('quiero');
+  const etEnv = o => P.truco.pend && o === 'envido' ? 'El envido está primero' : ETIQ[o];
+  const fila = junta ? [] : env.map(o => b(o, etEnv(o), 'canto'));
   if (op.includes('quiero')) fila.push(b('quiero', 'Quiero', 'verde'));
+  if (junta) fila.push(`<button class="btn canto env-pop env-abre${envAbierto ? ' abierto' : ''}" data-abre="1">${P.env.pend ? 'Subir' : 'Envido'} ▴</button>`);
   else if (op.includes('mejores')) fila.push(b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde'));
   if (op.includes('flor')) fila.push(b('flor', 'Flor', 'amarillo flor-btn'));
   if (op.includes('truco') || op.includes('subir')) fila.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
@@ -1466,7 +1471,9 @@ function render() {
   else if (op.includes('buenas') && !soloBuenas) fila.push(b('buenas', 'Son buenas', 'canto'));
   else if (op.includes('mazo')) fila.push(b('mazo', 'Al mazo', 'rojo mazo'));
   $('#acc').classList.add('pills'); $('#acc').classList.toggle('muchas', fila.length >= 5);
-  $('#acc').innerHTML = fila.length ? `<div class="fila-pill">${fila.join('')}</div>` : '';
+  const pop = junta && envAbierto ? `<div class="fila-pill env-pop env-sub">${env.map(o => b(o, etEnv(o), 'canto')).join('')}</div>` : '';
+  $('#acc').innerHTML = fila.length ? `${pop}<div class="fila-pill${junta ? ' una' : ''}">${fila.join('')}</div>` : '';
+  $('#acc').querySelector('[data-abre]')?.addEventListener('click', () => { envAbierto = !envAbierto; render(); });
   $('#acc').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { envAbierto = false; ctx.demoras = 0; P.accion(0, x.dataset.o); });
   // si perdiste el envido no hay nada que elegir: se dice "son buenas" solo
   if (op.length === 1 && op[0] === 'buenas') { const yo = P; setTimeout(() => { if (P === yo && P.opciones(0).join() === 'buenas') { ctx.auto = true; P.accion(0, 'buenas'); ctx.auto = false; } }, 900); }
