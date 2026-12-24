@@ -110,10 +110,10 @@ def lugar_jugada(k, i):
     # 22/12: en ronda, como la mesa (igual que escena6.lugar_jugada)
     s = Pw(k)
     a = math.atan2(s[1], s[0])
-    ax, ay = 0.36 + 0.075 * i, 0.2 + 0.045 * i
+    ax, ay = 0.64 + 0.02 * i, 0.28 + 0.02 * i
     z = TAPA + 0.003 + 0.0012 * i if ESCALA < 1 else MESA_Z + 0.004 + 0.003 * i
-    pos = np.array([ax * math.cos(a) - math.sin(a) * 0.03 * (i - 1), ay * math.sin(a) + math.cos(a) * 0.03 * (i - 1), z])
-    return pos, a - math.pi / 2 + math.radians((i - 1) * 7)
+    pos = np.array([ax * math.cos(a) - math.sin(a) * 0.135 * (i - 1), ay * math.sin(a) + math.cos(a) * 0.135 * (i - 1), z])
+    return pos, a - math.pi / 2 + math.radians((i - 1) * 5)
 
 def lugar_mano(k):
     if ESCALA < 1:
@@ -399,7 +399,7 @@ for i, e in enumerate(EV):
             s["d"] = pre + dv + 0.45
         elif e.get("muestra"):
             s["plano"] = "alta"
-            s["d"] = max(2.6, pre + dv + 1.2)          # que se lleguen a ver las cartas
+            s["d"] = max(3.0, pre + dv + 1.2)          # que se lleguen a ver las cartas
         elif e.get("fest"):
             s["plano"] = "fest"; s["eq"] = e["fest"]
             s["d"] = pre + dv + 0.4
@@ -1117,7 +1117,7 @@ def hud(lz, s, t, pts, p_ant=None, u=1.0, pop=None, quedan=None, jug=None, baza_
     for k in ORDEN:
         panel(lz, k, s, t, quedan, act, hab if s["quien"] == k else None, pop)
 
-D_MUESTRA = 1.6        # 22/12: la mano agarra las cartas y las pone (40 cuadros)
+D_MUESTRA = 2.0        # 24/12: la mano va, el torso se vuelca, agarra las cartas y las pone (60 cuadros)
 
 def tiro_js(n, k):
     return f"{R6}/tiro_m{n}_{k}.json"
@@ -1164,8 +1164,12 @@ def zoom_muestra(s, cam, zb, xb, u):
     if os.path.exists(mesa_js(s["mano_n"])):        # 18/12 (6b): el lugar que eligió el render (sin nada que tape)
         d = json.load(open(mesa_js(s["mano_n"])))
         r, lat = d.get("r", r), d.get("lat", lat)
-    (hx, hy), _ = cam(Pw(q, r, TAPA, lat))
-    z = zb + 0.55 * u              # bien cerca: que se lean las dos cartas del tanto
+        cen = d.get("centro")       # 24/12: el medio entre las dos cartas del tanto (una puede haber quedado donde se jugó)
+        lejos = d.get("separadas", 0.0)
+    else:
+        cen, lejos = None, 0.0
+    (hx, hy), _ = cam(np.array(cen) if cen else Pw(q, r, TAPA, lat))
+    z = zb + max(0.3, 0.55 - 0.5 * max(0.0, lejos - 0.2)) * u              # bien cerca: que se lean las dos cartas del tanto
     return z, xb + (hx / W - xb) * u * 0.95, 0.5 + (hy / H - 0.5) * u * 0.95
 
 def toma_alta(s, t, tl, D):

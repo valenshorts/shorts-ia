@@ -280,7 +280,13 @@ def P(k, r=None, z=0.0, lat=0.0):
 
 M_SILLA = mat("silla_plastico", (0.88, 0.88, 0.86), 0.4)
 CARAS = {}
-BRAZO = {}
+# 24/12 (Valentín, 3:36 del a6c: "se le extiende el brazo y parece que es larguísimo"): brazos de verdad. Cada brazo son
+# dos tramos de largo FIJO (hombro-codo y codo-muñeca); si la mano no llega, se va el hombro para adelante y el torso
+# se inclina sobre la mesa, con la cabeza. Nada se estira nunca: lo controla validar_brazos().
+TRAMO = 0.27                   # cada tramo del brazo (0,54 m de hombro a mano como mucho)
+INCL_MAX, CORRE_MAX, GIRO_MAX = 38.0, 0.05, 28.0       # torso: grados para adelante, metros para adelante, giro del hombro
+BRAZOS = {}                    # k -> {"libre": {...}, "abanico": {...}}
+TORSO = {}                     # k -> [(objeto, matriz en reposo)]
 for k, j in JUG.items():
     th = math.radians(j["th"]); R = j["R"]
     c0 = P(k)
@@ -292,24 +298,33 @@ for k, j in JUG.items():
     p = P(k, R + 0.27, 0.85); caja(tuple(p), (0.05, 0.55, 0.7), M_SILLA, rot=(0, 0, th))
     M_CUERPO = mat("cuerpo_" + k, tuple(c * 0.55 for c in j["color"]), 0.5)
     M_GUANTE = mat("guante_" + k, (0.95, 0.95, 0.93), 0.4)
+    _antes = set(sc.objects)
     cil(tuple(P(k, R, 0.72)), 0.2, 0.34, M_CUERPO, v=32)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=tuple(P(k, R, 0.89)))
     o = bpy.context.active_object; o.scale = (1, 1, 0.55); o.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
     cil(tuple(P(k, R, 0.98)), 0.06, 0.12, M_CUERPO)
+    BRAZOS[k] = {}
     for hy in (-0.27, 0.2):
         hombro = P(k, R - 0.04, 0.88, 0.19 if hy > 0 else -0.19)
         mano = P(k, j["edge"] - 0.02, 0.81, hy)
-        d = mano - hombro
-        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=d.length, location=(hombro + mano) / 2)
-        o = bpy.context.active_object; o.data.materials.append(M_CUERPO)
-        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); bpy.ops.object.shade_smooth()
-        o_brazo = o
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=hombro)
-        bpy.context.active_object.data.materials.append(M_CUERPO)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.052, location=hombro)
+        bpy.context.active_object.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
+    bpy.context.view_layer.update()
+    TORSO[k] = [(o_, o_.matrix_world.copy()) for o_ in sc.objects if o_ not in _antes]
+    for hy in (-0.27, 0.2):      # la mano libre (la que agarra las cartas del tanto) y la del abanico
+        hombro = P(k, R - 0.04, 0.88, 0.19 if hy > 0 else -0.19)
+        mano = P(k, j["edge"] - 0.02, 0.81, hy)
+        tramos = []
+        for rad in (0.046, 0.042):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=rad, depth=TRAMO)
+            o = bpy.context.active_object; o.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
+            tramos.append(o)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.047)
+        codo = bpy.context.active_object; codo.data.materials.append(M_CUERPO); bpy.ops.object.shade_smooth()
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, location=mano)
         o = bpy.context.active_object; o.scale = (1.2, 1, 0.7); o.data.materials.append(M_GUANTE); bpy.ops.object.shade_smooth()
-        if hy < 0:      # 22/12: la mano libre, la que agarra las cartas del tanto y las pone en la mesa
-            BRAZO[k] = dict(cil=o_brazo, guante=o, hombro=hombro.copy(), mano=mano.copy(), largo=d.length)
+        BRAZOS[k]["libre" if hy < 0 else "abanico"] = dict(a=tramos[0], b=tramos[1], codo=codo, guante=o, hombro=hombro.copy(),
+                                                          mano=mano.copy(), lado=1 if hy > 0 else -1)
     grupo = bpy.data.objects.new("jug_" + k, None)
     col.objects.link(grupo)
     grupo.location = tuple(P(k, R, 1.34))
@@ -574,11 +589,13 @@ def lugar_jugada(k, i):
     # la dirección de su dueño sobre una elipse alrededor del centro, la nueva un poco más afuera.
     s = P(k)
     a = math.atan2(s.y, s.x)
-    ax, ay = 0.36 + 0.075 * i, 0.2 + 0.045 * i
+    # 24/12: la ronda es más grande y las tres de cada uno quedan una al lado de la otra: ninguna tapa a otra y están
+    # más cerca de su dueño (el brazo no tiene que cruzar la mesa).
+    ax, ay = 0.64 + 0.02 * i, 0.28 + 0.02 * i
     t = Vector((-math.sin(a), math.cos(a), 0))
     z = TAPA + 0.003 + 0.0012 * i if ESC < 1 else MESA_Z + 0.004 + 0.003 * i
-    pos = Vector((ax * math.cos(a), ay * math.sin(a), z)) + t * (0.03 * (i - 1))
-    return pos, a - math.pi / 2 + math.radians((i - 1) * 7)
+    pos = Vector((ax * math.cos(a), ay * math.sin(a), z)) + t * (0.135 * (i - 1))
+    return pos, a - math.pi / 2 + math.radians((i - 1) * 5)
 
 def lugar_mesa(k, idx):
     if ESC < 1:
@@ -943,7 +960,7 @@ def _dist_rect(px, py, poli):
 
 TAPAN = set()
 
-def problemas_muestra(cartas):
+def problemas_muestra(cartas, mueven):
     """Con las cartas del tanto ya apoyadas: (choques en la mesa, puntos tapados vistos desde la cámara).
     18/12 (6b): en la sexta prueba un vaso quedaba delante de una carta del tanto y la mano de Claude tapaba otra."""
     choques = []
@@ -953,12 +970,14 @@ def problemas_muestra(cartas):
         nombres.add(o.name); nombres.update(c.name for c in o.children)
     nombres.update(g.name for g in BRILLOS)
     for n, o in objs.items():
+        if n not in mueven:
+            continue                    # la que se jugó queda donde estaba: solo se controla que se vea
         rg = _rect_grande(o, 0.02)
         for (ox, oy, rr, zt) in OBST:
             if _dist_rect(ox, oy, rg) < rr + 0.06:
                 choques.append(f"{n} junto a un vaso o botella")
         for n2, (k2, o2) in CARTA.items():
-            if n2 in objs or o2.location.z < -10 or o2.parent is cam:
+            if (n2 in objs and n2 in mueven) or n2 == n or o2.location.z < -10 or o2.parent is cam:
                 continue
             if abs(o2.location.z - TAPA) < 0.03 and abs(math.sin(o2.rotation_euler.x)) < 0.05 and _se_tocan(rg, _rect2d(o2)):
                 choques.append(f"{n} se encima con {n2}")
@@ -967,7 +986,8 @@ def problemas_muestra(cartas):
     dg = bpy.context.evaluated_depsgraph_get()
     org = cam.matrix_world.translation
     tapados = 0; fuera = 0
-    for o in objs.values():
+    for n, o in objs.items():
+        antes_t = tapados
         bpy.context.view_layer.update()
         caras = [c for c in o.children if c.type == "MESH" and abs(c.scale.x - CW) < 1e-6]
         mw = caras[0].matrix_world
@@ -983,6 +1003,8 @@ def problemas_muestra(cartas):
                 hit, loc, nor, idx, ob, mt = sc.ray_cast(dg, org, d.normalized(), distance=L - 0.006)
                 if hit and ob.name not in nombres and getattr(ob, "original", ob).name not in nombres:
                     tapados += 1; TAPAN.add(ob.name)
+        if n not in mueven:             # la que ya estaba jugada: se perdona una esquinita del brillo
+            tapados = antes_t + max(0, tapados - antes_t - 9)
     if fuera:
         TAPAN.add(f"fuera de cuadro x{fuera}")
     return choques, tapados + fuera
@@ -1002,16 +1024,24 @@ def elegir_muestra(tr):
             pl, mv, al, gi = plan_secuencia(tr)
             aplicar(pl, mv, 1.0, 0.0, 0.0, 1.0, cartas)
             TAPAN.clear()
-            ch, tp = problemas_muestra(cartas)
+            ch, tp = problemas_muestra(cartas, mv)
+            if mv:                      # la mano tiene que llegar sin estirar el brazo
+                c_ = sum((CARTA[n_][1].location for n_ in mv), Vector((0, 0, 0))) / len(mv)
+                try:
+                    alcanza(k, c_ + Vector((0, 0, 0.035)))
+                except SystemExit:
+                    ch.append("no llega")
             print("  muestra prueba", round(r, 2), lc, len(ch), tp, sorted(TAPAN), ch, flush=True)
             puntaje = 1000 * len(ch) + tp + abs(dr) * 10 + abs(lc - l0) * 10
             if mejor is None or puntaje < mejor[0]:
                 mejor = (puntaje, r, lc, ch, tp)
-            if not ch and tp == 0:
+            if (not ch and tp == 0) or not mv:
                 break
-        if mejor and not mejor[3] and mejor[4] == 0:
+        if not mv or mejor and not mejor[3] and mejor[4] == 0:
             break
     _, r, lc, ch, tp = mejor
+    if not mv:
+        ch = []          # las dos ya estaban en la mesa: no hay lugar que elegir (lo que se vea se controla con tp)
     if ch or tp:
         raise SystemExit(f"MUESTRA: no hay lugar limpio para {cartas} de {k}: {ch[:3]} tapados {tp} (tapan: {sorted(TAPAN)[:8]})")
     MUESTRA_POS[k] = (r, lc)
@@ -1036,34 +1066,151 @@ def plan_secuencia(tr):
     hechas = [n for n in jug if CARTA[n][0] == k]
     plan = {n: (lugar_abanico(k, viejo.index(n), len(viejo)), lugar_abanico(k, nuevo.index(n), len(nuevo)))
             for n in nuevo}
+    # las dos ya jugadas y al alcance del brazo: las agarra y las separa adelante suyo; si no llega, las señala
+    agarra = all(n in hechas for n in cartas)
+    if agarra:
+        c_ = sum((lugar_jugada(k, hechas.index(n))[0] for n in cartas), Vector((0, 0, 0))) / len(cartas)
+        try:
+            agarra = alcanza(k, c_ + Vector((0, 0, 0.035))) <= 0.98
+        except SystemExit:
+            agarra = False
     for j, n in enumerate(cartas):
-        if n in hechas:
+        if agarra:
+            p, y = lugar_jugada(k, hechas.index(n)); p2, y2 = lugar_muestra(k, j)
+            plan[n] = ((p, Euler((0, 0, y))), (p2, Euler((0, 0, y2))))
+            continue
+        if n in hechas:         # 24/12: la que ya está en la mesa no se mueve: se ilumina donde está
             p, y = lugar_jugada(k, hechas.index(n)); ini = (p, Euler((0, 0, y)))
-        else:
-            ini = lugar_abanico(k, viejo.index(n), len(viejo))
-        p, y = lugar_muestra(k, j)
+            plan[n] = (ini, ini)
+            continue
+        ini = lugar_abanico(k, viejo.index(n), len(viejo))
+        en_mano = [c_ for c_ in cartas if c_ not in hechas]
+        p, y = lugar_muestra(k, j if len(en_mano) == 2 else 0.5)
         plan[n] = (ini, (p, Euler((0, 0, y))))
-    return plan, set(cartas), (0.03 if all(n in hechas for n in cartas) else 0.06), 0
+    return plan, (set(cartas) if agarra else {n for n in cartas if n not in hechas}), (0.035 if agarra else 0.06), 0
 
-def poner_brazo(k, pos=None):
-    """La mano libre de k en pos (o en su lugar de siempre) y el brazo estirado desde el hombro hasta ahí."""
-    b = BRAZO[k]
-    m = b["mano"] if pos is None else Vector(pos)
-    d = m - b["hombro"]
-    b["guante"].location = m
-    b["cil"].location = (b["hombro"] + m) / 2
-    b["cil"].rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-    b["cil"].scale = (1, 1, d.length / b["largo"])
+def _mat_torso(k, t):
+    """t de 0 (sentado derecho) a 1 (volcado sobre la mesa): se inclina desde la cadera, se corre y adelanta el hombro libre."""
+    piv = P(k, None, 0.6)
+    ad = -U(k)                                                 # para adelante: hacia la mesa
+    eje = Vector((0, 0, 1)).cross(ad).normalized()
+    incl = Matrix.Rotation(math.radians(INCL_MAX) * t, 4, eje)
+    giro = Matrix.Rotation(-math.radians(GIRO_MAX) * t, 4, Vector((0, 0, 1)))
+    # el hombro libre (a su lateral -0,19) tiene que ir para adelante; si el giro lo lleva para atrás, se da vuelta
+    h = -0.19 * V(k)
+    if (giro @ h).dot(ad) < (Matrix.Rotation(math.radians(GIRO_MAX) * t, 4, Vector((0, 0, 1))) @ h).dot(ad):
+        giro = giro.inverted()
+    return Matrix.Translation(piv + ad * CORRE_MAX * t) @ incl @ giro @ Matrix.Translation(-piv)
 
+def _toca(h, c, m, vasos=True):
+    """¿El brazo hombro-codo-mano roza la mesa o (vasos=True) un vaso o una botella?"""
+    for p0, p1, n_ in ((h, c, 20), (c, m, 30)):
+        for i in range(n_ + 1):
+            p = p0.lerp(p1, i / n_)
+            if abs(p.x) < MESA_X and abs(p.y) < MESA_Y and p.z < TAPA + 0.034:
+                return True
+            if vasos and any(math.hypot(p.x - ox, p.y - oy) < rr + 0.035 and p.z - 0.03 < zt for ox, oy, rr, zt in OBST):
+                return True
+    return False
+
+def _brazo(b, h, m):
+    """Dos tramos de largo fijo del hombro h a la mano m, con el codo para afuera (y arriba de la mesa si pasa el borde)."""
+    d = m - h; L = d.length
+    if L > 2 * TRAMO * 0.998:
+        raise SystemExit(f"BRAZO: la mano queda a {L:.3f} m del hombro y el brazo mide {2 * TRAMO:.3f}")
+    u_ = d.normalized()
+    k = b["k"]
+    af = b["lado"] * V(k) + Vector((0, 0, -0.9))
+    af = (af - u_ * af.dot(u_)).normalized()
+    c = (h + m) / 2 + af * math.sqrt(max(TRAMO ** 2 - (L / 2) ** 2, 0))
+    med, rad = (h + m) / 2, math.sqrt(max(TRAMO ** 2 - (L / 2) ** 2, 0))
+    if _toca(h, c, m):       # el codo gira para arriba lo justo para que el brazo no toque la mesa ni un vaso
+        sube = 1 if (Matrix.Rotation(0.1, 3, u_) @ af).z > af.z else -1
+        for lim in (True, False):           # primero sin tocar nada; si no hay, por lo menos fuera de la mesa
+            c2 = next((med + (Matrix.Rotation(math.radians(sube * g), 3, u_) @ af) * rad for g in range(3, 200, 3)
+                       if not _toca(h, med + (Matrix.Rotation(math.radians(sube * g), 3, u_) @ af) * rad, m, lim)), None)
+            if c2 is not None:
+                c = c2; break
+    b["codo"].location = c; b["guante"].location = m
+    for o, p, q in ((b["a"], h, c), (b["b"], c, m)):
+        o.location = (p + q) / 2; o.rotation_euler = (q - p).to_track_quat("Z", "Y").to_euler(); o.scale = (1, 1, 1)
+
+def alcanza(k, pos):
+    """Cuánto hay que volcar el torso (0 a 1) para que la mano libre llegue a pos sin estirar el brazo."""
+    b = BRAZOS[k]["libre"]; m = Vector(pos)
+    for i in range(0, 101):
+        t = i / 100
+        if ((_mat_torso(k, t) @ b["hombro"]) - m).length <= 2 * TRAMO * 0.97:
+            return t
+    raise SystemExit(f"BRAZO de {k}: no llega a {tuple(round(x, 2) for x in m)} ni volcado sobre la mesa")
+
+def poner_brazo(k, pos=None, t=0.0):
+    """La mano libre de k en pos (o en su lugar de siempre) con el torso volcado t: se mueven hombros, cuello y cabeza."""
+    T = _mat_torso(k, t)
+    for o, m0 in TORSO[k]:
+        o.matrix_world = T @ m0
+    g = CARAS[k]["grupo"]
+    if "reposo" not in CARAS[k]:
+        CARAS[k]["reposo"] = g.location.copy()
+    r0 = CARAS[k]["reposo"] if t else Vector((CARAS[k]["reposo"].x, CARAS[k]["reposo"].y, g.location.z))
+    g.location = T @ r0 if t else r0
+    for nm in ("libre", "abanico"):
+        b = BRAZOS[k][nm]; b["k"] = k
+        _brazo(b, T @ b["hombro"], Vector(pos) if (nm == "libre" and pos is not None) else b["mano"])
+
+def validar_brazos(donde):
+    """Largo de cada tramo, medido en la escena, y ninguna mano ni antebrazo adentro de un vaso o de la mesa."""
+    bpy.context.view_layer.update()
+    for k, bs in BRAZOS.items():
+        for nm, b in bs.items():
+            for o in (b["a"], b["b"]):
+                assert abs(o.dimensions.z * 1 - TRAMO) < 0.004 or abs(o.scale.z - 1) < 1e-4, (donde, k, nm, "brazo estirado")
+            h = b["a"].matrix_world @ Vector((0, 0, -TRAMO / 2)); c = b["codo"].matrix_world.translation
+            m = b["guante"].matrix_world.translation
+            assert (h - c).length < TRAMO + 0.002 and (c - m).length < TRAMO + 0.002, (donde, k, nm, "brazo desarmado")
+            hs = min((o_.matrix_world.translation - h).length for o_, _ in TORSO[k])
+            assert hs < 0.01, (donde, k, nm, "el hombro no está pegado al cuerpo", round(hs, 3))
+            if nm == "libre":
+                for i in range(21):
+                    p = c.lerp(m, i / 20)
+                    if abs(p.x) < MESA_X and abs(p.y) < MESA_Y and p.z < TAPA + 0.02:
+                        raise SystemExit(f"BRAZO: {donde}: el brazo de {k} se mete en la mesa: hombro {[round(x, 2) for x in h]} codo {[round(x, 2) for x in c]} mano {[round(x, 2) for x in m]}")
+                    for ox, oy, rr, zt in OBST:
+                        if math.hypot(p.x - ox, p.y - oy) < rr + 0.03 and p.z - 0.03 < zt:
+                            return f"{k} pasa por un vaso o botella ({ox:.2f},{oy:.2f})"
+    return None
+
+for _k in ORDEN:
+    poner_brazo(_k)
+print("brazos:", validar_brazos("reposo") or "OK", flush=True)
+
+U_VA, U_DEJA = 0.28, 0.68        # en qué momento la mano llega a las cartas y cuándo las suelta
 def mano_muestra(plan, mover, u):
     """22/12 (Valentín): al mostrar los tantos, el personaje agarra las cartas y las pone en la mesa.
     u 0-0.22: la mano va hasta las cartas; 0.22-0.75: las lleva; 0.75-1: vuelve. Devuelve (u de las cartas, mano)."""
-    uc = min(max((u - 0.22) / 0.53, 0.0), 1.0)
+    uc = min(max((u - U_VA) / (U_DEJA - U_VA), 0.0), 1.0)
+    if not mover:       # 24/12: las dos ya están en la mesa: las señala con la mano hasta donde llega el brazo, sin tocarlas
+        k_ = CARTA[next(iter(plan))][0]
+        ps = [CARTA[n][1].location for n in mano_muestra.cartas]
+        c0 = sum(ps, Vector((0, 0, 0))) / len(ps)
+        h_ = BRAZOS[k_]["libre"]["hombro"]
+        for i in range(100):
+            q_ = h_.lerp(c0, 1 - i / 100); q_.z = TAPA + 0.075
+            if (q_ - c0).length < 0.16 and i < 60:
+                continue                # que la mano no tape las cartas que muestra
+            try:
+                alcanza(k_, q_)
+            except SystemExit:
+                continue
+            break
+        return uc, lambda v: q_.copy()
     def centro(v):
         ps = [mezcla(plan[n][0], plan[n][1], v, 0.0, 0.0, salida=True)[0] for n in mover]
         c = sum(ps, Vector((0, 0, 0))) / len(ps)
         return Vector((c.x, c.y, c.z + 0.035))
     return uc, centro
+
+mano_muestra.tope = None
 
 def aplicar(plan, mover, u, alto, giro, brillo=0.0, cartas_brillo=()):
     for n, (a, b) in plan.items():
@@ -1097,6 +1244,11 @@ def _puntos_mueven(objs):
                 pts.append(p + SOL_D * ((TAPA - p.z) / SOL_D.z))
     return pts
 
+def _cuerpo_entero(k):
+    """Todo lo que se mueve cuando k se vuelca sobre la mesa: torso, los dos brazos y la cabeza con lo que lleva puesto."""
+    bs = [o for b in BRAZOS[k].values() for o in (b["a"], b["b"], b["codo"], b["guante"])]
+    return [o for o, _ in TORSO[k]] + bs + [o for o in CARAS[k]["grupo"].children_recursive if o.type in ("MESH", "FONT") and not o.hide_render]
+
 def secuencia(tr):
     if tr["tipo"] == "muestra":
         elegir_muestra(tr)
@@ -1109,15 +1261,22 @@ def secuencia(tr):
             return
         uc, centro = mano_muestra(plan, mover, u)
         aplicar(plan, mover, uc, alto_, giro, brillo, cb_)
-        reposo = BRAZO[quien]["mano"]
-        if u < 0.22:
-            poner_brazo(quien, reposo.lerp(centro(0.0), ease(u / 0.22)))
-        elif u < 0.75:
-            c = centro(uc)
-            poner_brazo(quien, Vector((c.x, c.y, CARTA[next(iter(mover))][1].location.z + 0.035)))
+        reposo = BRAZOS[quien]["libre"]["mano"]
+        if u < U_VA:
+            e = ease(u / U_VA); m_ = reposo.lerp(centro(0.0), e) + Vector((0, 0, 0.05 * math.sin(math.pi * e))); cuerpo = e
+        elif u < U_DEJA:
+            c = centro(uc); cuerpo = 1.0
+            m_ = Vector((c.x, c.y, CARTA[next(iter(mover))][1].location.z + 0.035)) if mover else c
         else:
-            poner_brazo(quien, centro(1.0).lerp(reposo, ease((u - 0.75) / 0.25)))
+            e = ease((u - U_DEJA) / (1 - U_DEJA)); cuerpo = 1 - e
+            m_ = centro(1.0).lerp(reposo, e) + Vector((0, 0, 0.06 * math.sin(math.pi * e)))
+        # 24/12: el cuerpo acompaña a la mano: arranca con ella, llega volcado y vuelve a sentarse
+        if not mano_muestra.tope:
+            mano_muestra.tope = max(alcanza(quien, centro(v / 12)) for v in range(13))
+        poner_brazo(quien, m_, max(alcanza(quien, m_), min(1.0, mano_muestra.tope * 1.02) * cuerpo))
         bpy.context.view_layer.update()
+    mano_muestra.tope = None
+    mano_muestra.cartas = tr["muestra"]["cartas"] if quien else ()
     N = tr["frames"]
     muestra = tr["tipo"] == "muestra"
     cb = tr["muestra"]["cartas"] if muestra else ()
@@ -1129,20 +1288,31 @@ def secuencia(tr):
         for f in range(N + 1):
             estado(f / N, alt)
             mal += errores_cartas(mover)
+            if quien:
+                pasa = validar_brazos(tr["out"])
+                if pasa and alt < alto0 * 4:
+                    mal.append(pasa)
         if not mal:
             alto = alt; break
         print("secuencia con arco", alt, "no pasa:", sorted(set(mal))[:3], flush=True)
     if alto is None:
         raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {tr['out']}: " + "; ".join(sorted(set(mal))))
+    if os.environ.get("SOLO_VALIDAR"):
+        print("VALIDADO", tr["out"], "arco", alto, "torso", mano_muestra.tope, flush=True)
+        return
     objs = [CARTA[n][1] for n in plan]
     pts = []
     for f in range(N + 1):
         estado(f / N, alto, br(f / N), cb)
         pts += _puntos_mueven(objs)
         if quien:       # el brazo que se mueve (y donde está quieto) entra en el recorte
-            b = BRAZO[quien]
-            pts += [b["hombro"], b["guante"].location.copy(), b["mano"],
-                    b["guante"].location + Vector((0, 0, -b["guante"].location.z + TAPA))]
+            for o_ in _cuerpo_entero(quien):
+                for e_ in o_.bound_box:
+                    p_ = o_.matrix_world @ Vector(e_); pts.append(p_)
+                    if p_.z > TAPA and SOL_D.z < 0:
+                        q_ = p_ + SOL_D * ((TAPA - p_.z) / SOL_D.z)
+                        if abs(q_.x) < MESA_X and abs(q_.y) < MESA_Y:
+                            pts.append(q_)
         for g in BRILLOS:
             if g.location.z > -10:
                 pts += [g.matrix_world @ Vector((x, y, 0)) for x in (-0.5, 0.5) for y in (-0.5, 0.5)]
@@ -1170,7 +1340,8 @@ def secuencia(tr):
         poner_brazo(quien)
     extra = {}
     if muestra:
-        extra = dict(r=MUESTRA_POS[tr["muestra"]["quien"]][0], lat=MUESTRA_POS[tr["muestra"]["quien"]][1])
+        l_ = [CARTA[n_][1].location for n_ in cb]
+        extra = dict(centro=[(l_[0][i_] + l_[1][i_]) / 2 for i_ in range(3)], separadas=(l_[0] - l_[1]).length, r=MUESTRA_POS[tr["muestra"]["quien"]][0], lat=MUESTRA_POS[tr["muestra"]["quien"]][1])
     json.dump(dict(x0=x0, y0=y0, x1=x1, y1=y1, frames=N, alto=alto, **extra), open(tr["out"], "w"))
     print("secuencia OK", tr["out"], (x0, y0, x1, y1), flush=True)
 

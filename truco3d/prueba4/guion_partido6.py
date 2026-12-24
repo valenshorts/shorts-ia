@@ -29,7 +29,7 @@ UNI = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho",
        "veintinueve", "treinta", "treinta y uno", "treinta y dos", "treinta y tres"]
 
 # 19/12: los tantos (envido, real, falta) y el retruco se cantan sin ¡!, en tono normal; el truco puede ir con ¡!
-CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "Envido, envido.", "REAL ENVIDO": "Real envido.",
+CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "Envido envido.", "REAL ENVIDO": "Real envido.",
              "FALTA ENVIDO": "Falta envido.", "TRUCO": "¡Truco!", "QUIERO RETRUCO": "Quiero retruco.",
              "QUIERO VALE CUATRO": "¡Quiero vale cuatro!", "ENVIDO Y TRUCO": "Envido y truco."}
 RECANTO = ["Y el truco, ¿van a querer?", "Y el truco, ¿lo quieren?", "¿Y el truco? ¿Van a querer?"]
@@ -250,11 +250,13 @@ _TRUCOS = ("TRUCO", "QUIERO RETRUCO", "QUIERO VALE CUATRO", "ENVIDO Y TRUCO")
 for m in P["manos"]:
     ev, a = m["eventos"], P["a"]
     envsum = next(((x["quien"], x["suma"]) for x in ev if x["tipo"] == "puntos" and x["por"] == "envido"), None)
-    # 23/12 (Valentín, 9:35 del a6b): en el pica pica la falta envido querida vale 6, ni más ni menos
+    # 24/12 (Valentín): en el pica pica la falta querida vale 6 solo si al que va ganando le faltan más de 6 puntos; si
+    # no, es la falta de siempre: lo que le falta al que va ganando (con el rival en 29 vale 1)
     if m.get("duelo"):
         for x in ev:
             if x["tipo"] == "puntos" and x["por"] == "envido" and x.get("querido") and "falta envido" in x.get("cadena", []):
-                assert x["suma"] == 6, (m["n"], "la falta del pica pica vale 6", x["suma"])
+                _vf = P6.falta_de(_pts, a, True)
+                assert _vf == min(6, a - max(_pts.values())) and x["suma"] == _vf, (m["n"], "falta del pica pica mal contada", x["suma"], _vf)
     gano_env, nsb, hablaron, ult = False, 0, set(), None
     for i, e in enumerate(ev):
         t = e["tipo"]
@@ -268,7 +270,7 @@ for m in P["manos"]:
             if b[eq] >= a - 1:
                 assert e["canto"] == "FALTA ENVIDO", (m["n"], i, "a 1 punto solo se canta la falta", e)
             if e["canto"] == "FALTA ENVIDO":
-                _fv = 6 if m.get("duelo") else a - max(_pts.values())     # 23/12: en el pica pica la falta vale 6
+                _fv = P6.falta_de(_pts, a, bool(m.get("duelo")))
                 assert not (_pts[eq] < max(_pts.values()) and _fv <= 3), (m["n"], i, "falta inútil")
             ult = e
         elif t == "quiero" and ult and ult["canto"] in _TRUCOS[:2]:
@@ -285,6 +287,11 @@ for m in P["manos"]:
             mejor = max(x["tanto"] for x in ev[:i] if x["tipo"] in ("tanto", "son_mejores"))
             for s_ in socios:
                 assert s_ in hablaron or m["envido"][s_] <= mejor, (m["n"], i, "el compañero tenía más")
+    # 24/12 (Valentín): después de "33 son mejores" nadie dice "paso": el rival que sigue dice "son buenas" y listo
+    for i, e in enumerate(ev):
+        if e["tipo"] in ("tanto", "son_mejores") and e["tanto"] == 33:
+            sig_ = next((x for x in ev[i + 1:] if x["tipo"] in ("tanto", "son_mejores", "paso", "son_buenas")), None)
+            assert sig_ is None or sig_["tipo"] == "son_buenas", (m["n"], i, "después de 33 van directo a son buenas", sig_)
     assert nsb <= 1, (m["n"], "un solo son buenas")
     _pts = dict(m["marcador"])
 
@@ -328,6 +335,10 @@ for k, x in X.items():
             continue
         tx = l["texto"].lower()
         regla("me callo" not in tx, ("me callo", k))
+        # 24/12 (Valentín): "Fe." solo sonaba "F-E", y "sopla" sin tilde no es rioplatense
+        regla(len(re.findall(r"[a-záéíóúñü]+", tx)) > 1 or len(re.sub(r"[^a-záéíóúñü]", "", tx)) >= 4 or tx.strip(" .¡!¿?") in ("sí", "no", "eh", "uh", "ja", "va", "uf", "mmm", "epa", "ojo"),
+              ("palabra suelta muy corta: la voz la deletrea", k, l["texto"]))
+        regla(not re.search(r"(^|[.!¡¿,:] ?)(sopla|mira|canta|tira|juga|deja|anda|toma|escucha)\b[!,.]", tx) or l.get("ok_tilde"), ("¿imperativo sin tilde rioplatense?", k, l["texto"]))
         regla("borr" not in tx and "se te cayó" not in tx, ("borró", k, l["texto"]))
         if l["quien"] != N:
             # decir "truco", "envido" o "quiero" es cantar: ni en pensamientos ni en charla (clave: tantos, el turco)
@@ -341,6 +352,7 @@ for l in INTRO + FINAL:
         regla(not CANTOS_RE.search(l["texto"]) and not NUM_RE.search(l["texto"]), ("intro/final", l["texto"]))
 
 MANOS_N = {m["n"]: m for m in P["manos"]}
+REALES = set()
 for e in EV:
     if e.get("tipo") not in ("linea", "narra") or e.get("intro") or e.get("final") or e["quien"] == N:
         continue
@@ -348,7 +360,15 @@ for e in EV:
     low = tx.lower()
     if not e.get("piensa"):
         regla(not cartas_dichas(tx) and "ancho" not in low, ("no se anuncia la carta", e["mano"], tx))
-    if e.get("canto") and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
+    if e.get("canto") == "REAL ENVIDO":
+        # 24/12 (Valentín aprobó la muestra: "así tiene que ser", "con ese formato para todos los personajes"): "¡Real
+        # envido!" con signos y una frase corta pegada, en la misma toma y distinta cada vez; así sale de corrido y rápido
+        mr = re.match(r"^¡(Pará, r|R)eal envido! (.{6,60})$", tx)
+        regla(mr and len(mr.group(2).split()) >= 2 and not CANTOS_RE.search(mr.group(2)) and not NUM_RE.search(mr.group(2)),
+              ("el real envido va '¡Real envido! + frase corta'", e["mano"], tx))
+        regla(mr is None or mr.group(2) not in REALES, ("frase del real envido repetida", e["mano"], tx))
+        if mr: REALES.add(mr.group(2))
+    elif e.get("canto") and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
         regla("¡" not in tx and "!" not in tx, ("tantos sin ¡!", e["mano"], tx))
     regla(not any(f in low for f in FORZADO), ("recanto forzado", e["mano"], tx))
     if m is None:

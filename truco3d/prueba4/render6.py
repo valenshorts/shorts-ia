@@ -97,8 +97,8 @@ for _q in R_SILLA:
     _sx, _sy = _xy(_q, R_SILLA[_q], 0.0)
     _a = math.atan2(_sy, _sx)
     for _i in range(3):
-        JUGADAS_XY.append(((0.36 + 0.075 * _i) * math.cos(_a) - math.sin(_a) * 0.03 * (_i - 1),
-                           (0.2 + 0.045 * _i) * math.sin(_a) + math.cos(_a) * 0.03 * (_i - 1)))
+        JUGADAS_XY.append(((0.64 + 0.02 * _i) * math.cos(_a) - math.sin(_a) * 0.135 * (_i - 1),
+                           (0.28 + 0.02 * _i) * math.sin(_a) + math.cos(_a) * 0.135 * (_i - 1)))
 
 
 def mazo(k):
@@ -244,7 +244,7 @@ def grupos():
                 k += 1
             if e["tipo"] == "muestra":
                 T.append(dict(base, out=muestra(n), tipo="muestra", muestra=dict(quien=e["quien"], cartas=e["cartas"]),
-                              mesa=mesa_still(n), frames=40, jugadas=t[:k]))
+                              mesa=mesa_still(n), frames=60, jugadas=t[:k]))
                 break
         G.append(("tiro", n, T))
         if con_giro(n):
