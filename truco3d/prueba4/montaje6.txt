@@ -1,2 +1,2 @@
-RUN=51463669045
-# partido nuevo (a6c): sin parlante encima de los paneles y sin nombres sobre las caras en el pica pica, 24/12
+RUN=51651665575
+# partido rehecho (a6e), 24/12: brazos de largo fijo, cadena entera en el anotador y voces nuevas
