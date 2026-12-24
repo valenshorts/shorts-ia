@@ -1,2 +1,3 @@
 RUN=51651665575
 # partido rehecho (a6e), 24/12: brazos de largo fijo, cadena entera en el anotador y voces nuevas
+# segundo armado: el 4 se lee bien y pica pica 2 y 3 solo con los dos que juegan

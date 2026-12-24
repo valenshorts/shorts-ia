@@ -136,7 +136,7 @@ _fc = {}
 def fuente(nombre, s):
     k = (nombre, s)
     if k not in _fc:
-        archivo = {"silk": "Silkscreen-Regular.ttf", "silkb": "Silkscreen-Bold.ttf", "vt": "VT323-Regular.ttf"}[nombre]
+        archivo = {"silk": "Silkscreen-Regular.ttf", "silkb": "PixelNegrita.ttf", "vt": "VT323-Regular.ttf"}[nombre]
         _fc[k] = ImageFont.truetype(os.path.join(FUENTES, archivo), s)
     return _fc[k]
 
@@ -685,7 +685,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     xp_slot = xt + tw + 12 if lado == "izq" else xt - 12 - PARL_W     # lugar del parlante: siempre dentro del recuadro
     m = MANOS[s["mano_n"]]
     cartas = [c for c in m["cartas"][k] if c in quedan]
-    afuera = m["duelo"] and k not in m["act"] and s.get("tipo") != "reparto"   # pica pica: este mano a mano no lo juega
+    afuera = m["duelo"] and k not in m["act"] and not (s.get("tipo") == "reparto" and con_giro(s["mano_n"]))   # (24/12: en el cartel del 2do y 3er mano a mano, solo los dos que juegan) pica pica: este mano a mano no lo juega
     if afuera:
         if act != k and not VERT:
             return                  # 24/12: en el pica pica, los que no juegan no tienen panel (el nombre caía sobre las caras)
