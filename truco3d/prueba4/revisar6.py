@@ -28,6 +28,15 @@ def revisar(P):
         dicho = {}
         env_puntos = next(((e["quien"], e["suma"]) for e in ev if e["tipo"] == "puntos" and e["por"] == "envido"), None)
         env_hecho = False
+        # 24/12 (Valentín): el que fue a la pesca, cuando el rival canta el envido, se lo sube. "Quiero" y nada más, no
+        for i, e in enumerate(ev):
+            if e.get("pesca"):
+                r = [x for x in ev[i:] if x["tipo"] in ("canto", "quiero", "no_quiero", "respuesta_doble")]
+                pico = next((j for j, x in enumerate(r) if x["tipo"] == "canto" and "ENVIDO" in x["canto"] and EQ[x["quien"]] != EQ[e["quien"]]), None)
+                if pico is not None and r[pico]["canto"] != "FALTA ENVIDO":
+                    s = r[pico + 1] if pico + 1 < len(r) else {}
+                    if not (s.get("tipo") == "canto" and "ENVIDO" in s["canto"] and EQ[s["quien"]] == EQ[e["quien"]]):
+                        fl.append((n, "fue a la pesca, el rival picó y no le subió el envido", s.get("quien", e["quien"]), 3))
         for i, e in enumerate(ev):
             t, q = e["tipo"], e["quien"]
             def F(txt, peso=1):

@@ -251,6 +251,7 @@ class Mano6:
         lo, hi = 0, 33
         if s.get("nariz") is True: lo = 27
         if s.get("nariz") is False: hi = 26
+        if s.get("pesca"): lo = 30
         d = s.get("env_dicho")
         if p in self.info:
             op, v = self.info[p]
@@ -373,7 +374,9 @@ class Mano6:
                 cod = "nada"
                 self.pesca = eq
             self.ev(p, "responde_tantos", codigo=cod, tanto=e, a=q, pesca=bool(pesca))
-            self.sabe[q].setdefault(p, dict(cartas=set(), cota=None, nariz=None))["env_min"] = lo
+            s = self.sabe[q].setdefault(p, dict(cartas=set(), cota=None, nariz=None))
+            s["env_min"] = 30 if pesca else lo      # 24/12: frunció la nariz y dice que nada: el pie entiende que tiene 30 o más
+            s["pesca"] = bool(pesca)
             if not pesca:
                 # lo que dice en voz alta lo oyen todos (los rivales también)
                 for r in self.seq:
@@ -439,7 +442,8 @@ class Mano6:
         if getattr(self, "pesca", None) == eq:
             return False          # 23/12: el compañero fue a la pesca: se calla y espera que canten los rivales
         # con 29 o más y cartas para el truco, "envido y truco" todo junto
-        if combo_ok and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
+        # (contra uno que fue a la pesca, no: así el pie rival siempre le puede subir el envido)
+        if combo_ok and getattr(self, "pesca", None) is None and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
             return self.ronda_combo(q)
         no_canto = self.V(eq)
         opciones = {}
@@ -499,6 +503,21 @@ class Mano6:
                     and self.falta_vale() <= max(v_q, 1)):
                 cadena.append((resp, "falta envido", False, "le_falta_uno")); actual = resp
                 self.ev(resp, "canto", canto="FALTA ENVIDO", farol=False, marca="le_falta_uno")
+                continue
+            # 24/12 (Valentín, mano 2 del a6c): "cuando vas a la pesca es para subirle el envido". Si el rival picó, el
+            # pie sube SIEMPRE: querer y nada más no tiene sentido. Real envido, o la falta si vale más y conviene.
+            if getattr(self, "pesca", None) == er and ult != "falta envido" and not any(EQ[c[0]] == er for c in cadena):
+                def ev_sube(s2):
+                    v2 = self.valor_envido(vals + [s2])
+                    llega = 1 - self.p_envido_sin(resp, 27 if s2 == "real envido" else 29)       # chance de que la quieran
+                    return llega * (pw * self.V(er, v2) + (1 - pw) * self.V(er, 0, v2)) + (1 - llega) * self.V(er, v_q)
+                ops = ["real envido"] if ult == "envido" else []
+                caro = self.falta_vale() >= self.a // 2 and self.env_jugador(resp) < 31      # una falta que vale medio partido, no
+                if not ops or (self.valor_envido(vals + ["falta envido"]) > v_q and not self.falta_inutil(er) and not caro):
+                    ops.append("falta envido")
+                sube = max(ops, key=ev_sube)
+                cadena.append((resp, sube, False, "pesca")); actual = resp
+                self.ev(resp, "canto", canto=sube.upper(), farol=False, marca="pesca")
                 continue
             if ult != "falta envido" and pw > 0.62:
                 subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]

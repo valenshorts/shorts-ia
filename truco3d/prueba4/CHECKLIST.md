@@ -116,3 +116,4 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - Cómo se hace cada cosa: skills truco-juego, truco-guion y truco-render (`/mnt/project-files/truco/skills/`).
 - [auto] El parlante de la mesa no pisa ningún panel en ningún momento de la toma; en "N en mesa" va solo el del panel (24/12).
 - [auto] Pica pica: solo los paneles de los dos que juegan, así ningún nombre cae sobre una cara (24/12).
+- [auto] A la pesca se va para subir: si el rival pica y canta envido o real envido, el que pescó lo sube, nunca "quiero" solo (24/12, minuto 2 del a6c). Lo frenan revisar6.py y guion_partido6.py.

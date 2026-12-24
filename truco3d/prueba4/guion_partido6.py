@@ -502,6 +502,10 @@ for m in P["manos"]:
         if x["tipo"] == "responde_tantos" and x["codigo"] == "nada" and m["envido"][x["quien"]] >= 27:
             regla(any(y.get("piensa") and y["quien"] == x["quien"] and y.get("mano") == m["n"] and y.get("ev") == j for y in EV),
                   ("mentira al compañero sin explicar", m["n"], x["quien"]))
+# 24/12 (Valentín, minuto 2 del a6c): se va a la pesca para subirle el envido al que pica. Lo mira el revisor de jugadas
+import revisar6 as _R6
+for x in _R6.revisar(P):
+    regla("pesca" not in x[1], ("pesca sin subir", x[0], x[2], x[1]))
 if FALLAS:
     from collections import Counter
     print("REGLAS:", len(FALLAS), "fallas", dict(Counter(f[0] for f in FALLAS)))
