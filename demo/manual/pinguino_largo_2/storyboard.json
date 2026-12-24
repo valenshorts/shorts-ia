@@ -1,0 +1,100 @@
+{
+ "id": "901",
+ "title": "Naciste pingüino (largo) 2",
+ "nota": "SOLO VOZ para el largo \"Sos el bicho\" 2 (24/12). No encolar: no tiene bloque idea.",
+ "pause": 0.12,
+ "tail": 0.6,
+ "scenes": [
+  {
+   "key": "D1",
+   "text": "Crac. Ahora sí. Naciste, pelotudo. Pesás menos que un celular con funda. Sos gris, sos todo cabeza, y tenés hambre."
+  },
+  {
+   "key": "D2",
+   "text": "Y acá hay un problemita. La que trae la comida es tu vieja. Y tu vieja no llegó."
+  },
+  {
+   "key": "D3",
+   "text": "Tu viejo lleva casi cuatro meses sin comer. Perdió casi la mitad del cuerpo. No tiene nada. Y te da igual. Saca de la garganta una especie de cuajada, fabricada por él, y te la mete en el pico. Es un asco. Es lo más lindo que hizo alguien por vos en tu vida."
+  },
+  {
+   "key": "D4",
+   "text": "Y esperan. Un día. Otro día. Y ahí, en el horizonte, aparece una fila de panzas blancas. ¡Volvieron!"
+  },
+  {
+   "key": "D5",
+   "text": "Bárbaro. Ahora hay miles de madres buscando a miles de padres, y todos tienen puesto el mismo traje. ¿Cómo encontrás a tu marido en un casamiento donde son todos el novio? A los gritos."
+  },
+  {
+   "key": "D6",
+   "text": "Cada pingüino tiene dos voces, y las hace sonar a la vez. La mezcla es única. Es tu documento. Unos científicos les pusieron la grabación con una sola de las dos voces, y nadie contestó. Ni bola."
+  },
+  {
+   "key": "D7",
+   "text": "Tu vieja grita. Tu viejo grita. Se encuentran. Y otra vez el pase, con los pies, sobre el hielo. Pero ahora la papa caliente tiene patas y se mueve. ¡Quedate quieto, boludo!"
+  },
+  {
+   "key": "D8",
+   "text": "Y tu viejo, que es un esqueleto con corbata, pega media vuelta y se va caminando hasta el mar. A comer, por fin. Pueden ser decenas de kilómetros. No te dio ni un beso. Es de los que demuestran."
+  },
+  {
+   "key": "E1",
+   "text": "Pasan las semanas. Tus viejos se turnan: uno te cuida, el otro va al supermercado. Y como los dos tienen que salir, te dejan en la guardería. Miles de pichones amontonados, sin maestra."
+  },
+  {
+   "key": "E2",
+   "text": "Y acá viene la parte turbia. Hay pingüinas que perdieron a su cría. Pero el cuerpo no se enteró: les siguen quedando las hormonas de madre. Al palo. Y te ven a vos, ahí, solito, gordito."
+  },
+  {
+   "key": "E3",
+   "text": "Y te afanan."
+  },
+  {
+   "key": "E4",
+   "text": "No es joda. Los científicos lo llaman así: secuestro. Y si tu viejo está cerca, se agarran a picotazos y a aletazos, como por el último pan dulce. A veces gana la ladrona. Te mete abajo de la panza, chocha."
+  },
+  {
+   "key": "E5",
+   "text": "¿Y a las pocas horas? Se aburrió. Te deja tirado y se va. Es como tu ex, pero con plumas."
+  },
+  {
+   "key": "E6",
+   "text": "Muchos no la cuentan. Vos sí, porque pegaste un grito, y tu vieja te escuchó entre miles. Con las dos voces, ¿te acordás?"
+  },
+  {
+   "key": "E7",
+   "text": "Pausa. ¿Cuántos carpinchos vas? Porque en la guardería había uno. Con el mate. Al lado de los nenes. Nadie le dijo nada."
+  },
+  {
+   "key": "E8",
+   "text": "Y mientras tanto, cagás. Todos cagan. Meses de miles de pingüinos cagando en el mismo lugar, sobre un piso blanco. Queda una mancha marrón tan grande que se ve desde el espacio."
+  },
+  {
+   "key": "E9",
+   "text": "Y no te lo digo de gracioso: así encuentran las colonias. Hay un científico inglés que mira fotos de satélite buscando manchas de caca. La mitad de las colonias que se conocen las descubrieron así. Y el tipo estudió para eso."
+  },
+  {
+   "key": "E10",
+   "text": "La que está más al norte de todas la tenemos cerca de la base Marambio. Los argentinos van en pleno invierno, cruzan más de sesenta kilómetros de mar congelado, y los cuentan. Uno por uno. Con ese frío. Un aplauso para esos enfermos."
+  },
+  {
+   "key": "F1",
+   "text": "Hay un detalle que no te dije. Todo esto, la guardería, tu casa, la mancha: no es tierra. Es mar congelado. Vivís arriba de una pista de hielo con fecha de vencimiento."
+  },
+  {
+   "key": "F2",
+   "text": "Y vos tenés puesto un plumón divino, gris, calentito. Que no es impermeable. Si el hielo se rompe antes de que te crezcan las plumas de verdad, no sabés nadar, y el saco se te empapa."
+  },
+  {
+   "key": "F3",
+   "text": "En dos mil veintidós se rompió antes. En una zona entera de la Antártida, cuatro de cada cinco colonias perdieron a todos los pichones. Fueron unos nueve mil. Ahí no hay chiste."
+  },
+  {
+   "key": "F4",
+   "text": "Vos tuviste suerte. El hielo aguantó. Se te está cayendo el plumón a pedazos, parecés un sillón que agarró un perro, pero abajo hay plumas nuevas. Ya está. Hay que ir al mar."
+  }
+ ],
+ "keywords": [],
+ "caption_replace": [],
+ "sfx": []
+}
