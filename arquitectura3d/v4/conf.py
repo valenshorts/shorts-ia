@@ -20,3 +20,4 @@ def SFX(put,W,S,EN):
     for k in range(5):put('pop',W(10,13)+.1+k*.11,-13,-.4+k*.2)
     put('aci',W(10,14)+.3,-11);put('cheer',S(11),-14,.2,1.6,False);put('bark',W(11,5),-11,.2)
     put('crate',W(12,6),-9);put('bark',W(12,10)+.2,-12);put('tic',EN(12)-.8,-8)
+TF=2.2

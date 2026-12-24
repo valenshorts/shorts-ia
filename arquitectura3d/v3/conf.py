@@ -21,3 +21,4 @@ def SFX(put,W,S,EN):
     put('golpe2',W(10,8)+.4,-12);put('leaf',W(10,11),-8,.4);put('golpe',W(10,12)+.05,-3,.4);put('aci',W(10,12)+.25,-11)
     put('splash',S(11),-15,.2);put('bird',S(11),-15,-.4,1.5,False);put('slow',W(11,5)+.15,-9,-.2);put('boing',W(11,7),-12);put('bark',W(11,7)+.35,-10,-.4)
     put('bird',S(12),-17,.3,2.5,False);put('tic',EN(12)-.8,-8)
+TF=1.42
