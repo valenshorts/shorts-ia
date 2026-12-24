@@ -40,7 +40,7 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 
 ## 5. Pantalla
 - Letra pixelada, texto blanco con borde negro, nombre en su color. Pensamientos entre paréntesis. Nada de carteles grandes.
-- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica, solo los dos que juegan tienen cartas. El parlante no pisa el recuadro.
+- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras); el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
 - Arriba a la izquierda, las cartas jugadas; la que va ganando, brillante. Arriba a la derecha, el anotador crema con cuadraditos.
 - **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR".
 - Señas: solo la que ve un rival ("LA VIO QWEN") o la de mentira.

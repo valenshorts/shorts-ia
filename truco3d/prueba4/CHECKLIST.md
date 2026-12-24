@@ -114,3 +114,5 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [video] Charla de verdad: chicanas, mentiras y chamuyo entre compañeros y rivales, y pocos pensamientos.
 - [video] Escenas: la luz avanza de tarde a noche, las cabezas se mueven al hablar, hay reacciones, tomas por arriba del hombro en el pica pica y como mucho dos cámaras lentas.
 - Cómo se hace cada cosa: skills truco-juego, truco-guion y truco-render (`/mnt/project-files/truco/skills/`).
+- [auto] El parlante de la mesa no pisa ningún panel en ningún momento de la toma; en "N en mesa" va solo el del panel (24/12).
+- [auto] Pica pica: solo los paneles de los dos que juegan, así ningún nombre cae sobre una cara (24/12).
