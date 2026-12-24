@@ -2,6 +2,7 @@
 
 24/12: Instagram copiaba a YouTube. Cuando YouTube bajó a 1 Short por día, Instagram bajó con él aunque TikTok
 siguiera con 3. Ahora un video entra a la cola apenas salió en YouTube O en TikTok, lo que pase primero.
+24/12 (Valentín): los consejos absurdos también van a Instagram, a prueba. "solo_youtube" ahora solo los saca de TikTok.
 Uso: python3 cola_ig.py            (muestra la cola)
      python3 cola_ig.py --decidir  (lo usa instagram.yml: escribe id=… en GITHUB_OUTPUT)"""
 import json, os, sys
@@ -11,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 AR = timezone(timedelta(hours=-3))
 MIN_ENTRE = 150      # minutos entre dos subidas
-MAX_DIA = 4          # subidas por día (hora AR): 3 de ritmo normal + 1 para achicar atrasos
+MAX_DIA = 5          # subidas por día (hora AR): 3 bichos + 2 consejos absurdos
 DESDE, HASTA = 10, 25  # solo se publica de 10:00 a 01:00 AR (25 = 1 de la madrugada)
 
 
@@ -57,7 +58,7 @@ def pendientes(ahora=None):
     r = []
     for k, t in salio.items():
         i = ideas.get(k)
-        if (t > ahora or k in ig or k in nunca or not i or i.get("largo") or i.get("solo_youtube") or i.get("pausa")
+        if (t > ahora or k in ig or k in nunca or not i or i.get("largo") or i.get("pausa")
                 or fail.get(k, {}).get("n", 0) >= 3):
             continue
         r.append((k, t))

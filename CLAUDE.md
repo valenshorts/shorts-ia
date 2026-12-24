@@ -19,8 +19,8 @@ público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana,
   hizo ~10 mil de mediana contra ~70 mil del resto, y medusa y zángano casi no salieron en Para ti. Es una sospecha, no está
   probado (ácaros y avispa hicieron 50 y 44 mil). El insulto sigue en la voz y en el video. `validar` da ERROR si aparece.
 - **El fuerte del día va a las 13:00** (prueba de una semana desde el 28/12; antes 19:00): `TT_FUERTE` en canal.py.
-- **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van SOLO a YouTube (`"solo_youtube": true` en
-  el bloque idea: Instagram y `tt plan` los saltean). Son lo más visto en YouTube y de lo menos visto en Instagram.
+- **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van a YouTube **y a Instagram** (24/12, Valentín, a prueba),
+  **a TikTok no**: llevan `"solo_youtube": true` en el bloque idea, que hoy significa "no va a TikTok" (`tt plan` los saltea). Son lo más visto en YouTube y de lo menos visto en Instagram.
 - **Consejo absurdo:** `"formato": "consejo"` en el storyboard y `"descripcion"` en idea (es lo que se lee en YouTube: en 167
   y 168 salió publicada la nota interna del guion). Se dibuja en papel nuevo. Valentín los mira antes de publicar.
 
@@ -116,8 +116,8 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
 - **Guiño local** en 1 de cada 4 (el calamar de Platense hizo 383 mil).
 - **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
 - **Cola de Instagram = `cola_ig.py`** (24/12): entra todo lo que ya salió en YouTube **o en TikTok** (según `tt marcar`), lo que pase
-  primero; no depende del ritmo de YouTube. Hasta 4 por día, 10:00 a 01:00 AR, 2 h y media entre dos. `python3 cola_ig.py` la muestra.
-  Quedan afuera `solo_youtube`, `largo`, los que están en pausa y `no_publicar`. No volver a escribir esa lógica en otro archivo.
+  primero; no depende del ritmo de YouTube. Hasta 5 por día, 10:00 a 01:00 AR, 2 h y media entre dos. `python3 cola_ig.py` la muestra.
+  Quedan afuera `largo`, los que están en pausa y `no_publicar`. No volver a escribir esa lógica en otro archivo.
 
 ## Mejoras del 09/12
 - **Recopilado largo** (`canal.py recopilado`): "Los 10 bichos más hijos de puta", #10→#1 con placas animadas, sin voz

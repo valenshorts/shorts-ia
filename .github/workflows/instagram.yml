@@ -88,7 +88,8 @@ jobs:
               first = re.split(r"(?<=[.!?])\s+", idea["narration"].strip())[0]
               # 08/12: el texto estilo TikTok ("Este bicho…", con remate y pregunta) rinde más; si no hay, el de antes
               cap = ((f"{idea['tiktok']}\n\n" if idea.get("tiktok") else
-                      f"{idea.get('yt_title') or idea['title']}\n\n{first}\n\n")
+                      f"{idea.get('yt_title') or idea['title']}\n\n"
+                      f"{' '.join(x for x in (idea['descripcion'], idea.get('question')) if x) if idea.get('descripcion') else first}\n\n")
                      + f"Seguinos para un dato nuevo cada día 🤯\n\n"
                      + (f"{idea['credito']}\n\n" if idea.get("credito") else "")
                      + f"{tags} #curiosidades #sabiasque #datoscuriosos")
