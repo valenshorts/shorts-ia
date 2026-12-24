@@ -40,3 +40,36 @@ if __name__ == "__main__" and sys.argv[1] == "lista":
                    notas=["una línea por pedido, sin juntar textos", "Claude y el narrador: buscar la voz de la librería por ese nombre exacto (la clave no dejó sumarlas, se usaron directo). Nunca la voz Valentin."],
                    lineas=out), open(SAL, "w"), ensure_ascii=False, indent=1)
     print(len(out), "líneas nuevas,", sum(x["letras"] for x in out), "letras")
+
+def corre(*c):
+    r = subprocess.run([str(x) for x in c], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"falló {c}: {r.stderr[-400:]}")
+    return r.stdout
+
+def largo(p):
+    return float(corre("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p))
+
+if __name__ == "__main__" and sys.argv[1] == "armar":
+    sys.path.insert(0, os.path.join(R, "..", ".."))
+    import eleven
+    sal = f"{R}/{CAR}/voces"; os.makedirs(sal, exist_ok=True)
+    T, tv = {}, {d: json.load(open(f"{R}/{d}/voces/tiempos.json")) for d in VIEJAS}
+    for l in lineas:
+        k, w = (l["quien"], l["texto"]), f"{sal}/{l['i']:02d}.wav"
+        if k in hechas:
+            d, i = hechas[k]
+            corre("ffmpeg", "-v", "error", "-y", "-i", f"{R}/{d}/voces/{i:02d}.wav", "-ar", 48000, "-ac", 1, w)
+            T[l["i"]] = tv[d][str(i)]
+            continue
+        base = f"{AUD}/{l['quien']}__{slug(l['texto'])}"
+        ws = [(x["start"], x["end"], x.get("word") or x.get("text")) for x in json.load(open(base + ".json"))["words"]]
+        ws = [x for x in ws if x[2].strip()]
+        pal, ok = eleven._align(l["texto"].split(), ws)
+        assert ok > 0.6, (l, ws)
+        # volumen: cada línea nueva al nivel de las ya grabadas de ese personaje (-20 dB de voz más o menos lo ajusta el montaje)
+        a, b = max(0.0, pal[0][0] - 0.04), min(largo(base + ".mp3"), pal[-1][1] + 0.3)
+        corre("ffmpeg", "-v", "error", "-y", "-i", base + ".mp3", "-af", f"atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS", "-ar", 48000, "-ac", 1, w)
+        T[l["i"]] = dict(quien=l["quien"], dur=largo(w), palabras=[[max(0.0, x - a), max(0.0, y - a), p] for x, y, p in pal])
+    json.dump(T, open(f"{sal}/tiempos.json", "w"), ensure_ascii=False, indent=1)
+    print("ok", len(T), "líneas,", sum(k in hechas for k in ((l["quien"], l["texto"]) for l in lineas)), "reusadas")

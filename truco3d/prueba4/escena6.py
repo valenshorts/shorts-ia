@@ -284,7 +284,7 @@ CARAS = {}
 # dos tramos de largo FIJO (hombro-codo y codo-muñeca); si la mano no llega, se va el hombro para adelante y el torso
 # se inclina sobre la mesa, con la cabeza. Nada se estira nunca: lo controla validar_brazos().
 TRAMO = 0.27                   # cada tramo del brazo (0,54 m de hombro a mano como mucho)
-INCL_MAX, CORRE_MAX, GIRO_MAX = 38.0, 0.05, 28.0       # torso: grados para adelante, metros para adelante, giro del hombro
+INCL_MAX, CORRE_MAX, GIRO_MAX, LEVANTA = 36.0, 0.05, 26.0, 0.11       # torso: grados para adelante, metros para adelante, giro del hombro y cuánto se levanta de la silla
 BRAZOS = {}                    # k -> {"libre": {...}, "abanico": {...}}
 TORSO = {}                     # k -> [(objeto, matriz en reposo)]
 for k, j in JUG.items():
@@ -1100,7 +1100,7 @@ def _mat_torso(k, t):
     h = -0.19 * V(k)
     if (giro @ h).dot(ad) < (Matrix.Rotation(math.radians(GIRO_MAX) * t, 4, Vector((0, 0, 1))) @ h).dot(ad):
         giro = giro.inverted()
-    return Matrix.Translation(piv + ad * CORRE_MAX * t) @ incl @ giro @ Matrix.Translation(-piv)
+    return Matrix.Translation(piv + ad * CORRE_MAX * t + Vector((0, 0, LEVANTA * t))) @ incl @ giro @ Matrix.Translation(-piv)
 
 def _toca(h, c, m, vasos=True):
     """¿El brazo hombro-codo-mano roza la mesa o (vasos=True) un vaso o una botella?"""
@@ -1113,7 +1113,7 @@ def _toca(h, c, m, vasos=True):
                 return True
     return False
 
-def _brazo(b, h, m):
+def _codo(b, h, m):
     """Dos tramos de largo fijo del hombro h a la mano m, con el codo para afuera (y arriba de la mesa si pasa el borde)."""
     d = m - h; L = d.length
     if L > 2 * TRAMO * 0.998:
@@ -1131,16 +1131,21 @@ def _brazo(b, h, m):
                        if not _toca(h, med + (Matrix.Rotation(math.radians(sube * g), 3, u_) @ af) * rad, m, lim)), None)
             if c2 is not None:
                 c = c2; break
+    return h, c, m
+
+def _brazo(b, h, m):
+    _, c, _ = _codo(b, h, m)
     b["codo"].location = c; b["guante"].location = m
     for o, p, q in ((b["a"], h, c), (b["b"], c, m)):
         o.location = (p + q) / 2; o.rotation_euler = (q - p).to_track_quat("Z", "Y").to_euler(); o.scale = (1, 1, 1)
 
 def alcanza(k, pos):
     """Cuánto hay que volcar el torso (0 a 1) para que la mano libre llegue a pos sin estirar el brazo."""
-    b = BRAZOS[k]["libre"]; m = Vector(pos)
+    b = BRAZOS[k]["libre"]; m = Vector(pos); b["k"] = k
     for i in range(0, 101):
         t = i / 100
-        if ((_mat_torso(k, t) @ b["hombro"]) - m).length <= 2 * TRAMO * 0.97:
+        h = _mat_torso(k, t) @ b["hombro"]
+        if (h - m).length <= 2 * TRAMO * 0.97 and not _toca(*_codo(b, h, m), vasos=False):
             return t
     raise SystemExit(f"BRAZO de {k}: no llega a {tuple(round(x, 2) for x in m)} ni volcado sobre la mesa")
 
@@ -1284,9 +1289,12 @@ def secuencia(tr):
         return min(max((u - 0.8) / 0.2, 0), 1) if muestra else 0.0
     alto = None
     for alt in (alto0, alto0 * 2, alto0 * 3, alto0 * 4):
-        mal = []
+        mal = []; rec = []
         for f in range(N + 1):
             estado(f / N, alt)
+            if quien:
+                b_ = BRAZOS[quien]["libre"]
+                rec.append([x.copy() for x in (b_["codo"].location, b_["guante"].location, CARAS[quien]["grupo"].location)])
             mal += errores_cartas(mover)
             if quien:
                 pasa = validar_brazos(tr["out"])
@@ -1297,6 +1305,11 @@ def secuencia(tr):
         print("secuencia con arco", alt, "no pasa:", sorted(set(mal))[:3], flush=True)
     if alto is None:
         raise SystemExit(f"VALIDACIÓN DE CARTAS FALLÓ en {tr['out']}: " + "; ".join(sorted(set(mal))))
+    if quien:       # nada pega saltos de un cuadro al otro (codo, mano y cabeza)
+        salto = [max((p[i_] - q[i_]).length for p, q in zip(rec, rec[1:])) for i_ in range(3)]
+        print("saltos codo/mano/cabeza por cuadro:", [round(x, 3) for x in salto], "torso", round(mano_muestra.tope, 2), flush=True)
+        if salto[0] > 0.06 or salto[1] > 0.075 or salto[2] > 0.045:
+            raise SystemExit(f"BRAZO: {tr['out']}: movimiento a los saltos {salto}")
     if os.environ.get("SOLO_VALIDAR"):
         print("VALIDADO", tr["out"], "arco", alto, "torso", mano_muestra.tope, flush=True)
         return

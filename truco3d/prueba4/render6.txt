@@ -1,3 +1,3 @@
-PARTIDO=a6c_partido.json
+PARTIDO=a6e_partido.json
 MANOS=
-# partido nuevo (a6c), 23/12: cabezas aparte, caras nuevas, tarde/atardecer/noche, cámara lenta y festejos
+# partido rehecho (a6e), 24/12: brazos de largo fijo con el torso que se vuelca, cartas en ronda sin taparse

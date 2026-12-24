@@ -425,12 +425,15 @@ for i, e in enumerate(EV):
             # 23/12 (Valentín): en qué estaba la mano cuando se fueron
             s["motivo"] = "AL MAZO EN EL " + st["juego"] if st["juego"] else "AL MAZO SIN CANTAR"
         elif e["por"] == "envido":
-            c = st["env"][-1] if st["env"] else "ENVIDO"
-            s["motivo"] = (c if st["env_q"] else c + " NO QUERIDO")
+            # 24/12 (Valentín): toda la cadena, "ENVIDO + REAL ENVIDO QUERIDO", para que se entienda de dónde salen los puntos
+            cad = [c_.upper() for c_ in e["cadena"]]
+            if "ENVIDO ENVIDO" in cad:
+                assert cad[0] == "ENVIDO"; cad = cad[1:]
+            s["motivo"] = " + ".join(cad) + ("" if e["querido"] else " NO") + (" QUERIDA" if cad[-1] == "FALTA ENVIDO" else " QUERIDO")
         elif st["noq"]:
             s["motivo"] = NIVEL[st["noq"]] + " NO QUERIDO"
         elif st["juego"]:
-            s["motivo"] = st["juego"]
+            s["motivo"] = st["juego"] + " QUERIDO"
         else:
             s["motivo"] = "LA MANO"
     elif tp == "cierre":
@@ -1486,8 +1489,6 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     t2 = NOM_EQ[eq]
     # 19/12 (Valentín): se tiene que distinguir si fue querido o no ("FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO")
     t3 = s.get("motivo", "") or ("ENVIDO" if s["por"] == "envido" else "LA MANO")
-    if t3.startswith("FALTA ENVIDO NO QUERIDO"):
-        t3 = t3.replace("NO QUERIDO", "NO QUERIDA")
     if VERT:     # el anotador está a la izquierda: el texto va a su derecha
         xl = AX + AW + 34 - dx
         texto_borde(d, (xl, AY + 60), t1, f1, col + (int(255 * al),), borde=5)
