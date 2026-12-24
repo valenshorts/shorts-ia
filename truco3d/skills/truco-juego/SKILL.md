@@ -1,9 +1,11 @@
 ---
-name: truco-juego
-description: Reglas y estrategia del truco argentino de a 2, de a 4 y de a 6 (con pica pica) como las quiere Valentín, y cómo usar el motor que juega los partidos de Proyecto Truco. Usala SIEMPRE antes de simular, elegir o revisar un partido de truco, antes de escribir un guion de truco, y cuando haya que decidir si una jugada, un canto o un puntaje está bien. Para lo que se dice, ver truco-guion; para lo que se ve, truco-render.
+name: "truco-juego"
+description: "Reglas, estrategia y motor de juego del truco argentino de a 2, 4 y 6 (con pica pica). Usala antes de simular, elegir o revisar un partido, o para decidir si una jugada, un canto o un puntaje está bien."
 ---
 
 # Truco: reglas y estrategia
+
+Para lo que se dice, ver truco-guion; para lo que se ve, truco-render.
 
 Se juega sin flor salvo que Valentín diga otra cosa. Las jugadas se simulan con el motor, nunca se inventan a ojo. Si algo de acá choca con `truco-3d-videos` (la skill vieja, de a 2), manda esta.
 
@@ -26,7 +28,8 @@ De mayor a menor: ancho de espada · ancho de basto · siete de espada · siete 
 | Envido envido | 4 | 2 |
 | Real envido | 3 (o 3 más lo ya cantado) | 1 (o lo ya cantado) |
 | Falta envido | lo que le falta al que va ganando para llegar a 30 | 1 (o lo ya cantado) |
-| **Falta envido en el pica pica** | **6, siempre** | 1 (o lo ya cantado) |
+| **Falta envido en el pica pica** | **6 como máximo:** si al que va ganando le faltan más de 6 para llegar a 30, vale 6; si le faltan menos, vale lo que le falta, como una falta normal (con alguien en 29, vale 1) | 1 (o lo ya cantado) |
+
 - Mano sin cantar: 1. Se juega a 30; si con lo que gana se pasa, el anotador muestra todo (28 y un vale cuatro: 32). Primero se anota el envido, después el truco: si el envido alcanza, termina ahí.
 
 ## 4. Envido
@@ -34,7 +37,7 @@ De mayor a menor: ancho de espada · ancho de basto · siete de espada · siete 
 - Se canta solo en la primera baza y antes de tirar. De a 4 y de a 6 **solo canta y contesta el pie** (el último de cada equipo).
 - **"El envido está primero"** contesta un truco cantado en la primera, y ya ES cantar envido. El truco queda anulado: si lo quieren, lo cantan de nuevo.
 - "Envido y truco" juntos se puede. Respuestas: "Quiero", "No quiero", "Paso el primero, quiero el segundo" (solo truco), "Paso el segundo, quiero el primero" (solo envido).
-- Los tantos se dicen en orden de mano: "Tengo N", "N son mejores", "Paso". "Son buenas" lo dice uno solo por equipo, y nunca si le falta hablar a un compañero que puede tener más.
+- Los tantos se dicen en orden de mano: "Tengo N", "N son mejores", "Paso". Cuando alguien canta 33, ya ganó: los que siguen no dicen "paso", un rival dice "son buenas" y listo. "Son buenas" lo dice uno solo por equipo, y nunca si le falta hablar a un compañero que puede tener más.
 - El que gana muestra las cartas en la mesa ("28 en mesa"). Si no las muestra, todo lo cantado va para el rival.
 
 ## 5. De a 2, de a 4 y de a 6
@@ -62,7 +65,8 @@ Cada jugador decide **solo** con sus cartas, lo que está en la mesa, lo que se 
 - Contra una brava en la mesa que nadie puede matar: "¿tenés para darle a eso?". Si no, al mazo. Si ya se sabe por la seña que un compañero la mata, no se pregunta.
 
 **Envido**
-- Con 27 o más se canta. Con 30 o más en el equipo, primero los puntos y después el truco. Para quererlo hacen falta 26; un real, 27; una falta que vale mucho, 28.
+- Con 27 o más se canta. Con 30 o más en el equipo, primero los puntos y después el truco. Para querer un envido hacen falta 26. Un real envido, o un envido más real envido, se quiere con 29 o más, o con 28 siendo mano: con 27, no. Una falta que vale mucho pide por lo menos lo mismo.
+- **Subir:** con 29 sin ser mano no se sube a real envido. El paso intermedio es "envido envido", que se tiene que usar en los partidos.
 
 **Según el anotador**
 - Con 29: falta envido, siempre (si no la quieren, ese punto gana el partido). Nada de truco ni de envido común.
@@ -78,9 +82,10 @@ Cada jugador decide **solo** con sus cartas, lo que está en la mesa, lo que se 
 
 ## 8. El motor (repo valenshorts/shorts-ia, `truco3d/prueba4`)
 - `partido6.py`: juega. `motor6.cpp` + `motor.py`: sortean cientos de manos posibles según lo que sabe ese jugador y prueban cada carta. Se compila solo (necesita g++).
+- El motor nuevo cubre de a 2 y de a 6. **De a 4 todavía usa el motor anterior** (al 24/12/2026): antes de un video de a 4, fijarse si ya se pasó al nuevo.
 - `python3 simular6.py 300 /tmp/lote 4`: juega 300 partidos y guarda los que tienen 0 a 2 marcas.
 - `python3 revisar6.py partido.json`: marca, con todo a la vista como el espectador, cada jugada que quedaría mal.
 - `python3 elegir6.py /tmp/lote 10`: ordena los de cero marcas por lo entretenidos que son.
 - La semilla no repite el partido. El elegido se guarda en `truco3d/partidos/`.
 
-**Para un video se usa un partido con cero marcas**, y además se lee entero a mano. Preguntas para cada mano: ¿cantó con qué?, ¿la quiso con qué?, ¿podía ganar la baza y no la ganó?, ¿los puntos suman lo que corresponde? Si una jugada necesita explicación, se elige otro partido: no se toca una jugada para que quede linda.
+**Para un video se usa un partido con cero marcas**, y además se lee entero a mano. Preguntas para cada mano: ¿cantó con qué?, ¿la quiso con qué?, ¿podía ganar la baza y no la ganó?, ¿los puntos suman lo que corresponde (sobre todo cada falta del pica pica, según cuánto le falta al que va ganando)?, ¿el que fue a la pesca subió el envido cuando el rival mordió? Si una jugada necesita explicación, se elige otro partido: no se toca una jugada para que quede linda.

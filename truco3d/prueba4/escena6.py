@@ -1071,7 +1071,7 @@ def plan_secuencia(tr):
     if agarra:
         c_ = sum((lugar_jugada(k, hechas.index(n))[0] for n in cartas), Vector((0, 0, 0))) / len(cartas)
         try:
-            agarra = alcanza(k, c_ + Vector((0, 0, 0.035))) <= 0.98
+            agarra = alcanza(k, c_ + Vector((0, 0, 0.035))) <= 0.75
         except SystemExit:
             agarra = False
     for j, n in enumerate(cartas):
@@ -1124,13 +1124,18 @@ def _codo(b, h, m):
     af = (af - u_ * af.dot(u_)).normalized()
     c = (h + m) / 2 + af * math.sqrt(max(TRAMO ** 2 - (L / 2) ** 2, 0))
     med, rad = (h + m) / 2, math.sqrt(max(TRAMO ** 2 - (L / 2) ** 2, 0))
+    b["g_uso"] = 0
+    if b.get("g") is not None:          # giro del codo ya suavizado para toda la secuencia
+        sube = 1 if (Matrix.Rotation(0.1, 3, u_) @ af).z > af.z else -1
+        return h, med + (Matrix.Rotation(math.radians(sube * b["g"]), 3, u_) @ af) * rad, m
     if _toca(h, c, m):       # el codo gira para arriba lo justo para que el brazo no toque la mesa ni un vaso
         sube = 1 if (Matrix.Rotation(0.1, 3, u_) @ af).z > af.z else -1
         for lim in (True, False):           # primero sin tocar nada; si no hay, por lo menos fuera de la mesa
-            c2 = next((med + (Matrix.Rotation(math.radians(sube * g), 3, u_) @ af) * rad for g in range(3, 200, 3)
+            g_ = next((g for g in range(3, 130, 3)
                        if not _toca(h, med + (Matrix.Rotation(math.radians(sube * g), 3, u_) @ af) * rad, m, lim)), None)
-            if c2 is not None:
-                c = c2; break
+            if g_ is not None:
+                b["g_uso"] = g_
+                c = med + (Matrix.Rotation(math.radians(sube * g_), 3, u_) @ af) * rad; break
     return h, c, m
 
 def _brazo(b, h, m):
@@ -1204,7 +1209,8 @@ def mano_muestra(plan, mover, u):
             if (q_ - c0).length < 0.16 and i < 60:
                 continue                # que la mano no tape las cartas que muestra
             try:
-                alcanza(k_, q_)
+                if alcanza(k_, q_) > 0.6:
+                    continue
             except SystemExit:
                 continue
             break
@@ -1278,10 +1284,15 @@ def secuencia(tr):
         # 24/12: el cuerpo acompaña a la mano: arranca con ella, llega volcado y vuelve a sentarse
         if not mano_muestra.tope:
             mano_muestra.tope = max(alcanza(quien, centro(v / 12)) for v in range(13))
-        poner_brazo(quien, m_, max(alcanza(quien, m_), min(1.0, mano_muestra.tope * 1.02) * cuerpo))
+        bl = BRAZOS[quien]["libre"]; bl["g"] = None
+        vuelco = max(alcanza(quien, m_), min(1.0, mano_muestra.tope * 1.02) * cuerpo)
+        if mano_muestra.giros:
+            bl["g"] = mano_muestra.giros[min(len(mano_muestra.giros) - 1, int(round(u * (len(mano_muestra.giros) - 1))))]
+        poner_brazo(quien, m_, vuelco)
         bpy.context.view_layer.update()
     mano_muestra.tope = None
     mano_muestra.cartas = tr["muestra"]["cartas"] if quien else ()
+    mano_muestra.giros = None
     N = tr["frames"]
     muestra = tr["tipo"] == "muestra"
     cb = tr["muestra"]["cartas"] if muestra else ()
@@ -1290,6 +1301,13 @@ def secuencia(tr):
     alto = None
     for alt in (alto0, alto0 * 2, alto0 * 3, alto0 * 4):
         mal = []; rec = []
+        if quien:           # el giro del codo se calcula para toda la secuencia y se suaviza: nada pega saltos
+            bl = BRAZOS[quien]["libre"]; bl["g"] = None; gs = []; mano_muestra.giros = None
+            for f in range(N + 1):
+                estado(f / N, alt); gs.append(bl["g_uso"])
+            W_ = 7
+            pico = [max(gs[max(0, i_ - W_):i_ + W_ + 1]) for i_ in range(N + 1)]
+            mano_muestra.giros = [sum(pico[max(0, i_ - W_):i_ + W_ + 1]) / len(pico[max(0, i_ - W_):i_ + W_ + 1]) for i_ in range(N + 1)]
         for f in range(N + 1):
             estado(f / N, alt)
             if quien:
@@ -1350,6 +1368,7 @@ def secuencia(tr):
         bpy.ops.render.render(write_still=True)
     r.use_border = False
     if quien:
+        BRAZOS[quien]["libre"]["g"] = None
         poner_brazo(quien)
     extra = {}
     if muestra:
@@ -1660,6 +1679,8 @@ for tr in TRAB:
         aplicar(pl, mv, 1.0, al, gi, 1.0, tr["muestra_fija"]["cartas"])
     if ESC < 1:
         validar_cartas(tr["out"])
+    if os.environ.get("SOLO_VALIDAR"):
+        continue
     r.filepath = tr["out"]
     capa(tr.get("capa"))
     bpy.ops.render.render(write_still=True)

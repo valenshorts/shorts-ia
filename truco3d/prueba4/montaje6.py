@@ -1484,7 +1484,7 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     d = ImageDraw.Draw(ov)
     dx = 40 * (1 - ease(tl / 0.3))
     xr = AX - 30 + dx
-    f1, f2, f3 = fuente("silkb", 76), fuente("silkb", 26), fuente("silk", 22)
+    f1, f2, f3 = fuente("silkb", 76), fuente("silkb", 26), fuente("silk", 28)
     t1 = f"+{s['suma']}"
     t2 = NOM_EQ[eq]
     # 19/12 (Valentín): se tiene que distinguir si fue querido o no ("FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO")

@@ -1,9 +1,11 @@
 ---
-name: truco-render
-description: Cómo se ven y se arman los videos de truco 3D de Proyecto Truco (escena de Blender, cámaras, luz, cartas, caras y gestos, paneles, anotador, carteles, sonido y montaje), con todas las correcciones de Valentín. Usala SIEMPRE que haya que renderizar, corregir, mejorar o revisar la imagen o el montaje de un video o un short de truco, y antes de mostrárselo. Las jugadas salen de truco-juego y las líneas de truco-guion.
+name: "truco-render"
+description: "Lo gráfico de los videos de truco 3D: escena de Blender, cámaras, luz, cartas, caras, paneles, anotador, sonido y montaje. Usala al renderizar, corregir o revisar la imagen de un video o short de truco, y antes de mostrarlo."
 ---
 
 # Truco: la imagen y el montaje
+
+Las jugadas salen de truco-juego y las líneas de truco-guion.
 
 Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadro por cuadro lo que cambió, y nada se publica sin su OK.
 
@@ -14,8 +16,9 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 
 ## 2. Cartas
 - Tamaño real, apoyadas en la mesa, con su sombra. Nunca atraviesan la mesa, el mazo, un vaso ni otra carta (`validar_cartas` frena el render).
-- Las jugadas van **en ronda**, como la mesa, no en forma de H. La tirada es 3D cuadro por cuadro.
+- Las jugadas van **en ronda**, como la mesa, no en forma de H. Las tres de cada uno quedan una al lado de la otra, cerca de su dueño: ninguna tapa a otra. La tirada es 3D cuadro por cuadro.
 - "N en mesa": el personaje agarra las cartas con la mano y las pone en la mesa, separadas y con brillo. Nada encima de la imagen.
+- **El brazo nunca se estira.** Tiene siempre el mismo largo: para llegar a las cartas, el personaje mueve el hombro y se inclina hacia adelante con el cuerpo, como una persona. Son dos tramos con codo (`BRAZOS`, `poner_brazo` y `validar_brazos` en `escena6.py`): el render frena si un tramo cambia de largo, si el brazo se mete en la mesa o si algo pega un salto de un cuadro a otro. Si las cartas del tanto ya estaban jugadas y quedan lejos, las señala con la mano y se iluminan ahí. Mirarlo cuadro por cuadro cada vez que alguien agarra o deja cartas lejos.
 - Se fueron al mazo: las que quedan, boca abajo.
 - Las cartas son de Basquetteur (CC BY-SA 3.0): el crédito va siempre en el cierre.
 
@@ -29,6 +32,7 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 | `POV_a_b` | Lo que ve `a` cuando `b` le habla. |
 | `FEST_A` / `FEST_B` | El equipo festejando y el otro sufriendo. |
 | cámara lenta | La carta que define la mano: arranca en la cara del que la tira y se cierra sobre la carta. **Dos por partido como mucho.** |
+
 - En las tomas por arriba del hombro, la cabeza de adelante nunca tapa al que habla.
 - Giro del reparto solo en la redonda y en el primer mano a mano. En el 2 y el 3 las cartas ya están repartidas: ni giro ni sonido de reparto.
 
@@ -42,7 +46,7 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 - Letra pixelada, texto blanco con borde negro, nombre en su color. Pensamientos entre paréntesis. Nada de carteles grandes.
 - **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras); el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
 - Arriba a la izquierda, las cartas jugadas; la que va ganando, brillante. Arriba a la derecha, el anotador crema con cuadraditos.
-- **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR".
+- **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR". Si hubo más de un canto, va la cadena entera, para que se entienda la suma: "ENVIDO + REAL ENVIDO QUERIDO" y suma 5 ("real envido" solo parece que vale 3).
 - Señas: solo la que ve un rival ("LA VIO QWEN") o la de mentira.
 - Final aprobado, no tocarlo: los que ganaron, el resultado y "¿Quién jugó mejor?". La música, baja.
 - **Shorts:** render vertical de verdad (1080x1920), nada debajo de los botones de TikTok ni de la descripción, ningún panel encima de otro (`validar_vertical`).

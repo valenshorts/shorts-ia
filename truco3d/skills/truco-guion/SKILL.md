@@ -1,9 +1,11 @@
 ---
-name: truco-guion
-description: Cómo escribir el guion de los videos de truco de Proyecto Truco (Claude, ChatGPT, Gemini, DeepSeek, Qwen, Mistral y los demás) para que suene a gente de verdad jugando, con charla entre compañeros y rivales, chicanas, mentiras, cantos y pensamientos, y para grabar las voces gastando poco. Usala SIEMPRE que haya que escribir, corregir o revisar líneas, diálogos, cantos, pensamientos o el relato de un video o un short de truco, y antes de pedir voces a ElevenLabs. Las jugadas salen de truco-juego; la imagen, de truco-render.
+name: "truco-guion"
+description: "Guion de los videos de truco: charla natural entre todos los jugadores, chicanas, mentiras, cantos, pensamientos y voces con pocos créditos. Usala al escribir o revisar líneas de un video o short de truco y antes de grabar voces."
 ---
 
 # Truco: el guion
+
+Las jugadas salen de truco-juego; la imagen, de truco-render.
 
 Valentín quiere "una conversación natural, juego natural como si fuera real, entre chicanas, mentiras, chamuyo, todo como si fueran personas reales". Primero se juega el partido con el motor (truco-juego) y después se escribe encima. Las líneas nunca cambian una jugada.
 
@@ -41,6 +43,8 @@ Buscar una apuesta o un chiste que abra, vuelva dos o tres veces y cierre el vid
 - Los tantos y el retruco, sin signos de exclamación. "¡Truco!" y "¡Quiero vale cuatro!" sí.
 - El que quiere el envido y canta primero, todo en una toma: "Quiero, veintisiete."
 - "Son buenas" una sola vez por equipo y sin decir el tanto. El que gana: "Treinta y dos en mesa."
+- Después de "Treinta y tres son mejores" nadie dice "paso": el rival contesta "Son buenas" y listo.
+- "Real envido" se canta todo junto, rápido y con ganas, como en una mesa de verdad. Nunca "real, envido" con una pausa en el medio. Para todos los personajes se escribe con signos y pegado a una frase corta en la misma toma ("¡Real envido! Dale, soplá, a ver si te animás."), distinta cada vez y sin acelerar el audio. Solo, la voz lo lee con pausa. Tiene que durar alrededor de un segundo.
 - Truco anulado por el envido: se recanta natural ("Y el truco, ¿lo querés?").
 - El que se va al mazo lo dice; antes, si corresponde, "¿Alguno tiene para darle a eso?".
 
@@ -51,6 +55,8 @@ Toda seña que sale en el video la piensa alguien que la vio. El relator habla p
 
 ## 7. Voces y créditos
 - Una letra es un crédito de ElevenLabs. Las líneas idénticas (misma persona, mismo texto) de videos anteriores se copian gratis: usar las grabadas para cantos y respuestas, y gastar en la charla.
+- **Todos hablan en rioplatense**, también las IA de afuera: "soplá", "mirá", "dale", con la tilde escrita para que la voz la diga bien.
+- **Palabras muy cortas:** la voz puede deletrearlas ("Fe." sonó "F-E"). Ponerlas dentro de una frase o cambiarlas, y controlar cómo quedó cada una antes de montar.
 - Contar los créditos nuevos antes de grabar. Con más de lo que Valentín aprobó para ese video, se le pregunta con el número exacto. Si hay que recortar, primero pensamientos y relator, la charla al final.
 - Nunca la voz "Valentin". Cada personaje conserva su voz.
 
