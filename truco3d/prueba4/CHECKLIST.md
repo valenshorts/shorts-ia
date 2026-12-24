@@ -103,7 +103,7 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] No se sube (retruco o vale cuatro) si lo ya querido alcanza para ganar.
 
 ## Agregado 23/12 22:06 a 22:21 UTC (correcciones del a 6 corregido)
-- [auto] En el pica pica la falta envido querida vale 6, siempre.
+- [auto] En el pica pica la falta envido querida vale 6 como máximo: si al que va ganando le faltan menos de 6, vale lo que le falta (corregido 24/12).
 - [video] Panel: alias y nombre chiquito entre paréntesis, "EL CALCULADOR (Claude)".
 - [video] Al anotar un "se fueron al mazo", dice en qué estaba la mano: "AL MAZO SIN CANTAR", "AL MAZO EN EL TRUCO / RETRUCO / VALE CUATRO".
 - [auto] El partido tiene que dar cero marcas en `revisar6.py` (mira todas las cartas: la carta que salvaba la mano, trucos sin cartas, brava gastada, subidas que regalan el partido) y además se lee entero a mano.
@@ -117,3 +117,16 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] El parlante de la mesa no pisa ningún panel en ningún momento de la toma; en "N en mesa" va solo el del panel (24/12).
 - [auto] Pica pica: solo los paneles de los dos que juegan, así ningún nombre cae sobre una cara (24/12).
 - [auto] A la pesca se va para subir: si el rival pica y canta envido o real envido, el que pescó lo sube, nunca "quiero" solo (24/12, minuto 2 del a6c). Lo frenan revisar6.py y guion_partido6.py.
+
+## Agregado 24/12 18:41 UTC (correcciones del a 6 nuevo)
+- [auto] Falta en el pica pica: la menor entre 6 y lo que le falta al que va ganando (con alguien en 29, vale 1). `partido6.falta_de`.
+- [auto] Un real envido (o envido + real envido) se quiere con 29 o más, o 28 siendo mano. Con 27, no.
+- [auto] No se sube a real envido con 29 sin ser mano. En los partidos aparece también el envido envido.
+- [auto] Pesca: si el rival canta, se le sube siempre.
+- [auto] Después de "33 son mejores" nadie dice "paso": un rival dice "son buenas".
+- [video] Anotador con toda la cadena y si fue querida: "ENVIDO + REAL ENVIDO QUERIDO".
+- [auto] El brazo no se estira: dos tramos de largo fijo con codo; para llegar se mueven el hombro, el torso y la cabeza. El render frena si un tramo cambia de largo, toca la mesa o hay saltos.
+- [video] Las tres cartas jugadas de cada uno, una al lado de la otra: ninguna tapa a otra.
+- [auto] "¡Real envido! + frase corta" en la misma toma, distinta cada vez, para todos los personajes (aprobó la muestra el 24/12). Ningún "real envido" viejo se reusa.
+- [auto] Rioplatense con tilde ("soplá", "mirá") y ninguna palabra suelta de menos de 4 letras que la voz pueda deletrear ("Fe.").
+- [video] Antes de entregar: mirar cada punto de su lista en el video terminado, con su minuto.
