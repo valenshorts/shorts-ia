@@ -115,7 +115,7 @@ _fc = {}
 def fuente(nombre, s):
     k = (nombre, s)
     if k not in _fc:
-        archivo = {"silk": "Silkscreen-Regular.ttf", "silkb": "Silkscreen-Bold.ttf", "vt": "VT323-Regular.ttf"}[nombre]
+        archivo = {"silk": "Silkscreen-Regular.ttf", "silkb": "PixelNegrita.ttf", "vt": "VT323-Regular.ttf"}[nombre]
         _fc[k] = ImageFont.truetype(os.path.join(FUENTES, archivo), s)
     return _fc[k]
 

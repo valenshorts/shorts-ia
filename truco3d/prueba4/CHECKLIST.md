@@ -130,3 +130,5 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] "¡Real envido! + frase corta" en la misma toma, distinta cada vez, para todos los personajes (aprobó la muestra el 24/12). Ningún "real envido" viejo se reusa.
 - [auto] Rioplatense con tilde ("soplá", "mirá") y ninguna palabra suelta de menos de 4 letras que la voz pueda deletrear ("Fe.").
 - [video] Antes de entregar: mirar cada punto de su lista en el video terminado, con su minuto.
+- [auto] El 4 de los carteles y del anotador se lee como 4 (letra PixelNegrita; en la negrita original parecía un 9).
+- [auto] En el cartel del 2do y 3er mano a mano del pica pica, solo los paneles de los dos que juegan.

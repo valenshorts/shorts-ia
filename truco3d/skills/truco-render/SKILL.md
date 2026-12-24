@@ -44,9 +44,9 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 
 ## 5. Pantalla
 - Letra pixelada, texto blanco con borde negro, nombre en su color. Pensamientos entre paréntesis. Nada de carteles grandes.
-- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras); el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
+- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras), también en el cartel del 2do y el 3er mano a mano; los seis paneles se ven solo cuando se reparte; el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
 - Arriba a la izquierda, las cartas jugadas; la que va ganando, brillante. Arriba a la derecha, el anotador crema con cuadraditos.
-- **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR". Si hubo más de un canto, va la cadena entera, para que se entienda la suma: "ENVIDO + REAL ENVIDO QUERIDO" y suma 5 ("real envido" solo parece que vale 3).
+- **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR". Si hubo más de un canto, va la cadena entera, para que se entienda la suma: "ENVIDO + REAL ENVIDO QUERIDO" y suma 5 ("real envido" solo parece que vale 3). Los números grandes van con la letra PixelNegrita: en la negrita original el 4 parece un 9.
 - Señas: solo la que ve un rival ("LA VIO QWEN") o la de mentira.
 - Final aprobado, no tocarlo: los que ganaron, el resultado y "¿Quién jugó mejor?". La música, baja.
 - **Shorts:** render vertical de verdad (1080x1920), nada debajo de los botones de TikTok ni de la descripción, ningún panel encima de otro (`validar_vertical`).
