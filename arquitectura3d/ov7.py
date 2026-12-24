@@ -39,5 +39,5 @@ for a,b,tx,c,x,y,z in M['TG']:
         yy=y+(F[q]['HY']*.6 if a>M['up'] and x<80 else 0);xy.append([round(u,1) for u in proj((x,yy-.35,z),F[q])])
     c={'AGUA FRÍA':1,'FRESCOS':2}.get(tx,c);T.append(dict(a=round(a,3),b=round(b,3),t=tx,c=c,f0=int(a*30),xy=xy))
 CH=[(S[a][0],n) for a,n in conf.CH]
-json.dump(dict(P=out,T=T,CH=CH,RW=M['RW'],cta=S[-1][1]-.9,tit=conf.TIT,ctx=conf.CTA,tf=getattr(conf,'TF',2.85),D=len(F)/30),open(d+'/ov.json','w'),ensure_ascii=False);open(d+'/ov.js','w').write('window.OV='+json.dumps(json.load(open(d+'/ov.json')),ensure_ascii=False))
+json.dump(dict(P=out,T=T,CH=CH,RW=M['RW'],cta=S[-1][1]-.9,tit=conf.TIT,ctx=conf.CTA,tf=getattr(conf,'TF',2.85),cy=getattr(conf,'CY',372),D=len(F)/30),open(d+'/ov.json','w'),ensure_ascii=False);open(d+'/ov.js','w').write('window.OV='+json.dumps(json.load(open(d+'/ov.json')),ensure_ascii=False))
 for o in out: print(o['a'],' '.join(('*'+w[1]+'*') if w[2] else w[1] for w in o['w']),end=' | ')

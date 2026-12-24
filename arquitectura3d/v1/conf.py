@@ -17,3 +17,4 @@ def SFX(put,W,S,EN):
     for k in range(4):put('slide',S(10)+.42*k,-14,.3*(-1)**k,.35,False)
     put('aci',W(10,8),-10);put('stone',W(10,9),-9,.2,1.3,False);put('err',W(10,11),-9)
     put('bird',S(11),-16,.3,2.2,False);put('tic',EN(11)-.8,-8)
+CY=235
