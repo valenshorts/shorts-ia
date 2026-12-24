@@ -6,4 +6,4 @@ Cuadro de prueba del formato "Sos el bicho" (propuesta para YouTube, todavía si
 Formatos, números y reglas de plata: doc `claude/VIDEOS_LARGOS_22-12.md` del proyecto de Claude.
 
 - **Capítulo 2, el pingüino (24/12, publicado):** `pinguino/` (https://youtu.be/yXn4r-KX1Bg). Para el próximo bicho, partir de ese motor y de su `LEEME.md`.
-- La miniatura de los dos largos sigue pendiente: el canal figura como «eligible» y YouTube la rechaza hasta que Valentín verifique el teléfono en youtube.com/verify. Después, correr otra vez «Subir largo a YouTube» con la misma carpeta y rama: no sube el video de nuevo, solo pone la miniatura.
+- Miniaturas de los dos largos puestas el 24/12: el canal ya tiene el teléfono verificado («allowed»), las próximas entran solas al subir. Para cambiar una: pisar `miniatura.jpg` y correr otra vez «Subir largo a YouTube» (usa el id de `youtube.json`, no sube el video de nuevo).
