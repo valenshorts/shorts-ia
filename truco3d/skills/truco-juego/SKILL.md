@@ -71,7 +71,7 @@ Cada jugador decide **solo** con sus cartas, lo que está en la mesa, lo que se 
 - El que va muy abajo no canta una falta que vale 3 o menos.
 
 **Mentiras, pocas y con sentido** (una o dos por partido)
-- *A la pesca:* un compañero con 30 o más dice "no tengo nada" después de fruncirle la nariz al pie, para que cante el rival. Solo si el pie rival todavía no habló y nadie está a uno. **Se va a la pesca para subirle el envido al que pica:** si el rival canta envido o real envido, el pie sube siempre (real envido, o la falta si conviene); "quiero" y nada más no va nunca. Si canta directo la falta, se quiere. Y si no se piensa subir, no se va a la pesca: se avisa que hay tantos y se canta.
+- *A la pesca:* un compañero con 30 o más dice "no tengo nada" después de fruncirle la nariz al pie, para que cante el rival. Solo si el pie rival todavía no habló y nadie está a uno. **Se va a la pesca para subirle:** si el rival muerde y canta, se le retruca siempre (envido envido, real envido o falta, según el anotador). Nunca se contesta "quiero" y nada más: así la pesca no sirvió para nada. La única excepción es que con lo ya cantado alcance para ganar el partido. Si el pie no lo va a subir, no hay pesca.
 - *Robar:* el último de la mesa canta la falta sin nada cuando el otro pie ya pasó.
 - *Truco mentiroso:* solo si en la mesa no hay nada bravo del rival y no perdió una baza.
 - *Subir sin nada* en vez de irse al mazo.

@@ -33,7 +33,8 @@ def revisar(P):
             if e.get("pesca"):
                 r = [x for x in ev[i:] if x["tipo"] in ("canto", "quiero", "no_quiero", "respuesta_doble")]
                 pico = next((j for j, x in enumerate(r) if x["tipo"] == "canto" and "ENVIDO" in x["canto"] and EQ[x["quien"]] != EQ[e["quien"]]), None)
-                if pico is not None and r[pico]["canto"] != "FALTA ENVIDO":
+                alcanza = pico is not None and pts[EQ[e["quien"]]] + {"ENVIDO": 2, "REAL ENVIDO": 3}.get(r[pico]["canto"], 0) >= a
+                if pico is not None and r[pico]["canto"] != "FALTA ENVIDO" and not alcanza:
                     s = r[pico + 1] if pico + 1 < len(r) else {}
                     if not (s.get("tipo") == "canto" and "ENVIDO" in s["canto"] and EQ[s["quien"]] == EQ[e["quien"]]):
                         fl.append((n, "fue a la pesca, el rival picó y no le subió el envido", s.get("quien", e["quien"]), 3))

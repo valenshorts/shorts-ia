@@ -506,7 +506,8 @@ class Mano6:
                 continue
             # 24/12 (Valentín, mano 2 del a6c): "cuando vas a la pesca es para subirle el envido". Si el rival picó, el
             # pie sube SIEMPRE: querer y nada más no tiene sentido. Real envido, o la falta si vale más y conviene.
-            if getattr(self, "pesca", None) == er and ult != "falta envido" and not any(EQ[c[0]] == er for c in cadena):
+            # (la única excepción: que con lo ya cantado alcance para ganar el partido)
+            if self.base()[er] + v_q < self.a and getattr(self, "pesca", None) == er and ult != "falta envido" and not any(EQ[c[0]] == er for c in cadena):
                 def ev_sube(s2):
                     v2 = self.valor_envido(vals + [s2])
                     llega = 1 - self.p_envido_sin(resp, 27 if s2 == "real envido" else 29)       # chance de que la quieran
