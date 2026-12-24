@@ -179,14 +179,14 @@
     "publish_at": "2026-12-24T15:00:00Z",
     "titulo": "TRUCO! Dos treses y no alcanzó",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P6-M4": {
     "youtube_id": "V6JrS6WCvQw",
     "publish_at": "2026-12-24T19:30:00Z",
     "titulo": "TRUCO! \"Tengo Navidad\", dijo Grok",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "P6-M2": {
     "youtube_id": "jOESUowF6rc",
@@ -206,6 +206,13 @@
     "youtube_id": "9eCofScCSAI",
     "publish_at": "2026-12-25T19:30:00Z",
     "titulo": "TRUCO! \"Con esto no voy a ningún lado\"",
+    "en_lista": true,
+    "comentado": false
+  },
+  "OPUS1-M5": {
+    "youtube_id": "NCVJaS6cyp0",
+    "publish_at": "2026-12-25T23:30:00Z",
+    "titulo": "TRUCO! Vale cuatro con el ancho de basto",
     "en_lista": true,
     "comentado": false
   }
