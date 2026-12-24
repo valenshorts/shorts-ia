@@ -7,7 +7,8 @@ from pathlib import Path
 from googleapiclient.http import MediaFileUpload
 import generate as g
 video, ficha = Path(sys.argv[1]), Path(sys.argv[2]); f = json.loads(ficha.read_text(encoding="utf-8")); yt = g.youtube_client()
-dup = g.recent_upload(yt, f["titulo"])
+ya = ficha.parent / "youtube.json"  # si ya se publicó, se sigue con ese id (aunque hayan cambiado el título): nunca se sube de nuevo
+dup = [json.loads(ya.read_text(encoding="utf-8"))["id"]] if ya.exists() else g.recent_upload(yt, f["titulo"])
 if dup:
     vid = dup[0]; print("Ya estaba subido:", vid)
 else:
