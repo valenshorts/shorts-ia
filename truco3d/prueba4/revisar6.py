@@ -15,6 +15,7 @@ def fuerza(cs):
 
 def revisar(P):
     fl, a = [], P["a"]
+    ini_ = 0
     pts = {"A": 0, "B": 0}
     for m in P["manos"]:
         ev, n = m["eventos"], m["n"]
@@ -38,6 +39,39 @@ def revisar(P):
                     s = r[pico + 1] if pico + 1 < len(r) else {}
                     if not (s.get("tipo") == "canto" and "ENVIDO" in s["canto"] and EQ[s["quien"]] == EQ[e["quien"]]):
                         fl.append((n, "fue a la pesca, el rival picó y no le subió el envido", s.get("quien", e["quien"]), 3))
+        # 24/12 (Valentín): la cadena de envidos, con sus mínimos para querer y para subir, y lo que vale
+        cad, dic = [], {}
+        val_ = lambda: P6.falta_de(pts, a, m["duelo"]) if "falta envido" in cad else sum({"envido": 2, "envido envido": 2, "real envido": 3}[c] for c in cad)
+        for i, e in enumerate(ev):
+            t, q = e["tipo"], e["quien"]
+            if t == "responde_tantos":
+                dic[q] = {"anio_nuevo": 30, "algo": 26, "navidad": 24}.get(e["codigo"], 0)
+                if e.get("pesca"): dic[q] = 30
+            if t == "canto" and e["canto"].lower() in ("envido", "envido envido", "real envido", "falta envido") or (t in ("quiero", "no_quiero") and cad and not any(x["tipo"] in ("quiero", "no_quiero") for x in ev[:i] if ev.index(x) > ini_)):
+                eq = EQ[q]; mano = int(EQ[m["mano"]] == eq)
+                tiene = max([m["envido"][q]] + [dic.get(p, 0) for p in socios[q]] + [m["envido"][p] for p in socios[q] if dic.get(p, 0) >= 26])
+                if t == "canto":
+                    c = e["canto"].lower()
+                    if not cad: ini_ = i
+                    cad.append(c)
+                    if c != "envido" and not e.get("farol") and e.get("marca") not in ("le_falta_uno", "pesca") and pts[OTRO[eq]] < a - 1 and tiene < P6.minimo_sube(c, val_(), mano):
+                        fl.append((n, f"subió a {c} con {tiene}" + (" siendo mano" if mano else " sin ser mano"), q, 3))
+                else:
+                    no = max(1, sum({"envido": 2, "envido envido": 2, "real envido": 3, "falta envido": 0}[c] for c in cad[:-1]))
+                    regala = pts[OTRO[eq]] + no >= a
+                    mi = P6.minimo_quiere(cad, val_(), mano)
+                    if t == "quiero" and tiene < mi and not regala and pts[OTRO[eq]] < a - 1:
+                        fl.append((n, f"quiso {' + '.join(cad)} con {tiene}", q, 3))
+                    if t == "no_quiero" and m["envido"][q] >= max(mi, 28):
+                        fl.append((n, f"no quiso {' + '.join(cad)} con {m['envido'][q]}", q, 3))
+                    if t == "no_quiero" and regala: fl.append((n, "dijo que no al envido y con eso perdía el partido", q, 3))
+        for x in ev:
+            if x["tipo"] == "puntos" and x["por"] == "envido":
+                cad = x["cadena"]
+                bien = val_() if x["querido"] else max(1, sum({"envido": 2, "envido envido": 2, "real envido": 3, "falta envido": 0}[c] for c in cad[:-1]))
+                if x["suma"] != bien: fl.append((n, f"PUNTOS: {' + '.join(cad)} {'querido' if x['querido'] else 'no querido'} suma {x['suma']} y tenía que sumar {bien}", x["quien"], 9))
+        i33 = next((i for i, x in enumerate(ev) if x["tipo"] in ("tanto", "son_mejores") and x["tanto"] == 33), None)
+        if i33 is not None and any(x["tipo"] == "paso" for x in ev[i33:]): fl.append((n, "alguien dijo paso después de 33", None, 9))
         for i, e in enumerate(ev):
             t, q = e["tipo"], e["quien"]
             def F(txt, peso=1):
@@ -114,7 +148,8 @@ def revisar(P):
                         F("falta envido con poco", 2)
                 if "TRUCO" in e["canto"] or "CUATRO" in e["canto"]:
                     if "ENVIDO" not in e["canto"]: ult = e
-                    if e["canto"] != "ENVIDO Y TRUCO" and e.get("marca") not in ("apretar", "sin_nada") and not e.get("farol"):
+                    aprieta = b[OTRO[eq]] + (val if e["canto"] != "TRUCO" else 1) >= a      # si pierde la mano pierde el partido: se canta con lo que sea
+                    if e["canto"] != "ENVIDO Y TRUCO" and e.get("marca") not in ("apretar", "sin_nada") and not e.get("farol") and not aprieta:
                         sen = [c for p in socios[q] for c in sena.get((q, p), []) if c in quedan[p]]
                         cs = quedan[q] + sen
                         r = fuerza(cs)
@@ -136,7 +171,7 @@ def revisar(P):
                 desesp = b[OTRO[eq]] + val >= a
                 if "ENVIDO" in ult["canto"] and ult["canto"] != "ENVIDO Y TRUCO":
                     sabe = max([m["envido"][q]] + [27 for p in socios[q] if (q, p) in nariz] + [dicho.get(p, 0) for p in socios[q]])
-                    if t == "no_quiero" and m["envido"][q] >= 29 and b[eq] < a - 1: F(f"no quiso {ult['canto']} con {m['envido'][q]}", 2)
+                    if t == "no_quiero" and m["envido"][q] >= 29 and b[eq] < a - 1 and ult["canto"] == "ENVIDO": F(f"no quiso {ult['canto']} con {m['envido'][q]}", 2)
                     if t == "no_quiero" and m["envido"][q] >= 27 and ult["canto"] == "ENVIDO": F(f"no quiso el envido con {m['envido'][q]}", 2)
                     real = max(m["envido"][x] for x in [q] + socios[q])
                     if t == "quiero" and sabe < 26 and not desesp and b[OTRO[eq]] < a - 1: F(f"quiso {ult['canto']} con {sabe}", 2)

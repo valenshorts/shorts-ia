@@ -103,6 +103,30 @@ def ganador_baza(trick):
         return None, tops[0][0]
     return eqs.pop(), tops[0][0]
 
+def falta_de(puntos, a, duelo):
+    """Lo que vale la falta envido: lo que le falta al que va ganando. En el pica pica, 6 como mucho (24/12, Valentín:
+    "vale 6 solamente cuando está a más de 6 puntos de ganar; si no, se cuenta como una falta normal": a 29 vale 1)."""
+    f = a - max(puntos.values())
+    return min(6, f) if duelo else f
+
+# 24/12 (Valentín): con cuánto tanto se quiere y con cuánto se sube. (sin ser mano, siendo mano)
+#   "un envido, real envido no se suele aceptar si solamente tenés 27: con 29 para arriba, o 28 de mano"
+#   "con 29, sin ser mano, no lo subiría a un real"
+QUIERE = {"envido": (26, 26), "envido envido": (28, 27), "real envido": (29, 28)}
+SUBE = {"envido envido": (29, 28), "real envido": (30, 29)}
+
+def minimo_quiere(vals, vale, mano):
+    """vals: la cadena cantada; vale: lo que suma si se quiere."""
+    m = max(QUIERE.get(c, (0, 0))[mano] for c in vals)
+    if "falta envido" in vals:
+        m = max(m, 26 if vale <= 2 else (29, 28)[mano] if vale <= 8 else (31, 30)[mano])
+    return m
+
+def minimo_sube(canto, vale, mano):
+    if canto == "falta envido":
+        return 29 - mano if vale <= 2 else (31, 30)[mano] if vale <= 8 else (32, 31)[mano]
+    return SUBE[canto][mano]
+
 class Mano6:
     def __init__(self, rng, srng, puntos, n, reparte, a=30, cartas=None, act=None, duelo=None):
         self.rng, self.puntos, self.n, self.a = rng, puntos, n, a
@@ -211,10 +235,7 @@ class Mano6:
         return CB.valor(self.base(), eq, self.a, mio, suyo)
 
     def falta_vale(self):
-        # 23/12 (Valentín): en el pica pica la falta envido vale 6 puntos
-        if self.duelo:
-            return 6
-        return self.a - max(self.puntos.values())
+        return falta_de(self.puntos, self.a, self.duelo)
 
     def a_uno(self, eq):
         return self.base()[eq] >= self.a - 1
@@ -446,17 +467,17 @@ class Mano6:
         if combo_ok and getattr(self, "pesca", None) is None and self.truco_nivel == 0 and self.env_jugador(q) >= 29 and self.p_mano(q) >= PERS[q]["truco"][0]:
             return self.ronda_combo(q)
         no_canto = self.V(eq)
-        opciones = {}
+        opciones, soy_mano = {}, int(self.mano_eq == eq)
         for canto in ("envido", "real envido", "falta envido"):
             val = self.valor_envido([canto])
-            thr = 26 if val <= 2 else 27 if val == 3 else 28 if val < 8 else 29
+            thr = minimo_quiere([canto], val, 1 - soy_mano)
             pw = self.p_envido(q, lambda su, t=thr: su >= t)
             acc = 1 - self.p_envido_sin(q, thr)
             opciones[canto] = acc * (pw * self.V(eq, val) + (1 - pw) * self.V(eq, 0, val)) + (1 - acc) * self.V(eq, 1)
         caro = self.falta_vale() >= self.a // 2
-        if e_mio < 28 or (caro and e_mio < 31) or self.falta_inutil(eq):
+        if e_mio < minimo_sube("falta envido", self.falta_vale(), soy_mano) or (caro and self.env_jugador(q) < 32) or self.falta_inutil(eq):
             opciones.pop("falta envido")
-        if e_mio < 27:
+        if e_mio < SUBE["real envido"][soy_mano]:
             opciones.pop("real envido")
         mejor = max(opciones, key=opciones.get)
         canto, farol, marca = None, False, None
@@ -469,7 +490,7 @@ class Mano6:
               and 2 < self.falta_vale() < 12 and not self.falta_inutil(eq) and self.rng.random() < PERS[q]["farol_falta"]):
             canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
-            canto, farol = ("real envido" if self.rng.random() < 0.6 else "envido"), True
+            canto, farol = "envido", True
         if not canto and e_mio >= 27:
             canto = "envido"       # 22/12: con 27 o más (suyo o de un compañero) se canta el envido
         if not canto:
@@ -489,7 +510,8 @@ class Mano6:
             vals = [c[1] for c in cadena]
             v_q = self.valor_envido(vals)
             v_no = max(1, self.valor_envido(vals[:-1])) if len(vals) > 1 else 1
-            piso = {"envido": 24, "real envido": 26, "falta envido": 28}[ult]
+            piso = {"envido": 25, "envido envido": 28, "real envido": 29, "falta envido": 29}[ult]
+            soy_mano = int(self.mano_eq == EQ[resp])
             pf = PERS[actual]["farol_env"] * 3
             pw = self.p_envido(resp, lambda su: su >= piso or self.rng.random() < pf)
             er = EQ[resp]
@@ -510,10 +532,10 @@ class Mano6:
             if self.base()[er] + v_q < self.a and getattr(self, "pesca", None) == er and ult != "falta envido" and not any(EQ[c[0]] == er for c in cadena):
                 def ev_sube(s2):
                     v2 = self.valor_envido(vals + [s2])
-                    llega = 1 - self.p_envido_sin(resp, 27 if s2 == "real envido" else 29)       # chance de que la quieran
+                    llega = 1 - self.p_envido_sin(resp, minimo_quiere(vals + [s2], v2, 1 - soy_mano))       # chance de que la quieran
                     return llega * (pw * self.V(er, v2) + (1 - pw) * self.V(er, 0, v2)) + (1 - llega) * self.V(er, v_q)
-                ops = ["real envido"] if ult == "envido" else []
-                caro = self.falta_vale() >= self.a // 2 and self.env_jugador(resp) < 31      # una falta que vale medio partido, no
+                ops = [x for x in ("envido envido", "real envido") if (ult == "envido" or (ult, x) == ("envido envido", "real envido"))]
+                caro = self.falta_vale() > 8 and self.env_jugador(resp) < 32      # una falta que vale medio partido, no
                 if not ops or (self.valor_envido(vals + ["falta envido"]) > v_q and not self.falta_inutil(er) and not caro):
                     ops.append("falta envido")
                 sube = max(ops, key=ev_sube)
@@ -521,25 +543,28 @@ class Mano6:
                 self.ev(resp, "canto", canto=sube.upper(), farol=False, marca="pesca")
                 continue
             if ult != "falta envido" and pw > 0.62:
-                subidas = (["real envido"] if ult == "envido" else []) + ["falta envido"]
-                if (self.falta_vale() >= self.a // 2 and e_r < 31) or self.falta_inutil(er):
+                subidas = {"envido": ["envido envido", "real envido", "falta envido"],
+                           "envido envido": ["real envido", "falta envido"], "real envido": ["falta envido"]}[ult]
+                if (self.falta_vale() > 8 and self.env_jugador(resp) < 32) or self.falta_inutil(er):
                     subidas = [x for x in subidas if x != "falta envido"]
+                mejor2 = max(ev_q, ev_no) + 0.004
                 for s2 in subidas:
                     v2 = self.valor_envido(vals + [s2])
-                    if v2 <= v_q:
+                    if v2 <= v_q or e_r < minimo_sube(s2, v2, soy_mano):
                         continue
-                    ev2 = 0.5 * (pw * self.V(er, v2) + (1 - pw) * self.V(er, 0, v2)) + 0.5 * self.V(er, v_q)
-                    if ev2 > max(ev_q, ev_no) + 0.01:
-                        sube = s2
-                        break
+                    thr = minimo_quiere(vals + [s2], v2, 1 - soy_mano)
+                    llega = 1 - self.p_envido_sin(resp, thr)
+                    pw2 = self.p_envido(resp, lambda su, t=thr: su >= t)
+                    ev2 = llega * (pw2 * self.V(er, v2) + (1 - pw2) * self.V(er, 0, v2)) + (1 - llega) * self.V(er, v_q)
+                    if ev2 > mejor2:
+                        sube, mejor2 = s2, ev2
             if sube:
                 cadena.append((resp, sube, False, None)); actual = resp
                 self.ev(resp, "canto", canto=sube.upper(), farol=False, marca=None)
                 continue
-            quiere = ev_q >= ev_no or (ult in ("envido", "real envido") and self.e_mio(resp) >= 28)
-            # 22/12: un real envido no se quiere con menos de 27, ni una falta que vale mucho con menos de 28
-            if not self.desesperado(er) and ((ult == "real envido" and e_r < 27) or e_r < 26 or
-                                             (ult == "falta envido" and v_q > 2 and e_r < 28)):
+            minimo = minimo_quiere(vals, v_q, soy_mano)
+            quiere = ev_q >= ev_no or (ult != "falta envido" and e_r >= max(minimo, 28))
+            if not self.desesperado(er) and e_r < minimo:       # 24/12: los mínimos de Valentín
                 quiere = False
             # 23/12: si decir que no les da el partido, se quiere con lo que haya
             if self.base()[OTRO_EQ[er]] + v_no >= self.a:
@@ -613,6 +638,11 @@ class Mano6:
                 self.ev(p, "son_mejores", tanto=e, contra=mejor)
                 mejor, mejor_p = e, p
                 self.info[p] = ("=", e)
+            elif mejor == 33:                    # 24/12 (Valentín): con 33 ya ganó. Nadie más dice "paso": un rival dice "son buenas"
+                if EQ[p] != EQ[mejor_p]:
+                    self.ev(p, "son_buenas", tanto=e, contra=mejor)
+                    self.info[p] = ("<=", mejor)
+                    break
             elif EQ[mejor_p] == EQ[p] or falta_socio:
                 self.ev(p, "paso", tanto=e, contra=mejor)
                 self.info[p] = ("<=", mejor)
