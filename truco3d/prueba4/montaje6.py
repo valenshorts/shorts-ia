@@ -698,9 +698,9 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
         lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(6)), (bx[0] - 15, bx[1] - 15))
         d.rectangle(bx, fill=(0, 0, 0, 90))
         d.rectangle(bx, outline=COL[k] + (255,), width=4)
-    lz.alpha_composite(con_alfa(ico, 0.45) if afuera else ico, (int(xi), int(y0)))
-    texto_borde(d, (xt, y0 + 9), lab, f, (COL[k] + (110,)) if afuera else (COL[k] + (255,)), borde=2)
-    texto_borde(d, (xt + tw1, y0 + 6), lab_n, f2, (235, 235, 235, 110 if afuera else 235), borde=2)
+    lz.alpha_composite(con_alfa(ico, 0.45) if afuera and act != k else ico, (int(xi), int(y0)))
+    texto_borde(d, (xt, y0 + 9), lab, f, (COL[k] + (110,)) if afuera and act != k else (COL[k] + (255,)), borde=2)
+    texto_borde(d, (xt + tw1, y0 + 6), lab_n, f2, (235, 235, 235, 110 if afuera and act != k else 235), borde=2)
     if hab and hab != "PIENSA":
         if act == k:
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"
