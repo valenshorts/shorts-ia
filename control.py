@@ -14,7 +14,6 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'valenshorts/shorts-ia')
 cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
 done = json.loads((ROOT / 'done.json').read_text(encoding='utf-8'))
 ideas = json.loads((ROOT / 'ideas.json').read_text(encoding='utf-8'))
-ig_done = json.loads((ROOT / 'ig_done.json').read_text(encoding='utf-8'))
 tt_done = json.loads((ROOT / 'tt_done.json').read_text(encoding='utf-8'))
 problemas, notas = [], []
 
@@ -69,9 +68,14 @@ if hoy_yt and os.environ.get('YT_CLIENT_ID'):
     except Exception as e:
         notas.append(f'No pude chequear YouTube: {str(e)[:150]}')
 
-# 3) Instagram y TikTok (borradores): ¿subieron algo hoy si había cola?
+# 3) Instagram: misma cola que usa el que sube (cola_ig.py). Antes contaba 4 videos viejos que no van nunca y avisaba todos los días
+import cola_ig
+if cola_ig.problema(ahora):
+    problemas.append(cola_ig.problema(ahora) + ' @valenshorts')
+
+#    TikTok (borradores): ¿subió algo hoy si había cola?
 publicos = [k for k, v in done.items() if v.get('youtube_id') and ar(v.get('publish_at') or (v['date'] + 'T12:00:00Z')) <= ahora.astimezone(AR)]
-for nombre, reg in (('Instagram', ig_done), ('TikTok (borradores)', tt_done)):
+for nombre, reg in (('TikTok (borradores)', tt_done),):
     cola = [k for k in publicos if k not in reg]
     hechos_hoy = [k for k, v in reg.items() if v.get('date') == hoy.isoformat()]
     if cola and not hechos_hoy:

@@ -1385,9 +1385,11 @@ def estado(imprimir=True):
     publicos = [k for k, v in done.items() if v.get('youtube_id') and
                 dt.datetime.fromisoformat((v.get('publish_at') or (v.get('date', hoy) + 'T00:00:00Z'))
                                           .replace('Z', '+00:00')) <= t]
-    ig, ttd = leer('ig_done.json', {}), leer('tt_done.json', {})
+    import cola_ig
+    igp, ttd = cola_ig.pendientes(), leer('tt_done.json', {})
     L += ['', '## Otras colas',
-          f'Instagram: {len([k for k in publicos if k not in ig])} públicos en YouTube sin subir a Instagram',
+          f'Instagram: {len(igp)} en cola ({", ".join(k for k, _ in igp) or "nada"})' +
+          (f'  ⚠️ {cola_ig.problema()}' if cola_ig.problema() else ''),
           f'TikTok (borradores del workflow): {len([k for k in publicos if k not in ttd and num(k) >= 4])} sin mandar']
     ttr = leer('tt_resubir.json', [])
     if ttr:  # resubida mensual de los mejores (mejores.py): falta programarlos en TikTok

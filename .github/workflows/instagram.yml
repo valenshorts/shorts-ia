@@ -1,29 +1,26 @@
 name: Solo Instagram
 
-# Cola de Instagram: en cada horario sube UN video que ya es público en YouTube y todavía no está en Instagram
-# (el más viejo primero). Así no se suben todos juntos. Lo subido queda anotado en ig_done.json.
-# A mano: Actions → Solo Instagram → Run workflow. Vacío = el próximo de la cola; o números (ej: 007,008).
+# Cola de Instagram: sube de a UN video, el más viejo que ya salió en YouTube O en TikTok y falta en Instagram.
+# Qué entra, cuánto se espera entre dos y en qué horario: todo está en cola_ig.py (lo usan también control.py y canal.py).
+# 24/12: antes copiaba solo a YouTube y al bajar YouTube a 1 por día, Instagram se quedó en 1 por día.
+# GitHub se saltea horarios seguido: por eso se mira la cola cada media hora y ADEMÁS cada vez que termina otro workflow.
+# Mirar no sube nada: cola_ig.py decide. Si una subida falla, la corrida queda en ROJO (antes quedaba en verde).
+# A mano: Actions → Solo Instagram → Run workflow. Vacío = el próximo de la cola; o números (ej: 204,205).
 on:
   schedule:
-    # Horarios variados: 5 turnos en minutos distintos (hora AR) y además una espera al azar de 0 a 45 min
-    # en cada corrida, así nunca sale a la misma hora. Cada turno sube UN video de la cola.
-    - cron: "37 13 * * *"   # ~10:37-11:20 AR
-    - cron: "11 16 * * *"   # ~13:11-13:55 AR
-    - cron: "48 19 * * *"   # ~16:48-17:30 AR
-    - cron: "23 22 * * *"   # ~19:23-20:10 AR
-    - cron: "6 1 * * *"     # ~22:06-22:50 AR
-    # 10/12: RESPALDO cada hora (10:52 a 00:52 AR). GitHub a veces se saltea turnos (el 09/12 se comió 4 seguidos).
-    # Solo sube si la cola está atrasada (más de 5) o si pasaron 4 h sin subir nada, y nunca a menos de 1 h del último.
-    - cron: "52 13-23,0-3 * * *"
+    - cron: "7,37 13-23 * * *"   # 10:07 a 20:37 AR
+    - cron: "7,37 0-3 * * *"     # 21:07 a 00:37 AR
+  workflow_run:
+    workflows: ["Short diario", "TikTok", "Canal de truco (subida diaria)"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       videos:
-        description: "Números de idea separados por coma (ej: 007,008). Vacío = el próximo de la cola."
+        description: "Números de idea separados por coma (ej: 204,205). Vacío = el próximo de la cola."
         required: false
         default: ""
 
 permissions:
-  actions: read
   contents: write
 
 concurrency:
@@ -33,17 +30,16 @@ concurrency:
 jobs:
   instagram:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 90
     steps:
-      - name: Espera al azar (horario variado)
-        if: github.event_name == 'schedule'
-        run: |
-          if [ "${{ github.event.schedule }}" = "52 13-23,0-3 * * *" ]; then s=$(( RANDOM % 900 )); else s=$(( RANDOM % 2700 )); fi
-          echo "Espero $((s/60)) min"; sleep $s
-
       - uses: actions/checkout@v4
         with:
-          ref: main  # lo más nuevo DESPUÉS de la espera (si no, ig_done.json puede estar viejo y repetir un video)
+          ref: main
+          # Solo lo que usa: el repo pesa ~10 GB. El video se baja después, de a uno.
+          sparse-checkout: |
+            /*
+            !/*/
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v5
         with:
@@ -53,86 +49,41 @@ jobs:
         id: cola
         env:
           VIDEOS: ${{ github.event.inputs.videos }}
-          SCHED: ${{ github.event.schedule }}
-        run: |
-          python - <<'PY'
-          import json, os, time, calendar
-          from pathlib import Path
-          now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-          done = json.loads(Path("done.json").read_text(encoding="utf-8"))
-          ig = json.loads(Path("ig_done.json").read_text(encoding="utf-8")) if Path("ig_done.json").exists() else {}
-          fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
-          pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
-          manual = os.environ.get("VIDEOS", "").strip()
-          largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo") or i.get("solo_youtube")}
-          pend = [k for k in pend if k not in largos]
-          print(f"[ig] Pendientes en la cola ({len(pend)}): {pend or 'ninguno'}")
-          # Minutos desde la última subida (ts lo anota crosspost.py desde el 10/12; los viejos no tienen y cuentan como viejos)
-          ts = [calendar.timegm(time.strptime(v["ts"], "%Y-%m-%dT%H:%M:%SZ")) for v in ig.values() if v.get("ts")]
-          mins = (time.time() - max(ts)) / 60 if ts else 9999
-          print(f"[ig] Última subida hace {mins:.0f} min")
-          sched = os.environ.get("SCHED", "")
-          ok = bool(pend)
-          if sched == "52 13-23,0-3 * * *":  # respaldo: solo si hay atraso, y a más de 1 h de la última
-              ok = ok and (len(pend) > 5 or mins >= 240) and mins >= 60
-              print(f"[ig] Turno de respaldo: {'subo' if ok else 'no hace falta'}")
-          elif sched:  # turno normal: no pegado a una subida de respaldo
-              ok = ok and mins >= 40
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"hay={'1' if (ok or manual) else ''}\n")
-          PY
+        run: python cola_ig.py --decidir
 
-      - name: Bajar los videos
-        if: steps.cola.outputs.hay == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p dl
-          for r in $(gh run list -R "${{ github.repository }}" -w diario.yml --limit 120 --json databaseId -q '.[].databaseId'); do
-            gh run download "$r" -R "${{ github.repository }}" -n short -D "dl/$r" 2>/dev/null || true
-          done
-          find dl -name "*.mp4"
+      - name: Espera al azar (horario variado)
+        if: steps.cola.outputs.ids != '' && github.event_name != 'workflow_dispatch'
+        run: s=$(( RANDOM % 1500 )); echo "Espero $((s/60)) min"; sleep $s
 
       - name: Subir a Instagram
-        if: steps.cola.outputs.hay == '1'
+        if: steps.cola.outputs.ids != ''
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}  # clave para leer ig_token.enc
-          GH_TOKEN: ${{ github.token }}  # para alojar el video en un release del repo
-          VIDEOS: ${{ github.event.inputs.videos }}
+          GH_TOKEN: ${{ github.token }}  # para bajar el video y alojarlo en un release del repo
+          IDS: ${{ steps.cola.outputs.ids }}
         run: |
           python - <<'PY'
-          import json, os, re, shutil, subprocess, time
+          import json, os, re, subprocess, time
           from pathlib import Path
-          found = {}
-          for f in sorted(Path("dl").rglob("short_*.mp4"), key=lambda p: int(p.relative_to("dl").parts[0])):  # gana la corrida más nueva
-              found[re.search(r"short_(\d+[a-z0-9]*)\.mp4", f.name).group(1)] = f  # con letra: 097b, 112b
-          # 08/12: a Instagram va el video COMPLETO del repo (manual/<id>.mp4): YouTube puede llevar el corto de
-          # manual/yt/, y además así no depende de los 14 días que GitHub guarda las corridas
-          for f in Path("manual").glob("*.mp4"):
-              found[f.stem] = f
-          done = json.loads(Path("done.json").read_text(encoding="utf-8"))
-          igp = Path("ig_done.json")
-          ig = json.loads(igp.read_text(encoding="utf-8")) if igp.exists() else {}
-          want = [v.strip().zfill(3) for v in os.environ.get("VIDEOS", "").split(",") if v.strip()]
-          if not want:  # cola: el más viejo que falte y que todavía se pueda bajar (GitHub guarda 14 días)
-              now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())  # solo los que ya son públicos en YouTube
-              fail = json.loads(Path("ig_fail.json").read_text(encoding="utf-8")) if Path("ig_fail.json").exists() else {}
-              largos = {i["id"] for i in json.load(open("ideas.json", encoding="utf-8")) if i.get("largo") or i.get("solo_youtube")}  # 09/12: los recopilados largos no van a Reels
-              pend = sorted(k for k, v in done.items() if v.get("youtube_id") and v.get("style") == "manual" and k not in ig and k not in largos and v.get("publish_at", "") <= now and fail.get(k, {}).get("n", 0) < 3)
-              for k in pend:
-                  if k not in found:
-                      print(f"[ig] {k} ya no está para bajar (más de 14 días): lo salteo"); continue
-                  want = [k]; break
-          ideas = {i["id"]: i for i in json.load(open("ideas.json", encoding="utf-8"))}
+          ideas = {str(i["id"]): i for i in json.load(open("ideas.json", encoding="utf-8"))}
           norm = lambda w: re.sub(r"[^\wáéíóúñü]", "", w.lower())
           out = Path("output"); out.mkdir(exist_ok=True)
+          want = os.environ["IDS"].split(",")
           for n, iid in enumerate(want):
-              if iid not in found:
-                  print(f"[ig] No encontré el video {iid} (GitHub guarda los videos 14 días)"); continue
-              idea = ideas[iid]
-              shutil.copy(found[iid], out / found[iid].name)
+              idea = ideas.get(iid)
+              f = out / f"{iid}.mp4"
+              # el video COMPLETO del repo (manual/<id>.mp4), el mismo de TikTok
+              with open(f, "wb") as h:
+                  r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/manual/{iid}.mp4",
+                                      "-H", "Accept: application/vnd.github.raw"], stdout=h)
+              if not idea or r.returncode or f.stat().st_size < 100_000:
+                  print(f"::error::No pude bajar manual/{iid}.mp4 (o no está en ideas.json)")
+                  p = Path("ig_fail.json"); d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+                  d[iid] = {"n": d.get(iid, {}).get("n", 0) + 1, "last": time.strftime("%Y-%m-%d"), "err": "sin video en manual/"}
+                  p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+                  continue
               tags = " ".join("#" + norm(t) for t in idea.get("tags", []) if norm(t))
               first = re.split(r"(?<=[.!?])\s+", idea["narration"].strip())[0]
               # 08/12: el texto estilo TikTok ("Este bicho…", con remate y pregunta) rinde más; si no hay, el de antes
@@ -141,7 +92,7 @@ jobs:
                      + f"Seguinos para un dato nuevo cada día 🤯\n\n"
                      + (f"{idea['credito']}\n\n" if idea.get("credito") else "")
                      + f"{tags} #curiosidades #sabiasque #datoscuriosos")
-              (out / "meta.json").write_text(json.dumps({"id": iid, "file": found[iid].name, "caption": cap},
+              (out / "meta.json").write_text(json.dumps({"id": iid, "file": f.name, "caption": cap},
                                                          ensure_ascii=False), encoding="utf-8")
               print(f"[ig] Subiendo {iid}: {idea['title']}", flush=True)
               subprocess.run(["python", "crosspost.py"])
@@ -150,7 +101,7 @@ jobs:
           PY
 
       - name: Anotar lo subido
-        if: steps.cola.outputs.hay == '1'
+        if: always() && steps.cola.outputs.ids != ''
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
@@ -164,3 +115,16 @@ jobs:
             sleep 15
           done
           [ -n "$ok" ] || { echo "::error::No se pudo guardar el registro de lo subido"; exit 1; }
+
+      - name: ¿Subió de verdad?
+        if: steps.cola.outputs.ids != ''
+        env:
+          IDS: ${{ steps.cola.outputs.ids }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          ig = json.load(open("ig_done.json", encoding="utf-8"))
+          faltan = [k for k in os.environ["IDS"].split(",") if k not in ig]
+          if faltan:
+              sys.exit(f"::error::Instagram NO subió: {', '.join(faltan)} (mirar el paso anterior)")
+          PY

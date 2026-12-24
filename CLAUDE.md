@@ -115,6 +115,9 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
   (22/12): estrella de mar (155 mil TT), pollo Mike (94 mil TT, casi), pato zambullidor (180 mil IG). `resumen.py` las lista.
 - **Guiño local** en 1 de cada 4 (el calamar de Platense hizo 383 mil).
 - **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
+- **Cola de Instagram = `cola_ig.py`** (24/12): entra todo lo que ya salió en YouTube **o en TikTok** (según `tt marcar`), lo que pase
+  primero; no depende del ritmo de YouTube. Hasta 4 por día, 10:00 a 01:00 AR, 2 h y media entre dos. `python3 cola_ig.py` la muestra.
+  Quedan afuera `solo_youtube`, `largo`, los que están en pausa y `no_publicar`. No volver a escribir esa lógica en otro archivo.
 
 ## Mejoras del 09/12
 - **Recopilado largo** (`canal.py recopilado`): "Los 10 bichos más hijos de puta", #10→#1 con placas animadas, sin voz
