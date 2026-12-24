@@ -1,2 +1,2 @@
-RUN=51019833009
-# partido corregido (a6b) con voces; cartel con los dos que vieron la seña, 22/12
+RUN=51463669045
+# partido nuevo (a6c): sin parlante encima de los paneles y sin nombres sobre las caras en el pica pica, 24/12

@@ -684,6 +684,8 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     cartas = [c for c in m["cartas"][k] if c in quedan]
     afuera = m["duelo"] and k not in m["act"] and s.get("tipo") != "reparto"   # pica pica: este mano a mano no lo juega
     if afuera:
+        if act != k and not VERT:
+            return                  # 24/12: en el pica pica, los que no juegan no tienen panel (el nombre caía sobre las caras)
         cartas = []
     if act == k:      # recuadro de turno: cuadrado, del color del jugador, que late apenas
         pul = 0.5 + 0.5 * math.sin(t * 6)
@@ -864,7 +866,10 @@ def rect_panel(k):
     """Lo máximo que ocupa el panel de k: nombre, 3 cartas, recuadro de turno con su brillo y el parlante."""
     x0, y0, w = caja_panel(k)
     hc = int(round(CP * 1.54))
-    extra = PARL_W + 12            # el parlante puede salir del lado del nombre
+    # 24/12: el largo de verdad del apodo con el nombre entre paréntesis y el parlante (antes quedaba corto)
+    d_ = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    largo = 46 + 12 + PARL_W + d_.textlength(APODO[k], font=fuente("silkb", 20)) + d_.textlength(f" ({NOMBRE_REAL[k]})", font=fuente("vt", 28))
+    extra = max(0, math.ceil(largo) - w)
     lado = PANEL[k][0]
     g = 9 + 12                     # pad del recuadro + lo que se ve del brillo
     xa = x0 - g - (0 if lado == "izq" else extra)
@@ -1183,6 +1188,12 @@ def toma_alta(s, t, tl, D):
                 base = parche(base, mesa_js(n), u_m)
         else:
             base = foto(mesa_still(n))
+    mz = zoom_alta(s, t, tl, D)
+    return zoom(base, *mz).convert("RGBA"), cam, mz
+
+def zoom_alta(s, t, tl, D):
+    n = s["mano_n"]
+    cam, sm = CAM[cam_alta(n)], seg_muestra(n)
     # deriva lenta y continua (depende del tiempo del video, no del segmento): la mesa nunca queda quieta
     zb = 1.03 + 0.025 * math.sin(t * 0.35)
     xb = 0.5 + 0.012 * math.sin(t * 0.23)
@@ -1203,7 +1214,7 @@ def toma_alta(s, t, tl, D):
         cx, cy = xb + 0.03 * u, 0.5 - 0.02 * u
     else:
         z, cx, cy = zb, xb, 0.5
-    return zoom(base, z, cx, cy).convert("RGBA"), cam, (z, cx, cy)
+    return z, cx, cy
 
 def toma_pov(s, t, tl, D):
     """Primera persona del que escucha: sus cartas adelante y el compañero enfrente, hablándole."""
@@ -1222,21 +1233,45 @@ def toma_lenta(s, t, tl):
     d.rectangle((0, 0, W, al), fill=(0, 0, 0, 255)); d.rectangle((0, H - al, W, H), fill=(0, 0, 0, 255))
     return lz
 
-def parlante_cabeza(lz, cam, mz, k, t):
+_LADO_PARL = {}
+def lado_parlante(s):
+    """24/12: de qué lado de la cabeza va el parlante en toda la línea. Nunca encima de un panel, del anotador ni de
+    las cartas jugadas en ningún momento de la toma (la cámara se mueve). Si no hay lugar, no va: ya está el del panel."""
+    if s.get("muestra"):
+        return None                       # "N en mesa": la mirada va a las cartas; el parlante del panel alcanza
+    if s["t0"] in _LADO_PARL:
+        return _LADO_PARL[s["t0"]]
+    k, D = s["quien"], s["t1"] - s["t0"]
+    ocupado = [rect_panel(q) for q in JUG] + [(W - 260, 0, W, 430), (0, 0, 520, 300)]
+    lugares = {l: True for l in ("arriba", "afuera", "adentro")}
+    for i in range(9):
+        t = s["t0"] + D * i / 8
+        mz = zoom_alta(s, t, t - s["t0"], D)
+        for l in lugares:
+            x, y = lugar_parlante(CAM[cam_alta(s["mano_n"])], mz, k, l)
+            c = (x - 45, y - 60, x + 45, y + 10)
+            if any(_pisa(c, o) for o in ocupado) or c[1] < 4 or c[0] < 4 or c[2] > W - 4:
+                lugares[l] = False
+    cz = _cam_zoom(CAM[cam_alta(s["mano_n"])], zoom_alta(s, s["t0"], 0, D))
+    orden = ["afuera", "arriba"] if cz(cabeza(k))[0][1] > H * 0.25 else ["arriba", "afuera"]
+    if not s.get("muestra"):
+        orden.append("adentro")          # adentro caería sobre las cartas del tanto
+    _LADO_PARL[s["t0"]] = next((l for l in orden if lugares[l]), None)
+    return _LADO_PARL[s["t0"]]
+
+def lugar_parlante(cam, mz, k, lado):
     cz = _cam_zoom(cam, mz)
-    (x, y), _ = cz(cabeza(k))
-    if y > H * 0.25:      # los de adelante: al costado de la cabeza, así no cae sobre el que está detrás
-        (xh, yh), _ = cz(Pw(k, JUG[k][1], 1.62))
-        afuera = 150 if xh > W / 2 else -150
-        ocupado = [(x0 - 40, y0 - 20, x0 + w + 40, y0 + 70) for x0, y0, w in (caja_panel(q) for q in JUG)]
-        ocupado += [(W - 260, 0, W, 430), (0, 0, 440, 300)]          # anotador y cartas jugadas
-        def libre(px, py):
-            r = (px - 45, py - 60, px + 45, py + 10)
-            return all(r[2] < a or r[0] > c or r[3] < b or r[1] > e for a, b, c, e in ocupado)
-        for dx in (afuera, -afuera):            # nunca encima de un recuadro de nombre (pedido 18/12)
-            if libre(xh + dx, yh + 40):
-                x, y = xh + dx, yh + 40
-                break
+    if lado == "arriba":
+        return cz(cabeza(k))[0]
+    (xh, yh), _ = cz(Pw(k, JUG[k][1], 1.62))
+    dx = 150 if xh > W / 2 else -150
+    return xh + (dx if lado == "afuera" else -dx), yh + 40
+
+def parlante_cabeza(lz, cam, mz, s, t):
+    lado = lado_parlante(s)
+    if lado is None:
+        return
+    x, y = lugar_parlante(cam, mz, s["quien"], lado)
     d = ImageDraw.Draw(lz)
     sc = 2.2
     capa = Image.new("RGBA", (90, 70), (0, 0, 0, 0))
@@ -1325,7 +1360,7 @@ def cuadro(nf):
         vuelo_carta(lz, cam, s, t, mz)
     hab = habla_de(s, t)
     if hab and s["quien"] in JUG and not s.get("piensa"):
-        parlante_cabeza(lz, cam, mz, s["quien"], t)
+        parlante_cabeza(lz, cam, mz, s, t)
     viva = s if tp == "baza" else None
     hud(ov, s, t, pts, p_ant, u_p, baza_viva=viva)
     if tp == "baza":
