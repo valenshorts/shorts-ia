@@ -1,0 +1,8 @@
+{
+ "id": "yXn4r-KX1Bg",
+ "url": "https://youtu.be/yXn4r-KX1Bg",
+ "privacidad": "public",
+ "calidad": "hd",
+ "dura": "PT11M32S",
+ "miniatura": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=yXn4r-KX1Bg&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't h"
+}
