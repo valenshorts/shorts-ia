@@ -12,9 +12,13 @@ permissions:
   actions: read
 
 jobs:
-  montaje:
+  # 24/12: la imagen se arma repartida en 6 máquinas y al final se junta con el sonido
+  trozo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        k: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +48,7 @@ jobs:
           merge-multiple: true
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
-      - name: Montaje
+      - name: Montaje (trozo ${{ matrix.k }} de 6)
         env:
           R6: ${{ github.workspace }}/r6
           PARTIDO: a6c_partido.json
@@ -54,9 +58,64 @@ jobs:
         run: |
           (cd truco3d/prueba4 && MANOS=999 python3 render6.py)
           mkdir -p salida
+          TROZO=${{ matrix.k }}/6 python3 truco3d/prueba4/montaje6.py demo/truco/a6c_partido/voces salida/a6.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trozo-${{ matrix.k }}
+          path: salida/*.mp4
+          retention-days: 3
+          compression-level: 0
+
+  montaje:
+    needs: trozo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/a6c_partido/lineas.json
+            demo/truco/a6c_partido/voces
+            demo/truco/a6c_partido/video
+            demo/truco/sonidos
+          filter: blob:none
+      - name: Traer lo último de la rama de trabajo (voces, guion y montaje)
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin truco-a6-yanquis
+          git checkout FETCH_HEAD -- truco3d demo/truco/a6c_partido/lineas.json demo/truco/a6c_partido/voces
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar
+        run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          . truco3d/prueba4/montaje6.txt; echo "RUN=$RUN" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r6-*
+          path: r6
+          merge-multiple: true
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trozo-*
+          path: salida
+          merge-multiple: true
+      - name: Montaje
+        env:
+          R6: ${{ github.workspace }}/r6
+          PARTIDO: a6c_partido.json
+          GUION: lineas_a6c
+          CARPETA_VOCES: a6c_partido
+          PARTES: "4"
+        run: |
+          (cd truco3d/prueba4 && MANOS=999 python3 render6.py)
           V=demo/truco/a6c_partido/voces
           HOJA=1 python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
-          python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
+          UNIR=6 python3 truco3d/prueba4/montaje6.py $V salida/a6.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 salida/a6.mp4
           ffmpeg -hide_banner -nostats -i salida/a6.mp4 -af ebur128 -f null - 2>&1 | tail -12
       - name: Guardar

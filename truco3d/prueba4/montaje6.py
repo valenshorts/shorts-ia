@@ -1904,11 +1904,18 @@ if __name__ == "__main__":
         ff.stdin.close(); ff.wait(); os.remove(wav)
         sys.exit()
     partes = int(os.environ.get("PARTES", "4"))
-    NF = int(TOTAL * FPS)
-    wav = audio()
+    NF = int(min(TOTAL, float(os.environ.get("HASTA", TOTAL))) * FPS)      # HASTA=4: prueba corta
+    # 24/12: el montaje se reparte en varias máquinas. TROZO=k/n: solo la imagen de esa parte (SALIDA.kk.mp4);
+    # UNIR=n: junta las n partes que ya están y le pone el sonido
+    F0, F1 = 0, NF
+    trozo, unir = os.environ.get("TROZO"), os.environ.get("UNIR")
+    if trozo:
+        k_, n_ = (int(x) for x in trozo.split("/"))
+        F0, F1 = NF * k_ // n_, NF * (k_ + 1) // n_
+    wav = None if trozo else audio()
     import multiprocessing as mp
     def hacer(p):
-        a, b = NF * p // partes, NF * (p + 1) // partes
+        a, b = F0 + (F1 - F0) * p // partes, F0 + (F1 - F0) * (p + 1) // partes
         out = f"{SALIDA}.p{p}.mp4"
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
@@ -1917,10 +1924,20 @@ if __name__ == "__main__":
             ff.stdin.write(cuadro(n).tobytes())
         ff.stdin.close(); ff.wait()
         return out
-    with mp.get_context("fork").Pool(partes) as pool:
-        outs = pool.map(hacer, range(partes))
+    if unir:
+        outs = [f"{SALIDA}.{k_:02d}.mp4" for k_ in range(int(unir))]
+        assert all(os.path.exists(o) for o in outs), [o for o in outs if not os.path.exists(o)]
+    else:
+        with mp.get_context("fork").Pool(partes) as pool:
+            outs = pool.map(hacer, range(partes))
     lista = SALIDA + ".txt"
     open(lista, "w").write("".join(f"file '{os.path.abspath(o)}'\n" for o in outs))
+    if trozo:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy",
+                        f"{SALIDA}.{k_:02d}.mp4"], check=True)
+        for o in outs + [lista]:
+            os.remove(o)
+        print("OK trozo", trozo); sys.exit()
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-i", wav,
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", SALIDA],
                    check=True)
