@@ -23,6 +23,10 @@ on:
         description: "Ids de la cola cuya descripción en YouTube hay que rehacer (opcional)"
         required: false
         default: ""
+      publicar_ya:
+        description: "Ids ya programados que tienen que salir ahora: pasan a público (no sube nada nuevo)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -50,6 +54,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           POR_CORRIDA: ${{ github.event.inputs.cuantos }}
           ARREGLAR_DESC: ${{ github.event.inputs.arreglar_desc }}
+          PUBLICAR_YA: ${{ github.event.inputs.publicar_ya }}
           # en las corridas de solo Instagram no se sube nada nuevo a YouTube: solo comentarios/listas pendientes
           SOLO_ARREGLOS: ${{ (github.event.schedule == '5 15 * * *' || github.event.schedule == '35 19 * * *' || github.event.schedule == '35 23 * * *' || github.event.schedule == '15 0 * * *' || github.event.schedule == '15 1 * * *' || github.event.schedule == '15 2 * * *') && '1' || '' }}
         run: |

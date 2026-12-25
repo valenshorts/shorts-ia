@@ -173,7 +173,7 @@ def main():
     ahora_z = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     pend = [x for x in cola if (x['id'] not in subidos or a_reemplazar(x, subidos, ahora_z))
             and x.get('desde', '') <= hoy and archivo(x)]
-    if os.environ.get('SOLO_ARREGLOS'):
+    if os.environ.get('SOLO_ARREGLOS') or os.environ.get('PUBLICAR_YA'):
         pend = []
     sacar = [k for k, v in subidos.items() if v.get('desprogramar')]
     por_id = {x['id']: x for x in cola}
@@ -183,7 +183,8 @@ def main():
     retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
     minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
              and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
-    if not pend and not arreglos and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC'):
+    if not pend and not arreglos and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC') \
+            and not os.environ.get('PUBLICAR_YA'):
         print('Canal de truco: nada para subir'); return
     rt = token()
     if not rt:
@@ -222,6 +223,18 @@ def main():
             print(f'  descripción de {k} rehecha')
         except Exception as e:
             print(f'  no pude rehacer la descripción de {k} ({str(e)[:200]})')
+    for k in os.environ.get('PUBLICAR_YA', '').split():  # programado que él pide que salga ya: pasa a público (25/12)
+        if k not in subidos or subidos[k].get('publish_at', '') <= ahora_z:
+            print(f'  {k}: no está programado, no se toca'); continue
+        yt.videos().update(part='status', body={'id': subidos[k]['youtube_id'], 'status': {
+            'privacyStatus': 'public', 'selfDeclaredMadeForKids': False}}).execute()
+        st = yt.videos().list(part='status', id=subidos[k]['youtube_id']).execute()['items'][0]['status']
+        print(f"  {k}: {subidos[k]['youtube_id']} quedó {st}")
+        assert st['privacyStatus'] == 'public', st
+        subidos[k]['publish_at'] = ahora_z
+        sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        if k in por_id and subidos[k].get('comentado') is False and k not in arreglos:
+            arreglos.append(k)
     for k in minis:
         subidos[k]['miniatura'] = miniatura(yt, subidos[k]['youtube_id'], k)
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
