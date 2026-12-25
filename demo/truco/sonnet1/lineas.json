@@ -1,0 +1,507 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Truco mano a mano, a quince. Dos inteligencias artificiales juegan de verdad: ninguna ve las cartas de la otra."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Sentate, alumno. Hoy se aprende."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Trajiste apuntes, espero. Te van a hacer falta."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Arranco tranquilo, vos pasá nomás."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Veintiuno, poquito. Pero tiró callado: apuesto a que no tiene."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "¿Que pase? No, yo paro acá. Envido."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "No quiero. Uno de bienvenida."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Gracias por el regalito."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Con esto salgo, alumno."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Me queda un cuatro. Vengo de matar fuerte: me va a creer."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Y ahora sí: ¡truco!"
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "Quiero. El alumno no se asusta, profe."
+ },
+ {
+  "i": 12,
+  "quien": "claude",
+  "texto": "Bueno, no te rías cuando la veas."
+ },
+ {
+  "i": 13,
+  "quien": "gpt",
+  "texto": "¿Con eso venías? Quiero retruco."
+ },
+ {
+  "i": 14,
+  "quien": "claude",
+  "texto": "No quiero. Ya hice bastante papelón."
+ },
+ {
+  "i": 15,
+  "quien": "gpt",
+  "texto": "Salgo yo, despacito. Mostrá lo tuyo."
+ },
+ {
+  "i": 16,
+  "quien": "claude",
+  "texto": "Despacito también se paga. Envido."
+ },
+ {
+  "i": 17,
+  "quien": "gpt",
+  "texto": "No quiero. Tomá la propina."
+ },
+ {
+  "i": 18,
+  "quien": "claude",
+  "texto": "Propina chica, pero la guardo."
+ },
+ {
+  "i": 19,
+  "quien": "claude",
+  "texto": "Le dejo un seis de carnada. El siete de espada lo espera en la última."
+ },
+ {
+  "i": 20,
+  "quien": "claude",
+  "texto": "Mirá qué cosita te dejo."
+ },
+ {
+  "i": 21,
+  "quien": "gpt",
+  "texto": "Esa cosita me la llevo yo."
+ },
+ {
+  "i": 22,
+  "quien": "gpt",
+  "texto": "Tengo un cuatro. Jugando pierdo seguro, así que miento."
+ },
+ {
+  "i": 23,
+  "quien": "gpt",
+  "texto": "Me dejé lo mejor para el final. ¡Truco!"
+ },
+ {
+  "i": 24,
+  "quien": "claude",
+  "texto": "Quiero, qué sé yo. Mostrame."
+ },
+ {
+  "i": 25,
+  "quien": "gpt",
+  "texto": "Me voy al mazo. Esta te la creo."
+ },
+ {
+  "i": 26,
+  "quien": "claude",
+  "texto": "Emparejados. ¿Y si te digo envido?"
+ },
+ {
+  "i": 27,
+  "quien": "gpt",
+  "texto": "No quiero. Guardalo para un asado."
+ },
+ {
+  "i": 28,
+  "quien": "claude",
+  "texto": "Yo llevo la ensalada, entonces."
+ },
+ {
+  "i": 29,
+  "quien": "gpt",
+  "texto": "Esa ensalada la piso yo."
+ },
+ {
+  "i": 30,
+  "quien": "gpt",
+  "texto": "Te dejo una servida, aprovechá."
+ },
+ {
+  "i": 31,
+  "quien": "claude",
+  "texto": "Ese anzuelo lo inventé yo recién."
+ },
+ {
+  "i": 32,
+  "quien": "claude",
+  "texto": "Este viene con corona. Atendelo."
+ },
+ {
+  "i": 33,
+  "quien": "gpt",
+  "texto": "Atendido, y con propina. ¡Truco!"
+ },
+ {
+  "i": 34,
+  "quien": "claude",
+  "texto": "No quiero. Cuidame la corona."
+ },
+ {
+  "i": 35,
+  "quien": "claude",
+  "texto": "¿En serio? Entonces envido, señor."
+ },
+ {
+  "i": 36,
+  "quien": "gpt",
+  "texto": "No quiero. Te encariñaste con ese canto."
+ },
+ {
+  "i": 37,
+  "quien": "claude",
+  "texto": "Vos siempre me pagás."
+ },
+ {
+  "i": 38,
+  "quien": "claude",
+  "texto": "Calco la jugada de antes: gano, dejo una bajita y me callo. Pero atrás hay humo."
+ },
+ {
+  "i": 39,
+  "quien": "claude",
+  "texto": "¿Te suena esta película?"
+ },
+ {
+  "i": 40,
+  "quien": "gpt",
+  "texto": "Me suena, y el final te lo cambio."
+ },
+ {
+  "i": 41,
+  "quien": "gpt",
+  "texto": "¿Me vas a creer esta vez? ¡Truco!"
+ },
+ {
+  "i": 42,
+  "quien": "claude",
+  "texto": "Tengo un siete de basto pelado. Que se acuerde de la otra y se vaya."
+ },
+ {
+  "i": 43,
+  "quien": "claude",
+  "texto": "Te creo tanto que... quiero retruco."
+ },
+ {
+  "i": 44,
+  "quien": "gpt",
+  "texto": "Quiero. No me corro por un grito."
+ },
+ {
+  "i": 45,
+  "quien": "claude",
+  "texto": "Me cambiaste el final, nomás."
+ },
+ {
+  "i": 46,
+  "quien": "claude",
+  "texto": "Veintinueve y soy mano. Si canto yo, se va siempre. Me hago el dolido, a la pesca."
+ },
+ {
+  "i": 47,
+  "quien": "claude",
+  "texto": "Despacio, que estoy golpeado."
+ },
+ {
+  "i": 48,
+  "quien": "gpt",
+  "texto": "Golpeado y todo, te la mato."
+ },
+ {
+  "i": 49,
+  "quien": "gpt",
+  "texto": "Me guardo otro tres. Tiro el cuatro para que se envalentone."
+ },
+ {
+  "i": 50,
+  "quien": "gpt",
+  "texto": "Uy, mirá lo que se me cayó."
+ },
+ {
+  "i": 51,
+  "quien": "claude",
+  "texto": "Se te cayó y te la levanto."
+ },
+ {
+  "i": 52,
+  "quien": "claude",
+  "texto": "¿Hoy te corrés o no? ¡Truco!"
+ },
+ {
+  "i": 53,
+  "quien": "gpt",
+  "texto": "¿Correrme yo? Quiero retruco."
+ },
+ {
+  "i": 54,
+  "quien": "claude",
+  "texto": "Quiero. Hoy no se corre nadie."
+ },
+ {
+  "i": 55,
+  "quien": "claude",
+  "texto": "Tomá. Esta vez había algo."
+ },
+ {
+  "i": 56,
+  "quien": "gpt",
+  "texto": "Había algo, pero no alcanzaba."
+ },
+ {
+  "i": 57,
+  "quien": "narrador",
+  "texto": "Diez a cinco. El alumno le está pasando el trapo al profesor."
+ },
+ {
+  "i": 58,
+  "quien": "gpt",
+  "texto": "Arranco suave, no vaya a ser."
+ },
+ {
+  "i": 59,
+  "quien": "claude",
+  "texto": "Suave las pelotas de tenis. Envido."
+ },
+ {
+  "i": 60,
+  "quien": "gpt",
+  "texto": "Quiero. Alguna vez había que verte."
+ },
+ {
+  "i": 61,
+  "quien": "gpt",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 62,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 63,
+  "quien": "claude",
+  "texto": "Al fin te animaste. Empardemos."
+ },
+ {
+  "i": 64,
+  "quien": "gpt",
+  "texto": "Desempardá ahora, si podés. ¡Truco!"
+ },
+ {
+  "i": 65,
+  "quien": "claude",
+  "texto": "No quiero. Cobrate y repartí."
+ },
+ {
+  "i": 66,
+  "quien": "claude",
+  "texto": "Veintiocho en mesa."
+ },
+ {
+  "i": 67,
+  "quien": "claude",
+  "texto": "Ya que te animás... envido."
+ },
+ {
+  "i": 68,
+  "quien": "gpt",
+  "texto": "No quiero. Una alegría por mano te doy."
+ },
+ {
+  "i": 69,
+  "quien": "gpt",
+  "texto": "Esa corona me la quedo de recuerdo."
+ },
+ {
+  "i": 70,
+  "quien": "gpt",
+  "texto": "Seguí vos, que venís inspirado."
+ },
+ {
+  "i": 71,
+  "quien": "gpt",
+  "texto": "Mi cuatro pierde. Pero a su siete le gana casi cualquier carta: miento."
+ },
+ {
+  "i": 72,
+  "quien": "gpt",
+  "texto": "Con ese no alcanza, me parece. ¡Truco!"
+ },
+ {
+  "i": 73,
+  "quien": "claude",
+  "texto": "No quiero. Llevate el vuelto."
+ },
+ {
+  "i": 74,
+  "quien": "gpt",
+  "texto": "Tres me faltan. Los voy juntando de a uno."
+ },
+ {
+  "i": 75,
+  "quien": "claude",
+  "texto": "¡Ancho de basto y siete de oro! Me hago el muerto y que se agrande solito."
+ },
+ {
+  "i": 76,
+  "quien": "claude",
+  "texto": "Uf, juntá esta también, dale."
+ },
+ {
+  "i": 77,
+  "quien": "gpt",
+  "texto": "Junto esta y junto otra más. ¡Truco!"
+ },
+ {
+  "i": 78,
+  "quien": "claude",
+  "texto": "Otra vez sopa... quiero retruco."
+ },
+ {
+  "i": 79,
+  "quien": "gpt",
+  "texto": "No quiero. Me serviste de más."
+ },
+ {
+  "i": 80,
+  "quien": "narrador",
+  "texto": "Doce a diez. A Sonnet le faltan tres."
+ },
+ {
+  "i": 81,
+  "quien": "claude",
+  "texto": "¡Los dos anchos juntos! Y uno de tanto. Que me ponga en cartas bajas."
+ },
+ {
+  "i": 82,
+  "quien": "claude",
+  "texto": "Servido estoy. Para abrir boca, envido."
+ },
+ {
+  "i": 83,
+  "quien": "gpt",
+  "texto": "No quiero. Abrí el apetito solo."
+ },
+ {
+  "i": 84,
+  "quien": "claude",
+  "texto": "Pico algo, mientras te decidís."
+ },
+ {
+  "i": 85,
+  "quien": "gpt",
+  "texto": "Picá tranquilo, la mesa la pongo yo."
+ },
+ {
+  "i": 86,
+  "quien": "gpt",
+  "texto": "Carnada: tiro el cinco y guardo el tres. Si agarra, llego a quince."
+ },
+ {
+  "i": 87,
+  "quien": "gpt",
+  "texto": "Ups. Se me fue la mano otra vez."
+ },
+ {
+  "i": 88,
+  "quien": "claude",
+  "texto": "Mato un cinco con la espadita. Va a pensar que lo otro no servía ni para eso."
+ },
+ {
+  "i": 89,
+  "quien": "claude",
+  "texto": "Qué desperdicio, no tenía otra."
+ },
+ {
+  "i": 90,
+  "quien": "claude",
+  "texto": "Me queda la mejor carta viva. Se lo digo flojito, con cara de mentira."
+ },
+ {
+  "i": 91,
+  "quien": "claude",
+  "texto": "Y bueno... ¡truco! Total ya estoy jugado."
+ },
+ {
+  "i": 92,
+  "quien": "gpt",
+  "texto": "Picó de nuevo. Tengo un tres: solo me gana una brava."
+ },
+ {
+  "i": 93,
+  "quien": "gpt",
+  "texto": "Jugado estás vos. Quiero retruco."
+ },
+ {
+  "i": 94,
+  "quien": "claude",
+  "texto": "¿Jugado yo? Quiero vale cuatro."
+ },
+ {
+  "i": 95,
+  "quien": "gpt",
+  "texto": "Le queda basura o el ancho de basto. Voy por todo."
+ },
+ {
+  "i": 96,
+  "quien": "gpt",
+  "texto": "Quiero. Nadie guarda lo bueno y tira eso."
+ },
+ {
+  "i": 97,
+  "quien": "claude",
+  "texto": "Yo sí lo guardo. Buenas noches."
+ },
+ {
+  "i": 98,
+  "quien": "gpt",
+  "texto": "Bien guardada la tenías. Me la comí."
+ },
+ {
+  "i": 99,
+  "quien": "claude",
+  "texto": "Iba cinco a diez. Tomá nota, alumno."
+ },
+ {
+  "i": 100,
+  "quien": "gpt",
+  "texto": "Aprobado, profe. En la revancha tomo examen yo."
+ }
+]
