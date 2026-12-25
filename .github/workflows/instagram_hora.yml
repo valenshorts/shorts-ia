@@ -1,0 +1,46 @@
+name: Instagram a hora exacta
+
+# 25/12 (Valentín): la API de Instagram no deja programar y los horarios de GitHub se atrasan o se saltean.
+# Este workflow mira ideas.json: si hay un video con "publicar_ar" en las próximas 5 h, ESPERA prendido hasta esa hora
+# y lanza "Solo Instagram" con ese video. Todo en GitHub: no hace falta ninguna compu ni ningún chat.
+# Arranca solo al cambiar ideas.json y cada 2 horas. No publica nada por su cuenta.
+on:
+  push:
+    branches: [main]
+    paths: [ideas.json, .github/workflows/instagram_hora.yml]
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: instagram-hora
+  cancel-in-progress: true  # el más nuevo lee la lista actualizada y sigue esperando
+
+jobs:
+  esperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/*/
+          sparse-checkout-cone-mode: false
+      - id: prox
+        run: python3 cola_ig.py --proximo-exacto
+      - name: Esperar la hora y lanzar
+        if: steps.prox.outputs.id != '' && fromJSON(steps.prox.outputs.faltan) < 18000
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.prox.outputs.id }}
+          FALTAN: ${{ steps.prox.outputs.faltan }}
+        run: |
+          s=$(( FALTAN - 60 )); [ $s -gt 0 ] && { echo "Espero $((s/60)) min para el $ID"; sleep $s; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/instagram.yml/dispatches" -f ref=main -f "inputs[videos]=$ID"
+          echo "Lanzado Instagram con el $ID"

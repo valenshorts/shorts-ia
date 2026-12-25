@@ -125,6 +125,8 @@ arena del Caribe 51 mil, Bora 47 mil, ácaros 46 mil; los bichos sin "vos" 20-25
 - **Instagram** sube el video COMPLETO del repo con el texto `tiktok` (el panda hizo 43.600 vistas en IG).
 - **Cola de Instagram = `cola_ig.py`** (24/12): entra todo lo que ya salió en YouTube **o en TikTok** (según `tt marcar`), lo que pase
   primero; no depende del ritmo de YouTube. Hasta 5 por día, 10:00 a 01:00 AR, 2 h y media entre dos. `python3 cola_ig.py` la muestra.
+  **Hora exacta** (25/12): `"publicar_ar": "2026-12-25 20:00"` en ideas.json. YouTube queda programado e Instagram lo lanza solo
+  `instagram_hora.yml` (espera prendido en GitHub). Nunca usar un chat ni un recordatorio de Claude para publicar.
   Quedan afuera `largo`, los que están en pausa y `no_publicar`. No volver a escribir esa lógica en otro archivo.
 
 ## Mejoras del 09/12

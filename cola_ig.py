@@ -126,10 +126,18 @@ if __name__ == "__main__":
     print(f"[ig] Cola ({len(pend)}): " + (", ".join(f"{k} (salió {t.astimezone(AR):%d/%m %H:%M})" for k, t in pend) or "vacía"))
     k, motivo = decidir()
     print(f"[ig] Decisión: {k or 'nada'} ({motivo})")
+    if "--proximo-exacto" in sys.argv:  # lo usa instagram_hora.yml: "id segundos" del próximo de hora exacta
+        ya = datetime.now(timezone.utc)
+        fut = [(i, int((t - ya).total_seconds())) for i, t in exactos(ya) if t > ya]
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"id={fut[0][0] if fut else ''}\nfaltan={fut[0][1] if fut else 0}\n")
+        print("Próximo de hora exacta:", fut[0] if fut else "ninguno")
+        sys.exit()
     if "--decidir" in sys.argv:
-        manual = [v.strip().zfill(3) for v in os.environ.get("VIDEOS", "").split(",") if v.strip()]
+        pedidos = [v.strip().zfill(3) for v in os.environ.get("VIDEOS", "").split(",") if v.strip()]
+        manual = [v for v in pedidos if v not in leer("ig_done.json", {})]  # nunca dos veces el mismo video
         if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
-            k = ",".join(manual) or (pend[0][0] if pend else "")  # a mano: sin esperar horario
+            k = ",".join(manual) if pedidos else (pend[0][0] if pend else "")  # a mano: sin esperar horario
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"ids={k or ''}\n")
             f.write(f"exacto={int(motivo == 'hora exacta')}\n")  # sin espera al azar
