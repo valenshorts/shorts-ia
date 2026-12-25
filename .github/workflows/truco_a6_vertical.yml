@@ -130,6 +130,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}      # la punta de la rama: si otra corrida guardó antes, no choca
           sparse-checkout: truco3d/prueba4
           filter: blob:none
       - uses: actions/download-artifact@v4
