@@ -132,3 +132,4 @@ if __name__ == "__main__":
             k = ",".join(manual) or (pend[0][0] if pend else "")  # a mano: sin esperar horario
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"ids={k or ''}\n")
+            f.write(f"exacto={int(motivo == 'hora exacta')}\n")  # sin espera al azar

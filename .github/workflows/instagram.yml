@@ -10,6 +10,7 @@ on:
   schedule:
     - cron: "7,37 13-23 * * *"   # 10:07 a 20:37 AR
     - cron: "7,37 0-3 * * *"     # 21:07 a 00:37 AR
+    - cron: "1,16 13-23 * * *"   # refuerzo para los de hora exacta ("publicar_ar" en ideas.json, 25/12)
   workflow_run:
     workflows: ["Short diario", "TikTok", "Canal de truco (subida diaria)"]
     types: [completed]
@@ -52,7 +53,7 @@ jobs:
         run: python cola_ig.py --decidir
 
       - name: Espera al azar (horario variado)
-        if: steps.cola.outputs.ids != '' && github.event_name != 'workflow_dispatch'
+        if: steps.cola.outputs.ids != '' && steps.cola.outputs.exacto != '1' && github.event_name != 'workflow_dispatch'
         run: s=$(( RANDOM % 1500 )); echo "Espero $((s/60)) min"; sleep $s
 
       - name: Subir a Instagram
