@@ -10,7 +10,8 @@ Las jugadas salen de truco-juego y las líneas de truco-guion.
 Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadro por cuadro lo que cambió, y nada se publica sin su OK.
 
 ## 1. Escena
-- Patio argentino con parrilla, mesa roja, sillas de plástico. Un vaso de fernet por jugador, la botella de fernet y la de gaseosa en la mesa. **Sin mate y sin marcas reales** (ni logos ni etiquetas copiadas).
+- **Un lugar distinto en cada partido**, para que no sea monótono. No repetir el del video anterior; anotar en el repo cuál usó cada uno. El patio con parrilla, mesa roja y sillas de plástico ya se usó. Cada lugar cambia fondo, mesa, luz, objetos y sonido de ambiente.
+- En todos: un vaso de fernet por jugador, la botella de fernet y la de gaseosa en la mesa. **Sin mate y sin marcas reales** (ni logos ni etiquetas copiadas).
 - **La hora avanza con el partido:** tarde, atardecer y noche con la guirnalda prendida (`G["hora"]` 0, 1, 2; `render6.hora(n)`). Todas las tomas de una mano usan la misma hora.
 - Caras con luz pareja. En Blender 5 el cielo trae su propio sol: `sun_disc = False`, o les corta la frente con una mancha blanca.
 
@@ -38,13 +39,14 @@ Valentín quiere videos sin un solo error. Antes de mostrarle algo se mira cuadr
 
 ## 4. Caras
 - Expresiones: normal, ceja, sudor, sorpresa, risa, pícaro, enojo. La cara acompaña lo que dice.
-- **La cabeza se renderiza aparte del fondo** (`capa`: fondo, cabeza y cuerpo) y el montaje la mueve suave sobre el cuello a 60 cuadros, con tres aperturas de boca según el volumen de la voz y pestañeo. Cuerpo y bufanda van adelante del pelo.
+- **La cabeza se renderiza aparte del fondo** (`capa`: fondo, cabeza y cuerpo) y el montaje la mueve sobre el cuello a 60 cuadros, con tres aperturas de boca según el volumen de la voz y pestañeo. **Nada de vaivén de un lado para el otro:** una persona no mueve así la cabeza. En reposo queda casi quieta (respiración mínima, parpadeo, mirada a las cartas o al que habla). Se mueve solo con motivo: girar para mirar a otro (eso está bien y se mantiene), asentir, inclinarse a ver una carta, reírse. Cada movimiento arranca, llega y se queda; nunca un ciclo que se repite, ni todos a la vez. Cuerpo y bufanda van adelante del pelo.
 - Mira para el lado de quien le habla (`hacia`). Si la línea es larga, a mitad se corta al que escucha.
 - Una reacción muda dura menos de un segundo.
+- **Personajes con más cuerpo:** hasta el 25/12/2026 cada uno era casi un disco y Valentín pidió mejorarlos. Que se lean como personas en la mesa: volumen, hombros, manos, ropa y gestos propios de cada uno. Mostrarle una prueba de los personajes antes de renderizar un partido entero.
 
 ## 5. Pantalla
 - Letra pixelada, texto blanco con borde negro, nombre en su color. Pensamientos entre paréntesis. Nada de carteles grandes.
-- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras), también en el cartel del 2do y el 3er mano a mano; los seis paneles se ven solo cuando se reparte; el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
+- **Panel de cada jugador:** alias y, chiquito, el nombre entre paréntesis: "EL CALCULADOR (Claude)". Al que le toca, recuadro y cartas encendidas. En el pica pica van solo los paneles de los dos que juegan (los otros nombres caían sobre las caras), también en el cartel del segundo y el tercer mano a mano; los seis paneles se ven solo cuando se reparte; el de otro aparece únicamente si habla. El parlante nunca pisa un panel, y en "N en mesa" va solo el del panel.
 - Arriba a la izquierda, las cartas jugadas; la que va ganando, brillante. Arriba a la derecha, el anotador crema con cuadraditos.
 - **Al anotar:** todo se oscurece menos el anotador, suena el toquecito, el número sube y dice cuánto, quién y por qué: "FALTA ENVIDO NO QUERIDA", "RETRUCO", "AL MAZO EN EL TRUCO", "AL MAZO SIN CANTAR". Si hubo más de un canto, va la cadena entera, para que se entienda la suma: "ENVIDO + REAL ENVIDO QUERIDO" y suma 5 ("real envido" solo parece que vale 3). Los números grandes van con la letra PixelNegrita: en la negrita original el 4 parece un 9.
 - Señas: solo la que ve un rival ("LA VIO QWEN") o la de mentira.

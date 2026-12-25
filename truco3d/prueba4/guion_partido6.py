@@ -29,7 +29,7 @@ UNI = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho",
        "veintinueve", "treinta", "treinta y uno", "treinta y dos", "treinta y tres"]
 
 # 19/12: los tantos (envido, real, falta) y el retruco se cantan sin ¡!, en tono normal; el truco puede ir con ¡!
-CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "¿Envido dijiste? Envido.", "REAL ENVIDO": "Real envido.",
+CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "¿Envido dijiste?", "REAL ENVIDO": "Real envido.",
              "FALTA ENVIDO": "Falta envido.", "TRUCO": "¡Truco!", "QUIERO RETRUCO": "Quiero retruco.",
              "QUIERO VALE CUATRO": "¡Quiero vale cuatro!", "ENVIDO Y TRUCO": "Envido y truco."}
 RECANTO = ["Y el truco, ¿van a querer?", "Y el truco, ¿lo quieren?", "¿Y el truco? ¿Van a querer?"]
@@ -380,7 +380,7 @@ for e in EV:
     # 25/12 (Valentín, 12:30 del a6e): subir el envido con "envido, envido" es de novato. Se dice una sola vez, o "¿envido
     # dijiste?" y ahí se sube
     if e.get("canto") == "ENVIDO ENVIDO":
-        regla(len(re.findall(r"envido", re.sub(r"¿[^?]*envido[^?]*\?", "", low))) == 1, ("para subir, 'envido' se dice una sola vez", e["mano"], tx))
+        regla(len(re.findall(r"envido", low)) == 1, ("para subir, 'envido' se dice una sola vez", e["mano"], tx))
     if e.get("canto") and e["canto"] != "REAL ENVIDO" and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
         regla("¡" not in tx and "!" not in tx, ("tantos sin ¡!", e["mano"], tx))
     regla(not any(f in low for f in FORZADO), ("recanto forzado", e["mano"], tx))

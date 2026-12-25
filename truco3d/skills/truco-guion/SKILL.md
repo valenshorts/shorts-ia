@@ -27,6 +27,8 @@ Buscar una apuesta o un chiste que abra, vuelva dos o tres veces y cierre el vid
 - **Compañeros entre ellos:** preguntan los tantos, se piden permiso, festejan, se reprochan.
 - **Rivales:** chicanas sobre lo que acaba de pasar en la mesa, nunca genéricas.
 - **Mentiras y teatro:** el que tiene mucho duda en voz alta ("Eh... dejame hacer la cuenta"), el que no tiene nada se agranda. El que mira se entera por el pensamiento o porque ve las cartas.
+- **Vivezas:** cada partido tiene varias (están en truco-juego) y el guion las hace lucir: la trampa se dice con naturalidad, el rival cae o duda, y después viene la discusión de mesa. En "tampoco quiero": "No quiero." / "¡Truco!" / "Tampoco... quiero." / "¿Cómo que quiero?" / "Yo no dije que no."
+- **Si un compañero dice que tiene algo, alguien le contesta:** se canta, o "¿lo canto entonces?". Nunca queda en el aire.
 - **Dónde va:** al repartir, después de una baza que duele, al anotar los puntos. En una jugada tensa, silencio.
 - Frases de menos de 45 letras. Cada una, distinta de todas las otras del video.
 - Ante un festejo o un golpe, una cara reaccionando sirve más que otra línea.
@@ -41,6 +43,7 @@ Buscar una apuesta o un chiste que abra, vuelva dos o tres veces y cierre el vid
 
 ## 5. Cantos
 - Los tantos y el retruco, sin signos de exclamación. "¡Truco!" y "¡Quiero vale cuatro!" sí.
+- **Envido envido:** el que sube dice "envido" una sola vez, porque el otro ya lo dijo. Repetirlo ("envido, envido") queda de novato. Mejor natural: "Envido." / "¿Envido, dijiste? Envido." no; alcanza con "¿Envido dijiste?" bien cargado, que ya cuenta como subir, o un "Envido" solo. El anotador muestra la cadena completa.
 - El que quiere el envido y canta primero, todo en una toma: "Quiero, veintisiete."
 - "Son buenas" una sola vez por equipo y sin decir el tanto. El que gana: "Treinta y dos en mesa."
 - Después de "Treinta y tres son mejores" nadie dice "paso": el rival contesta "Son buenas" y listo.
