@@ -43,6 +43,7 @@ G=V.get('mus',-25.5); tm*=10**((G+20)/20)
 lo=filt(tm,350,o=2); hi=filt(tm,4500,'high',o=2); me=tm-lo-hi
 D=lambda x:10**(x/20)
 MU=lo*D(-2.5*ev)[:,None]+me*D(-5.5*ev)[:,None]+hi*D(-4*ev)[:,None]; MU=MU*D(-5.5*ef)[:,None]
+if V.get('sin'): MU=MU*0+1e-7
 du=(1-.42*np.clip(ev,0,1))[:,None]; bed=BED*.95*du
 x=v+MU+fx+bed; print(TM,'voz',lufs(v),'mus',round(lufs(MU),1),'fx',lufs(fx),'amb',lufs(bed))
 x*=10**((-14.2-lufs(x))/20)*.5

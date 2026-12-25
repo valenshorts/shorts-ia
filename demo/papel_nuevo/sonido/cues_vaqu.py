@@ -1,0 +1,30 @@
+# vaquita: golpes sobre cada pata, cada punto y cada huevo. Los bailes quedan livianos: ahi manda la cancion
+A,B,Cc,D=5.17,10.85,14.4,17.95; BT=60/94
+ad('selva',0,-23,bus=BED,dur=5.1,fo=.2); ad('grillos',D,-24,bus=BED,dur=4.8,fo=.3)
+ad('brillo',.02,-9,r=1.3,dur=.35,fo=.1); ad('boom',.33,-3,pk=True,dur=.7,fo=.3); ad('punch',.33,-4,pk=True); ad('sweep',1.2,-9,pk=True)
+for i in range(6): ad('llave',1.36+i*.087,-5,pk=True,r=1+.09*i); ad('patitas',1.36+i*.087,-7,dur=.07,fo=.02)
+ad('whoosh',2.12,-7,pk=True)
+for i in range(7): ad('popb_%d'%(i%3+1),2.24+i*.106,-1,pk=True,r=.8+.09*i)
+ad('whoosh',3.22,-7,pk=True); ad('boing',3.3,-9,dur=.4,fo=.15); ad('brillo',3.35,-9)
+def pasos(t0,n):
+    for i in range(n): ad('goma',t0+i*BT/2,-13,r=1.0+.25*(i%2),dur=.12,fo=.04); ad('chasquido',t0+BT/4+i*BT/2,-9,pk=True,r=1+.08*(i%2))
+pasos(3.35,5)
+ad('sweep',A,-10,pk=True); ad('arpa',A+.1,-9,dur=1.2,fo=.4); ad('robin',A+1.25,-14,dur=.5,fo=.2)
+ad('sweep',A+2.05,-9,pk=True); N0=A+2.4
+ad('crujido',N0-.12,-5,dur=.2,fo=.05); ad('corcho_1',N0,1,pk=True); ad('rugido',N0+.05,-7,r=1.7,dur=.5,fo=.15)
+for i,e in enumerate((A+3.0,A+3.58,A+4.1,A+5.05)): ad('mordida',e,0,pk=True,r=.95+.06*i); ad('sandia',e,-7,pk=True,r=1.4); ad('patitas',e-.2,-9,dur=.18,fo=.04)
+for i in range(3): ad('juguete_%d'%(i+1),A+3.2+i*.5,-11,r=1.7,dur=.25,fo=.08)
+ad('trago',A+5.25,-3,dur=.35,fo=.1)
+ad('sweep',B,-10,pk=True); ad('whoosh',B+.24,-7,pk=True,r=1.3); ad('juguete_2',B+.34,-2,pk=True); ad('boing',B+.36,-8,dur=.6,fo=.2); ad('crit',B+.62,-9,pk=True,dur=.2,fo=.08)
+ad('sube',B+.95,-8,dur=.4,fo=.04); ad('spray',B+1.36,-2,dur=1.9,fo=.4); ad('verter',B+1.45,-7,r=1.3,dur=1.9,fo=.4); ad('splashs',B+2.0,1,pk=True); ad('barro_1',B+2.02,-3,pk=True)
+for i in range(5): ad('gota_%d'%(i%2+1),B+2.3+i*.22,-7,r=.9+.1*(i%3))
+ad('sweep',Cc,-10,pk=True); ad('espada',Cc+.25,-9,dur=.5,fo=.2); ad('succion',Cc+.85,-3,r=.9); ad('vientod',Cc+.9,-8,dur=1.55,fo=.2)
+for i in range(16): ad('popb_%d'%(i%3+1),Cc+1.0+i*.092,-9,pk=True,r=1.1+.05*(i%5)); 
+for i in range(4): ad('goma',Cc+1.1+i*.36,-11,r=.75-.06*i,dur=.3,fo=.1)
+ad('eructo',Cc+2.68,5,dur=.85,fo=.15); ad('temblor',Cc+2.68,-8,dur=.7,fo=.3)
+ad('sweep',D,-10,pk=True)
+for i in range(4): ad('madera',D+.36+i*.09,-6,pk=True,r=.9+.1*i)
+for t,g in((.05,-9),(.7,-12),(1.3,-12),(3.3,-13),(3.6,-13),(4.0,-12)): ad('explof',D+t,g,pk=True,dur=.8,fo=.4,r=1.2)
+ad('sube',D+1.36,-9,dur=.35,fo=.04); ad('ojota',D+1.75,2,pk=True); ad('whoosh',D+1.85,-5,pk=True); ad('chiflido',D+1.8,-10,dur=.3,fo=.05)
+ad('sarten2',D+2.12,-2,pk=True,dur=.6,fo=.3); ad('golpe',D+2.12,-3,pk=True); ad('boom',D+2.46,0,pk=True,dur=.8,fo=.4); ad('yunque',D+2.46,-9,pk=True,dur=.4,fo=.2); ad('explof',D+2.48,-4,pk=True); ad('cortina',D+2.5,-10,dur=.9,fo=.4)
+pasos(D+2.86,6); ad('vivas',D+2.7,-15,dur=2.2,fo=.5); ad('campana',D+4.4,-8,pk=True,r=1.8)
