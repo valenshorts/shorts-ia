@@ -1,6 +1,8 @@
 """Puente para que un jugador de duelo.py juegue desde OTRA sesión de Claude, usando el repo como mensajero (lee con gh api, escribe con git push).
 
   mesa:     python3 silla_remota.py puente <clave> <rama_mesa> <rama_jugador> <partida>
+            python3 silla_remota.py esperar <rama_jugador> <partida>      # hasta que la silla diga "listo" (con su modelo)
+  silla:    python3 silla_remota.py listo <rama_jugador> <partida> <modelo>
   jugador:  python3 silla_remota.py ver   <rama_mesa> <rama_jugador> <partida>
             python3 silla_remota.py jugar <rama_mesa> <rama_jugador> <partida> <turno> "<jugada>" "<frase>" "<pensamiento>"
 
@@ -10,7 +12,8 @@ import base64, http.client, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 REPO = "valenshorts/shorts-ia"
-CLON = "/home/user/shorts-ia"          # solo para copiarle la dirección del remoto
+CLON = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--show-toplevel"], capture_output=True,
+                      text=True).stdout.strip()          # solo para copiarle la dirección del remoto
 BUZON = Path("/tmp/truco_buzon")
 VE, JUEGA = "truco3d/ia/vivo/ve.json", "truco3d/ia/vivo/juega.json"
 
@@ -121,14 +124,35 @@ def jugar(rama_mesa, rama_jug, partida, turno, jugada, frase, pensamiento):
     if f"TURNO {turno}\n" not in d["texto"]:
         print("RECHAZADA: ese no es el turno actual. Corré `ver`.")
         return
+    from duelo import frase_mal
     legales = [l[2:] for l in d["texto"].split("Jugadas legales")[-1].splitlines() if l.startswith("- ")]
     if jugada not in legales:
         print("RECHAZADA: copiá la jugada exacta de la lista:\n" + "\n".join(legales))
+        return
+    mal = frase_mal(jugada, frase, pensamiento)
+    if mal:
+        print(f"FRASE RECHAZADA: {mal}. La jugada vale: mandala de nuevo con otra frase.")
         return
     escribir(rama_jug, JUEGA, dict(partida=partida, n=d["n"], jugada=jugada, frase=frase, pensamiento=pensamiento),
              f"Truco en vivo: jugada {d['n']}")
     ver(rama_mesa, rama_jug, partida, d["n"])
 
 
+def listo(rama_jug, partida, modelo):
+    escribir(rama_jug, JUEGA, dict(partida=partida, n=0, modelo=modelo), f"Truco en vivo: silla lista ({modelo})")
+    print("Silla lista. Ahora corré `ver` y esperá el primer turno.")
+
+
+def esperar(rama_jug, partida):
+    limite = time.time() + 540
+    while time.time() < limite:
+        d = leer(rama_jug, JUEGA)[0]
+        if d and d["partida"] == partida:
+            print("LISTA", json.dumps(d, ensure_ascii=False))
+            return
+        time.sleep(6)
+    print("todavía no")
+
+
 if __name__ == "__main__":
-    {"puente": puente, "ver": ver, "jugar": jugar}[sys.argv[1]](*sys.argv[2:])
+    {"puente": puente, "ver": ver, "jugar": jugar, "listo": listo, "esperar": esperar}[sys.argv[1]](*sys.argv[2:])

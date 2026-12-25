@@ -21,6 +21,9 @@ NOMBRE = {"claude": "Claude", "gpt": "ChatGPT"}
 PRIVADO = False          # partido con Claude jugando desde un hilo: nada privado del rival en los logs hasta el final
 PALOS, NUMS = "oceb", [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 TRUCOS = ["TRUCO", "RETRUCO", "VALE CUATRO"]
+TAMPOCO = "tampoco... quiero (viveza: suena a que te vas, pero es QUIERO)"
+CREE = "creo que se fue al mazo: junto las cartas y me anoto el punto"
+SIGUE = "sigo jugando la mano"
 
 REGLAS = """Estás jugando un partido de TRUCO ARGENTINO 1 contra 1, sin flor, a {a} puntos, en un patio después del asado.
 Tu rival es {rival}. Sos {yo}. Jugás para GANAR el partido: nadie te dice qué hacer, decidís vos.
@@ -408,6 +411,12 @@ class Mano:
             if primero:
                 legales += ["el envido está primero: envido", "el envido está primero: real envido",
                             "el envido está primero: falta envido"]
+            # 25/12 (Valentín): la viveza del "tampoco quiero". Si resp acaba de decir que no al envido, puede contestar el
+            # truco con "tampoco... quiero": suena a que se va al mazo, pero dijo QUIERO.
+            nq = next((e for e in reversed(self.eventos) if e["tipo"] in ("quiero", "no_quiero")), None)
+            if nivel == 0 and self.nb() == 0 and nq and nq["tipo"] == "no_quiero" and nq["quien"] == resp \
+                    and self.env_res and not self.env_res["querido"]:
+                legales.append(TAMPOCO)
             aviso = f"{NOMBRE[quien]} te cantó {TRUCOS[nivel]} (querido vale {nivel + 2}; no querido, {nivel + 1} para él)."
             r = self.preguntar(resp, aviso, legales)
             if r["jugada"].startswith("el envido está primero"):
@@ -422,6 +431,14 @@ class Mano:
                 self.ev(resp, "no_quiero", frase=r["frase"], pensamiento=r["pensamiento"])
                 self.ganador = quien
                 self.truco_ganado = dict(ganador=quien, valor=nivel + 1, motivo=f"no quiso el {TRUCOS[nivel].lower()}", extra_env=0)
+                return
+            if r["jugada"] == TAMPOCO:
+                self.ev(resp, "quiero", viveza="tampoco", frase=r["frase"], pensamiento=r["pensamiento"])
+                # el que cantó solo escucha la frase: decide si la entendió
+                d2 = self.preguntar(quien, f"Cantaste TRUCO y {NOMBRE[resp]} te contestó: \"{r['frase']}\" ¿Qué hacés?",
+                                    [CREE, SIGUE])
+                self.ev(quien, "cayo" if d2["jugada"] == CREE else "no_cayo", frase=d2["frase"], pensamiento=d2["pensamiento"])
+                self.truco_nivel, self.truco_quiero = nivel + 1, resp
                 return
             if r["jugada"] == "quiero":
                 self.ev(resp, "quiero", frase=r["frase"], pensamiento=r["pensamiento"])
@@ -517,7 +534,8 @@ def texto(m):
         dice = f"  «{e['frase']}»" if e.get("frase") else ""
         piensa = f"\n      💭 {e['pensamiento']}" if e.get("pensamiento") else ""
         if t == "canto": L.append(f"  {q}: ¡{e['canto']}!{dice}{piensa}")
-        elif t == "quiero": L.append(f"  {q}: quiero.{dice}{piensa}")
+        elif t == "quiero": L.append(f"  {q}: {'tampoco... quiero' if e.get('viveza') else 'quiero'}.{dice}{piensa}")
+        elif t in ("cayo", "no_cayo"): L.append(f"  {q}: {'creyó que se iba al mazo' if t == 'cayo' else 'no se la creyó'}.{dice}{piensa}")
         elif t == "no_quiero": L.append(f"  {q}: no quiero.{dice}{piensa}")
         elif t in ("tanto", "son_buenas"): L.append(f"  {q}:{dice}")
         elif t == "envido_primero": L.append(f"  {q}: ¡el envido está primero!")

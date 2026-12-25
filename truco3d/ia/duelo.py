@@ -1,23 +1,57 @@
-"""Partido REAL entre dos Claude (Opus 5.6 vs Opus 5.5), sin API paga: cada uno juega desde su propio agente.
+"""Partido REAL entre dos Claude, sin API paga: cada uno juega desde su propio agente.
 
 El árbitro queda corriendo en 127.0.0.1 y guarda las cartas SOLO en memoria hasta que termina el partido. A cada jugador
 le contesta únicamente lo que ve desde su silla (usa las reglas de arbitro.Mano). El árbitro NUNCA juega por nadie: una
 jugada ilegal se rechaza y se vuelve a pedir, y espera lo que haga falta.
 
-  python3 truco3d/ia/duelo.py mesa <nombre> [--a 15] [--puerto 8765]      # imprime las dos claves de jugador
-  python3 truco3d/ia/duelo.py reglas <opus56|opus55>                      # el mismo reglamento y manual para los dos
+  python3 truco3d/ia/duelo.py mesa <nombre> [--a 15] [--puerto 8765] --uno "Opus 5.6=claude-opus-5-6" --dos "Sonnet 5.6=claude-sonnet-5-6"
+                                                                          # imprime las dos claves de jugador
+  python3 truco3d/ia/duelo.py reglas <uno|dos>                            # el mismo reglamento y manual para los dos
   python3 truco3d/ia/duelo.py ver <clave>                                 # espera mi turno y muestra lo que veo
   python3 truco3d/ia/duelo.py jugar <clave> <turno> "<jugada>" "<frase>" "<pensamiento>"   # juega y espera el siguiente
 
-En el JSON del partido, "claude" es Opus 5.6 y "gpt" es Opus 5.5 (son las dos sillas que ya usa el pipeline del video).
+En el JSON del partido, "claude" es la silla uno y "gpt" la dos (son los nombres que ya usa el pipeline del video).
+25/12: la mesa además frena las frases que Valentín marcó como error (frase_mal): decir "envido" dos veces, nombrar un
+canto sin cantar, decir una carta o el tanto en voz alta, pasarse de largo.
 """
-import argparse, http.client, json, random, secrets, sys, threading
+import argparse, http.client, json, random, re, secrets, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 PUERTO = 8765
 ESPERA = 90          # segundos que aguanta cada consulta antes de decir "seguí esperando"
+
+
+LARGO_FRASE, LARGO_PIENSA = 60, 110
+CANTO = re.compile(r"\b(truco|retruco|envido|vale cuatro|quiero)\b", re.I)
+CARTA_ = re.compile(r"\b(ancho|bastoneta|espadita|hembra|macho|sota|sotita|caballo|rey|(as|dos|tres|cuatro|cinco|seis|siete|diez|once|doce) de (oro|copa|basto|espada)s?)\b", re.I)
+TANTO_ = re.compile(r"\b(2\d|3[0-3]|veinti\w+|veinte|treinta\w*)\b", re.I)
+PIDE = {"cantar envido": "envido", "cantar real envido": "real envido", "cantar falta envido": "falta envido", "cantar truco": "truco",
+        "cantar retruco": "retruco", "cantar vale cuatro": "vale cuatro", "quiero": "quiero", "no quiero": "no quiero",
+        "quiero retruco": "quiero retruco", "quiero vale cuatro": "quiero vale cuatro", "irse al mazo": "mazo"}
+
+
+def frase_mal(jugada, frase, piensa):
+    """25/12: por qué esa frase no puede ir en la mesa (o None). Son las reglas de habla de Valentín."""
+    f = frase.lower().replace("¡", "").replace("!", "").replace("¿", "").replace("?", "")
+    if len(frase) > LARGO_FRASE: return f"la frase tiene {len(frase)} letras: hasta {LARGO_FRASE}"
+    if len(piensa) > LARGO_PIENSA: return f"el pensamiento tiene {len(piensa)} letras: hasta {LARGO_PIENSA}"
+    canto = jugada[jugada.index(": ") + 2:] if jugada.startswith("el envido está primero") else PIDE.get(jugada)
+    if jugada.startswith("tampoco"):
+        return None if re.search(r"tampoco\W+quiero", f) and "no quiero" not in f else 'la frase tiene que decir "Tampoco... quiero"'
+    if canto:
+        ok = canto in f or (canto == "envido" and "el envido está primero" in f)
+        if canto == "mazo": ok = "mazo" in f
+        if not ok: return f'la frase tiene que incluir "{canto}"'
+        if f.count("envido") > 1: return 'se dice "envido" una sola vez (repetirlo es de novato). También vale "¿Envido dijiste?"'
+        resto = f.replace("el envido está primero", "", 1) if "el envido está primero" in f else f.replace(canto, "", 1)
+        if CANTO.search(resto): return "la frase nombra otro canto además del que hacés"
+    elif CANTO.search(f):
+        return "la frase nombra un canto y no estás cantando: en la mesa decirlo es cantarlo"
+    if CARTA_.search(f): return "la frase nombra una carta: eso no se dice en voz alta"
+    if TANTO_.search(f): return "la frase dice un tanto en voz alta"
+    return None
 
 
 class Silla:
@@ -27,7 +61,7 @@ class Silla:
         self.quien, self.modelo = quien, modelo
         self.cv = threading.Condition()
         self.turno, self.pregunta, self.legales, self.respuesta = 0, None, [], None
-        self.novedades, self.fin, self.rechazos = [], None, 0
+        self.novedades, self.fin, self.rechazos, self.frases_mal = [], None, 0, 0
 
     def decidir(self, situacion, legales):
         with self.cv:
@@ -59,6 +93,10 @@ class Silla:
                     self.rechazos += 1
                     return "RECHAZADA: copiá la jugada exacta de la lista.\n\n" + self.pregunta
                 jugada = corta[0]
+            mal = frase_mal(jugada, frase.strip(), pensamiento.strip())
+            if mal:
+                self.frases_mal += 1
+                return f"FRASE RECHAZADA: {mal}. La jugada vale, mandala de nuevo con otra frase.\n\n" + self.pregunta
             self.respuesta = dict(jugada=jugada, frase=frase.strip(), pensamiento=pensamiento.strip())
             self.pregunta = None
             self.cv.notify_all()
@@ -72,6 +110,8 @@ def publico(m, q, nombres, nombre):
         quien, t = ("vos" if e["quien"] == q else nombres.get(e["quien"], "")), e["tipo"]
         dice = f' «{e["frase"]}»' if e.get("frase") else ""
         if t == "canto": L.append(f"  {quien}: {e['canto']}{dice}")
+        elif t == "cayo": L.append(f"  {quien}: creyó que el otro se iba al mazo{dice}. Pero \"tampoco quiero\" es QUIERO: se jugó por 2")
+        elif t == "no_cayo": L.append(f"  {quien}: no se la creyó{dice}")
         elif t in ("quiero", "no_quiero", "mazo", "tanto", "son_buenas"): L.append(f"  {quien}: {t.replace('_', ' ')}{dice}")
         elif t == "tirar": L.append(f"  {quien}: tira {e['nombre']}{dice}")
         elif t == "muestra": L.append(f"  {quien}: muestra {', '.join(nombre(c) for c in e['cartas'])} ({e['tanto']} en mesa)")
@@ -83,7 +123,8 @@ def mesa(x):
     sys.path.insert(0, str(AQUI))
     import arbitro as A
     from partido import envido, nombre
-    A.NOMBRE.update(claude="Opus 5.6", gpt="Opus 5.5")
+    (n1, m1), (n2, m2) = x.uno.split("="), x.dos.split("=")
+    A.NOMBRE.update(claude=n1, gpt=n2)
 
     class Mano(A.Mano):
         def anotar(self):
@@ -107,7 +148,7 @@ def mesa(x):
                 self.ev(q, "puntos", suma=v, por=que, marcador=dict(self.puntos))
                 self.fin_partido = self.puntos[q] >= self.a
 
-    sillas = {"claude": Silla("claude", "claude-opus-5-6"), "gpt": Silla("gpt", "claude-opus-5-5")}
+    sillas = {"claude": Silla("claude", m1), "gpt": Silla("gpt", m2)}
     claves = {f"{q[0]}{secrets.token_hex(6)}": q for q in A.J}
 
     class H(BaseHTTPRequestHandler):
@@ -148,7 +189,7 @@ def mesa(x):
         evs = r["eventos"]
         r["eventos"] = [e for i, e in enumerate(evs) if not (e["tipo"] == "envido_primero" and evs[i + 1].get("canto") != "ENVIDO")]
         manos.append(r)
-        historial.append(f"mano {m.n}: {r['motivo']}, quedó Opus 5.6 {puntos['claude']} - Opus 5.5 {puntos['gpt']}")
+        historial.append(f"mano {m.n}: {r['motivo']}, quedó {n1} {puntos['claude']} - {n2} {puntos['gpt']}")
         print(historial[-1], flush=True)
         for q in A.J:
             sillas[q].novedades.append(publico(r, q, A.NOMBRE, nombre))
@@ -156,17 +197,18 @@ def mesa(x):
     gan = max(A.J, key=lambda q: puntos[q])
     P = dict(real=True, a=x.a, semilla=semilla, nombres=dict(A.NOMBRE), modelos={q: sillas[q].modelo for q in A.J},
              decisiones={q: sillas[q].turno for q in A.J}, rechazos={q: sillas[q].rechazos for q in A.J},
+             frases_rechazadas={q: sillas[q].frases_mal for q in A.J},
              final=dict(puntos), manos=manos, ganador=gan)
     sal = Path(x.salida) if x.salida else AQUI.parent / "partidos" / f"{x.nombre}.json"
     sal.write_text(json.dumps(P, ensure_ascii=False, indent=1), encoding="utf-8")
-    txt = [f"PARTIDO REAL (nadie guionó nada): Opus 5.6 vs Opus 5.5, a {x.a}, semilla {semilla}"]
-    txt += [A.texto(r).replace("→ Claude ", "→ Opus 5.6 ") for r in manos]
-    txt.append(f"\nFINAL: Opus 5.6 {puntos['claude']} · Opus 5.5 {puntos['gpt']}")
+    txt = [f"PARTIDO REAL (nadie guionó nada): {n1} vs {n2}, a {x.a}, semilla {semilla}"]
+    txt += [A.texto(r).replace("→ Claude ", f"→ {n1} ") for r in manos]
+    txt.append(f"\nFINAL: {n1} {puntos['claude']} · {n2} {puntos['gpt']}")
     sal.with_suffix(".txt").write_text("\n".join(txt), encoding="utf-8")
     for q in A.J:
         with sillas[q].cv:
-            sillas[q].fin = (f"FIN DEL PARTIDO: {'GANASTE' if q == gan else 'PERDISTE'}. Opus 5.6 {puntos['claude']} - "
-                             f"Opus 5.5 {puntos['gpt']}.\n" + "\n".join(sillas[q].novedades))
+            sillas[q].fin = (f"FIN DEL PARTIDO: {'GANASTE' if q == gan else 'PERDISTE'}. {n1} {puntos['claude']} - "
+                             f"{n2} {puntos['gpt']}.\n" + "\n".join(sillas[q].novedades))
             sillas[q].cv.notify_all()
     print(txt[-1].strip(), flush=True)
     threading.Event().wait(ESPERA + 30)      # deja que los dos se enteren del final
@@ -177,20 +219,38 @@ Reglas de la casa (iguales para los dos):
 - Los puntos se pueden pasar de {a}: a 14, un truco ganado te deja en 16.
 - El que gana un envido querido muestra esas cartas al terminar la mano (el árbitro lo hace por vos).
 - Si el rival está a un punto de ganar, no querer su envido es regalarle el partido: querelo o subile a la falta.
-- Si subís un envido, en la frase decí "Envido" una sola vez.
-- Al cantar o contestar, la frase tiene que incluir el canto ("¡Truco!", "Quiero", "No quiero").
+- Si subís un envido, decí "envido" una sola vez, o "¿Envido dijiste?". Repetirlo es de novato.
+- Al cantar o contestar, la frase tiene que incluir el canto ("¡Truco!", "Quiero", "No quiero"). Fuera de un canto, en voz
+  alta no se dice ni "truco", ni "envido", ni "quiero", ni una carta, ni tu tanto. La mesa rechaza esas frases.
+- Frases cortas: hasta {f} letras, y mejor si son de menos de 40. Si no tenés nada bueno para decir, mandá la frase vacía "".
+- El pensamiento, hasta {p} letras: qué tenés y por qué hacés eso. Nunca digas que sabés una carta que no viste.
+- No repitas chistes ni muletillas: cada frase, distinta de las anteriores. Contestá a lo que el otro acaba de decir o hacer.
+
+Vivezas de mesa (son legales y al público le encantan; usalas cuando den, no siempre):
+- "Tampoco... quiero": si dijiste que no al envido y enseguida te cantan truco, podés contestar así. Suena a que te vas al
+  mazo, pero dijiste QUIERO. El otro decide si se la cree. Ojo cuando te lo hagan a vos: escuchá bien.
+- Retrucarle al ancho: te tiran el ancho de basto (o cantan con él en la mesa), el ancho de espada todavía no salió, y vos
+  subís igual, sin nada. Casi nadie lo hace, y por eso a veces se la comen.
+- A la pesca: con tanto alto, callate o dudá para que cante el otro, y ahí subile. Si fuiste a la pesca y picó, nunca contestes
+  "quiero" y nada más.
+- En vez de irte siempre al mazo contra una carta que no matás, a veces subí.
+
+Errores que no se perdonan:
+- Querer un truco con una sola brava y dos cartas muertas (5, 6 y ancho de espada pierde casi siempre).
+- Buscar la parda en la primera sin tener el ancho de espada: si no lo tenés, intentá ganarla.
+- Cantar o querer sin nada y sin motivo. Una mentira tiene que contar una historia que el otro pueda creer.
 """
 
 
-def reglas(quien, a=15):
+def reglas(x, a=15):
     sys.path.insert(0, str(AQUI))
     import arbitro as A
-    A.NOMBRE.update(claude="Opus 5.6", gpt="Opus 5.5")
-    q = {"opus56": "claude", "opus55": "gpt"}[quien]
+    A.NOMBRE.update(claude=x.uno.split("=")[0], gpt=x.dos.split("=")[0])
+    q = {"uno": "claude", "dos": "gpt"}[x.quien]
     t = A.REGLAS.format(a=a, yo=A.NOMBRE[q], rival=A.NOMBRE[A.OTRO[q]],
                         personaje="Tenés estilo propio: jugá y hablá como te salga a vos.")
-    t = t[:t.index("Respondé SOLO con un JSON")]
-    print(t + REGLAS_CASA.format(a=a) + "\n" + (AQUI / "estrategia.md").read_text(encoding="utf-8"))
+    t = t[:t.index("Respondé SOLO con un JSON")].replace(", en un patio después del asado", "").replace("en un patio, ", "").replace(" (máximo ~15 palabras)", "")
+    print(t + REGLAS_CASA.format(a=a, f=LARGO_FRASE, p=LARGO_PIENSA) + "\n" + (AQUI / "estrategia.md").read_text(encoding="utf-8"))
 
 
 def pedir(puerto, **d):
@@ -202,11 +262,13 @@ def pedir(puerto, **d):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--puerto", type=int, default=PUERTO)
+    ap.add_argument("--uno", default="Opus 5.6=claude-opus-5-6")
+    ap.add_argument("--dos", default="Sonnet 5.6=claude-sonnet-5-6")
     s = ap.add_subparsers(dest="que", required=True)
     p = s.add_parser("mesa")
     p.add_argument("nombre"); p.add_argument("--a", type=int, default=15)
     p.add_argument("--semilla", type=int); p.add_argument("--salida")
-    p = s.add_parser("reglas"); p.add_argument("quien", choices=("opus56", "opus55"))
+    p = s.add_parser("reglas"); p.add_argument("quien", choices=("uno", "dos"))
     p = s.add_parser("ver"); p.add_argument("clave")
     p = s.add_parser("jugar")
     p.add_argument("clave"); p.add_argument("turno", type=int)
@@ -216,7 +278,7 @@ if __name__ == "__main__":
     if x.que == "mesa":
         mesa(x)
     elif x.que == "reglas":
-        reglas(x.quien)
+        reglas(x)
     elif x.que == "ver":
         pedir(x.puerto, clave=x.clave)
     else:
