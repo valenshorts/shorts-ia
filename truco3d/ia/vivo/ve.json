@@ -1,5 +1,5 @@
 {
  "partida": "prueba1798225126",
- "n": 10,
- "texto": "TURNO 10\nMANO 4. Marcador: vos (Sonnet 5.6) 7 — Opus 5.6 3 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 5 de basto, 6 de copa, 4 de oro. Tu envido: 6.\nEnvido (real envido) no querido → 1 para vos.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Truco!\"\n  Vos: \"¡Pará! Real envido.\"\n  Opus 5.6: \"No quiero.\"\nManos anteriores: mano 1: se fue al mazo, quedó Opus 5.6 0 - Sonnet 5.6 1 | mano 2: no quiso el truco, quedó Opus 5.6 3 - Sonnet 5.6 2 | mano 3: no quiso el vale cuatro, quedó Opus 5.6 3 - Sonnet 5.6 7\n\nTerminado el envido, falta tu respuesta al TRUCO de Opus 5.6.\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero\n- quiero retruco"
+ "n": 11,
+ "texto": "TURNO 11\nMANO 4. Marcador: vos (Sonnet 5.6) 7 — Opus 5.6 3 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 5 de basto, 6 de copa, 4 de oro. Tu envido: 6.\nEnvido (real envido) no querido → 1 para vos.\nTruco: está querido RETRUCO (vale 3). El quiero lo tiene Opus 5.6.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Truco!\"\n  Vos: \"¡Pará! Real envido.\"\n  Opus 5.6: \"No quiero.\"\n  Vos: \"Quiero retruco.\"\n  Opus 5.6: \"Quiero vale cuatro.\"\nManos anteriores: mano 1: se fue al mazo, quedó Opus 5.6 0 - Sonnet 5.6 1 | mano 2: no quiso el truco, quedó Opus 5.6 3 - Sonnet 5.6 2 | mano 3: no quiso el vale cuatro, quedó Opus 5.6 3 - Sonnet 5.6 7\n\nOpus 5.6 te cantó VALE CUATRO (querido vale 4; no querido, 3 para él).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero"
 }
