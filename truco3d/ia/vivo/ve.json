@@ -1,5 +1,5 @@
 {
  "partida": "prueba1798225126",
- "n": 2,
- "texto": "TURNO 2\n--- Terminó la mano 1: se fue al mazo ---\n  vos: tira 12 de espada\n  Opus 5.6: tira ancho de basto\n  Opus 5.6: mazo «Me voy al mazo.»\n  vos: +1 (la mano)\n\nMANO 2. Marcador: vos (Sonnet 5.6) 1 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 10 de copa, 11 de copa, ancho de basto. Tu envido: 20.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Real envido!\"\nManos anteriores: mano 1: se fue al mazo, quedó Opus 5.6 0 - Sonnet 5.6 1\n\nOpus 5.6 te cantó REAL ENVIDO (cadena: real envido; querido vale 3).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero\n- cantar falta envido"
+ "n": 3,
+ "texto": "TURNO 3\nMANO 2. Marcador: vos (Sonnet 5.6) 1 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 10 de copa, 11 de copa, ancho de basto. Tu envido: 20.\nBaza 1 en curso: Opus 5.6 tiró 2 de oro.\nEnvido (real envido) querido: tanto de Opus 5.6 27, Sonnet 5.6 son buenas → lo ganó Opus 5.6 (3 puntos).\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¡Real envido!\"\n  Vos: \"Quiero.\"\n  Opus 5.6: \"Tengo 27.\"\n  Vos: \"Son buenas.\"\nManos anteriores: mano 1: se fue al mazo, quedó Opus 5.6 0 - Sonnet 5.6 1\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 10c (10 de copa)\n- tirar 11c (11 de copa)\n- tirar 1b (ancho de basto)\n- cantar truco\n- irse al mazo"
 }
