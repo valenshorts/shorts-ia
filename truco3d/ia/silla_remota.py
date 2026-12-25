@@ -159,8 +159,11 @@ def buscar(partida, segundos=0):
     """La sesión de la silla puede no poder subir a claude/silla-sonnet-56 y usar su propia rama: se miran todas."""
     limite = time.time() + float(segundos)
     while True:
-        ramas = gh(f"repos/{REPO}/git/matching-refs/heads/claude/", "--jq", ".[].ref").stdout.split()
-        for r in (x.removeprefix("refs/heads/") for x in ramas):
+        t = subprocess.run(["git", "-C", CLON, "ls-remote", "--heads", "origin", "claude/*"], capture_output=True, text=True)
+        if t.returncode:
+            raise SystemExit("no pude listar las ramas: " + t.stderr.strip()[-300:])
+        ramas = [l.split("refs/heads/")[1] for l in t.stdout.splitlines() if "refs/heads/" in l]
+        for r in ramas:
             d = leer(r, JUEGA)[0]
             if d and d.get("partida") == partida and d.get("n") == 0:
                 print("LISTA" if d.get("modelo") == "claude-sonnet-5-6" else "MODELO EQUIVOCADO", r, json.dumps(d, ensure_ascii=False))
