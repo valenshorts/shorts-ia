@@ -214,21 +214,24 @@
     "publish_at": "2026-12-25T23:30:00Z",
     "titulo": "TRUCO! Vale cuatro con el ancho de basto",
     "en_lista": true,
-    "comentado": false
+    "comentado": false,
+    "miniatura": "05d8297351be"
   },
   "OPUS1-M7": {
     "youtube_id": "zD2LFIQiC58",
     "publish_at": "2026-12-26T15:00:00Z",
     "titulo": "TRUCO! Le cantó truco al ancho de espada",
     "en_lista": true,
-    "comentado": false
+    "comentado": false,
+    "miniatura": "bdd2d8b512b3"
   },
   "OPUS1-M9": {
     "youtube_id": "spYWskDS4uo",
     "publish_at": "2026-12-26T19:30:00Z",
     "titulo": "TRUCO! Falta envido con 7 de tanto",
     "en_lista": true,
-    "comentado": false
+    "comentado": false,
+    "miniatura": "99e808986107"
   },
   "A6": {
     "youtube_id": "VhBh7prezMU",
