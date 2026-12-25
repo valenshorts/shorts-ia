@@ -67,7 +67,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 203 | pez_globo | Back In The 80s (e97672ca) | A |
 | 220 | consejo_sombra (solo YouTube) | Bohemian Groove (b80b2fb9) | A |
 | 221 | consejo_microondas (solo YouTube) | Kaotik ice cream truck reggae (cbc2b7e5) | A |
-| 223 | vaquita_de_san_antonio (voz con huecos para bailar; `v_vaqu_tt.json` = sin música, para ponerle el sonido oficial en TikTok) | Cumbia 2005 (42ab56ae) | A |
+| 223 | vaquita_de_san_antonio, SOLO TIKTOK | sin música (sonido oficial Six Seven) | propio |
 | 222 | aranas (pedido de Juan Cruz, suscriptor) | Walk That Dog (US Army Blues, e4db575f) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
@@ -84,3 +84,8 @@ Personajes para reusar: flamenco, semáforo y ventilador (`somb.js`); microondas
 En el html va `cons.js` antes de `<corto>.js`. `junta.sh <corto>` mezcla el sonido y arma el mp4 si los cuadros ya están filmados.
 El insulto se hace literal en el dibujo: "zapallos" = cabeza de zapallo, "cabeza de termo" = cabeza de termo.
 Hace falta: `pip install librosa soxr pedalboard soundfile` y `npm i puppeteer-core`.
+
+## Versión rápida para TikTok (25/12, vaquita 223, `2d/vaq6.js`)
+La primera (22,9 s, 5 escenas) le pareció "bastante poronga" y "muy lenta". La segunda: 14,25 s y 16 planos, esperando su opinión.
+Voz ya pagada, compactada (sin silencios) y a x1,2; cortes sobre el pulso de la canción (160 BPM = 0,375 s); desenfoque de
+movimiento (6 pasadas por cuadro en `window.dibuja`); fondos planos con rayos; la figura llena la pantalla.
