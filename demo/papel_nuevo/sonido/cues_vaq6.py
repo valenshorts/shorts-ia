@@ -1,3 +1,12 @@
+import json as _j
+_K=_j.load(open('/home/claude/m/mapa6.json')); _ad=ad
+def _n(t):
+    for (a,p),(b,q) in zip(_K,_K[1:]):
+        if q>p and b>a and p<=t<=q: return a+(b-a)*(t-p)/(q-p)
+    return t if t<0 else (3.0 if t<2.7 else 19.75)
+def ad(n,t,g=-10,r=1.,**k):
+    if k.get('dur') and k['dur']>.25: k['dur']*=1.25
+    _ad(n,_n(t),g,r,**k)
 BT=.375
 T=[0,.80,1.69,2.625,3.72,4.62,5.2,5.78,6.68,7.86,8.48,9.36,10.1,10.98,11.62,12.0]
 # 1-3 gancho
@@ -27,4 +36,4 @@ ad('vientod',10.98,-5,dur=.34,fo=.04,r=1.3); ad('punch',11.34,4,pk=True); ad('bo
 ad('sarten2',11.72,3,pk=True,dur=.35,fo=.15); ad('yunque',11.89,0,pk=True,dur=.4,fo=.2); ad('explof',11.9,-1,pk=True)
 # 16 fiesta (la cancion manda) y remate
 for i in range(4): ad('ojota',12.0+i*BT,-7,pk=True); ad('explof',12.05+i*BT,-7+i*.5,pk=True,r=1+.12*i,dur=.7,fo=.4); ad('whoosh',12.0+i*BT,-8,pk=True)
-ad('vivas',12.05,-9,dur=1.45,fo=.05); ad('chiflido',13.4,-5,r=.8,dur=.2,fo=.03); ad('sarten2',13.62,5,pk=True,dur=.5,fo=.3); ad('golpe',13.62,2,pk=True); ad('boom',13.62,0,pk=True,dur=.5,fo=.3); ad('grillos',13.8,-6,dur=.42,fo=.1)
+ad('vivas',12.05,-9,dur=2.3,fo=.1); ad('chiflido',13.4,-5,r=.8,dur=.2,fo=.03); ad('sarten2',13.62,5,pk=True,dur=.5,fo=.3); ad('golpe',13.62,2,pk=True); ad('boom',13.62,0,pk=True,dur=.5,fo=.3); ad('grillos',13.8,-6,dur=.42,fo=.1)

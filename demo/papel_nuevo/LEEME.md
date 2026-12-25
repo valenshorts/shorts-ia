@@ -85,7 +85,8 @@ En el html va `cons.js` antes de `<corto>.js`. `junta.sh <corto>` mezcla el soni
 El insulto se hace literal en el dibujo: "zapallos" = cabeza de zapallo, "cabeza de termo" = cabeza de termo.
 Hace falta: `pip install librosa soxr pedalboard soundfile` y `npm i puppeteer-core`.
 
-## Versión rápida para TikTok (25/12, vaquita 223, `2d/vaq6.js`)
-La primera (22,9 s, 5 escenas) le pareció "bastante poronga" y "muy lenta". La segunda: 14,25 s y 16 planos, esperando su opinión.
-Voz ya pagada, compactada (sin silencios) y a x1,2; cortes sobre el pulso de la canción (160 BPM = 0,375 s); desenfoque de
-movimiento (6 pasadas por cuadro en `window.dibuja`); fondos planos con rayos; la figura llena la pantalla.
+## Planos cortos para TikTok (25/12, vaquita 223, `2d/vaq6.js`)
+1.ª (22,9 s, 5 escenas): "bastante poronga", "muy lento". 2.ª (14,25 s, 16 planos, voz x1,2): "quedó mucho mejor", pero "¿por qué tan
+rápido?, no hace falta". 3.ª (19,75 s, los mismos 16 planos, voz a velocidad NATURAL, bailes a 80 BPM): esperando su opinión.
+**Lección: muchos planos sí, voz acelerada no.** Para cambiar el ritmo sin redibujar está `MP` (mapa de tiempos, `sonido/mapa6.json`).
+Desenfoque de movimiento: 6 pasadas por cuadro en `window.dibuja`. Antes de armar, contar que estén todos los cuadros.

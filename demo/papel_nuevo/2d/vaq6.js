@@ -1,4 +1,4 @@
-// vaquita version TikTok: 14,25 s, 21 planos, cortes sobre 160 BPM (pulso .375 s), desenfoque de movimiento
+// vaquita version TikTok: 19,75 s, 16 planos, voz a velocidad natural, bailes a 80 BPM (MP = mapa de tiempos) (pulso .375 s), desenfoque de movimiento
 const BT=.375,GR=1430,RJ='#ee3a28',NG='#1d171b',CR='#fff6e2';
 const hx=(t,a)=>t<a?0:Math.exp(-(t-a)*9);
 function rayos(t,a,b,o={}){ctx.fillStyle=a;ctx.fillRect(-1200,-1200,3500,4400);ctx.fillStyle=b;const n=o.n||16,cx=o.x??540,cy=o.y??900;for(let i=0;i<n;i++){const g=(i/n)*2*PI+t*(o.v??.6);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Co(g)*2600,cy+S(g)*2600);ctx.lineTo(cx+Co(g+PI/n)*2600,cy+S(g+PI/n)*2600);ctx.fill()}radial(cx,cy,900,o.luz||'rgba(255,255,255,.28)','rgba(255,255,255,0)')}
@@ -88,7 +88,8 @@ const TT=[0,.80,1.69,2.625,3.72,4.62,5.2,5.78,6.68,7.86,8.48,9.36,10.1,10.98,11.
 window.ready=(async()=>{for(const w of[500,600,700,800,900])await document.fonts.load(`${w} 40px M`);G.initTextures();G.setTime(0);sprites()})();
 const limpio=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';ctx.globalCompositeOperation='source-over';ctx.letterSpacing='0px'};
 const acc=new OffscreenCanvas(W,H),ac=acc.getContext('2d');const NS=6,OB=1/60;
-window.dibuja=t=>{G.setTime(t);let i=0;while(i+1<TT.length&&t>=TT[i+1]-1e-4)i++;const fin=(TT[i+1]??FIN)-.0005;for(let k=0;k<NS;k++){const x=Math.min(fin,t+k*OB/NS);limpio();PL[i](x-TT[i],x);limpio();ac.globalAlpha=1/(k+1);ac.drawImage(cv,0,0)}ctx.drawImage(acc,0,0);vig(.22,'20,0,30');
+const MP=[[0, 0], [3.0, 2.5], [3.0, 2.625], [5.214, 3.72], [10.11, 7.8], [10.382, 7.86], [12.986, 10.03], [13.2, 10.1], [15.42, 11.95], [15.75, 12.0], [18.75, 13.5], [19.75, 14.25]];const viejo=n=>{for(let i=MP.length-2;i>=0;i--)if(n>=MP[i][0]&&MP[i+1][0]>MP[i][0])return[L(MP[i][1],MP[i+1][1],cl((n-MP[i][0])/(MP[i+1][0]-MP[i][0]))),(MP[i+1][1]-MP[i][1])/(MP[i+1][0]-MP[i][0])];return[0,1]};
+window.dibuja=n=>{const[t,rit]=viejo(n+1e-5);G.setTime(n);let i=0;while(i+1<TT.length&&t>=TT[i+1]-1e-4)i++;const fin=(TT[i+1]??FIN)-.0005;for(let k=0;k<NS;k++){const x=Math.min(fin,t+k*OB*rit/NS);limpio();PL[i](x-TT[i],x);limpio();ac.globalAlpha=1/(k+1);ac.drawImage(cv,0,0)}ctx.drawImage(acc,0,0);vig(.22,'20,0,30');
  const q=t-TT[i];if(i&&q<.05){ctx.fillStyle=`rgba(255,255,255,${.35*(1-q/.05)})`;ctx.fillRect(0,0,W,H)}
  ctx.save();ctx.font='800 24px M';ctx.letterSpacing='7px';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('BOLUDATOS',543,120);ctx.restore();sub6(t)};
 // subtitulo limpio (A) con borde, mas grande y mas arriba
