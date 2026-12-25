@@ -54,7 +54,7 @@ def revisar(P):
                     c = e["canto"].lower()
                     if not cad: ini_ = i
                     cad.append(c)
-                    if c != "envido" and not e.get("farol") and e.get("marca") not in ("le_falta_uno", "pesca") and pts[OTRO[eq]] < a - 1 and tiene < P6.minimo_sube(c, val_(), mano):
+                    if c != "envido" and not e.get("farol") and e.get("marca") not in ("le_falta_uno", "pesca") and pts[OTRO[eq]] < a - 1 and tiene < P6.minimo_sube(c, val_(), mano, m["duelo"]):
                         fl.append((n, f"subió a {c} con {tiene}" + (" siendo mano" if mano else " sin ser mano"), q, 3))
                 else:
                     no = max(1, sum({"envido": 2, "envido envido": 2, "real envido": 3, "falta envido": 0}[c] for c in cad[:-1]))
@@ -70,6 +70,11 @@ def revisar(P):
                 cad = x["cadena"]
                 bien = val_() if x["querido"] else max(1, sum({"envido": 2, "envido envido": 2, "real envido": 3, "falta envido": 0}[c] for c in cad[:-1]))
                 if x["suma"] != bien: fl.append((n, f"PUNTOS: {' + '.join(cad)} {'querido' if x['querido'] else 'no querido'} suma {x['suma']} y tenía que sumar {bien}", x["quien"], 9))
+        # 25/12 (Valentín, 9:45 del a6e): "tengo algo" y nadie cantó ni preguntó "¿lo canto entonces?"
+        for i, e in enumerate(ev):
+            if e["tipo"] == "responde_tantos" and e["codigo"] in ("algo", "anio_nuevo") and not e.get("pesca"):
+                if not any((x["tipo"] == "canto" and "ENVIDO" in x["canto"]) or x["tipo"] == "pregunta_canto" for x in ev):
+                    fl.append((n, "dijo que tenía algo y nadie cantó ni le preguntó", e["quien"], 3))
         i33 = next((i for i, x in enumerate(ev) if x["tipo"] in ("tanto", "son_mejores") and x["tanto"] == 33), None)
         if i33 is not None and any(x["tipo"] == "paso" for x in ev[i33:]): fl.append((n, "alguien dijo paso después de 33", None, 9))
         for i, e in enumerate(ev):
@@ -112,6 +117,10 @@ def revisar(P):
                         F(f"carta: tiró {c} y tenía {cual}, que ganaba la baza y salvaba la mano", 3)
                     elif trick and fin == OTRO[eq] and rank(cual) <= 10 and rank(c) <= 7 and e["baza"] == 1 and ultimo:
                         F(f"carta: último de la baza, tiró {c} y con {cual} la ganaba", 2)
+                # 1b. 25/12 (minuto 10 del a6e): pardar la primera sin el ancho de espada, teniendo con qué ganarla
+                if e["baza"] == 1 and trick and antes_r > antes_m and rank(c) == antes_r and any(rank(x) > antes_r for x in otras):
+                    if "1e" not in m["cartas"][q] and not any("1e" in v_ for (a_, b_), v_ in sena.items() if a_ == q and b_ in socios[q]):
+                        F(f"pardó la primera con {c} sin el ancho de espada y tenía {[x for x in otras if rank(x) > antes_r][0]}", 3)
                 # 2. desperdicio: último, y con una más chica ganaba igual / ya la tenía ganada el compañero
                 if ultimo and rank(c) > antes_r and antes_m < rank(c):
                     if antes_m > antes_r and any(rank(x) < rank(c) for x in otras):
@@ -149,7 +158,7 @@ def revisar(P):
                 if "TRUCO" in e["canto"] or "CUATRO" in e["canto"]:
                     if "ENVIDO" not in e["canto"]: ult = e
                     aprieta = b[OTRO[eq]] + (val if e["canto"] != "TRUCO" else 1) >= a      # si pierde la mano pierde el partido: se canta con lo que sea
-                    if e["canto"] != "ENVIDO Y TRUCO" and e.get("marca") not in ("apretar", "sin_nada") and not e.get("farol") and not aprieta:
+                    if e["canto"] != "ENVIDO Y TRUCO" and e.get("marca") not in ("apretar", "sin_nada", "asusta") and not e.get("farol") and not aprieta:
                         sen = [c for p in socios[q] for c in sena.get((q, p), []) if c in quedan[p]]
                         cs = quedan[q] + sen
                         r = fuerza(cs)
@@ -184,6 +193,9 @@ def revisar(P):
                         if desesp: F("dijo que no y perdía el partido", 3)
                     else:
                         val = {"TRUCO": 2, "QUIERO RETRUCO": 3, "QUIERO VALE CUATRO": 4}.get(ult["canto"], val)
+                        # 25/12 (10:40 del a6e): con una brava y dos muertas no se quiere
+                        if not desesp and e.get("chance", 1) < 0.75 and P6.una_brava_sola(quedan[q], sen, eq in bz or "parda" in bz or (trick and EQ[max(trick, key=lambda x: rank(x[1]))[0]] == eq and max(rank(x[1]) for x in trick) >= 10)):
+                            F(f"quiso con una sola buena {quedan[q]} {sen}", 3)
                         if r[0] < 9 and not desesp and quedan[q] and e.get("chance", 1) < 0.75: F(f"quiso sin cartas {quedan[q]} {sen}", 3)
         pts = dict(m["marcador"])
     return fl

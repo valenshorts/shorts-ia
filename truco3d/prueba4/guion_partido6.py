@@ -29,7 +29,7 @@ UNI = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho",
        "veintinueve", "treinta", "treinta y uno", "treinta y dos", "treinta y tres"]
 
 # 19/12: los tantos (envido, real, falta) y el retruco se cantan sin ¡!, en tono normal; el truco puede ir con ¡!
-CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "Envido envido.", "REAL ENVIDO": "Real envido.",
+CANTO_TXT = {"ENVIDO": "Envido.", "ENVIDO ENVIDO": "¿Envido dijiste? Envido.", "REAL ENVIDO": "Real envido.",
              "FALTA ENVIDO": "Falta envido.", "TRUCO": "¡Truco!", "QUIERO RETRUCO": "Quiero retruco.",
              "QUIERO VALE CUATRO": "¡Quiero vale cuatro!", "ENVIDO Y TRUCO": "Envido y truco."}
 RECANTO = ["Y el truco, ¿van a querer?", "Y el truco, ¿lo quieren?", "¿Y el truco? ¿Van a querer?"]
@@ -47,6 +47,9 @@ PREG_TANTOS = {"claude": ["¿Cómo andan de tantos?", "¿Tienen tantos, muchacho
                "mistral": ["¿Tantos, muchachos?", "¿Hay tantos o no hay?"]}
 RESP_TANTOS = {"anio_nuevo": ["Tengo Año Nuevo.", "Año Nuevo, tranquilo."], "navidad": ["Tengo Navidad.", "Navidad."],
                "algo": ["Algo tengo.", "Tengo algo, eh."], "nada": ["No tengo nada.", "Tengo poco.", "Nada."]}
+PREG_CANTO = ["¿Lo canto entonces?", "¿Los canto, entonces?", "¿Entonces los canto?"]
+RESP_CANTO = {True: ["Dale, cantá.", "Sí, metele."], False: ["No, dejá, es poco.", "No, guardala."]}
+TAMPOCO = ["Tampoco... quiero.", "Y tampoco... quiero."]      # 25/12: parece que se va, pero dijo "quiero"
 PREG_MAZO = {1: ["¿Tenés para darle a eso?", "¿Le podés dar a eso?"], 2: ["¿Alguno tiene para darle a eso?"]}
 RESP_MAZO = {True: ["Sí, dejá.", "Tengo, tranquilo."], False: ["No, nada.", "No tengo nada."]}
 AL_MAZO = ["Me voy al mazo.", "Al mazo.", "Nos vamos al mazo."]
@@ -109,6 +112,12 @@ for m in P["manos"]:
         elif t == "responde_tantos":
             EV.append(dict(base, tipo="linea", responde="tantos", codigo=e["codigo"],
                            texto=x.get("texto", elegir({q: RESP_TANTOS[e["codigo"]]}, q))))
+        elif t == "pregunta_canto":      # 25/12 (9:45 del a6e): el compañero dijo "tengo algo"
+            EV.append(dict(base, tipo="linea", pregunta="canto", para=[e["a"]], texto=x.get("texto", PREG_CANTO[n % len(PREG_CANTO)])))
+        elif t == "responde_canto":
+            EV.append(dict(base, tipo="linea", responde="canto", si=e["si"], texto=x.get("texto", RESP_CANTO[e["si"]][n % 2])))
+        elif t == "calla_tanto":         # va a la pesca callado: no dice nada (se explica con un pensamiento en las líneas)
+            continue
         elif t == "pregunta_mazo":
             EV.append(dict(base, tipo="linea", pregunta="mazo", para=e["a"],
                            texto=x.get("texto", PREG_MAZO[min(2, len(e["a"]))][n % len(PREG_MAZO[min(2, len(e["a"]))])])))
@@ -148,7 +157,7 @@ for m in P["manos"]:
                 junta_quiero = q
                 continue
             EV.append(dict(base, tipo="linea", respuesta=t, canto="QUIERO" if t == "quiero" else "NO QUIERO",
-                           texto=x.get("texto", elegir(QUIERO if t == "quiero" else NOQ, q))))
+                           texto=x.get("texto", TAMPOCO[n % 2] if e.get("viveza") == "tampoco" else elegir(QUIERO if t == "quiero" else NOQ, q))))
         elif t == "tanto":
             if junta_quiero == q:
                 junta_quiero = None
@@ -368,7 +377,11 @@ for e in EV:
               ("el real envido va '¡Real envido! + frase corta'", e["mano"], tx))
         regla(mr is None or mr.group(2) not in REALES, ("frase del real envido repetida", e["mano"], tx))
         if mr: REALES.add(mr.group(2))
-    elif e.get("canto") and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
+    # 25/12 (Valentín, 12:30 del a6e): subir el envido con "envido, envido" es de novato. Se dice una sola vez, o "¿envido
+    # dijiste?" y ahí se sube
+    if e.get("canto") == "ENVIDO ENVIDO":
+        regla(len(re.findall(r"envido", re.sub(r"¿[^?]*envido[^?]*\?", "", low))) == 1, ("para subir, 'envido' se dice una sola vez", e["mano"], tx))
+    if e.get("canto") and e["canto"] != "REAL ENVIDO" and ("ENVIDO" in e["canto"] or "RETRUCO" in e["canto"]):
         regla("¡" not in tx and "!" not in tx, ("tantos sin ¡!", e["mano"], tx))
     regla(not any(f in low for f in FORZADO), ("recanto forzado", e["mano"], tx))
     if m is None:
@@ -455,6 +468,9 @@ for m in P["manos"]:
             senas = [e2["carta"] for e2 in ev[:j] if e2["tipo"] == "sena" and q in e2["a"] and e2["carta"]
                      and e2["carta"] not in ya]
             altas += [c for c in senas if P6.rank(c) >= P6.R2]
+            ganadas_ = any(e2["tipo"] == "baza" and e2["gana"] in (EQUIPO[q], "parda") for e2 in ev[:j])
+            regla(_pts2["B" if EQUIPO[q] == "A" else "A"] >= P["a"] - 1 or x.get("chance", 1) >= 0.75 or not P6.una_brava_sola(mano_q, senas, ganadas_ or bool([1 for e2 in ev[:j] if e2["tipo"] == "tirar" and EQUIPO[e2["quien"]] == EQUIPO[q] and P6.rank(e2["carta"]) >= 10])),
+                  ("quiso el truco con una sola buena", m["n"], q, mano_q))
             ok = any(c in P6.BRAVAS for c in mano_q + senas) or len(altas) >= 2 or (
                 altas and any(e2["tipo"] == "baza" and e2["gana"] == EQUIPO[q] for e2 in ev[:j]))
             otro = "B" if EQUIPO[q] == "A" else "A"
@@ -526,6 +542,13 @@ for m in P["manos"]:
 import revisar6 as _R6
 for x in _R6.revisar(P):
     regla("pesca" not in x[1], ("pesca sin subir", x[0], x[2], x[1]))
+    # 25/12 (Valentín): lo que marcó en el a6e frena el guion
+    regla(not any(f in x[1] for f in ("tenía algo y nadie", "pardó la primera", "una sola buena")), (x[1], x[0], x[2]))
+# 25/12: "tampoco quiero" se tiene que oír así: parece que se va y dijo "quiero"; y a "¿lo canto entonces?" se le contesta
+for e in EV:
+    if e.get("tipo") == "linea" and e.get("mano") in MANOS_N and e.get("ev") is not None and e.get("respuesta") == "quiero":
+        x = MANOS_N[e["mano"]]["eventos"][e["ev"]]
+        regla(x.get("viveza") != "tampoco" or re.match(r"(y )?tampoco\b.*\bquiero\b", e["texto"].lower()), ("la viveza va 'Tampoco... quiero'", e["mano"], e["texto"]))
 if FALLAS:
     from collections import Counter
     print("REGLAS:", len(FALLAS), "fallas", dict(Counter(f[0] for f in FALLAS)))

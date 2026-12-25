@@ -132,3 +132,17 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [video] Antes de entregar: mirar cada punto de su lista en el video terminado, con su minuto.
 - [auto] El 4 de los carteles y del anotador se lee como 4 (letra PixelNegrita; en la negrita original parecía un 9).
 - [auto] En el cartel del 2do y 3er mano a mano del pica pica, solo los paneles de los dos que juegan.
+
+## Agregado 25/12 18:39 UTC (para los próximos videos)
+- [auto] Cabezas sin vaivén: solo se mueven cuando algo las hace mirar; los ojos llegan primero. `duo/animar.py` (`revisar_cabeza`) frena el render si hay idas y vueltas, un giro sin motivo o un giro demasiado brusco.
+- [video] Un lugar distinto en cada partido: `duo/lugares.py` (`USADOS` anota cuál usó cada video).
+- [video] Personajes con cuerpo, cara, manos y ropa (`duo/personajes.py`), no discos.
+- [auto] "Tampoco... quiero": el que acaba de no querer el envido puede contestar así el truco; está querido. El guion frena si la línea no dice "quiero".
+- [auto] Contra el ancho de basto, sin nada y con el de espada sin salir, a veces se retruca o se canta vale cuatro.
+- [auto] A veces se sube en vez de irse al mazo.
+- [auto] Más pesca: también el que es mano en el pica pica se calla con 29 o más y sube cuando el otro canta. La falta en el pica pica se canta con 30 (29 de mano), y a veces sin nada.
+- [auto] Si un compañero dice "tengo algo" (o Año Nuevo), se canta o se pregunta "¿lo canto entonces?". Frenan `revisar6.py` y el guion.
+- [auto] La primera se parda por elección solo con el ancho de espada (propio o señado). Si no, se intenta ganarla.
+- [auto] Con una sola carta buena y ninguna baza a favor no se quiere el truco (5, 6 y ancho de espada), salvo que perder ya sea perder el partido.
+- [auto] Para subir el envido se dice "envido" una sola vez, o "¿envido dijiste?" y ahí se sube.
+- [auto] Mano a mano entre dos IA: cada una juega desde su propia silla y solo ve sus cartas (`ia/duelo.py`). El programa reparte, cuenta y frena jugadas ilegales; nunca decide por ellas.

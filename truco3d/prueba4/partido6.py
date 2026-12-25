@@ -122,10 +122,18 @@ def minimo_quiere(vals, vale, mano):
         m = max(m, 26 if vale <= 2 else (29, 28)[mano] if vale <= 8 else (31, 30)[mano])
     return m
 
-def minimo_sube(canto, vale, mano):
+def minimo_sube(canto, vale, mano, duelo=False):
     if canto == "falta envido":
+        if duelo and 2 < vale <= 8:          # 25/12 (Valentín): en el pica pica la falta se canta mucho
+            return (30, 29)[mano]
         return 29 - mano if vale <= 2 else (31, 30)[mano] if vale <= 8 else (32, 31)[mano]
     return SUBE[canto][mano]
+
+def una_brava_sola(quedan, conocidas, ganadas):
+    """25/12 (Valentín, 10:40 del a6e): con 5, 6 y ancho de espada no se quiere el truco. Una sola carta buena gana una baza,
+    y hacen falta dos: sin una baza ya ganada (o parda) ni un compañero con algo, no alcanza."""
+    buenas = [c for c in list(quedan) + list(conocidas) if rank(c) >= R2 - 1]      # un ancho falso acompaña
+    return not ganadas and len(quedan) >= 2 and len(buenas) <= 1
 
 class Mano6:
     def __init__(self, rng, srng, puntos, n, reparte, a=30, cartas=None, act=None, duelo=None):
@@ -390,7 +398,7 @@ class Mano6:
             # (y si el pie rival todavía no habló: si no, no hay a quién pescar)
             pesca = (e >= 30 and self.sabe[q].get(p, {}).get("nariz") and not self.a_uno(eq)
                      and not self.a_uno(OTRO_EQ[eq]) and self.pie[OTRO_EQ[eq]] not in self.env_paso
-                     and not contesta and self.rng.random() < 0.45)
+                     and not contesta and self.rng.random() < 0.7)
             if pesca:
                 cod = "nada"
                 self.pesca = eq
@@ -460,6 +468,12 @@ class Mano6:
             if self.p_envido(q) > max(0.6, self.p_mano(q)):
                 return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
             return False
+        # 25/12 (Valentín): más pesca, sobre todo en el pica pica. El que es mano y tiene mucho tanto se calla, para que el
+        # otro (que juega último) cante, y ahí le sube
+        if (self.duelo and q == self.seq[0] and e_mio >= 29 and not self.a_uno(OTRO_EQ[eq]) and self.pie[OTRO_EQ[eq]] not in self.env_paso
+                and getattr(self, "pesca", None) is None and self.rng.random() < 0.5):
+            self.pesca = eq
+            self.ev(q, "calla_tanto", pesca=True, tanto=e_mio)
         if getattr(self, "pesca", None) == eq:
             return False          # 23/12: el compañero fue a la pesca: se calla y espera que canten los rivales
         # con 29 o más y cartas para el truco, "envido y truco" todo junto
@@ -475,7 +489,7 @@ class Mano6:
             acc = 1 - self.p_envido_sin(q, thr)
             opciones[canto] = acc * (pw * self.V(eq, val) + (1 - pw) * self.V(eq, 0, val)) + (1 - acc) * self.V(eq, 1)
         caro = self.falta_vale() >= self.a // 2
-        if e_mio < minimo_sube("falta envido", self.falta_vale(), soy_mano) or (caro and self.env_jugador(q) < 32) or self.falta_inutil(eq):
+        if e_mio < minimo_sube("falta envido", self.falta_vale(), soy_mano, self.duelo) or (caro and self.env_jugador(q) < 32) or self.falta_inutil(eq):
             opciones.pop("falta envido")
         if e_mio < SUBE["real envido"][soy_mano]:
             opciones.pop("real envido")
@@ -489,10 +503,22 @@ class Mano6:
         elif (q == self.seq[-1] and otro_pie in self.env_paso and e_mio <= 24
               and 2 < self.falta_vale() < 12 and not self.falta_inutil(eq) and self.rng.random() < PERS[q]["farol_falta"]):
             canto, farol, marca = "falta envido", True, "roba"   # el último se la juega sin nada
+        elif (self.duelo and e_mio <= 24 and 3 <= self.falta_vale() <= 6 and not self.falta_inutil(eq) and not self.a_uno(otro_pie and EQ[otro_pie])
+              and self.rng.random() < 0.10 + PERS[q]["farol_falta"] * 0.35):
+            canto, farol, marca = "falta envido", True, "roba"   # 25/12: en el pica pica la falta también se tira sin nada, para correr al otro
         elif e_mio <= 20 and self.rng.random() < PERS[q]["farol_env"]:
             canto, farol = "envido", True
         if not canto and e_mio >= 27:
             canto = "envido"       # 22/12: con 27 o más (suyo o de un compañero) se canta el envido
+        if not canto:
+            # 25/12 (Valentín, 9:45 del a6e): un compañero dijo "tengo algo" y nadie cantó. Se canta, o se le pregunta
+            algo = [p for p in self.socios(q) if (self.sabe[q].get(p, {}).get("env_min") or 0) >= 26]
+            if algo:
+                p = max(algo, key=lambda x: self.sabe[q][x]["env_min"])
+                si = self.env_jugador(p) >= 27 or self.rng.random() < 0.5
+                self.ev(q, "pregunta_canto", a=p); self.ev(p, "responde_canto", si=si, a=q)
+                if si:
+                    canto = "envido"
         if not canto:
             return False
         return self._cadena_envido(q, canto, farol, marca)
@@ -550,7 +576,7 @@ class Mano6:
                 mejor2 = max(ev_q, ev_no) + 0.004
                 for s2 in subidas:
                     v2 = self.valor_envido(vals + [s2])
-                    if v2 <= v_q or e_r < minimo_sube(s2, v2, soy_mano):
+                    if v2 <= v_q or e_r < minimo_sube(s2, v2, soy_mano, self.duelo):
                         continue
                     thr = minimo_quiere(vals + [s2], v2, 1 - soy_mano)
                     llega = 1 - self.p_envido_sin(resp, thr)
@@ -670,6 +696,9 @@ class Mano6:
             if EQ[top_p] == eq and rank(top) >= 10:
                 ganadas += 1
         r = sorted((rank(c) for c in mias), reverse=True) + [0, 0]
+        parda = any(b["eq"] is None for b in self.bazas)
+        if una_brava_sola(self.quedan[q], [c for p in self.socios(q) for c in self.conocidas(q, p)], ganadas or parda):
+            return False
         falso = bool(self.duelo) and r[0] >= 9 and r[0] + r[1] >= 18       # mano a mano: un tres con un as alcanza
         return any(c in BRAVAS for c in mias) or len(altas) >= 2 or bool(ganadas and altas) or falso
 
@@ -749,7 +778,12 @@ class Mano6:
                 segura = pr >= 0.995
                 continue
             if perdido or (ev_q >= ev_n and (self.con_cartas(resp) or pr >= 0.75)):
-                self.ev(resp, "quiero", chance=round(pr, 2))
+                # 25/12 (Valentín): "tampoco quiero". Venía de no querer el envido: parece que se va, pero dijo "quiero"
+                viveza = None
+                er_ = self.env_res
+                if (nivel == 0 and not self.bazas and er_ and not er_["querido"] and er_["ganador"] == EQ[q] and self.rng.random() < 0.6):
+                    viveza = "tampoco"
+                self.ev(resp, "quiero", chance=round(pr, 2), viveza=viveza, **({"cae": self.rng.random() < 0.5} if viveza else {}))
                 self.truco_val, self.truco_quiero, self.truco_nivel = vq, er, nivel + 1
                 self.se_anota(er, 0.1)
                 return
@@ -779,6 +813,13 @@ class Mano6:
             if gana and rank(gana[0]) <= 12:
                 return gana[0]
         ev = self.evaluar_cartas(q)
+        # 25/12 (Valentín, minuto 10 del a6e): la primera se parda solo con el ancho de espada (propio o de un compañero); si
+        # no, y hay con qué, se intenta ganarla
+        if not self.bazas and self.trick:
+            tp = max(self.trick, key=lambda x: rank(x[1])); topr = rank(tp[1])
+            espada = "1e" in self.quedan[q] or any("1e" in self.conocidas(q, p) for p in self.socios(q))
+            if EQ[tp[0]] != eq and not espada and any(rank(c) > topr for c in mano):
+                ev = [x for x in ev if rank(x[0]) != topr] or ev
         if not self.duelo and not self.trick and not self.bazas:      # de a 4 o 6 no se abre con una brava si no hace falta
             ev = [(c, p - (0.08 if rank(c) >= 11 else 0), g) for c, p, g in ev]
         elif not self.bazas and self.trick and len(self.orden) > 1:   # ni se gasta una brava en la primera si alcanza con otra
@@ -829,16 +870,19 @@ class Mano6:
         # (nunca con una brava del rival en la mesa, ni hasta el vale cuatro: regalaría un punto)
         perdidos = self.perder_es_perder(eq)       # 23/12: si con esto se pierde el partido, se sube con lo que sea
         tapada = self.orden[1:] or any(self.quedan[p] for p in self.seq if p != q)
-        puede_subir = (self.truco_nivel < (3 if perdidos else 2) and (rank(top) < 11 or perdidos)
+        # 25/12 (Valentín): tiraron el ancho de basto, no tenés nada y el de espada no salió: subirle como si lo tuvieras
+        asusta = top == "1b" and "1e" not in self.jugadas_todas() and not any("1e" in self.conocidas(q, p) for p in self.rivales(q))
+        puede_subir = (self.truco_nivel < (3 if perdidos or asusta else 2) and (rank(top) < 11 or perdidos or asusta)
                        and (self.truco_quiero in (None, eq)) and not self.a_uno(eq) and tapada
                        and not (self.truco_nivel and self.base()[eq] + self.truco_val >= self.a))
         if not perdidos and self.base()[OTRO_EQ[eq]] + self.truco_nivel + 2 >= self.a:
             puede_subir = False                    # si se la quieren, regala el partido: no se miente ahí
-        if puede_subir and (perdidos or self.rng.random() < PERS[q]["farol"] * 2.5):
+        # 25/12 (Valentín): a veces se sube en vez de irse al mazo
+        if puede_subir and (perdidos or self.rng.random() < (0.55 if asusta else max(0.16, PERS[q]["farol"] * 3.5))):
             nivel = self.truco_nivel
             canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]
             self.ev(q, "canto", canto=canto if nivel == 0 else "QUIERO " + canto, farol=True, chance=0.0,
-                    marca="apretar" if perdidos else "sin_nada")
+                    marca="apretar" if perdidos else "asusta" if asusta else "sin_nada")
             resp = self.pie[OTRO_EQ[eq]]
             er = EQ[resp]
             vq, vno = nivel + 2, nivel + 1
@@ -937,7 +981,7 @@ def texto(m):
         q, t = e["quien"], e["tipo"]
         if t == "sena": L.append(f"  {q} {GESTO_TXT[e['gesto']]}" + ("  [MENTIRA]" if e.get("mentira") else "") + (f"  (lo vio {', '.join(e['vio'])})" if e["vio"] else ""))
         elif t == "canto": L.append(f"  {q}: ¡{e['canto']}!" + ("  (farol)" if e.get("farol") else "") + (f"  [{e['marca']}]" if e.get("marca") else ""))
-        elif t in ("quiero", "no_quiero"): L.append(f"  {q}: {t.replace('_', ' ')}")
+        elif t in ("quiero", "no_quiero"): L.append(f"  {q}: {'tampoco... quiero' if e.get('viveza') == 'tampoco' else t.replace('_', ' ')}")
         elif t == "tanto": L.append(f"  {q}: {e['tanto']}")
         elif t == "son_mejores": L.append(f"  {q}: {e['tanto']} son mejores")
         elif t == "paso": L.append(f"  {q}: paso ({e['tanto']})")
@@ -950,6 +994,9 @@ def texto(m):
         elif t == "tirar": L.append(f"  {q} tira {e['nombre']}")
         elif t == "baza": L.append(f"    → baza {e['n']}: {e['gana']} ({e['jugador']})")
         elif t == "pregunta_tantos": L.append(f"  {q}: ¿tienen tantos? (a {', '.join(e['a'])})")
+        elif t == "pregunta_canto": L.append(f"  {q} a {e['a']}: ¿lo canto entonces?")
+        elif t == "responde_canto": L.append(f"  {q}: {'dale' if e['si'] else 'no, dejá'}")
+        elif t == "calla_tanto": L.append(f"  {q} se calla con {e['tanto']} (a la pesca)")
         elif t == "responde_tantos": L.append(f"  {q}: {e['codigo']} ({e['tanto']})")
         elif t == "pregunta_mazo": L.append(f"  {q} a {', '.join(e['a'])}: ¿tenés para darle a eso? ({e['carta']})")
         elif t == "responde_mazo": L.append(f"  {q}: {'sí' if e['si'] else 'no'}")

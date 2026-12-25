@@ -32,10 +32,16 @@ def uno(a):
         c["pesca"] += any(e.get("pesca") for e in m["eventos"])
         c["vistas"] += sum(1 for e in m["eventos"] if e["tipo"] == "sena" and e["vio"] and not e.get("mentira"))
         c["mentiras"] += sum(1 for e in m["eventos"] if e["tipo"] == "sena" and e.get("mentira"))
+    for m in P["manos"]:
+        E = m["eventos"]
+        c["tampoco"] += sum(e.get("viveza") == "tampoco" for e in E); c["asusta al ancho de basto"] += sum(e.get("marca") == "asusta" for e in E)
+        c["sube sin nada"] += sum(e.get("marca") == "sin_nada" for e in E); c["lo canto entonces"] += sum(e["tipo"] == "pregunta_canto" for e in E)
+        if m["duelo"]: c["pica: falta"] += any(e["tipo"] == "canto" and e["canto"] == "FALTA ENVIDO" for e in E); c["pica: pesca"] += any(e.get("pesca") for e in E); c["pica"] += 1
     c["manos"] = len(P["manos"])
     if len(fl) <= 2:
         os.makedirs(carpeta, exist_ok=True)
-        json.dump(P, open(f"{carpeta}/p_{len(fl)}_{k}.json", "w"))
+        viv = sum(c[x] for x in ("tampoco", "asusta al ancho de basto", "sube sin nada", "pesca", "lo canto entonces"))      # 25/12: con vivezas, para elegir
+        json.dump(P, open(f"{carpeta}/p_{len(fl)}_v{viv:02d}_{k}.json", "w"))
     return (len(fl), dict(c), [x[1].split(":")[0].split(" con ")[0] for x in fl])
 
 if __name__ == "__main__":
