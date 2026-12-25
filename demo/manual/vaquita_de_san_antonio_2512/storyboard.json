@@ -1,7 +1,7 @@
 {
   "id": "223",
   "title": "La vaquita de San Antonio: seis patas, siete puntos y cero piedad",
-  "nota": "25/12. Hecho para la campaña de TikTok de la canción Six Seven (la canción se agrega en TikTok). Baile en el gancho y al final: 2026 -> 2027.",
+  "nota": "25/12: SOLO TIKTOK (Valentín). No va a YouTube ni a Instagram. Campaña de la canción Six Seven.",
   "pause": 0.12,
   "tail": 0.3,
   "scenes": [
@@ -225,7 +225,8 @@
     ]
   ],
   "sfx": [],
-  "idea": {
+  "estrella": true,
+  "idea_solo_tiktok": {
     "title": "La vaquita de San Antonio: seis patas, siete puntos y cero piedad",
     "yt_title": "6 patas, 7 puntos y se comió a los hermanos 🐞",
     "narration": "Esta hija de puta tiene seis patas y siete puntos. Vos le pedís deseos, pelotudo, y ella nació y se morfó a los hermanos que no habían salido del huevo. ¿La molestás? Te sangra tóxico por las rodillas. Y en su vida se baja cinco mil pulgones. Dale, pedile un deseo para el año nuevo, boludo.",
@@ -250,6 +251,5 @@
     "question": "¿Qué bicho querés que putee ahora?",
     "tiktok": "Este bicho tiene 6 patas, 7 puntos y se desayunó a los hermanos 🐞 Y vos pidiéndole deseos. ¿Qué le pedís para el 2027? 👇 #67 #sixseven #animales #datoscuriosos #boludatos",
     "desde": "2026-12-27"
-  },
-  "estrella": true
+  }
 }

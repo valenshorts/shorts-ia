@@ -49,7 +49,8 @@ def pendientes(ahora=None):
     """[(id, cuándo salió)] de lo que ya es público en YouTube o TikTok y falta en Instagram, el más viejo primero."""
     ahora = ahora or datetime.now(timezone.utc)
     done, ig, fail = leer("done.json", {}), leer("ig_done.json", {}), leer("ig_fail.json", {})
-    nunca = {str(x) for x in leer("tiktok_programados.json", {}).get("no_publicar", [])}
+    _reg = leer("tiktok_programados.json", {})
+    nunca = {str(x) for x in _reg.get("no_publicar", []) + _reg.get("no_ig", [])}  # no_ig: solo TikTok
     ideas = {str(i["id"]): i for i in leer("ideas.json", [])}
     salio = {k: _iso(v["publish_at"]) for k, v in done.items()
              if v.get("youtube_id") and v.get("style") == "manual" and v.get("publish_at")}
