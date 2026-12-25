@@ -16,7 +16,7 @@ YAW = {"claude": math.pi / 2, "gpt": -math.pi / 2}      # se miran de frente
 
 CAMS = {      # posición, hacia dónde mira, lente
     "general": ((0.0, -3.35, 1.46), (0.0, 0.0, 1.13), 44),
-    "alta": ((0.0, -2.05, 2.62), (0.0, 0.0, 0.93), 37),
+    "alta": ((0.0, -2.05, 2.62), (0.0, 0.0, 0.95), 29),
     "claude": ((0.66, -1.10, 1.46), (-0.74, 0.02, 1.25), 38),
     "gpt": ((-0.66, -1.10, 1.46), (0.74, 0.02, 1.25), 38),
     "hombro_claude": ((1.80, -0.95, 1.62), (-0.66, -0.06, 1.22), 46),      # por arriba del hombro de Sonnet

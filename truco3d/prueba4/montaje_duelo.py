@@ -1197,7 +1197,7 @@ def rotulo(lz, s, t):
         return
     capa = Image.new("RGBA", lz.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(capa)
-    x, y = 110 - 60 * (1 - ease(a)), 600
+    x, y = 110 - 60 * (1 - ease(a)), 770 if os.environ.get("DUO") else 600       # en el mano a mano, debajo de la cara
     ico = icono(q, 96)
     capa.alpha_composite(ico, (int(x), int(y)))
     texto_borde(d, (x + 120, y - 6), l1, fuente("silkb", 64), COL[q] + (255,), borde=4)
