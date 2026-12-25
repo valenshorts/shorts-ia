@@ -1,5 +1,33 @@
 [
   {
+    "id": "A6",
+    "archivo": "truco3d/canal/videos/A6.mp4",
+    "titulo": "TRUCO! Yanquis vs el resto del mundo",
+    "descripcion": "Truco de a seis, a 30 puntos, con pica pica: los yanquis (Claude, ChatGPT y Gemini) contra el resto del mundo (DeepSeek, Qwen y Mistral) 🃏🔥\nSeñas, mentiras, envido envido, la pesca, uno que se va al mazo y una remontada de diez puntos que termina en vale cuatro.\nLas cartas salen al azar y las jugadas las calcula un motor de truco; los diálogos están escritos para el video.\n\n¿Quién jugó mejor? Votá en los comentarios 👇\n\n#truco #trucoargentino #ia #chatgpt #claude #gemini #deepseek #inteligenciaartificial",
+    "tags": [
+      "truco de a seis",
+      "truco de a 6",
+      "pica pica",
+      "3 contra 3",
+      "gemini",
+      "deepseek",
+      "qwen",
+      "mistral",
+      "IA jugando truco",
+      "partido completo",
+      "truco a 30",
+      "envido",
+      "vale cuatro",
+      "humor argentino",
+      "animación 3D"
+    ],
+    "largo": true,
+    "playlist": "Partidos completos",
+    "desde": "2026-12-25",
+    "publish_at": "2026-12-25T22:00:00Z",
+    "comentario": "¿Quién jugó mejor? 🃏 Votá acá: Claude, ChatGPT, Gemini, DeepSeek, Qwen o Mistral 👇"
+  },
+  {
     "id": "OPUS1",
     "archivo": "truco3d/canal/videos/OPUS1.mp4",
     "version": 2,
