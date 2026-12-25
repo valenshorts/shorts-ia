@@ -1,0 +1,51 @@
+name: Truco de a 6 (caras para portadas)
+# Caras limpias de los shorts del a 6 (caras_cortos6.py) con los renders verticales ya hechos. Quedan en demo/truco/a6e_partido/caras.
+on:
+  push:
+    branches: [truco-a6-render]
+    paths: [truco3d/prueba4/caras6.txt]
+permissions:
+  contents: write
+  actions: read
+env:
+  PARTIDO: a6e_partido.json
+  GUION: lineas_a6e
+  CARPETA_VOCES: a6e_partido
+jobs:
+  caras:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d
+            demo/truco/a6e_partido/lineas.json
+            demo/truco/a6e_partido/voces
+            demo/truco/sonidos
+          filter: blob:none
+      - name: Traer lo último de la rama de trabajo
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin truco-a6-yanquis
+          git checkout FETCH_HEAD -- truco3d demo/truco/a6e_partido/lineas.json demo/truco/a6e_partido/voces
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v6-*
+          path: r6
+          merge-multiple: true
+          run-id: 51834654868
+          github-token: ${{ github.token }}
+      - env:
+          R6: ${{ github.workspace }}/r6
+        run: |
+          export VOCES="$GITHUB_WORKSPACE/demo/truco/a6e_partido/voces"
+          python3 truco3d/prueba4/caras_cortos6.py demo/truco/a6e_partido/caras
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git reset -q; git add --sparse -f demo/truco/a6e_partido/caras; git commit -qm "Truco de a 6: caras para portadas"; git stash -q -u 2>/dev/null || true
+          for i in 1 2 3 4; do if git pull -q --rebase && git push -q; then exit 0; fi; sleep 10; done; exit 1
