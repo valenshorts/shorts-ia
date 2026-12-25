@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = "valenshorts/shorts-ia"
 CLON = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--show-toplevel"], capture_output=True,
                       text=True).stdout.strip()          # solo para copiarle la dirección del remoto
-BUZON = Path("/tmp/truco_buzon")
+BUZON = Path(os.environ.get("BUZON", "/tmp/truco_buzon"))
 VE, JUEGA = "truco3d/ia/vivo/ve.json", "truco3d/ia/vivo/juega.json"
 
 
@@ -44,7 +44,7 @@ def traer(rama):
     """Deja en refs/buzon la punta de la rama (o de main si la rama todavía no existe)."""
     for r in (rama, "main"):
         try:
-            git("fetch", "-q", "--filter=blob:none", "origin", f"+refs/heads/{r}:refs/buzon")
+            git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", f"+refs/heads/{r}:refs/buzon")
             return
         except RuntimeError as e:
             if "couldn't find remote ref" not in str(e):
@@ -57,7 +57,7 @@ def escribir(rama, ruta, dato, msg):
     if not (BUZON / ".git").exists():
         # clon con toda la historia pero sin archivos; --missing-ok evita que write-tree los baje uno por uno
         url = subprocess.run(["git", "-C", CLON, "remote", "get-url", "origin"], capture_output=True, text=True, check=True).stdout.strip()
-        subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", "--single-branch", "--branch", "main",
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "--single-branch", "--branch", "main",
                         url, str(BUZON)], check=True)
         traer(rama)
     quien = {f"GIT_{x}_{y}": v for x in ("AUTHOR", "COMMITTER") for y, v in (("NAME", "Claude"), ("EMAIL", "noreply@anthropic.com"))}
