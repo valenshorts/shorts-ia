@@ -26,10 +26,11 @@ J = {"claude": (180, 1.15, 0.0), "deepseek": (-90, 0.725, -0.56), "gpt": (-90, 0
      "qwen": (0, 1.15, 0.0), "gemini": (90, 0.725, -0.56), "mistral": (90, 0.725, 0.56)}
 POSES = {"n": ({}, (0, 1)), "piensa": ({"mirada": -1}, (0,)), "ceja": ({"ceja": 1}, (0, 1)),
          "sonrisa": ({"sonrisa": 1}, (0,)), "sorpresa": ({"sorpresa": 1}, (0,)), "sudor": ({"sudor": 1, "ceja": -1}, (0, 1))}
-RES = os.environ.get("RES", "1920,1080,16").split(",")     # RES=96,54,1 para probar todo rápido
+VERT = bool(os.environ.get("VERT"))            # 25/12: shorts verticales (1080x1920), sin el giro del reparto
+RES = os.environ.get("RES", "1080,1920,16" if VERT else "1920,1080,16").split(",")     # RES=96,54,1 para probar todo rápido
 MANOS = {m["n"]: m for m in P["manos"]}
 # 23/12: tomas de caras que pide el montaje (python3 montaje6.py con TOMAS=... las escribe): [hora, plano, quién, pose, giro]
-F_TOMAS = os.path.join(AQUI, "..", "partidos", PARTIDO.replace("_partido.json", "_tomas.json"))
+F_TOMAS = os.path.join(AQUI, "..", "partidos", PARTIDO.replace("_partido.json", "_tomas_v.json" if VERT else "_tomas.json"))
 TOMAS = json.load(open(F_TOMAS)) if os.path.exists(F_TOMAS) else dict(caras=[], senas=[], lentas=[], festejos=[])
 HORAS = os.environ.get("HORAS", "1")          # HORAS=0: todo de día
 
@@ -145,6 +146,8 @@ def tiradas(m):
 
 
 def cam_alta(n):
+    if VERT:
+        return "VERT" if MANOS[n]["vuelta"] % 2 else "VERT2"
     return "ALTA" if MANOS[n]["vuelta"] % 2 else "ALTA2"     # la misma cámara en toda la vuelta (pica pica incluida)
 
 
@@ -247,7 +250,7 @@ def grupos():
                               mesa=mesa_still(n), frames=60, jugadas=t[:k]))
                 break
         G.append(("tiro", n, T))
-        if con_giro(n):
+        if con_giro(n) and not VERT:
             T = [dict(out=giro(n, f), cam=giro_cam(n, f), jugadas=[], repartido=False, mazo=mz, mazo_yaw=yw,
                       reparto_t=reparto_t(f), orden_reparto=orden_reparto(n)) for f in range(GIRO_N)]
             G.append(("giro", n, T))
@@ -387,7 +390,7 @@ if __name__ == "__main__":
         tipos = set(os.environ["TIPOS"].split(","))
         trozos = [t for t in trozos if t[0] in tipos]
     if os.environ.get("NECESITO"):       # NECESITO=lista.json: solo esas imágenes (para armar un tramo de prueba)
-        falta = set(json.load(open(os.environ["NECESITO"])))
+        falta = {x if x.startswith("/") else f"{OUT}/{x}" for x in json.load(open(os.environ["NECESITO"]))}
         trozos = [(a_, n_, [t for t in T_ if t["out"] in falta], s_) for a_, n_, T_, s_ in trozos]
         trozos = [t for t in trozos if t[2]]
     for nombre, n, T, suf in trozos:

@@ -18,13 +18,14 @@ DESDE, HASTA = float(DESDE), float(HASTA)
 os.environ["VERT"] = "1"
 sys.argv = [sys.argv[0], VOCES, SALIDA]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import montaje_santi5 as M
+import importlib
+M = importlib.import_module(os.environ.get("MONTAJE", "montaje_santi5"))      # 25/12: MONTAJE=montaje6 para los partidos de a 6
 from PIL import Image
 
 assert (M.W, M.H) == (1080, 1920)
 assert DESDE >= 0 and HASTA <= M.TOTAL + 0.01, (DESDE, HASTA, M.TOTAL)
 for s in M.SEGS:          # sin el giro del reparto (no está renderizado en vertical): arranca con las cartas repartidas
-    if s["tipo"] == "reparto":
+    if s["tipo"] == "reparto" and M.con_giro(s["mano_n"]):
         assert not (s["t0"] <= DESDE < s["t1"] - 1e-6), ("arranca en medio de un reparto", s["t0"], s["t1"])
 
 M.validar_vertical(DESDE, HASTA, CORTES)   # paneles que no se pisan, zona segura de Shorts, ningún texto cortado

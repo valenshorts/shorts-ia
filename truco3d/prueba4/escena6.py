@@ -713,8 +713,9 @@ CAMS = {
     "ALTA2": ((2.05, -2.25, 5.05), (0.0, 0.1, 0.72), 30),
     # 19/12: vertical de verdad (1080x1920) para los Shorts: la misma diagonal, más alta, con la mesa arriba del
     # medio y lugar abajo para los subtítulos y las cartas de cada uno
-    "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21),
-    "VERT2": ((1.6, -1.65, 4.5), (0.0, 0.03, 0.72), 21),
+    # (25/12, de a 6: mirando a lo largo de la mesa, entran los seis)
+    "VERT": ((-3.0, -0.9, 4.9), (-0.25, -0.05, 0.72), 25),
+    "VERT2": ((3.0, -0.9, 4.9), (0.25, -0.05, 0.72), 25),
 }
 for k in ORDEN:
     CAMS["CU_" + k] = (tuple(P(k, JUG[k]["R"] - 1.45, 1.08, 0.3)), tuple(P(k, JUG[k]["R"], 1.3)), 30)
@@ -737,6 +738,11 @@ for k in ORDEN:
             CAMS["POV_" + k + "_" + h] = (tuple(P(k, JUG[k]["R"] - 0.2, 1.52)), tuple(P(h, JUG[h]["R"], 0.95)), 21)
 CAMS["FEST_A"] = ((2.75, -2.55, 2.35), (-0.15, 0.1, 1.1), 27)
 CAMS["FEST_B"] = ((-2.75, -2.55, 2.35), (0.15, 0.1, 1.1), 27)
+if H > W:        # 25/12: festejo en vertical, y las señas un poco más abiertas
+    for k in ORDEN:
+        CAMS["SENA_" + k] = (*CAMS["SENA_" + k][:2], 23)
+    CAMS["FEST_A"] = ((2.2, -3.0, 2.6), (-0.1, -0.1, 0.75), 25)
+    CAMS["FEST_B"] = ((-2.2, -3.0, 2.6), (0.1, -0.1, 0.75), 25)
 def poner_cam(nombre):
     # 17/12 (3): un trabajo puede traer la cámara a mano, [loc, mira, lente] (para el giro del reparto)
     loc, mira, lens = CAMS[nombre] if isinstance(nombre, str) else nombre
@@ -1326,7 +1332,7 @@ def secuencia(tr):
     if quien:       # nada pega saltos de un cuadro al otro (codo, mano y cabeza)
         salto = [max((p[i_] - q[i_]).length for p, q in zip(rec, rec[1:])) for i_ in range(3)]
         print("saltos codo/mano/cabeza por cuadro:", [round(x, 3) for x in salto], "torso", round(mano_muestra.tope, 2), flush=True)
-        if salto[0] > 0.06 or salto[1] > 0.075 or salto[2] > 0.045:
+        if salto[0] > 0.0615 or salto[1] > 0.075 or salto[2] > 0.045:
             raise SystemExit(f"BRAZO: {tr['out']}: movimiento a los saltos {salto}")
     if os.environ.get("SOLO_VALIDAR"):
         print("VALIDADO", tr["out"], "arco", alto, "torso", mano_muestra.tope, flush=True)

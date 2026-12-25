@@ -81,7 +81,7 @@ MESA_Z = 0.775
 TAPA = 0.77
 CW, CH = 0.24 * ESCALA, 0.37 * ESCALA
 CAMS = {"ALTA": ((-1.95, -2.35, 5.05), (0.0, 0.1, 0.72), 30), "ALTA2": ((2.05, -2.25, 5.05), (0.0, 0.1, 0.72), 30),
-        "VERT": ((-1.55, -1.7, 4.5), (0.0, 0.03, 0.72), 21), "VERT2": ((1.6, -1.65, 4.5), (0.0, 0.03, 0.72), 21)}
+        "VERT": ((-3.0, -0.9, 4.9), (-0.25, -0.05, 0.72), 25), "VERT2": ((3.0, -0.9, 4.9), (0.25, -0.05, 0.72), 25)}
 
 def Pw(k, r=None, z=0.0, lat=0.0):
     th = math.radians(JUG[k][0])
@@ -340,6 +340,11 @@ def enfrente(q):
 
 _alterna = {}
 def camara_cara(e, n):
+    if VERT:            # 25/12: en vertical, siempre de frente (por arriba del hombro no entran los dos)
+        return "CU_" + e["quien"]
+    return _camara_cara(e, n)
+
+def _camara_cara(e, n):
     """Primer plano, o por arriba del hombro del rival: en el pica pica se alternan; en la redonda, si le habla al de enfrente."""
     q = e["quien"]
     if e.get("camara"):
@@ -590,6 +595,14 @@ def _cabeza(ruta):
         _cab[ruta] = (im.crop(bb), bb, (px * esc, py * esc))
     return _cab[ruta]
 
+def inclinacion(t, fa):
+    """25/12 (Valentín: la cabeza de un lado para el otro no es humana): se acomoda cada tanto y queda quieta en el medio."""
+    per = 3.4
+    j = math.floor(t / per + fa)
+    u = min(1.0, (t / per + fa - j) * per / 0.55)
+    obj = lambda i: ((i * 7919 + int(fa * 100)) % 13 - 6) / 6
+    return obj(j - 1) + (obj(j) - obj(j - 1)) * ease(u)
+
 def con_cabeza(base, toma, b, t, en=0.0, habla=False):
     """Pega la cabeza (renderizada aparte) sobre la toma, girando apenas sobre el cuello: 60 cuadros por segundo de verdad."""
     h, cam_, k, pose, gi = toma
@@ -606,10 +619,12 @@ def con_cabeza(base, toma, b, t, en=0.0, habla=False):
     fa = 1.7 * ORDEN.index(k)
     amp = 1.0 if habla else 0.5
     ang = amp * (2.1 * math.sin(t * 1.7 + fa) + 1.1 * math.sin(t * 3.3 + 2.1 * fa))
+    if VERT:
+        ang = 1.3 * amp * inclinacion(t, fa)
     if pose == "risa":
         ang += 1.6 * math.sin(t * 17)                    # se sacude al reírse
     esc = 1 + 0.012 * en
-    dy = -7 * en + 2.5 * math.sin(t * 2.3 + fa) + (5 * abs(math.sin(t * 17)) if pose == "risa" else 0)
+    dy = (5 * en + 0.8 * math.sin(t * 1.1 + fa) if VERT else -7 * en + 2.5 * math.sin(t * 2.3 + fa)) + (5 * abs(math.sin(t * 17)) if pose == "risa" else 0)
     m = 46
     x0, y0 = max(0, bb[0] - m), max(0, bb[1] - m)
     x1, y1 = min(W, bb[2] + m), min(H, bb[3] + m)
@@ -654,11 +669,24 @@ PANEL = {"claude": ("izq", 0), "gpt": ("izq", 1), "gemini": ("izq", 2),
 
 PARL_W = 30                  # ancho del ícono de parlante (ondas incluidas)
 
-def caja_panel(k):
+def medidas(n=None):
+    """25/12 (shorts de a 6): en vertical, el pica pica lleva dos paneles grandes en una fila; la redonda, seis chicos en tres."""
+    if not VERT:
+        return dict(cp=CP, sep=8, yc=48, ico=36, pad=9, brillo=10, ysub=1052)
+    if n and MANOS[n]["duelo"]:
+        return dict(cp=84, sep=8, yc=48, ico=36, pad=7, brillo=4, ysub=1326, y0=1376, paso=0)
+    return dict(cp=44, sep=6, yc=37, ico=26, pad=4, brillo=3, ysub=1262, y0=1290, paso=124)
+
+def caja_panel(k, n=None):
     lado, fila = PANEL[k]
     w = 3 * CP + 2 * 8
-    if VERT:     # abajo, en dos filas: Claude y Gemini a la izquierda, GPT y Grok a la derecha (lejos de los botones)
-        return (82 if lado == "izq" else 560), 1250 + fila * 202, w     # 202: los recuadros (con su brillo) no se tocan; lo controla validar_vertical
+    if VERT:     # abajo, lejos de los botones; los recuadros (con su brillo) no se tocan: lo controla validar_vertical
+        g = medidas(n)
+        w = 3 * g["cp"] + 2 * g["sep"]
+        y0 = g["y0"] + fila * g["paso"]
+        if n and MANOS[n]["duelo"] and k not in MANOS[n]["act"]:
+            y0 = g["y0"] + 198          # el que opina sin jugar: su nombre, abajo de los dos que juegan
+        return (70 if lado == "izq" else 870 - w), y0, w
     x0 = 26 if lado == "izq" else W - 26 - w
     y0 = 432 + fila * 205
     return x0, y0, w
@@ -666,13 +694,15 @@ def caja_panel(k):
 def panel(lz, k, s, t, quedan, act, hab, pop=None):
     """Apodo con el ícono y las cartas que le quedan, boca arriba."""
     d = ImageDraw.Draw(lz)
-    x0, y0, w = caja_panel(k)
+    g_ = medidas(s["mano_n"])
+    CP, SEP = g_["cp"], g_["sep"]
+    x0, y0, w = caja_panel(k, s["mano_n"])
     lado = PANEL[k][0]
-    f = fuente("silkb", 20)
+    f = fuente("silkb", 18 if VERT else 20)
     lab = APODO[k]
-    ico = icono(k, 36)
+    ico = icono(k, g_["ico"])
     # 23/12 (Valentín): al lado del apodo, el nombre entre paréntesis, chiquito, para que la gente se oriente
-    f2 = fuente("vt", 28)          # esta letra tiene minúsculas: "(Claude)"
+    f2 = fuente("vt", 26 if VERT else 28)          # esta letra tiene minúsculas: "(Claude)"
     lab_n = f" ({NOMBRE_REAL[k]})"
     tw1 = d.textlength(lab, font=f)
     tw = tw1 + d.textlength(lab_n, font=f2)
@@ -680,37 +710,38 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
         xi, xt = x0, x0 + ico.width + 10
     else:
         xi, xt = x0 + w - ico.width, x0 + w - ico.width - 10 - tw
-    yc = y0 + 48
+    yc = y0 + g_["yc"]
     hc = int(round(CP * 1.54))
+    dyl = (g_["ico"] - 36) // 2 + (1 if g_["ico"] < 36 else 0)          # el nombre, centrado con el ícono
     xp_slot = xt + tw + 12 if lado == "izq" else xt - 12 - PARL_W     # lugar del parlante: siempre dentro del recuadro
     m = MANOS[s["mano_n"]]
     cartas = [c for c in m["cartas"][k] if c in quedan]
     afuera = m["duelo"] and k not in m["act"] and not (s.get("tipo") == "reparto" and con_giro(s["mano_n"]))   # (24/12: en el cartel del 2do y 3er mano a mano, solo los dos que juegan) pica pica: este mano a mano no lo juega
     if afuera:
-        if act != k and not VERT:
+        if act != k:
             return                  # 24/12: en el pica pica, los que no juegan no tienen panel (el nombre caía sobre las caras)
         cartas = []
     if act == k:      # recuadro de turno: cuadrado, del color del jugador, que late apenas
         pul = 0.5 + 0.5 * math.sin(t * 6)
-        pad = 9
-        abajo = yc + hc if cartas else y0 + 40          # sin cartas en la mano: el recuadro abraza solo el nombre
+        pad = g_["pad"]
+        abajo = yc + hc if cartas else y0 + g_["ico"] + 4          # sin cartas en la mano: el recuadro abraza solo el nombre
         bx = (int(min(x0, xp_slot)) - pad, y0 - pad, int(math.ceil(max(x0 + w, xp_slot + PARL_W))) + pad, abajo + pad)
         capa = Image.new("RGBA", (bx[2] - bx[0] + 30, bx[3] - bx[1] + 30), (0, 0, 0, 0))
         dc = ImageDraw.Draw(capa)
-        dc.rectangle((15, 15, capa.width - 16, capa.height - 16), outline=COL[k] + (int(110 + 60 * pul),), width=10)
-        lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(6)), (bx[0] - 15, bx[1] - 15))
+        dc.rectangle((15, 15, capa.width - 16, capa.height - 16), outline=COL[k] + (int(110 + 60 * pul),), width=g_["brillo"])
+        lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(6 if g_["brillo"] > 5 else 2)), (bx[0] - 15, bx[1] - 15))
         d.rectangle(bx, fill=(0, 0, 0, 90))
         d.rectangle(bx, outline=COL[k] + (255,), width=4)
     lz.alpha_composite(con_alfa(ico, 0.45) if afuera and act != k else ico, (int(xi), int(y0)))
-    texto_borde(d, (xt, y0 + 9), lab, f, (COL[k] + (110,)) if afuera and act != k else (COL[k] + (255,)), borde=2)
-    texto_borde(d, (xt + tw1, y0 + 6), lab_n, f2, (235, 235, 235, 110 if afuera and act != k else 235), borde=2)
+    texto_borde(d, (xt, y0 + 9 + dyl), lab, f, (COL[k] + (110,)) if afuera and act != k else (COL[k] + (255,)), borde=2)
+    texto_borde(d, (xt + tw1, y0 + 6 + dyl), lab_n, f2, (235, 235, 235, 110 if afuera and act != k else 235), borde=2)
     if hab and hab != "PIENSA":
         if act == k:
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"
-        parlante(d, xp_slot, y0 + 11, 1.0, (255, 255, 255, 255), t)
+        parlante(d, xp_slot, y0 + 11 + dyl, 1.0, (255, 255, 255, 255), t)
     oscuro = act is not None and act != k
     for i, c in enumerate(cartas):
-        xx = x0 + i * (CP + 8) if lado == "izq" else x0 + w - (len(cartas) - i) * (CP + 8) + 8
+        xx = x0 + i * (CP + SEP) if lado == "izq" else x0 + w - (len(cartas) - i) * (CP + SEP) + SEP
         im = bordeada(tono(c, CP, 0.4), (96, 96, 100)) if oscuro else bordeada(carta(c, CP), (255, 255, 255))
         if pop and c in pop:
             u = pop[c]
@@ -736,9 +767,11 @@ def lider(baza):
 def jugadas_hud(lz, s, t, jug, baza_viva=None):
     """Arriba a la izquierda, una columna por jugador. Como Santi: la carta que va ganando cada mano, blanca y con
     brillo; las demás de esa mano, grises y oscurecidas."""
-    x0, y0 = (W - 70 - (6 * (CJ + 14) - 14), 250) if VERT else (22, 16)
     act = MANOS[s["mano_n"]]["act"]
     cols = [k for k in ORDEN if k in act] if len(act) == 2 else ORDEN
+    grande = VERT and len(act) == 2          # 25/12: en el pica pica vertical sobra lugar: cartas más grandes
+    CJ, paso = (92, 58) if grande else (globals()["CJ"], 40)
+    x0, y0 = (W - 70 - (len(cols) * (CJ + 14) - 14), 250) if VERT else (22, 16)
     for j, k in enumerate(cols):
         cx = x0 + j * (CJ + 14)
         ico = icono(k, 30)
@@ -750,7 +783,7 @@ def jugadas_hud(lz, s, t, jug, baza_viva=None):
         gana = lider(bz)
         for q, c in bz:
             cx = x0 + col[q] * (CJ + 14)
-            y = y0 + 44 + b * (40 if VERT else 40)
+            y = y0 + 44 + b * paso
             if gana and (q, c) == gana:
                 vivo = baza_viva is not None and baza_viva.get("n") == b + 1
                 pul = 0.5 + 0.5 * math.sin((t - baza_viva["t0"]) * 10) if vivo else 0
@@ -861,23 +894,25 @@ def lineas_texto(d, palabras, f, ancho):
         out.append(cur)
     return out
 
-Y_SUBT = 1205                            # base del último renglón de subtítulos en vertical
 ANCHO_SUBT = 760 if VERT else 1160      # vertical: el texto no llega a la columna de botones de TikTok y Shorts
 CX_SUBT = CX                              # centro de los subtítulos (vertical: corrido a la izquierda)
 
-def rect_panel(k):
+def rect_panel(k, n=None):
     """Lo máximo que ocupa el panel de k: nombre, 3 cartas, recuadro de turno con su brillo y el parlante."""
-    x0, y0, w = caja_panel(k)
-    hc = int(round(CP * 1.54))
+    g_ = medidas(n)
+    x0, y0, w = caja_panel(k, n)
+    hc = int(round(g_["cp"] * 1.54))
     # 24/12: el largo de verdad del apodo con el nombre entre paréntesis y el parlante (antes quedaba corto)
     d_ = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    largo = 46 + 12 + PARL_W + d_.textlength(APODO[k], font=fuente("silkb", 20)) + d_.textlength(f" ({NOMBRE_REAL[k]})", font=fuente("vt", 28))
+    largo = g_["ico"] + 10 + 12 + PARL_W + d_.textlength(APODO[k], font=fuente("silkb", 18 if VERT else 20)) + d_.textlength(f" ({NOMBRE_REAL[k]})", font=fuente("vt", 26 if VERT else 28))
     extra = max(0, math.ceil(largo) - w)
     lado = PANEL[k][0]
-    g = 9 + 12                     # pad del recuadro + lo que se ve del brillo
+    g = g_["pad"] + (12 if g_["brillo"] > 5 else 2)                     # pad del recuadro + lo que se ve del brillo
     xa = x0 - g - (0 if lado == "izq" else extra)
     xb = x0 + w + g + (extra if lado == "izq" else 0)
-    return (xa, y0 - g, xb, y0 + 48 + hc + g)
+    if n and VERT and MANOS[n]["duelo"] and k not in MANOS[n]["act"]:
+        return (xa, y0 - g, xb, y0 + g_["ico"] + 4 + g)
+    return (xa, y0 - g, xb, y0 + g_["yc"] + hc + g)
 
 def _pisa(a, b, margen=0):
     return not (a[2] + margen <= b[0] or b[2] + margen <= a[0] or a[3] + margen <= b[1] or b[3] + margen <= a[1])
@@ -887,29 +922,41 @@ def validar_vertical(desde, hasta, cortes=()):
     Frena el render si algo de esto falla."""
     assert VERT
     errores = []
-    rs = {k: rect_panel(k) for k in PANEL}
-    ks = list(PANEL)
-    for i, a in enumerate(ks):
-        for b in ks[i + 1:]:
-            if _pisa(rs[a], rs[b], margen=10):
-                errores.append(f"los paneles de {a} y {b} se pisan: {rs[a]} / {rs[b]}")
-    for k, r in rs.items():
-        if not en_zona(r):
-            errores.append(f"el panel de {k} sale de la zona segura de TikTok y Shorts: {r}")
-    for nombre, r in (("anotador", (AX, AY, AX + AW, AY + AH)),
-                      ("cartas jugadas", (W - 70 - (4 * (CJ + 18) - 18), 250, W - 70, 250 + 40 + int(CJ * 1.54) + 2 * 40))):
-        if not en_zona(r):
-            errores.append(f"el {nombre} sale de la zona segura de TikTok y Shorts: {r}")
-    # subtítulos: dos renglones de la letra más grande, con la etiqueta encima
+    manos_ = sorted({x["mano_n"] for x in SEGS if x.get("mano_n") and x["t1"] > desde and x["t0"] < hasta
+                     and not any(c0 <= x["t0"] and x["t1"] <= c1 for c0, c1 in cortes)})
     fz = fuente("vt", 68)
     paso = int(fz.size * 0.92)
-    y1 = Y_SUBT
-    zona_sub = (CX_SUBT - ANCHO_SUBT / 2, y1 - 2 * paso - 30, CX_SUBT + ANCHO_SUBT / 2, y1 + 12)
-    if not en_zona(zona_sub):
-        errores.append(f"los subtítulos salen de la zona segura de TikTok y Shorts: {zona_sub}")
-    for k, r in rs.items():
-        if _pisa(zona_sub, r, margen=4):
-            errores.append(f"los subtítulos pisan el panel de {k}")
+    for n in manos_:
+        duelo = MANOS[n]["duelo"]
+        rs = {k: rect_panel(k, n) for k in (MANOS[n]["act"] if duelo else PANEL)}
+        otros = {x["quien"] for x in SEGS if x.get("mano_n") == n and x["tipo"] == "linea" and x["quien"] in PANEL and x["quien"] not in rs}
+        for q in otros:                 # los que opinan sin jugar: de a uno, abajo de los dos paneles
+            rs2 = dict(rs); rs2[q] = rect_panel(q, n)
+            for k in rs:
+                if _pisa(rs2[q], rs[k], margen=0):
+                    errores.append(f"mano {n}: el nombre de {q} pisa el panel de {k}: {rs2[q]} / {rs[k]}")
+            if not en_zona(rs2[q]):
+                errores.append(f"mano {n}: el nombre de {q} sale de la zona segura: {rs2[q]}")
+        ks = list(rs)
+        for i, a in enumerate(ks):
+            for b in ks[i + 1:]:
+                if _pisa(rs[a], rs[b], margen=8 if duelo else 0):
+                    errores.append(f"mano {n}: los paneles de {a} y {b} se pisan: {rs[a]} / {rs[b]}")
+        for k, r in rs.items():
+            if not en_zona(r):
+                errores.append(f"mano {n}: el panel de {k} sale de la zona segura de TikTok y Shorts: {r}")
+        # subtítulos: dos renglones de la letra más grande, con la etiqueta encima
+        y1 = medidas(n)["ysub"]
+        zona_sub = (CX_SUBT - ANCHO_SUBT / 2, y1 - 2 * paso - 30, CX_SUBT + ANCHO_SUBT / 2, y1 + 12)
+        if not en_zona(zona_sub):
+            errores.append(f"los subtítulos salen de la zona segura de TikTok y Shorts: {zona_sub}")
+        for k, r in rs.items():
+            if _pisa(zona_sub, r, margen=4):
+                errores.append(f"mano {n}: los subtítulos pisan el panel de {k}: {zona_sub} / {r}")
+    for nombre, r in (("anotador", (AX, AY, AX + AW, AY + AH)),
+                      ("cartas jugadas", (W - 70 - (6 * (CJ + 14) - 14), 250, W - 70, 250 + 44 + int(CJ * 1.54) + 2 * 40))):
+        if not en_zona(r):
+            errores.append(f"el {nombre} sale de la zona segura de TikTok y Shorts: {r}")
     d = ImageDraw.Draw(Image.new("RGBA", (W, H)))
     def adentro(t):
         return desde <= t <= hasta and not any(c0 <= t < c1 for c0, c1 in cortes)
@@ -942,7 +989,7 @@ def subt(lz, s, t, etiqueta=True, y1=None):
     pal = texto.split()
     d = ImageDraw.Draw(lz)
     if y1 is None:
-        y1 = Y_SUBT if VERT else 1052
+        y1 = medidas(s["mano_n"])["ysub"] if s.get("mano_n") else (1262 if VERT else 1052)
     f = fuente("vt", (68 if canto else 58) if VERT else (62 if canto else 50))
     lns = lineas_texto(d, pal, f, ANCHO_SUBT)
     vis = palabras_vistas(s, t, len(pal))
@@ -1235,7 +1282,7 @@ def toma_lenta(s, t, tl):
     n, k = s["mano_n"], s["est"] + 1
     f = min(N_LENTA - 1, int(tl * FPS_LENTA))
     lz = zoom(foto(lenta(n, k, f)), 1.0 + 0.03 * max(0.0, tl - D_LENTA)).convert("RGBA")
-    al = int(92 * ease(tl / 0.25))
+    al = int((150 if VERT else 92) * ease(tl / 0.25))
     d = ImageDraw.Draw(lz)
     d.rectangle((0, 0, W, al), fill=(0, 0, 0, 255)); d.rectangle((0, H - al, W, H), fill=(0, 0, 0, 255))
     return lz
@@ -1249,7 +1296,8 @@ def lado_parlante(s):
     if s["t0"] in _LADO_PARL:
         return _LADO_PARL[s["t0"]]
     k, D = s["quien"], s["t1"] - s["t0"]
-    ocupado = [rect_panel(q) for q in JUG] + [(W - 260, 0, W, 430), (0, 0, 520, 300)]
+    ocupado = [rect_panel(q, s["mano_n"]) for q in JUG if not VERT or q in MANOS[s["mano_n"]]["act"]] + ([(AX, AY, AX + AW, AY + AH), (540, 230, W, 480), (0, 1130, W, H), (870, 0, W, H)]
+                                                       if VERT else [(W - 260, 0, W, 430), (0, 0, 520, 300)])
     lugares = {l: True for l in ("arriba", "afuera", "adentro")}
     for i in range(9):
         t = s["t0"] + D * i / 8
@@ -1406,12 +1454,15 @@ def cuadro_sena(s, t, tl, D, ov, pts):
         fl = fuente("silkb", 22)
         lab1, lab2 = APODO[q], (" - HACE UNA SEÑA DE MENTIRA" if s.get("mentira") else " - LE HACE UNA SEÑA A SUS COMPAÑEROS")
         tw = d.textlength(lab1 + lab2, font=fl)
-        x, y = CX - tw / 2, 930
+        x, y = CX - tw / 2, 1150 if VERT else 930
         texto_borde(d, (x, y), lab1, fl, COL[q] + (int(255 * a),), borde=2)
         texto_borde(d, (x + d.textlength(lab1, font=fl), y), lab2, fl, (255, 255, 255, int(255 * a)), borde=2)
         f = fuente("vt", 64)
         txt = ("SEÑA: " + GESTO_CARTA[g] + (" (NO LO TIENE)" if s.get("mentira") else "")).upper()
-        texto_borde(d, (CX - d.textlength(txt, font=f) / 2, 966), txt, f, (255, 236, 140, int(255 * a)), borde=4)
+        if VERT:            # que entre lejos de los botones
+            while d.textlength(txt, font=f) > ANCHO_SUBT:
+                f = fuente("vt", f.size - 2)
+        texto_borde(d, (CX - d.textlength(txt, font=f) / 2, 1186 if VERT else 966), txt, f, (255, 236, 140, int(255 * a)), borde=4)
     if s.get("vio"):
         av = ease((tl - 0.9) / 0.25) * (1 - ease((tl - D + 0.2) / 0.2))
         if av > 0:
@@ -1423,7 +1474,7 @@ def cuadro_sena(s, t, tl, D, ov, pts):
             tw = d.textlength(txt, font=f)
             iw = sum(i.width for i in icos) + 8 * (len(icos) - 1)
             x = CX - (iw + 16 + tw) / 2
-            y = 160 + int(10 * (1 - ease_out((tl - 0.9) / 0.3)))
+            y = (690 if VERT else 160) + int(10 * (1 - ease_out((tl - 0.9) / 0.3)))
             xi = x
             for ico in icos:
                 ov.alpha_composite(con_alfa(ico, av), (int(xi), y)); xi += ico.width + 8
@@ -1490,10 +1541,10 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     # 19/12 (Valentín): se tiene que distinguir si fue querido o no ("FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO")
     t3 = s.get("motivo", "") or ("ENVIDO" if s["por"] == "envido" else "LA MANO")
     if VERT:     # el anotador está a la izquierda: el texto va a su derecha
-        xl = AX + AW + 34 - dx
-        texto_borde(d, (xl, AY + 60), t1, f1, col + (int(255 * al),), borde=5)
-        texto_borde(d, (xl, AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
-        texto_borde(d, (xl, AY + 200), t3, f3, (255, 236, 140, int(255 * al)), borde=3)
+        xl, yl = AX + AW + 34 - dx, AY + 300          # 25/12: abajo de las cartas jugadas, que si no las pisa
+        texto_borde(d, (xl, yl), t1, f1, col + (int(255 * al),), borde=5)
+        texto_borde(d, (xl, yl + 100), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
+        texto_borde(d, (xl, yl + 140), t3, f3, (255, 236, 140, int(255 * al)), borde=3)
         return
     texto_borde(d, (xr - d.textlength(t1, font=f1), AY + 60), t1, f1, col + (int(255 * al),), borde=5)
     texto_borde(d, (xr - d.textlength(t2, font=f2), AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
