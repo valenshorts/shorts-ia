@@ -1451,10 +1451,10 @@ def cuadro_sena(s, t, tl, D, ov, pts):
     Si un rival la ve, aparece su cara: "LA VIO QWEN"."""
     q, g = s["quien"], s["gesto"]
     ruta = sena(q, g if tl >= 0.22 else "n", hora(s["mano_n"]))
-    z = 1.0 + 0.04 * tl / D
+    z = (1.155 if VERT else 1.0) + 0.04 * tl / D          # en vertical, la cara sube: el nombre del mentón queda libre
     if tl >= 0.22 and tl < 0.34:             # el gesto entra con un empujoncito
         z += 0.03 * (1 - (tl - 0.22) / 0.12)
-    lz = zoom(foto(ruta), z).convert("RGBA")
+    lz = zoom(foto(ruta), z, cy=1.0 if VERT else 0.5).convert("RGBA")
     hud(ov, s, t, pts)
     d = ImageDraw.Draw(ov)
     a = ease((tl - 0.2) / 0.2) * (1 - ease((tl - D + 0.2) / 0.2))
@@ -1485,7 +1485,9 @@ def cuadro_sena(s, t, tl, D, ov, pts):
             tw = d.textlength(txt, font=f)
             iw = sum(i.width for i in icos) + 8 * (len(icos) - 1)
             x = CX - (iw + 16 + tw) / 2
-            y = (690 if VERT else 160) + int(10 * (1 - ease_out((tl - 0.9) / 0.3)))
+            if VERT:                             # arriba, al lado del anotador: no tapa los ojos ni las cejas
+                x = max(x, AX + AW + 18)
+            y = (330 if VERT else 160) + int(10 * (1 - ease_out((tl - 0.9) / 0.3)))
             xi = x
             for ico in icos:
                 ov.alpha_composite(con_alfa(ico, av), (int(xi), y)); xi += ico.width + 8

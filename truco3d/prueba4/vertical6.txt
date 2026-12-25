@@ -1,3 +1,3 @@
 # shorts verticales del a6e: render y armado (25/12, caras arriba del subtitulo)
 RUN=51834654868
-IDS=A6-M19 A6-M2 A6-M10 A6-M6 A6-M3 A6-M12 A6-M11 A6-M5 A6-M9 A6-M4 A6-M7
+IDS=A6-M6
