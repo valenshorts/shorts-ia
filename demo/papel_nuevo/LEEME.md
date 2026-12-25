@@ -68,6 +68,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 220 | consejo_sombra (solo YouTube) | Bohemian Groove (b80b2fb9) | A |
 | 221 | consejo_microondas (solo YouTube) | Kaotik ice cream truck reggae (cbc2b7e5) | A |
 | 223 | vaquita_de_san_antonio (voz con huecos para bailar; `v_vaqu_tt.json` = sin música, para ponerle el sonido oficial en TikTok) | Cumbia 2005 (42ab56ae) | A |
+| 222 | aranas (pedido de Juan Cruz, suscriptor) | Walk That Dog (US Army Blues, e4db575f) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
