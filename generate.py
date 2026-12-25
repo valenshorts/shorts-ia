@@ -1232,6 +1232,9 @@ def publish_ready(idea, done, slot, work, out, style, total=None):
         ensure_ascii=False, indent=2), encoding="utf-8")
     if not res:
         return "wait"
+    if not idea.get("largo"):  # 25/12: todos con miniatura; la carga miniaturas.yml cuando YouTube termina de procesar
+        import miniatura
+        miniatura.asegurar(str(idea["id"]), out)
     done[idea["id"]] = {"title": idea["title"], "youtube_id": vid, "date": slot_day(publish_at), "style": style}
     if publish_at:
         done[idea["id"]].update(publish_at=publish_at, comment_pending=True)

@@ -94,7 +94,11 @@ jobs:
                      + f"Seguinos para un dato nuevo cada día 🤯\n\n"
                      + (f"{idea['credito']}\n\n" if idea.get("credito") else "")
                      + f"{tags} #curiosidades #sabiasque #datoscuriosos")
-              (out / "meta.json").write_text(json.dumps({"id": iid, "file": f.name, "caption": cap},
+              # 25/12: miniatura propia; Instagram la baja del link público del repo
+              cover = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/manual/miniaturas/{iid}.jpg"
+              if subprocess.run(["curl", "-sfIL", "-o", "/dev/null", cover]).returncode:
+                  print(f"::warning::{iid} no tiene miniatura en manual/miniaturas/"); cover = None
+              (out / "meta.json").write_text(json.dumps({"id": iid, "file": f.name, "caption": cap, "cover": cover},
                                                          ensure_ascii=False), encoding="utf-8")
               print(f"[ig] Subiendo {iid}: {idea['title']}", flush=True)
               subprocess.run(["python", "crosspost.py"])

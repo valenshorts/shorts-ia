@@ -113,6 +113,7 @@ jobs:
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
           git add done.json ideas.json
+          [ -d manual/miniaturas ] && git add manual/miniaturas
           [ -f resubidos.json ] && git add resubidos.json
           git commit -m "Short del día" || echo "nada para guardar"
           git stash --include-untracked || true  # otros archivos tocados no frenan el guardado

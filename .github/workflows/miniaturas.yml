@@ -1,0 +1,44 @@
+name: Miniaturas de YouTube
+
+# 25/12 (Valentín): todos los Shorts con miniatura. Corre cuando termina «Short diario», cuando cambia una miniatura y cada 3 h.
+on:
+  workflow_run:
+    workflows: ["Short diario"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["manual/miniaturas/**", miniaturas_yt.py, .github/workflows/miniaturas.yml]
+  schedule:
+    - cron: "11 */3 * * *"
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: miniaturas, cancel-in-progress: false}
+jobs:
+  poner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*.py
+            /*.json
+            /manual/miniaturas/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q google-api-python-client google-auth numpy pillow requests
+      - name: Poner
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python miniaturas_yt.py
+      - name: Anotar
+        if: always()
+        run: |
+          [ -f mini_yt.json ] || exit 0
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add mini_yt.json && git commit -m "Miniaturas puestas en YouTube" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done; exit 1

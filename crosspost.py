@@ -77,11 +77,24 @@ def _gh_clean(path):
                        capture_output=True)
 
 
+def _portada():
+    """25/12: miniatura propia del Reel (manual/miniaturas/<id>.jpg, link público del repo)."""
+    return {"cover_url": META["cover"]} if META.get("cover") else {}
+
+
+def _ig_sin_portada(uid, tok):
+    """Último recurso: si Instagram rechaza la miniatura, el video sale igual."""
+    if not META.pop("cover", None):
+        raise RuntimeError("no había miniatura que sacar")
+    log("::warning::Instagram: pruebo sin miniatura")
+    return _ig_github(uid, tok)
+
+
 def _ig_github(uid, tok):
     link = _gh_link(VIDEO)
     log("Link de GitHub listo:", link)
     c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "video_url": link,
-                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
+                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok, **_portada()})
     return c["id"]
 
 
@@ -89,7 +102,7 @@ def _ig_link(uid, tok):
     link = temp_link(VIDEO)
     log("Link temporal listo")
     c = http(f"{IG_API}/{uid}/media", {"media_type": "REELS", "video_url": link,
-                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok})
+                                        "caption": META["caption"], "share_to_feed": "true", "access_token": tok, **_portada()})
     return c["id"]
 
 
@@ -121,7 +134,7 @@ def instagram():
         log("Instagram: sin datos, lo salteo.")
         return
     cid, errs = None, []
-    for name, fn in (("github", _ig_github), ("link", _ig_link)):
+    for name, fn in (("github", _ig_github), ("link", _ig_link), ("sin miniatura", _ig_sin_portada)):
         try:
             c = fn(uid, tok)
             _ig_wait(c, tok)
@@ -137,7 +150,7 @@ def instagram():
                                             "err": errs[-1][:200]})
         raise RuntimeError("Instagram: no se pudo subir por ningún método")
     res = http(f"{IG_API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
-    log("Instagram: publicado", res.get("id"))
+    log("Instagram: publicado", res.get("id"), "con miniatura" if META.get("cover") else "SIN miniatura")
     _ig_mark("ig_done.json", lambda v: {"ig_id": res.get("id"), "date": time.strftime("%Y-%m-%d"),
                                          "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     _ig_mark("ig_fail.json", None)

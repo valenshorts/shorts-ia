@@ -8,6 +8,7 @@ Video nuevo:
                                     storyboard y film.js con id libre, día libre, caption_replace y playlist; solo
                                     queda escribir (ESCRIBIR). --serie: "El bicho más hijo de puta #N" (numera solo,
                                     y va a las 13:00 de TikTok). --estrella: el fuerte del día (13:00 de TikTok)
+  canal.py miniatura c SEGUNDO "LÍNEA 1" "LÍNEA 2" [zoom cx cy] [--suscriptor]   miniatura del Short (obligatoria para publicar)
   canal.py portada  carpetas…       portada para TikTok (cuadro del gancho + "#N" grande si es de la serie)
   canal.py recopilado [carpetas…]   video largo "Los 10 bichos más hijos de puta" con los ya hechos (#10→#1),
                                     sin voz nueva; lo deja en la cola de YouTube (sin #shorts)
@@ -665,6 +666,11 @@ def lanzar(carpetas, accion):
         nuevos = [c for c in carpetas if os.path.exists(os.path.join(REPO, 'demo/plugin', c, 'PAPEL_NUEVO'))]
         if nuevos:
             sys.exit(f'armar: {", ".join(nuevos)} ya está en papel nuevo (ver demo/papel_nuevo/LEEME.md). No se rehace con el motor viejo.')
+    if accion == 'publicar':  # 25/12 (Valentín): ningún Short sale sin miniatura
+        sin = [c for c in carpetas if not os.path.exists(f'{REPO}/manual/miniaturas/{(plugin(c) or {}).get("id")}.jpg')]
+        if sin:
+            sys.exit(f'publicar: falta la miniatura de {", ".join(sin)}. canal.py miniatura <c> <segundo> "LÍNEA 1" "LÍNEA 2" '
+                     '(mirarla y subirla al repo)')
     antes = ultima_corrida()
     for intento in range(4):
         r = subprocess.run(['gh', 'api', '-X', 'POST',
@@ -1054,6 +1060,8 @@ def tt_archivo(args):
         desc = tt_desc(c) or 'DESCRIPCIÓN'
         print(f'## {cuando}  {c}  ({total / 1048576:.1f} MB, calidad original, {len(rutas)} partes)')
         print(f'   a) js: ' + JS_PARTES_CREAR.format(n=len(rutas)))
+        for png in portada([c]):
+            print(f'   PORTADA (25/12): {png} → en TikTok Studio, "Editar portada" → "Subir portada"')
         print('   b) por cada parte: find "parte N" → file_upload del archivo:')
         for k, r in enumerate(rutas, 1):
             print(f'      parte {k}: {r}')
@@ -1174,6 +1182,23 @@ def ranking_pedidos():
     return sorted(cuenta.items(), key=lambda x: -x[1])
 
 
+def miniatura_cmd(args):
+    """canal.py miniatura <c> <segundo> "LÍNEA 1" "LÍNEA 2" [zoom] [cx] [cy]: la diseña y la deja en manual/miniaturas/<id>.jpg"""
+    import miniatura as M
+    sus = '--suscriptor' in args  # marco dorado y cartelito (regla del suscriptor)
+    args = [a for a in args if a != '--suscriptor']
+    c, t, l1, l2 = args[:4]
+    pj = plugin(c) or {}
+    iid = str(pj.get('id') or sys.exit(f'{c}: sin id'))
+    d = {'t': float(t), 'texto': [l1, l2]}
+    d.update({k: float(v) for k, v in zip(('zoom', 'cx', 'cy'), args[4:])})
+    if sus:
+        d['suscriptor'] = True
+    todo = leer('miniaturas.json', {}); todo[iid] = d
+    escribir('miniaturas.json', todo)
+    print(M.hacer(iid, f'{REPO}/demo/plugin/{c}/video.mp4'), '→ mirarla, y commit + push de miniaturas.json y manual/miniaturas/')
+
+
 def portada(carpetas, destino=None):
     """Portada para TikTok: un cuadro del gancho (titular con la puteada) y, si es de la serie, un "#N" enorme."""
     from PIL import Image, ImageDraw, ImageFont
@@ -1186,6 +1211,9 @@ def portada(carpetas, destino=None):
             print(f'{c}: no está armado'); continue
         sb = storyboard(c) or {}
         png = f'{destino}/portada_{c}.png'
+        mini = f'{REPO}/manual/miniaturas/{(plugin(c) or {}).get("id")}.jpg'
+        if os.path.exists(mini):  # 25/12: la misma miniatura de YouTube e Instagram
+            Image.open(mini).save(png); hechas.append(png); print(f'{c}: portada {png}'); continue
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2.6', '-i', mp4, '-frames:v', '1', png], check=True)
         if sb.get('serie'):
             im = Image.open(png).convert('RGB'); d = ImageDraw.Draw(im)
@@ -1476,6 +1504,7 @@ if __name__ == '__main__':
         args = [a for a in args if a not in ('--serie', '--estrella')]
         nuevo(' '.join(args), ped, car, ser, est)
     elif cmd == 'corto' and args: corto(args)
+    elif cmd == 'miniatura' and len(args) >= 4: miniatura_cmd(args)
     elif cmd == 'portada' and args: portada(args, '/mnt/user-data/outputs')
     elif cmd == 'recopilado': recopilado(args)
     elif cmd == 'gancho' and len(args) >= 2: gancho(args[0], ' '.join(args[1:]))

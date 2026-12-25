@@ -12,6 +12,17 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - **Música BAJA:** Valentín dijo que estaba "bastante alta" en la mayoría. Queda ~13,5 dB debajo de la voz (`mus` -25,5). No subirla.
 - **Alternar temas** según el video (nunca dos seguidos iguales) y reusar siempre la voz pagada (`voz_sola.m4a`).
 
+## Miniaturas: TODOS los Shorts (Valentín, 25/12)
+- **YouTube e Instagram: automático.** `python3 canal.py miniatura <c> <segundo> "LÍNEA 1" "LÍNEA 2" [zoom cx cy] [--suscriptor]`
+  la dibuja (cuadro del video sin subtítulo + 2 líneas, la segunda amarilla) en `manual/miniaturas/<id>.jpg` y la anota en
+  `miniaturas.json`. MIRARLA (ojos abiertos, bicho entero, texto que no lo tape), commit + push. `publicar` se niega si falta.
+- Texto: 2 a 5 palabras por video, que den curiosidad y NO repitan el título. **Sin puteadas** (YouTube no paga si la miniatura putea).
+- YouTube la recibe del workflow «Miniaturas de YouTube» (`miniaturas_yt.py`) cuando termina de procesar el video; registro en
+  `mini_yt.json`. Para cambiar una: pisar el jpg y subirlo. Si no hay diseñada, generate.py hace una automática con el título.
+- Instagram: `cover_url` en crosspost.py. Si Instagram la rechaza, el video sale igual sin ella.
+- **TikTok:** la API no acepta imagen; se puede en TikTok Studio de la compu ("Editar portada" → "Subir portada") al programar.
+  `tt archivo` deja la imagen lista. Falta probar ese paso y sumarlo a la automatización de `js c`.
+
 ## Regla del suscriptor (Valentín, 25/12)
 Si el video lo pidió un SUSCRIPTOR, tiene que notarse con cosas distintas que los demás videos no llevan. Versión aprobada por Valentín el 25/12 ("quedó re bien"; 222, arañas),
 en `demo/papel_nuevo/2d/sub.js`: marco de hilo dorado que se teje al arrancar + cartelito
