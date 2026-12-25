@@ -224,14 +224,15 @@ def main():
         except Exception as e:
             print(f'  no pude rehacer la descripción de {k} ({str(e)[:200]})')
     for k in os.environ.get('PUBLICAR_YA', '').split():  # programado que él pide que salga ya: pasa a público (25/12)
-        if k not in subidos or subidos[k].get('publish_at', '') <= ahora_z:
-            print(f'  {k}: no está programado, no se toca'); continue
+        if k not in subidos:
+            print(f'  {k}: no está subido, no se toca'); continue
         yt.videos().update(part='status', body={'id': subidos[k]['youtube_id'], 'status': {
-            'privacyStatus': 'public', 'selfDeclaredMadeForKids': False}}).execute()
+            'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
+            'embeddable': True, 'publicStatsViewable': True}}).execute()   # sin esto, el cambio apaga insertar y las vistas públicas
         st = yt.videos().list(part='status', id=subidos[k]['youtube_id']).execute()['items'][0]['status']
         print(f"  {k}: {subidos[k]['youtube_id']} quedó {st}")
         assert st['privacyStatus'] == 'public', st
-        subidos[k]['publish_at'] = ahora_z
+        subidos[k]['publish_at'] = min(ahora_z, subidos[k].get('publish_at') or ahora_z)
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         if k in por_id and subidos[k].get('comentado') is False and k not in arreglos:
             arreglos.append(k)
