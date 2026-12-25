@@ -136,7 +136,7 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 ## Agregado 25/12 18:39 UTC (para los próximos videos)
 - [auto] Cabezas sin vaivén: solo se mueven cuando algo las hace mirar; los ojos llegan primero. `duo/animar.py` (`revisar_cabeza`) frena el render si hay idas y vueltas, un giro sin motivo o un giro demasiado brusco.
 - [video] Un lugar distinto en cada partido: `duo/lugares.py` (`USADOS` anota cuál usó cada video).
-- [video] Personajes con cuerpo, cara, manos y ropa (`duo/personajes.py`), no discos.
+- [video] Personajes de siempre: disco redondo con el nombre en la cara y su accesorio (`duo/personajes.py`). El 25/12 descartó los rediseñados: no cambiarlos.
 - [auto] "Tampoco... quiero": el que acaba de no querer el envido puede contestar así el truco; está querido. El guion frena si la línea no dice "quiero".
 - [auto] Contra el ancho de basto, sin nada y con el de espada sin salir, a veces se retruca o se canta vale cuatro.
 - [auto] A veces se sube en vez de irse al mazo.
