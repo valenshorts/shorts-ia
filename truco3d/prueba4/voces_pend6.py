@@ -4,13 +4,16 @@
 import json, os, re, subprocess, sys, unicodedata
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "demo", "truco")
 CAR = os.environ.get("CARPETA_VOCES", "a6e_partido")
-VIEJAS = ("a6c_partido", "a6b_partido")
-SAL = "/mnt/project-files/truco/a6/voces_pendientes.json"
-AUD = "/mnt/project-files/truco/a6/voces_a6e"
+VIEJAS = tuple(x for x in os.environ.get("VIEJAS", "a6c_partido,a6b_partido").split(",") if x)
+SAL = os.environ.get("PENDIENTES", "/mnt/project-files/truco/a6/voces_pendientes.json")
+AUD = os.environ.get("AUDIOS", "/mnt/project-files/truco/a6/voces_a6e")
 VOZ = {"gpt": ("QK4xDwo9ESPHA4JNUpX3", "Tomas - Argentina & Uruguaya"), "gemini": ("p7AwDmKvTdoHTBuueGvP", "Malena - Warm, Dynamic and Confident"),
        "deepseek": ("kulszILr6ees0ArU8miO", None), "qwen": ("9rvdnhrYoXoUt4igKpBw", "Mariana - Intimate and Assertive"),
        "mistral": ("KqSsYz0buWgkvSbaGn1n", None), "narrador": (None, "Agustín - Relaxed, Warm and Approachable"),
        "claude": (None, "Javier - Deep, Confident and Measured")}
+if CAR.startswith("sonnet"):       # mano a mano Opus 5.6 (la voz de Claude de siempre) contra Sonnet 5.6 (voz nueva)
+    VOZ = {"claude": ("FrrTxu4nrplZwLlMy2kD", "Javier - Deep, Confident and Measured"), "gpt": ("6NviSCQ9jcQTnryEFRc1", "Leandro - Versatile & Charismatic Argentinean Voice"),
+           "narrador": ("ByVRQtaK1WDOvTmP1PKO", "Agustín - Relaxed, Warm and Approachable")}
 lineas = json.load(open(f"{R}/{CAR}/lineas.json"))
 hechas = {}
 for d in VIEJAS:
