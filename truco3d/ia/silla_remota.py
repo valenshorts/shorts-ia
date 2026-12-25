@@ -2,6 +2,7 @@
 
   mesa:     python3 silla_remota.py puente <clave> <rama_mesa> <rama_jugador> <partida>
             python3 silla_remota.py esperar <rama_jugador> <partida>      # hasta que la silla diga "listo" (con su modelo)
+            python3 silla_remota.py buscar <partida> [segundos]           # busca la silla en TODAS las ramas claude/ y dice cuál usó
   silla:    python3 silla_remota.py listo <rama_jugador> <partida> <modelo>
   jugador:  python3 silla_remota.py ver   <rama_mesa> <rama_jugador> <partida>
             python3 silla_remota.py jugar <rama_mesa> <rama_jugador> <partida> <turno> "<jugada>" "<frase>" "<pensamiento>"
@@ -154,5 +155,21 @@ def esperar(rama_jug, partida):
     print("todavía no")
 
 
+def buscar(partida, segundos=0):
+    """La sesión de la silla puede no poder subir a claude/silla-sonnet-56 y usar su propia rama: se miran todas."""
+    limite = time.time() + float(segundos)
+    while True:
+        ramas = gh(f"repos/{REPO}/git/matching-refs/heads/claude/", "--jq", ".[].ref").stdout.split()
+        for r in (x.removeprefix("refs/heads/") for x in ramas):
+            d = leer(r, JUEGA)[0]
+            if d and d.get("partida") == partida and d.get("n") == 0:
+                print("LISTA" if d.get("modelo") == "claude-sonnet-5-6" else "MODELO EQUIVOCADO", r, json.dumps(d, ensure_ascii=False))
+                return
+        if time.time() >= limite:
+            print("todavía no;", len(ramas), "ramas claude/ miradas")
+            return
+        time.sleep(8)
+
+
 if __name__ == "__main__":
-    {"puente": puente, "ver": ver, "jugar": jugar, "listo": listo, "esperar": esperar}[sys.argv[1]](*sys.argv[2:])
+    {"buscar": buscar, "puente": puente, "ver": ver, "jugar": jugar, "listo": listo, "esperar": esperar}[sys.argv[1]](*sys.argv[2:])
