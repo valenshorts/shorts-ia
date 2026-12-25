@@ -83,7 +83,9 @@ class Personaje:
         P0 = BVHTree.FromPolygons([Vector(p) for p in P], [tuple(q) for q in c])       # sin nariz ni orejas
         self.gx, self.gz = gx, gz
         self.gy = np.array([[(lambda r: r[0].y if r[0] else 0.0)(P0.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))) for x in gx] for z in gz])
-        curva("cuello", [(0, 0.012, -0.10), (0, 0.010, 0.0), (0, 0.0, 0.10)], [0.075, 0.066, 0.070], self.piel, self.cab)
+        # el cuello va en dos partes: la de abajo es del cuerpo, así no asoma de la camisa cuando baja la cabeza
+        curva("cuello", [(0, 0.008, -0.030), (0, 0.008, 0.020), (0, 0.0, 0.10)], [0.064, 0.066, 0.070], self.piel, self.cab)
+        curva("cuello_b", [(0, 0.004, 0.44), (0, 0.006, 0.52), (0, 0.008, CUELLO_Z - 0.55 + 0.012)], [0.074, 0.068, 0.0645], self.piel, self.torso)
 
     def sup(self, x, z):
         """y de la cara en (x, z), con interpolación."""
@@ -357,6 +359,20 @@ class Personaje:
         o.rotation_euler = rot
 
     # ---------------------------------------------------------------- accesorios
+    def _capa_pelo(self, borde):
+        HZ = self.HZ
+        v, _ = esfera_np(128, 96); P, c = _cabeza_np(self.f, 128, 96)
+        x, y, z = v[:, 0], v[:, 1], v[:, 2]; ang = np.arctan2(y, np.abs(x))          # -90 frente, 0 costado, 90 nuca
+        zmin = np.interp(np.degrees(ang), [-40, -22, -8, 12, 40, 90], borde)       # borde de abajo en: frente, sien, patilla, oreja, atrás de la oreja y nuca
+        zmin = zmin + 0.035 * np.sin(np.degrees(ang) * 0.9) + 0.02 * np.sin(np.degrees(ang) * 2.3)
+        m_ = np.clip((z - zmin) / 0.10, 0, 1) * np.clip((np.degrees(ang) + 34) / 8, 0, 1); m_ = m_ * m_ * (3 - 2 * m_)
+        mech = 0.0028 * np.sin(np.degrees(ang) * 1.7 + z * 9) + 0.0018 * np.sin(np.degrees(ang) * 3.9 - z * 14)
+        P = P + v / np.linalg.norm(v, axis=1)[:, None] * (0.021 * m_ - 0.006 + mech * m_)[:, None]
+        mp = self.mpelo; nt = mp.node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); mm = nt.nodes.new("ShaderNodeMapping"); mm.inputs["Scale"].default_value = (95, 95, 9)
+        no = nt.nodes.new("ShaderNodeTexNoise"); ent(no, "Scale").default_value = 1.0; ent(no, "Detail").default_value = 5; bu = nt.nodes.new("ShaderNodeBump"); ent(bu, "Strength").default_value = 0.9; ent(bu, "Distance").default_value = 0.006
+        nt.links.new(tc.outputs["Object"], mm.inputs[0]); nt.links.new(mm.outputs[0], ent(no, "Vector")); nt.links.new(no.outputs[0], ent(bu, "Height")); nt.links.new(bu.outputs[0], ent(nt.nodes["Principled BSDF"], "Normal"))
+        malla("pelo", P, c, mp, padre=self.cab).location = (0, 0, HZ)
+
     def _opus(self):
         a, b, h = self.f["cara"]; HZ = self.HZ
         marco = mat("marco", (0.02, 0.018, 0.016), 0.25, capa=0.6)
@@ -387,14 +403,8 @@ class Personaje:
               m, (1.0, 1.06), 96, g, tapas=False)
         torno("copa", [(0.190, 0.0), (0.187, 0.05), (0.183, 0.098), (0.176, 0.110), (0.150, 0.114), (0.02, 0.114)], m, (1.0, 1.06), 72, g)
         torno("cinta", [(0.193, 0.010), (0.1925, 0.030), (0.191, 0.050)], mat("cinta", (0.055, 0.02, 0.018), 0.5, tela=0.3), (1.0, 1.06), 72, g, tapas=False)
-        # pelo a los costados y atrás, que asoma del sombrero
-        pz = []
-        for i, an in enumerate(np.linspace(-0.09 * math.pi, 1.09 * math.pi, 40)):
-            x, y = a * 0.985 * math.cos(an), b * 1.0 * math.sin(an)
-            z0 = 0.095
-            z1 = 0.030 - 0.115 * math.sin(max(0, min(math.pi, an))) ** 0.8
-            pz.append(capsula((x, y, z0), (x * 1.03, y * 1.03, z1 + 0.007 * math.sin(i * 2.3)), 0.014, 0.011))
-        fundir("pelo", pz, self.mpelo, 0.0048, 2, self.cab).location = (0, 0, HZ)
+        # pelo a los costados y atrás: una capa que nace de la propia cabeza, con el borde irregular y mechitas finas
+        self._capa_pelo([0.60, 0.05, -0.12, 0.06, -0.30, -0.50])
 
     def _sonnet(self):
         a, b, h = self.f["cara"]; HZ = self.HZ
@@ -407,18 +417,19 @@ class Personaje:
         copa = lambda x, y, z, an, i: (x * (1 - 0.10 * max(0, -math.sin(an)) * (z / 0.14)), y, z - (0.030 * math.exp(-(x / 0.05) ** 2) if z > 0.115 else 0))
         torno("copa", [(0.176, 0.0), (0.172, 0.05), (0.160, 0.105), (0.140, 0.135), (0.105, 0.148), (0.06, 0.150), (0.01, 0.150)], fiel, (1.0, 1.05), 72, g, copa)
         torno("tira", [(0.179, 0.006), (0.178, 0.018), (0.176, 0.030)], cue, (1.0, 1.05), 72, g, tapas=False)
-        # pelo largo, en mechones que caen hasta los hombros
+        # pelo largo: una capa pegada a la cabeza y encima mechones finos, ondulados, que caen hasta los hombros
+        self._capa_pelo([0.60, 0.10, -0.05, -0.25, -0.50, -0.70])
         rng = np.random.default_rng(4)
-        for i, an in enumerate(np.linspace(-0.10 * math.pi, 1.10 * math.pi, 27)):
-            c, s = math.cos(an), math.sin(an)
-            lar = 0.34 + 0.05 * rng.random() - 0.05 * abs(c)
-            on = 0.012 * math.sin(i * 1.9)
-            p = []
-            for j in range(6):
-                q = j / 5
-                rr = 1.0 + 0.05 * math.sin(q * math.pi) + (0.05 if q > 0.7 else 0)
-                p.append((a * rr * c + on * math.sin(q * 7), b * rr * s * (1.03 if s > 0 else 0.9) + 0.012 + on * math.cos(q * 6), HZ + 0.135 - lar * q))
-            curva("mechon", p, [0.024, 0.027, 0.027, 0.025, 0.019, 0.004], self.mpelo, self.cab, 3)
+        for capa_, n_, r_ in ((0, 34, 0.0175), (1, 30, 0.0145)):
+            for i, an in enumerate(np.linspace(-0.09 * math.pi, 1.09 * math.pi, n_)):
+                an += rng.normal(0, 0.03); c, s = math.cos(an), math.sin(an)
+                lar = 0.335 + 0.055 * rng.random() - 0.045 * abs(c) - 0.03 * capa_; f1, f2, am = rng.uniform(0, 6.28), rng.uniform(4.5, 7), 0.011 + 0.008 * rng.random()
+                p = []
+                for j in range(9):
+                    q = j / 8; rr = 1.03 - 0.16 * max(0, 1 - q / 0.16) ** 1.5 + 0.012 * capa_ + 0.05 * math.sin(q * math.pi) + 0.10 * max(0, q - 0.75)
+                    on = am * q * math.sin(f1 + f2 * q)
+                    p.append((a * rr * c - s * on, b * rr * s * (1.03 if s > 0 else 0.9) + 0.012 + c * on, HZ + 0.172 - (lar + 0.037) * q))
+                curva("mechon", p, [r_ * u for u in (0.9, 1.0, 1.05, 1.05, 1.0, 0.92, 0.78, 0.52, 0.12)], self.mpelo, self.cab, 3)
         # bigote fino y mosca, van con la boca
         self.big = [curva("bigote", [(0, 0, 0)] * 5, [0.003, 0.0085, 0.0085, 0.006, 0.0012], self.mpelo, self.cab, 3) for _ in (0, 1)]
         self.mosca = curva("mosca", [(0, 0, 0)] * 3, [0.004, 0.0085, 0.002], self.mpelo, self.cab, 3)

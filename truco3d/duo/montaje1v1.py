@@ -36,7 +36,7 @@ yy, xx = np.mgrid[0:H, 0:W]; VIN = (1 - 0.20 * np.clip(np.hypot((xx - W / 2) / (
 def subtitulo(im, k, txt, u):
     f = fuente("PixelNegrita.ttf", 46) if os.path.exists(os.path.join(FU, "PixelNegrita.ttf")) else ImageFont.load_default(46); d = ImageDraw.Draw(im, "RGBA"); pal = txt.split(); lin, act = [], ""
     for p in pal:
-        if d.textlength((act + " " + p).strip(), f) > 1180: lin.append(act); act = p
+        if d.textlength((act + " " + p).strip(), f) > 1560: lin.append(act); act = p
         else: act = (act + " " + p).strip()
     lin.append(act); n = max(1, math.ceil(u * len(pal))); y = H - 74 - 60 * len(lin); c = 0
     for l in lin:

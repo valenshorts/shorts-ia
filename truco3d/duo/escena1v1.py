@@ -67,7 +67,7 @@ class Escena:
         sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; W = int(os.environ.get("ANCHO", 1920)); r.resolution_x, r.resolution_y = W, W * 9 // 16
         c = sc.cycles; c.samples = int(os.environ.get("MUESTRAS", 64 if fondo else 20)); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.transparent_max_bounces = 16; c.seed = 7
         c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True
-        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = dict(dorada=0.38, ocaso=0.45, noche=0.55)[hora]
         r.film_transparent = not fondo; c.film_transparent_glass = True; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB" if fondo else "RGBA"; r.image_settings.compression = 40
 
     # ---------------------------------------------------------------- un instante
