@@ -1,3 +1,4 @@
 PLAN=prueba1
+LUGAR=parque
 CUADROS=
 # 25/12: con los personajes de siempre

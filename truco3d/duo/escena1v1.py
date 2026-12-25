@@ -10,10 +10,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Quaternion
 from base import *
-import lugares, mesa
+import lugares, mesa, parque
 from personajes import Personaje
 from animar import Actor, FPS, revisar_cabeza, suave
 
+LUGAR = os.environ.get("LUGAR", "campo")       # campo | parque
+LUGARES = {"campo": (lugares.campo, lugares.luces, (0.26, 0.19, 0.08)), "parque": (parque.parque, parque.luces, (0.24, 0.14, 0.07))}
 REPOSO = {"der": ((-0.215, -0.335, 0.822), "mesa", (math.radians(-6), 0, 0.10)), "izq": ((0.165, -0.345, 0.868), "abanico", (math.radians(-22), math.radians(62), 0.12)),
           "izq_mesa": ((0.200, -0.340, 0.822), "mesa", (math.radians(-6), 0, -0.10))}
 AB = Vector((0.110, -0.425, 0.985))       # centro del abanico (local del jugador)
@@ -47,10 +49,10 @@ class Escena:
     def __init__(self, plan, hora, fondo, detalle=1.0):
         bpy.ops.wm.read_factory_settings(use_empty=True); self.plan = plan; self.hora = hora; mesa._mat.clear()
         antes = set(bpy.data.objects)
-        if fondo: lugares.campo(hora, detalle)
+        if fondo: LUGARES[LUGAR][0](hora, detalle)
         else:
-            lugares.luces(hora)
-            p = malla("rebote", [(-12, -6, 0), (12, -6, 0), (12, 14, 0), (-12, 14, 0)], [(0, 1, 2, 3)], mat("rebote", (0.26, 0.19, 0.08), 1.0)); p.visible_camera = False
+            LUGARES[LUGAR][1](hora)
+            p = malla("rebote", [(-12, -6, 0), (12, -6, 0), (12, 14, 0), (-12, 14, 0)], [(0, 1, 2, 3)], mat("rebote", LUGARES[LUGAR][2], 1.0)); p.visible_camera = False
         medio = set(bpy.data.objects)
         mesa.mesa(); mesa.bebidas(); mesa.mazo()
         self.P = {k: Personaje(k, (mesa.LADO[k] * mesa.R, 0, 0), mesa.YAW[k]) for k in ("claude", "gpt")}
