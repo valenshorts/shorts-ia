@@ -1,0 +1,26 @@
+name: Canal de truco (vistas de Instagram, solo lee)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["truco3d/canal/vistas_ig.py"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  vistas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d/canal
+          sparse-checkout-cone-mode: true
+      - name: Vistas
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_TOKEN_TRUCO: ${{ secrets.IG_TOKEN_TRUCO }}
+        run: python3 truco3d/canal/vistas_ig.py
