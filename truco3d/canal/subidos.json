@@ -207,7 +207,7 @@
     "publish_at": "2026-12-25T19:30:00Z",
     "titulo": "TRUCO! \"Con esto no voy a ningún lado\"",
     "en_lista": true,
-    "comentado": false
+    "comentado": true
   },
   "OPUS1-M5": {
     "youtube_id": "NCVJaS6cyp0",
@@ -240,5 +240,13 @@
     "en_lista": true,
     "comentado": true,
     "miniatura": "92484da77ab4"
+  },
+  "OPUS1-M10": {
+    "youtube_id": "aFq_7fUVsY8",
+    "publish_at": "2026-12-26T23:30:00Z",
+    "titulo": "TRUCO! Está a un punto y le cantan todo",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "e953d180aa80"
   }
 }
