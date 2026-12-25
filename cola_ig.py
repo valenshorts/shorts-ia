@@ -73,12 +73,26 @@ def trabados():
     return sorted(k for k, v in leer("ig_fail.json", {}).items() if v.get("n", 0) >= 3)
 
 
+def exactos(ahora):
+    """[(id, hora)] con hora exacta ("publicar_ar" en ideas.json) que falta subir a Instagram, de las últimas 24 h en adelante."""
+    ig, fail = leer("ig_done.json", {}), leer("ig_fail.json", {})
+    r = [(str(i["id"]), datetime.strptime(i["publicar_ar"], "%Y-%m-%d %H:%M").replace(tzinfo=AR))
+         for i in leer("ideas.json", []) if i.get("publicar_ar")]
+    return sorted([(k, t) for k, t in r if k not in ig and fail.get(k, {}).get("n", 0) < 3
+                   and t > ahora - timedelta(hours=24)], key=lambda x: x[1])
+
+
 def decidir(ahora=None):
     """(id o None, motivo)"""
     ahora = ahora or datetime.now(timezone.utc)
     ar = ahora.astimezone(AR)
     pend, ts = pendientes(ahora), subidas()
     h = ar.hour + (24 if ar.hour < DESDE else 0)
+    for k, t in exactos(ahora):  # 25/12: los de hora exacta pasan primero, y no sale otro pegado antes
+        if t <= ahora:
+            return k, "hora exacta"
+        if t - ahora < timedelta(minutes=MIN_ENTRE):
+            return None, f"a las {t:%H:%M} sale {k}, los demás esperan"
     if not pend:
         return None, "la cola está vacía"
     if h >= HASTA:

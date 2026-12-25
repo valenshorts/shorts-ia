@@ -1229,6 +1229,16 @@ def main():
             done_p.write_text(json.dumps(done, indent=2, ensure_ascii=False), encoding="utf-8")
     except Exception as e:
         log(f"Comentarios pendientes: falló ({e})")
+    # 25/12 (Valentín): hora exacta. Una idea con "publicar_ar": "2026-12-25 20:00" va primero y sale justo a esa hora,
+    # sin importar los horarios fijos. Si la hora ya pasó (o faltan menos de 15 min), sigue la cola normal.
+    for idea in ideas:
+        if not idea.get("publicar_ar") or idea["id"] in done or not (ROOT / "manual" / f"{idea['id']}.mp4").exists():
+            continue
+        t = datetime.strptime(idea["publicar_ar"], "%Y-%m-%d %H:%M").replace(tzinfo=AR).astimezone(timezone.utc)
+        if t - now_utc() < timedelta(minutes=15):
+            continue
+        log(f"Idea {idea['id']}: {idea['title']} → hora exacta {ar_text(iso(t))} AR")
+        make_idea(idea, done, t, {idea["id"]})
     ahead = timedelta(hours=CFG.get("max_hours_ahead", 40))
     result = "wait"
     for n in range(CFG.get("max_videos_per_run", 3)):
