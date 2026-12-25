@@ -19,9 +19,15 @@ for k, v in done.items():
         if reg.get(k) != h:
             falta[k] = (v["youtube_id"], f, h)
 print("Faltan:", ", ".join(falta) or "ninguna")
+yt, errores = g.youtube_client(), []
+# control: "shortsAspectRatio" solo aparece si el Short tiene miniatura propia en vertical
+ult = {done[k]["youtube_id"]: k for k in list(reg)[-20:] if k in done}
+if ult:
+    for it in yt.videos().list(part="snippet", id=",".join(ult)).execute().get("items", []):
+        v = it["snippet"]["thumbnails"].get("shortsAspectRatio")
+        print(f"control {ult[it['id']]}:", f"vertical {v.get('width')}x{v.get('height')}" if v else f"SIN vertical (tiene {list(it['snippet']['thumbnails'])})")
 if not falta:
     sys.exit()
-yt, errores = g.youtube_client(), []
 for vuelta in range(20):
     for k, (vid, f, h) in list(falta.items()):
         it = yt.videos().list(part="status,processingDetails", id=vid).execute().get("items")
@@ -33,7 +39,7 @@ for vuelta in range(20):
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(f), mimetype="image/jpeg")).execute()
             time.sleep(4)
             th = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
-            print(f"{k}: miniatura puesta en https://youtube.com/shorts/{vid} | tamaños: {json.dumps(th)[:900]}", flush=True)
+            print(f"{k}: miniatura puesta en https://youtube.com/shorts/{vid} | tamaños: {list(th)}", flush=True)
             reg[k] = h
             REG.write_text(json.dumps(reg, indent=1), encoding="utf-8")
         except Exception as e:
