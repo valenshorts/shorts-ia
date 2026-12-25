@@ -13,8 +13,8 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - **Alternar temas** según el video (nunca dos seguidos iguales) y reusar siempre la voz pagada (`voz_sola.m4a`).
 
 ## Regla del suscriptor (Valentín, 25/12)
-Si el video lo pidió un SUSCRIPTOR, tiene que notarse con cosas distintas que los demás videos no llevan. Primera versión (222, arañas;
-falta que Valentín diga si le gusta así), en `demo/papel_nuevo/2d/sub.js`: marco de hilo dorado que se teje al arrancar + cartelito
+Si el video lo pidió un SUSCRIPTOR, tiene que notarse con cosas distintas que los demás videos no llevan. Versión aprobada por Valentín el 25/12 ("quedó re bien"; 222, arañas),
+en `demo/papel_nuevo/2d/sub.js`: marco de hilo dorado que se teje al arrancar + cartelito
 "PEDIDO DE SUSCRIPTOR" (`VID.marco`), el suscriptor como personaje en todas las escenas (`salame()`: birrete y medalla de oro, plan Salame),
 brillitos (`oro`) y su nombre gigante en dorado con confeti cuando se lo nombra. El nombre se dice corto; nunca hablar de plata.
 
