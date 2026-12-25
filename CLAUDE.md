@@ -20,6 +20,7 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - YouTube la recibe del workflow «Miniaturas de YouTube» (`miniaturas_yt.py`) cuando termina de procesar el video; registro en
   `mini_yt.json`. Para cambiar una: pisar el jpg y subirlo. Si no hay diseñada, generate.py hace una automática con el título.
 - Instagram: `cover_url` en crosspost.py. Si Instagram la rechaza, el video sale igual sin ella.
+- **Vale para todos los proyectos** (BASE, truco, ICT MAZT, Antes del ladrillo; Valentín, 25/12). TikTok se sube SIEMPRE desde la compu: la portada va en ese momento.
 - **TikTok:** la API no acepta imagen; se puede en TikTok Studio de la compu ("Editar portada" → "Subir portada") al programar.
   **Valentín aprobó (25/12) hacerlo desde su Chrome en la próxima tanda.** `tt archivo` ahora va: a, b, c (carga el video),
   d (portada) y e (recién ahí programa). Probar con UN video, mirar en TikTok Studio que quedó la nuestra y seguir con el resto.
