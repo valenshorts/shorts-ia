@@ -1,6 +1,7 @@
 name: Truco de a 6 (shorts verticales)
 # Renderiza en vertical (1080x1920) lo que piden los shorts de cortos_a6e.py y los arma con el sonido del largo. Se lanza al cambiar
-# truco3d/prueba4/vertical6.txt en la rama truco-a6-render. RUN=<id> en ese archivo saltea el render y usa el de esa corrida.
+# truco3d/prueba4/vertical6.txt en la rama truco-a6-render. RUN=<id> en ese archivo saltea el render y usa el de esa corrida;
+# IDS=A6-M6 A6-M7 arma solo esos.
 # Deja los mp4 en demo/truco/a6e_partido/shorts de la misma rama. No publica nada.
 on:
   push:
@@ -22,6 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       run: ${{ steps.p.outputs.run }}
+      ids: ${{ steps.p.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +32,8 @@ jobs:
       - id: p
         run: |
           RUN=$(sed -n 's/^RUN=//p' truco3d/prueba4/vertical6.txt); echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          IDS=$(sed -n 's/^IDS=//p' truco3d/prueba4/vertical6.txt); IDS=${IDS:-A6-M2 A6-M4 A6-M5 A6-M6 A6-M7 A6-M9 A6-M10 A6-M19 A6-M3 A6-M11 A6-M12}
+          echo "ids=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1:]))" $IDS)" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     if: needs.plan.outputs.run == ''
@@ -77,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [A6-M2, A6-M4, A6-M5, A6-M6, A6-M7, A6-M9, A6-M10, A6-M19, A6-M3, A6-M11, A6-M12]
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
     steps:
       - uses: actions/checkout@v4
         with:

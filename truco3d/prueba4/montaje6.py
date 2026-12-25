@@ -1453,6 +1453,9 @@ def cuadro_sena(s, t, tl, D, ov, pts):
     if a > 0:
         fl = fuente("silkb", 22)
         lab1, lab2 = APODO[q], (" - HACE UNA SEÑA DE MENTIRA" if s.get("mentira") else " - LE HACE UNA SEÑA A SUS COMPAÑEROS")
+        if VERT:
+            while d.textlength(lab1 + lab2, font=fl) > ANCHO_SUBT:
+                fl = fuente("silkb", fl.size - 1)
         tw = d.textlength(lab1 + lab2, font=fl)
         x, y = CX - tw / 2, 1150 if VERT else 930
         texto_borde(d, (x, y), lab1, fl, COL[q] + (int(255 * a),), borde=2)
