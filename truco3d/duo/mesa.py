@@ -16,7 +16,7 @@ YAW = {"claude": math.pi / 2, "gpt": -math.pi / 2}      # se miran de frente
 
 CAMS = {      # posición, hacia dónde mira, lente
     "general": ((0.0, -3.35, 1.46), (0.0, 0.0, 1.13), 44),
-    "alta": ((0.0, -1.75, 2.42), (0.0, 0.06, 0.86), 40),
+    "alta": ((0.0, -2.05, 2.62), (0.0, 0.0, 0.93), 37),
     "claude": ((0.66, -1.10, 1.46), (-0.74, 0.02, 1.25), 43),
     "gpt": ((-0.66, -1.10, 1.46), (0.74, 0.02, 1.25), 43),
     "hombro_claude": ((1.62, -0.62, 1.62), (-0.74, 0.0, 1.18), 48),      # por arriba del hombro de Sonnet
@@ -155,9 +155,9 @@ def carta(nombre):
 
 
 def lugar_jugada(k, i):
-    """Dónde queda la carta i de cada uno: tres en fila delante de su dueño, sin taparse, mirando a su dueño."""
+    """Dónde queda la carta de la baza i: las dos de una misma baza quedan enfrentadas, sin taparse, mirando a su dueño."""
     s = LADO[k]
-    return Vector((s * 0.135, -s * (i - 1) * 0.150, TAPA + 0.0008 + 0.0004 * i)), YAW[k] + math.pi + math.radians((i - 1) * -4 + 1.5) + math.pi
+    return Vector((s * 0.135, (1 - i) * 0.150, TAPA + 0.0008 + 0.0004 * i)), YAW[k] + math.pi + math.radians((i - 1) * 4 + 1.5)
 
 
 def mazo(xy=(-0.30, -0.47), giro=0.15, n=28):

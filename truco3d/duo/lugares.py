@@ -166,8 +166,8 @@ def altura(x, y):
     return h * (1 - cer) + 0.0 * cer
 
 
-def campo(hora, detalle=1.0):
-    rng = np.random.default_rng(11); sc = bpy.context.scene
+def luces(hora):
+    """Cielo y luces, iguales para el fondo y para la capa de los jugadores."""
     sd = cielo(hora)
     # luces: sol bajo de atrás (contraluz), relleno grande del lado de la cámara para que las caras se lean
     if hora == "dorada":
@@ -183,6 +183,12 @@ def campo(hora, detalle=1.0):
         luz("relleno", "AREA", (-0.6, -3.4, 2.7), 40, (0.62, 0.74, 1.0), 2.6, a=(0, 0, 1.0))
         luz("calida", "AREA", (-1.0, -1.5, 2.5), 46, (1.0, 0.62, 0.32), 0.7, a=(0.1, 0, 1.0))
         luz("calida2", "AREA", (1.5, -1.2, 2.3), 20, (1.0, 0.62, 0.34), 0.7, a=(-0.6, 0, 1.2))
+    return sd
+
+
+def campo(hora, detalle=1.0):
+    rng = np.random.default_rng(11); sc = bpy.context.scene
+    sd = luces(hora)
     # ---- tierra con relieve
     m = bpy.data.materials.new("tierra"); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; N, L = nt.nodes.new, nt.links.new
     tc = N("ShaderNodeTexCoord"); n1 = N("ShaderNodeTexNoise"); ent(n1, "Scale").default_value = 0.8; ent(n1, "Detail").default_value = 12; ent(n1, "Roughness").default_value = 0.65; L(tc.outputs["Object"], ent(n1, "Vector"))

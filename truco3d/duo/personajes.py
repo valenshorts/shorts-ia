@@ -389,12 +389,12 @@ class Personaje:
         torno("cinta", [(0.193, 0.010), (0.1925, 0.030), (0.191, 0.050)], mat("cinta", (0.055, 0.02, 0.018), 0.5, tela=0.3), (1.0, 1.06), 72, g, tapas=False)
         # pelo a los costados y atrás, que asoma del sombrero
         pz = []
-        for i, an in enumerate(np.linspace(-0.10 * math.pi, 1.10 * math.pi, 27)):
-            x, y = a * 0.99 * math.cos(an), b * 1.0 * math.sin(an)
+        for i, an in enumerate(np.linspace(-0.09 * math.pi, 1.09 * math.pi, 40)):
+            x, y = a * 0.985 * math.cos(an), b * 1.0 * math.sin(an)
             z0 = 0.095
             z1 = 0.030 - 0.115 * math.sin(max(0, min(math.pi, an))) ** 0.8
-            pz.append(capsula((x, y, z0), (x * 1.03, y * 1.03, z1 + 0.006 * math.sin(i * 2.3)), 0.019, 0.016))
-        fundir("pelo", pz, self.mpelo, 0.007, 3, self.cab).location = (0, 0, HZ)
+            pz.append(capsula((x, y, z0), (x * 1.03, y * 1.03, z1 + 0.007 * math.sin(i * 2.3)), 0.014, 0.011))
+        fundir("pelo", pz, self.mpelo, 0.0048, 2, self.cab).location = (0, 0, HZ)
 
     def _sonnet(self):
         a, b, h = self.f["cara"]; HZ = self.HZ
