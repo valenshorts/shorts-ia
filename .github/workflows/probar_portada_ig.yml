@@ -1,0 +1,52 @@
+name: Probar miniatura en Instagram (no publica)
+
+# 25/12: arma el Reel con su miniatura y espera que Instagram lo procese. NO llama a media_publish: no sale nada.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probar_portada_ig.yml]
+  workflow_dispatch:
+    inputs:
+      id: {description: "Número de video", required: true, default: "222"}
+permissions: {contents: write}
+concurrency: {group: probar-portada-ig, cancel-in-progress: false}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ github.event.inputs.id || '222' }}
+        run: |
+          mkdir -p output
+          gh api "repos/$GITHUB_REPOSITORY/contents/manual/$ID.mp4" -H "Accept: application/vnd.github.raw" > "output/prueba_$ID.mp4"
+          python - <<'PY'
+          import json, os
+          i, r = os.environ["ID"], os.environ["GITHUB_REPOSITORY"]
+          json.dump({"id": i, "file": f"prueba_{i}.mp4", "caption": "prueba (no se publica)",
+                     "cover": f"https://raw.githubusercontent.com/{r}/main/manual/miniaturas/{i}.jpg"}, open("output/meta.json", "w"))
+          import crosspost as c, igtoken
+          uid, tok = os.environ["IG_USER_ID"], igtoken.load()
+          try:
+              print("Miniatura enviada:", c._portada())
+              cid = c._ig_github(uid, tok)
+              c._ig_wait(cid, tok)
+              print("PRUEBA OK: Instagram procesó el video con la miniatura. No se publicó nada.")
+          except Exception as e:
+              raise SystemExit("::error::PRUEBA FALLÓ: " + (e.read().decode()[:400] if hasattr(e, "read") else str(e)))
+          finally:
+              c._gh_clean(c.VIDEO)
+          PY
