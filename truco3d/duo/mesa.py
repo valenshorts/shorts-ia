@@ -21,6 +21,9 @@ CAMS = {      # posición, hacia dónde mira, lente
     "gpt": ((-0.66, -1.10, 1.46), (0.74, 0.02, 1.25), 43),
     "hombro_claude": ((1.62, -0.62, 1.62), (-0.74, 0.0, 1.18), 48),      # por arriba del hombro de Sonnet
     "hombro_gpt": ((-1.62, -0.62, 1.62), (0.74, 0.0, 1.18), 48),
+    "muestra": ((0.0, -1.30, 1.60), (0.0, -0.075, 0.77), 44),
+    "retrato_claude": ((0.30, -1.55, 1.44), (-0.74, 0.0, 1.355), 48),
+    "retrato_gpt": ((-0.30, -1.55, 1.44), (0.74, 0.0, 1.355), 48),
     "mesa": ((0.0, -1.02, 1.42), (0.0, 0.02, 0.77), 46),
 }
 
@@ -160,11 +163,17 @@ def lugar_jugada(k, i):
     return Vector((s * 0.135, (1 - i) * 0.150, TAPA + 0.0008 + 0.0004 * i)), YAW[k] + math.pi + math.radians((i - 1) * 4 + 1.5)
 
 
-def mazo(xy=(-0.30, -0.47), giro=0.15, n=28):
+def mazo(xy=(-0.36, -0.52), giro=0.15, n=28):
     out = []
     for i in range(n):
         o = carta("dorso"); o.location = (xy[0] + 0.0006 * math.sin(i * 5.1), xy[1] + 0.0006 * math.cos(i * 3.7), TAPA + 0.0006 + 0.00105 * i); o.rotation_euler = (math.pi, 0, giro + 0.012 * math.sin(i * 2.3)); out.append(o)
     return out
+
+
+def lugar_muestra(k, j):
+    """Las cartas del tanto ("N en mesa"): a la izquierda de su dueño, separadas y a la vista."""
+    s = LADO[k]
+    return Vector((s * (0.135 + 0.215 * j), -s * 0.305, TAPA + 0.0008)), YAW[k] + math.pi + math.radians(2 - 5 * j)
 
 
 def camara(nombre):

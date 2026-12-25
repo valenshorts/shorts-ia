@@ -32,6 +32,12 @@ APODO = {"claude": "EL NUEVO", "gpt": "EL VETERANO", "narrador": "EL RELATOR"}
 CORTO = {"claude": "OPUS 5.6", "gpt": "OPUS 5.5"}
 EQUIPOS = {"A": ("claude",), "B": ("gpt",)}
 NOM_EQ = {"A": "OPUS 5.6", "B": "OPUS 5.5"}
+# 25/12: los nombres y colores de cada partido salen de su archivo de líneas; DUO=1 = motor visual nuevo (truco3d/duo), con
+# tiempos para que la mano llegue de verdad a la carta y la deje en la mesa
+import guion_duelo as _GD
+COL.update(getattr(_GD.G, "COL", {})); APODO.update(getattr(_GD.G, "APODO", {})); CORTO.update(getattr(_GD.G, "CORTO", {}))
+NOM_EQ = {"A": CORTO["claude"], "B": CORTO["gpt"]}
+DUO = bool(os.environ.get("DUO"))
 ORDEN = ["claude", "gpt"]
 MANOS = {m["n"]: m for m in P["manos"]}
 ORDINAL = {1: "PRIMERA", 2: "SEGUNDA", 3: "TERCERA"}
@@ -261,7 +267,9 @@ if RITMO != "medio":
     GIRO_FPS = 60
 D_REPARTO = GIRO_N / GIRO_FPS + 0.2
 D_CIERRE = rit(8.5, 8.0)
-D_TIRO = 0.33          # 18/12 (6): 10 cuadros del tiro 3D a 30 fps
+if DUO:
+    D_REPARTO = 2.75
+D_TIRO = 0.80 if DUO else 0.33          # 18/12 (6): 10 cuadros del tiro 3D a 30 fps
 
 def cara_de(e):
     if e.get("respuesta") == "no_quiero" or "son_buenas" in e or e.get("mazo"):
@@ -300,13 +308,13 @@ for i, e in enumerate(EV):
         st = dict(pend=None, juego="", noq="", env=[], env_q=None, mazo=None)
         s.update(mano_n=mano, est=0, d=D_REPARTO)
     elif tp == "tira":
-        s.update(d=rit(0.7, 0.6), t_tiro=t + 0.08, d_vuelo=D_TIRO)
+        s.update(d=1.02 if DUO else rit(0.7, 0.6), t_tiro=t + 0.08, d_vuelo=D_TIRO)
     elif tp in ("linea", "narra"):
         dv = dur(e)
         pre = rit(0.09, 0.06)
         if "tira" in e:
             s.update(t_tiro=t + 0.08, d_vuelo=D_TIRO, plano="alta")
-            s["d"] = max(rit(0.92, 0.85), pre + dv + rit(0.24, 0.12))
+            s["d"] = max(1.02 if DUO else rit(0.92, 0.85), pre + dv + rit(0.24, 0.12))
         elif tp == "narra" or (e.get("intro") and e.get("plano")):
             s["plano"] = "intro" if e.get("intro") else "mesa" if e.get("antes") else "alta"
             s["d"] = pre + dv + rit(0.32, 0.2)
@@ -315,7 +323,7 @@ for i, e in enumerate(EV):
             s["d"] = pre + dv + rit(0.22, 0.1)
         elif e.get("muestra"):
             s["plano"] = "alta"
-            s["d"] = max(rit(2.3, 2.0), pre + dv + rit(0.95, 0.7))          # que se lleguen a ver las cartas
+            s["d"] = max(2.6 if DUO else rit(2.3, 2.0), pre + dv + rit(0.95, 0.7))          # que se lleguen a ver las cartas
         else:
             s["plano"] = "cu"
             s["d"] = pre + dv + rit(0.2, 0.1)
