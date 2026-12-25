@@ -104,6 +104,14 @@ def miniatura(yt, vid, k):
     """Miniatura propia: truco3d/canal/miniaturas/<id>.jpg (1280x720). Necesita el canal verificado por teléfono."""
     from googleapiclient.http import MediaFileUpload
     try:
+        for _ in range(20):  # 25/12: en los Shorts YouTube solo la guarda cuando terminó de procesar el video
+            it = yt.videos().list(part='processingDetails,status', id=vid).execute().get('items', [{}])[0]
+            if (it.get('processingDetails', {}).get('processingStatus') == 'succeeded'
+                    or it.get('status', {}).get('uploadStatus') == 'processed'):
+                break
+            time.sleep(15)
+        else:
+            raise RuntimeError('todavía se está procesando; va en la próxima corrida')
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(C / 'miniaturas' / f'{k}.jpg'),
                                                                    mimetype='image/jpeg')).execute()
         print(f'  miniatura de {k} cargada')

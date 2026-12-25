@@ -78,3 +78,8 @@ semana entera de contenido con UNA sola tanda de voces.
   YouTube, en PRIVADO ("Solo yo") con descripción y link al largo. Valentín lo pasa a público a mano. Si el token no
   tiene `video.publish`, va a borradores. TikTok no tiene API de comentarios.
 - Conectar: workflow "Conectar TikTok de truco" con el código de autorización (misma app que Boludatos, otra cuenta).
+
+## Miniaturas de los Shorts (Valentín, 25/12: TODOS llevan)
+Cada Short nuevo de la cola necesita `truco3d/canal/miniaturas/<id>.jpg` vertical: segundo y texto en
+`truco3d/canal/miniaturas/textos.json` + `python3 truco3d/canal/miniatura_short.py <id>`, mirarla y subirla con el video.
+YouTube e Instagram la toman solos. TikTok por API no acepta imagen.

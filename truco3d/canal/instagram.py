@@ -71,6 +71,17 @@ def link(path):
     return f"https://github.com/{repo}/releases/download/ig-temp-truco/{path.name}"
 
 
+def portada(k):
+    """25/12: portada propia del Reel (truco3d/canal/miniaturas/<id>.jpg, la arma miniatura_short.py), si ya está en main."""
+    url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/truco3d/canal/miniaturas/{k}.jpg"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
+            return {"cover_url": url}
+    except Exception:
+        print(f"::warning::{k} sale en Instagram sin portada propia")
+        return {}
+
+
 def main():
     cola = json.loads((C / "cola.json").read_text(encoding="utf-8"))
     subidos = json.loads((C / "subidos.json").read_text(encoding="utf-8"))
@@ -96,7 +107,7 @@ def subir(x, uid, tok, done, ahora):
     video = ROOT / x["archivo"]
     print(f"[ig] subiendo {x['id']} a @{uid.get('username')}", flush=True)
     try:
-        cid = http(f"{API}/{uid['user_id']}/media", {"media_type": "REELS", "video_url": link(video), "caption": cap,
+        cid = http(f"{API}/{uid['user_id']}/media", {"media_type": "REELS", "video_url": link(video), "caption": cap, **portada(x["id"]),
                                                        "share_to_feed": "true", "access_token": tok})["id"]
         for _ in range(60):
             st = http(f"{API}/{cid}?fields=status_code,status&access_token={tok}")
