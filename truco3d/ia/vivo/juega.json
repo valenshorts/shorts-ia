@@ -1,5 +1,7 @@
 {
  "partida": "sonnet1",
- "n": 0,
- "modelo": "claude-sonnet-5-6"
+ "n": 1,
+ "jugada": "cantar envido",
+ "frase": "¿Que pase? No, yo paro acá. ¡Envido!",
+ "pensamiento": "21, poquito. Pero tiró callado y con una figura: apuesto a que no tiene tanto."
 }
