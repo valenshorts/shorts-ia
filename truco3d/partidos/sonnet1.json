@@ -1,0 +1,1221 @@
+{
+ "real": true,
+ "a": 15,
+ "semilla": 317985267,
+ "nombres": {
+  "claude": "Opus 5.6",
+  "gpt": "Sonnet 5.6"
+ },
+ "modelos": {
+  "claude": "claude-opus-5-6",
+  "gpt": "claude-sonnet-5-6"
+ },
+ "decisiones": {
+  "claude": 41,
+  "gpt": 40
+ },
+ "rechazos": {
+  "claude": 0,
+  "gpt": 0
+ },
+ "frases_rechazadas": {
+  "claude": 3,
+  "gpt": 0
+ },
+ "final": {
+  "claude": 15,
+  "gpt": 12
+ },
+ "manos": [
+  {
+   "n": 1,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "12c",
+     "7e",
+     "4o"
+    ],
+    "gpt": [
+     "10c",
+     "11o",
+     "1c"
+    ]
+   },
+   "envido": {
+    "claude": 7,
+    "gpt": 21
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12c",
+     "nombre": "12 de copa",
+     "baza": 1,
+     "frase": "Arranco tranquilo, vos pasá nomás.",
+     "pensamiento": "Tengo el siete de espada y poco más. Salgo con el rey y guardo la brava para pelear la segunda."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "¿Que pase? No, yo paro acá. ¡Envido!",
+     "pensamiento": "21, poquito. Pero tiró callado y con una figura: apuesto a que no tiene tanto."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "Uno de bienvenida. No quiero.",
+     "pensamiento": "Tengo siete de tanto, ni para la foto. Le regalo uno y peleo el truco con la brava."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "1c",
+     "nombre": "1 de copa",
+     "baza": 1,
+     "frase": "Gracias por el regalito. La primera es mía.",
+     "pensamiento": "El ancho falso mata al rey. Gano la primera y después veo si apuro."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10c",
+     "nombre": "10 de copa",
+     "baza": 2,
+     "frase": "A ver con qué salís ahora, maestro.",
+     "pensamiento": "Me quedan dos figuras flojas. Con la primera ganada, tiro la más baja y me guardo el caballo."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7e",
+     "nombre": "siete de espada",
+     "baza": 2,
+     "frase": "Con esto salgo, alumno.",
+     "pensamiento": "Mato con el siete bravo. Me queda un cuatro, así que la última la voy a tener que ganar hablando."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Y ahora sí: ¡truco!",
+     "pensamiento": "Me queda un cuatro. Si cantó envido con copas, su última debe ser baja. Vengo de matar fuerte: me va a creer."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero",
+     "frase": "Quiero. El alumno no se asusta, profe.",
+     "pensamiento": "Si tuviera una carta media, mataba mi sota con esa y no con el siete. O tiene basura o un ancho. Voy."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "4o",
+     "nombre": "4 de oro",
+     "baza": 3,
+     "frase": "Bueno, no te rías cuando la veas.",
+     "pensamiento": "No se la comió. Se la muestro igual: que me crea mentiroso y me quiera todo cuando venga cargado."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "frase": "¿Con eso venías? ¡Retruco!",
+     "pensamiento": "Tiró un 4: con el caballo gano seguro. Subir es gratis, si quiere cobro 3."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Ya hice bastante papelón.",
+     "pensamiento": "Mi cuatro está en la mesa y el otro ya lo vio. Seguir es tirar puntos. Pago la mentira y a otra cosa."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 0,
+      "gpt": 1
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "truco",
+     "marcador": {
+      "claude": 0,
+      "gpt": 3
+     }
+    }
+   ],
+   "motivo": "no quiso el retruco",
+   "marcador": {
+    "claude": 0,
+    "gpt": 3
+   }
+  },
+  {
+   "n": 2,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "4c",
+     "10c",
+     "2b"
+    ],
+    "claude": [
+     "3c",
+     "7e",
+     "6c"
+    ]
+   },
+   "envido": {
+    "claude": 29,
+    "gpt": 24
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10c",
+     "nombre": "10 de copa",
+     "baza": 1,
+     "frase": "Salgo yo, despacito. Mostrá lo tuyo.",
+     "pensamiento": "Mano con 24: no alcanza para cantar. Salgo con la del medio y guardo el dos."
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Despacito también se paga. ¡Envido!",
+     "pensamiento": "Veintinueve y encima siete bravo con un tres. Recién me agarró mintiendo: que piense que sigo en la misma."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Tomá la propina.",
+     "pensamiento": "Con 24 y cantando él después de verme callado, casi siempre me gana. Pago uno y sigo."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "3c",
+     "nombre": "3 de copa",
+     "baza": 1,
+     "frase": "Propina chica, pero la guardo.",
+     "pensamiento": "Gano la primera con el tres y me quedo con el siete de espada bien tapado. Ahora manejo yo el ritmo."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "6c",
+     "nombre": "6 de copa",
+     "baza": 2,
+     "frase": "Mirá qué cosita te dejo.",
+     "pensamiento": "Le dejo el seis de carnada. Que gane la segunda y se agrande: el siete de espada lo espera en la última."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 2,
+     "frase": "Esa cosita me la llevo yo.",
+     "pensamiento": "Mato el seis con el dos y quedo uno a uno. Con el cuatro no gano: después toca mentir."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Me dejé lo mejor para el final. ¡Truco!",
+     "pensamiento": "Tengo un cuatro, jugando pierdo seguro. Si se achica gano un punto; si quiere pierdo uno más. Miento."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero",
+     "frase": "Y... quiero, qué sé yo. Mostrame.",
+     "pensamiento": "¡Picó! Tengo el siete bravo. Me hago el dudoso, que tire la suya, y si la mato le subo a lo seguro."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "mazo",
+     "frase": "Me voy al mazo. Esta te la creo.",
+     "pensamiento": "Quiso: el cuatro no gana. Al mazo pago lo mismo y no le muestro la mentira."
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 1,
+      "gpt": 3
+     }
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "truco",
+     "marcador": {
+      "claude": 3,
+      "gpt": 3
+     }
+    }
+   ],
+   "motivo": "se fue al mazo",
+   "marcador": {
+    "claude": 3,
+    "gpt": 3
+   }
+  },
+  {
+   "n": 3,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "12b",
+     "10o",
+     "10b"
+    ],
+    "gpt": [
+     "11c",
+     "3o",
+     "6b"
+    ]
+   },
+   "envido": {
+    "claude": 20,
+    "gpt": 6
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Emparejados. ¿Y si te digo envido?",
+     "pensamiento": "Tengo veinte y tres figuras. Es apenas medio envido, pero viene achicándose: lo apuro yo antes que él a mí."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Guardalo para un asado.",
+     "pensamiento": "Tengo 6 de tanto, imposible. Subirle de mentira sale caro. Pago uno y peleo el truco."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10b",
+     "nombre": "10 de basto",
+     "baza": 1,
+     "frase": "Yo llevo la ensalada, entonces.",
+     "pensamiento": "Pasó el envido. Ahora tengo solo figuras: tiro la sota y guardo el rey, a ver con qué me la mata."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "11c",
+     "nombre": "11 de copa",
+     "baza": 1,
+     "frase": "Esa ensalada la piso yo.",
+     "pensamiento": "Mato la sota con lo justo, el caballo. Me guardo el tres para rematar."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "6b",
+     "nombre": "6 de basto",
+     "baza": 2,
+     "frase": "Te dejo una servida, aprovechá.",
+     "pensamiento": "Gané la primera y guardo un tres. Tiro el seis para que se agrande y me cante."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10o",
+     "nombre": "10 de oro",
+     "baza": 2,
+     "frase": "Ese anzuelo lo inventé yo recién.",
+     "pensamiento": "Me deja un seis como carnada, igual que hice yo. Lo mato con la sota justa y me guardo el rey."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 3,
+     "frase": "Este viene con corona. Atendelo.",
+     "pensamiento": "Me queda el rey. Si dejó el seis de carnada, guarda algo mejor: no canto, lo tiro callado y miro."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Atendido, y con propina. ¡Truco!",
+     "pensamiento": "Tiró un rey y tengo un tres: gano seguro. Cantar no cuesta nada, si quiere cobro dos."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Cuidame la corona.",
+     "pensamiento": "Ya vio mi rey en la mesa: si canta es porque lo mata o lo empata, y la parda es de él. Pago uno."
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 4,
+      "gpt": 3
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "truco",
+     "marcador": {
+      "claude": 4,
+      "gpt": 4
+     }
+    }
+   ],
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "claude": 4,
+    "gpt": 4
+   }
+  },
+  {
+   "n": 4,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "12b",
+     "3b",
+     "10c"
+    ],
+    "claude": [
+     "2b",
+     "5e",
+     "7b"
+    ]
+   },
+   "envido": {
+    "claude": 29,
+    "gpt": 23
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 1,
+     "frase": "Cuatro iguales. Ahora va en serio.",
+     "pensamiento": "Tengo un rey, un tres y una sota. Salgo con el rey y guardo el tres; 23 de tanto no da para cantar."
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "¿En serio? Entonces envido, señor.",
+     "pensamiento": "Veintinueve otra vez. Me viene no queriendo todos: canto finito, a ver si por cansancio se prende."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Te encariñaste con ese canto.",
+     "pensamiento": "23 es poco para pagar dos. Le regalo uno: lo mío está en el truco."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 1,
+     "frase": "Y me corresponde: vos siempre me pagás.",
+     "pensamiento": "Mato el rey con el dos. Atrás tengo un cinco y un siete falso: nada. La primera es lo que me sostiene."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "5e",
+     "nombre": "5 de espada",
+     "baza": 2,
+     "frase": "¿Te suena esta película?",
+     "pensamiento": "Calco la jugada del siete bravo: gano, dejo una bajita y me callo. Atrás hay humo, pero él no lo sabe."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10c",
+     "nombre": "10 de copa",
+     "baza": 2,
+     "frase": "Me suena, y el final te lo cambio.",
+     "pensamiento": "La sota le gana al cinco. Así guardo el tres para la última."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "¿Me vas a creer esta vez? ¡Truco!",
+     "pensamiento": "Tengo un tres y a él le queda una carta. Solo una brava o un tres me frena. Capaz cree que miento."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "frase": "Te creo tanto que... ¡quiero retruco!",
+     "pensamiento": "Tengo un siete de basto pelado. Pero la película es igual a la del siete bravo: que se acuerde y se vaya."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero",
+     "frase": "Quiero. No me corro por un grito.",
+     "pensamiento": "Para querer me alcanza ganar una de seis veces, y un tres gana bastante más. No subo: puede tener brava."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3b",
+     "nombre": "3 de basto",
+     "baza": 3,
+     "frase": "Ahí va, sin vueltas. A ver la tuya.",
+     "pensamiento": "Subir no suma: si no tiene nada se va, y si tiene brava me cobra cuatro."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7b",
+     "nombre": "7 de basto",
+     "baza": 3,
+     "frase": "Me cambiaste el final, nomás.",
+     "pensamiento": "Se paró con un tres. Me salió cara. Le muestro el siete falso: ahora no me cree más, y eso lo voy a cobrar."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "gpt"
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 5,
+      "gpt": 4
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 3,
+     "por": "truco",
+     "marcador": {
+      "claude": 5,
+      "gpt": 7
+     }
+    }
+   ],
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "claude": 5,
+    "gpt": 7
+   }
+  },
+  {
+   "n": 5,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "1o",
+     "7b",
+     "2b"
+    ],
+    "gpt": [
+     "3e",
+     "3o",
+     "4b"
+    ]
+   },
+   "envido": {
+    "claude": 29,
+    "gpt": 4
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1o",
+     "nombre": "1 de oro",
+     "baza": 1,
+     "frase": "Pasame el mate, que estoy golpeado.",
+     "pensamiento": "Veintinueve de mano. Si canto yo, se va siempre. Me hago el dolido y tiro callado, a la pesca."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3o",
+     "nombre": "3 de oro",
+     "baza": 1,
+     "frase": "Golpeado y todo, te lo cebo yo.",
+     "pensamiento": "Dos treses: buena mano. Mato el ancho falso con uno y guardo el otro."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "4b",
+     "nombre": "4 de basto",
+     "baza": 2,
+     "frase": "Uy, mirá lo que se me cayó.",
+     "pensamiento": "Me guardo el otro tres. Tiro el cuatro para que se envalentone y me cante: ahí lo subo."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7b",
+     "nombre": "7 de basto",
+     "baza": 2,
+     "frase": "Se te cayó y te la levanto.",
+     "pensamiento": "No picó con el tanto, qué bronca. Mato el cuatro con el siete falso y me guardo el dos para la última."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "¿Hoy te corrés o no? ¡Truco!",
+     "pensamiento": "Tengo el dos y ya me vio mentir dos veces. Ahora canto con algo: que me quiera con un rey."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "frase": "¿Correrme yo? ¡Quiero retruco!",
+     "pensamiento": "Picó. Gané la primera y tengo un tres: hasta un empate me alcanza. Solo una brava me gana."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero",
+     "frase": "Quiero. Hoy no se corre nadie.",
+     "pensamiento": "Irme me cuesta dos, quedarme tres. Por un punto más quiero ver si me está devolviendo la mentira."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 3,
+     "frase": "Tomá. Esta vez había algo.",
+     "pensamiento": "Con un dos no subo más. Si devolvía la mentira, es mía. Si tiene un tres o una brava, me la banco."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3e",
+     "nombre": "3 de espada",
+     "baza": 3,
+     "frase": "Había algo, pero no alcanzaba.",
+     "pensamiento": "El tres le gana al dos. Tres puntos para mí."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 3,
+     "por": "truco",
+     "marcador": {
+      "claude": 5,
+      "gpt": 10
+     }
+    }
+   ],
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "claude": 5,
+    "gpt": 10
+   }
+  },
+  {
+   "n": 6,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "3e",
+     "3b",
+     "2e"
+    ],
+    "claude": [
+     "6b",
+     "4o",
+     "2b"
+    ]
+   },
+   "envido": {
+    "claude": 28,
+    "gpt": 25
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2e",
+     "nombre": "2 de espada",
+     "baza": 1,
+     "frase": "Arranco suave, no vaya a ser.",
+     "pensamiento": "Dos treses y un dos: manaza. Salgo con el dos, escondo lo bueno y espero que me cante."
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Suave las pelotas de tenis. ¡Envido!",
+     "pensamiento": "Veintiocho y estoy cinco abajo. Salió callado con un dos: tanto no debe tener. Aunque sea un puntito."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero",
+     "frase": "Quiero. Alguna vez había que verte.",
+     "pensamiento": "25 y soy mano: gano los empates. Me viene corriendo seguido, esta se la pago."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tanto",
+     "tanto": 25,
+     "frase": "Tengo 25."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tanto",
+     "tanto": 28,
+     "frase": "28 son mejores."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 1,
+     "frase": "Al fin te animaste. Empardemos.",
+     "pensamiento": "Con veinticinco y ese dos de espada, casi seguro tiene el tres. Empardo, pero atrás no me queda nada."
+    },
+    {
+     "quien": null,
+     "tipo": "baza",
+     "n": 1,
+     "gana": "parda"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Emparda ahora, si podés. ¡Truco!",
+     "pensamiento": "Parda la primera y tengo dos treses: solo una brava me frena. Canto antes de tirar."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Cobrate y repartí.",
+     "pensamiento": "Un seis y un cuatro contra su probable tres de espada: ni loco. Saqué dos del tanto y pago uno."
+    },
+    {
+     "quien": "claude",
+     "tipo": "muestra",
+     "cartas": [
+      "6b",
+      "2b"
+     ],
+     "tanto": 28
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "envido",
+     "marcador": {
+      "claude": 7,
+      "gpt": 10
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "truco",
+     "marcador": {
+      "claude": 7,
+      "gpt": 11
+     }
+    }
+   ],
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "claude": 7,
+    "gpt": 11
+   }
+  },
+  {
+   "n": 7,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "12o",
+     "12b",
+     "7b"
+    ],
+    "gpt": [
+     "10e",
+     "4b",
+     "2o"
+    ]
+   },
+   "envido": {
+    "claude": 27,
+    "gpt": 4
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Ya que te animás... envido.",
+     "pensamiento": "Veintisiete siendo mano, y ahora sí me los quiere. Voy cuatro abajo: a remar de a dos."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Una alegría por mano te doy.",
+     "pensamiento": "Tengo 4 de tanto. Nada que hacer: le doy el punto y no me meto."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12o",
+     "nombre": "12 de oro",
+     "baza": 1,
+     "frase": "Alegría chiquita, pero suma. Dale.",
+     "pensamiento": "Ocho a once. Tengo dos reyes: salgo con uno y guardo el gemelo, que los reyes mandan si él está flojo."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2o",
+     "nombre": "2 de oro",
+     "baza": 1,
+     "frase": "Esa corona me la quedo de recuerdo.",
+     "pensamiento": "Mato el rey con el dos y aseguro la primera: me quedan flojas, pero la ventaja es mía."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "10e",
+     "nombre": "10 de espada",
+     "baza": 2,
+     "frase": "Seguí vos, que venís inspirado.",
+     "pensamiento": "Tiro la sota: para darla vuelta necesita ganar las dos. No invento nada, voy arriba."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12b",
+     "nombre": "12 de basto",
+     "baza": 2,
+     "frase": "Tomá el otro, así te armás el par.",
+     "pensamiento": "El segundo rey mata la sota. Me queda un siete falso: si tiene cualquier figura, la última es de él."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7b",
+     "nombre": "7 de basto",
+     "baza": 3,
+     "frase": "",
+     "pensamiento": "Ya me pescó dos mentiras en la última. Con un siete falso no le canto más: lo tiro callado y pago barato."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Con ese no alcanza, me parece. ¡Truco!",
+     "pensamiento": "Mi cuatro pierde, pero a su siete le gana casi cualquier carta. La historia es creíble: miento."
+    },
+    {
+     "quien": "claude",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Llevate el vuelto.",
+     "pensamiento": "Con mi siete a la vista canta sobre seguro. Un punto cada uno. Quedo a cuatro: necesito una mano grande."
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 8,
+      "gpt": 11
+     }
+    },
+    {
+     "quien": "gpt",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "truco",
+     "marcador": {
+      "claude": 8,
+      "gpt": 12
+     }
+    }
+   ],
+   "motivo": "no quiso el truco",
+   "marcador": {
+    "claude": 8,
+    "gpt": 12
+   }
+  },
+  {
+   "n": 8,
+   "mano": "gpt",
+   "cartas": {
+    "gpt": [
+     "4c",
+     "12c",
+     "5o"
+    ],
+    "claude": [
+     "1b",
+     "7o",
+     "10b"
+    ]
+   },
+   "envido": {
+    "claude": 21,
+    "gpt": 24
+   },
+   "eventos": [
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "12c",
+     "nombre": "12 de copa",
+     "baza": 1,
+     "frase": "Tres me faltan. Los voy juntando de a uno.",
+     "pensamiento": "Cartas pobres. Salgo con el rey, mi mejor, para intentar la primera y después apretar."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "10b",
+     "nombre": "10 de basto",
+     "baza": 1,
+     "frase": "Uf, juntá esta también, dale.",
+     "pensamiento": "¡Ancho de basto y siete de oro! Me hago el muerto: regalo la primera con la sota y que se agrande solito."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Junto esta y junto otra más. ¡Truco!",
+     "pensamiento": "Me quedan 4 y 5, nada. Pero me dejó la primera con una sota: huele a flojo. Aprieto."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "frase": "Otra vez sopa... quiero retruco.",
+     "pensamiento": "Picó solo. Dos bravas en la mano, y la última vez que retruqué así era humo. Que se acuerde de esa."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Me serviste de más.",
+     "pensamiento": "Con 4 y 5 no gano nunca. Subir no sirve: si se baja pierde el partido, así que va a querer."
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 2,
+     "por": "truco",
+     "marcador": {
+      "claude": 10,
+      "gpt": 12
+     }
+    }
+   ],
+   "motivo": "no quiso el retruco",
+   "marcador": {
+    "claude": 10,
+    "gpt": 12
+   }
+  },
+  {
+   "n": 9,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "12o",
+     "1b",
+     "1e"
+    ],
+    "gpt": [
+     "3e",
+     "5c",
+     "3b"
+    ]
+   },
+   "envido": {
+    "claude": 1,
+    "gpt": 5
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "ENVIDO",
+     "frase": "Servido estoy. Para abrir boca, envido.",
+     "pensamiento": "¡Los dos anchos juntos! Y uno de tanto. Canto para tapar: que me ponga en cartas bajas y después quiera."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero",
+     "frase": "No quiero. Abrí el apetito solo.",
+     "pensamiento": "5 de tanto, ni en broma. Pero tengo dos treses: con un retruco querido me alcanza para ganar."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "12o",
+     "nombre": "12 de oro",
+     "baza": 1,
+     "frase": "Pico algo, mientras te decidís.",
+     "pensamiento": "Once a doce. Con los dos anchos esta mano no se pierde: tiro el rey y rezo para que él cante truco."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3b",
+     "nombre": "3 de basto",
+     "baza": 1,
+     "frase": "Picá tranquilo, la mesa la pongo yo.",
+     "pensamiento": "Aseguro la primera con un tres y me guardo el otro. Después dejo un 5 de carnada."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5c",
+     "nombre": "5 de copa",
+     "baza": 2,
+     "frase": "Ups. Se me fue la mano otra vez.",
+     "pensamiento": "Carnada: tiro el 5 y guardo el tres. Si canta truco lo retruco, y con eso llego a 15."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1e",
+     "nombre": "ancho de espada",
+     "baza": 2,
+     "frase": "Qué desperdicio, no tenía otra.",
+     "pensamiento": "Mato un cinco con la espadita. Va a pensar que lo otro no servía ni para eso. Y lo otro es el ancho de basto."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "frase": "Y bueno... truco, total ya estoy jugado.",
+     "pensamiento": "Me queda la mejor carta viva del mazo. Se lo canto flojito, con cara de mentira: quiero que me la suba."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "frase": "Jugado estás vos. ¡Quiero retruco!",
+     "pensamiento": "Picó de nuevo y ya gastó el ancho. Tengo un tres: solo me gana una brava. Si quiere, cierro el partido."
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "VALE CUATRO",
+     "frase": "¿Jugado yo? ¡Quiero vale cuatro!",
+     "pensamiento": "¡Se la comió entera! Nada le gana a mi ancho. Tengo once: si me lo quiere, son cuatro y se termina el partido."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero",
+     "frase": "Quiero. Nadie guarda lo bueno y tira eso.",
+     "pensamiento": "Con otra que matara mi 5 no gastaba el ancho de espada. Le queda basura o el de basto. Voy por todo."
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1b",
+     "nombre": "ancho de basto",
+     "baza": 3,
+     "frase": "Yo sí lo guardo. Buenas noches.",
+     "pensamiento": "Las dos matas mayores en la misma mano y me quiso el vale cuatro. Once más cuatro: quince. A dormir."
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "3e",
+     "nombre": "3 de espada",
+     "baza": 3,
+     "frase": "Bien guardada la tenías. Me la comí.",
+     "pensamiento": "Tenía justo el de basto, la única que me ganaba. Quedamos 14 a 12 abajo; todavía se juega."
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 11,
+      "gpt": 12
+     }
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 4,
+     "por": "truco",
+     "marcador": {
+      "claude": 15,
+      "gpt": 12
+     }
+    }
+   ],
+   "motivo": "ganó las bazas",
+   "marcador": {
+    "claude": 15,
+    "gpt": 12
+   }
+  }
+ ],
+ "ganador": "claude"
+}

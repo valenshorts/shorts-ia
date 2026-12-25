@@ -1,0 +1,243 @@
+PARTIDO REAL (nadie guionó nada): Opus 5.6 vs Sonnet 5.6, a 15, semilla 317985267
+
+=== MANO 1 — es mano Opus 5.6 ===
+  Opus 5.6: 12 de copa, siete de espada, 4 de oro  (envido 7)
+  Sonnet 5.6: 10 de copa, 11 de oro, 1 de copa  (envido 21)
+  Opus 5.6 tira el 12 de copa.  «Arranco tranquilo, vos pasá nomás.»
+      💭 Tengo el siete de espada y poco más. Salgo con el rey y guardo la brava para pelear la segunda.
+  Sonnet 5.6: ¡ENVIDO!  «¿Que pase? No, yo paro acá. ¡Envido!»
+      💭 21, poquito. Pero tiró callado y con una figura: apuesto a que no tiene tanto.
+  Opus 5.6: no quiero.  «Uno de bienvenida. No quiero.»
+      💭 Tengo siete de tanto, ni para la foto. Le regalo uno y peleo el truco con la brava.
+  Sonnet 5.6 tira el 1 de copa.  «Gracias por el regalito. La primera es mía.»
+      💭 El ancho falso mata al rey. Gano la primera y después veo si apuro.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6 tira el 10 de copa.  «A ver con qué salís ahora, maestro.»
+      💭 Me quedan dos figuras flojas. Con la primera ganada, tiro la más baja y me guardo el caballo.
+  Opus 5.6 tira el siete de espada.  «Con esto salgo, alumno.»
+      💭 Mato con el siete bravo. Me queda un cuatro, así que la última la voy a tener que ganar hablando.
+    → baza 2: Opus 5.6
+  Opus 5.6: ¡TRUCO!  «Y ahora sí: ¡truco!»
+      💭 Me queda un cuatro. Si cantó envido con copas, su última debe ser baja. Vengo de matar fuerte: me va a creer.
+  Sonnet 5.6: quiero.  «Quiero. El alumno no se asusta, profe.»
+      💭 Si tuviera una carta media, mataba mi sota con esa y no con el siete. O tiene basura o un ancho. Voy.
+  Opus 5.6 tira el 4 de oro.  «Bueno, no te rías cuando la veas.»
+      💭 No se la comió. Se la muestro igual: que me crea mentiroso y me quiera todo cuando venga cargado.
+  Sonnet 5.6: ¡RETRUCO!  «¿Con eso venías? ¡Retruco!»
+      💭 Tiró un 4: con el caballo gano seguro. Subir es gratis, si quiere cobro 3.
+  Opus 5.6: no quiero.  «No quiero. Ya hice bastante papelón.»
+      💭 Mi cuatro está en la mesa y el otro ya lo vio. Seguir es tirar puntos. Pago la mentira y a otra cosa.
+  +1 Sonnet 5.6 (envido) → Opus 5.6 0 · Sonnet 5.6 1
+  +2 Sonnet 5.6 (truco) → Opus 5.6 0 · Sonnet 5.6 3
+
+=== MANO 2 — es mano Sonnet 5.6 ===
+  Opus 5.6: 3 de copa, siete de espada, 6 de copa  (envido 29)
+  Sonnet 5.6: 4 de copa, 10 de copa, 2 de basto  (envido 24)
+  Sonnet 5.6 tira el 10 de copa.  «Salgo yo, despacito. Mostrá lo tuyo.»
+      💭 Mano con 24: no alcanza para cantar. Salgo con la del medio y guardo el dos.
+  Opus 5.6: ¡ENVIDO!  «Despacito también se paga. ¡Envido!»
+      💭 Veintinueve y encima siete bravo con un tres. Recién me agarró mintiendo: que piense que sigo en la misma.
+  Sonnet 5.6: no quiero.  «No quiero. Tomá la propina.»
+      💭 Con 24 y cantando él después de verme callado, casi siempre me gana. Pago uno y sigo.
+  Opus 5.6 tira el 3 de copa.  «Propina chica, pero la guardo.»
+      💭 Gano la primera con el tres y me quedo con el siete de espada bien tapado. Ahora manejo yo el ritmo.
+    → baza 1: Opus 5.6
+  Opus 5.6 tira el 6 de copa.  «Mirá qué cosita te dejo.»
+      💭 Le dejo el seis de carnada. Que gane la segunda y se agrande: el siete de espada lo espera en la última.
+  Sonnet 5.6 tira el 2 de basto.  «Esa cosita me la llevo yo.»
+      💭 Mato el seis con el dos y quedo uno a uno. Con el cuatro no gano: después toca mentir.
+    → baza 2: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «Me dejé lo mejor para el final. ¡Truco!»
+      💭 Tengo un cuatro, jugando pierdo seguro. Si se achica gano un punto; si quiere pierdo uno más. Miento.
+  Opus 5.6: quiero.  «Y... quiero, qué sé yo. Mostrame.»
+      💭 ¡Picó! Tengo el siete bravo. Me hago el dudoso, que tire la suya, y si la mato le subo a lo seguro.
+  Sonnet 5.6: me voy al mazo.  «Me voy al mazo. Esta te la creo.»
+      💭 Quiso: el cuatro no gana. Al mazo pago lo mismo y no le muestro la mentira.
+  +1 Opus 5.6 (envido) → Opus 5.6 1 · Sonnet 5.6 3
+  +2 Opus 5.6 (truco) → Opus 5.6 3 · Sonnet 5.6 3
+
+=== MANO 3 — es mano Opus 5.6 ===
+  Opus 5.6: 12 de basto, 10 de oro, 10 de basto  (envido 20)
+  Sonnet 5.6: 11 de copa, 3 de oro, 6 de basto  (envido 6)
+  Opus 5.6: ¡ENVIDO!  «Emparejados. ¿Y si te digo envido?»
+      💭 Tengo veinte y tres figuras. Es apenas medio envido, pero viene achicándose: lo apuro yo antes que él a mí.
+  Sonnet 5.6: no quiero.  «No quiero. Guardalo para un asado.»
+      💭 Tengo 6 de tanto, imposible. Subirle de mentira sale caro. Pago uno y peleo el truco.
+  Opus 5.6 tira el 10 de basto.  «Yo llevo la ensalada, entonces.»
+      💭 Pasó el envido. Ahora tengo solo figuras: tiro la sota y guardo el rey, a ver con qué me la mata.
+  Sonnet 5.6 tira el 11 de copa.  «Esa ensalada la piso yo.»
+      💭 Mato la sota con lo justo, el caballo. Me guardo el tres para rematar.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6 tira el 6 de basto.  «Te dejo una servida, aprovechá.»
+      💭 Gané la primera y guardo un tres. Tiro el seis para que se agrande y me cante.
+  Opus 5.6 tira el 10 de oro.  «Ese anzuelo lo inventé yo recién.»
+      💭 Me deja un seis como carnada, igual que hice yo. Lo mato con la sota justa y me guardo el rey.
+    → baza 2: Opus 5.6
+  Opus 5.6 tira el 12 de basto.  «Este viene con corona. Atendelo.»
+      💭 Me queda el rey. Si dejó el seis de carnada, guarda algo mejor: no canto, lo tiro callado y miro.
+  Sonnet 5.6: ¡TRUCO!  «Atendido, y con propina. ¡Truco!»
+      💭 Tiró un rey y tengo un tres: gano seguro. Cantar no cuesta nada, si quiere cobro dos.
+  Opus 5.6: no quiero.  «No quiero. Cuidame la corona.»
+      💭 Ya vio mi rey en la mesa: si canta es porque lo mata o lo empata, y la parda es de él. Pago uno.
+  +1 Opus 5.6 (envido) → Opus 5.6 4 · Sonnet 5.6 3
+  +1 Sonnet 5.6 (truco) → Opus 5.6 4 · Sonnet 5.6 4
+
+=== MANO 4 — es mano Sonnet 5.6 ===
+  Opus 5.6: 2 de basto, 5 de espada, 7 de basto  (envido 29)
+  Sonnet 5.6: 12 de basto, 3 de basto, 10 de copa  (envido 23)
+  Sonnet 5.6 tira el 12 de basto.  «Cuatro iguales. Ahora va en serio.»
+      💭 Tengo un rey, un tres y una sota. Salgo con el rey y guardo el tres; 23 de tanto no da para cantar.
+  Opus 5.6: ¡ENVIDO!  «¿En serio? Entonces envido, señor.»
+      💭 Veintinueve otra vez. Me viene no queriendo todos: canto finito, a ver si por cansancio se prende.
+  Sonnet 5.6: no quiero.  «No quiero. Te encariñaste con ese canto.»
+      💭 23 es poco para pagar dos. Le regalo uno: lo mío está en el truco.
+  Opus 5.6 tira el 2 de basto.  «Y me corresponde: vos siempre me pagás.»
+      💭 Mato el rey con el dos. Atrás tengo un cinco y un siete falso: nada. La primera es lo que me sostiene.
+    → baza 1: Opus 5.6
+  Opus 5.6 tira el 5 de espada.  «¿Te suena esta película?»
+      💭 Calco la jugada del siete bravo: gano, dejo una bajita y me callo. Atrás hay humo, pero él no lo sabe.
+  Sonnet 5.6 tira el 10 de copa.  «Me suena, y el final te lo cambio.»
+      💭 La sota le gana al cinco. Así guardo el tres para la última.
+    → baza 2: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «¿Me vas a creer esta vez? ¡Truco!»
+      💭 Tengo un tres y a él le queda una carta. Solo una brava o un tres me frena. Capaz cree que miento.
+  Opus 5.6: quiero.
+  Opus 5.6: ¡RETRUCO!  «Te creo tanto que... ¡quiero retruco!»
+      💭 Tengo un siete de basto pelado. Pero la película es igual a la del siete bravo: que se acuerde y se vaya.
+  Sonnet 5.6: quiero.  «Quiero. No me corro por un grito.»
+      💭 Para querer me alcanza ganar una de seis veces, y un tres gana bastante más. No subo: puede tener brava.
+  Sonnet 5.6 tira el 3 de basto.  «Ahí va, sin vueltas. A ver la tuya.»
+      💭 Subir no suma: si no tiene nada se va, y si tiene brava me cobra cuatro.
+  Opus 5.6 tira el 7 de basto.  «Me cambiaste el final, nomás.»
+      💭 Se paró con un tres. Me salió cara. Le muestro el siete falso: ahora no me cree más, y eso lo voy a cobrar.
+    → baza 3: Sonnet 5.6
+  +1 Opus 5.6 (envido) → Opus 5.6 5 · Sonnet 5.6 4
+  +3 Sonnet 5.6 (truco) → Opus 5.6 5 · Sonnet 5.6 7
+
+=== MANO 5 — es mano Opus 5.6 ===
+  Opus 5.6: 1 de oro, 7 de basto, 2 de basto  (envido 29)
+  Sonnet 5.6: 3 de espada, 3 de oro, 4 de basto  (envido 4)
+  Opus 5.6 tira el 1 de oro.  «Pasame el mate, que estoy golpeado.»
+      💭 Veintinueve de mano. Si canto yo, se va siempre. Me hago el dolido y tiro callado, a la pesca.
+  Sonnet 5.6 tira el 3 de oro.  «Golpeado y todo, te lo cebo yo.»
+      💭 Dos treses: buena mano. Mato el ancho falso con uno y guardo el otro.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6 tira el 4 de basto.  «Uy, mirá lo que se me cayó.»
+      💭 Me guardo el otro tres. Tiro el cuatro para que se envalentone y me cante: ahí lo subo.
+  Opus 5.6 tira el 7 de basto.  «Se te cayó y te la levanto.»
+      💭 No picó con el tanto, qué bronca. Mato el cuatro con el siete falso y me guardo el dos para la última.
+    → baza 2: Opus 5.6
+  Opus 5.6: ¡TRUCO!  «¿Hoy te corrés o no? ¡Truco!»
+      💭 Tengo el dos y ya me vio mentir dos veces. Ahora canto con algo: que me quiera con un rey.
+  Sonnet 5.6: quiero.
+  Sonnet 5.6: ¡RETRUCO!  «¿Correrme yo? ¡Quiero retruco!»
+      💭 Picó. Gané la primera y tengo un tres: hasta un empate me alcanza. Solo una brava me gana.
+  Opus 5.6: quiero.  «Quiero. Hoy no se corre nadie.»
+      💭 Irme me cuesta dos, quedarme tres. Por un punto más quiero ver si me está devolviendo la mentira.
+  Opus 5.6 tira el 2 de basto.  «Tomá. Esta vez había algo.»
+      💭 Con un dos no subo más. Si devolvía la mentira, es mía. Si tiene un tres o una brava, me la banco.
+  Sonnet 5.6 tira el 3 de espada.  «Había algo, pero no alcanzaba.»
+      💭 El tres le gana al dos. Tres puntos para mí.
+    → baza 3: Sonnet 5.6
+  +3 Sonnet 5.6 (truco) → Opus 5.6 5 · Sonnet 5.6 10
+
+=== MANO 6 — es mano Sonnet 5.6 ===
+  Opus 5.6: 6 de basto, 4 de oro, 2 de basto  (envido 28)
+  Sonnet 5.6: 3 de espada, 3 de basto, 2 de espada  (envido 25)
+  Sonnet 5.6 tira el 2 de espada.  «Arranco suave, no vaya a ser.»
+      💭 Dos treses y un dos: manaza. Salgo con el dos, escondo lo bueno y espero que me cante.
+  Opus 5.6: ¡ENVIDO!  «Suave las pelotas de tenis. ¡Envido!»
+      💭 Veintiocho y estoy cinco abajo. Salió callado con un dos: tanto no debe tener. Aunque sea un puntito.
+  Sonnet 5.6: quiero.  «Quiero. Alguna vez había que verte.»
+      💭 25 y soy mano: gano los empates. Me viene corriendo seguido, esta se la pago.
+  Sonnet 5.6:  «Tengo 25.»
+  Opus 5.6:  «28 son mejores.»
+  Opus 5.6 tira el 2 de basto.  «Al fin te animaste. Empardemos.»
+      💭 Con veinticinco y ese dos de espada, casi seguro tiene el tres. Empardo, pero atrás no me queda nada.
+    → baza 1: parda
+  Sonnet 5.6: ¡TRUCO!  «Emparda ahora, si podés. ¡Truco!»
+      💭 Parda la primera y tengo dos treses: solo una brava me frena. Canto antes de tirar.
+  Opus 5.6: no quiero.  «No quiero. Cobrate y repartí.»
+      💭 Un seis y un cuatro contra su probable tres de espada: ni loco. Saqué dos del tanto y pago uno.
+  +2 Opus 5.6 (envido) → Opus 5.6 7 · Sonnet 5.6 10
+  +1 Sonnet 5.6 (truco) → Opus 5.6 7 · Sonnet 5.6 11
+
+=== MANO 7 — es mano Opus 5.6 ===
+  Opus 5.6: 12 de oro, 12 de basto, 7 de basto  (envido 27)
+  Sonnet 5.6: 10 de espada, 4 de basto, 2 de oro  (envido 4)
+  Opus 5.6: ¡ENVIDO!  «Ya que te animás... envido.»
+      💭 Veintisiete siendo mano, y ahora sí me los quiere. Voy cuatro abajo: a remar de a dos.
+  Sonnet 5.6: no quiero.  «No quiero. Una alegría por mano te doy.»
+      💭 Tengo 4 de tanto. Nada que hacer: le doy el punto y no me meto.
+  Opus 5.6 tira el 12 de oro.  «Alegría chiquita, pero suma. Dale.»
+      💭 Ocho a once. Tengo dos reyes: salgo con uno y guardo el gemelo, que los reyes mandan si él está flojo.
+  Sonnet 5.6 tira el 2 de oro.  «Esa corona me la quedo de recuerdo.»
+      💭 Mato el rey con el dos y aseguro la primera: me quedan flojas, pero la ventaja es mía.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6 tira el 10 de espada.  «Seguí vos, que venís inspirado.»
+      💭 Tiro la sota: para darla vuelta necesita ganar las dos. No invento nada, voy arriba.
+  Opus 5.6 tira el 12 de basto.  «Tomá el otro, así te armás el par.»
+      💭 El segundo rey mata la sota. Me queda un siete falso: si tiene cualquier figura, la última es de él.
+    → baza 2: Opus 5.6
+  Opus 5.6 tira el 7 de basto.
+      💭 Ya me pescó dos mentiras en la última. Con un siete falso no le canto más: lo tiro callado y pago barato.
+  Sonnet 5.6: ¡TRUCO!  «Con ese no alcanza, me parece. ¡Truco!»
+      💭 Mi cuatro pierde, pero a su siete le gana casi cualquier carta. La historia es creíble: miento.
+  Opus 5.6: no quiero.  «No quiero. Llevate el vuelto.»
+      💭 Con mi siete a la vista canta sobre seguro. Un punto cada uno. Quedo a cuatro: necesito una mano grande.
+  +1 Opus 5.6 (envido) → Opus 5.6 8 · Sonnet 5.6 11
+  +1 Sonnet 5.6 (truco) → Opus 5.6 8 · Sonnet 5.6 12
+
+=== MANO 8 — es mano Sonnet 5.6 ===
+  Opus 5.6: ancho de basto, siete de oro, 10 de basto  (envido 21)
+  Sonnet 5.6: 4 de copa, 12 de copa, 5 de oro  (envido 24)
+  Sonnet 5.6 tira el 12 de copa.  «Tres me faltan. Los voy juntando de a uno.»
+      💭 Cartas pobres. Salgo con el rey, mi mejor, para intentar la primera y después apretar.
+  Opus 5.6 tira el 10 de basto.  «Uf, juntá esta también, dale.»
+      💭 ¡Ancho de basto y siete de oro! Me hago el muerto: regalo la primera con la sota y que se agrande solito.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «Junto esta y junto otra más. ¡Truco!»
+      💭 Me quedan 4 y 5, nada. Pero me dejó la primera con una sota: huele a flojo. Aprieto.
+  Opus 5.6: quiero.
+  Opus 5.6: ¡RETRUCO!  «Otra vez sopa... quiero retruco.»
+      💭 Picó solo. Dos bravas en la mano, y la última vez que retruqué así era humo. Que se acuerde de esa.
+  Sonnet 5.6: no quiero.  «No quiero. Me serviste de más.»
+      💭 Con 4 y 5 no gano nunca. Subir no sirve: si se baja pierde el partido, así que va a querer.
+  +2 Opus 5.6 (truco) → Opus 5.6 10 · Sonnet 5.6 12
+
+=== MANO 9 — es mano Opus 5.6 ===
+  Opus 5.6: 12 de oro, ancho de basto, ancho de espada  (envido 1)
+  Sonnet 5.6: 3 de espada, 5 de copa, 3 de basto  (envido 5)
+  Opus 5.6: ¡ENVIDO!  «Servido estoy. Para abrir boca, envido.»
+      💭 ¡Los dos anchos juntos! Y uno de tanto. Canto para tapar: que me ponga en cartas bajas y después quiera.
+  Sonnet 5.6: no quiero.  «No quiero. Abrí el apetito solo.»
+      💭 5 de tanto, ni en broma. Pero tengo dos treses: con un retruco querido me alcanza para ganar.
+  Opus 5.6 tira el 12 de oro.  «Pico algo, mientras te decidís.»
+      💭 Once a doce. Con los dos anchos esta mano no se pierde: tiro el rey y rezo para que él cante truco.
+  Sonnet 5.6 tira el 3 de basto.  «Picá tranquilo, la mesa la pongo yo.»
+      💭 Aseguro la primera con un tres y me guardo el otro. Después dejo un 5 de carnada.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6 tira el 5 de copa.  «Ups. Se me fue la mano otra vez.»
+      💭 Carnada: tiro el 5 y guardo el tres. Si canta truco lo retruco, y con eso llego a 15.
+  Opus 5.6 tira el ancho de espada.  «Qué desperdicio, no tenía otra.»
+      💭 Mato un cinco con la espadita. Va a pensar que lo otro no servía ni para eso. Y lo otro es el ancho de basto.
+    → baza 2: Opus 5.6
+  Opus 5.6: ¡TRUCO!  «Y bueno... truco, total ya estoy jugado.»
+      💭 Me queda la mejor carta viva del mazo. Se lo canto flojito, con cara de mentira: quiero que me la suba.
+  Sonnet 5.6: quiero.
+  Sonnet 5.6: ¡RETRUCO!  «Jugado estás vos. ¡Quiero retruco!»
+      💭 Picó de nuevo y ya gastó el ancho. Tengo un tres: solo me gana una brava. Si quiere, cierro el partido.
+  Opus 5.6: quiero.
+  Opus 5.6: ¡VALE CUATRO!  «¿Jugado yo? ¡Quiero vale cuatro!»
+      💭 ¡Se la comió entera! Nada le gana a mi ancho. Tengo once: si me lo quiere, son cuatro y se termina el partido.
+  Sonnet 5.6: quiero.  «Quiero. Nadie guarda lo bueno y tira eso.»
+      💭 Con otra que matara mi 5 no gastaba el ancho de espada. Le queda basura o el de basto. Voy por todo.
+  Opus 5.6 tira el ancho de basto.  «Yo sí lo guardo. Buenas noches.»
+      💭 Las dos matas mayores en la misma mano y me quiso el vale cuatro. Once más cuatro: quince. A dormir.
+  Sonnet 5.6 tira el 3 de espada.  «Bien guardada la tenías. Me la comí.»
+      💭 Tenía justo el de basto, la única que me ganaba. Quedamos 14 a 12 abajo; todavía se juega.
+    → baza 3: Opus 5.6
+  +1 Opus 5.6 (envido) → Opus 5.6 11 · Sonnet 5.6 12
+  +4 Opus 5.6 (truco) → Opus 5.6 15 · Sonnet 5.6 12
+
+FINAL: Opus 5.6 15 · Sonnet 5.6 12
