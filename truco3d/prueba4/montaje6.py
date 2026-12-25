@@ -595,6 +595,14 @@ def _cabeza(ruta):
         _cab[ruta] = (im.crop(bb), bb, (px * esc, py * esc))
     return _cab[ruta]
 
+def z_cara(n):
+    """25/12 (shorts): la cara sube lo justo para que el nombre del mentón no quede abajo del subtítulo. Se agranda desde
+    el borde de abajo (la mesa queda en su lugar): el nombre termina en y=1206 sin zoom y el rótulo de dos líneas
+    arranca en 1126 (redonda) o 1190 (pica pica)."""
+    if not VERT:
+        return 1.02
+    return 1.04 if MANOS[n]["duelo"] else 1.13
+
 def inclinacion(t, fa):
     """25/12 (Valentín: la cabeza de un lado para el otro no es humana): se acomoda cada tanto y queda quieta en el medio."""
     per = 3.4
@@ -1382,7 +1390,7 @@ def cuadro(nf):
             subt(ov, s, t)
         return fin(lz, t, ov)
     if tp == "reac":
-        lz = zoom(con_cabeza(foto(fondo(*s["toma"][:3])), s["toma"], "1" if s["toma"][3] == "risa" else "0", t), 1.02 + 0.05 * tl / D).convert("RGBA")
+        lz = zoom(con_cabeza(foto(fondo(*s["toma"][:3])), s["toma"], "1" if s["toma"][3] == "risa" else "0", t), z_cara(n) + 0.05 * tl / D, cy=1.0 if VERT else 0.5).convert("RGBA")
         hud(ov, s, t, pts)
         return fin(lz, t, ov)
     if tp == "linea" and plano == "cu":
@@ -1391,14 +1399,14 @@ def cuadro(nf):
         corta = "toma2" in s and t > s["voz0"] + 0.55 * s["dv"]
         tm = s["toma2"] if corta else s["toma"]
         base = con_cabeza(foto(fondo(*tm[:3])), tm, "0" if corta else boca3(s, t), t, 0 if corta else energia(s, t), not corta)
-        z = 1.02 + 0.03 * tl / D
+        z = z_cara(n) + 0.03 * tl / D
         dx, flash = 0, False
         if s.get("canto") and not s.get("respuesta"):
             z += 0.09 * max(0, 1 - tl / 0.22)
             flash = tl < 3 / FPS
             if tl < 0.3:
                 dx = 12 * math.sin(tl * 90) * (1 - tl / 0.3)
-        lz = zoom(base, z, dx=dx).convert("RGBA")
+        lz = zoom(base, z, cy=1.0 if VERT else 0.5, dx=dx).convert("RGBA")
         if flash:
             lz.alpha_composite(Image.new("RGBA", lz.size, (255, 255, 255, 60)))
         hud(ov, s, t, pts)
