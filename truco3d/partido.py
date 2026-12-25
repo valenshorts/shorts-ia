@@ -98,6 +98,15 @@ class Mano:
             return self.a                 # en las malas: el partido
         return self.a - lider
 
+    def _envido_primero(self, n0, resp):
+        """"El envido está primero" YA es el envido cantado (regla de Valentín, 17/12): solo se dice si el canto es envido,
+        y en el guion es UNA sola línea con ese canto (nunca "el envido está primero: envido" ni "...: real envido").
+        Real o falta envido cortando el truco se cantan directo ("¡Pará! Real envido")."""
+        e = self.eventos[n0]
+        if e.get("tipo") == "canto" and e.get("canto") == "ENVIDO" and e.get("quien") == resp:
+            e["primero"] = True
+            self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+
     def ronda_envido(self, quien):
         """quien decide si canta envido (antes de su primera carta)."""
         if self.env_cerrado or self.truco_quiero:
@@ -219,7 +228,7 @@ class Mano:
                 n0 = len(self.eventos)
                 self.ronda_envido(resp)          # "¡el envido está primero!"
                 if len(self.eventos) > n0:
-                    self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+                    self._envido_primero(n0, resp)
                     if self.fin_envido_corta():
                         return
             pr = PERS[resp]
@@ -402,6 +411,15 @@ class ManoCerebro(Mano):
         return self.rng.random() < m["prob"] and perdida <= m["costo"]
 
     # ------------------------------------------------------------- envido
+    def _envido_primero(self, n0, resp):
+        """"El envido está primero" YA es el envido cantado (regla de Valentín, 17/12): solo se dice si el canto es envido,
+        y en el guion es UNA sola línea con ese canto (nunca "el envido está primero: envido" ni "...: real envido").
+        Real o falta envido cortando el truco se cantan directo ("¡Pará! Real envido")."""
+        e = self.eventos[n0]
+        if e.get("tipo") == "canto" and e.get("canto") == "ENVIDO" and e.get("quien") == resp:
+            e["primero"] = True
+            self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+
     def ronda_envido(self, quien):
         if self.env_cerrado or self.truco_quiero:
             return
@@ -555,7 +573,7 @@ class ManoCerebro(Mano):
                 n0 = len(self.eventos)
                 self.ronda_envido(resp)                 # "¡el envido está primero!"
                 if len(self.eventos) > n0:
-                    self.eventos.insert(n0, dict(quien=resp, tipo="envido_primero"))
+                    self._envido_primero(n0, resp)
             vq, vno = nivel + 2, nivel + 1
             mu_r = self.muestras(resp)
             creible = [x for x in mu_r if x[2] >= 0.5 or self.rng.random() < MENTIRA[quien]["prob"] * 2]
