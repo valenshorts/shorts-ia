@@ -90,3 +90,6 @@ Hace falta: `pip install librosa soxr pedalboard soundfile` y `npm i puppeteer-c
 rápido?, no hace falta". 3.ª (19,75 s, los mismos 16 planos, voz a velocidad NATURAL, bailes a 80 BPM): esperando su opinión.
 **Lección: muchos planos sí, voz acelerada no.** Para cambiar el ritmo sin redibujar está `MP` (mapa de tiempos, `sonido/mapa6.json`).
 Desenfoque de movimiento: 6 pasadas por cuadro en `window.dibuja`. Antes de armar, contar que estén todos los cuadros.
+
+**Campañas de canciones de TikTok (25/12):** el envío con voz y la canción en 20-25 fue RECHAZADO ("el sonido era demasiado bajo"). Para esas
+campañas: video MUDO (sin pista de audio), canción al 100, frases enteras en pantalla y golpes sobre el pulso (`2d/vaqm.js`, 80 BPM).
