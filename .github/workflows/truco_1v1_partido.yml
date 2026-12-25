@@ -1,0 +1,101 @@
+name: Truco 1 contra 1 (partido entero, render por capas)
+# Partido mano a mano completo con el motor visual nuevo (truco3d/duo/partido.py). Se lanza al cambiar
+# truco3d/duo/partido.txt (PARTIDO=..., y CUADROS="12.5,80" si es solo una muestra de instantes). Las voces tienen que estar en
+# demo/truco/<PARTIDO>/voces de la misma rama. Deja el video en partes en la rama "render-1v1-partido". No publica nada.
+on:
+  push:
+    branches: ["truco-1v1-*"]
+    paths: [truco3d/duo/partido.txt]
+permissions:
+  contents: write
+concurrency:
+  group: truco-1v1-partido-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  SPARSE: truco3d
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 40)
+        run: |
+          set -a; . truco3d/duo/partido.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
+          V=demo/truco/$PARTIDO/voces; R="python3 truco3d/duo/partido.py $V r"; mkdir -p r
+          [ ${{ matrix.k }} = 0 ] && $R probar 0/1 | grep -v Saved
+          $R fondos ${{ matrix.k }}/40 | grep -v Saved
+          if [ -n "$CUADROS" ]; then
+            Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | grep -v Saved
+          else $R actores ${{ matrix.k }}/40 | grep -v Saved; fi
+          rm -f r/*.png; ls r/* | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "p-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
+  retratos:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - uses: actions/download-artifact@v4
+        with: {pattern: "p-*", path: r, merge-multiple: true}
+      - run: |
+          set -a; . truco3d/duo/partido.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
+          python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r retratos | grep -v Saved; mkdir ret; cp r/ret_*.png ret/; ls ret
+      - uses: actions/upload-artifact@v4
+        with: {name: retratos, path: ret/, retention-days: 5}
+  montaje:
+    needs: retratos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      matrix:
+        k: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "*", path: r, merge-multiple: true}
+      - run: |
+          set -a; . truco3d/duo/partido.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
+          R="python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r"; mkdir s
+          if [ -n "$CUADROS" ]; then [ ${{ matrix.k }} = 0 ] && $R cuadros $CUADROS && cp r/control/*.jpg s/; true
+          else for j in 0 1 2 3; do $R montar $((${{ matrix.k }}*4+j))/20 & done; wait; cp r/$PARTIDO.mp4.p*.mp4 s/; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "s-${{ matrix.k }}", path: s/, retention-days: 5, compression-level: 0, if-no-files-found: ignore}
+  unir:
+    needs: montaje
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s-*", path: r, merge-multiple: true}
+      - run: |
+          set -a; . truco3d/duo/partido.txt; set +a
+          git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos; mkdir sal
+          if [ -n "$CUADROS" ]; then cp r/*.jpg sal/
+          else python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r unir 20; split -b 45M -d -a 2 r/$PARTIDO.mp4 sal/$PARTIDO.mp4.part; fi
+          cd sal && git init -q -b render-1v1-partido && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Render $PARTIDO (sin publicar)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-1v1-partido

@@ -1,4 +1,4 @@
-name: Truco 1 contra 1 (render nuevo por capas)
+name: Truco 1 contra 1 (prueba corta, render por capas)
 # Renderiza un plan de truco3d/duo/planes: el fondo una vez por cámara y hora, y los jugadores cuadro por cuadro, en 20
 # máquinas. Se lanza al cambiar truco3d/duo/render.txt (PLAN=..., y CUADROS=... si es solo una muestra de cuadros sueltos).
 # Deja el video o los cuadros en la rama "render-1v1". No publica nada.
