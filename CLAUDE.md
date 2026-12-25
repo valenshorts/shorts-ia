@@ -21,7 +21,9 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
   `mini_yt.json`. Para cambiar una: pisar el jpg y subirlo. Si no hay diseñada, generate.py hace una automática con el título.
 - Instagram: `cover_url` en crosspost.py. Si Instagram la rechaza, el video sale igual sin ella.
 - **TikTok:** la API no acepta imagen; se puede en TikTok Studio de la compu ("Editar portada" → "Subir portada") al programar.
-  `tt archivo` deja la imagen lista. Falta probar ese paso y sumarlo a la automatización de `js c`.
+  **Valentín aprobó (25/12) hacerlo desde su Chrome en la próxima tanda.** `tt archivo` ahora va: a, b, c (carga el video),
+  d (portada) y e (recién ahí programa). Probar con UN video, mirar en TikTok Studio que quedó la nuestra y seguir con el resto.
+  Si la portada falla, programar igual (la portada no frena la tanda) y avisarle. Si anda, automatizar el paso d.
 
 ## Regla del suscriptor (Valentín, 25/12)
 Si el video lo pidió un SUSCRIPTOR, tiene que notarse con cosas distintas que los demás videos no llevan. Versión aprobada por Valentín el 25/12 ("quedó re bien"; 222, arañas),
@@ -67,7 +69,7 @@ público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana,
 5. TikTok: `python3 canal.py tt archivo <c> [DD/MM HH:MM] …`. Desde 04/12 sube el video ORIGINAL en calidad máxima,
    cortado en partes de 3,5 MB (file_upload no acepta más de ~3,8 MB). NUNCA volver a comprimir a 720p: se veía mal.
    Por video: pestaña nueva en tiktokstudio/upload → correr `js a` (crea inputs "parte N") → `find "parte N"` +
-   `file_upload` de cada parte → correr `js c` (pega las partes, las mete en el input de TikTok y programa) →
+   `file_upload` de cada parte → `js c` (pega las partes y carga el video) → portada (paso d) → `js e` (programa) →
    esperar ~10-12 min la revisión y leer `window.__st` hasta "OK … programado". UNA pestaña a la vez y no tocar
    "Programar" a mano (el cartel ofrece "Publicar ahora"). Al final, el `tt marcar …` que imprime.
    Si Valentín lo sube a mano: `python3 canal.py tt manual <c>` (original a outputs + descripción). `tt plan` = huecos.

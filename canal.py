@@ -990,7 +990,7 @@ JS_PARTES_CREAR = ("document.querySelectorAll('.__parte').forEach(e=>e.remove())
                    "i.className='__parte';i.setAttribute('aria-label','parte '+k);i.title='parte '+k;"
                    "i.style.cssText='position:fixed;top:'+(k*22)+'px;left:0;z-index:999999;width:220px;height:20px';"
                    "document.body.appendChild(i)}}'creados {n}'")
-# 2) pega las partes, las mete en el input de TikTok y programa con __auto
+# 2) pega las partes y las mete en el input de TikTok (NO programa)
 JS_PARTES_PEGAR = ("(async()=>{{const ps=[...document.querySelectorAll('.__parte')];"
                    "if(ps.some(p=>!p.files.length))return 'faltan partes: '+ps.map((p,k)=>p.files.length?'':k+1).join(' ');"
                    "const b=new Blob(ps.map(p=>p.files[0]),{{type:'video/mp4'}});"
@@ -1000,9 +1000,10 @@ JS_PARTES_PEGAR = ("(async()=>{{const ps=[...document.querySelectorAll('.__parte
                    "const d=new DataTransfer();d.items.add(new File([b],{nombre},{{type:'video/mp4'}}));i.files=d.files;"
                    "i.dispatchEvent(new Event('change',{{bubbles:true}}));ps.forEach(p=>p.remove());"
                    "await new Promise(s=>setTimeout(s,15000));"
-                   "const AF=Object.getPrototypeOf(async function(){{}}).constructor;"
-                   "new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({desc},'{dia}','{mes}','{hh}','{mm}');"
-                   "return 'subido '+(b.size/1048576).toFixed(1)+' MB en calidad original, programando'}})()")
+                   "return 'cargado '+(b.size/1048576).toFixed(1)+' MB en calidad original: ahora la portada, después js e'}})()")
+# 3) 25/12: aparte, para poder poner la portada propia antes de programar
+JS_PROGRAMAR = ("const AF=Object.getPrototypeOf(async function(){{}}).constructor;"
+                "new AF('DESC','DAY','MONTH','HH','MM',localStorage.__auto)({desc},'{dia}','{mes}','{hh}','{mm}');'programando'")
 
 
 def tt_manual(args):
@@ -1039,7 +1040,7 @@ def tt_archivo(args):
     marcar = []
     print('Pasos por video (UNA pestaña de TikTok a la vez: en pestañas de fondo la revisión de contenido se traba):')
     print('  1) pestaña nueva en tiktok.com/tiktokstudio/upload  2) js a (crea los inputs de las partes)')
-    print('  3) file_upload de cada parte  4) js c (las pega y programa)  5) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
+    print('  3) file_upload de cada parte  4) js c (las pega)  5) portada (d)  6) js e (programa)  7) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
     print('  NO tocar "Programar" a mano antes: el cartel que sale ofrece "Publicar ahora" (prohibido).\n')
     for c, cuando in pedidos:
         if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
@@ -1060,13 +1061,13 @@ def tt_archivo(args):
         desc = tt_desc(c) or 'DESCRIPCIÓN'
         print(f'## {cuando}  {c}  ({total / 1048576:.1f} MB, calidad original, {len(rutas)} partes)')
         print(f'   a) js: ' + JS_PARTES_CREAR.format(n=len(rutas)))
-        for png in portada([c]):
-            print(f'   PORTADA (25/12): {png} → en TikTok Studio, "Editar portada" → "Subir portada"')
         print('   b) por cada parte: find "parte N" → file_upload del archivo:')
         for k, r in enumerate(rutas, 1):
             print(f'      parte {k}: {r}')
-        print('   c) js: ' + JS_PARTES_PEGAR.format(total=total, nombre=json.dumps(f'{c}.mp4'),
-              desc=json.dumps(desc, ensure_ascii=False), dia=dd, mes=MESES[mm_ - 1], hh=f'{hh:02d}', mm=f'{mi:02d}'))
+        print('   c) js: ' + JS_PARTES_PEGAR.format(total=total, nombre=json.dumps(f'{c}.mp4')))
+        for png in portada([c]):
+            print(f'   d) PORTADA: "Editar portada" → "Subir portada" → file_upload de {png} → confirmar. Captura: ¿se ve la nuestra?')
+        print('   e) js: ' + JS_PROGRAMAR.format(desc=json.dumps(desc, ensure_ascii=False), dia=dd, mes=MESES[mm_ - 1], hh=f'{hh:02d}', mm=f'{mi:02d}'))
         print("   chequeo: JSON.stringify(window.__st)")
         print(f'   respaldo viejo (720p, peor calidad): file_upload de {tt_comprimir(c)} al input de TikTok\n')
         marcar.append(f'{c} {cuando}')
