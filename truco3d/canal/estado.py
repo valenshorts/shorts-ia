@@ -21,4 +21,4 @@ for k, v in yid.items():
     s = x['status']
     print(f"{k} ({v}): {x['snippet']['title']!r} | {s.get('privacyStatus')} | publishAt {s.get('publishAt')} | "
           f"subida {s.get('uploadStatus')} {s.get('rejectionReason', '')} | vistas {x['statistics'].get('viewCount')} | "
-          f"publicado {x['snippet'].get('publishedAt')}")
+          f"publicado {x['snippet'].get('publishedAt')} | insertar {s.get('embeddable')} | vistas públicas {s.get('publicStatsViewable')}")
