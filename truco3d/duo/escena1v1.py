@@ -84,7 +84,7 @@ class Escena:
         return p, q, p + d0.lerp(d1, s), r0.lerp(r1, s)
 
     def poner(self, t):
-        pl = self.plan
+        pl = self.plan; abre = mesa.ABRE.get(toma(pl, t)[1], 0)
         for k, P in self.P.items():
             A = pl.ACTORES[k]; d = A.pose(t); tiros = [x for x in pl.TIRADAS if x.k == k]
             quedan = [c for c in pl.MANO[k] if not any(x.carta == c and t >= x.t1 for x in tiros)]
@@ -107,7 +107,7 @@ class Escena:
             ext = 0
             for x in tiros:
                 ext = max(ext, suave((t - x.t0 - 0.1) / 0.7) * (1 - suave((t - x.t2 - 0.08) / 0.6)))
-            d["incl"] += 11.0 * ext; d["giro"] += 13.0 * ext; P.posar(d)       # se inclina y adelanta el hombro
+            d["incl"] += 14.0 * ext; d["giro"] += 13.0 * ext; d["abre"] = mesa.LADO[k] * abre; P.posar(d)       # se inclina y adelanta el hombro
             for c in pl.MANO[k]:
                 o = self.cartas[c]; x = next((x for x in tiros if x.carta == c), None); M = self.raiz[k]
                 if x is None or t < x.t1: j = quedan.index(c); pp, q = pose_abanico(j, len(quedan))

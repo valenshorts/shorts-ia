@@ -17,15 +17,19 @@ YAW = {"claude": math.pi / 2, "gpt": -math.pi / 2}      # se miran de frente
 CAMS = {      # posición, hacia dónde mira, lente
     "general": ((0.0, -3.35, 1.46), (0.0, 0.0, 1.13), 44),
     "alta": ((0.0, -2.05, 2.62), (0.0, 0.0, 0.93), 37),
-    "claude": ((0.66, -1.10, 1.46), (-0.74, 0.02, 1.25), 43),
-    "gpt": ((-0.66, -1.10, 1.46), (0.74, 0.02, 1.25), 43),
-    "hombro_claude": ((1.62, -0.62, 1.62), (-0.74, 0.0, 1.18), 48),      # por arriba del hombro de Sonnet
-    "hombro_gpt": ((-1.62, -0.62, 1.62), (0.74, 0.0, 1.18), 48),
+    "claude": ((0.66, -1.10, 1.46), (-0.74, 0.02, 1.25), 38),
+    "gpt": ((-0.66, -1.10, 1.46), (0.74, 0.02, 1.25), 38),
+    "hombro_claude": ((1.80, -0.95, 1.62), (-0.66, -0.06, 1.22), 46),      # por arriba del hombro de Sonnet
+    "hombro_gpt": ((-1.80, -0.95, 1.62), (0.66, -0.06, 1.22), 46),
     "muestra": ((0.0, -1.30, 1.60), (0.0, -0.075, 0.77), 44),
     "retrato_claude": ((0.30, -1.55, 1.44), (-0.74, 0.0, 1.355), 48),
     "retrato_gpt": ((-0.30, -1.55, 1.44), (0.74, 0.0, 1.355), 48),
     "mesa": ((0.0, -1.02, 1.42), (0.0, 0.02, 0.77), 46),
 }
+
+# La cara es un disco: de perfil exacto no se ve nada. En cada toma los dos se abren hacia la cámara lo justo (grados), y los
+# ojos siguen en el rival. No es un movimiento: queda fijo toda la toma.
+ABRE = {"general": 42, "alta": 38, "claude": 30, "gpt": 30, "hombro_claude": 10, "hombro_gpt": 10, "muestra": 38, "mesa": 38, "retrato_claude": 45, "retrato_gpt": 45}
 
 
 def caja(nombre, tam, loc, m, bisel=0.006, padre=None, rot=None):

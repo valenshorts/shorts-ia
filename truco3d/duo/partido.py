@@ -248,7 +248,7 @@ def crear_escena(n, hora, fondo, detalle=1.0):
                         elif not por and t >= f + 0.2: izq = mez(aba, mesa_i, (t - f - 0.2) / 0.6)
                 for q_, g in GOLPES:
                     if q_ == k and g - 0.34 <= t < g and der[1] == "mesa": u = (t - g + 0.34) / 0.34; der = (der[0] + Vector((0, -0.02, 0.085)) * math.sin(math.pi * u ** 1.7), der[1], der[2])
-                d["der"], d["izq"] = (der[0], der[1], tuple(der[2])), (izq[0], izq[1], tuple(izq[2])); d["incl"] += 11.0 * ext; d["giro"] += giro * ext; Pj.posar(d)
+                d["der"], d["izq"] = (der[0], der[1], tuple(der[2])), (izq[0], izq[1], tuple(izq[2])); d["incl"] += 11.0 * ext; d["giro"] += giro * ext; d["abre"] = mesa.LADO[k] * mesa.ABRE.get(toma(t)[1][1], 0); Pj.posar(d)
                 if m:
                     M_ = self.raiz[k]
                     for c in self.plan.MANO[k]: p, q = self.pose_carta(c, t); o = self.cartas[c]; o.rotation_mode = "QUATERNION"; o.location = M_ @ p; o.rotation_quaternion = M_.to_quaternion() @ q
