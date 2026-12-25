@@ -272,8 +272,13 @@ def main():
         req = yt.videos().insert(part='snippet,status', body=body,
                                  media_body=MediaFileUpload(str(archivo(x)), chunksize=8 * 1024 * 1024, resumable=True))
         res = None
-        while res is None:
-            _, res = req.next_chunk()
+        try:
+            while res is None:
+                _, res = req.next_chunk()
+        except Exception as e:      # 25/12: sin cupo no se cae la corrida (se perdería lo ya anotado); sigue la próxima
+            if 'quota' not in str(e).lower() and 'uploadlimit' not in str(e).lower():
+                raise
+            print(f"::warning::Canal de truco: sin cupo de YouTube para {x['id']}; va en la próxima corrida"); break
         vid = res['id']
         print(f"Canal de truco: {x['id']} subido ({vid}), sale {pa}")
         en_lista = lista(yt, vid, x.get('playlist'))
