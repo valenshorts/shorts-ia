@@ -2,34 +2,6 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
-      "cuando": "09/12 19:00",
-      "carpeta": "truco_claude_gpt",
-      "id": "175",
-      "titulo": "truco_claude_gpt",
-      "anotado": "2026-12-08"
-    },
-    {
-      "cuando": "10/12 13:00",
-      "carpeta": "cocodrilo",
-      "id": "158",
-      "titulo": "El cocodrilo muerde como una tonelada y no puede sacar la lengua (pedido de Andrés Marote)",
-      "anotado": "2026-12-08"
-    },
-    {
-      "cuando": "10/12 19:00",
-      "carpeta": "pepino_de_mar",
-      "id": "159",
-      "titulo": "El pepino de mar te tira las tripas por el culo para defenderse",
-      "anotado": "2026-12-08"
-    },
-    {
-      "cuando": "10/12 21:00",
-      "carpeta": "terror_vieja_01",
-      "id": "183",
-      "titulo": "terror_vieja_01",
-      "anotado": "2026-12-09"
-    },
-    {
       "cuando": "11/12 13:00",
       "carpeta": "rata_topo",
       "id": "161",
@@ -252,6 +224,13 @@
       "id": "217",
       "titulo": "La vaca eructa cientos de litros de metano por día",
       "anotado": "2026-12-23"
+    },
+    {
+      "cuando": "25/12 20:00",
+      "carpeta": "aranas",
+      "id": "222",
+      "titulo": "Las arañas: viven en tu casa y no pagan alquiler (pedido de Juan Cruz)",
+      "anotado": "2026-12-25"
     },
     {
       "cuando": "25/12 21:30",
