@@ -27,6 +27,8 @@ público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana,
 - **El fuerte del día va a las 13:00** (prueba de una semana desde el 28/12; antes 19:00): `TT_FUERTE` en canal.py.
 - **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van a YouTube **y a Instagram** (24/12, Valentín, a prueba),
   **a TikTok no**: llevan `"solo_youtube": true` en el bloque idea, que hoy significa "no va a TikTok" (`tt plan` los saltea). Son lo más visto en YouTube y de lo menos visto en Instagram.
+  **25/12: horarios fijos 09:30, 14:30 y 21:30** (`publish_slots_ar`). Primero sale lo que toca por `"desde"`; si queda un horario
+  vacío, `adelantables()` de generate.py lo llena con lo que ya salió en TikTok, sin esperar su `"desde"`. No hace falta tocar fechas.
 - **Consejo absurdo:** `"formato": "consejo"` en el storyboard y `"descripcion"` en idea (es lo que se lee en YouTube: en 167
   y 168 salió publicada la nota interna del guion). Se dibuja en papel nuevo. Valentín los mira antes de publicar.
 

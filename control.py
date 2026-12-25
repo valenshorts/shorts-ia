@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 AR = timezone(timedelta(hours=-3))
 ahora = datetime.now(timezone.utc)
-hoy = ahora.astimezone(AR).date()
+# 25/12: GitHub corre este control con horas de atraso (a veces a las 6 de la mañana) y miraba el día recién empezado,
+# así que nunca veía horarios vacíos. Antes del mediodía se controla el día anterior, entero.
+hoy = (ahora.astimezone(AR) - timedelta(hours=12)).date()
 REPO = os.environ.get('GITHUB_REPOSITORY', 'valenshorts/shorts-ia')
 cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
 done = json.loads((ROOT / 'done.json').read_text(encoding='utf-8'))
@@ -46,7 +48,7 @@ ya_pasaron = [h for h in (cfg.get('publish_slots_ar') or [])
 esperados = len(ya_pasaron)            # solo los horarios de hoy que ya pasaron
 salieron = len(hoy_yt)
 if salieron < esperados:
-    problemas.append(f'YouTube: hoy salieron {salieron} de {esperados} horarios '
+    problemas.append(f'YouTube: el {hoy:%d/%m} salieron {salieron} de {esperados} horarios '
                      f'({", ".join(sorted(f"{ar(v["publish_at"]):%H:%M} {k}" for k, v in hoy_yt.items())) or "ninguno"})')
 if hoy_yt and os.environ.get('YT_CLIENT_ID'):
     try:
@@ -83,11 +85,9 @@ for nombre, reg in (('TikTok (borradores)', tt_done),):
 
 # 4) ¿queda material?
 pend = [x for x in ideas if str(x['id']) not in done and not x.get('pausa')]   # en pausa (desde 2099) no es material
-fechas = [ar(v['publish_at']).date() for v in done.values() if v.get('publish_at')]
-fechas += [date.fromisoformat(x['desde']) for x in pend if x.get('desde')]
-hasta = max(fechas + [hoy])
-if (hasta - hoy).days < 2 and len(pend) < 2 * max(len(cfg.get('publish_slots_ar') or []), 1):
-    problemas.append(f'Queda material de YouTube solo hasta el {hasta:%d/%m} ({len(pend)} ideas en cola): hace falta una tanda')
+por_dia = max(len(cfg.get('publish_slots_ar') or []), 1)
+if len(pend) < 2 * por_dia:  # 25/12: se cuentan videos, no la última fecha (con uno por día parecía que sobraba)
+    problemas.append(f'Quedan {len(pend)} videos para YouTube (salen {por_dia} por día): hace falta una tanda')
 
 # ---------------------------------------------------------------- aviso
 titulo = f'Control diario {hoy:%d/%m}'

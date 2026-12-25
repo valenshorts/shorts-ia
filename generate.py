@@ -901,6 +901,24 @@ def rehacer_uno(idea, done, slot, resub):
     return res
 
 
+def adelantables(ideas, done, slot, ya=()):
+    """25/12: ideas con "desde" más adelante que YA salieron en TikTok a la hora de este horario, la más vieja primero.
+    Van detrás de las que tocan ese día: rellenan los horarios que si no quedarían vacíos. Antes la cola tenía un video
+    por día y YouTube salteaba el resto de los horarios aunque hubiera videos listos y ya publicados en TikTok."""
+    try:
+        import cola_ig
+        salio = cola_ig._tiktok(now_utc())
+        nunca = {str(x) for x in cola_ig.leer("tiktok_programados.json", {}).get("no_publicar", [])}
+    except Exception as e:
+        log(f"No pude leer lo que salió en TikTok ({str(e)[:100]}): sigo solo con las fechas de la cola.")
+        return []
+    hora = slot or now_utc()
+    r = [i for i in ideas if i["id"] not in done and i["id"] not in ya and i["id"] not in nunca
+         and not i.get("largo") and not i.get("pausa") and not i.get("publicar_ar")
+         and i["id"] in salio and salio[i["id"]] <= hora]
+    return sorted(r, key=lambda i: salio[i["id"]])
+
+
 # ---------------------------------------------------------------- Principal
 def make_one(ideas, done, slot):
     """Avanza el próximo video. Devuelve "uploaded", "wait" (le falta algo; sigue en otro intento) o "noideas"."""
@@ -920,6 +938,7 @@ def make_one(ideas, done, slot):
         return rehacer_uno(idea, done, slot, resub)
     dia = slot_day(iso(slot)) if slot else today_ar()  # "desde" en ideas.json: esa idea no sale antes de ese día (AR)
     pending = [i for i in ideas if i["id"] not in done and i.get("desde", "") <= dia]
+    pending += adelantables(ideas, done, slot, {i["id"] for i in pending})
     if CFG.get("solo_manual"):  # solo los hechos a mano (manual/<id>.mp4); el resto espera, sin generar nada
         sin = [i["id"] for i in pending if i["id"] not in hechos]
         pending = [i for i in pending if i["id"] in hechos]
