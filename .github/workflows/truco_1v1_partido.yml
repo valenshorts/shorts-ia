@@ -37,7 +37,7 @@ jobs:
           $R fondos ${{ matrix.k }}/40 | grep -v Saved
           if [ -n "$CUADROS" ]; then
             Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | grep -v Saved
-          else $R actores ${{ matrix.k }}/40 | grep -v Saved; fi
+          else ANCHO=1600 MUESTRAS=12 $R actores ${{ matrix.k }}/40 | grep -v Saved; fi
           rm -f r/*.png; ls r/* | wc -l
       - uses: actions/upload-artifact@v4
         with: {name: "p-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
