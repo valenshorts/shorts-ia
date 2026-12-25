@@ -1,10 +1,11 @@
 name: Truco 1 contra 1 (prueba corta, render por capas)
 # Renderiza un plan de truco3d/duo/planes: el fondo una vez por cámara y hora, y los jugadores cuadro por cuadro, en 20
 # máquinas. Se lanza al cambiar truco3d/duo/render.txt (PLAN=..., y CUADROS=... si es solo una muestra de cuadros sueltos).
-# Deja el video o los cuadros en la rama "render-1v1". No publica nada.
+# LUGAR=parque|campo elige el lugar. Desde truco-1v1-* deja el resultado en la rama "render-1v1"; desde una rama claude/, en
+# demo/truco/<PLAN>_<LUGAR>/ de esa misma rama, para no pisar la otra prueba. No publica nada.
 on:
   push:
-    branches: ["truco-1v1-*"]
+    branches: ["truco-1v1-*", "claude/project-thread-ch9cpk"]
     paths: [truco3d/duo/render.txt]
 permissions:
   contents: write
@@ -57,6 +58,12 @@ jobs:
             for i in 0 1 2 3; do PARTE=$i/4 python3 truco3d/duo/montaje1v1.py $P r/f r/a sal/$PLAN.mp4 & done; wait
             python3 truco3d/duo/montaje1v1.py unir $P sal/$PLAN.mp4 4; rm -f sal/*.p0*.mp4 sal/*.wav sal/*.txt
             split -b 45M -d -a 2 sal/$PLAN.mp4 sal/$PLAN.mp4.part && rm sal/$PLAN.mp4
+          fi
+          if [ "${GITHUB_REF_NAME#claude/}" != "$GITHUB_REF_NAME" ]; then
+            D=demo/truco/${PLAN}_${LUGAR:-campo}; git sparse-checkout add $D; mkdir -p $D; rm -f $D/*; cp sal/* $D/
+            git config user.name shorts-bot; git config user.email shorts-bot@users.noreply.github.com
+            git add $D; git commit -qm "Render $PLAN en ${LUGAR:-campo} (sin publicar)"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
           fi
           cd sal && git init -q -b render-1v1 && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Render $PLAN (sin publicar)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-1v1

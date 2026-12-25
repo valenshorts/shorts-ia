@@ -7,7 +7,7 @@ Los jugadores están en x = -/+ y la cámara siempre del lado de -Y, así que el
 import math
 from base import *
 
-USADOS = {"patio con parrilla": "partidos hasta el 24/12", "campo": "Sonnet contra Opus (25/12)"}
+USADOS = {"patio con parrilla": "partidos hasta el 24/12", "campo": "prueba de 36 s, Sonnet contra Opus (25/12)"}
 HORAS = ("dorada", "ocaso", "noche")
 
 
@@ -95,22 +95,24 @@ def tubo(p, q, r, m, r2=None, n=12, padre=None):
 
 
 # ---------------------------------------------------------------- cielo
-def cielo(hora, sol_az=-0.035):
-    """Mundo: degradé por altura, resplandor alrededor del sol y nubes finas; de noche, estrellas."""
+def cielo(hora, sol_az=-0.035, otro=None):
+    """Mundo: degradé por altura, resplandor alrededor del sol y nubes finas; de noche, estrellas. otro = colores de un lugar
+    que no quiere los de siempre: dict(rampa, halo, nube, alto del sol)."""
+    ot = otro or {}
     w = bpy.data.worlds.new("cielo_" + hora); bpy.context.scene.world = w; nt = w.node_tree; bg = nt.nodes["Background"]
     N, L = nt.nodes.new, nt.links.new
     tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); L(tc.outputs["Generated"], sp.inputs[0])
     P = dict(dorada=[(0.0, (0.80, 0.42, 0.17)), (0.035, (0.90, 0.50, 0.21)), (0.12, (0.66, 0.46, 0.34)), (0.26, (0.26, 0.37, 0.55)), (0.75, (0.07, 0.17, 0.42))],
              ocaso=[(0.0, (0.62, 0.16, 0.06)), (0.04, (0.70, 0.20, 0.08)), (0.13, (0.42, 0.17, 0.18)), (0.32, (0.12, 0.10, 0.20)), (0.75, (0.03, 0.045, 0.13))],
              noche=[(0.0, (0.030, 0.040, 0.075)), (0.06, (0.022, 0.034, 0.075)), (0.20, (0.010, 0.019, 0.052)), (0.75, (0.004, 0.008, 0.026))])[hora]
-    r = rampa(nt, P); L(sp.outputs["Z"], r.inputs[0])
-    sd = Vector((math.sin(sol_az), math.cos(sol_az), {"dorada": 0.075, "ocaso": 0.0, "noche": 0.42}[hora])).normalized()
+    r = rampa(nt, ot.get("rampa", P)); L(sp.outputs["Z"], r.inputs[0])
+    sd = Vector((math.sin(sol_az), math.cos(sol_az), ot.get("alto", {"dorada": 0.075, "ocaso": 0.0, "noche": 0.42}[hora]))).normalized()
     no = N("ShaderNodeVectorMath"); no.operation = "NORMALIZE"; L(tc.outputs["Generated"], no.inputs[0])
     dt = N("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"; L(no.outputs[0], dt.inputs[0]); dt.inputs[1].default_value = sd
     halo = dict(dorada=[(0.0, (0, 0, 0)), (0.70, (0, 0, 0)), (0.95, (0.38, 0.19, 0.06)), (0.992, (1.0, 0.62, 0.26)), (0.9985, (1.0, 0.86, 0.58)), (0.9992, (1, 1, 0.9))],
                 ocaso=[(0.0, (0, 0, 0)), (0.72, (0, 0, 0)), (0.96, (0.34, 0.09, 0.025)), (1.0, (0.90, 0.30, 0.07))],
                 noche=[(0.0, (0, 0, 0)), (0.90, (0, 0, 0)), (0.99, (0.02, 0.028, 0.045)), (0.99925, (0.09, 0.11, 0.15)), (0.9994, (0.95, 0.95, 0.86))])[hora]
-    h = rampa(nt, halo); L(dt.outputs["Value"], h.inputs[0])
+    h = rampa(nt, ot.get("halo", halo)); L(dt.outputs["Value"], h.inputs[0])
     # nubes: ruido estirado proyectado en un plano alto
     dv = N("ShaderNodeVectorMath"); dv.operation = "DIVIDE"; cm = N("ShaderNodeCombineXYZ")
     zz = N("ShaderNodeMath"); zz.operation = "ADD"; zz.inputs[1].default_value = 0.10; L(sp.outputs["Z"], zz.inputs[0])
@@ -134,6 +136,7 @@ def cielo(hora, sol_az=-0.035):
         return [s for s in n.outputs if s.identifier == nom][0]
     fac = mez("MULTIPLY", rn.outputs[0], rz.outputs[0])
     cn = dict(dorada=(1.55, 0.72, 0.34), ocaso=(0.85, 0.17, 0.12), noche=(0.020, 0.027, 0.050))[hora]
+    cn = ot.get("nube", cn)
     col = mez("MIX", r.outputs[0], cn, fac)
     col = mez("ADD", col, h.outputs[0])
     if hora == "noche":
@@ -347,10 +350,13 @@ def monte(rng):
         malla("sierra", vs, [(r * n + i, r * n + i + 1, (r + 1) * n + i + 1, (r + 1) * n + i) for r in range(2) for i in range(n - 1)], mat("sierra", c, 1.0, bump=(0.4, 1.0)))
 
 
-def bruma(hora):
+def bruma(hora, otra=None):
     """Bruma por capas: planos casi transparentes con ruido (el volumen de verdad multiplicaba el tiempo de render)."""
     c, f = dict(dorada=((1.0, 0.60, 0.32), 0.62), ocaso=((0.55, 0.20, 0.16), 0.40), noche=((0.10, 0.14, 0.24), 0.16))[hora]
+    k = 1.0
+    if otra: c, f, k = otra          # (color, fuerza, cuánta)
     for i, (y, alto, den) in enumerate(((13, 0.9, 0.16), (24, 1.8, 0.20), (38, 3.6, 0.26), (52, 7.0, 0.30), (110, 16, 0.42), (160, 24, 0.45))):
+        den *= k
         m = bpy.data.materials.new("bruma"); nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = nt.nodes["Material Output"]
         em = N("ShaderNodeEmission"); em.inputs[0].default_value = (*c, 1); em.inputs[1].default_value = f
         tr = N("ShaderNodeBsdfTransparent"); mx = N("ShaderNodeMixShader"); tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); L(tc.outputs["UV"], sp.inputs[0])

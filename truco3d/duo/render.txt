@@ -1,2 +1,3 @@
 PLAN=prueba1
+LUGAR=parque
 CUADROS=
