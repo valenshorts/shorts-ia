@@ -93,3 +93,5 @@ Desenfoque de movimiento: 6 pasadas por cuadro en `window.dibuja`. Antes de arma
 
 **Campañas de canciones de TikTok (25/12):** el envío con voz y la canción en 20-25 fue RECHAZADO ("el sonido era demasiado bajo"). Para esas
 campañas: video MUDO (sin pista de audio), canción al 100, frases enteras en pantalla y golpes sobre el pulso (`2d/vaqm.js`, 80 BPM).
+El mudo tampoco lo convenció a Valentín ("no tiene sentido"): pidió carrusel de FOTOS con la canción. `2d/vaqf.js` (7 imágenes 1080x1920,
+`bash hoja.sh vaqf 0 1 2 3 4 5 6`), guardadas en `demo/plugin/vaquita_de_san_antonio/fotos/`. Falta saber si la campaña lo aprueba.
