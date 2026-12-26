@@ -8,7 +8,8 @@ Todo lo mecánico lo hace `arq.py`. No abrir main5.js, blend7.py ni ov7.html: `p
 6. Al volver: `python3 arq.py estado`. El video, la portada, la hoja y el control están en el release `arq-vN`.
    Si el control dice OK, mirar solo la hoja. Para rehacer un tramo: `arq.py mandar vN --cuadros A:B --sobre ID` (ID = la corrida anterior).
 7. Publicar: `arq.py partes VIDEO` da las partes y el código listo para Chrome.
-Los efectos de sonido van en `a/`. Si esa carpeta falta, el video entero no arranca (la hoja de cuadros sí).
+Los efectos de sonido están en `a/` (31 .wav). Los originales se perdieron: estos salen del audio publicado de v1, v3 y v4, restando voz y música.
+Vueltos a mezclar dan lo mismo que lo publicado (correlación 0,994 a 0,998). `can`, `clink`, `ham` y `who` quedaron con restos de otros sonidos: no usarlos.
 
 # Videos de arquitectura 3D (prueba del 22/12)
 **Video 2, casa en un lote** (main4.js, index4.html, film4.py, mix4.py; 22/12): nueve errores, 1:50, sin línea de progreso (a Valentín no le gusta). Voz: `demo/b3d/arq_lote/voces/01.wav`, ya pagada; words4g.js tiene los tiempos con las pausas de los rebobinados.

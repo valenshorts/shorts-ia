@@ -70,6 +70,7 @@ def chequear(v):
     if os.path.isdir(f'{AQ}/a'):
         for f in sorted(usados):
             if not os.path.exists(f'{AQ}/a/{f}.wav'): falla(f'falta el efecto a/{f}.wav')
+    for f in sorted(usados & {'can', 'clink', 'ham', 'who'}): print(f'AVISO: a/{f}.wav tiene restos de otros sonidos, mejor elegir otro efecto')
     e = open(f'{d}/escena.js', encoding='utf8').read()
     for a, b in set(re.findall(r'\b(?:w0|Wd)\((\d+),(\d+)\)', e)):
         a, b = int(a), int(b)
