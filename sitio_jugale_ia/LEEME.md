@@ -23,3 +23,8 @@ al final. Al último 4 no se le canta truco. "El envido está primero" solo si t
 - Online contra gente: crear su Firebase y pegar la configuración en online-config.js.
 
 Lista de espera: formulario de Google (ver ia.js). Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
+
+## La copa y la primera mano (27/12)
+- `copa.js`: torneo de ocho (vos y siete personajes; uno queda afuera por sorteo). El cuadro vive en `E.copaIA`; los partidos de los demás los juegan de verdad dos máquinas entre ellas. Rutas `#/copa` y `#/mesa/copa`.
+- `leccion.js`: diez pasos escritos (no usa el motor). Ruta `#/leccion`; el paso queda en `E.leccionPaso`.
+- Lo que queda a medio jugar se guarda por separado: `truco_partida` (suelto), `truco_diario` (desafío del día) y `truco_copa`.
