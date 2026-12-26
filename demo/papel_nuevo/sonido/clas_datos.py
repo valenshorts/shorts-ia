@@ -29,7 +29,7 @@ jira=dict(c='jirafa_nueva',de='jirafa_puteada',title='La jirafa nace cayendo de 
  mini=['14.6','¡QUÉ LENGUA','NEGRA!'],nom='Jirafa',tema='170fd4e9',nt='Bouncy Gypsy Beats (John Bartmann)',recorte='Entero, sin recortes.'),
 ura=dict(c='moscardon_nuevo',de='moscardon_1512',title='El ura, el moscardón que te usa de incubadora (papel nuevo)',yt='Te mete un inquilino debajo de la piel 🪰',tags=['ura','moscardon','insectos','curiosidades','humor'],q='¿Lo conocías con otro nombre?',hl=['mosquito','piel'],
  tt='Este bicho usa a un mosquito de delivery para meterte un inquilino debajo de la piel 🪰 En el norte le dicen ura ¿Cómo le dicen en tu provincia? #ura #insectos #animales #datoscuriosos #boludatos #argentina',
- mini=['19.6','INQUILINO','BAJO LA PIEL'],nom='Moscardon ura',tema='ca8600d5',nt='Shake Dem Hips (Irockus)',recorte='Entero, sin recortes.'),
+ mini=['19.6','INQUILINO','BAJO LA PIEL'],nom='Moscardón ura',tema='ca8600d5',nt='Shake Dem Hips (Irockus)',recorte='Entero, sin recortes.'),
 pepi=dict(c='pepino_nuevo',de='pepino_de_mar_0812',title='El pepino de mar respira por atrás y tiene un pez de inquilino (papel nuevo)',yt='Tiene un inquilino viviendo en la cola 🥒',tags=['pepino de mar','mar','animales','curiosidades','humor'],q='¿Vos lo comerías?',hl=['cerebro','pez'],
  tt='Este bicho respira por la cola, tiene un pez viviendo ahí adentro y si lo asustás te tira las tripas 🥒 No tiene cerebro pero tiene inquilino ¿Vos lo comerías? #pepinodemar #mar #animales #datoscuriosos #boludatos #argentina',
  mini=['18.6','LE ALQUILA','LA COLA'],nom='Pepino de mar',tema='e97672ca',nt='Back In The 80s (HoliznaCC0)',recorte='Entero, sin recortes.'),
