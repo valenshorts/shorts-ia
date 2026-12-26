@@ -1,0 +1,15 @@
+exec(open('/home/claude/m/lib_cues.py').read())
+ad('mosca',0,-11,dur=1.2,fo=.3); ad('whoosh',.1,-9,pk=True); so=K(0,'coge')-.25; corte(so); ad('aww',so+.05,-12,dur=.8,fo=.3,r=1.3); ad('papel',K(0,'una')-.1,-5); ad('popb_2',K(0,'una')-.05,-7); mu=K(0,'muere')-.35; pum(mu+.1,-4); ad('campana',mu+.1,-8,r=.6,dur=1.0,fo=.4)
+corte(T[1]); ad('ronquido',T[1]+.05,-13,dur=.9,fo=.2); ad('peine',K(1,'macho')-.12,-6); pi=K(1,'no',0)-.2; corte(pi); ad('zumbido',pi,-12,dur=.32,fo=.05); ad('ventosa',pi+.32,-1,pk=True); mi=K(1,'no',1)-.2; corte(mi); ad('enjambre',mi,-14,dur=.9,fo=.2)
+for i in range(4): ad('click',mi+.2+i*.16,-9,r=1.2)
+sa=K(1,'no',2)-.15; corte(sa); ad('masticar',sa+.25,-10,dur=.8,fo=.2); ii=K(1,'inutil')-.25; ad('eructo2',ii+.38,-5); 
+corte(T[2]); ad('ding',T[2]+.6,-5); ad('ticks',T[2]+.45,-7,dur=.2,fo=.05); pe=K(2,'perseguir')-.2; corte(pe); ad('mosca',pe,-9,dur=1.3,fo=.2,r=1.1); ad('viento',pe,-15,dur=2.6,fo=.4); co=K(2,'con')-.2; pum(co+.1,-9); ad('enjambre',co,-7,dur=1.6,fo=.3); ad('moscas',co+.1,-11,dur=1.4,fo=.3)
+corte(T[3]); ad('tribuna',T[3]+.05,-13,dur=1.5,fo=.4); ad('mosca',T[3],-14,dur=1.2,fo=.2); ah=K(3,'ahi')-.35; corte(ah); ex=K(3,'explota')-.1; ad('silbido',ah+.1,-6,dur=ex-ah-.12,fo=.03,r=1.2); ad('tension',ah+.1,-9,dur=ex-ah-.12,fo=.03); pum(ex,1); ad('bomba',ex,-5,dur=.8,fo=.4); ad('splat',ex+.03,-6,pk=True); ad('grito',ex+.15,-15,r=1.6,dur=.5,fo=.2); co=K(3,'concha')-.2; corte(co); ad('parrilla',co+.1,-15,dur=.9,fo=.3); ad('baja',co+.1,-14,dur=.5,fo=.2)
+corte(T[4]); r_=K(4,'ruidito')-.1; ad('pop',r_+.05,0,pk=True); ad('brillo',r_+.1,-14); pi=K(4,'pito')-.3; corte(pi); ad('peine',K(4,'queda')-.1,-9); ad('risitas',K(4,'reina')+.1,-15,dur=.5,fo=.15); fo=K(4,'forro')-.3; corte(fo); ad('caida',fo,-7,dur=.55,fo=.05); pum(fo+.55,-2); ad('campana',fo+.7,-13,r=1.8,dur=.5,fo=.2)
+corte(T[5]); ad('saltitos',T[5]+.05,-13,dur=.4,fo=.1); s_=K(5,'saca')-.1; ad('chirrido',s_-.3,-12,dur=.3,fo=.04); ad('pop',s_+.03,-1,pk=True); ad('swish',s_+.4,-8); ad('plop',s_+1.05,-7); me=K(5,'para')-.15; ad('ventosa',me+.42,-4,pk=True); pu=K(5,'la',0)-.25; corte(pu); ad('grito',pu+.15,-12,r=1.2,dur=.7,fo=.2); ad('vomito',K(5,'asco')-.1,-4,dur=.7,fo=.2)
+corte(T[6]); pasos(T[6]+.1,T[6]+1.5,.24,-9,.9); ot=K(6,'en')-.2; corte(ot); ad('viento',ot,-12,dur=2.0,fo=.4); va=K(6,'esos')-.45; fr=K(6,'morirse')-.25; t_=va
+while t_<fr-.1: ad('swish',t_,-7); ad('patada',t_+.03,-3,pk=True); ad('grito',t_+.08,-17,r=1.9,dur=.25,fo=.08); t_+=.55
+corte(fr); ad('viento',fr,-9,dur=1.4,fo=.4,r=1.3); ad('temblor' if 1 else '',fr+.05,-12,dur=.6,fo=.1); ad('congelado',K(6,'frio')-.1,-3)
+corte(T[7]); ad('campana',T[7]+.15,-10,r=.6,dur=1.0,fo=.5); no=K(7,'y')-.15; ad('popb_1',no+.02,-6); ad('patada',no+.36,-1,pk=True); ad('puerta',no+.40,-7); ad('caida',no+.45,-13,dur=.5,fo=.1); co=K(7,'como')-.2; corte(co); ad('masticar',co+.1,-12,dur=.5,fo=.1); gi=K(7,'gil')-.15; pum(gi+.03,-7); al=K(7,'pero')-.15; corte(al)
+for i in range(5): ad('papel',al+.05+i*.12,-10,dur=.1,fo=.03,r=1.2)
+ad('caida',al+.64,-6,dur=.4,fo=.05); fin_(al+1.02,-1); ad('polvo' if False else 'golpe',al+1.02,-2,pk=True); ad('risitas',al+1.2,-9,dur=.6,fo=.2,r=1.3)

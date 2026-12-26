@@ -441,5 +441,12 @@
       "¿CUÁNTO",
       "LE MIDE?"
     ]
+  },
+  "255": {
+    "t": 2.6,
+    "texto": [
+      "UNA SOLA",
+      "VEZ Y CHAU"
+    ]
   }
 }

@@ -1,0 +1,276 @@
+{
+ "id": "255",
+ "title": "El zángano lo hace una sola vez en la vida y se muere (papel nuevo)",
+ "nota": "Clásico rehecho en papel nuevo (Valentín 26/12). Misma voz que zangano_1512, 0 créditos. Entero, sin recortes. El \"pito\" es siempre un silbato. SIN ENCOLAR: espera el OK de Valentín.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este pobre hijo de puta coge una sola vez en la vida y se muere."
+  },
+  {
+   "key": "inutil",
+   "text": "El zángano es la abeja macho: no pica, no junta miel y no sabe ni comer solo, el inútil."
+  },
+  {
+   "key": "persecucion",
+   "text": "Tiene un solo laburo: perseguir a la reina por el aire, con miles de pajeros más."
+  },
+  {
+   "key": "explota",
+   "text": "Solo diez o veinte la alcanzan. Y ahí le explota el pito, la concha de la lora."
+  },
+  {
+   "key": "ruidito",
+   "text": "Hace un ruidito que se escucha, el pito se le queda adentro de la reina y el forro se cae muerto."
+  },
+  {
+   "key": "siguiente",
+   "text": "Y el que viene después le saca el pito al anterior para meter el suyo. La puta madre, qué asco."
+  },
+  {
+   "key": "otono",
+   "text": "Los que no ganan vuelven a casa, y en otoño las obreras echan a esos vagos de mierda a morirse de frío."
+  },
+  {
+   "key": "cierre",
+   "text": "O sea: si coge se muere, y si no coge lo echan. Como vos, gil, pero con alas."
+  }
+ ],
+ "keywords": [
+  "coge",
+  "muere",
+  "macho",
+  "comer",
+  "reina",
+  "pajeros",
+  "explota",
+  "ruidito",
+  "muerto",
+  "anterior",
+  "asco",
+  "otoño",
+  "frío",
+  "alas"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "pito",
+   "p*to"
+  ]
+ ],
+ "estrella": true,
+ "idea": {
+  "title": "El zángano lo hace una sola vez en la vida y se muere (papel nuevo)",
+  "yt_title": "Una sola vez en la vida y chau 🐝💥",
+  "narration": "Este pobre hijo de puta coge una sola vez en la vida y se muere. El zángano es la abeja macho: no pica, no junta miel y no sabe ni comer solo, el inútil. Tiene un solo laburo: perseguir a la reina por el aire, con miles de pajeros más. Solo diez o veinte la alcanzan. Y ahí le explota el pito, la concha de la lora. Hace un ruidito que se escucha, el pito se le queda adentro de la reina y el forro se cae muerto. Y el que viene después le saca el pito al anterior para meter el suyo. La puta madre, qué asco. Los que no ganan vuelven a casa, y en otoño las obreras echan a esos vagos de mierda a morirse de frío. O sea: si coge se muere, y si no coge lo echan. Como vos, gil, pero con alas.",
+  "scenes": [
+   {
+    "image": "cartoon zángano"
+   }
+  ],
+  "tags": [
+   "zangano",
+   "abejas",
+   "insectos",
+   "animales",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "sola",
+   "muere"
+  ],
+  "question": "¿Vos qué preferís?",
+  "tiktok": "Este bicho no labura, no sabe ni comer solo y tiene una única oportunidad en la vida 🐝💥 Si le sale, se muere. Si no le sale, lo echan de la casa. ¿Vos qué elegís? #zangano #abejas #animales #datoscuriosos #boludatos #argentina"
+ }
+}

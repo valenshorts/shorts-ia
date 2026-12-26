@@ -18,4 +18,7 @@ estr=dict(c='estrella_nueva',de='estrella_de_mar_0812',title='La estrella de mar
 pato=dict(c='pato_nuevo',de='pato_zambullidor_1512',title='El pato zambullidor argentino la tiene más larga que el cuerpo (papel nuevo)',yt='Es argentino y tiene un récord mundial 🦆📏',tags=['pato','argentina','cordoba','aves','curiosidades'],q='¿A qué amigo le mandás este video?',hl=['larga','cepillo'],
  tt='Este bicho es argentino, lo midieron en Córdoba y tiene un récord mundial 🦆📏 Y la pata le puso candado, por las dudas. ¿A qué amigo agrandado le mandás este video? #pato #cordoba #animales #datoscuriosos #boludatos #argentina',
  mini=['4.4','¿CUÁNTO','LE MIDE?'],nom='Pato zambullidor',tema='d87e71f4',nt='Balkan Gypsy Party (John Bartmann)',recorte='Entero, sin recortes. Nunca se dibuja el órgano: siempre metro, tirabuzón, manguera o escoba.'),
+zang=dict(c='zangano_nuevo',de='zangano_1512',title='El zángano lo hace una sola vez en la vida y se muere (papel nuevo)',yt='Una sola vez en la vida y chau 🐝💥',tags=['zangano','abejas','insectos','animales','curiosidades'],q='¿Vos qué preferís?',hl=['sola','muere'],
+ tt='Este bicho no labura, no sabe ni comer solo y tiene una única oportunidad en la vida 🐝💥 Si le sale, se muere. Si no le sale, lo echan de la casa. ¿Vos qué elegís? #zangano #abejas #animales #datoscuriosos #boludatos #argentina',
+ mini=['2.6','UNA SOLA','VEZ Y CHAU'],nom='Zángano',tema='a83d0dcc',nt='Breeze Funk (Malaventura)',recorte='Entero, sin recortes. El "pito" es siempre un silbato.'),
 )
