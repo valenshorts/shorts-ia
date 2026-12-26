@@ -6,7 +6,7 @@ data,out,frames=A[0],A[1],A[2];RX,RY,SPP=int(A[3]),int(A[4]),int(A[5])
 D=json.loads(lzma.open(data).read());SC,F,META=D['sc'],D['F'],D['meta']
 if ':' in frames: a,b,*c=map(int,frames.split(':'));FR=list(range(a,b,c[0] if c else 1))
 elif '/' in frames:
-    k_,n_=map(int,frames.split('/'));FR=[q for q in range(k_,len(F),n_) if not any(a<=q/30<b for a,b,*_ in META['RW'])]
+    k_,n_=map(int,frames.split('/'));FR=[q for q in range(k_,len(F),n_) if not any(a<=q/META.get('FPS',30)<b for a,b,*_ in META['RW'])]
 else: FR=[int(x) for x in frames.split(',')]
 bpy.ops.wm.read_factory_settings(use_empty=True);sn=bpy.context.scene;col=sn.collection
 CV=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))

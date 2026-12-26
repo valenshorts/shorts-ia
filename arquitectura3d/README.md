@@ -1,10 +1,16 @@
 # LEER SOLO ESTO: hacer un video gastando poco uso
 Todo lo mecánico lo hace `arq.py`. No abrir main5.js, blend7.py ni ov7.html: `python3 arq.py indice` da las funciones de la biblioteca.
 1. Guion aprobado y voz (una sola vez). `palabras.py N` da los tiempos; van a `vN/words.js`.
-2. Escribir `vN/escena.js` y `vN/conf.py` (copiar la forma de v4; `PORT` es la portada).
+2. Escribir `vN/escena.js` y `vN/conf.py` (copiar la forma de v4 sin la línea `FPS=30`; `PORT` es la portada, con el segundo del video).
 3. `python3 arq.py chequear vN` hasta que diga OK. No cuesta imágenes ni render.
 4. `armar.py` + `hoja.py` para encuadres.
-5. Render con `blend7.py` en el chat, NO en GitHub (regla del proyecto). El render en GitHub quedó en pausa en `en_pausa/` hasta que Valentín decida: no usar `arq.py mandar`.
+5. Render: `render.sh vN`, en el chat (NO en GitHub, regla del proyecto), a 1080 × 1920 y 60 cuadros por segundo (pedido de Valentín, 26/12).
+   Espera 9 minutos y da una sola línea: repetir el mismo comando, sin mirar cuadros ni comentar nada, hasta que diga LISTO. Dar 600000 ms de límite.
+   Medido: unos 21 s por cuadro, 17 horas para 48 s de video. El proceso se corta si el chat se detiene; al repetir el comando sigue donde quedó.
+   Preparar una vez por máquina: Python 3.13 con `bpy==5.3.1 numpy scipy librosa soundfile playwright`, `npm i three@0.170.0 esbuild@0.25.0` acá adentro y los enlaces
+   `/home/claude/arqtest` (esta carpeta) y `/home/claude/shorts-ia` (el repo).
+   Los cuadros se copian solos a `/mnt/project-files/cuadros_vN/` (1,3 GB por video): así no se pierden y varios chats pueden hacer tramos distintos (`render.sh vN 0:1000`).
+   Si se cambia la escena, borrar los cuadros viejos de las dos carpetas. Con el video aprobado, borrar la compartida.
 6. Con los cuadros en `vN/base`: `montar.sh vN SALIDA` hace textos, música, efectos, portada y control de una vez. Si el control dice OK, mirar solo la hoja.
 7. Publicar: `arq.py partes VIDEO` da las partes y el código listo para Chrome.
 Los efectos de sonido están en `a/` (31 .wav). Los originales se perdieron: estos salen del audio publicado de v1, v3 y v4, restando voz y música.

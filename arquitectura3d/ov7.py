@@ -1,6 +1,7 @@
 import json,lzma,math,sys,numpy as np
+from fps import fps
 d=sys.argv[1];sys.path.insert(0,d);import conf
-D=json.loads(lzma.open(d+'/esc.xz').read());F,M=D['F'],D['meta'];src=open(d+'/words.js').read().rstrip().rstrip(';').split(';window.');W=json.loads(src[0].split('=',1)[1]);IDX=json.loads(src[1].split('=',1)[1]);IDX.append(len(W));S=json.loads(src[2].split('=',1)[1])
+D=json.loads(lzma.open(d+'/esc.xz').read());F,M=D['F'],D['meta'];R=M.get('FPS',30);assert R==fps(d),'esc.xz se exporto a otros cuadros por segundo: correr exportar.py';src=open(d+'/words.js').read().rstrip().rstrip(';').split(';window.');W=json.loads(src[0].split('=',1)[1]);IDX=json.loads(src[1].split('=',1)[1]);IDX.append(len(W));S=json.loads(src[2].split('=',1)[1])
 con=set('en de y el la al a del que te lo por un una tan le no se los las tu para otra otro casi si es son va cada más desde sin menos ni ese dos cinco tres'.split())
 # frases
 P=[];sent=[];
@@ -35,9 +36,9 @@ def proj(q,f):
 T=[]
 for a,b,tx,c,x,y,z in M['TG']:
     xy=[]
-    for q in range(int(a*30),min(int(b*30)+2,len(F))):
+    for q in range(int(a*R),min(int(b*R)+2,len(F))):
         yy=y+(F[q]['HY']*.6 if a>M['up'] and x<80 else 0);xy.append([round(u,1) for u in proj((x,yy-.35,z),F[q])])
-    c={'AGUA FRÍA':1,'FRESCOS':2}.get(tx,c);T.append(dict(a=round(a,3),b=round(b,3),t=tx,c=c,f0=int(a*30),xy=xy))
+    c={'AGUA FRÍA':1,'FRESCOS':2}.get(tx,c);T.append(dict(a=round(a,3),b=round(b,3),t=tx,c=c,f0=int(a*R),xy=xy))
 CH=[(S[a][0],n) for a,n in conf.CH]
-json.dump(dict(P=out,T=T,CH=CH,RW=M['RW'],cta=S[-1][1]-.9,tit=conf.TIT,ctx=conf.CTA,tf=getattr(conf,'TF',2.85),cy=getattr(conf,'CY',372),D=len(F)/30),open(d+'/ov.json','w'),ensure_ascii=False);open(d+'/ov.js','w').write('window.OV='+json.dumps(json.load(open(d+'/ov.json')),ensure_ascii=False))
+json.dump(dict(P=out,T=T,CH=CH,RW=M['RW'],cta=S[-1][1]-.9,tit=conf.TIT,ctx=conf.CTA,tf=getattr(conf,'TF',2.85),cy=getattr(conf,'CY',372),D=len(F)/R,FPS=R),open(d+'/ov.json','w'),ensure_ascii=False);open(d+'/ov.js','w').write('window.OV='+json.dumps(json.load(open(d+'/ov.json')),ensure_ascii=False))
 for o in out: print(o['a'],' '.join(('*'+w[1]+'*') if w[2] else w[1] for w in o['w']),end=' | ')

@@ -22,3 +22,4 @@ def SFX(put,W,S,EN):
     put('splash',S(11),-15,.2);put('bird',S(11),-15,-.4,1.5,False);put('slow',W(11,5)+.15,-9,-.2);put('boing',W(11,7),-12);put('bark',W(11,7)+.35,-10,-.4)
     put('bird',S(12),-17,.3,2.5,False);put('tic',EN(12)-.8,-8)
 TF=1.42
+FPS=30

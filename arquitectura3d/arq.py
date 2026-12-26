@@ -5,7 +5,7 @@
   arq.py mandar v5                   EN PAUSA (render en GitHub, ver README)
   arq.py mandar v5 --cuadros 300:420 --sobre ID   rehace solo esos cuadros sobre una corrida anterior
   arq.py estado                      una linea: como va la ultima corrida
-  arq.py revisar VIDEO [PORTADA]     control del archivo final + una sola hoja de cuadros
+  arq.py revisar VIDEO [PORTADA [30]] control del archivo final (1080x1920 a 60) + una sola hoja de cuadros
   arq.py partes VIDEO                corta en partes de 3,6 MB y da el codigo listo para subirlo por Chrome"""
 import sys, os, re, json, subprocess, tempfile, importlib.util, urllib.request
 AQ = os.path.dirname(os.path.abspath(__file__))
@@ -114,13 +114,15 @@ def estado():
     print(f'corrida {r["id"]}: {r["conclusion"] or r["status"]}, {ok}/{len(j)} trabajos listos')
     for x in mal[:3]: print('  fallo', x['name'], '->', next((s['name'] for s in x['steps'] if s['conclusion'] == 'failure'), '?'))
 
-def revisar(vid, port=None):
+def revisar(vid, port=None, fps='60'):
     p = json.loads(corre('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', vid).stdout or '{}')
     if not p.get('streams'): falla(f'no se puede leer {vid}'); cerrar('')
     v = next((s for s in p['streams'] if s['codec_type'] == 'video'), None); a = [s for s in p['streams'] if s['codec_type'] == 'audio']; D = float(p['format']['duration'])
     if not v: falla('no tiene imagen'); cerrar('')
     if (v['width'], v['height']) != (1080, 1920): falla(f'mide {v["width"]}x{v["height"]}, no 1080x1920')
-    if v['r_frame_rate'] != '30/1': falla('no esta a 30 cuadros por segundo: ' + v['r_frame_rate'])
+    if v['r_frame_rate'] != f'{fps}/1': falla(f'no esta a {fps} cuadros por segundo: ' + v['r_frame_rate'])
+    faltan = round(D * int(fps)) - int(v.get('nb_frames', 0))
+    if faltan > int(fps) // 10: falla(f'faltan {faltan} cuadros')
     if v['pix_fmt'] != 'yuv420p': falla('formato de color ' + v['pix_fmt'])
     if not a: falla('no tiene sonido')
     r = corre('ffmpeg', '-hide_banner', '-nostats', '-i', vid, '-filter_complex',

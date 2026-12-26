@@ -21,4 +21,5 @@ def SFX(put,W,S,EN):
     put('aci',W(10,14)+.3,-11);put('cheer',S(11),-14,.2,1.6,False);put('bark',W(11,5),-11,.2)
     put('crate',W(12,6),-9);put('bark',W(12,10)+.2,-12);put('tic',EN(12)-.8,-8)
 TF=2.2
-PORT=(115,'La escalera que te comió el living','Y las tres formas de correrla del medio')
+PORT=(3.833,'La escalera que te comió el living','Y las tres formas de correrla del medio')
+FPS=30
