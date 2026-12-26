@@ -5,6 +5,10 @@ La rama `web-pruebas` es para probar (no publica: ver vercel.json) y corre `.git
 Volver atrás: en Vercel, Deployments, elegir la anterior y "Promote to Production"; o `git revert` en la rama.
 Versión anterior a la tanda del 26/12: commit `0f80a28`.
 
+Límite de Vercel (plan gratis): unas 100 publicaciones por día, contando las de todas las ramas. Desde el 26/12 las ramas que
+salen de main no crean ninguna (sitio_jugale_ia/vercel.json en main). Si el commit dice "Deployment rate limited", la versión
+anterior sigue andando y hay que volver a subir más tarde.
+
 ## Archivos
 - `ia.js`: lo propio de esta versión (tapa, desafío del día, manos de los videos, partido guardado, cartel final,
   compartir, ayuda, logros). Prende `window.MODO_IA` y carga antes de app.js.
