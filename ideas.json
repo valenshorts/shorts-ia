@@ -5618,6 +5618,30 @@
     "desde": "2026-12-27"
   },
   {
+    "id": "238",
+    "title": "Consejo absurdo: si el pan dulce te empezó a hablar",
+    "yt_title": "Qué hacer si el pan dulce te habla 🍞",
+    "narration": "Si el pan dulce de Navidad te empezó a hablar, no le contestes, boludo. La mayoría le saca las pasas de uva. Asesinos. Esto es un error. Primero: presentale un turrón soltero. Segundo: metelo en la pileta con flotadores. Tercero: anotalo en el gimnasio. Listo. El pan dulce está marcado y de novio. Y el que quedó redondo, seco y arriba de la heladera sos vos, forro.",
+    "descripcion": "El pan dulce de Navidad te empezó a hablar. Tranquilo: son tres pasos y un turrón soltero.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_pan_dulce"
+      }
+    ],
+    "tags": [
+      "pan dulce",
+      "navidad",
+      "turrón"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-28"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
