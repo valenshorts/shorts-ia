@@ -1,0 +1,308 @@
+{
+ "id": "226",
+ "title": "El zorro gris argentino: roba zapatillas y se hace el muerto",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este hijo de puta te roba las ojotas del patio y ni siquiera es un zorro."
+  },
+  {
+   "key": "e2",
+   "text": "Es el zorro gris argentino. Para la ciencia es un falso zorro. Un trucho de mierda."
+  },
+  {
+   "key": "e3",
+   "text": "En un country de Moreno se afanó zapatillas, ojotas y ropa. Un par atrás del otro, el muy turro."
+  },
+  {
+   "key": "e4",
+   "text": "¿Para qué las quiere? Nadie sabe. Se lleva trapos y cueros a la cueva, y listo."
+  },
+  {
+   "key": "e5",
+   "text": "Y si lo asustás, se tira al piso, cierra los ojos y se hace el muerto. Dale el Oscar, la puta madre."
+  },
+  {
+   "key": "e6",
+   "text": "Vos te vas llorando, y el sorete se levanta como si nada."
+  },
+  {
+   "key": "e7",
+   "text": "Y para marcar el barrio caga siempre en el mismo lugar. Tiene baño propio, el forro."
+  },
+  {
+   "key": "cierre",
+   "text": "Es ladrón, es trucho y se hace el muerto cuando hay que dar la cara. Sos vos, cabeza de termo."
+  }
+ ],
+ "keywords": [
+  "ojotas",
+  "zorro",
+  "gris",
+  "argentino",
+  "falso",
+  "trucho",
+  "moreno",
+  "zapatillas",
+  "nadie",
+  "trapos",
+  "cueva",
+  "muerto",
+  "oscar",
+  "llorando",
+  "baño",
+  "ladrón",
+  "cara",
+  "vos"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El zorro gris argentino: roba zapatillas y se hace el muerto",
+  "yt_title": "Te roba las ojotas y no es un zorro 🦊",
+  "narration": "Este hijo de puta te roba las ojotas del patio y ni siquiera es un zorro. Es el zorro gris argentino. Para la ciencia es un falso zorro. Un trucho de mierda. En un country de Moreno se afanó zapatillas, ojotas y ropa. Un par atrás del otro, el muy turro. ¿Para qué las quiere? Nadie sabe. Se lleva trapos y cueros a la cueva, y listo. Y si lo asustás, se tira al piso, cierra los ojos y se hace el muerto. Dale el Oscar, la puta madre. Vos te vas llorando, y el sorete se levanta como si nada. Y para marcar el barrio caga siempre en el mismo lugar. Tiene baño propio, el forro. Es ladrón, es trucho y se hace el muerto cuando hay que dar la cara. Sos vos, cabeza de termo.",
+  "scenes": [
+   {
+    "image": "cartoon zorro_gris"
+   }
+  ],
+  "tags": [
+   "zorro",
+   "argentina",
+   "animales",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "zorro"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho te afana las ojotas del patio, se hace el muerto si lo agarrás y ni siquiera es un zorro 🦊🩴 Argentino tenía que ser. ¿Qué bicho querés que putee? 👇 #zorro #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-06"
+ }
+}

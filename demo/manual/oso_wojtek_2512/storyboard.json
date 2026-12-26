@@ -1,0 +1,311 @@
+{
+ "id": "228",
+ "title": "Wojtek, el oso que fue a la guerra y llegó a cabo",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este oso hijo de puta fue a la guerra, tomaba birra y tenía más rango que vos."
+  },
+  {
+   "key": "e2",
+   "text": "Se llamaba Voitek. Unos soldados polacos lo adoptaron de cachorro en Irán."
+  },
+  {
+   "key": "e3",
+   "text": "Le daban la leche en una botella de vodka. De vodka, la concha de la lora."
+  },
+  {
+   "key": "e4",
+   "text": "De grande desayunaba café, tomaba cerveza y se morfaba los puchos como papas fritas, el animal."
+  },
+  {
+   "key": "e5",
+   "text": "Como en el barco no subían mascotas, lo anotaron de soldado. Con número y todo, los hijos de puta."
+  },
+  {
+   "key": "e6",
+   "text": "Y dicen que en plena batalla cargaba cajones de munición de cuarenta y cinco kilos. Lo ascendieron. Cabo."
+  },
+  {
+   "key": "e7",
+   "text": "Terminó en un zoológico de Escocia, y los polacos iban a visitarlo. Hasta ahí tuvo amigos, el turro."
+  },
+  {
+   "key": "cierre",
+   "text": "Un oso borracho llegó a cabo. A vos no te hacen ni encargado del kiosco, gil de goma."
+  }
+ ],
+ "keywords": [
+  "guerra",
+  "birra",
+  "rango",
+  "voitek",
+  "polacos",
+  "irán",
+  "vodka",
+  "café",
+  "cerveza",
+  "puchos",
+  "mascotas",
+  "barco",
+  "soldado",
+  "número",
+  "cajones",
+  "cuarenta",
+  "cabo",
+  "escocia",
+  "reja",
+  "oso",
+  "encargado"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Wojtek, el oso que fue a la guerra y llegó a cabo",
+  "yt_title": "Un oso con más rango que vos 🐻",
+  "narration": "Este oso hijo de puta fue a la guerra, tomaba birra y tenía más rango que vos. Se llamaba Voitek. Unos soldados polacos lo adoptaron de cachorro en Irán. Le daban la leche en una botella de vodka. De vodka, la concha de la lora. De grande desayunaba café, tomaba cerveza y se morfaba los puchos como papas fritas, el animal. Como en el barco no subían mascotas, lo anotaron de soldado. Con número y todo, los hijos de puta. Y dicen que en plena batalla cargaba cajones de munición de cuarenta y cinco kilos. Lo ascendieron. Cabo. Terminó en un zoológico de Escocia, y los polacos iban a visitarlo. Hasta ahí tuvo amigos, el turro. Un oso borracho llegó a cabo. A vos no te hacen ni encargado del kiosco, gil de goma.",
+  "scenes": [
+   {
+    "image": "cartoon oso_wojtek"
+   }
+  ],
+  "tags": [
+   "wojtek",
+   "oso",
+   "historia",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "birra"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho fue a la Segunda Guerra, tomaba birra con los soldados y lo ascendieron a cabo 🐻🍺 Vos seguís en período de prueba. ¿Qué bicho querés que putee? 👇 #wojtek #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-05"
+ }
+}

@@ -1,0 +1,309 @@
+{
+ "id": "225",
+ "title": "El bonobo arregla todas las peleas cogiendo y mandan las hembras",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este hijo de puta arregla todos los quilombos cogiendo, y es tu primo."
+  },
+  {
+   "key": "e2",
+   "text": "Es el bonobo. Comparte casi el noventa y nueve por ciento del ADN con vos. Qué vergüenza para él."
+  },
+  {
+   "key": "e3",
+   "text": "¿Llega la comida? Cogen. ¿Se pelean? Cogen. ¿Se amigan? Cogen, la concha de la lora."
+  },
+  {
+   "key": "e4",
+   "text": "Una vez les dieron una caja de cartón vacía. ¿Y qué hicieron con la caja? Cogieron."
+  },
+  {
+   "key": "e5",
+   "text": "Y ahí mandan ellas. Si un macho se hace el vivo, se juntan todas y lo sacan cagando, al muy sorete."
+  },
+  {
+   "key": "e6",
+   "text": "El tipo termina arriba de un árbol. Calladito."
+  },
+  {
+   "key": "e7",
+   "text": "Y a los diez minutos se les pasa y se van a morfar, lo más campantes, los hijos de puta."
+  },
+  {
+   "key": "cierre",
+   "text": "Tienen casi tu mismo ADN y cogen hasta por una caja. Vos no cogés ni con aguinaldo, pelotudo."
+  }
+ ],
+ "keywords": [
+  "quilombos",
+  "primo",
+  "bonobo",
+  "noventa",
+  "vergüenza",
+  "comida",
+  "pelean",
+  "amigan",
+  "caja",
+  "cartón",
+  "ellas",
+  "todas",
+  "palos",
+  "árbol",
+  "calladito",
+  "diez",
+  "morfar",
+  "aguinaldo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El bonobo arregla todas las peleas cogiendo y mandan las hembras",
+  "yt_title": "Es tu primo y arregla todo así 🐒",
+  "narration": "Este hijo de puta arregla todos los quilombos cogiendo, y es tu primo. Es el bonobo. Comparte casi el noventa y nueve por ciento del ADN con vos. Qué vergüenza para él. ¿Llega la comida? Cogen. ¿Se pelean? Cogen. ¿Se amigan? Cogen, la concha de la lora. Una vez les dieron una caja de cartón vacía. ¿Y qué hicieron con la caja? Cogieron. Y ahí mandan ellas. Si un macho se hace el vivo, se juntan todas y lo sacan cagando, al muy sorete. El tipo termina arriba de un árbol. Calladito. Y a los diez minutos se les pasa y se van a morfar, lo más campantes, los hijos de puta. Tienen casi tu mismo ADN y cogen hasta por una caja. Vos no cogés ni con aguinaldo, pelotudo.",
+  "scenes": [
+   {
+    "image": "cartoon bonobo"
+   }
+  ],
+  "tags": [
+   "bonobo",
+   "monos",
+   "animales",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "primo"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho comparte casi el 99 % del ADN con vos y arregla todos los quilombos a los besos 🐒💋 Hasta por una caja de cartón. ¿Qué bicho querés que putee? 👇 #bonobo #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-01"
+ },
+ "estrella": true
+}
