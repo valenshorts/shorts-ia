@@ -1,6 +1,7 @@
 name: Truco 1 contra 1 (partido entero, render por capas)
 # Partido mano a mano completo con el motor visual nuevo (truco3d/duo/partido.py). Se lanza al cambiar
-# truco3d/duo/partido.txt (PARTIDO=..., y CUADROS="12.5,80" si es solo una muestra de instantes). Las voces tienen que estar en
+# truco3d/duo/partido.txt (PARTIDO=..., y CUADROS="12.5,80" si es solo una muestra de instantes; DE=<run> + REHACER="120-300,900-960" para volver a
+# renderizar solo esos cuadros y tomar el resto de una corrida anterior, o DE=<run> solo para rehacer nada más que el montaje). Las voces tienen que estar en
 # demo/truco/<PARTIDO>/voces de la misma rama. Deja el video en partes en la rama "render-1v1-partido". No publica nada.
 on:
   push:
@@ -8,13 +9,25 @@ on:
     paths: [truco3d/duo/partido.txt]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: truco-1v1-partido-${{ github.ref }}
   cancel-in-progress: true
 env:
   SPARSE: truco3d
 jobs:
+  leer:
+    runs-on: ubuntu-24.04
+    outputs: {de: "${{ steps.x.outputs.de }}", rehacer: "${{ steps.x.outputs.rehacer }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d/duo, filter: "blob:none"}
+      - id: x
+        run: |
+          . truco3d/duo/partido.txt; echo "de=$DE" >> $GITHUB_OUTPUT; echo "rehacer=$REHACER" >> $GITHUB_OUTPUT
   render:
+    needs: leer
+    if: needs.leer.outputs.de == '' || needs.leer.outputs.rehacer != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -34,7 +47,7 @@ jobs:
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
           V=demo/truco/$PARTIDO/voces; R="python3 truco3d/duo/partido.py $V r"; mkdir -p r
           [ ${{ matrix.k }} = 0 ] && $R probar 0/1 | sed '/Saved/d'
-          $R fondos ${{ matrix.k }}/40 | sed '/Saved/d'
+          [ -n "$DE" ] || $R fondos ${{ matrix.k }}/40 | sed '/Saved/d'
           if [ -n "$CUADROS" ]; then
             Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | sed '/Saved/d'
           else ANCHO=1600 MUESTRAS=14 $R actores ${{ matrix.k }}/40 | sed '/Saved/d'; fi
@@ -42,7 +55,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: "p-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
   retratos:
-    needs: render
+    needs: [leer, render]
+    if: always() && !cancelled() && needs.leer.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +64,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
+      - if: needs.leer.outputs.de != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.de }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "p-*", path: r, merge-multiple: true}
       - run: |
@@ -59,7 +76,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: retratos, path: ret/, retention-days: 5}
   montaje:
-    needs: retratos
+    needs: [leer, retratos]
+    if: always() && !cancelled() && needs.retratos.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
@@ -71,6 +89,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - if: needs.leer.outputs.de != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.de }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "*", path: r, merge-multiple: true}
       - run: |
@@ -83,6 +104,7 @@ jobs:
         with: {name: "s-${{ matrix.k }}", path: s/, retention-days: 5, compression-level: 0, if-no-files-found: ignore}
   unir:
     needs: montaje
+    if: always() && !cancelled() && needs.montaje.result == 'success'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

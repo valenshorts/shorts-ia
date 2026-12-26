@@ -42,6 +42,7 @@ def aplicar(M):
     g["PANEL"] = {"claude": ("izq", FILA), "gpt": ("der", FILA)}
     g["_fc"].clear(); g["_ico"].clear()                                 # la letra gorda del a 6 (en la otra el 4 parece un 9)
     for x in IGUALES: exec(f[x], g)
+    exec(_cambio(_cambio(f["texto_borde"], "stroke_fill=(0, 0, 0, 255)", "stroke_fill=(0, 0, 0, fill[3] if len(fill) > 3 else 255)"), "    if sombra:\n", "    if sombra and (len(fill) < 4 or fill[3] > 200):\n"), g)      # al aparecer, el borde aparece junto con la letra (antes entraba negro)
     # la libreta: mismo papel, tinta, tamaño de cuadradito y números
     a = f["anotador"]
     a = _cambio(a, "for j_, q_ in enumerate(EQUIPOS[eq]):        # las tres caras del equipo\n                ic = icono(q_, 24)\n                im.alpha_composite(ic, (int(cx - 39 + j_ * 26), 12))",
@@ -119,7 +120,7 @@ def parlante_cabeza(M, lz, cam, k, z, t):
     """En la toma de arriba, el parlante al lado de la cabeza del que habla, como en el a 6. Nunca sobre un panel, la libreta o las cartas."""
     from PIL import Image, ImageDraw
     x, y, r = cara(M, cam, k, z); oc = [M.rect_panel(q) for q in M.ORDEN] + [(M.W - 260, 0, M.W, M.AY + M.AH + 26), (0, 0, 300, 300)]; s = -1 if k == "claude" else 1
-    for X, Y in ((x - s * (r + 60), y - r * 0.35), (x + s * (r + 50), y + 25)):       # al costado: arriba caía sobre el sombrero
+    for X, Y in ((x - s * (r + 88), y - r * 0.25), (x + s * (r + 50), y + 25)):       # al costado: arriba caía sobre el sombrero
         b = (X - 45, Y - 60, X + 45, Y + 10)
         if b[0] > 4 and b[1] > 4 and b[2] < M.W - 4 and not any(M._pisa(b, o) for o in oc): break
     else: return
