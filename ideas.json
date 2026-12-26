@@ -5690,6 +5690,30 @@
     "desde": "2026-12-29"
   },
   {
+    "id": "241",
+    "title": "Consejo absurdo: si tu suegra vive en tu placard",
+    "yt_title": "Qué hacer si tu suegra vive en tu placard 🚪",
+    "narration": "Si tu suegra vive adentro de tu placard, no abras, gil de goma. La mayoría se hace el dormido. Cagones. Esto es un error. Primero: llamá a un tigre y presentáselo. Segundo: escondete atrás de un sanguchito de miga. Tercero: poné cumbia hasta que el placard baile. Listo. El tigre se fue llorando, y tu suegra se quedó. Ahora el que vive en el placard sos vos, cagón.",
+    "descripcion": "Tu suegra vive adentro de tu placard. Tranquilo: son tres pasos, un tigre y mucha cumbia.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_suegra"
+      }
+    ],
+    "tags": [
+      "suegra",
+      "placard",
+      "tigre"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-29"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
