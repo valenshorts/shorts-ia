@@ -1,0 +1,310 @@
+{
+ "id": "229",
+ "title": "El tigre: mea para atrás, el meo huele a arroz y falla 9 de cada 10",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este gato hijo de puta te mea para atrás, y el meo huele a arroz."
+  },
+  {
+   "key": "e2",
+   "text": "Es el tigre. Levanta la cola y tira como una manguera. Olor a arroz basmati, la concha de la lora."
+  },
+  {
+   "key": "e3",
+   "text": "Un científico se dedicó a olerlo. De laburo."
+  },
+  {
+   "key": "e4",
+   "text": "Pesa trescientos kilos y es naranja. ¿Cómo mierda se esconde? Fácil: el ciervo no ve el naranja."
+  },
+  {
+   "key": "e5",
+   "text": "Lo ve verde, como el pasto. Un pasto con dientes, la puta madre."
+  },
+  {
+   "key": "e6",
+   "text": "Igual es un desastre: de cada diez veces que sale a cazar, caza una. Una."
+  },
+  {
+   "key": "e7",
+   "text": "Y se camina treinta kilómetros en una noche, el enfermo. Vos vas al kiosco en auto."
+  },
+  {
+   "key": "cierre",
+   "text": "Falla nueve de cada diez y sigue siendo el rey. Vos fallás diez de diez y seguís siendo vos, salame."
+  }
+ ],
+ "keywords": [
+  "atrás",
+  "arroz",
+  "tigre",
+  "manguera",
+  "basmati",
+  "científico",
+  "naranja",
+  "trescientos",
+  "esconde",
+  "ciervo",
+  "verde",
+  "pasto",
+  "dientes",
+  "diez",
+  "uno",
+  "treinta",
+  "kilómetros",
+  "kiosco",
+  "rey",
+  "vos"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El tigre: mea para atrás, el meo huele a arroz y falla 9 de cada 10",
+  "yt_title": "Es naranja y tu comida no lo ve 🐯",
+  "narration": "Este gato hijo de puta te mea para atrás, y el meo huele a arroz. Es el tigre. Levanta la cola y tira como una manguera. Olor a arroz basmati, la concha de la lora. Un científico se dedicó a olerlo. De laburo. Pesa trescientos kilos y es naranja. ¿Cómo mierda se esconde? Fácil: el ciervo no ve el naranja. Lo ve verde, como el pasto. Un pasto con dientes, la puta madre. Igual es un desastre: de cada diez veces que sale a cazar, caza una. Una. Y se camina treinta kilómetros en una noche, el enfermo. Vos vas al kiosco en auto. Falla nueve de cada diez y sigue siendo el rey. Vos fallás diez de diez y seguís siendo vos, salame.",
+  "scenes": [
+   {
+    "image": "cartoon tigre"
+   }
+  ],
+  "tags": [
+   "tigre",
+   "felinos",
+   "animales",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "arroz"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho mea para atrás, el meo huele a arroz y es naranja pero su comida no lo ve 🐯🍚 ¿Qué bicho querés que putee? 👇 #tigre #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-03"
+ }
+}

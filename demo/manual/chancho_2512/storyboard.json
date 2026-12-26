@@ -1,0 +1,311 @@
+{
+ "id": "233",
+ "title": "El chancho juega videojuegos, no transpira y viene con sacacorchos",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "El hijo de puta que te comés en las Fiestas es más vivo que vos."
+  },
+  {
+   "key": "e2",
+   "text": "Es el chancho. En Estados Unidos les enseñaron a jugar videojuegos con el hocico. Posta."
+  },
+  {
+   "key": "e3",
+   "text": "Se rompió la máquina que les daba el premio y siguieron jugando igual, los enfermos."
+  },
+  {
+   "key": "e4",
+   "text": "Y eso de transpirar como un chancho es mentira: casi no transpira. Nada."
+  },
+  {
+   "key": "e5",
+   "text": "Por eso se tira al barro, la puta madre. No es mugriento: es el aire acondicionado."
+  },
+  {
+   "key": "e6",
+   "text": "Ahora, lo de abajo. La pija la tiene en forma de tirabuzón. Un sacacorchos, la concha de la lora."
+  },
+  {
+   "key": "e7",
+   "text": "Y acaba hasta cuatrocientos mililitros. Más que una lata de gaseosa, el animal."
+  },
+  {
+   "key": "cierre",
+   "text": "Juega a la play, tiene aire y trae el sacacorchos. Y a vos te piden solo el hielo, papafrita."
+  }
+ ],
+ "keywords": [
+  "fiestas",
+  "vivo",
+  "chancho",
+  "videojuegos",
+  "hocico",
+  "rompió",
+  "premio",
+  "siguieron",
+  "transpirar",
+  "mentira",
+  "nada",
+  "barro",
+  "aire",
+  "acondicionado",
+  "tirabuzón",
+  "sacacorchos",
+  "cuatrocientos",
+  "lata",
+  "play",
+  "hielo"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El chancho juega videojuegos, no transpira y viene con sacacorchos",
+  "yt_title": "Es más vivo que vos y te lo comés 🐷",
+  "narration": "El hijo de puta que te comés en las Fiestas es más vivo que vos. Es el chancho. En Estados Unidos les enseñaron a jugar videojuegos con el hocico. Posta. Se rompió la máquina que les daba el premio y siguieron jugando igual, los enfermos. Y eso de transpirar como un chancho es mentira: casi no transpira. Nada. Por eso se tira al barro, la puta madre. No es mugriento: es el aire acondicionado. Ahora, lo de abajo. La pija la tiene en forma de tirabuzón. Un sacacorchos, la concha de la lora. Y acaba hasta cuatrocientos mililitros. Más que una lata de gaseosa, el animal. Juega a la play, tiene aire y trae el sacacorchos. Y a vos te piden solo el hielo, papafrita.",
+  "scenes": [
+   {
+    "image": "cartoon chancho"
+   }
+  ],
+  "tags": [
+   "chancho",
+   "fiestas",
+   "animales",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "vivo"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho juega a los jueguitos con el hocico, casi no transpira y viene con sacacorchos incluido 🐷🎮 Y vos te lo morfás en las Fiestas. ¿Qué bicho querés que putee? 👇 #chancho #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2026-12-31"
+ },
+ "estrella": true
+}

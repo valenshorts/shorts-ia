@@ -1,0 +1,311 @@
+{
+ "id": "230",
+ "title": "El elefante caga 150 kilos por día y le tiene miedo a las abejas",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este gordo hijo de puta caga por día más de lo que pesás vos."
+  },
+  {
+   "key": "e2",
+   "text": "Es el elefante. Hasta ciento cincuenta kilos por día, la concha de la lora. Un placard de mierda."
+  },
+  {
+   "key": "e3",
+   "text": "Morfa dieciséis horas y no digiere ni la mitad. Come al pedo."
+  },
+  {
+   "key": "e4",
+   "text": "La trompa tiene como cuarenta mil músculos. Te levanta un nacho sin romperlo, el muy fino."
+  },
+  {
+   "key": "e5",
+   "text": "Y tiene otra trompa. Abajo. También se mueve sola: se rasca la panza y espanta las moscas, la puta madre."
+  },
+  {
+   "key": "e6",
+   "text": "Pero pesa seis toneladas y les tiene cagazo a las abejas. A las abejas."
+  },
+  {
+   "key": "e7",
+   "text": "Escucha el zumbido y sale corriendo con toda la familia. Cagones."
+  },
+  {
+   "key": "cierre",
+   "text": "Seis toneladas, dos trompas y un cagazo bárbaro. Vos tenés el cagazo nomás, sorete."
+  }
+ ],
+ "keywords": [
+  "pesás",
+  "elefante",
+  "ciento",
+  "cincuenta",
+  "placard",
+  "dieciséis",
+  "horas",
+  "mitad",
+  "cuarenta",
+  "músculos",
+  "nacho",
+  "otra",
+  "moscas",
+  "seis",
+  "toneladas",
+  "abejas",
+  "zumbido",
+  "familia",
+  "trompas",
+  "vos"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El elefante caga 150 kilos por día y le tiene miedo a las abejas",
+  "yt_title": "Caga por día más de lo que pesás 🐘",
+  "narration": "Este gordo hijo de puta caga por día más de lo que pesás vos. Es el elefante. Hasta ciento cincuenta kilos por día, la concha de la lora. Un placard de mierda. Morfa dieciséis horas y no digiere ni la mitad. Come al pedo. La trompa tiene como cuarenta mil músculos. Te levanta un nacho sin romperlo, el muy fino. Y tiene otra trompa. Abajo. También se mueve sola: se rasca la panza y espanta las moscas, la puta madre. Pero pesa seis toneladas y les tiene cagazo a las abejas. A las abejas. Escucha el zumbido y sale corriendo con toda la familia. Cagones. Seis toneladas, dos trompas y un cagazo bárbaro. Vos tenés el cagazo nomás, sorete.",
+  "scenes": [
+   {
+    "image": "cartoon elefante"
+   }
+  ],
+  "tags": [
+   "elefante",
+   "animales",
+   "africa",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "elefante"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho caga por día más de lo que pesás vos, tiene dos trompas y le tiene cagazo a una abeja 🐘🐝 ¿Qué bicho querés que putee? 👇 #elefante #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-02"
+ },
+ "estrella": true
+}

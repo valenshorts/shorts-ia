@@ -1,0 +1,312 @@
+{
+ "id": "234",
+ "title": "Paul, el pulpo que cantó el 4 a 0 de Alemania a la Argentina",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este pulpo hijo de puta te cagó el Mundial dos mil diez desde una pecera."
+  },
+  {
+   "key": "e2",
+   "text": "Se llamaba Paul y vivía en Alemania. Le ponían dos cajas con comida y una bandera en cada una."
+  },
+  {
+   "key": "e3",
+   "text": "Contra Argentina se metió en la de Alemania. Cuatro a cero, la concha de la lora. Cuatro."
+  },
+  {
+   "key": "e4",
+   "text": "En ese Mundial le preguntaron ocho partidos y acertó los ocho, el turro. Ocho."
+  },
+  {
+   "key": "e5",
+   "text": "Un cocinero argentino publicó la receta para hacerlo. Lo bancamos."
+  },
+  {
+   "key": "e6",
+   "text": "Después cantó que perdía Alemania, y los alemanes también se lo querían morfar. España le ofreció custodia, la puta madre."
+  },
+  {
+   "key": "e7",
+   "text": "Murió a los dos años y medio. Famoso y con representante, el sorete."
+  },
+  {
+   "key": "cierre",
+   "text": "Tenía tres corazones y ocho brazos para abrazarte, y eligió cagarte. Como tu ex, gil de goma."
+  }
+ ],
+ "keywords": [
+  "mundial",
+  "pecera",
+  "paul",
+  "alemania",
+  "cajas",
+  "bandera",
+  "argentina",
+  "cuatro",
+  "cero",
+  "ocho",
+  "partidos",
+  "turro",
+  "cocinero",
+  "receta",
+  "bancamos",
+  "perdía",
+  "morfar",
+  "españa",
+  "custodia",
+  "representante",
+  "corazones",
+  "ex"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Paul, el pulpo que cantó el 4 a 0 de Alemania a la Argentina",
+  "yt_title": "El pulpo que nos arruinó el Mundial 🐙",
+  "narration": "Este pulpo hijo de puta te cagó el Mundial dos mil diez desde una pecera. Se llamaba Paul y vivía en Alemania. Le ponían dos cajas con comida y una bandera en cada una. Contra Argentina se metió en la de Alemania. Cuatro a cero, la concha de la lora. Cuatro. En ese Mundial le preguntaron ocho partidos y acertó los ocho, el turro. Ocho. Un cocinero argentino publicó la receta para hacerlo. Lo bancamos. Después cantó que perdía Alemania, y los alemanes también se lo querían morfar. España le ofreció custodia, la puta madre. Murió a los dos años y medio. Famoso y con representante, el sorete. Tenía tres corazones y ocho brazos para abrazarte, y eligió cagarte. Como tu ex, gil de goma.",
+  "scenes": [
+   {
+    "image": "cartoon pulpo_paul"
+   }
+  ],
+  "tags": [
+   "pulpopaul",
+   "mundial",
+   "futbol",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "pecera"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho te arruinó el Mundial 2010 desde una pecera 🐙⚽ Y un cocinero argentino publicó la receta. ¿Qué bicho querés que putee? 👇 #pulpopaul #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-03"
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "id": "231",
+ "title": "El lobo marino copó el puerto de Mar del Plata: cientos y todos machos",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este gordo hijo de puta te copó Mar del Plata y no paga ni la sombrilla."
+  },
+  {
+   "key": "e2",
+   "text": "Es el lobo marino. En el puerto viven cientos, y son todos machos. Todos."
+  },
+  {
+   "key": "e3",
+   "text": "Un club de solteros de hasta trescientos cincuenta kilos cada uno, la concha de la lora."
+  },
+  {
+   "key": "e4",
+   "text": "Duermen, roncan y se cagan encima, al lado tuyo, los soretes. Un olor que te voltea."
+  },
+  {
+   "key": "e5",
+   "text": "¿Y las minas? Lejos. En verano, el más grosso se arma un harén de quince, el turro."
+  },
+  {
+   "key": "e6",
+   "text": "Y para que no se las roben, no come. Semanas sin comer, el enfermo."
+  },
+  {
+   "key": "e7",
+   "text": "Los demás se quedan en el puerto, mirando el mar y morfando sobras de pescado. Patético."
+  },
+  {
+   "key": "cierre",
+   "text": "Gordo, soltero, sin laburo y tirado en Mar del Plata. No es un lobo marino: sos vos en enero, papafrita."
+  }
+ ],
+ "keywords": [
+  "mar",
+  "plata",
+  "sombrilla",
+  "lobo",
+  "marino",
+  "puerto",
+  "cientos",
+  "machos",
+  "solteros",
+  "trescientos",
+  "roncan",
+  "vereda",
+  "olor",
+  "minas",
+  "lejos",
+  "quince",
+  "semanas",
+  "sobras",
+  "laburo",
+  "vos"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El lobo marino copó el puerto de Mar del Plata: cientos y todos machos",
+  "yt_title": "Copó Mar del Plata y no paga 🦭",
+  "narration": "Este gordo hijo de puta te copó Mar del Plata y no paga ni la sombrilla. Es el lobo marino. En el puerto viven cientos, y son todos machos. Todos. Un club de solteros de hasta trescientos cincuenta kilos cada uno, la concha de la lora. Duermen, roncan y se cagan encima, al lado tuyo, los soretes. Un olor que te voltea. ¿Y las minas? Lejos. En verano, el más grosso se arma un harén de quince, el turro. Y para que no se las roben, no come. Semanas sin comer, el enfermo. Los demás se quedan en el puerto, mirando el mar y morfando sobras de pescado. Patético. Gordo, soltero, sin laburo y tirado en Mar del Plata. No es un lobo marino: sos vos en enero, papafrita.",
+  "scenes": [
+   {
+    "image": "cartoon lobo_marino"
+   }
+  ],
+  "tags": [
+   "mardelplata",
+   "lobomarino",
+   "argentina",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "plata"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho copó Mar del Plata, duerme en la vereda y no paga ni la sombrilla 🦭🏖️ Un club de solteros de 300 kilos. ¿Qué bicho querés que putee? 👇 #mardelplata #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-05"
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "id": "232",
+ "title": "El toro no ve el rojo: te mintieron toda la vida",
+ "nota": "Papel nuevo. Tanda hasta el 31/12 (pedida por Valentín 25/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Te cagaron toda la vida, forro: el toro no odia el rojo."
+  },
+  {
+   "key": "e2",
+   "text": "Ni lo ve, la puta madre. Para él es un trapo cualquiera."
+  },
+  {
+   "key": "e3",
+   "text": "Lo que lo saca es el movimiento. Quieto, te ignora. Si corrés, sos boleta."
+  },
+  {
+   "key": "e4",
+   "text": "En la tele lo probaron: al tipo de rojo, quieto, ni lo miró. Se fue atrás del que corría. Pobre infeliz."
+  },
+  {
+   "key": "e5",
+   "text": "¿Y por qué la capa es roja? Para que no se note la sangre, los hijos de puta."
+  },
+  {
+   "key": "e6",
+   "text": "Y hay uno que se llamaba Toy Story y tuvo quinientos mil hijos. Medio millón, la concha de la lora."
+  },
+  {
+   "key": "e7",
+   "text": "¿Sabés cómo? Por tubito. Sin invitarle un café a nadie, el turro."
+  },
+  {
+   "key": "cierre",
+   "text": "No ve los colores y dejó medio millón de hijos. Vos ves perfecto y no te ve nadie, cabeza de termo."
+  }
+ ],
+ "keywords": [
+  "toda",
+  "vida",
+  "toro",
+  "rojo",
+  "trapo",
+  "cualquiera",
+  "movimiento",
+  "quieto",
+  "boleta",
+  "tele",
+  "corría",
+  "capa",
+  "sangre",
+  "quinientos",
+  "medio",
+  "millón",
+  "tubito",
+  "café",
+  "colores",
+  "nadie"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El toro no ve el rojo: te mintieron toda la vida",
+  "yt_title": "Te mintieron: el toro no ve el rojo 🐂",
+  "narration": "Te cagaron toda la vida, forro: el toro no odia el rojo. Ni lo ve, la puta madre. Para él es un trapo cualquiera. Lo que lo saca es el movimiento. Quieto, te ignora. Si corrés, sos boleta. En la tele lo probaron: al tipo de rojo, quieto, ni lo miró. Se fue atrás del que corría. Pobre infeliz. ¿Y por qué la capa es roja? Para que no se note la sangre, los hijos de puta. Y hay uno que se llamaba Toy Story y tuvo quinientos mil hijos. Medio millón, la concha de la lora. ¿Sabés cómo? Por tubito. Sin invitarle un café a nadie, el turro. No ve los colores y dejó medio millón de hijos. Vos ves perfecto y no te ve nadie, cabeza de termo.",
+  "scenes": [
+   {
+    "image": "cartoon toro"
+   }
+  ],
+  "tags": [
+   "toro",
+   "mitos",
+   "animales",
+   "curiosidades",
+   "datos curiosos"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "vida"
+  ],
+  "question": "¿Qué bicho querés que putee?",
+  "tiktok": "Este bicho no odia el rojo: ni lo ve 🐂🟥 Y uno solo tuvo medio millón de hijos sin invitar un café. ¿Qué bicho querés que putee? 👇 #toro #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-04"
+ }
+}
