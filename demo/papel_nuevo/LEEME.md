@@ -101,6 +101,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 253 | estrella_nueva (estr), clásico rehecho, SIN ENCOLAR | Surfing (Komiku) (3115cf23) | A |
 | 254 | pato_nuevo (pato), clásico rehecho, SIN ENCOLAR | Balkan Gypsy Party (John Bartmann) (d87e71f4) | A |
 | 255 | zangano_nuevo (zang), clásico rehecho, SIN ENCOLAR | Breeze Funk (Malaventura) (a83d0dcc) | A |
+| 256 | perezoso_nuevo (pere), clásico rehecho, SIN ENCOLAR | Lost In The Jungle (HoliznaCC0) (d8b110b4) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;

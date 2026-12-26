@@ -21,4 +21,7 @@ pato=dict(c='pato_nuevo',de='pato_zambullidor_1512',title='El pato zambullidor a
 zang=dict(c='zangano_nuevo',de='zangano_1512',title='El zángano lo hace una sola vez en la vida y se muere (papel nuevo)',yt='Una sola vez en la vida y chau 🐝💥',tags=['zangano','abejas','insectos','animales','curiosidades'],q='¿Vos qué preferís?',hl=['sola','muere'],
  tt='Este bicho no labura, no sabe ni comer solo y tiene una única oportunidad en la vida 🐝💥 Si le sale, se muere. Si no le sale, lo echan de la casa. ¿Vos qué elegís? #zangano #abejas #animales #datoscuriosos #boludatos #argentina',
  mini=['2.6','UNA SOLA','VEZ Y CHAU'],nom='Zángano',tema='a83d0dcc',nt='Breeze Funk (Malaventura)',recorte='Entero, sin recortes. El "pito" es siempre un silbato.'),
+pere=dict(c='perezoso_nuevo',de='perezoso_puteado',title='El perezoso baja una vez por semana solo para ir al baño (papel nuevo)',yt='Baja una vez por semana y es para cagar 🦥💩',tags=['perezoso','selva','animales','curiosidades','humor'],q='¿A qué amigo etiquetás?',hl=['vago','semana'],
+ tt='Este bicho es tan vago que le crecen algas en el pelo y baja del árbol una vez por semana, solamente para ir al baño 🦥💩 ¿A qué amigo te hace acordar? #perezoso #selva #animales #datoscuriosos #boludatos #argentina',
+ mini=['19.3','¿TODO ESO','HIZO?'],nom='Perezoso',tema='d8b110b4',nt='Lost In The Jungle (HoliznaCC0)',recorte='Entero, sin recortes.'),
 )
