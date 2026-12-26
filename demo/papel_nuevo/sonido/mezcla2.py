@@ -45,6 +45,14 @@ D=lambda x:10**(x/20)
 MU=lo*D(-2.5*ev)[:,None]+me*D(-5.5*ev)[:,None]+hi*D(-4*ev)[:,None]; MU=MU*D(-5.5*ef)[:,None]
 if V.get('sin'): MU=MU*0+1e-7
 du=(1-.42*np.clip(ev,0,1))[:,None]; bed=BED*.95*du
+if V.get('palabra',1):   # 26/12: ningun efecto tapa una palabra. Baja (max 10 dB) los efectos solo mientras dura, hasta dejar la voz 4 dB arriba en 300-4000 Hz
+    _b=butter(3,[300,4000],'band',fs=SR,output='sos'); _v=sosfilt(_b,v.mean(1)); _r=sosfilt(_b,(fx+bed+MU).mean(1)); _g=np.zeros(N)
+    for w in json.load(open(V['tl']))['words']:
+        i,j=int(max(0,w['t']-.02)*SR),min(N,int((w['e']+.03)*SR))
+        if j-i<1500: continue
+        q=10*np.log10(((_v[i:j]**2).mean()+1e-12)/((_r[i:j]**2).mean()+1e-12))
+        if q<4: _g[i:j]=np.minimum(_g[i:j],-min(10,(4-q)*1.15))
+    _k=np.hanning(int(.05*SR)); _g=np.convolve(_g,_k/_k.sum(),'same'); fx=fx*(10**(_g/20))[:,None]
 x=v+MU+fx+bed; print(TM,'voz',lufs(v),'mus',round(lufs(MU),1),'fx',lufs(fx),'amb',lufs(bed))
 x*=10**((-14.2-lufs(x))/20)*.5
 sf.write(V['out'],np.clip(x,-1,1),SR,subtype='PCM_24')

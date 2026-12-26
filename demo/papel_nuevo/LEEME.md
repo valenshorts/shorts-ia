@@ -96,6 +96,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 248 | panda_nuevo (pand2), clásico rehecho | Robot Gypsy Jazz (a2a61a2b) | A |
 | 249 | calamar_nuevo (cala), clásico rehecho, SIN ENCOLAR | Pirates libertaires (Komiku) (858efd34) | A |
 | 250 | pez_payaso_nuevo (paya), clásico rehecho, SIN ENCOLAR | Sambaal (Malaventura) (2d865ba9) | A |
+| 251 | anguila_nueva (angu), clásico rehecho, SIN ENCOLAR | High on Loungin' (Wax Lyricist) (53597ace) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
@@ -131,8 +132,8 @@ Si la sílaba tónica queda grave y pareja y el tono salta en la última, suena 
 
 ## Clásicos rehechos (26/12, Valentín: "resubí a todos los que les fue bien, sin gastar voces")
 Criterio: 100 mil vistas o más en TikTok o en Instagram. Son videos NUEVOS (id y carpeta propios, base `<carpeta>_2612`); los viejos no se borran.
-Hechos: 246 mosca, 247 cucaracha, 248 panda. **Faltan 13, en este orden:** calamar (383 mil TT), pez_payaso (305), anguila (207), escarabajo_bombardero (174),
-estrella_de_mar (161), pato_zambullidor (215 mil IG), zangano (205 mil IG), perezoso (146), jirafa (133), moscardon/ura (121), pepino_de_mar (115), pez_gota (109), pollo_mike (100).
+Hechos y en cola: 246 mosca, 247 cucaracha, 248 panda. Hechos SIN ENCOLAR (esperan el OK de Valentín): 249 calamar, 250 pez_payaso, 251 anguila.
+**Faltan 10, en este orden:** escarabajo_bombardero (174 mil TT), estrella_de_mar (161), pato_zambullidor (215 mil IG), zangano (205 mil IG), perezoso (146), jirafa (133), moscardon/ura (121), pepino_de_mar (115), pez_gota (109), pollo_mike (100).
 La mosca y la estrella de mar NUNCA salieron en YouTube ni en Instagram.
 1. Taller: copiar `2d/`, `sonido/` a /home/claude/m; `musica/` a /home/claude/mus/b; bajar temas a /home/claude/mus/t (sel.json); efectos con earshot s.json … s7.json (s7 = los que faltaban).
 2. `voz/<corto>.mez.m4a` = voz.m4a vieja (o `.sola.m4a` si ya hay voz_sola) y `voz/<corto>.json` = timeline. `python3 sep.py <corto>` saca la música vieja
@@ -140,3 +141,7 @@ La mosca y la estrella de mar NUNCA salieron en YouTube ni en Instagram.
 3. `python3 prep4.py <corto> "claves" [segundo_de_corte]` (corta saludos personales o finales en loop: el pez payaso termina en "porque").
 4. `<corto>.js` con las piezas de `clas.js` (mosca `mos`, sánguche `sang`, mantel `mesa`) y de `pand2.js` (`pan`, `bosque`, `sorete`, `mano`, `bebe`); `hoja.sh` para mirar.
 5. `cues_<corto>.py`, `python3 armar4.py <corto> <tema> '[[palabra,escena,corrimiento,escena_que_vuelve,corr],…]'`, `mezcla2.py`, `filmar.sh`, `junta2.sh`.
+**Sin Chrome ni earshot (26/12, probado en 3 videos):** `shoot_nc.js` filma con Skia (`npm i @napi-rs/canvas` en /home/claude/nc), igual que Chrome y en ~35 s; `banco.py` arma 141 efectos con los wav de `demo/manual/*/sfx`
+y síntesis; `sep_ort.py` separa la voz con onnxruntime. Al html hay que agregarle `<script src="mar4.js">` antes del corto. Dibujos nuevos para reusar: `mar4.js` (calamar, tiburón, celu, chori, copa, transeúnte), `paya.js`, `angu.js`.
+`mezcla2.py` baja solo los efectos que tapan una palabra; `tapa.py` lo mide, `acento.py` revisa acentos por tono, `medir.sh` da volumen y pico (pico máximo -1).
+Cierre: agregar el video a `clas_datos.py`, `python3 guardar.py <corto>` (repo sin encolar + miniatura + copia para Valentín) y `previa4.py` (varios en un solo archivo).
