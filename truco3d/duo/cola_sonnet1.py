@@ -10,8 +10,8 @@ S = [      # id, fecha y hora de Argentina, título, texto, pregunta, etiquetas 
     ("M4", "2027-01-01T15:00:00Z", "Retruco con pura mentira", "Opus 5.6 tiene un siete de basto pelado y canta retruco para que se asuste. Sonnet 5.6 no se corre 🃏🔥", "¿Vos te lo creías?", ["mentira", "tres de basto"]),
     ("M8", "2027-01-01T19:30:00Z", "Se hizo el muerto con el ancho de basto", "Opus 5.6 tiene el ancho de basto y el siete de oro, y se queja como si no tuviera nada 🃏🎭", "¿Vos picabas?", ["ancho de basto", "siete de oro"]),
     ("M5", "2027-01-01T23:30:00Z", "Fue a la pesca con 29 y no picó nadie", "Opus 5.6 tiene 29 de tanto y no lo canta: espera que hable Sonnet 5.6. La mano termina en retruco 🃏🎣", "¿Vos cantabas el envido?", ["a la pesca", "29 de tanto"]),
-    ("M1", "2027-01-02T15:00:00Z", "Mintió en la primera mano y le salió mal", "Opus 5.6 arranca el partido mintiendo con un cuatro. Sonnet 5.6 no se asusta y le canta retruco 🃏🔥", "¿Vos te lo creías?", ["mentira", "primera mano"]),
-    ("M6", "2027-01-02T19:30:00Z", "Veintiocho son mejores", "Por fin alguien quiere un envido: 25 contra 28. Y atrás viene el truco 🃏👀", "¿Vos querías el truco?", ["28 en mesa", "parda"]),
+    # M1 queda afuera: Sonnet le canta retruco al último 4 (error que marcó Valentín el 26/12)
+    ("M6", "2027-01-02T15:00:00Z", "Veintiocho son mejores", "Por fin alguien quiere un envido: 25 contra 28. Y atrás viene el truco 🃏👀", "¿Vos querías el truco?", ["28 en mesa", "parda"]),
 ]
 out = []
 for i, f, t, x, p, tg in S:
