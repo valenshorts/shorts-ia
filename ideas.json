@@ -5738,6 +5738,30 @@
     "desde": "2026-12-30"
   },
   {
+    "id": "243",
+    "title": "Consejo absurdo: si tu gimnasio te toca el timbre",
+    "yt_title": "Qué hacer si tu gimnasio te busca 🏋️",
+    "narration": "Si tu gimnasio te extraña y te toca el timbre, escondete, gil. La mayoría paga la cuota y no va nunca. Mamertos. Esto es un error. Primero: mandá a un lobo marino con tu carnet. Segundo: hacé pesas con un sánguche en cada mano. Tercero: convencé a la cinta de correr de que se siente. Listo. El gimnasio no te busca más: se quedó con el lobo marino. Y está más marcado que vos, sorete.",
+    "descripcion": "Tu gimnasio te extraña y te toca el timbre. Tranquilo: son tres pasos y un lobo marino.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_gimnasio"
+      }
+    ],
+    "tags": [
+      "gimnasio",
+      "lobo marino",
+      "pesas"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-30"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
