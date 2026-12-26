@@ -15,4 +15,7 @@ esca=dict(c='escarabajo_nuevo',de='escarabajo_bombardero_1512',title='El escarab
 estr=dict(c='estrella_nueva',de='estrella_de_mar_0812',title='La estrella de mar no tiene cerebro y come con el estómago afuera (papel nuevo)',yt='No tiene cerebro ni sangre, y vive igual ⭐',tags=['estrella de mar','mar','animales','curiosidades','humor'],q='¿A quién le mandás este video?',hl=['cerebro','sangre'],
  tt='Este bicho no tiene cerebro ni sangre, ve con las patas y saca el estómago por la boca para comer ⭐ Y vive lo más pancho. ¿A quién conocés que ande igual, sin cerebro y feliz? #estrellademar #mar #animales #datoscuriosos #boludatos #argentina',
  mini=['1.7','NO TIENE','CEREBRO'],nom='Estrella de mar',tema='3115cf23',nt='Surfing (Komiku)',recorte='Entera, sin recortes.'),
+pato=dict(c='pato_nuevo',de='pato_zambullidor_1512',title='El pato zambullidor argentino la tiene más larga que el cuerpo (papel nuevo)',yt='Es argentino y tiene un récord mundial 🦆📏',tags=['pato','argentina','cordoba','aves','curiosidades'],q='¿A qué amigo le mandás este video?',hl=['larga','cepillo'],
+ tt='Este bicho es argentino, lo midieron en Córdoba y tiene un récord mundial 🦆📏 Y la pata le puso candado, por las dudas. ¿A qué amigo agrandado le mandás este video? #pato #cordoba #animales #datoscuriosos #boludatos #argentina',
+ mini=['4.4','¿CUÁNTO','LE MIDE?'],nom='Pato zambullidor',tema='d87e71f4',nt='Balkan Gypsy Party (John Bartmann)',recorte='Entero, sin recortes. Nunca se dibuja el órgano: siempre metro, tirabuzón, manguera o escoba.'),
 )
