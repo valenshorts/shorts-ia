@@ -1,4 +1,4 @@
-# Estado automático (26/12 15:34)
+# Estado automático (26/12 15:46)
 
 **Próximo id libre: 246**  ·  próximo día libre en YouTube: 2026-12-28
 
@@ -13,13 +13,13 @@ No publicar nunca: 135, 136, 140
 ## TikTok (programados a mano)
 - 26/12: 19:00 ballena_azul | 21:30 gusano_bobbit
 - 27/12: 13:00 hormiga_bala | 19:00 pato_zambullidor | 21:30 chinche
-- 28/12: 13:00 bonobo | 19:00 bagre | 21:30 zorro_gris
+- 28/12: 13:00 bonobo | 19:00 **vacío** | 21:30 zorro_gris
 - 29/12: 13:00 conejo | 19:00 oso_wojtek | 21:30 tigre
 - 30/12: 13:00 elefante | 19:00 lobo_marino | 21:30 toro
 - 31/12: 13:00 chancho | 19:00 pulpo_paul | 21:30 balano
 - 01/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
 - 02/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 6
+Huecos en los próximos 8 días: 7
 
 ## Otras colas
 Instagram: 5 en cola (217, 212, 220, 213, 221)
@@ -56,4 +56,4 @@ Todo OK
 22. 25/12 25/12 Vaquita (223): SOLO TikTok por pedido de Valentín (sacada de YouTube e Instagram; está en no_ig de tiktok_programados.json). La primera versión no le gustó por lenta; la rápida de 14 s la sube él desde Crear con el sonido oficial. Reemplaza la nota anterior de la vaquita.
 23. 25/12 PRÓXIMA TANDA DE TIKTOK: poner la miniatura propia desde el Chrome de Valentín (aprobado 25/12). Pasos en 'tt archivo' (d = portada, e = programar). Probar con un video primero. La vaquita 223 no tiene miniatura: hacerla antes.
 24. 26/12 26/12 Tanda 224-245 aprobada por Valentin: 12 bichos y 10 consejos en papel nuevo, en cola de YouTube e Instagram del 27/12 al 06/01 (lamprea 209 paso al 01/01). TikTok: 12 bichos + pato y bagre ESPERAN a que prenda la compu (Chrome 462c); horarios 27/12 21:30 al 31/12 21:30, un hueco por video, en el orden 224-235. Antes de subir pato y bagre mirar si ya estan en TikTok Studio.
-25. 26/12 26/12: TikTok, 13 de 14 programados y vistos en TikTok Studio (pato 27/12 19:00 y los 12 bichos del 27/12 21:30 al 31/12 21:30). FALTA el bagre del 28/12 19:00: figura en el registro pero NO esta en TikTok; espera el OK de Valentin por el nombre de un pedazo del archivo.
+25. 26/12 26/12: TikTok de la tanda LISTO: 13 programados y vistos en TikTok Studio (pato 27/12 19:00 y los 12 bichos hasta el 31/12 21:30). El bagre (198) NO va mas a TikTok: Valentin dijo que ya se habia subido y se lo censuraron. El 28/12 19:00 queda vacio a proposito: no mover otro ahi sin que lo pida.
