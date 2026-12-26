@@ -103,6 +103,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 255 | zangano_nuevo (zang), clásico rehecho, SIN ENCOLAR | Breeze Funk (Malaventura) (a83d0dcc) | A |
 | 256 | perezoso_nuevo (pere), clásico rehecho, SIN ENCOLAR | Lost In The Jungle (HoliznaCC0) (d8b110b4) | A |
 | 257 | jirafa_nueva (jira), clásico rehecho, SIN ENCOLAR | Bouncy Gypsy Beats (John Bartmann) (170fd4e9) | A |
+| 258 | moscardon_nuevo (ura), clásico rehecho, SIN ENCOLAR | Shake Dem Hips (Irockus) (ca8600d5) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;

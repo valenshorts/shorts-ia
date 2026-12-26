@@ -27,4 +27,7 @@ pere=dict(c='perezoso_nuevo',de='perezoso_puteado',title='El perezoso baja una v
 jira=dict(c='jirafa_nueva',de='jirafa_puteada',title='La jirafa nace cayendo de dos metros y duerme media hora por día (papel nuevo)',yt='Nace y se cae de dos metros, pobre 🦒',tags=['jirafa','sabana','animales','curiosidades','humor'],q='¿Quién duerme menos que vos?',hl=['cuello','lengua'],
  tt='Este bicho tiene la lengua negra de medio metro, duerme media hora por día y nace cayéndose de dos metros 🦒 ¿Vos cuánto dormís en época de exámenes? #jirafa #sabana #animales #datoscuriosos #boludatos #argentina',
  mini=['14.6','¡QUÉ LENGUA','NEGRA!'],nom='Jirafa',tema='170fd4e9',nt='Bouncy Gypsy Beats (John Bartmann)',recorte='Entero, sin recortes.'),
+ura=dict(c='moscardon_nuevo',de='moscardon_1512',title='El ura, el moscardón que te usa de incubadora (papel nuevo)',yt='Te mete un inquilino debajo de la piel 🪰',tags=['ura','moscardon','insectos','curiosidades','humor'],q='¿Lo conocías con otro nombre?',hl=['mosquito','piel'],
+ tt='Este bicho usa a un mosquito de delivery para meterte un inquilino debajo de la piel 🪰 En el norte le dicen ura ¿Cómo le dicen en tu provincia? #ura #insectos #animales #datoscuriosos #boludatos #argentina',
+ mini=['19.6','INQUILINO','BAJO LA PIEL'],nom='Moscardon ura',tema='ca8600d5',nt='Shake Dem Hips (Irockus)',recorte='Entero, sin recortes.'),
 )
