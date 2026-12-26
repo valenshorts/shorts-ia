@@ -1,0 +1,289 @@
+{
+ "id": "241",
+ "title": "Consejo absurdo: si tu suegra vive en tu placard",
+ "formato": "consejo",
+ "nota": "Consejo absurdo en papel nuevo (tanda hasta el 31/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "problema",
+   "text": "Si tu suegra vive adentro de tu placard, no abras, gil de goma."
+  },
+  {
+   "key": "mayoria",
+   "text": "La mayoría se hace el dormido. Cagones."
+  },
+  {
+   "key": "error",
+   "text": "Esto es un error."
+  },
+  {
+   "key": "paso1",
+   "text": "Primero: llamá a un tigre y presentáselo."
+  },
+  {
+   "key": "paso2",
+   "text": "Segundo: escondete atrás de un sanguchito de miga."
+  },
+  {
+   "key": "paso3",
+   "text": "Tercero: poné cumbia hasta que el placard baile."
+  },
+  {
+   "key": "cierre",
+   "text": "Listo. El tigre se fue llorando, y tu suegra se quedó. Ahora el que vive en el placard sos vos, cagón."
+  }
+ ],
+ "keywords": [
+  "suegra",
+  "tigre",
+  "cumbia"
+ ],
+ "caption_replace": [
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "garchar",
+   "g*rchar"
+  ],
+  [
+   "putear",
+   "p*tear"
+  ],
+  [
+   "pija",
+   "p*ja"
+  ],
+  [
+   "cogen",
+   "c*gen"
+  ],
+  [
+   "cogieron",
+   "c*gieron"
+  ],
+  [
+   "coge",
+   "c*ge"
+  ],
+  [
+   "cogés",
+   "c*gés"
+  ],
+  [
+   "coger",
+   "c*ger"
+  ],
+  [
+   "cagaron",
+   "c*garon"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "cagones",
+   "c*gones"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Consejo absurdo: si tu suegra vive en tu placard",
+  "yt_title": "Qué hacer si tu suegra vive en tu placard 🚪",
+  "narration": "Si tu suegra vive adentro de tu placard, no abras, gil de goma. La mayoría se hace el dormido. Cagones. Esto es un error. Primero: llamá a un tigre y presentáselo. Segundo: escondete atrás de un sanguchito de miga. Tercero: poné cumbia hasta que el placard baile. Listo. El tigre se fue llorando, y tu suegra se quedó. Ahora el que vive en el placard sos vos, cagón.",
+  "descripcion": "Tu suegra vive adentro de tu placard. Tranquilo: son tres pasos, un tigre y mucha cumbia.",
+  "scenes": [
+   {
+    "image": "cartoon consejo_suegra"
+   }
+  ],
+  "tags": [
+   "suegra",
+   "placard",
+   "tigre"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [
+   "error"
+  ],
+  "question": "¿Qué otro problema absurdo te resuelvo?",
+  "solo_youtube": true,
+  "desde": "2026-12-29"
+ }
+}
