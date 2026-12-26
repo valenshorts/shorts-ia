@@ -1,0 +1,34 @@
+{
+ "caso": {
+  "id": "copa-iphone",
+  "guion": "copa",
+  "motor": "webkit",
+  "w": 390,
+  "h": 664,
+  "dpr": 2,
+  "pts": [
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    2,
+    14
+   ]
+  ]
+ },
+ "errores": [],
+ "avisos": {},
+ "notas": [
+  "LA COPA · CUARTOS DE FINAL Este es tu camino El Nuevo quedó afuera: se quedó actualizando. Cuartos 😎 Vos Ventarrón Veterano Gasolero Calculador Chamuyero Memoriosa Calladita Semi … … … … Final … … Jugar cuartos contra El Ventarrón Empezar otra copa",
+  "al volver: LA COPA · CUARTOS DE FINAL Este es tu camino El Nuevo quedó afuera: se quedó actualizando. Cuartos 😎 Vos Ventarrón Veterano Gasolero Calculador Chamuyero Memoriosa Calladita Semi … … … … Final … … Seguir cuartos de final: van 13 a 5 Empezar otra copa",
+  "LA COPA · SEMIFINAL Pasaste a la semifinal Le ganaste 16 a 6 a El Ventarrón. “Me calmaron el viento.” Cuartos 😎 Vos 16 Ventarrón 6 Veterano 10 Gasolero 16 Calculador 11 Chamuyero 16 Memoriosa 16 Calladita 7 Semi 😎 Vos Gasolero Chamuyero Memoriosa Final … … Jugar la semifinal contra El Gasolero Empezar otra copa",
+  "LA COPA · FINAL Pasaste a la final Le ganaste 15 a 2 a El Gasolero. “Quebré.” Cuartos 😎 Vos 16 Ventarrón 6 Veterano 10 Gasolero 16 Calculador 11 Chamuyero 16 Memoriosa 16 Calladita 7 Semi 😎 Vos 15 Gasolero 2 Chamuyero 1 Memoriosa 15 Final 😎 Vos Memoriosa Jugar la final contra La Memoriosa Empezar otra copa",
+  "LA COPA Llegaste a la final La Memoriosa te ganó 16 a 3. “Capítulo cerrado.” Cuartos 😎 Vos 16 Ventarrón 6 Veterano 10 Gasolero 16 Calculador 11 Chamuyero 16 Memoriosa 16 Calladita 7 Semi 😎 Vos 15 Gasolero 2 Chamuyero 1 Memoriosa 15 Final 😎 Vos 3 Memoriosa 16 WhatsApp Compartir Copiar Jugar otra copa Volver al inicio Copas ganadas: 0 de 1.",
+  "https://wa.me/?text=Llegué hasta la final de la copa de truco contra la IA. Me sacó La Memoriosa 16 a 3. ¿Vos la ganás?\nhttps://proyectotruco.vercel.app/#/copa"
+ ]
+}
