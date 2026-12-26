@@ -106,6 +106,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 258 | moscardon_nuevo (ura), clásico rehecho, SIN ENCOLAR | Shake Dem Hips (Irockus) (ca8600d5) | A |
 | 259 | pepino_nuevo (pepi), clásico rehecho, SIN ENCOLAR | Back In The 80s (HoliznaCC0) (e97672ca) | A |
 | 260 | pez_gota_nuevo (gota), clásico rehecho, SIN ENCOLAR | Bohemian Groove (HoliznaCC0) (b80b2fb9) | A |
+| 261 | pollo_mike_nuevo (poll), clásico rehecho, SIN ENCOLAR | Dirty shoes blues (Loyalty Freak Music) (aac366cb) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;

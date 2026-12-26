@@ -36,4 +36,7 @@ pepi=dict(c='pepino_nuevo',de='pepino_de_mar_0812',title='El pepino de mar respi
 gota=dict(c='pez_gota_nuevo',de='pez_gota_1512',title='El pez gota no es feo, lo deformamos nosotros (papel nuevo)',yt='El más feo del mundo es culpa tuya 🐟',tags=['pez gota','blobfish','mar','animales','humor'],q='¿Vos cómo te ves un domingo?',hl=['feo','presión'],
  tt='Este bicho ganó el premio al más feo del mundo y la culpa es nuestra: allá abajo es un pez normal 🐟 ¿Vos cómo te ves un domingo a la mañana? #pezgota #blobfish #animales #datoscuriosos #boludatos #argentina',
  mini=['0.9','ES FEO POR','TU CULPA'],nom='Pez gota',tema='b80b2fb9',nt='Bohemian Groove (HoliznaCC0)',recorte='Entero, sin recortes.'),
+poll=dict(c='pollo_mike_nuevo',de='pollo_mike_1512',title='Mike, el pollo que vivió un año y medio sin cabeza (papel nuevo)',yt='Vivió 18 meses sin cabeza y salió de gira 🐔',tags=['pollo mike','historia','animales','curiosidades','humor'],q='¿A vos te festejaron el cumpleaños?',hl=['cabeza','festival'],
+ tt='Este bicho vivió un año y medio SIN CABEZA, salió de gira y tiene su propio festival 🐔 ¿A vos te festejaron el último cumpleaños? #pollo #mike #animales #datoscuriosos #boludatos #argentina',
+ mini=['15.0','SIN CABEZA','Y CANCHERO'],nom='Pollo Mike',tema='aac366cb',nt='Dirty shoes blues (Loyalty Freak Music)',recorte='Entero, sin recortes.'),
 )
