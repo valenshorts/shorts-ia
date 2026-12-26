@@ -91,6 +91,9 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 243 | consejo_gimnasio (gimn), YouTube e Instagram | tema e97672ca | tanda 25/12 |
 | 244 | consejo_espejo (espe), YouTube e Instagram | tema b80b2fb9 | tanda 25/12 |
 | 245 | consejo_2026 (anio), YouTube e Instagram | tema d87e71f4 | tanda 25/12 |
+| 246 | mosca_nueva (mosc), clásico rehecho | Make Funk (59e9467f) | A |
+| 247 | cucaracha_nueva (cuc2), clásico rehecho | Secret Agent Rock (57cab530) | A |
+| 248 | panda_nuevo (pand2), clásico rehecho | Robot Gypsy Jazz (a2a61a2b) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
@@ -123,3 +126,15 @@ Orden: `prep3.py <corto>` (tiempos, subtítulos y html) → `filmar.sh` → `arm
 **Acentos de la voz (26/12, Valentín):** en la chinche "aguanta" sonaba "aguantá". El reconocedor de voz NO lo detecta: hay que mirar el tono de cada sílaba.
 Si la sílaba tónica queda grave y pareja y el tono salta en la última, suena aguda. Evitar en el guion verbos que cambian de sentido con el acento
 (aguanta/aguantá, banca sin "te", levanta/levantá) al principio de una frase. Para cambiar una sola frase: carpeta temporal con esas líneas y el workflow "Voz sola".
+
+## Clásicos rehechos (26/12, Valentín: "resubí a todos los que les fue bien, sin gastar voces")
+Criterio: 100 mil vistas o más en TikTok o en Instagram. Son videos NUEVOS (id y carpeta propios, base `<carpeta>_2612`); los viejos no se borran.
+Hechos: 246 mosca, 247 cucaracha, 248 panda. **Faltan 13, en este orden:** calamar (383 mil TT), pez_payaso (305), anguila (207), escarabajo_bombardero (174),
+estrella_de_mar (161), pato_zambullidor (215 mil IG), zangano (205 mil IG), perezoso (146), jirafa (133), moscardon/ura (121), pepino_de_mar (115), pez_gota (109), pollo_mike (100).
+La mosca y la estrella de mar NUNCA salieron en YouTube ni en Instagram.
+1. Taller: copiar `2d/`, `sonido/` a /home/claude/m; `musica/` a /home/claude/mus/b; bajar temas a /home/claude/mus/t (sel.json); efectos con earshot s.json … s7.json (s7 = los que faltaban).
+2. `voz/<corto>.mez.m4a` = voz.m4a vieja (o `.sola.m4a` si ya hay voz_sola) y `voz/<corto>.json` = timeline. `python3 sep.py <corto>` saca la música vieja
+   con UVR-MDX-NET-Voc_FT.onnx (releases de k2-fsa/sherpa-onnx, etiqueta source-separation-models): cero ElevenLabs, ~1 min por video. En segundo plano se corta: correrlo adelante.
+3. `python3 prep4.py <corto> "claves" [segundo_de_corte]` (corta saludos personales o finales en loop: el pez payaso termina en "porque").
+4. `<corto>.js` con las piezas de `clas.js` (mosca `mos`, sánguche `sang`, mantel `mesa`) y de `pand2.js` (`pan`, `bosque`, `sorete`, `mano`, `bebe`); `hoja.sh` para mirar.
+5. `cues_<corto>.py`, `python3 armar4.py <corto> <tema> '[[palabra,escena,corrimiento,escena_que_vuelve,corr],…]'`, `mezcla2.py`, `filmar.sh`, `junta2.sh`.
