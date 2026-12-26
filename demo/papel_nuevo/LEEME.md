@@ -95,6 +95,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 247 | cucaracha_nueva (cuc2), clásico rehecho | Secret Agent Rock (57cab530) | A |
 | 248 | panda_nuevo (pand2), clásico rehecho | Robot Gypsy Jazz (a2a61a2b) | A |
 | 249 | calamar_nuevo (cala), clásico rehecho, SIN ENCOLAR | Pirates libertaires (Komiku) (858efd34) | A |
+| 250 | pez_payaso_nuevo (paya), clásico rehecho, SIN ENCOLAR | Sambaal (Malaventura) (2d865ba9) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
