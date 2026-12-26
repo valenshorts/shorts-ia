@@ -144,8 +144,10 @@ Si la sílaba tónica queda grave y pareja y el tono salta en la última, suena 
 Criterio: 100 mil vistas o más en TikTok o en Instagram. Son videos NUEVOS (id y carpeta propios, base `<carpeta>_2612`); los viejos no se borran.
 En cola de YouTube/Instagram: 246 mosca (28/12), 247 cucaracha (29/12), 248 panda (30/12), 249 calamar (7/1), 250 pez payaso (8/1), 251 anguila (9/1). OK de Valentín 26/12.
 TikTok de esos seis: cuando avise que prendió la compu (mosca 28/12 19:00, cucaracha 1/1 19:00, panda 2/1 19:00, calamar 2/1 13:00, pez payaso 3/1 13:00, anguila 4/1 13:00).
-Hechos SIN ENCOLAR (Valentín todavía no los vio): 252 escarabajo, 253 estrella, 254 pato, 255 zángano, 256 perezoso.
-**Faltan 5, en este orden:** jirafa (133 mil TT), moscardon/ura (121), pepino_de_mar (115), pez_gota (109), pollo_mike (100).
+**Los 13 clásicos están hechos.** SIN ENCOLAR NI PROGRAMAR hasta que Valentín los vea y diga que sí: 252 escarabajo, 253 estrella, 254 pato, 255 zángano, 256 perezoso, 257 jirafa, 258 moscardón (ura), 259 pepino, 260 pez gota, 261 pollo Mike.
+Propuesta (TikTok 13:00, uno por día; YouTube/IG): escarabajo 5/1 y 10/1, estrella 6/1 y 11/1, perezoso 7/1 y 12/1, zángano 8/1 y 13/1, ura 9/1 y 14/1, jirafa 10/1 y 15/1, pez gota 11/1 y 16/1, pepino 12/1 y 17/1, pato 13/1 y 18/1 (lejos del pato viejo del 27/12), pollo Mike 14/1 y 19/1. TikTok deja programar hasta 10 días para adelante.
+Para encolar: copiar demo/plugin/<c>/video.mp4 a manual/<id>.mp4 y agregar la idea del storyboard a ideas.json con "id" y "desde" (como el commit 80801ce).
+Dibujos nuevos para reusar: jirz.js (jirafa, vértebra, corazón, perro verde), uraz.js (moscardón, larva, mosquito, piel en corte, Sudamérica, valija, panceta), pepz.js (pepino, pez perla, pez grande, faroles, billetes), gotz.js (pez gota, pez normal, urna, submarino, red), polz.js (pollo sin cabeza, cabeza suelta, granjero, gotero, jeringa, micro).
 La mosca y la estrella de mar NUNCA salieron en YouTube ni en Instagram.
 1. Taller: copiar `2d/`, `sonido/` a /home/claude/m; `musica/` a /home/claude/mus/b; bajar temas a /home/claude/mus/t (sel.json); efectos con earshot s.json … s7.json (s7 = los que faltaban).
 2. `voz/<corto>.mez.m4a` = voz.m4a vieja (o `.sola.m4a` si ya hay voz_sola) y `voz/<corto>.json` = timeline. `python3 sep.py <corto>` saca la música vieja
