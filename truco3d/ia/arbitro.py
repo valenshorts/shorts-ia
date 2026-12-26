@@ -14,6 +14,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 from partido import rank, nombre, envido, num  # mismas reglas que el resto del pipeline
+from cerebro import al_ultimo_4
 
 J = ("claude", "gpt")
 OTRO = {"claude": "gpt", "gpt": "claude"}
@@ -39,6 +40,8 @@ Reglas (las de siempre):
   "el envido está primero" cantando envido / real envido / falta envido: se resuelve el envido y después respondés el truco.
 - Truco 2, retruco 3, vale cuatro 4. No querido: el que cantó se lleva lo anterior (truco no querido = 1).
   Solo puede subir el que tiene el quiero (el que aceptó el último canto).
+- Al último 4 no se le canta: si el rival ya tiró su última carta y es un 4, no podés cantar truco, retruco ni vale
+  cuatro. Tirás tu carta y listo.
 - Bazas: gana la mano el que gana 2. Parda en la primera: define la segunda. Ganaste la primera y empatás otra: ganás vos.
   Todo pardo: gana el mano. El que gana una baza sale en la siguiente.
 - Irse al mazo: el rival se lleva lo que vale la mano (1 si no hay truco querido; +1 si te vas en la primera baza sin
@@ -458,7 +461,8 @@ class Mano:
             legales = [f"tirar {c} ({nombre(c)})" for c in self.quedan[q]]
             if self.puede_envido(q):
                 legales += ["cantar envido", "cantar real envido", "cantar falta envido"]
-            if self.truco_nivel == 0 or (self.truco_quiero == q and self.truco_nivel < 3):
+            if (self.truco_nivel == 0 or (self.truco_quiero == q and self.truco_nivel < 3)) \
+                    and not al_ultimo_4(self.nb(), [self.baza_actual.get(OTRO[q])]):
                 legales.append(f"cantar {TRUCOS[self.truco_nivel].lower()}")
             legales.append("irse al mazo")
             d = self.preguntar(q, "Te toca jugar.", legales)

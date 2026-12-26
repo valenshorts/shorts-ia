@@ -23,6 +23,12 @@ def rank(c):
         return esp[c]
     return {3: 10, 2: 9, 1: 8, 12: 7, 11: 6, 10: 5, 7: 4, 6: 3, 5: 2, 4: 1}[num(c)]
 
+def al_ultimo_4(nb, rivales):
+    """Regla de Valentín (16/12 y 26/12): al último 4 no se le canta truco (ni retruco ni vale cuatro). Si en la tercera
+    baza los rivales ya tiraron todos y lo mejor que pusieron es un 4, se tira la carta y listo.
+    nb: bazas terminadas; rivales: la carta que tiró cada rival en esta baza (None si todavía no tiró)."""
+    return nb == 2 and all(rivales) and max(rank(c) for c in rivales) == 1
+
 def envido(m):
     v = lambda c: 0 if num(c) >= 10 else num(c)
     best = max(v(c) for c in m)

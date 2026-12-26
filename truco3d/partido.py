@@ -202,6 +202,8 @@ class Mano:
         """quien, en su turno y antes de tirar, puede cantar (o subir) el truco."""
         if self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != quien) or self.ganador:
             return
+        if CB.al_ultimo_4(len(self.bazas), [self.baza_actual.get(OTRO[quien])]):
+            return
         p = PERS[quien]
         umbral = [p["truco"], p["retruco"], p["vale4"]][self.truco_nivel]
         v = self.eval_truco(quien)
@@ -542,6 +544,8 @@ class ManoCerebro(Mano):
 
     def ronda_truco(self, quien):
         if self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != quien) or self.ganador:
+            return
+        if CB.al_ultimo_4(len(self.bazas), [self.baza_actual.get(OTRO[quien])]):
             return
         if self.truco_nivel >= 1 and not self.puede_subir(quien):
             return
