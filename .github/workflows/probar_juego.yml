@@ -1,0 +1,44 @@
+name: Probar el juego web
+on:
+  push:
+    branches: [web-pruebas]
+permissions:
+  contents: read
+concurrency:
+  group: probar-juego
+  cancel-in-progress: true
+jobs:
+  casos:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "lista=$(jq -c . pruebas/casos.json)" >> "$GITHUB_OUTPUT"
+  probar:
+    needs: casos
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        caso: ${{ fromJson(needs.casos.outputs.lista) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.56.0 >/dev/null
+          npx playwright install --with-deps ${{ matrix.caso.motor }} >/dev/null 2>&1
+      - run: |
+          (cd sitio_jugale_ia && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 1
+          cp -r pruebas /tmp/pw/ && cd /tmp/pw && CASO='${{ toJson(matrix.caso) }}' SALIDA=$GITHUB_WORKSPACE/salida node pruebas/${{ matrix.caso.guion }}.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.caso.id }}
+          path: salida
+          retention-days: 5

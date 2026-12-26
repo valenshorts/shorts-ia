@@ -1,0 +1,68 @@
+[
+ {
+  "id": "pant-iphone",
+  "guion": "pantallas",
+  "motor": "webkit",
+  "w": 390,
+  "h": 844,
+  "dpr": 2
+ },
+ {
+  "id": "pant-compu",
+  "guion": "pantallas",
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768
+ },
+ {
+  "id": "p-iph-nuevo15",
+  "guion": "partido",
+  "motor": "webkit",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "rival": "nuevo",
+  "meta": 15
+ },
+ {
+  "id": "p-and-vet30",
+  "guion": "partido",
+  "motor": "chromium",
+  "w": 360,
+  "h": 740,
+  "dpr": 2,
+  "rival": "veterano",
+  "meta": 30,
+  "flor": true
+ },
+ {
+  "id": "p-compu-vet15",
+  "guion": "partido",
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768,
+  "rival": "veterano",
+  "meta": 15
+ },
+ {
+  "id": "p-compu-nuevo30",
+  "guion": "partido",
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768,
+  "rival": "nuevo",
+  "meta": 30,
+  "flor": true
+ },
+ {
+  "id": "p-chico-nuevo15",
+  "guion": "partido",
+  "motor": "webkit",
+  "w": 375,
+  "h": 667,
+  "dpr": 2,
+  "rival": "nuevo",
+  "meta": 15,
+  "flor": true
+ }
+]
