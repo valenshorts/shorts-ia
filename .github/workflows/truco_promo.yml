@@ -31,7 +31,9 @@ jobs:
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_TOKEN_TRUCO: ${{ secrets.IG_TOKEN_TRUCO }}
         run: |
           pip install -q google-api-python-client google-auth
           set -a; . truco3d/canal/promo.env; set +a
           python truco3d/canal/promo_sitio.py
+          if [ -n "${VER_IG:-}" ]; then python truco3d/canal/ver_ig.py; fi
