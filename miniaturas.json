@@ -427,5 +427,12 @@
       "TE HIERVE",
       "LA CARA"
     ]
+  },
+  "253": {
+    "t": 1.7,
+    "texto": [
+      "NO TIENE",
+      "CEREBRO"
+    ]
   }
 }

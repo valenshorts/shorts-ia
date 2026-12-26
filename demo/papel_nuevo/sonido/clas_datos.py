@@ -12,4 +12,7 @@ angu=dict(c='anguila_nueva',de='anguila_1512',title='La anguila: nadie la vio re
 esca=dict(c='escarabajo_nuevo',de='escarabajo_bombardero_1512',title='El escarabajo bombardero tira chorros a cien grados con la cola (papel nuevo)',yt='Te tira un chorro a 100 grados con la cola 🪲💨',tags=['escarabajo bombardero','insectos','sapo','animales','curiosidades'],q='¿A quién le mandarías uno de estos?',hl=['chorro','hirviendo'],
  tt='Este bicho te tira un chorro a casi 100 grados con la cola, apunta para donde quiere y hasta sale vivo de la panza de un sapo 🪲💨 Vos no le ganás ni al chinchón a tu abuela. ¿A quién le mandarías uno de regalo? #escarabajo #insectos #animales #datoscuriosos #boludatos #argentina',
  mini=['1.75','TE HIERVE','LA CARA'],nom='Escarabajo bombardero',tema='813bf2df',nt='Western ShowDown (HoliznaCC0)',recorte='Entero, sin recortes.'),
+estr=dict(c='estrella_nueva',de='estrella_de_mar_0812',title='La estrella de mar no tiene cerebro y come con el estómago afuera (papel nuevo)',yt='No tiene cerebro ni sangre, y vive igual ⭐',tags=['estrella de mar','mar','animales','curiosidades','humor'],q='¿A quién le mandás este video?',hl=['cerebro','sangre'],
+ tt='Este bicho no tiene cerebro ni sangre, ve con las patas y saca el estómago por la boca para comer ⭐ Y vive lo más pancho. ¿A quién conocés que ande igual, sin cerebro y feliz? #estrellademar #mar #animales #datoscuriosos #boludatos #argentina',
+ mini=['1.7','NO TIENE','CEREBRO'],nom='Estrella de mar',tema='3115cf23',nt='Surfing (Komiku)',recorte='Entera, sin recortes.'),
 )

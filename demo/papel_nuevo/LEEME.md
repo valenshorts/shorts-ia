@@ -98,6 +98,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 250 | pez_payaso_nuevo (paya), clásico rehecho, SIN ENCOLAR | Sambaal (Malaventura) (2d865ba9) | A |
 | 251 | anguila_nueva (angu), clásico rehecho, SIN ENCOLAR | High on Loungin' (Wax Lyricist) (53597ace) | A |
 | 252 | escarabajo_nuevo (esca), clásico rehecho, SIN ENCOLAR | Western ShowDown (HoliznaCC0) (813bf2df) | A |
+| 253 | estrella_nueva (estr), clásico rehecho, SIN ENCOLAR | Surfing (Komiku) (3115cf23) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
