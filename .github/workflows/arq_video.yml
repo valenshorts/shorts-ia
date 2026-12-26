@@ -1,0 +1,156 @@
+name: Arquitectura 3D (video completo)
+# Corre cuando cambia arquitectura3d/render.txt (lo escribe `arq.py mandar`): "video muestras cuadros corrida_anterior hora".
+# Video entero: render en 17 maquinas, textos, musica, efectos, portada y control. Queda en el release arq-<video>.
+# Solo unos cuadros ("300:334") sin corrida anterior: una hoja con esos cuadros en calidad final.
+# Solo unos cuadros con corrida anterior: rehace esos y arma el video entero de nuevo.
+on:
+  push:
+    branches: [arq-prueba, claude/arq-menos-uso]
+    paths: [arquitectura3d/render.txt]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: arq_video
+  cancel-in-progress: false
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      v: ${{ steps.p.outputs.v }}
+      s: ${{ steps.p.outputs.s }}
+      c: ${{ steps.p.outputs.c }}
+      sobre: ${{ steps.p.outputs.sobre }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /arquitectura3d/*
+            !/arquitectura3d/publicar/
+      - id: p
+        run: |
+          read V S C R _ < arquitectura3d/render.txt
+          [[ $V =~ ^v[0-9]+$ && $S =~ ^[0-9]+$ && $C =~ ^(-|[0-9]+:[0-9]+)$ && $R =~ ^(-|[0-9]+)$ ]] || { echo "render.txt mal escrito"; exit 1; }
+          printf 'v=%s\ns=%s\nc=%s\nsobre=%s\n' $V $S $C $R >> $GITHUB_OUTPUT
+          if [ $C = - ] || [ $R != - ]; then
+            [ -d arquitectura3d/a ] || { echo "::error::Falta la carpeta de efectos arquitectura3d/a"; exit 1; }
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo mkdir -p /home/claude; sudo ln -s $PWD/arquitectura3d /home/claude/arqtest
+          pip install -q playwright==1.63.0; playwright install --with-deps chromium > /dev/null
+          cd arquitectura3d; npm i --silent --no-save three@0.170.0 esbuild@0.25.0
+          python3 arq.py chequear ${{ steps.p.outputs.v }}
+          python3 armar.py ${{ steps.p.outputs.v }}; python3 exportar.py ${{ steps.p.outputs.v }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escena
+          path: arquitectura3d/${{ steps.p.outputs.v }}/esc.xz
+          retention-days: 14
+          compression-level: 0
+  render:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+    env:
+      V: ${{ needs.preparar.outputs.v }}
+      C: ${{ needs.preparar.outputs.c }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /arquitectura3d/blend7.py
+            /arquitectura3d/v*/
+      - uses: actions/download-artifact@v4
+        with:
+          name: escena
+          path: arquitectura3d/${{ needs.preparar.outputs.v }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q bpy==5.3.1 numpy
+      - run: |
+          set -o pipefail
+          F=${{ matrix.k }}/17
+          if [ $C != - ]; then F=$(( ${C%:*} + ${{ matrix.k }} )):${C#*:}:17; fi
+          python3 -W ignore arquitectura3d/blend7.py arquitectura3d/$V/esc.xz out $F 810 1440 ${{ needs.preparar.outputs.s }} 2>&1 | tee log.txt | grep -E "^[0-9]+ [0-9.]+$|rror|total|armado"
+          grep -q "^total" log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-${{ matrix.k }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 5
+          compression-level: 0
+  montar:
+    needs: [preparar, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      V: ${{ needs.preparar.outputs.v }}
+      C: ${{ needs.preparar.outputs.c }}
+      SOBRE: ${{ needs.preparar.outputs.sobre }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /arquitectura3d/*
+            !/arquitectura3d/publicar/
+            /demo/b3d/arq_v*/
+            /music.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: escena
+          path: arquitectura3d/${{ needs.preparar.outputs.v }}
+      - if: env.SOBRE != '-'
+        uses: actions/download-artifact@v4
+        with:
+          name: base
+          path: arquitectura3d/${{ needs.preparar.outputs.v }}/base
+          run-id: ${{ needs.preparar.outputs.sobre }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c-*
+          path: arquitectura3d/${{ needs.preparar.outputs.v }}/base
+          merge-multiple: true
+      - run: sudo apt-get update -q > /dev/null; sudo apt-get install -y -q ffmpeg > /dev/null; mkdir -p sal
+      - name: Hoja de prueba
+        if: env.C != '-' && env.SOBRE == '-'
+        run: |
+          mkdir h; i=0; for f in $(ls arquitectura3d/$V/base/*.jpg | awk '{a[NR]=$0} END{n=NR<12?NR:12; for(j=0;j<n;j++) print a[int(j*NR/n)+1]}'); do cp $f h/$(printf %02d $i).jpg; i=$((i+1)); done
+          ffmpeg -v error -framerate 1 -i h/%02d.jpg -vf scale=360:-2,tile=6x2 -frames:v 1 -q:v 3 sal/${V}_prueba.jpg
+      - name: Guardar los cuadros
+        if: env.C == '-' || env.SOBRE != '-'
+        uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: arquitectura3d/${{ needs.preparar.outputs.v }}/base/
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/setup-python@v5
+        if: env.C == '-' || env.SOBRE != '-'
+        with:
+          python-version: "3.13"
+      - name: Textos, sonido, portada y control
+        if: env.C == '-' || env.SOBRE != '-'
+        run: |
+          sudo mkdir -p /home/claude; sudo ln -s $PWD/arquitectura3d /home/claude/arqtest; sudo ln -s $PWD /home/claude/shorts-ia
+          pip install -q playwright==1.63.0 librosa==1.1.0 soundfile scipy numpy; playwright install --with-deps chromium > /dev/null
+          bash arquitectura3d/montar.sh $V sal
+          cat sal/${V}_control.txt >> $GITHUB_STEP_SUMMARY
+      - name: Publicar en el release
+        run: |
+          gh release view arq-$V -R $GITHUB_REPOSITORY > /dev/null 2>&1 || gh release create arq-$V -R $GITHUB_REPOSITORY --latest=false --title "arq-$V" --notes "Antes del ladrillo: salida automatica del video $V"
+          gh release upload arq-$V sal/* -R $GITHUB_REPOSITORY --clobber

@@ -1,0 +1,15 @@
+node_modules
+__pycache__
+package-lock.json
+v*/main.js
+v*/b.js
+v*/index.html
+v*/esc.xz
+v*/ov.js*
+v*/base/
+v*/cs/
+v*/voz.wav
+v*/mus.wav
+v*/mix.*
+v*/w*.mp4
+v*/w0*
