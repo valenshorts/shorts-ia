@@ -1344,7 +1344,7 @@ function alEvento(ev) {
     globo(ev.j, TEXTO_CANTO[ev.txt] || ev.txt);
     charla(ev.j, TEXTO_CANTO[ev.txt] || ev.txt);
     if (/^PRIMERO/.test(ev.txt)) { const e = $('#chapa' + (1 - ev.j)); if (e) e.textContent = ''; } // el truco quedó anulado
-    chapa(ev.j, { 'RETRUCO!': 'Retruco', 'VALE CUATRO!': 'Vale cuatro', 'ME VOY AL MAZO': 'Al mazo' }[ev.txt] || TEXTO_CANTO[ev.txt] || ev.txt);
+    chapa(ev.j, { 'RETRUCO!': 'Retruco', 'VALE CUATRO!': 'Vale cuatro', 'ME VOY AL MAZO': 'Al mazo', 'PRIMERO ENVIDO!': 'Envido', 'PRIMERO REAL ENVIDO!': 'Real envido', 'PRIMERO FALTA ENVIDO!': 'Falta envido' }[ev.txt] || TEXTO_CANTO[ev.txt] || ev.txt);
     if (CANTO_VOZ[ev.txt]) Sonido.voz(vozDe(ev.j), CANTO_VOZ[ev.txt]);
     if (/TRUCO|VALE|FLOR/.test(ev.txt)) Sonido.efecto('canto', { vol: .7 });
   }

@@ -197,5 +197,6 @@
 }
 @media (max-width:350px){.riv-frase{display:none}.ia-titulo{font-size:46px}.marcador-top .mt-meta{display:none}}
 /* los botones entran: en la compu en una sola fila; en el teléfono, en dos como mucho */
-@media (min-width:721px){.acciones.pills .fila-pill{gap:7px}.acciones.pills.muchas .fila-pill{flex-wrap:nowrap;justify-content:center}.acciones.pills.muchas .fila-pill .btn{padding-left:13px;padding-right:13px;font-size:14px}.acciones.pills.muchas .fila-pill.junta .btn{padding-left:9px;padding-right:9px;font-size:12.5px}}
+@media (min-width:721px){.acciones.pills .fila-pill{gap:7px}.acciones.pills.muchas .fila-pill{flex-wrap:nowrap;justify-content:center}.acciones.pills.muchas .fila-pill .btn{padding-left:13px;padding-right:13px;font-size:14px}.acciones.pills.muchas .fila-pill.junta .btn{padding-left:7px;padding-right:7px;font-size:12px}}
 @media (max-width:720px){.acciones.pills.muchas .fila-pill.junta{gap:5px}.acciones.pills.muchas .fila-pill.junta .btn{padding:11px 8px 10px;font-size:11.5px}}
+@media (min-width:721px){.paño:not(.p4)>.jugador.abajo .info{max-width:78px}.paño:not(.p4)>.jugador.abajo .chapa,.paño:not(.p4)>.jugador.abajo .tanto{white-space:normal;font-size:9.5px;line-height:1.15;border-radius:9px}}
