@@ -5714,6 +5714,30 @@
     "desde": "2026-12-29"
   },
   {
+    "id": "242",
+    "title": "Consejo absurdo: si tu GPS se ofendió con vos",
+    "yt_title": "Qué hacer si tu GPS se ofendió con vos 📍",
+    "narration": "Si tu GPS se ofendió y te manda a cualquier lado, no le grites, pelotudo. La mayoría baja la ventanilla y pregunta. Papafritas. Esto es un error. Primero: que maneje un conejo. Segundo: invitá a cenar a la barrera del peaje. Tercero: pedile indicaciones a una vaca, en inglés. Listo. Llegaste. A la casa de tu ex. Y el GPS dice: ha llegado a su destino, boludo.",
+    "descripcion": "Tu GPS se ofendió y te manda a cualquier lado. Tranquilo: son tres pasos y un conejo al volante.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_gps"
+      }
+    ],
+    "tags": [
+      "gps",
+      "auto",
+      "conejo"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-30"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
