@@ -69,6 +69,28 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 221 | consejo_microondas (solo YouTube) | Kaotik ice cream truck reggae (cbc2b7e5) | A |
 | 223 | vaquita_de_san_antonio, SOLO TIKTOK | sin música (sonido oficial Six Seven) | propio |
 | 222 | aranas (pedido de Juan Cruz, suscriptor) | Walk That Dog (US Army Blues, e4db575f) | A |
+| 224 | chinche (chin) | tema 57cab530 | tanda 25/12 |
+| 225 | bonobo (bono) | tema 2d865ba9 | tanda 25/12 |
+| 226 | zorro_gris (zorr) | tema 170fd4e9 | tanda 25/12 |
+| 227 | conejo (cone) | tema ca8600d5 | tanda 25/12 |
+| 228 | oso_wojtek (wojt) | tema 0290fe38 | tanda 25/12 |
+| 229 | tigre (tigr) | tema d8b110b4 | tanda 25/12 |
+| 230 | elefante (elef) | tema 59e9467f | tanda 25/12 |
+| 231 | lobo_marino (lobo) | tema 3115cf23 | tanda 25/12 |
+| 232 | toro (toro) | tema 813bf2df | tanda 25/12 |
+| 233 | chancho (chan) | tema a83d0dcc | tanda 25/12 |
+| 234 | pulpo_paul (paul) | tema a2a61a2b | tanda 25/12 |
+| 235 | balano (bala) | tema 858efd34 | tanda 25/12 |
+| 236 | consejo_papa_noel (noel), YouTube e Instagram | tema 82cbf487 | tanda 25/12 |
+| 237 | consejo_perro (perr), YouTube e Instagram | tema e4db575f | tanda 25/12 |
+| 238 | consejo_pan_dulce (pand), YouTube e Instagram | tema 7020953e | tanda 25/12 |
+| 239 | consejo_cama (cama), YouTube e Instagram | tema aac366cb | tanda 25/12 |
+| 240 | consejo_medias (medi), YouTube e Instagram | tema 5909b28e | tanda 25/12 |
+| 241 | consejo_suegra (sueg), YouTube e Instagram | tema cbc2b7e5 | tanda 25/12 |
+| 242 | consejo_gps (gps), YouTube e Instagram | tema 107c8120 | tanda 25/12 |
+| 243 | consejo_gimnasio (gimn), YouTube e Instagram | tema e97672ca | tanda 25/12 |
+| 244 | consejo_espejo (espe), YouTube e Instagram | tema b80b2fb9 | tanda 25/12 |
+| 245 | consejo_2026 (anio), YouTube e Instagram | tema d87e71f4 | tanda 25/12 |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
@@ -95,3 +117,9 @@ Desenfoque de movimiento: 6 pasadas por cuadro en `window.dibuja`. Antes de arma
 campañas: video MUDO (sin pista de audio), canción al 100, frases enteras en pantalla y golpes sobre el pulso (`2d/vaqm.js`, 80 BPM).
 El mudo tampoco lo convenció a Valentín ("no tiene sentido"): pidió carrusel de FOTOS con la canción. `2d/vaqf.js` (7 imágenes 1080x1920,
 `bash hoja.sh vaqf 0 1 2 3 4 5 6`), guardadas en `demo/plugin/vaquita_de_san_antonio/fotos/`. Falta saber si la campaña lo aprueba.
+
+## Tanda del 25/12 (224-245)
+Orden: `prep3.py <corto>` (tiempos, subtítulos y html) → `filmar.sh` → `armar_v.py` + `mezcla2.py v_<corto>.json` → `junta2.sh`. `tanda.js` y `cons2.js` tienen lo que se repite.
+**Acentos de la voz (26/12, Valentín):** en la chinche "aguanta" sonaba "aguantá". El reconocedor de voz NO lo detecta: hay que mirar el tono de cada sílaba.
+Si la sílaba tónica queda grave y pareja y el tono salta en la última, suena aguda. Evitar en el guion verbos que cambian de sentido con el acento
+(aguanta/aguantá, banca sin "te", levanta/levantá) al principio de una frase. Para cambiar una sola frase: carpeta temporal con esas líneas y el workflow "Voz sola".

@@ -1,0 +1,17 @@
+exec(open('/home/claude/m/lib_cues.py').read())
+amb('grillos',0,T[1],-22); ad('ronca',.1,-13,dur=2.4,fo=.3); co=K(0,'colchon'); corte(co-.1); ad('chirri',co+.1,-12,r=.8); ad('patitas',co+.5,-10,r=1.3); ce=K(0,'cena'); ad('cuchillo',ce,-6,pk=True); ad('clink',ce+.25,-14)
+su=K(1,'chupa'); ojos(T[1]+.3); ad('succion',su-.05,-4); ad('trago',su+.4,-8,dur=1.4,fo=.2); ad('sweep',T[1],-10,pk=True)
+for i in range(6): ad('reloj',K(1,'diez')+i*.22,-15)
+ad('ronca',K(1,'sentis')-.5,-12,dur=1.2,fo=.3); ad('risa',K(1,'forra')+.1,-14,r=1.5,dur=.7,fo=.2)
+for i in range(6): ad('globo',T[2]+.1+i*.36,-8+i,r=1-.07*i,dur=.33,fo=.05)
+re=K(2,'Reventando'); ad('goma',re-.55,-9,r=1.3,dur=.5,fo=.04); ad('reventon',re+.02,3,pk=True); ad('splash',re+.04,-4,pk=True); 
+corte(T[3],-8,.8); ad('braam',T[3]+.2,-13,dur=1.4,fo=.5); ad('errorr',K(3,'agujero')+.1,-8); cl=K(3,'clava'); ad('espada',cl-.7,-8,dur=.8,fo=.1); ad('cuchillo',cl+.05,2,pk=True); ad('crujido',cl+.08,-6,dur=.4,fo=.1); pum(cl+.05,-2)
+cu=K(3,'cuchillo'); ad('filo',cu,-5); ad('metal',cu+.1,-14,r=1.4); ad('aah',K(3,'puta'),-10)
+ad('sarten',T[4]+.05,-18,dur=.3); ad('clink',T[4]+.35,-10); ad('pasto',K(4,'flores')+.1,-9); ad('hoja_1',K(4,'flores')+.2,-12); pu=K(4,'punalada'); ad('whoosh',pu-.12,-6,pk=True); ad('cuchillo',pu+.02,3,pk=True); fin_(pu+.04,0)
+ti=K(5,'tira')+.2; corte(T[5]); ad('patitas',T[5]+.1,-10,r=1.2); ad('whoosh',ti-.1,-5,pk=True); ad('resorte',ti,-7); pum(ti+.05,-4); ad('errorr',K(5,'error')+.1,-4); ad('scratch',K(5,'error')-.05,-8); ol=K(5,'olor'); ad('vapor',ol-.3,-10,dur=1.5,fo=.4); ad('spray',ol-.3,-12); so=K(5,'soy'); ad('trago',so-.2,-18,dur=.3); ad('juguete_1',so,-7,r=.7); ad('corcho_1',K(5,'boludo'),-7)
+corte(T[6]); ad('arpa',T[6]+.1,-16,dur=1.2,fo=.6); 
+for i in range(6): ad('hoja_%d'%(i%3+1),K(6,'seis')-.6+i*.25,-8,dur=.35,fo=.1); ad('popb_%d'%(i%3+1),K(6,'seis')-.5+i*.25,-13,r=.9+.08*i)
+vo=K(6,'Vos'); corte(vo-.1,-7); ad('eructo',vo+.5,-20); ad('desague',vo+.2,-10,r=1.3,dur=1.5,fo=.4); ad('baja',K(6,'almuerzo'),-7)
+amb('grillos',T[7],K(7,'Y'),-20); ad('ronca',T[7]+.1,-14,dur=1.4,fo=.3); ac=K(7,'accion')-.6; ad('sube',ac-.2,-13,dur=.4); ad('risas',ac,-14,dur=1.2,fo=.4)
+for i in range(4): ad('chirri',ac+.1+i*.24,-15,r=.8+.1*(i%2))
+y=K(7,'Y'); ad('scratch',y-.05,-3); vv=K(7,'vos'); pum(vv,0); go=K(7,'goma'); ad('resorte',go-.1,-3); ad('goma',go+.05,-12,dur=.4,fo=.1,r=1.5); fin_(END-1.02,-1)

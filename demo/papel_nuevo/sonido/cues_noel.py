@@ -1,0 +1,12 @@
+exec(open('/home/claude/m/lib_cons.py').read())
+amb('fuego',0,T[1],-19); ad('campana',.05,-14,r=2,dur=.7,fo=.3); ad('campana',.4,-15,r=2.2,dur=.7,fo=.3); ad('ronca',.5,-10,dur=1.4,fo=.3); ad('sirvo',1.2,-12,dur=.8,fo=.2); no=K(0,'no'); corte(no-.15,-7); ad('whoosh',no+.1,-7); ad('whoosh',no+.45,-8,r=1.1); rem('papafrita','sarten2',-9)
+for i in range(5): ad('papas',K(0,'papafrita')-.2+i*.05,-9,r=1+.1*i)
+corte(T[1]); ad('mordida',T[1]+.2,-6); al=K(1,'alquiler')-.35; ad('papelr',T[1]+.3,-6); ad('scratch',al,-8); ad('caja',al+.1,-7); tres_('Zapallos','madera',-4,.8); err()
+ab=K(3,'abuela')-.65; ad('organo',T[3]+.02,-9,dur=2.4,fo=.5); ad('slide',ab,-8); ig=K(3,'iglesia')-.4; ad('campana',ig,-7,dur=1.4,fo=.5); ad('campana',ig+.5,-8,r=1.2,dur=1.2,fo=.5); ad('aah',ig+.2,-10); globos(ig,T[4],.25,-13)
+corte(T[4],-8); amb('motor',T[4],T[5],-9); ad('bocina',T[4]+.9,-8,r=1.4); pi=K(4,'pizza')-.3; ad('pizz',pi,-6); ad('whoosh',pi+.1,-8); mo=K(4,'moto')-.3; ad('auto',mo,-6,dur=1.2,fo=.4); ad('bocina',mo+.2,-8,r=1.6)
+corte(T[5],-9); 
+for i in range(4): ad('succion',T[5]+.3+i*.4,-9,r=.9+.1*i)
+ti=K(5,'timbre')-.2; ad('timbre',ti,-4); ad('ding',ti+.02,-9); ad('risas',ti+.35,-13,dur=.8,fo=.3); sa=K(5,'salir')-.15; ad('slide',sa,-6); patas=[ad('succion',sa+.1+i*.1,-8,r=1.2+.05*i) for i in range(9)]; ad('crujido',sa+.35,-8)
+corte(T[6],-7); ad('sweep',T[6]+.1,-6,r=.6); chispas(T[6]+.1,K(6,'Feliz')-.2,.33,-13)
+for i in range(6): ad('campana',T[6]+.2+i*.32,-15,r=2+.1*(i%2),dur=.5,fo=.2)
+ad('popb_1',K(6,'se',1),-6); ad('popb_2',K(6,'sillon')-.3,-5,r=.7); ad('monedas',K(6,'aguinaldo')-.3,-5); fe=K(6,'Feliz')-.15; ad('scratch',fe-.05,-5); amb('viento',fe,END-1.1,-15); ad('gota_1',fe+.5,-9); fin2('forro')

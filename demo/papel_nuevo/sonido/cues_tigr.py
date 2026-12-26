@@ -1,0 +1,15 @@
+exec(open('/home/claude/m/lib_cues.py').read())
+amb('selva',0,T[1],-18); ad('purr',.05,-6,dur=1.3,fo=.3); me=K(0,'mea')-.25; corte(me); ad('sirvo',me,-60); ad('chorrito',me+.05,-1,dur=1.4,fo=.1); ad('spray',me+.05,-8,r=.8); ad('splashs',me+.27,-2,pk=True); ad('grito',me+.35,-16,r=1.4,dur=.6,fo=.2); ol=K(0,'huele')-.35; corte(ol); ad('respiro',ol+.1,-60); ad('succion',ol+.15,-12,r=1.5); entra(ol+.1,-7); ad('ding',K(0,'arroz')-.05,-9,dur=.8,fo=.4)
+amb('selva',T[1],K(1,'Olor')-.15,-20); ad('leon',T[1]+.15,-5,dur=1.2,fo=.4); le=K(1,'Levanta'); ad('sube',le-.05,-7,dur=.35); ad('resorte',le+.05,-13); ti=K(1,'tira')-.25; ol=K(1,'Olor')-.15; amb('chorrito',ti,ol,-1); ad('spray',ti,-6,r=.7); ma=K(1,'manguera')-.3; ad('llave',ma,-3); ad('vapor',ma+.1,-6,dur=max(.4,ol-ma-.1),fo=.1); ad('splashs',ti+.3,-6); corte(ol,-7); ad('madera',ol+.05,-60); ad('nievep_1',ol+.1,-3,pk=True,r=.7); 
+for i in range(5): ad('arena_%d'%(i%4+1),ol+.25+i*.14,-9)
+ad('risa',K(1,'concha')-.1,-14,r=.8,dur=1.2,fo=.4)
+corte(T[2]); amb('hervor',T[2],T[3],-14); ad('clink',T[2]+.3,-10); ad('succion',T[2]+.7,-8,r=1.6); ad('succion',T[2]+1.05,-9,r=1.7); de=K(2,'De'); ad('ding',de-.05,-5,dur=.9,fo=.4); ad('suspiro',de+.15,-11,dur=.7,fo=.3)
+corte(T[3]); ad('explo',T[3]+.3,-7,dur=.8,fo=.4); ad('metal',T[3]+.32,-7,r=.6); pum(T[3]+.3,-3); ad('triadas',K(3,'naranja')-.15,-11); co=K(3,'Como'); amb('selva',co,T[4],-20); corte(co-.1,-8); ad('hoja_2',co+.1,-9); ojos(co+.5,-10); ojos(co+1.0,-10,1.6); fa=K(3,'Facil'); ad('ding',fa-.1,-10,dur=.6,fo=.3); ad('mordida',fa+.4,-13); ad('pasto',fa+.8,-9); ad('hoja_1',fa+1,-10); ad('purr',fa+.9,-13,dur=1.3,fo=.4,r=.8)
+amb('viento',T[4],T[5],-19); ad('pasto',T[4]+.2,-7); ad('hoja_3',T[4]+.4,-11); ojos(T[4]+.8,-14,1.8); un=K(4,'Un')-.15; ad('tensa',un-.3,-9,dur=1.7,fo=.05,r=1.2); di=K(4,'dientes'); ad('leon',di-.35,1,dur=1.8,fo=.4); pum(di-.2,-2)
+amb('selva',T[5],T[6],-21); ca=K(5,'caza')-.2; t=T[5]
+while t<ca-.3: ad('whoosh',t+.12,-6,pk=True,r=.8); ad('leon',t,-15,dur=.5,fo=.1,r=1.5); (ad('golpe',t+.58,-1,pk=True,r=.6),ad('arena_1',t+.6,-5)) if t+.6<ca else 0; ad('patitas',t+.6,-13,dur=.5,r=1.4) if t+.7<ca else 0; t+=1.1
+corte(ca); ad('sarten',ca,-15,dur=.8,fo=.3); ad('ding',ca+.05,-9,dur=.6,fo=.3); un=K(5,'Una',1); ad('mordida',un,-1,pk=True); ad('buu',un+.1,-60); ad('hinchada',un,-17,dur=.7,fo=.3)
+vo=K(6,'Vos')-.1; amb('grillos',T[6],vo,-15); ad('lechuza',T[6]+.5,-13); pasos(T[6]+.05,vo,.35,-8,.7); ad('jadeo',K(6,'enfermo')-.2,-15,dur=.8,fo=.2); corte(vo,-7); ad('motor',vo+.05,-9,dur=1.3,fo=.2); ad('bocina',K(6,'auto')-.1,-7); ad('timbre',K(6,'auto')+.2,-60)
+ad('timpani',T[7]+.1,-6,dur=1,fo=.5); ad('purr',T[7]+.2,-11,dur=1.3,fo=.4); re=K(7,'rey'); entra(re-.1,-3,.8); ad('leon',re-.15,-3,dur=1.6,fo=.4); ad('hinchada',re,-15,dur=1.2,fo=.4); vo=K(7,'Vos')-.1; ad('scratch',vo-.05,-4)
+for i in range(10): ad('whoosh',vo+.17*(i+1)-.1,-11,pk=True,r=1.5); ad('madera',vo+.17*(i+1),-5,pk=True,r=1.1+.05*(i%4),pan=(-.4,.4)[i%2])
+ad('errorr',K(7,'diez',2)+.2,-6); sa=K(7,'salame')-.25; ad('sandia',sa+.05,-2,pk=True); pum(sa+.05,-3); fin_(END-1.02,-1)
