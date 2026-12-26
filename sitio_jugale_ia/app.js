@@ -210,6 +210,7 @@ function ir() {
     return;
   }
   document.body.classList.toggle('en-mesa', r === 'mesa');
+  document.body.classList.toggle('en-leccion', r === 'leccion' && !!window.MODO_IA && (E.leccionPaso || 0) < LECCION.length);
   document.querySelectorAll('.modal, .festejo').forEach(m => m.remove());
   if (r !== 'mesa') { pararMesa(); Sonido.musica('lobby'); }
   asegurarCopas();
@@ -1751,7 +1752,7 @@ function aprender(tab = 'reglas') {
   }
   if (tab === 'preguntas') cuerpo = `<div class="faq">${(window.MODO_IA ? IA.PREGUNTAS : PREGUNTAS).map(([q, a]) => `<details class="acordeon"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     ${window.MODO_IA ? '' : `<h2>Normas de la mesa</h2><ul class="normas">${NORMAS.map(n => `<li>${n}</li>`).join('')}</ul>`}`;
-  app.innerHTML = `<h1>Aprender a jugar</h1><p class="sub">Todo lo que necesitás para sentarte a una mesa.</p>${tabs}<div class="aprender-cuerpo">${cuerpo}</div>${pie()}`;
+  app.innerHTML = `<h1>Aprender a jugar</h1><p class="sub">Todo lo que necesitás para sentarte a una mesa.</p>${window.MODO_IA ? `<a class="lec-link" href="#/leccion"><img src="${caraDe('nuevo')}" alt="" width="44" height="44"><div><b>¿Nunca jugaste?</b><span>Hacé tu primera mano, paso a paso</span></div><i aria-hidden="true">›</i></a>` : ''}${tabs}<div class="aprender-cuerpo">${cuerpo}</div>${pie()}`;
   if (tab === 'envido') {
     const mazo = []; ['e', 'b', 'o', 'c'].forEach(p => [1, 2, 3, 4, 5, 6, 7, 10, 11, 12].forEach(n => mazo.push({ n, p })));
     const nueva = () => {

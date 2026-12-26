@@ -530,7 +530,7 @@ const Truco = (() => {
         if (env >= 25.5 && azar < .7) return { tipo: 'envido' };
         if (esMano && env >= 24 && azar < .25) return { tipo: 'envido' };
         if (env < 21 && azar < bluff * .8) return { tipo: 'envido' };
-        if (ultimo && tengo < 23 && azar > .955 && sus < meta - 6) return { tipo: 'falta' }; // nadie cantó: robar el punto
+        if (bluff > 0 && ultimo && tengo < 23 && azar > .955 && sus < meta - 6) return { tipo: 'falta' }; // nadie cantó: robar el punto
       }
     }
     const vale = VALOR_TRUCO[P.truco.nivel];

@@ -33,15 +33,17 @@ const DIAS_PAREJOS = '04g305301420032a0j585g420on17k2di4a13122504g338b82611920c3
 window.addEventListener('resize', () => IA.ajustar());
 const IA = {
   rutaOk(r, arg) {
-    if (!r || ['aprender', 'avisame', 'diario', 'manos'].includes(r)) return true;
-    return r === 'mesa' && ['bot', 'pareja', 'trio', 'diario'].includes(arg);
+    if (!r || ['aprender', 'avisame', 'diario', 'manos', 'copa', 'leccion'].includes(r)) return true;
+    return r === 'mesa' && ['bot', 'pareja', 'trio', 'diario', 'copa'].includes(arg);
   },
   rutas: {
     '': () => IA.portada(),
-    mesa: (a, s) => (a === 'diario' ? IA.mesaDiario() : rutas.mesa(a, s)),
+    mesa: (a, s) => (a === 'diario' ? IA.mesaDiario() : a === 'copa' ? IA.mesaCopa() : rutas.mesa(a, s)),
     aprender: (a, s) => rutas.aprender(a, s),
     diario: () => IA.paginaDiario(),
     manos: a => IA.paginaManos(a),
+    copa: () => IA.paginaCopa(),
+    leccion: () => IA.paginaLeccion(),
     avisame: () => { IA.portada(); setTimeout(() => { const f = $('#avisame'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); $('input', f)?.focus({ preventScroll: true }); } }, 60); },
   },
 
@@ -55,8 +57,9 @@ const IA = {
   portada() {
     const meta = E.iaMeta || 15, flor = !!E.practicaFlor, g = IA.guardado(), sug = IA.sugerido(), d = IA.hoyDiario(), hecho = IA.diarioHecho();
     const venc = IA.vencidos().length, vistas = Object.keys(E.manos || {}).length, nuevos = !Object.keys(E.ia || {}).length;
+    const cop = E.copaIA, cm = cop && IA.miCruce(cop);
     const tarjeta = k => {
-      const p = PERSONAJES[k], r = IA.record(k), sigue = g && !g.cfg.diario && g.cfg.rivalKey === k;
+      const p = PERSONAJES[k], r = IA.record(k), sigue = g && g.cfg.rivalKey === k;
       return `<button class="riv${r.pg ? ' vencido' : ''}" data-rival="${k}" style="--c:${p.color}" aria-label="Jugar contra ${p.nombre}, ${NIVEL_TXT[p.dif].toLowerCase()}">
         <span class="riv-cara"><img src="${caraDe(k)}" alt="" loading="lazy" width="96" height="96">${r.pg ? '<i class="riv-tilde" aria-hidden="true">✓</i>' : ''}</span>
         <b>${p.nombre}</b><span class="riv-dif d${p.dif}">${NIVEL_TXT[p.dif]}</span><span class="riv-frase">${p.frase}</span>
@@ -69,15 +72,17 @@ const IA = {
       <h1 class="ia-titulo">Jugale a la IA</h1>
       <p class="ia-sub">Truco argentino contra los personajes de <b>Proyecto Truco</b>. Gratis y sin registrarte.</p>
       <button class="btn amarillo ia-ya" id="iaYa">${nuevos ? 'Jugar ahora' : `Jugar contra ${PERSONAJES[sug].nombre}`}</button>
-      ${nuevos ? `<p class="ia-nota">Arrancás contra ${PERSONAJES[sug].nombre}, a ${meta}. ¿No sabés jugar? <a href="#/aprender">Aprendé en dos minutos</a></p>` : ''}
+      ${nuevos ? `<p class="ia-nota">Arrancás contra ${PERSONAJES[sug].nombre}, a ${meta}. ¿Nunca jugaste? <a href="#/leccion">${E.leccionPaso && !E.leccionHecha ? 'Seguí tu primera mano' : 'Te guío en tu primera mano'}</a></p>` : ''}
     </section>
     ${g ? `<section class="ia-seguir" id="seguir"><img src="${caraDe(g.cfg.rivalKey)}" alt="" width="52" height="52">
-      <div><b>${g.cfg.diario ? 'Desafío del día a medio jugar' : `Seguí contra ${esc(g.cfg.rival)}`}</b><span>Van ${g.P.pts[0]} a ${g.P.pts[1]}${g.cfg.diario ? ` · mano ${g.P.nMano} de ${g.cfg.diario.manos}` : ` · a ${g.cfg.meta}`}</span></div>
+      <div><b>Seguí contra ${esc(g.cfg.rival)}</b><span>Van ${g.P.pts[0]} a ${g.P.pts[1]} · a ${g.cfg.meta}</span></div>
       <a class="btn amarillo chico" href="${esc(g.cfg.hash)}">Seguir</a></section>` : ''}
     <section class="ia-hoy">
       <a class="tile diario" href="#/diario"><span class="tile-ico"><img src="${caraDe(d.rival)}" alt="" width="54" height="54"></span>
         <div><small>DESAFÍO DEL DÍA · #${d.n}</small><b>${hecho ? `Hiciste ${hecho.pts[0]} a ${hecho.pts[1]}` : '5 manos, las mismas cartas para todos'}</b>
-        <span>${hecho ? `${IA.cuadritos(hecho.hist)} · Mañana hay otro` : `Hoy contra ${PERSONAJES[d.rival].nombre}`}${E.diarioRacha > 1 ? ` · ${E.diarioRacha} días seguidos` : ''}</span></div></a>
+        <span>${hecho ? `${IA.cuadritos(hecho.hist)} · Mañana hay otro` : IA.guardado('diario') ? 'Lo dejaste a medio jugar: seguilo' : `Hoy contra ${PERSONAJES[d.rival].nombre}`}${E.diarioRacha > 1 ? ` · ${E.diarioRacha} días seguidos` : ''}</span></div></a>
+      <a class="tile copa" href="#/copa"><span class="tile-ico" aria-hidden="true"><i>🏆</i></span>
+        <div><small>LA COPA</small><b>${cop && cm ? `Estás en ${['cuartos', 'semifinal', 'la final'][cm.r]}` : 'Tres partidos y es tuya'}</b><span>${cop && cm && cm.rival ? `Te toca ${PERSONAJES[cm.rival].nombre}` : IA.st().copas ? `Ya ganaste ${IA.st().copas} ${IA.st().copas === 1 ? "copa" : "copas"}` : 'Cuartos, semifinal y final'}</span></div></a>
       <a class="tile manos" href="#/manos"><span class="tile-ico cartas-ico"><img src="img/cartas/1b.webp" alt="" loading="lazy"><img src="img/cartas/7e.webp" alt="" loading="lazy"></span>
         <div><small>MANOS DE LOS VIDEOS</small><b>¿Vos qué hacías?</b><span>${vistas ? `Contestaste ${vistas} de ${MANOS_VIDEO.length}` : `${MANOS_VIDEO.length} jugadas reales para decidir`}</span></div></a>
     </section>
@@ -123,8 +128,8 @@ const IA = {
   // contra el rival del partido guardado se sigue donde quedó; contra otro, el guardado se deja y arranca uno nuevo
   jugar(k) {
     const g = IA.guardado();
-    if (g && !g.cfg.diario && g.cfg.rivalKey === k) { location.hash = g.cfg.hash; return; }
-    if (g && !g.cfg.diario) IA.borrarPartida();
+    if (g && g.cfg.rivalKey === k) { location.hash = g.cfg.hash; return; }
+    if (g) IA.borrarPartida();
     location.hash = IA.hashDe(k);
   },
 
@@ -142,22 +147,26 @@ const IA = {
   },
 
   // ===== Partido guardado: si cerrás o se recarga la página, seguís donde quedó =====
-  CFG: ['modo', 'rivalKey', 'rival', 'meta', 'flor', 'etapa', 'volver', 'hash', 'diario', 'apuesta'],
+  CFG: ['modo', 'rivalKey', 'rival', 'meta', 'flor', 'etapa', 'volver', 'hash', 'diario', 'torneo', 'apuesta'],
   cfgLimpia(c) { const o = {}; IA.CFG.forEach(k => { if (c[k] !== undefined) o[k] = c[k]; }); return o; },
+  // cada cosa se guarda aparte: un partido suelto no pisa el desafío del día ni la copa
+  clave: tipo => ({ diario: 'truco_diario', copa: 'truco_copa' }[tipo] || CLAVE_PARTIDA),
+  tipoDe: c => (c.diario ? 'diario' : c.torneo ? 'copa' : 'libre'),
   guardarPartido() {
     if (!P || !ctx || ctx.modo !== 'bot' || ctx.registrado) return;
-    if (P.fin) return IA.borrarPartida();
-    try { localStorage.setItem(CLAVE_PARTIDA, JSON.stringify({ t: Date.now(), cfg: { ...IA.cfgLimpia(ctx), hist: ctx.hist, peor: ctx.peor || 0 }, P: P.foto() })); } catch { /* sin lugar: se juega igual, sin guardar */ }
+    if (P.fin) return IA.borrarPartida(IA.tipoDe(ctx));
+    try { localStorage.setItem(IA.clave(IA.tipoDe(ctx)), JSON.stringify({ t: Date.now(), cfg: { ...IA.cfgLimpia(ctx), hist: ctx.hist, peor: ctx.peor || 0 }, P: P.foto() })); } catch { /* sin lugar: se juega igual, sin guardar */ }
   },
-  guardado() {
+  guardado(tipo = 'libre') {
     try {
-      const g = JSON.parse(localStorage.getItem(CLAVE_PARTIDA));
-      if (!g || !PERSONAJES[g.cfg.rivalKey] || !Array.isArray(g.P.cartas) || g.P.fin || Date.now() - g.t > 7 * 864e5) return null;
+      const g = JSON.parse(localStorage.getItem(IA.clave(tipo)) || (tipo === 'diario' && localStorage.getItem(CLAVE_PARTIDA)) || 'null');
+      if (!g || !PERSONAJES[g.cfg.rivalKey] || !Array.isArray(g.P.cartas) || g.P.fin || IA.tipoDe(g.cfg) !== tipo || (tipo === 'libre' && Date.now() - g.t > 7 * 864e5)) return null;
+      if (tipo === 'copa' && (!E.copaIA || E.copaIA.id !== g.cfg.torneo.id || IA.miCruce(E.copaIA)?.r !== g.cfg.torneo.r)) return null;
       if (g.cfg.diario ? g.cfg.diario.n !== IA.hoyDiario().n || IA.diarioHecho() : false) return null;
       return g;
     } catch { return null; }
   },
-  borrarPartida() { try { localStorage.removeItem(CLAVE_PARTIDA); } catch { /* nada */ } },
+  borrarPartida(tipo = 'libre') { try { localStorage.removeItem(IA.clave(tipo)); } catch { /* nada */ } },
 
   // ===== Desafío del día: 5 manos con las mismas cartas para todos, un solo intento =====
   hoyDiario() {
@@ -174,13 +183,13 @@ const IA = {
     return `Desafío del día #${d.n} · Jugale a la IA\n${a > b ? `Le gané ${a} a ${b} a ${r}` : a < b ? `${r} me ganó ${b} a ${a}` : `Empaté ${a} a ${b} con ${r}`}\n${IA.cuadritos(d.hist)}\n¿Vos cuánto hacés con las mismas cartas?`;
   },
   mesaDiario() {
-    const d = IA.hoyDiario(), g = IA.guardado();
+    const d = IA.hoyDiario(), g = IA.guardado('diario');
     if (IA.diarioHecho()) { location.replace('#/diario'); return; }
-    if (g && g.cfg.diario) return arrancarMesa({ ...g.cfg, sigue: g.P });
+    if (g) return arrancarMesa({ ...g.cfg, sigue: g.P });
     arrancarMesa({ modo: 'bot', rivalKey: d.rival, rival: PERSONAJES[d.rival].nombre, meta: 999, flor: false, etapa: `Desafío del día #${d.n}`, volver: '#/diario', hash: '#/mesa/diario', apuesta: 0, diario: { n: d.n, semilla: d.semilla, manos: d.manos } });
   },
   paginaDiario() {
-    const d = IA.hoyDiario(), h = IA.diarioHecho(), g = IA.guardado(), p = PERSONAJES[d.rival], med = g && g.cfg.diario;
+    const d = IA.hoyDiario(), h = IA.diarioHecho(), g = IA.guardado('diario'), p = PERSONAJES[d.rival], med = !!g;
     const falta = () => { const ar = new Date(Date.now() - 3 * 36e5), m = 1440 - ar.getUTCHours() * 60 - ar.getUTCMinutes(); return `${Math.floor(m / 60)} h ${m % 60} min`; };
     app.innerHTML = `<section class="diario-pag"><span class="chip amarillo">DESAFÍO DEL DÍA · #${d.n}</span>
       <img class="diario-cara" src="${caraDe(d.rival, h ? (h.pts[0] > h.pts[1] ? 's' : h.pts[0] < h.pts[1] ? 'r' : 'n') : 'n')}" alt="${p.nombre}" width="150" height="150" style="--c:${p.color}">
@@ -241,7 +250,7 @@ const IA = {
   // ===== En la mesa =====
   alSentarse(cfg) {
     ctx.sent = Date.now(); ctx.ultChi = 0; ctx.usadas = new Set(); ctx.peor = cfg.peor || 0; ctx.registrado = false;
-    if (!cfg.diario) { E.iaUltimo = cfg.rivalKey; guardar(); }
+    if (!cfg.diario && !cfg.torneo) { E.iaUltimo = cfg.rivalKey; guardar(); }
     const pj = PERSONAJES[cfg.rivalKey], yo = P;
     // caras y cartas listas antes de que hagan falta, para que nada aparezca de golpe
     const ocio = window.requestIdleCallback || (f => setTimeout(f, 700));
@@ -312,6 +321,8 @@ const IA = {
       { ico: '🤝', nom: 'Buen compañero', txt: 'Ganá de a cuatro o de a seis.', si: s.eq > 0 },
       { ico: '📅', nom: 'Todos los días', txt: 'Jugá el desafío tres días seguidos.', si: (E.diarioMejor || 0) >= 3 },
       { ico: '🧠', nom: 'Cabeza de máquina', txt: 'Coincidí con la IA en 8 manos de los videos.', si: m >= 8 },
+      { ico: '🐣', nom: 'Primera clase', txt: 'Terminá la mano guiada.', si: !!E.leccionHecha },
+      { ico: '🥇', nom: 'Copero', txt: 'Ganá una copa.', si: (s.copas || 0) > 0 },
       { ico: '🎓', nom: 'Los difíciles', txt: 'Ganale a El Veterano, La Calladita y El Calculador.', si: ['veterano', 'calladita', 'calculador'].every(v) },
       { ico: '👑', nom: 'Los ocho', txt: 'Ganale a los ocho.', si: RIVALES.every(v) },
     ];
@@ -329,7 +340,8 @@ const IA = {
       const r = (E.ia ||= {})[c.rivalKey] ||= { pj: 0, pg: 0 }; c.primera = g === 0 && !r.pg; r.pj++;
       if (g === 0) { r.pg++; s.g++; s.racha++; s.mejor = Math.max(s.mejor, s.racha); if (c.meta === 30) s.a30++; if ((c.peor || 0) >= 8) s.remonta++; } else s.racha = 0;
     }
-    guardar(); IA.borrarPartida();
+    if (c.torneo) IA.anotarCopa(c, pts);
+    guardar(); IA.borrarPartida(IA.tipoDe(c));
     c.nuevos = IA.logros().filter(l => l.si && !antes.has(l.nom));
   },
   finPartido(g) {
@@ -337,6 +349,7 @@ const IA = {
     const c = ctx, pts = [...P.pts]; clearTimeout(c.tCara);
     P = null; pararReloj();
     if (c.diario) { Sonido.efecto(g === 0 ? 'victoria' : 'derrota', { vol: .8 }); location.hash = '#/diario'; if (g === 0) setTimeout(() => papelitos(document.body), 200); return; }
+    if (c.torneo) { Sonido.efecto(g === 0 ? 'victoria' : 'derrota', { vol: .8 }); location.hash = '#/copa'; return; }
     const gane = g === 0, p = PERSONAJES[c.rivalKey], r = IA.record(c.rivalKey), venc = IA.vencidos().length;
     Sonido.efecto(gane ? 'victoria' : 'derrota', { vol: gane ? 1 : .8 });
     const frase = E.aj.chicanas === false ? '' : azar((CHICANAS[c.rivalKey] || {})[gane ? 'fp' : 'fg'] || ['']);
@@ -401,7 +414,7 @@ const IA = {
     });
   },
   // la imagen del resultado (1080 x 1080), dibujada en el teléfono de quien juega: no se sube a ningún lado
-  async dibujar({ tit, rival, pts, cuad, sep = 'a', sub = '' }) {
+  async dibujar({ tit, rival, pts, cuad, sep = 'a', sub = '', copa = false }) {
     const cv = document.createElement('canvas'); cv.width = cv.height = 1080; const x = cv.getContext('2d'); if (!x) return null;
     try { await document.fonts.load('80px "Bebas Neue"'); } catch { /* usa la que haya */ }
     const foto = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = caraDe(rival); });
@@ -411,7 +424,8 @@ const IA = {
     F(tit.toUpperCase(), 172, 118, '#ffd21e');
     const cy = 385, rr = 165; x.save(); x.beginPath(); x.arc(540, cy, rr, 0, 7); x.closePath(); x.fillStyle = PERSONAJES[rival].color; x.fill(); x.clip(); if (foto) x.drawImage(foto, 540 - rr, cy - rr, rr * 2, rr * 2); x.restore();
     x.lineWidth = 10; x.strokeStyle = PERSONAJES[rival].color; x.beginPath(); x.arc(540, cy, rr, 0, 7); x.stroke();
-    F(sub || PERSONAJES[rival].nombre, 632, 58, '#dfe9e3');
+    if (copa) { x.font = '150px sans-serif'; x.textAlign = 'center'; x.fillText('🏆', 760, 540); }
+    F(sub || (copa ? `Final contra ${PERSONAJES[rival].nombre}` : PERSONAJES[rival].nombre), 632, 58, '#dfe9e3');
     F(`${pts[0]} ${sep} ${pts[1]}`.toUpperCase(), 838, 220, '#ffffff');
     if (cuad) { const L = 74, G = 16, W = cuad.length * L + (cuad.length - 1) * G; [...IA.cuadritos(cuad)].forEach((e, i) => { x.fillStyle = e === '🟩' ? '#35c26e' : e === '🟥' ? '#ef5350' : '#ffd21e'; x.beginPath(); const px = 540 - W / 2 + i * (L + G); if (x.roundRect) x.roundRect(px, 866, L, L, 14); else x.rect(px, 866, L, L); x.fill(); }); }
     else F(sep === 'de' ? '¿Y vos?' : '¿Vos le ganás?', 912, 62, '#ffd21e');
@@ -447,6 +461,8 @@ const IA = {
   },
 
   PREGUNTAS: [
+    ['Nunca jugué, ¿por dónde empiezo?', 'Por <a href="#/leccion" style="text-decoration:underline">tu primera mano</a>: te lleva paso a paso y tarda unos minutos.'],
+    ['¿Cómo es la copa?', 'Son ocho en la llave, vos y siete personajes: cuartos, semifinal y final, a 15 puntos. Si perdés, quedás afuera, y podés empezar otra. Los partidos de los demás los juegan las máquinas entre ellas.'],
     ['¿Hay que registrarse o pagar?', 'No. Entrás y jugás, sin cuenta, sin monedas y sin publicidad.'],
     ['¿Juega una IA de verdad?', 'Los rivales son los personajes de los videos del canal, pero acá juega la máquina de este sitio, armada para jugar como cada uno. No es el modelo de IA en vivo.'],
     ['¿La máquina ve mis cartas?', 'No. Decide con sus cartas, con lo que está en la mesa y con los tantos que se dijeron en voz alta. Las cartas se mezclan al azar en cada mano.'],
