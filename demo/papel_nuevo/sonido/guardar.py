@@ -7,7 +7,7 @@ pj=f'demo/plugin/{c}/plugin.json'; iid=json.load(open(pj))['id'] if os.path.exis
 vj=json.load(open(f'demo/manual/{d["de"]}/storyboard.json')); tl=json.load(open(f'{M}/tl_{v}.json')); W=tl['words']
 sc=[dict(key=e['key'],text=' '.join(w['x'] for w in W if w['s']==i)) for i,e in enumerate(vj.get('scenes') or vj['escenas'])]; sc=[s for s in sc if s['text']]
 for s in sc: s['text']=s['text'][0].upper()+s['text'][1:]; s['text']=s['text'] if s['text'][-1] in '.?!' else s['text'].rstrip(',:')+'.'
-sb=dict(id=iid,title=d['title'],nota=f'Clásico rehecho en papel nuevo (Valentín 26/12). Misma voz que {d["de"]}, 0 créditos. {d["recorte"]} SIN ENCOLAR: espera el OK de Valentín.',pause=.12,tail=.3,scenes=sc,keywords=vj['keywords'],caption_replace=vj['caption_replace'],estrella=True,
+sb=dict(id=iid,title=d['title'],nota=f'Clásico rehecho en papel nuevo (Valentín 26/12). Misma voz que {d["de"]}, 0 créditos. {d["recorte"]} SIN ENCOLAR: espera que Valentín lo vea.',pause=.12,tail=.3,scenes=sc,keywords=vj['keywords'],caption_replace=vj['caption_replace'],estrella=True,
  idea=dict(title=d['title'],yt_title=d['yt'],narration=' '.join(s['text'] for s in sc),scenes=[dict(image='cartoon '+d['nom'].lower())],tags=d['tags'],playlist='Animales increíbles',highlight=d['hl'],question=d['q'],tiktok=d['tt']))
 for x in(f'demo/manual/{b}',f'demo/plugin/{c}',P): os.makedirs(x,exist_ok=True)
 json.dump(sb,open(f'demo/manual/{b}/storyboard.json','w'),ensure_ascii=False,indent=1); json.dump(tl,open(f'demo/manual/{b}/timeline.json','w'),ensure_ascii=False)

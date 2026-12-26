@@ -24,4 +24,7 @@ zang=dict(c='zangano_nuevo',de='zangano_1512',title='El zángano lo hace una sol
 pere=dict(c='perezoso_nuevo',de='perezoso_puteado',title='El perezoso baja una vez por semana solo para ir al baño (papel nuevo)',yt='Baja una vez por semana y es para cagar 🦥💩',tags=['perezoso','selva','animales','curiosidades','humor'],q='¿A qué amigo etiquetás?',hl=['vago','semana'],
  tt='Este bicho es tan vago que le crecen algas en el pelo y baja del árbol una vez por semana, solamente para ir al baño 🦥💩 ¿A qué amigo te hace acordar? #perezoso #selva #animales #datoscuriosos #boludatos #argentina',
  mini=['19.3','¿TODO ESO','HIZO?'],nom='Perezoso',tema='d8b110b4',nt='Lost In The Jungle (HoliznaCC0)',recorte='Entero, sin recortes.'),
+jira=dict(c='jirafa_nueva',de='jirafa_puteada',title='La jirafa nace cayendo de dos metros y duerme media hora por día (papel nuevo)',yt='Nace y se cae de dos metros, pobre 🦒',tags=['jirafa','sabana','animales','curiosidades','humor'],q='¿Quién duerme menos que vos?',hl=['cuello','lengua'],
+ tt='Este bicho tiene la lengua negra de medio metro, duerme media hora por día y nace cayéndose de dos metros 🦒 ¿Vos cuánto dormís en época de exámenes? #jirafa #sabana #animales #datoscuriosos #boludatos #argentina',
+ mini=['14.6','¡QUÉ LENGUA','NEGRA!'],nom='Jirafa',tema='170fd4e9',nt='Bouncy Gypsy Beats (John Bartmann)',recorte='Entero, sin recortes.'),
 )

@@ -1,0 +1,16 @@
+exec(open('/home/claude/m/lib_cues.py').read())
+import os; SFXN={f[:-4] for f in os.listdir('/home/claude/m/sfx')}
+amb('grillos',0,T[1],-23); la=K(0,'largo'); ad('estira',.12,-7,dur=1.3,fo=.2,r=.8)
+for i in range(4): ad('whoosh',.25+i*.3,-10,r=.9+.12*i,pan=(-.5,.5)[i%2])
+ad('popb_2',la+.05,-7,r=.8); pe=K(0,'perro')-.3; corte(pe); ad('juguete_2',pe+.12,-6); ad('juguete_1',K(0,'boludo')-.05,-8)
+corte(T[1]); ve=K(1,'vertebras')-.3; corte(ve); ad('brillo',ve+.1,-10); si=K(1,'siete')-.25
+for i in range(7): ad('ding',si+i*.115,-13,r=.8+.09*i,dur=.25,fo=.1)
+lo=K(1,'lo')-.15; corte(lo); ad('popb_1',lo+.15,-6,r=.7); ad('cinta',K(1,'veinte')-.35,-7,dur=.5,fo=.1); tu=K(1,'turra')-.45; corte(tu); ad('estira',tu+.05,-11,dur=.6,fo=.15)
+corte(T[2]); le=K(2,'lengua')-.05; ad('lengua',le,-5); ad('slime',le+.15,-9); ad('cinta',K(2,'medio')-.2,-8,dur=.5,fo=.1); ne=K(2,'negra')-.35; corte(ne); ad('boing',ne+.2,-10); pa=K(2,'para')-.15; corte(pa); ad('gas',pa+.1,-13,dur=.9,fo=.3); ad('brillo',K(2,'sol')-.1,-9); hi=K(2,'hija')-.25; corte(hi)
+for i in range(4): ad('slime',hi+.05+i*.24,-7,r=1+.08*i,dur=.3,fo=.08)
+corte(T[3]); amb('grillos',T[3],K(3,'la')-.25,-20); ad('crujido',T[3]+.2,-10,dur=.5,fo=.2); du=K(3,'duerme')-.25; corte(du); ad('papel',du+.3,-8,dur=.3,fo=.1); ad('ronquido',du+1.3,-16,dur=.5,fo=.2); av=K(3,'a')-.2; corte(av); ad('ronquido',av+.15,-9,dur=.8,fo=.25); ad('tictac',K(3,'media')-.1,-7,dur=.8,fo=.1); pe=K(3,'la')-.2; corte(pe); ad('ding',pe+.05,-8,r=1.4); ad('grito',pe+.15,-14,dur=.7,fo=.2,r=.9)
+corte(T[4]); ps=K(4,'pesa'); amb('latido',T[4],K(4,'porque')-.2,-10) ; pum(ps,-3); ad('crujido',ps+.1,-9,dur=.5,fo=.15); ad('popb_3',K(4,'diez')-.2,-7); po=K(4,'porque')-.2; corte(po)
+for i in range(4): ad('inflado',po+.05+i*.42,-9,dur=.32,fo=.08,r=1+.06*i); ad('juguete_%d'%(i%3+1),po+.25+i*.42,-14,r=.7)
+ha=K(4,'hasta')-.2; corte(ha); ad('chorro',ha+.05,-11,dur=.8,fo=.2); ad('burbujas',ha+.1,-10,dur=.8,fo=.2); gi=K(4,'el',1)-.2; corte(gi); ad('desinfla',gi+.1,-9,dur=.7,fo=.2)
+corte(T[5]); ad('slime',K(5,'nace')-.15,-8); ca=K(5,'cae')-.1; ad('silbido',ca,-8,dur=1.4,fo=.1); pi=K(5,'piso')-.05; pum(pi,-1); ad('splat',pi+.03,-8,pk=True); bi=K(5,'bienvenida')-.25; corte(bi); ad('fanfarria',bi+.05,-9,dur=.9,fo=.3); chispas(bi+.2,T[6]-.2,.35,-17); ad('popb_1',K(5,'nabo')-.2,-6,r=.8)
+corte(T[6]); ad('motor' if 'motor' in SFXN else 'whoosh',T[6]+.1,-13,dur=1.2,fo=.3); ad('brillo',K(6,'cheta')-.05,-8); mi=K(6,'mirandote')-.2; corte(mi); ad('silbido',mi+.1,-14,dur=.6,fo=.2); co=K(6,'como')-.2; corte(co); ad('crujido',co+.1,-11,dur=.4,fo=.1); qm=K(6,'que')-.2; ad('boing',qm+.03,-10); sa=K(6,'salame')-.15; pum(sa+.22,-4); ad('splat',sa+.24,-6,pk=True); ad('campana' if 'campana' in SFXN else 'ding',sa+.35,-9); fin_(END-.55,-8)
