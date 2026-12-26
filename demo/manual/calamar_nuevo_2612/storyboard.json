@@ -1,7 +1,7 @@
 {
  "id": "249",
  "title": "El calamar: tres corazones, sangre azul y cerebro de dona (papel nuevo)",
- "nota": "Clásico rehecho en papel nuevo (Valentín 26/12). Misma voz que calamar_platense, 0 créditos. Se sacó \"Escuchame,\" del arranque y el saludo a Jaderr del final. SIN ENCOLAR: espera el OK de Valentín.",
+ "nota": "Clásico rehecho en papel nuevo (Valentín 26/12). Misma voz que calamar_platense, 0 créditos. Se sacó \"Escuchame,\" del arranque y el saludo a Jaderr del final. En cola (OK de Valentín 26/12).",
  "pause": 0.12,
  "tail": 0.3,
  "scenes": [
@@ -219,6 +219,7 @@
    "corazones"
   ],
   "question": "¿De qué cuadro es tu bicho?",
-  "tiktok": "Este bicho tiene tres corazones, sangre azul y el cerebro con forma de dona 🦑🍩 Y encima es de Platense. ¿Qué cuadro se banca tener de mascota a un bicho así? #calamar #platense #animales #datoscuriosos #boludatos #argentina"
+  "tiktok": "Este bicho tiene tres corazones, sangre azul y el cerebro con forma de dona 🦑🍩 Y encima es de Platense. ¿Qué cuadro se banca tener de mascota a un bicho así? #calamar #platense #animales #datoscuriosos #boludatos #argentina",
+  "desde": "2027-01-07"
  }
 }
