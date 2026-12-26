@@ -3,16 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jugale a la IA · Proyecto Truco</title>
-<meta name="claude:search" content="Truco argentino gratis contra El Nuevo y El Veterano, los personajes del canal Proyecto Truco: partidos a 15 o a 30, con o sin flor, con voces y música de acordeón. Sin registro ni monedas, con lista de espera para el juego online.">
+<title>Jugale a la IA · Truco argentino gratis · Proyecto Truco</title>
+<meta name="description" content="Truco argentino gratis contra los personajes de Proyecto Truco. Ocho rivales, un desafío nuevo por día y las manos de los videos. Sin registrarte.">
+<link rel="canonical" href="https://proyectotruco.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Proyecto Truco">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://proyectotruco.vercel.app/">
+<meta property="og:title" content="Jugale al truco a la IA">
+<meta property="og:description" content="Ocho rivales de los videos, un desafío por día. Gratis y sin registrarte. ¿Les ganás?">
+<meta property="og:image" content="https://proyectotruco.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Los personajes de Proyecto Truco y el título Jugale a la IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icono-64.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jugale a la IA">
+<meta name="claude:search" content="Truco argentino gratis contra ocho personajes del canal Proyecto Truco: mano a mano, 2 contra 2 y 3 contra 3, a 15 o a 30, con o sin flor. Desafío del día con las mismas cartas para todos y manos reales de los videos. Sin registro ni monedas.">
 <meta name="theme-color" content="#0c0f14">
 <link rel="preload" href="fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="juego.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-jugar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="15" rx="2"/><path d="M15.5 6.5 20 8l-4 13-3.5-1.1"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1.1-1.4 2.1M12 17.5v.01"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.500 4.500 4 4.500v13.500c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2zM12 6.500V20"/></symbol>
   <symbol id="i-copas" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.5a2.5 2.5 0 0 0 2.6 3.9M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9M12 13v4M8.5 20.5h7M10 17h4"/></symbol>
   <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
   <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0"/></symbol>
@@ -26,22 +46,27 @@
   <a href="#/" class="logo-link"><img class="logo" src="img/logo.webp" alt="Proyecto Truco"></a>
   <nav>
     <a href="#/" data-r="">Jugar</a>
+    <a href="#/diario" data-r="diario">Desafío del día</a>
     <a href="#/aprender" data-r="aprender">Aprender</a>
     <a href="#/avisame" data-r="avisame">Online: avisame</a>
   </nav>
   <button class="cfg-btn musica-btn" id="musicaBtn" aria-label="Apagar la música" title="Apagar la música"><svg><use href="#i-nota"/></svg></button>
   <button class="cfg-btn" id="cfgBtn" aria-label="Configuración" title="Configuración"><svg><use href="#i-cfg"/></svg></button>
 </header>
-<main id="app"></main>
+<main id="app"><noscript><p style="padding:24px">Para jugar hace falta tener JavaScript prendido.</p></noscript></main>
 <nav class="pestañas">
   <a href="#/" data-r=""><svg><use href="#i-jugar"/></svg>Jugar</a>
-  <a href="#/aprender" data-r="aprender"><svg><use href="#i-inicio"/></svg>Aprender</a>
+  <a href="#/diario" data-r="diario"><svg><use href="#i-copas"/></svg>Desafío</a>
+  <a href="#/manos" data-r="manos"><svg><use href="#i-ojo"/></svg>Manos</a>
+  <a href="#/aprender" data-r="aprender"><svg><use href="#i-libro"/></svg>Aprender</a>
   <a href="#/avisame" data-r="avisame"><svg><use href="#i-sobre"/></svg>Online</a>
 </nav>
 <script src="audio.js"></script>
 <script src="motor.js"></script>
 <script src="torneos.js"></script>
 <script src="pagos.js"></script>
+<script src="rivales.js"></script>
+<script src="manos.js"></script>
 <script src="ia.js"></script>
 <script src="app.js"></script>
 <script src="mesa4.js"></script>

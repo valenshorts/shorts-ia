@@ -61,22 +61,33 @@ const Truco = (() => {
   const NOM_TRUCO = ['', 'TRUCO', 'RETRUCO', 'VALE CUATRO'];
   const NOM_ENV = { envido: 'ENVIDO', real: 'REAL ENVIDO', falta: 'FALTA ENVIDO' };
 
+  // generador con semilla (mulberry32): mismo número = mismo mazo en todos lados
+  function sembrar(a) { a = a >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
   class Partida {
-    constructor({ meta = 15, nombres = ['Vos', 'Rival'], nivel = 1, flor = false, rng = null, invertir = false } = {}) {
+    constructor({ meta = 15, nombres = ['Vos', 'Rival'], nivel = 1, flor = false, rng = null, invertir = false, semilla = null, manos = 0, topeFalta = 0, sigue = null } = {}) {
+      // semilla: cada mano sale del mismo mazo para todos (desafío del día). manos: el partido dura esa cantidad de manos.
+      // topeFalta: la falta envido vale como mucho eso. sigue: foto de un partido guardado, para seguirlo donde quedó.
+      this.semilla = semilla; this.maxManos = manos; this.topeFalta = topeFalta; this.nMano = 0; this.pasos = 0;
       // online de verdad: los dos navegadores usan la misma semilla (rng) y el invitado ve la partida al revés (invertir)
       this.rng = rng || Math.random; this.invertir = !!invertir;
       this.meta = meta; this.nombres = nombres; this.nivel = nivel; this.conFlor = !!flor;
       this.pts = [0, 0]; this.manoDe = this.rng() < .5 ? 0 : 1; if (this.invertir) this.manoDe = 1 - this.manoDe;
       this.log = []; this.fin = null; this.oyentes = [];
+      if (sigue) { Object.assign(this, JSON.parse(JSON.stringify(sigue))); return; }
+      if (semilla !== null) this.manoDe = sembrar(semilla)() < .5 ? 0 : 1;
       this.nuevaMano(true);
     }
+    // todo lo que hace falta para seguir el partido más tarde (sin oyentes ni funciones)
+    foto() { const { rng, oyentes, ...r } = this; return JSON.parse(JSON.stringify({ ...r, log: this.log.slice(0, 40) })); }
     on(f) { this.oyentes.push(f); }
     emitir(ev) { this.oyentes.forEach(f => f(ev)); }
     anotar(t) { this.log.unshift(t); }
 
     nuevaMano(primera) {
       if (!primera) this.manoDe = 1 - this.manoDe;
-      const m = mazo(this.rng), a = this.invertir ? 3 : 0, b = 3 - a;
+      this.nMano++;
+      const m = mazo(this.semilla !== null ? sembrar(this.semilla + this.nMano * 7919) : this.rng), a = this.invertir ? 3 : 0, b = 3 - a;
       this.cartas = [m.slice(a, a + 3), m.slice(b, b + 3)];
       this.inicial = [m.slice(a, a + 3), m.slice(b, b + 3)];
       this.envidoTengo = [envido(this.cartas[0]), envido(this.cartas[1])];
@@ -205,7 +216,8 @@ const Truco = (() => {
       if (tipo === 'mazo') {
         this.anotar(`${N} se fue al mazo.`); this.emitir({ tipo: 'canto', j, txt: 'ME VOY AL MAZO' });
         let p = VALOR_TRUCO[this.truco.nivel];
-        if (!this.env.hecho && this.bazaActual() === 0 && this.mesa[j].length === 0) p += 1; // se va sin tirar y sin envido: +1 por el envido
+        // se va sin tirar y con el envido todavía en juego: +1. Con un truco ya querido el envido no corre más, así que no se suma (error corregido 26/12)
+        if (!this.env.hecho && this.truco.nivel === 0 && this.bazaActual() === 0 && this.mesa[j].length === 0) p += 1;
         return this.cerrarMano(1 - j, p, `${N} se fue al mazo`);
       }
       if (['envido', 'real', 'falta'].includes(tipo)) {
@@ -242,7 +254,8 @@ const Truco = (() => {
     }
 
     puntosEnvido(cadena) {
-      const falta = this.meta - Math.max(...this.pts);
+      let falta = this.meta - Math.max(...this.pts);
+      if (this.topeFalta) falta = Math.min(falta, this.topeFalta);
       let q = 0;
       for (const c of cadena) q += c === 'envido' ? 2 : c === 'real' ? 3 : 0;
       if (cadena.includes('falta')) q = falta;
@@ -341,13 +354,25 @@ const Truco = (() => {
       this.sumar(g, p);
       return true;
     }
-    siguiente() { if (!this.fin && this.manoTerminada) this.nuevaMano(false); }
+    siguiente() {
+      if (this.fin || !this.manoTerminada) return;
+      if (this.maxManos && this.nMano >= this.maxManos) {
+        const [a, b] = this.pts;
+        this.fin = { gana: a > b ? 0 : b > a ? 1 : null, pts: [a, b] };
+        this.emitir({ tipo: 'fin', gana: this.fin.gana });
+        return;
+      }
+      this.nuevaMano(false);
+    }
   }
 
-  // ===== Bot =====
-  // Calcula qué tan probable es ganar simulando las cartas que puede tener el rival (las que no vio),
-  // usando lo que el rival ya mostró: cartas en la mesa y los tantos que cantó.
+  // ===== La máquina =====
+  // No hace trampa: decide con sus cartas, lo que está en la mesa y los tantos que se dijeron en voz alta. Lo que no ve,
+  // lo sortea muchas veces (cartas que todavía pueden estar en la mano del rival) y mira cuántas de esas manos gana.
+  // Personalidad (pers): bluff = cuánto miente · envido = cuánto se tira con los tantos · nivel = 0 a 1, qué tan bien
+  // juega · pesca = cuánto se calla con mucho · miedo = cuánto se achica cuando le cantan.
   const BARAJA = (() => { const m = []; for (const p of PALOS) for (const n of NUMS) m.push({ n, p, id: n + p }); return m; })();
+  let azarM = Math.random; // en el desafío del día sale de la semilla: a la misma jugada, la misma respuesta para todos
   function ganadorDe(r, mano) {
     const w = [0, 0]; r.forEach(x => { if (x !== 'p') w[x]++; });
     if (w[0] >= 2) return 0; if (w[1] >= 2) return 1;
@@ -356,132 +381,174 @@ const Truco = (() => {
     if (r.length === 3) { const pr = r.find(x => x !== 'p'); if (r[0] === 'p' && r[1] === 'p') return r[2] === 'p' ? mano : r[2]; return pr === undefined ? mano : pr; }
     return null;
   }
+  const sortear = (pool, n) => { const s = []; for (let q = 0; q < n; q++) s.push(pool.splice(Math.floor(azarM() * pool.length), 1)[0]); return s; };
   function muestrasRival(P, j, n = 160) {
     const o = 1 - j, vistas = new Set([...P.inicial[j], ...P.mesa[o]].map(c => c.id));
     const libres = BARAJA.filter(c => !vistas.has(c.id)), r = P.cartas[o].length, out = [];
-    const d = P.env.dichos;
-    for (let k = 0; k < n * 4 && out.length < n; k++) {
-      const pool = libres.slice(), s = [];
-      for (let q = 0; q < r; q++) s.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    const d = P.env.dichos, gano = P.bazas.includes(o);
+    const canto = P.truco.pend && P.truco.pend.por === o; // el que canta suele tener con qué
+    for (let k = 0; k < n * 5 && out.length < n; k++) {
+      const s = sortear(libres.slice(), r);
       if (d) { const e = envido([...P.mesa[o], ...s]); if (typeof d[o] === 'number' ? e !== d[o] : e > P.envidoTengo[j]) continue; }
+      if (canto) { const fz = s.map(jerarquia), top = Math.max(0, ...fz), buena = top >= 11 || fz.filter(x => x >= 9).length >= 2 || (gano && top >= 8); if (!buena && azarM() < .55) continue; }
       out.push(s);
     }
     return out.length ? out : [libres.slice(0, r)];
   }
-  function chanceTruco(P, j) {
-    const o = 1 - j, ms = muestrasRival(P, j);
-    let g = 0;
-    for (const suyas of ms) {
-      const mias = P.cartas[j].slice(), rs = suyas.slice(), bazas = P.bazas.slice();
-      let k = bazas.length, lider = P.turno;
-      const mesaJ = P.mesa[j][k], mesaO = P.mesa[o][k];
-      let gan = ganadorDe(bazas, P.manoDe);
-      while (gan === null && k < 3) {
-        let a = k === bazas.length ? mesaJ : undefined, b = k === bazas.length ? mesaO : undefined;
-        const juega = (mano, contra) => { mano.sort((x, y) => jerarquia(x) - jerarquia(y)); if (!contra) return mano.pop(); const i = mano.findIndex(c => jerarquia(c) > jerarquia(contra)); return mano.splice(i >= 0 ? i : 0, 1)[0]; };
-        if (a === undefined && b === undefined) { if (lider === j) { a = juega(mias); b = juega(rs, a); } else { b = juega(rs); a = juega(mias, b); } }
-        else if (a === undefined) a = juega(mias, b);
-        else if (b === undefined) b = juega(rs, a);
-        if (!a || !b) break;
-        const r = jerarquia(a) > jerarquia(b) ? j : jerarquia(b) > jerarquia(a) ? o : 'p';
-        bazas.push(r); lider = r === 'p' ? lider : r; k++;
-        gan = ganadorDe(bazas, P.manoDe);
-      }
-      if (gan === j) g++;
+  // Juega una mano imaginaria hasta el final. primera = carta que tira j ahora (si es su turno).
+  function final(P, j, suyas, primera) {
+    const o = 1 - j, mias = P.cartas[j].slice(), rs = suyas.slice(), bazas = P.bazas.slice();
+    let k = bazas.length, lider = P.turno, a = P.mesa[j][k], b = P.mesa[o][k];
+    if (primera && a === undefined) { a = primera; mias.splice(mias.findIndex(c => c.id === primera.id), 1); if (b === undefined) lider = j; }
+    const juega = (h, contra, quien) => {
+      h.sort((x, y) => jerarquia(x) - jerarquia(y));
+      if (!contra) return bazas.includes(quien) ? h.shift() : h.pop(); // con una ganada se guarda la mejor para el final
+      const i = h.findIndex(c => jerarquia(c) > jerarquia(contra));
+      if (i >= 0) return h.splice(i, 1)[0];
+      if (bazas.includes(quien)) { const e = h.findIndex(c => jerarquia(c) === jerarquia(contra)); if (e >= 0) return h.splice(e, 1)[0]; }
+      return h.shift();
+    };
+    let gan = ganadorDe(bazas, P.manoDe);
+    while (gan === null && k < 3) {
+      if (a === undefined && b === undefined) { if (lider === j) { a = juega(mias, null, j); b = juega(rs, a, o); } else { b = juega(rs, null, o); a = juega(mias, b, j); } }
+      else if (a === undefined) a = juega(mias, b, j);
+      else if (b === undefined) b = juega(rs, a, o);
+      if (!a || !b) break;
+      const r = jerarquia(a) > jerarquia(b) ? j : jerarquia(b) > jerarquia(a) ? o : 'p';
+      bazas.push(r); lider = r === 'p' ? P.manoDe : r; k++; a = b = undefined;
+      gan = ganadorDe(bazas, P.manoDe);
     }
-    return g / ms.length;
+    return gan === j;
+  }
+  // chance de ganar la mano jugando bien de acá al final
+  function chanceTruco(P, j, n = 160) {
+    const ms = muestrasRival(P, j, n);
+    if (P.turno === j && P.mesa[j].length === P.bazas.length && P.cartas[j].length) return Math.max(...P.cartas[j].map(c => ms.filter(s => final(P, j, s, c)).length)) / ms.length;
+    return ms.filter(s => final(P, j, s)).length / ms.length;
   }
   function chanceEnvido(P, j) {
-    const o = 1 - j, mio = P.envidoTengo[j], vistas = new Set(P.inicial[j].map(c => c.id));
+    const o = 1 - j, mio = P.envidoTengo[j], vistas = new Set([...P.inicial[j], ...P.mesa[o]].map(c => c.id));
     const libres = BARAJA.filter(c => !vistas.has(c.id));
     let g = 0, n = 0;
-    for (let k = 0; k < 400 && n < 150; k++) {
-      const pool = libres.slice(), s = [...P.mesa[o]];
-      while (s.length < 3) s.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-      const e = envido(s);
-      if (P.env.pend && P.env.pend.por === o && e < 24 && Math.random() < .6) continue; // si cantó, suele tener
+    for (let k = 0; k < 600 && n < 160; k++) {
+      const s = [...P.mesa[o], ...sortear(libres.slice(), 3 - P.mesa[o].length)], e = envido(s);
+      const subio = P.env.pend && P.env.pend.por === o ? P.env.pend.cadena.length : 0;
+      if (subio && e < 24 && azarM() < .6) continue;      // si cantó, suele tener
+      if (subio > 1 && e < 28 && azarM() < .6) continue;  // y si subió, más todavía
       n++; if (mio > e || (mio === e && P.manoDe === j)) g++;
     }
     return n ? g / n : .5;
   }
+  // La carta: prueba cada una contra las manos posibles del rival y se queda con la que más gana; si dan parecido, la más chica.
+  function elegirCarta(P, j, nivel) {
+    const mia = P.cartas[j], o = 1 - j;
+    if (mia.length === 1) return 0;
+    if (azarM() > nivel) return cartaSimple(P, j);
+    const ms = muestrasRival(P, j, 60 + Math.round(120 * nivel));
+    let mejor = 0, nota = -1;
+    mia.forEach((c, i) => { const v = ms.filter(s => final(P, j, s, c)).length / ms.length - jerarquia(c) * .004; if (v > nota) { nota = v; mejor = i; } });
+    return mejor;
+  }
+  function cartaSimple(P, j) {
+    const o = 1 - j, k = P.mesa[j].length, ganadas = P.bazas.filter(x => x === j).length;
+    const idxs = P.cartas[j].map((c, i) => ({ i, f: jerarquia(c) })).sort((a, b) => a.f - b.f);
+    if (P.mesa[o].length > k) {
+      const suya = jerarquia(P.mesa[o][k]), gana = idxs.find(x => x.f > suya);
+      if (gana) return gana.i;
+      const empata = idxs.find(x => x.f === suya);
+      return empata && ganadas > 0 ? empata.i : idxs[0].i;
+    }
+    if (k === 0) return idxs[Math.min(1, idxs.length - 1)].i;
+    return ganadas > 0 ? idxs[0].i : idxs[idxs.length - 1].i;
+  }
 
   function bot(P, j, nivel = 1, pers = {}) {
+    const antes = azarM;
+    if (P.semilla !== null && P.semilla !== undefined) azarM = sembrar(P.semilla * 31 + P.nMano * 1009 + (P.pasos = (P.pasos || 0) + 1) * 97 + j);
+    try { return decidir(P, j, pers); } finally { azarM = antes; }
+  }
+  function decidir(P, j, pers) {
     const op = P.opciones(j);
     if (!op.length) return null;
-    const o = 1 - j, mia = P.cartas[j];
-    const azar = Math.random();
-    const bluff = (0.07 + 0.05 * nivel) * (pers.bluff ?? 1);
-    const cauto = (pers.bluff ?? 1) < .6 ? .08 : (pers.bluff ?? 1) > 2 ? -.06 : 0;
-    const falta = P.meta - Math.max(...P.pts);
+    const o = 1 - j, azar = azarM(), niv = pers.nivel ?? .8;
+    const bluff = .12 * (pers.bluff ?? 1), miedo = pers.miedo ?? 0;
+    const mis = P.pts[j], sus = P.pts[o], meta = P.meta, tengo = P.envidoTengo[j];
+    const ultima = P.maxManos && P.nMano >= P.maxManos; // última mano del desafío: si va abajo, aprieta
+    const contraLasCuerdas = sus === meta - 1 || (ultima && mis < sus);
 
     if (op.includes('flor')) return { tipo: 'flor' }; // la flor se canta siempre
     if (P.env.canto) return { tipo: op.includes('mejores') ? 'mejores' : op[0] };
+
     if (P.env.pend) {
-      const c = P.env.pend.cadena, q = P.puntosEnvido(c), pe = chanceEnvido(P, j);
-      // si no querer ya le da el partido al rival, hay que querer sí o sí
-      if (P.pts[o] + q.nq >= P.meta) return { tipo: 'quiero' };
-      if (pe > .85 && op.includes('falta') && falta <= 10 && azar < .5) return { tipo: 'falta' };
-      if (pe > .75 && op.includes('real') && azar < .45) return { tipo: 'real' };
-      // con 28 o más el envido se quiere siempre; la falta, con 29 o más
-      const tengo = P.envidoTengo[j];
-      if (!c.includes('falta') && tengo >= 28) return { tipo: 'quiero' };
-      if (c.includes('falta') && tengo >= 29) return { tipo: 'quiero' };
-      const cuanto = c.includes('falta') ? Math.max(q.q, falta) : q.q;
-      const pierdeTodo = P.pts[o] + cuanto >= P.meta;
-      const umbral = Math.max(.05, (cuanto - q.nq) / (2 * cuanto)) + .08 + cauto + (pierdeTodo ? .12 : 0) - (pers.envido ?? 0) * .02;
+      const c = P.env.pend.cadena, q = P.puntosEnvido(c), pe = chanceEnvido(P, j), mano = P.manoDe === j;
+      if (sus + q.nq >= meta) return { tipo: 'quiero' };               // no querer ya es perder el partido
+      const alcanza = mis + q.q >= meta;                                // con lo cantado ya gana: no hace falta subir
+      if (!alcanza && !c.includes('falta')) {
+        if (tengo >= 31 && op.includes('falta') && azar < .4 && P.puntosEnvido([...c, 'falta']).q > q.q) return { tipo: 'falta' };
+        if ((tengo >= 30 || (tengo === 29 && mano)) && op.includes('real') && azar < .75) return { tipo: 'real' };
+        if (tengo >= 28 && op.includes('envido') && azar > .45) return { tipo: 'envido' };
+        if (azar < bluff * .25 && op.includes('envido') && tengo < 20) return { tipo: 'envido' }; // subir de caradura
+      }
+      const grande = c.includes('real') || c.includes('falta');
+      if (!grande && tengo >= 27) return { tipo: 'quiero' };
+      if (tengo >= 30 || (grande && (tengo === 29 || (tengo === 28 && mano)) && !(c.includes('falta') && q.q > 8))) return { tipo: 'quiero' };
+      const cuanto = Math.max(1, q.q), pierdeTodo = sus + q.q >= meta;
+      const umbral = Math.max(.05, (cuanto - q.nq) / (2 * cuanto)) + .07 + miedo * .1 + (grande ? .08 : 0) + (pierdeTodo ? .12 : 0) - (pers.envido ?? 0) * .025;
       return { tipo: pe >= umbral ? 'quiero' : 'noquiero' };
     }
+
     if (P.truco.pend) {
-      if (op.includes('envido') && P.envidoTengo[j] >= 27 && azar < .8) return { tipo: P.envidoTengo[j] >= 30 ? 'real' : 'envido' };
+      if (op.includes('envido')) { // el envido está primero
+        if (mis === meta - 1) return { tipo: 'falta' };
+        if (tengo >= 26 && azar < .85) return { tipo: tengo >= 30 && azar < .4 ? 'real' : 'envido' };
+        if (tengo < 20 && azar < bluff * .35) return { tipo: 'envido' };
+      }
       const L = P.truco.pend.nivel, gana = VALOR_TRUCO[L], pierde = VALOR_TRUCO[L - 1];
-      if (P.pts[o] + pierde >= P.meta) return { tipo: 'quiero' };          // no querer = perder el partido
+      const alcanza = mis + gana >= meta;
+      if (sus + pierde >= meta) return { tipo: op.includes('subir') && !alcanza ? 'subir' : 'quiero' }; // no querer = perder el partido
       const pt = chanceTruco(P, j);
-      if (op.includes('subir') && (pt > .8 || (azar < bluff * .5 && pt > .45))) return { tipo: 'subir' };
-      const umbral = (gana - pierde) / (2 * gana) + .1 + cauto + (P.pts[o] + gana >= P.meta && P.pts[o] + pierde < P.meta ? .12 : 0);
-      return { tipo: pt >= umbral || azar < bluff * .6 ? 'quiero' : 'noquiero' };
+      if (op.includes('subir') && !alcanza) {
+        if (pt > .78 - (pers.bluff ?? 1) * .02) return { tipo: 'subir' };
+        // retrucar sin nada para asustar, pero no si el rival ya mostró que gana
+        if (azar < bluff * .4 && pt > .12 && pt < .5) return { tipo: 'subir' };
+      }
+      const umbral = (gana - pierde) / (2 * gana) + .07 + miedo * .1 + (sus + gana >= meta ? .08 : 0);
+      return { tipo: pt >= umbral || azar < bluff * .35 ? 'quiero' : 'noquiero' };
     }
-    // Me toca jugar
+
+    // Me toca
     if (op.includes('envido')) {
-      const env = P.envidoTengo[j] + (pers.envido ?? 0);
-      const esMano = P.manoDe === j, ultimo = !esMano && P.mesa[o].length > 0;
-      // a la pesca: el mano con mucho envido a veces se calla y espera que le canten para subir
-      const pesca = esMano && env >= 29 && Math.random() < .35;
+      const esMano = P.manoDe === j, env = tengo + (pers.envido ?? 0) * .5;
+      if (mis === meta - 1) return { tipo: 'falta' };                    // a uno de ganar: la falta, y si no la quieren también gana
+      const ultimo = !esMano && P.mesa[o].length > 0;
+      // a la pesca: el que habla primero, con mucho, a veces se calla para que le canten y subir
+      const pesca = esMano && tengo >= 29 && azarM() < (pers.pesca ?? .35);
       if (!pesca) {
-        // la falta solo cuando al rival le falta poco: con 31 contra 28, una falta lo asusta y se va por 1
-        if (env >= 31 && azar < .2 && P.pts[o] >= P.meta - 4) return { tipo: 'falta' };
-        // con mucho, casi siempre un envido simple, para que lo quieran (hacerse el que no tiene)
-        if (env >= 29 && azar < .25) return { tipo: 'real' };
-        if (env >= 26 && azar < .8) return { tipo: 'envido' };
-        if (env < 20 && azar < bluff * .7) return { tipo: 'envido' };
-        // el último en tirar, si nadie cantó nada, a veces se la juega con la falta sin tener nada para rascar un punto
-        if (ultimo && env < 23 && azar > .94 && P.pts[o] < P.meta - 6) return { tipo: 'falta' };
+        if (tengo >= 31 && azar < .2 && sus >= meta - 4) return { tipo: 'falta' };
+        if (tengo >= 29 && azar < .22) return { tipo: 'real' };
+        if (tengo >= 27) return { tipo: 'envido' };
+        if (env >= 25.5 && azar < .7) return { tipo: 'envido' };
+        if (esMano && env >= 24 && azar < .25) return { tipo: 'envido' };
+        if (env < 21 && azar < bluff * .8) return { tipo: 'envido' };
+        if (ultimo && tengo < 23 && azar > .955 && sus < meta - 6) return { tipo: 'falta' }; // nadie cantó: robar el punto
       }
     }
-    if (op.includes('truco')) {
-      const pt = chanceTruco(P, j), sig = P.truco.nivel + 1;
-      const umbral = [0, .66, .74, .82][sig] + cauto;
-      if (pt >= umbral || (azar < bluff && P.truco.nivel === 0 && pt > .3)) return { tipo: 'truco' };
+    const vale = VALOR_TRUCO[P.truco.nivel];
+    if (op.includes('truco') && mis + vale < meta) { // si con lo que ya hay en juego gana el partido, subir solo regala
+      if (contraLasCuerdas) { if (chanceTruco(P, j, 80) > .02 || azar < .5) return { tipo: 'truco' }; }
+      else {
+        const pt = chanceTruco(P, j), sig = P.truco.nivel + 1, k = P.bazas.length;
+        // en la primera no hay apuro: con buenas cartas se guarda el canto para la segunda
+        const umbral = [0, .64, .76, .82][sig] + miedo * .06 + (k === 0 && P.cartas[j].length === 3 ? .1 : 0);
+        const loMata = P.mesa[o].length > P.mesa[j].length && jerarquia(P.mesa[o][P.mesa[o].length - 1]) >= 11; // tiró una brava: mentir ahí no asusta a nadie
+        if (pt >= umbral) return { tipo: 'truco' };
+        if (P.truco.nivel === 0 && !loMata && azar < bluff * (k === 0 ? .5 : 1.3) && pt > .08) return { tipo: 'truco' };
+      }
     }
-    if (op.includes('mazo') && P.truco.nivel >= 2 && P.cartas[j].length === 3 && chanceTruco(P, j) < .1) return { tipo: 'mazo' };
-    // Elegir carta
-    const k = P.mesa[j].length;
-    const ganadas = P.bazas.filter(x => x === j).length;
-    const idxs = mia.map((c, i) => ({ i, f: jerarquia(c) })).sort((a, b) => a.f - b.f);
-    if (P.mesa[o].length > k) {
-      const suya = jerarquia(P.mesa[o][k]);
-      const gana = idxs.find(x => x.f > suya);
-      if (gana) return { tipo: 'jugar', arg: gana.i };
-      const empata = idxs.find(x => x.f === suya);
-      if (empata && ganadas > 0) return { tipo: 'jugar', arg: empata.i };
-      return { tipo: 'jugar', arg: idxs[0].i };
-    }
-    if (k === 0) return { tipo: 'jugar', arg: idxs[Math.min(1, idxs.length - 1)].i };
-    if (ganadas > 0) return { tipo: 'jugar', arg: idxs[0].i };
-    return { tipo: 'jugar', arg: idxs[idxs.length - 1].i };
+    if (op.includes('mazo') && P.truco.nivel >= 1 && !contraLasCuerdas && P.mesa[o].length > P.mesa[j].length && chanceTruco(P, j, 60) === 0) return { tipo: 'mazo' };
+    return { tipo: 'jugar', arg: elegirCarta(P, j, niv) };
   }
+  const botSimple = (P, j) => ({ tipo: 'jugar', arg: cartaSimple(P, j) });
 
-  // generador con semilla (mulberry32): mismo número = mismo mazo en los dos navegadores
-  function semilla(a) { a = a >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-
-  return { Partida, semilla, bot, jerarquia, nombreCarta, envido, cartasDelTanto, chanceTruco, tieneFlor, valorFlor };
+  return { Partida, semilla: sembrar, bot, botSimple, chanceEnvido, jerarquia, nombreCarta, envido, cartasDelTanto, chanceTruco, tieneFlor, valorFlor };
 })();

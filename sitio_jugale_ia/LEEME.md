@@ -1,19 +1,25 @@
-# Jugale a la IA (primera versión pública, BORRADOR 22/12)
+# Jugale a la IA (versión pública)
 
-Copia de `sitio_truco_en_linea/` con `ia.js` (carga antes de app.js y prende `window.MODO_IA`):
-portada propia, solo dos rivales (El Nuevo y El Veterano, caras sacadas del video opus1), partidos a 15/30 con o sin
-flor, sin monedas, copas, tienda ni perfil. El que juega es el cerebro del sitio (motor.js) con la personalidad de cada
-personaje, NO el modelo de IA en vivo: los textos lo dicen así.
+En línea: https://proyectotruco.vercel.app/ · Vercel publica la carpeta `sitio_jugale_ia/` de la rama `web-proyectotruco`.
+La rama `web-pruebas` es para probar (no publica: ver vercel.json) y corre `.github/workflows/probar_juego.yml`.
+Volver atrás: en Vercel, Deployments, elegir la anterior y "Promote to Production"; o `git revert` en la rama.
+Versión anterior a la tanda del 26/12: commit `0f80a28`.
 
-Pendiente antes de publicar (decide Valentín): nombre del juego y dirección; voces propias de los dos personajes (hoy
-usan las de El Tano y Don Ramón: Valentín dijo que quedan esas, 22/12).
-Nombre: Proyecto Truco. Falta el OK para publicarlo y la dirección.
+## Archivos
+- `ia.js`: lo propio de esta versión (tapa, desafío del día, manos de los videos, partido guardado, cartel final,
+  compartir, ayuda, logros). Prende `window.MODO_IA` y carga antes de app.js.
+- `rivales.js`: los ocho personajes, su forma de jugar y las chicanas (nunca dicen un canto ni cuentan sus cartas).
+- `manos.js`: jugadas reales de los videos. Lo arma un script a partir de los partidos del repo.
+- `motor.js`: reglas y cabeza de la máquina de a dos. `mesa4.js`: de a cuatro y de a seis. `juego.css`: estilos nuevos.
+- `app.js`, `torneos.js`, `pagos.js`, `red.js`: compartidos con el sitio grande; acá no se ven monedas, copas ni tienda.
 
-Lista de espera: CONECTADA (22/12) al Formulario de Google de Valentín (valenwohlfeiler): ver ia.js. Con null no guarda nada:
-`window.LISTA_ESPERA = { url: 'https://docs.google.com/forms/d/e/<ID>/formResponse', campo: 'entry.<número>' };`
-Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
+## Reglas que dio Valentín para el juego
+Sin su voz, sin mate, sin festejos de hinchada, sin logos reales. No generar voces ni música sin preguntarle. Cantos a velocidad
+normal y sin signos de exclamación. "Son buenas" automático. Todos los botones de respuesta juntos: Quiero primero, No quiero
+al final. Al último 4 no se le canta truco. "El envido está primero" solo si todavía no tiraste.
 
-## Publicación (23/12)
-- En línea: https://proyectotruco.vercel.app/ (Vercel, equipo proyecto-truco, proyecto proyectotruco).
-- Vercel publica desde la rama liviana `web-proyectotruco` (solo esta carpeta), no desde main: cada cambio al juego
-  hay que llevarlo también a esa rama.
+## Pendiente de él
+- Contador de visitas: prender Analytics en Vercel y poner `CONTAR_VISITAS = true` en ia.js.
+- Online contra gente: crear su Firebase y pegar la configuración en online-config.js.
+
+Lista de espera: formulario de Google (ver ia.js). Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).

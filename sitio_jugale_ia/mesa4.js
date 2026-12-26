@@ -126,6 +126,9 @@ const Truco4 = (() => {
     puedeTruco(j) {
       if (this.manoTerminada || this.env.pend || this.env.canto) return false;
       const t = this.truco;
+      // "al último cuatro no se le canta": si falto solo yo en la última baza y lo mejor de ellos es un 4, se tira la carta y listo
+      const k = this.bazas.length, ellos = this.act.filter(x => eq(x) !== eq(j));
+      if (k === 2 && this.act.every(x => x === j || this.mesa[x].length > 2) && Math.max(...ellos.map(x => jerarquia(this.mesa[x][2]))) === 1) return false;
       if (t.pend) return eq(t.pend.por) !== eq(j) && t.pend.nivel < 3;
       if (this.turno !== j || t.nivel >= 3) return false;
       return t.puedeSubir === null || t.puedeSubir === eq(j);
@@ -188,7 +191,7 @@ const Truco4 = (() => {
       if (tipo === 'mazo') {
         this.emitir({ tipo: 'canto', j, txt: 'ME VOY AL MAZO' });
         let p = VALOR_TRUCO[this.truco.nivel];
-        if (!this.env.hecho && this.bazas.length === 0) p += 1;
+        if (!this.env.hecho && this.truco.nivel === 0 && this.bazas.length === 0 && this.mesa[j].length === 0) p += 1; // con un truco ya querido el envido no corre más (26/12)
         return this.cerrarMano(1 - eq(j), p, `${this.nombres[j]} se fue al mazo`);
       }
       if (['envido', 'real', 'falta'].includes(tipo)) {
@@ -223,7 +226,9 @@ const Truco4 = (() => {
     }
 
     puntosEnvido(cadena) {
-      const falta = this.meta - Math.max(...this.pts);
+      // en la pica pica la falta vale 6 como mucho: si al que va ganando le falta menos, vale lo que le falta
+      let falta = this.meta - Math.max(...this.pts);
+      if (this.pica) falta = Math.min(6, falta);
       let q = 0;
       for (const c of cadena) q += c === 'envido' ? 2 : c === 'real' ? 3 : 0;
       if (cadena.includes('falta')) q = falta;
@@ -398,7 +403,7 @@ const Truco4 = (() => {
     if (!op.length) return null;
     const yo = eq(j), o = 1 - yo, az = Math.random();
     const bluff = 0.1 * (pers.bluff ?? 1);
-    const falta = P.meta - Math.max(...P.pts);
+    const falta = P.puntosEnvido(['falta']).q, mis = P.pts[yo], sus = P.pts[o];
     if (op.includes('flor')) return { tipo: 'flor' };
     if (P.env.canto) return { tipo: op.includes('mejores') ? 'mejores' : op[0] };
     if (P.env.pend) {
@@ -425,6 +430,7 @@ const Truco4 = (() => {
     if (sena === 'callado') return { tipo: 'jugar', arg: cartaBot(P, j, null) };
     if (op.includes('envido')) {
       if (sena === 'envido') return { tipo: 'envido' };
+      if (mis === P.meta - 1) return { tipo: 'falta' };                // a uno de ganar: la falta, y si no la quieren también gana
       const env = tantoEquipo(P, j, conoce) + (pers.envido ?? 0);
       const ultimo = j === P.act[P.act.length - 1]; // el último en tirar en la primera
       // a la pesca: con mucho envido, si todavía le pueden cantar, a veces se calla y espera para subir
@@ -442,6 +448,8 @@ const Truco4 = (() => {
     }
     if (op.includes('truco')) {
       if (sena === 'truco') return { tipo: 'truco' };
+      if (mis + VALOR_TRUCO[P.truco.nivel] >= P.meta) return { tipo: 'jugar', arg: cartaBot(P, j, sena) }; // con esta mano ya gana: subir regala
+      if (sus === P.meta - 1 && P.truco.nivel === 0) return { tipo: 'truco' };                          // ellos a uno: perder la mano es perder igual
       const pt = chanceTruco(P, j, conoce) + animo, sig = P.truco.nivel + 1;
       if (pt >= [0, .64, .74, .82][sig] || (az < bluff && P.truco.nivel === 0 && pt > .35)) return { tipo: 'truco' };
     }
@@ -514,9 +522,13 @@ function mesa4(sub, n = 4) {
   if (n === 6) {
     // los dos que comparten voz (Don Ramón y El Chueco) van en equipos distintos
     const mezcla = a => a.sort(() => Math.random() - .5);
+    if (window.MODO_IA) { // como en el video de a seis: vos y el resto del mundo contra los yanquis
+      const y = mezcla(['calculador', 'chamuyero', 'memoriosa']), c = mezcla(['gasolero', 'calladita', 'ventarron']);
+      keys = [null, y[0], c[0], y[1], c[1], y[2]];
+    } else {
     const o = mezcla(['tano', 'pepa', 'gringo']), r = Math.random() < .5;
     const rivales = mezcla([r ? 'ramon' : 'chueco', o[0], o[1]]), compas = mezcla([r ? 'chueco' : 'ramon', o[2]]);
-    keys = [null, rivales[0], compas[0], rivales[1], compas[1], rivales[2]];
+    keys = [null, rivales[0], compas[0], rivales[1], compas[1], rivales[2]]; }
   } else {
     const ks = Object.keys(PERSONAJES).sort(() => Math.random() - .5).slice(0, 3); // compañero, rival der, rival izq
     keys = [null, ks[1], ks[0], ks[2]];
@@ -536,8 +548,8 @@ function mesa4(sub, n = 4) {
       <span class="chapa4" id="ch${j}"></span><div class="glob4" id="gl${j}"></div><div class="mu4" id="mu${j}"></div>
       ${j ? `<div class="dorsos" id="do${j}"></div>` : ''}</div>`;
   app.innerHTML = `<div class="mesa-pag mesa4 ${n === 6 ? 'mesa6' : ''} es-practica">
-    <div class="mesa-top"><a class="icono" href="#/practica" aria-label="Salir">‹</a>
-      <span class="modo-chip off">🤖 PRÁCTICA</span>
+    <div class="mesa-top"><a class="icono" href="${window.MODO_IA ? '#/' : '#/practica'}" aria-label="Salir">‹</a>
+      <span class="modo-chip off">${window.MODO_IA ? 'CONTRA LA MÁQUINA' : '🤖 PRÁCTICA'}</span>
       <span class="etapa">${lado} contra ${lado} · a ${meta}${flor ? ' · con flor' : ''}</span>
       <button class="icono" id="mesaSonido" aria-label="Sonido"><svg><use href="#i-${Sonido.cfg.mudo ? 'mudo' : 'sonido'}"/></svg></button>
       <button class="senas-fab" id="senasFab4" aria-expanded="false" aria-controls="senasPop4">🤫 Señas</button></div>
@@ -579,6 +591,7 @@ function mesa4(sub, n = 4) {
   charla4(null, n === 6 ? 'Tocá el mazo de un compañero para ver sus cartas.' : 'Tocá el mazo de tu compañero para ver sus cartas.');
   nuevaMano4();
   render4();
+  if (window.MODO_IA) IA.ajustar();
 }
 
 const vozDe4 = j => (j === 0 ? miVozEn(M4.keys.filter(Boolean).map(k => PERSONAJES[k].voz)) : PERSONAJES[M4.keys[j]].voz);
@@ -802,9 +815,12 @@ function render4() {
   if (!env.length) M4.envAbierto = false;
   // botonera como trucogame (18/12): pastillas en una fila, solo lo que se puede; envido, real y falta sueltos
   // si te cantaron truco en la primera, el envido sale como "El envido está primero" (anula el truco)
-  const fila = env.map(o => b(o, P.truco.pend && o === 'envido' ? 'El envido está primero' : ETIQ[o], 'canto'));
+  const etEnv = o => P.truco.pend && o === 'envido' ? 'El envido está primero' : ETIQ[o];
+  const junta = env.length && op.includes('quiero');
+  const fila = junta ? [] : env.map(o => b(o, etEnv(o), 'canto'));
   if (op.includes('quiero')) fila.push(b('quiero', 'Quiero', 'verde'));
-  else if (op.includes('mejores')) fila.push(b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde'));
+  if (junta) env.forEach(o => fila.push(b(o, etEnv(o), 'canto')));
+  if (op.includes('quiero')) { /* ya está */ } else if (op.includes('mejores')) fila.push(b('mejores', `${P.envidoTengo[0]} son mejores`, 'verde'));
   if (op.includes('flor')) fila.push(b('flor', 'Flor', 'amarillo flor-btn'));
   if (op.includes('truco') || op.includes('subir')) fila.push(b(op.includes('subir') ? 'subir' : 'truco', NT[nivelSig], 'amarillo'));
   if (op.includes('tanto')) fila.push(b('tanto', `Tengo ${P.envidoTengo[0]}`, 'amarillo'));
@@ -813,7 +829,7 @@ function render4() {
   else if (op.includes('buenas') && !soloBuenas) fila.push(b('buenas', 'Son buenas', 'canto'));
   else if (op.includes('mazo')) fila.push(b('mazo', 'Al mazo', 'rojo mazo'));
   $('#acc4').classList.add('pills'); $('#acc4').classList.toggle('muchas', fila.length >= 5);
-  $('#acc4').innerHTML = fila.length ? `<div class="fila-pill">${fila.join('')}</div>` : '';
+  $('#acc4').innerHTML = fila.length ? `<div class="fila-pill${junta ? ' junta' : ''}">${fila.join('')}</div>` : '';
   $('#acc4').querySelectorAll('[data-o]').forEach(x => x.onclick = () => { M4.envAbierto = false; P.accion(0, x.dataset.o); });
   if (soloBuenas) { const yo = P; luego4(() => { if (M4.P === yo && P.opciones(0).join() === 'buenas') { M4.auto = true; P.accion(0, 'buenas'); M4.auto = false; } }, 900); }
   // estado
@@ -857,7 +873,9 @@ function fin4(g) {
   E[k] = E[k] || { pj: 0, pg: 0 };
   E[k].pj++; if (gane) E[k].pg++;
   guardar();
+  const rivales = M4.keys.filter((x, i) => i % 2);
   parar4();
+  if (window.MODO_IA) return IA.finEquipo({ pts, gane, n, compa, hash, rivales });
   if (gane) { Sonido.efecto('victoria'); } else Sonido.efecto('derrota', { vol: .8 });
   const m = modal(`<div style="font-size:44px">${gane ? '🏆' : '🃏'}</div><h2>${gane ? `¡Ganaron con ${esc(compa)}!` : 'Ganaron ellos'}</h2>
     <p class="gris">${pts[0]} a ${pts[1]} · práctica ${n / 2} contra ${n / 2}, no suma al ranking</p>

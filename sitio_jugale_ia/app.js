@@ -62,7 +62,7 @@ const PLANTILLAS = [
 const semana = () => { const d = new Date(); const e = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-' + Math.ceil(((d - e) / DIA + e.getDay() + 1) / 7); };
 const hoy = () => new Date().toDateString();
 function semilla() {
-  const rk = T.bots(40).map(b => ({ nombre: b.nombre, xp: Math.floor(200 + Math.random() * 7000), sem: Math.floor(Math.random() * 600), copas: Math.floor(Math.random() * 25) }));
+  const rk = window.MODO_IA ? [] : T.bots(40).map(b => ({ nombre: b.nombre, xp: Math.floor(200 + Math.random() * 7000), sem: Math.floor(Math.random() * 600), copas: Math.floor(Math.random() * 25) }));
   return {
     v: 2, monedas: BIENVENIDA, xp: 0, xpSem: 0, semana: semana(), pj: 0, pg: 0, abandonos: 0, copas: 0, copasGanadas: 0,
     apodo: 'Vos', avatar: '🧉', avatares: ['🧉'], foto: null, racha: 0, ultimoBono: null, salvavidas: null,
@@ -74,6 +74,7 @@ function semilla() {
 }
 // Campeones de copas de los últimos 120 días (en el sitio real salen del servidor). Pocos nombres ganan mucho, como pasa de verdad.
 function semillaCampeones() {
+  if (window.MODO_IA) return [];
   const pool = T.bots(70).map(b => b.nombre), out = [], ahora = Date.now();
   const copas = ['Copa Rápida', 'Copa Clásica', 'Copa Grande', 'Copa Nocturna a 30', 'Freeroll del día'];
   for (let d = 0; d < 120; d++) for (let k = 0; k < 6; k++) {
@@ -90,6 +91,7 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } 
 E.compras ??= 0; E.freeroll ??= null; E.creado ??= Date.now(); E.vip ??= 0; E.pagos ??= []; E.foto ??= null;
 E.campeones ??= semillaCampeones(); E.expulsiones ??= 0; E.abandParejas ??= 0; E.bloqueoParejas ??= 0; E.vipSub ??= null;
 E.desafios ??= { g: 0, p: 0, neto: 0 }; E.practica ??= { pj: 0, pg: 0 };
+if (window.MODO_IA) { E.campeones = []; E.ranking = []; E.avatar = '😎'; }
 
 const MISIONES = [
   { k: 'jugar', txt: 'Jugá 3 partidas', meta: 3, premio: 5 },
@@ -106,6 +108,7 @@ function avanceMision(k, n = 1) {
 if (E.semana !== semana()) { E.semana = semana(); E.xpSem = 0; E.ranking.forEach(r => (r.sem = Math.floor(Math.random() * 120))); }
 
 function asegurarCopas() {
+  if (window.MODO_IA) { E.torneos = []; return; }
   for (const p of PLANTILLAS) {
     if (E.torneos.some(t => t.plantilla === p.clave && t.fase === 'inscripcion' && !t.privado)) continue;
     const est = ['Verano', 'Otoño', 'Invierno', 'Primavera'][[0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][new Date().getMonth()]];
@@ -1065,7 +1068,7 @@ function perfil() {
 }
 
 function pie() {
-  return `<p class="pie"><a href="#/aprender" style="color:var(--gris);font-weight:700">Aprender a jugar</a> · <a href="#/aprender/cartas" style="color:var(--gris)">Valor de las cartas</a> · <a href="#/aprender/envido" style="color:var(--gris)">Cómo contar el envido</a> · <a href="#/aprender/anotador" style="color:var(--gris)">Anotador</a> · <a href="#/aprender/preguntas" style="color:var(--gris)">Preguntas frecuentes</a><br>Proyecto Truco · ${window.MODO_IA ? 'versión de prueba' : 'prototipo'}. Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
+  return `<p class="pie"><a href="#/aprender" style="color:var(--gris);font-weight:700">Aprender a jugar</a> · <a href="#/aprender/cartas" style="color:var(--gris)">Valor de las cartas</a> · <a href="#/aprender/envido" style="color:var(--gris)">Cómo contar el envido</a> · <a href="#/aprender/anotador" style="color:var(--gris)">Anotador</a> · <a href="#/aprender/preguntas" style="color:var(--gris)">Preguntas frecuentes</a><br>${window.MODO_IA ? `<a href="${window.CANAL}" target="_blank" rel="noopener" style="color:var(--gris);font-weight:700">Proyecto Truco en YouTube</a>` : 'Proyecto Truco · prototipo'}. Cartas: "Baraja española completa" de Basquetteur, Wikimedia Commons (CC BY-SA 3.0).
   Voces generadas con ElevenLabs. Música original de Proyecto Truco, tocada con los instrumentos de MuseScore General (MIT). ${window.MODO_IA ? '' : 'Las monedas no se pueden cambiar por plata.'}</p>`;
 }
 
@@ -1080,9 +1083,11 @@ function pararMesa() { if (typeof RED !== 'undefined') RED.terminar(); clearTime
 let buscando = null;
 function mesa(arg, sub) {
   const partes = location.hash.replace(/^#\/?/, '').split('/');
+  if (window.MODO_IA && (arg === 'pareja' || arg === 'trio')) return; // la abre mesa4.js apenas termina de cargar
   const cfg = { hash: location.hash, apuesta: 0 };
+  if (window.MODO_IA && arg === 'bot') { const g = IA.guardado(); if (g && g.cfg.hash === location.hash) return arrancarMesa({ ...g.cfg, sigue: g.P }); }
   if (arg === 'bot') {
-    Object.assign(cfg, { modo: 'bot', rivalKey: PERSONAJES[sub] ? sub : (window.MODO_IA ? 'nuevo' : 'tano'), meta: +partes[3] === 30 ? 30 : 15, flor: partes[4] === 'flor', etapa: window.MODO_IA ? 'Jugale a la IA' : 'Práctica', volver: window.MODO_IA ? '#/' : '#/practica' });
+    Object.assign(cfg, { modo: 'bot', rivalKey: PERSONAJES[sub] ? sub : (window.MODO_IA ? 'nuevo' : 'tano'), meta: +partes[3] === 30 ? 30 : 15, flor: partes[4] === 'flor', etapa: window.MODO_IA ? 'Mano a mano' : 'Práctica', volver: window.MODO_IA ? '#/' : '#/practica' });
     cfg.rival = PERSONAJES[cfg.rivalKey].nombre;
     return arrancarMesa(cfg);
   }
@@ -1149,7 +1154,9 @@ function arrancarMesa(cfg) {
   const decisivo = cfg.t && /Final|Semi|Tercer/.test(cfg.etapa);
   ctx = { ...cfg, pj, voz: pj.voz, demoras: 0, charla: [] };
   P = new Truco.Partida({ meta: cfg.meta, nombres: [E.apodo, cfg.rival], flor: !!cfg.flor,
+    ...(cfg.diario ? { semilla: cfg.diario.semilla, manos: cfg.diario.manos, topeFalta: 6 } : {}), sigue: cfg.sigue || null,
     ...(cfg.red ? { rng: Truco.semilla(cfg.red.semilla), invertir: !cfg.red.host } : {}) });
+  delete ctx.sigue; if (!ctx.hist) ctx.hist = []; // puntos al cierre de cada mano (desafío del día)
   P.on(ev => alEvento(ev));
   if (cfg.red && typeof RED !== 'undefined') RED.enganchar(P, cfg); // contra gente: las jugadas viajan por Internet
   envAbierto = false;
@@ -1159,11 +1166,12 @@ function arrancarMesa(cfg) {
   const caraRival = ctx.modo === 'bot' ? cara(cfg.rivalKey, true) : fotoDe(cfg.rival, 'm');
   app.innerHTML = `<div class="mesa-pag ${on ? 'es-online' : 'es-practica'}">
     <div class="mesa-top"><a class="icono" href="${cfg.volver}" aria-label="Salir">‹</a>
-      <span class="modo-chip ${on ? 'on' : 'off'}">${on ? '<span class="punto"></span>EN VIVO' : (window.MODO_IA ? '🤖 CONTRA LA MÁQUINA' : '🤖 PRÁCTICA')}</span>
-      <span class="etapa">${esc(cfg.etapa)} · a ${cfg.meta}${cfg.flor ? ' · con flor' : ''}</span>
+      <span class="modo-chip ${on ? 'on' : 'off'}">${on ? '<span class="punto"></span>EN VIVO' : (window.MODO_IA ? 'CONTRA LA MÁQUINA' : '🤖 PRÁCTICA')}</span>
+      <span class="etapa" id="etapa">${esc(cfg.etapa)}${cfg.diario ? '' : ` · a ${cfg.meta}`}${cfg.flor ? ' · con flor' : ''}</span>
       ${on ? `<span class="seg-chip" title="Tiempo por jugada">⏱ ${segJugada()} s</span>` : ''}
       ${cfg.apuesta ? `<span class="pozo-mesa">${mon(premioDesafio(cfg.apuesta))}</span>` : ''}
-      <div class="marcador-top" aria-label="Marcador"><span class="mt-yo">${avYo('xs')}</span><b class="pts" id="p0">0</b><span class="mt-meta">a ${cfg.meta}</span><b class="pts" id="p1">0</b><span class="mt-el">${ctx.modo === 'bot' ? cara(cfg.rivalKey, true) : fotoDe(cfg.rival, 'xs')}</span></div>
+      <div class="marcador-top" aria-label="Marcador"><span class="mt-yo">${avYo('xs')}</span><b class="pts" id="p0">0</b><span class="mt-meta" id="mtMeta">${cfg.diario ? '' : `a ${cfg.meta}`}</span><b class="pts" id="p1">0</b><span class="mt-el">${ctx.modo === 'bot' ? cara(cfg.rivalKey, true) : fotoDe(cfg.rival, 'xs')}</span></div>
+      ${window.MODO_IA ? '<button class="icono ayuda-btn" id="mesaAyuda" aria-label="Ayuda con esta mano" title="Ayuda con esta mano">?</button>' : ''}
       <button class="icono" id="mesaSonido" aria-label="Sonido"><svg><use href="#i-${Sonido.cfg.mudo ? 'mudo' : 'sonido'}"/></svg></button></div>
     <div class="paño" id="paño">
       <div class="tabla" aria-hidden="true"><div class="tapa"></div></div>
@@ -1180,11 +1188,16 @@ function arrancarMesa(cfg) {
     <aside class="charla"><h3>La mesa</h3><div id="charlaLista"></div></aside>
   </div>`;
   $('#mesaSonido').onclick = () => configuracion('audio');
-  repartirSonido();
-  globo(null, '¡Arranca el partido!');
-  charla(null, `Partido a ${cfg.meta}${on ? ` · ${segJugada()} s por jugada` : ''}`);
+  $('#mesaAyuda')?.addEventListener('click', () => IA.ayuda());
+  // tocar la mesa cuando terminó la mano = pasar a la que sigue sin esperar
+  $('#paño').addEventListener('click', () => { if (P && P.manoTerminada && !P.fin && ctx.modo === 'bot') ctx.saltar = true; });
+  if (!cfg.sigue || !P.manoTerminada) repartirSonido();
+  globo(null, cfg.sigue ? 'Seguimos donde quedó' : cfg.diario ? 'Desafío del día' : '¡Arranca el partido!');
+  charla(null, cfg.diario ? `${cfg.diario.manos} manos con las mismas cartas para todos` : `Partido a ${cfg.meta}${on ? ` · ${segJugada()} s por jugada` : ''}`);
   nuevaManoCharla();
+  if (window.MODO_IA) IA.alSentarse(cfg);
   render();
+  if (cfg.sigue && P.manoTerminada && !P.fin) { const yo = P; setTimeout(() => { if (P === yo) P.siguiente(); }, 900); }
 }
 function repartirSonido() {
   Sonido.efecto('mezclar', { vol: .8 });
@@ -1284,7 +1297,8 @@ function charla(j, txt) {
 function chapa(j, txt) { const e = $('#chapa' + j); if (!e) return; e.textContent = txt; e.classList.remove('nueva'); void e.offsetWidth; e.classList.add('nueva'); }
 function nuevaManoCharla() {
   if (!P) return;
-  charla(null, `Nueva mano · es mano ${P.manoDe ? ctx.rival : 'vos'}`);
+  charla(null, `${P.maxManos ? `Mano ${P.nMano} de ${P.maxManos}` : 'Nueva mano'} · es mano ${P.manoDe ? ctx.rival : 'vos'}`);
+  const mt = $('#mtMeta'); if (mt && P.maxManos) mt.textContent = `mano ${P.nMano}/${P.maxManos}`;
   [0, 1].forEach(j => { const e = $('#chapa' + j); if (e) e.textContent = ''; });
 }
 // Voces formales: solo el canto, sin "papá" ni chicanas (pedido 16/12)
@@ -1330,7 +1344,7 @@ function alEvento(ev) {
     globo(ev.j, TEXTO_CANTO[ev.txt] || ev.txt);
     charla(ev.j, TEXTO_CANTO[ev.txt] || ev.txt);
     if (/^PRIMERO/.test(ev.txt)) { const e = $('#chapa' + (1 - ev.j)); if (e) e.textContent = ''; } // el truco quedó anulado
-    chapa(ev.j, { 'RETRUCO!': 'Retruco', 'VALE CUATRO!': 'Vale cuatro', 'ME VOY AL MAZO': 'Al mazo' }[ev.txt] || TEXTO_CANTO[ev.txt] || ev.txt);
+    chapa(ev.j, { 'RETRUCO!': 'Retruco', 'VALE CUATRO!': 'Vale cuatro', 'ME VOY AL MAZO': 'Al mazo', 'PRIMERO ENVIDO!': 'Envido', 'PRIMERO REAL ENVIDO!': 'Real envido', 'PRIMERO FALTA ENVIDO!': 'Falta envido' }[ev.txt] || TEXTO_CANTO[ev.txt] || ev.txt);
     if (CANTO_VOZ[ev.txt]) Sonido.voz(vozDe(ev.j), CANTO_VOZ[ev.txt]);
     if (/TRUCO|VALE|FLOR/.test(ev.txt)) Sonido.efecto('canto', { vol: .7 });
   }
@@ -1354,10 +1368,10 @@ function alEvento(ev) {
   if (ev.tipo === 'finmano') {
     render();
     pararReloj();
-    $('#estado').textContent = `${ev.gana ? ctx.rival : 'Vos'} +${ev.p}`;
+    $('#estado').textContent = `${ev.gana ? ctx.rival : 'Vos'} +${ev.p}${ctx.modo === 'bot' ? ' · tocá la mesa y seguimos' : ''}`;
     charla(null, `Mano para ${ev.gana ? ctx.rival : 'vos'} · +${ev.p}`);
     // el motor suma los puntos justo después de avisar: se actualiza el tanteador en cuanto los suma
-    setTimeout(() => { if (P && $('#p0')) [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.meta); }); }, 0);
+    setTimeout(() => { if (P && $('#p0')) [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.maxManos ? 30 : P.meta); }); }, 0);
     const pe = $('#p' + ev.gana); if (pe) { pe.classList.remove('sube'); void pe.offsetWidth; pe.classList.add('sube'); }
     Sonido.efecto('punto', { vol: .5 });
     if (ev.muestra) setTimeout(() => mostrarTantos(ev.muestra), 500);
@@ -1365,15 +1379,19 @@ function alEvento(ev) {
     const yo = P, desde = Date.now(), minimo = ev.muestra ? 3600 : 2400; // que se vean las cartas de la última baza
     const espera = () => setTimeout(() => {
       if (P !== yo || P.fin) return;
-      if (Sonido.hablando() || Date.now() - desde < minimo) return espera();
-      envAbierto = false;
+      if (!(ctx.saltar && Date.now() - desde > 500) && (Sonido.hablando() || Date.now() - desde < minimo)) return espera();
+      ctx.saltar = false; envAbierto = false;
       ['#tanto0', '#tanto1'].forEach(s => { const e = $(s); if (e) e.textContent = ''; });
       P.siguiente(); repartirSonido();
-    }, 400);
+    }, ctx.modo === 'bot' ? 200 : 400);
     espera();
+    if (window.MODO_IA) { setTimeout(() => { if (P === yo) ctx.hist.push([...P.pts]); }, 0); IA.evento(ev); }
     return;
   }
-  if (ev.tipo === 'fin') { charla(null, `Fin del partido: ganó ${ev.gana ? ctx.rival : 'vos'}`); pararReloj(); setTimeout(() => finPartido(ev.gana), 1400); }
+  if (window.MODO_IA) IA.evento(ev);
+  if (ev.tipo === 'fin') {
+    // si el partido se define con los tantos, el que ganó también los muestra
+    if (window.MODO_IA && P.env.dichos && !P.manoTerminada) { const w = P.env.dichos.gana; setTimeout(() => { if (P) mostrarTantos({ j: w, cartas: Truco.cartasDelTanto(P.inicial[w]), tanto: P.envidoTengo[w] }); }, 450); } charla(null, ev.gana === null ? 'Terminó empatado' : `${ctx.diario ? 'Fin del desafío' : 'Fin del partido'}: ${ev.gana ? `ganó ${ctx.rival}` : 'ganaste vos'}`); pararReloj(); { const yo = P; setTimeout(() => { if (P === yo) finPartido(ev.gana); }, window.MODO_IA ? (ctx.diario ? 700 : 2600) : 1400); } }
   render();
 }
 
@@ -1407,7 +1425,7 @@ function volar(el, desde, { dorso = false, dur = VUELO, demora = 0, giro, ya = 0
 const ETIQ = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', quiero: 'Quiero', noquiero: 'No quiero', mazo: 'Al mazo' };
 function render() {
   if (!P || !$('#paño')) return;
-  [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.meta); });
+  [0, 1].forEach(j => { $('#p' + j).textContent = P.pts[j]; $('#a' + j).innerHTML = anotador(P.pts[j], P.maxManos ? 30 : P.meta); });
   const reparte = manoAnimada !== P.inicial; manoAnimada = P.inicial;
   const anim = i => (reparte ? ` reparte" style="animation-delay:${.15 + i * .1}s` : '');
   // dónde estaban las cartas en la mano antes de redibujar: la que se tira sale volando desde ahí (pedido 23/12)
@@ -1419,7 +1437,8 @@ function render() {
   const puede = P.opciones(0).includes('jugar');
   const mm = $('#manoMia');
   mm.classList.toggle('puede', puede);
-  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta${anim(i * 2 + 1)}" data-i="${i}" data-id="${c.id}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
+  mm.innerHTML = P.cartas[0].map((c, i) => `<img class="carta${anim(i * 2 + 1)}" data-i="${i}" data-id="${c.id}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}"${puede ? ` role="button" tabindex="0" aria-label="Tirar el ${Truco.nombreCarta(c)}"` : ''}>`).join('');
+  mm.querySelectorAll('.carta').forEach(im => im.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } });
   mm.querySelectorAll('.carta').forEach(im => im.onclick = () => { if (P.opciones(0).includes('jugar')) { ctx.demoras = 0; P.accion(0, 'jugar', +im.dataset.i); } });
   if (!P.mesa[0].length && !P.mesa[1].length) vistas.clear();
   $('#centro').innerHTML = [0, 1, 2].map(k => {
@@ -1494,6 +1513,7 @@ function render() {
     if (!conReloj()) jg.style.setProperty('--p', q === j ? 100 : 0); // en práctica el anillo solo marca de quién es el turno
   });
   arrancarReloj();
+  if (window.MODO_IA) IA.guardarPartido();
   turnoBot();
 }
 function turnoBot() {
@@ -1541,6 +1561,7 @@ function textoCopa(t, gane, pts) {
 }
 function finPartido(g) {
   if (!P || !ctx) return;
+  if (window.MODO_IA) return IA.finPartido(g);
   const pts = [...P.pts], c = ctx, gane = g === 0;
   let extra = '';
   if (c.modo === 'bot') { E.practica.pj++; if (gane) E.practica.pg++; extra = 'Práctica: no suma al ranking';
@@ -1615,8 +1636,9 @@ function configuracion(abrir = 'apariencia') {
       <label>Animaciones ${sw('cAnim', a.anim)}</label>
       <label class="col">Tamaño de letra ${op('letra', { normal: 'Normal', grande: 'Grande', mas: 'Más grande' })}</label>
       <label class="col">Botones de la mesa ${op('botones', { normal: 'Normales', grandes: 'Grandes' })}</label>`)}
-    ${sec('avisos', '🔔', 'Avisos y atajos', `
-      <label>Vibrar cuando te toca <span class="gris chico">en el celu, partidas online</span>${sw('cVibrar', a.vibrar)}</label>
+    ${sec('avisos', window.MODO_IA ? '💬' : '🔔', window.MODO_IA ? 'Chicanas y atajos' : 'Avisos y atajos', `
+      ${window.MODO_IA ? `<label>Chicanas del rival <span class="gris chico">frases en el globito</span>${sw('cChicanas', a.chicanas !== false)}</label>` : ''}
+      <label${window.MODO_IA ? ' hidden' : ''}>Vibrar cuando te toca <span class="gris chico">en el celu, partidas online</span>${sw('cVibrar', a.vibrar)}</label>
       <label>Atajos de teclado ${sw('cAtajos', a.atajos)}</label>
       <div class="atajos gris chico"><b>1 2 3</b> tirar carta · <b>T</b> truco / retruco · <b>E</b> envido · <b>R</b> real · <b>F</b> falta · <b>Q</b> quiero · <b>N</b> no quiero · <b>M</b> al mazo</div>`)}
     </div><button class="btn amarillo ancho" data-cerrar>Listo</button>`);
@@ -1631,7 +1653,7 @@ function configuracion(abrir = 'apariencia') {
   $('#cMudo', m).onchange = e => { Sonido.set('mudo', e.target.checked); const s = $('#mesaSonido'); if (s) s.innerHTML = `<svg><use href="#i-${e.target.checked ? 'mudo' : 'sonido'}"/></svg>`; };
   const tg = (id, k, txt) => { $('#' + id, m).onchange = e => { a[k] = e.target.checked; guardar(); aplicarAjustes(); if (txt) txt(e.target); }; };
   tg('cMesa3d', 'mesa3d', el => { el.previousElementSibling.textContent = el.checked ? 'mesa redonda de madera' : 'paño plano'; });
-  tg('cAnim', 'anim'); tg('cVibrar', 'vibrar'); tg('cAtajos', 'atajos');
+  tg('cAnim', 'anim'); if ($('#cChicanas', m)) tg('cChicanas', 'chicanas'); tg('cVibrar', 'vibrar'); tg('cAtajos', 'atajos');
 }
 document.getElementById('cfgBtn')?.addEventListener('click', () => configuracion());
 
@@ -1696,9 +1718,9 @@ function aprender(tab = 'reglas') {
     <div><b>Quién es mano</b><span>Va rotando. El mano tira primero y, si todo queda empatado, gana él.</span></div>
     <div><b>Truco</b><span>En cualquier momento podés cantar truco: si te lo quieren, la mano vale 2 puntos. Después se puede subir a retruco (3) y vale cuatro (4). Si no te lo quieren, ganás lo que valía antes.</span></div>
     <div><b>Envido</b><span>Solo en la primera baza, antes de tirar tu carta. Se apuesta a quién tiene más tantos: envido (2), real envido (3) y falta envido (lo que le falta al que va ganando). Mirá la pestaña "El envido".</span></div>
-    <div><b>Irse al mazo</b><span>Si ves que perdés, te vas al mazo y el rival se lleva lo que estaba en juego. Si te vas antes del envido en la primera, el rival suma 1 más.</span></div>
-    <div><b>Flor</b><span>En las mesas "con flor", si tenés tres cartas del mismo palo la cantás antes de tirar tu primera carta y vale 3. Tapa al envido. Si los dos tienen flor, gana la más alta (20 más las tres cartas) y vale 6. La elegís al crear mesa o en Práctica.</span></div>
-  </div><a class="btn amarillo ancho" style="margin-top:16px" href="#/practica">Practicar contra la máquina</a>`;
+    <div><b>Irse al mazo</b><span>Si ves que perdés, te vas al mazo y el rival se lleva lo que estaba en juego. Si te vas en la primera, sin tirar y con el envido sin cantar, el rival suma 1 más.</span></div>
+    <div><b>Flor</b><span>En las mesas "con flor", si tenés tres cartas del mismo palo la cantás antes de tirar tu primera carta y vale 3. Tapa al envido. Si los dos tienen flor, gana la más alta (20 más las tres cartas) y vale 6. ${window.MODO_IA ? 'La elegís en la portada, antes de jugar.' : 'La elegís al crear mesa o en Práctica.'}</span></div>
+  </div><a class="btn amarillo ancho" style="margin-top:16px" href="${window.MODO_IA ? '#/' : '#/practica'}">${window.MODO_IA ? 'A jugar' : 'Practicar contra la máquina'}</a>`;
   if (tab === 'cartas') {
     const filas = [['Las bravas', [[1, 'e'], [1, 'b'], [7, 'e'], [7, 'o']], 'De mayor a menor: ancho de espada, ancho de basto, siete de espada y siete de oro.'],
       ['Los treses', [[3, 'e'], [3, 'b'], [3, 'o'], [3, 'c']], 'Valen todos igual.'], ['Los dos', [[2, 'e'], [2, 'b'], [2, 'o'], [2, 'c']], ''],
@@ -1727,14 +1749,14 @@ function aprender(tab = 'reglas') {
     ${an.a >= an.meta || an.b >= an.meta ? `<div class="aviso" style="margin-top:12px">¡Ganaron ${an.a >= an.meta ? 'Nosotros' : 'Ellos'}!</div>` : ''}
     <button class="btn fantasma ancho" id="anCero" style="margin-top:14px">Empezar de cero</button>`;
   }
-  if (tab === 'preguntas') cuerpo = `<div class="faq">${PREGUNTAS.map(([q, a]) => `<details class="acordeon"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-    <h2>Normas de la mesa</h2><ul class="normas">${NORMAS.map(n => `<li>${n}</li>`).join('')}</ul>`;
+  if (tab === 'preguntas') cuerpo = `<div class="faq">${(window.MODO_IA ? IA.PREGUNTAS : PREGUNTAS).map(([q, a]) => `<details class="acordeon"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+    ${window.MODO_IA ? '' : `<h2>Normas de la mesa</h2><ul class="normas">${NORMAS.map(n => `<li>${n}</li>`).join('')}</ul>`}`;
   app.innerHTML = `<h1>Aprender a jugar</h1><p class="sub">Todo lo que necesitás para sentarte a una mesa.</p>${tabs}<div class="aprender-cuerpo">${cuerpo}</div>${pie()}`;
   if (tab === 'envido') {
     const mazo = []; ['e', 'b', 'o', 'c'].forEach(p => [1, 2, 3, 4, 5, 6, 7, 10, 11, 12].forEach(n => mazo.push({ n, p })));
     const nueva = () => {
       const m = [...mazo].sort(() => Math.random() - .5).slice(0, 3), ok = Truco.envido(m);
-      const ops = new Set([ok]); while (ops.size < 4) { const x = Math.random() < .5 ? ok + azar([-7, -5, -3, -2, -1, 1, 2, 3, 5]) : azar([7, 20, 24, 27, 29, 31, 33]); if (x >= 0 && x <= 33) ops.add(x); }
+      const ops = new Set([ok]); while (ops.size < 4) { const x = Math.random() < .5 ? ok + azar([-7, -5, -3, -2, -1, 1, 2, 3, 5]) : azar([7, 20, 24, 27, 29, 31, 33]); if (x >= 0 && x <= 33 && (x <= 7 || x >= 20)) ops.add(x); }
       $('#qCartas').innerHTML = m.map(c => `<img class="carta-ap" src="${carta(c)}" alt="${Truco.nombreCarta(c)}">`).join('');
       $('#qRes').textContent = '';
       $('#qOps').innerHTML = [...ops].sort((x, y) => x - y).map(v => `<button data-v="${v}">${v}</button>`).join('');
