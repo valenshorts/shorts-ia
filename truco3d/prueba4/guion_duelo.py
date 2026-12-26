@@ -13,7 +13,7 @@ PARTIDO = os.environ.get("PARTIDO", "opus1")
 CARPETA = os.path.join(REPO, "demo", "truco", os.environ.get("CARPETA_VOCES", PARTIDO))
 CRUDO = json.load(open(os.path.join(REPO, "truco3d", "partidos", PARTIDO + ".json")))
 G = importlib.import_module("lineas_" + PARTIDO)
-from partido4 import rank, envido
+from partido4 import rank, envido, CB
 
 J = ["claude", "gpt"]
 EQUIPO = {"claude": "A", "gpt": "B"}
@@ -116,6 +116,14 @@ for m in P["manos"]:
         regla(bz[0][0] == sale and bz[1][0] != sale, "sale quien no va", n, j + 1)
         eq, sale = ganador_baza(bz)
         regla((eq or "parda") == (b["gana"] if b["gana"] == "parda" else EQUIPO[b["gana"]]), "baza mal dada", n, j + 1)
+    mesa3 = {}
+    for e in ev:
+        if e["tipo"] == "tirar" and e["baza"] == 3:
+            mesa3[e["quien"]] = e["carta"]
+        elif e["tipo"] == "canto" and e["canto"] in ("TRUCO", "RETRUCO", "VALE CUATRO"):
+            # sonnet1 se publicó con este error (26/12): se deja pasar solo ahí, para poder sacarle Shorts
+            regla(PARTIDO == "sonnet1" or not CB.al_ultimo_4(2, [mesa3.get(k) for k in J if k != e["quien"]]),
+                  "le canta truco al último 4", n, e["canto"])
     if any(e["tipo"] in ("tanto",) for e in ev):
         regla(any(e["tipo"] == "muestra" for e in ev), "envido querido sin mostrar", n)
     for e in ev:

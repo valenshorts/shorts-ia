@@ -716,6 +716,8 @@ class Mano6:
         eq, otro = EQ[q], OTRO_EQ[EQ[q]]
         if self.ganador or self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != eq):
             return
+        if CB.al_ultimo_4(len(self.bazas), [dict(self.trick).get(p) for p in self.seq if EQ[p] != eq]):
+            return
         pies = set(self.pie.values())
         if not self.bazas and not self.env_cerrado and len(self.env_paso) < 2 and q not in pies:
             return
@@ -877,6 +879,8 @@ class Mano6:
                        and not (self.truco_nivel and self.base()[eq] + self.truco_val >= self.a))
         if not perdidos and self.base()[OTRO_EQ[eq]] + self.truco_nivel + 2 >= self.a:
             puede_subir = False                    # si se la quieren, regala el partido: no se miente ahí
+        if CB.al_ultimo_4(len(self.bazas), [dict(self.trick).get(p) for p in self.seq if EQ[p] != eq]):
+            puede_subir = False
         # 25/12 (Valentín): a veces se sube en vez de irse al mazo
         if puede_subir and (perdidos or self.rng.random() < (0.55 if asusta else max(0.16, PERS[q]["farol"] * 3.5))):
             nivel = self.truco_nivel

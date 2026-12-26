@@ -156,6 +156,8 @@ def revisar(P):
                     if e["canto"] == "FALTA ENVIDO" and e.get("marca") != "le_falta_uno" and not e.get("farol") and max(m["envido"][x] for x in [q] + socios[q]) < 28:
                         F("falta envido con poco", 2)
                 if "TRUCO" in e["canto"] or "CUATRO" in e["canto"]:
+                    if P6.CB.al_ultimo_4(len(bz), [dict(trick).get(p) for p in m["act"] if EQ[p] != eq]):
+                        F(f"{e['canto']} al último 4", 9)
                     if "ENVIDO" not in e["canto"]: ult = e
                     aprieta = b[OTRO[eq]] + (val if e["canto"] != "TRUCO" else 1) >= a      # si pierde la mano pierde el partido: se canta con lo que sea
                     if e["canto"] != "ENVIDO Y TRUCO" and e.get("marca") not in ("apretar", "sin_nada", "asusta") and not e.get("farol") and not aprieta:

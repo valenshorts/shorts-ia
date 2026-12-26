@@ -520,6 +520,8 @@ class Mano4:
         eq = EQ[q]
         if self.ganador or self.truco_nivel >= 3 or (self.truco_quiero and self.truco_quiero != eq):
             return
+        if CB.al_ultimo_4(len(self.bazas), [dict(self.trick).get(p) for p in self.seq if EQ[p] != eq]):
+            return
         # en la primera baza, antes de que los pies decidan el envido, no se canta truco (se respeta el envido)
         if not self.bazas and not self.env_cerrado and len(self.env_paso) < 2 and q not in self.seq[2:]:
             return
