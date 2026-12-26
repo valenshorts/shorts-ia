@@ -32,5 +32,8 @@ ura=dict(c='moscardon_nuevo',de='moscardon_1512',title='El ura, el moscardón qu
  mini=['19.6','INQUILINO','BAJO LA PIEL'],nom='Moscardon ura',tema='ca8600d5',nt='Shake Dem Hips (Irockus)',recorte='Entero, sin recortes.'),
 pepi=dict(c='pepino_nuevo',de='pepino_de_mar_0812',title='El pepino de mar respira por atrás y tiene un pez de inquilino (papel nuevo)',yt='Tiene un inquilino viviendo en la cola 🥒',tags=['pepino de mar','mar','animales','curiosidades','humor'],q='¿Vos lo comerías?',hl=['cerebro','pez'],
  tt='Este bicho respira por la cola, tiene un pez viviendo ahí adentro y si lo asustás te tira las tripas 🥒 No tiene cerebro pero tiene inquilino ¿Vos lo comerías? #pepinodemar #mar #animales #datoscuriosos #boludatos #argentina',
- mini=['22.0','LE ALQUILA','LA COLA'],nom='Pepino de mar',tema='e97672ca',nt='Back In The 80s (HoliznaCC0)',recorte='Entero, sin recortes.'),
+ mini=['18.6','LE ALQUILA','LA COLA'],nom='Pepino de mar',tema='e97672ca',nt='Back In The 80s (HoliznaCC0)',recorte='Entero, sin recortes.'),
+gota=dict(c='pez_gota_nuevo',de='pez_gota_1512',title='El pez gota no es feo, lo deformamos nosotros (papel nuevo)',yt='El más feo del mundo es culpa tuya 🐟',tags=['pez gota','blobfish','mar','animales','humor'],q='¿Vos cómo te ves un domingo?',hl=['feo','presión'],
+ tt='Este bicho ganó el premio al más feo del mundo y la culpa es nuestra: allá abajo es un pez normal 🐟 ¿Vos cómo te ves un domingo a la mañana? #pezgota #blobfish #animales #datoscuriosos #boludatos #argentina',
+ mini=['0.9','ES FEO POR','TU CULPA'],nom='Pez gota',tema='b80b2fb9',nt='Bohemian Groove (HoliznaCC0)',recorte='Entero, sin recortes.'),
 )
