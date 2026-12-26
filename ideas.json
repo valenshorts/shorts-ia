@@ -5642,6 +5642,30 @@
     "desde": "2026-12-28"
   },
   {
+    "id": "239",
+    "title": "Consejo absurdo: si tu cama te pidió el divorcio",
+    "yt_title": "Qué hacer si tu cama te pide el divorcio 🛏️",
+    "narration": "Si tu cama te pidió el divorcio, no firmes nada, cabeza de termo. La mayoría se va a dormir a la bañadera. Zapallos. Esto es un error. Primero: contratá de abogado a un toro con corbata. Segundo: sacá a pasear al colchón, así conoce gente. Tercero: acostá a un elefante en el medio y que opine. Listo. El juez le dio todo a la cama. Vos te quedaste con la almohada, y la visita es los domingos, gil.",
+    "descripcion": "Tu cama te pidió el divorcio. Tranquilo: son tres pasos, un toro abogado y un elefante.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_cama"
+      }
+    ],
+    "tags": [
+      "cama",
+      "divorcio",
+      "toro"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-28"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
