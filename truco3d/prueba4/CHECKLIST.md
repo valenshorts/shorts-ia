@@ -146,3 +146,4 @@ Pedido de Valentín: "para que nunca vuelva a pasar". `montaje_vertical.py` corr
 - [auto] Con una sola carta buena y ninguna baza a favor no se quiere el truco (5, 6 y ancho de espada), salvo que perder ya sea perder el partido.
 - [auto] Para subir el envido se dice "envido" una sola vez, o "¿Envido dijiste?" y nada más.
 - [auto] Mano a mano entre dos IA: cada una juega desde su propia silla y solo ve sus cartas (`ia/duelo.py`). El programa reparte, cuenta y frena jugadas ilegales; nunca decide por ellas.
+- [auto] Mano a mano: subtítulos, paneles, cartas jugadas, libreta y carteles son los del pica pica de a 6 (`duo/interfaz.py`), y ninguno tapa una cara (26/12).
