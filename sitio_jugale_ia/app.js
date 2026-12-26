@@ -91,7 +91,7 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } 
 E.compras ??= 0; E.freeroll ??= null; E.creado ??= Date.now(); E.vip ??= 0; E.pagos ??= []; E.foto ??= null;
 E.campeones ??= semillaCampeones(); E.expulsiones ??= 0; E.abandParejas ??= 0; E.bloqueoParejas ??= 0; E.vipSub ??= null;
 E.desafios ??= { g: 0, p: 0, neto: 0 }; E.practica ??= { pj: 0, pg: 0 };
-if (window.MODO_IA) { E.campeones = []; E.ranking = []; E.avatar = '🃏'; }
+if (window.MODO_IA) { E.campeones = []; E.ranking = []; E.avatar = '😎'; }
 
 const MISIONES = [
   { k: 'jugar', txt: 'Jugá 3 partidas', meta: 3, premio: 5 },

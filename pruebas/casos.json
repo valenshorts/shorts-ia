@@ -8,13 +8,6 @@
   "dpr": 2
  },
  {
-  "id": "pant-compu",
-  "guion": "pantallas",
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768
- },
- {
   "id": "pant-chico",
   "guion": "pantallas",
   "motor": "webkit",
@@ -27,15 +20,7 @@
   "guion": "sesion",
   "motor": "webkit",
   "w": 390,
-  "h": 844,
-  "dpr": 2
- },
- {
-  "id": "ses-android",
-  "guion": "sesion",
-  "motor": "chromium",
-  "w": 360,
-  "h": 740,
+  "h": 664,
   "dpr": 2
  },
  {
@@ -45,7 +30,7 @@
   "meta": 15,
   "motor": "webkit",
   "w": 390,
-  "h": 844,
+  "h": 664,
   "dpr": 2
  },
  {
@@ -80,21 +65,12 @@
   "dpr": 2
  },
  {
-  "id": "p-compu-calc30",
-  "guion": "partido",
-  "rival": "calculador",
-  "meta": 30,
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768
- },
- {
   "id": "eq-iph-pareja",
   "guion": "equipo",
   "eq": "pareja",
   "motor": "webkit",
   "w": 390,
-  "h": 844,
+  "h": 664,
   "dpr": 2
  },
  {
@@ -113,5 +89,41 @@
   "motor": "chromium",
   "w": 1366,
   "h": 768
+ },
+ {
+  "id": "pant-compu",
+  "guion": "pantallas",
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768
+ },
+ {
+  "id": "eq-iph-trio",
+  "guion": "equipo",
+  "eq": "trio",
+  "motor": "webkit",
+  "w": 390,
+  "h": 664,
+  "dpr": 2
+ },
+ {
+  "id": "p-iph12-calladita",
+  "guion": "partido",
+  "rival": "calladita",
+  "meta": 15,
+  "motor": "webkit",
+  "w": 390,
+  "h": 844,
+  "dpr": 2
+ },
+ {
+  "id": "p-320",
+  "guion": "partido",
+  "rival": "gasolero",
+  "meta": 15,
+  "motor": "webkit",
+  "w": 320,
+  "h": 568,
+  "dpr": 2
  }
 ]

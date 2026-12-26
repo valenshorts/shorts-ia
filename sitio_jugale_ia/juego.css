@@ -4,9 +4,10 @@
 /* ===== Tapa ===== */
 .ia-hero{padding:6px 0 4px}
 .ia-ronda{display:flex;justify-content:center;align-items:flex-end}
-.ia-ronda img{width:76px;height:76px;border-radius:50%;margin:0 -7px;box-shadow:0 0 0 3px var(--fondo),0 8px 18px rgba(0,0,0,.45);position:relative}
-.ia-ronda img:nth-child(3){width:104px;height:104px;z-index:3}
-.ia-ronda img:nth-child(2),.ia-ronda img:nth-child(4){width:90px;height:90px;z-index:2}
+.ia-ronda{max-width:100%}
+.ia-ronda img{width:min(76px,19vw);height:auto;aspect-ratio:1;border-radius:50%;margin:0 -7px;box-shadow:0 0 0 3px var(--fondo),0 8px 18px rgba(0,0,0,.45);position:relative}
+.ia-ronda img:nth-child(3){width:min(104px,26vw);z-index:3}
+.ia-ronda img:nth-child(2),.ia-ronda img:nth-child(4){width:min(90px,22.5vw);z-index:2}
 .ia-titulo{margin-top:10px}
 .ia-ya{margin:16px auto 0;font-size:17px;padding:16px 28px;min-width:min(320px,100%)}
 .ia-nota{color:var(--gris);font-size:13px;margin-top:10px}
@@ -14,14 +15,15 @@
 .ia-seguir{display:flex;align-items:center;gap:12px;background:var(--amarillo-osc);border-radius:var(--r);padding:12px 14px;margin-top:16px;box-shadow:inset 0 0 0 1px rgba(255,210,30,.35)}
 .ia-seguir img{width:52px;height:52px;border-radius:50%;flex:none}
 .ia-seguir div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.ia-seguir b{font-size:15px}.ia-seguir span{color:#d9cf9f;font-size:13px}
+.ia-seguir b{font-size:15px}.ia-seguir .btn{min-height:44px}.ia-seguir span{color:#d9cf9f;font-size:13px}
 .ia-hoy{display:grid;gap:10px;margin-top:16px}
-.ia-hoy .tile{display:flex;align-items:center;gap:14px;text-align:left;border-radius:var(--r);padding:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--borde);min-height:0;aspect-ratio:auto}
+.ia-hoy .tile{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;text-align:left;border-radius:var(--r);padding:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--borde);min-height:0;aspect-ratio:auto}
 .ia-hoy .tile.diario{background:linear-gradient(120deg,#123f2c,#0f2a20)}
 .ia-hoy .tile.manos{background:linear-gradient(120deg,#2a2150,#1a1730)}
 .ia-hoy .tile div{min-width:0;display:flex;flex-direction:column;gap:3px}
 .ia-hoy .tile small{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:rgba(255,255,255,.65)}
-.ia-hoy .tile b{font-size:16px;line-height:1.2}
+.ia-hoy .tile b{font:800 16px/1.2 "Montserrat",sans-serif;letter-spacing:0}
+.ia-hoy .tile div{align-items:flex-start;flex:1}
 .ia-hoy .tile span{font-size:13px;color:rgba(255,255,255,.72);line-height:1.35}
 .tile-ico{flex:none;width:54px;height:58px;position:relative;display:grid;place-items:center}
 .tile-ico img{width:54px;height:54px;border-radius:50%}
@@ -67,7 +69,7 @@
   .ia-hoy{grid-template-columns:1fr 1fr}.ia-equipos{grid-template-columns:1fr 1fr}.ia-videos{grid-template-columns:repeat(3,1fr)}
   .rivs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.riv:hover{background:var(--panel2)}
   .riv-cara img{width:96px;height:96px}
-  .ia-ronda img{width:92px;height:92px}.ia-ronda img:nth-child(3){width:124px;height:124px}.ia-ronda img:nth-child(2),.ia-ronda img:nth-child(4){width:108px;height:108px}
+  .ia-ronda img{width:92px}.ia-ronda img:nth-child(3){width:124px}.ia-ronda img:nth-child(2),.ia-ronda img:nth-child(4){width:108px}
   .ia-logros ul{grid-template-columns:1fr 1fr}.ia-canal .btn.ancho{width:auto}
 }
 
@@ -151,17 +153,46 @@
 .jugador .dicho{pointer-events:none}
 .jugador .dicho.chicana{background:#fdf3d0;color:#3a2f12;font-weight:700;font-style:italic;white-space:normal;width:max-content;max-width:min(230px,52vw);border-radius:14px;line-height:1.25;padding:7px 12px;text-align:left}
 .globo.franja{pointer-events:none}
+/* tu globito va arriba de tu cara, nunca encima de tus cartas */
+.jugador.abajo .dicho{left:0;top:auto;bottom:calc(100% + 6px)}
+.jugador.arriba .dicho.chicana{top:-4px;bottom:auto}
+/* la mesa ocupa el alto que hay: los botones quedan abajo, a la vista, y nunca encima de las cartas */
+.paño:not(.p4){min-height:0;height:calc(100vh - 240px);height:clamp(400px,calc(100dvh - 240px),640px)}
+.paño:not(.p4) .centro{min-height:0}
+@media (min-width:721px) and (max-height:740px){
+  .paño:not(.p4) .mano .carta{width:84px}.paño:not(.p4) .mano.rival{min-height:80px}.paño:not(.p4) .mano.rival .carta{width:52px}
+  .paño:not(.p4) .baza{width:68px}.paño:not(.p4) .baza .carta{width:64px}.paño:not(.p4) .baza .vacia{width:64px;height:98px}
+}
 @media (max-width:720px){
-  /* todo entra en el ancho del teléfono y los botones de arriba se pueden tocar bien */
-  .mesa-top{gap:6px}
-  .mesa-pag:not(.mesa4) .modo-chip{display:none}
-  .mesa-top .icono{width:42px;height:42px;flex:none}
-  .mesa-pag:not(.mesa4) .marcador-top{flex:0 1 auto;min-width:0;padding:4px 12px;margin:0 auto}
   .barra .cfg-btn{min-width:44px;min-height:44px;display:grid;place-items:center}
-  .barra .logo-link{padding:6px 0}
-  /* tu globito va arriba de tu cara, no encima de tus cartas */
-  .jugador.abajo .dicho{left:0;top:auto;bottom:calc(100% + 4px)}
+  .barra .logo-link{padding:6px 0;margin-right:auto}
+  /* en la mesa se va la barra de arriba (el sonido y la configuración están en el parlante): más lugar para las cartas */
+  body.en-mesa .barra{display:none}
+  body.en-mesa main{padding:calc(8px + env(safe-area-inset-top)) 10px 16px}
+  .mesa-top{gap:6px;margin-bottom:8px}
+  .mesa-pag .modo-chip{display:none}
+  .mesa-top .icono{width:42px;height:42px;flex:none}
+  .mesa4 .mesa-top .etapa{display:block;flex:1 1 auto}
+  .mesa4 .senas-fab{min-height:42px;margin-left:0}
+  .mesa-pag:not(.mesa4) .marcador-top{flex:0 1 auto;min-width:0;padding:4px 12px;margin:0 auto}
+  .paño:not(.p4){height:calc(100vh - 214px);height:calc(100dvh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:326px;max-height:680px}
+  .mesa-pag>.estado{margin-top:8px}
+  body.en-mesa .acciones{position:static;background:none;padding:0;margin-top:8px;min-height:104px;align-content:flex-start;align-items:flex-start;justify-content:flex-start}
+  .acciones.pills .fila-pill{width:100%;justify-content:center}
+  /* las cartas del rival a la izquierda de su cara, sin pisarla */
+  .paño:not(.p4)>.mano.rival{justify-content:flex-start;padding-left:8%}
   .jugador.arriba .dicho{bottom:auto;top:calc(100% - 4px);right:0}
-  .jugador.arriba .dicho.chicana{top:calc(100% + 2px)}
+  .jugador.arriba .dicho.chicana{top:calc(100% + 10px)}
+}
+@media (max-width:720px) and (max-height:740px){
+  .paño:not(.p4){padding-top:0}
+  .paño:not(.p4)>.mano.rival{min-height:0;padding-top:0}.paño:not(.p4)>.mano.rival .carta{width:50px;margin-top:4px}
+  .paño:not(.p4) .baza{width:66px}.paño:not(.p4) .baza .carta{width:62px}.paño:not(.p4) .baza .vacia{width:62px;height:95px}
+  .paño:not(.p4)>.mano.mia{min-height:0}.paño:not(.p4)>.mano.mia .carta{width:84px}
+}
+@media (max-width:720px) and (max-height:620px){
+  .paño:not(.p4)>.mano.rival .carta{width:44px;margin-top:-6px}
+  .paño:not(.p4) .baza{width:56px}.paño:not(.p4) .baza .carta{width:52px}.paño:not(.p4) .baza .vacia{width:52px;height:80px}
+  .paño:not(.p4)>.mano.mia .carta{width:72px}
 }
 @media (max-width:350px){.riv-frase{display:none}.ia-titulo{font-size:46px}.marcador-top .mt-meta{display:none}}

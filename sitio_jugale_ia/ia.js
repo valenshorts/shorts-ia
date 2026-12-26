@@ -26,7 +26,11 @@ const VIDEOS_CANAL = [
 ];
 const verVideo = (id, seg) => `https://www.youtube.com/watch?v=${id}${seg ? `&t=${seg}s` : ''}`;
 const CLAVE_PARTIDA = 'truco_partida';
+// Desafío del día: qué mezcla toca cada día (1 a 366). Elegidas jugando cada una 20 veces contra el rival de ese día, para que
+// ninguna sea imposible ni regalada (la mitad de las mezclas al azar lo eran).
+const DIAS_PAREJOS = '04g305301420032a0j585g420on17k2di4a13122504g338b82611920c370e0q01214ce86416521149160008l57i10044110321d262121d2420320c00021i512811251a1q2561447736206535470b60341744203104a5g48054b93d40171c30b002o0542g5140692d621695ic93d4c21b4bw32fd9b7f4e5515332849j28f19672031ib00c05f4cd86m204d0d1344e07k313hegeah71dn020644275240043fl071d76i110210782181914i321086cd130a5f7327h50l4q16';
 
+window.addEventListener('resize', () => IA.ajustar());
 const IA = {
   rutaOk(r, arg) {
     if (!r || ['aprender', 'avisame', 'diario', 'manos'].includes(r)) return true;
@@ -159,7 +163,8 @@ const IA = {
   hoyDiario() {
     let f; try { f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch { f = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); }
     const n = Math.max(1, Math.round((Date.parse(f + 'T00:00:00Z') - Date.parse('2026-12-25T00:00:00Z')) / 864e5));
-    return { n, semilla: Math.imul(n + 101, 2654435761) >>> 0, rival: RIVALES[(n * 3 + 1) % RIVALES.length], manos: 5 };
+    const c = parseInt(DIAS_PAREJOS[(n - 1) % DIAS_PAREJOS.length] || '0', 36);
+    return { n, semilla: Math.imul(n + 101 + c * 100003, 2654435761) >>> 0, rival: RIVALES[(n * 3 + 1) % RIVALES.length], manos: 5 };
   },
   diarioHecho() { const d = E.diario; return d && d.n === IA.hoyDiario().n ? d : null; },
   // un cuadrito por mano: verde si sumaste más que el rival, rojo si sumó más él, amarillo si quedaron iguales
@@ -350,6 +355,12 @@ const IA = {
     d.querySelector('#iaSig')?.addEventListener('click', () => { d.remove(); location.hash = IA.hashDe(sig); });
     IA.engancharCompartir(d, { texto: gane ? `Le gané ${pts[0]} a ${pts[1]} a ${p.nombre} al truco. ¿Vos le ganás?` : `${p.nombre} me ganó ${pts[1]} a ${pts[0]} al truco. A ver si vos podés.`, hash: '', img: { tit: gane ? 'Le gané a la IA' : 'Me ganó la IA', rival: c.rivalKey, pts } });
   },
+  // la mesa de a cuatro o de a seis se achica entera para que entren también los botones, sin tapar las cartas
+  ajustar() {
+    const p = $('#paño4'); if (!p) return;
+    p.style.zoom = 1; const libre = innerHeight - (p.getBoundingClientRect().top + scrollY) - (innerWidth <= 720 ? 158 : 122);
+    p.style.zoom = Math.max(.6, Math.min(1, libre / p.offsetHeight)).toFixed(3);
+  },
   // de a cuatro y de a seis
   finEquipo({ pts, gane, n, compa, hash, rivales }) {
     if (gane) { IA.st().eq++; guardar(); }
@@ -403,7 +414,7 @@ const IA = {
     F(sub || PERSONAJES[rival].nombre, 632, 58, '#dfe9e3');
     F(`${pts[0]} ${sep} ${pts[1]}`.toUpperCase(), 838, 220, '#ffffff');
     if (cuad) { const L = 74, G = 16, W = cuad.length * L + (cuad.length - 1) * G; [...IA.cuadritos(cuad)].forEach((e, i) => { x.fillStyle = e === '🟩' ? '#35c26e' : e === '🟥' ? '#ef5350' : '#ffd21e'; x.beginPath(); const px = 540 - W / 2 + i * (L + G); if (x.roundRect) x.roundRect(px, 866, L, L, 14); else x.rect(px, 866, L, L); x.fill(); }); }
-    else F('¿Vos le ganás?', 912, 62, '#ffd21e');
+    else F(sep === 'de' ? '¿Y vos?' : '¿Vos le ganás?', 912, 62, '#ffd21e');
     F('proyectotruco.vercel.app', 1004, 46, '#b9d3c6');
     return new Promise(ok => cv.toBlob(ok, 'image/png'));
   },

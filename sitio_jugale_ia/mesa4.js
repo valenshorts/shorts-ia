@@ -591,6 +591,7 @@ function mesa4(sub, n = 4) {
   charla4(null, n === 6 ? 'Tocá el mazo de un compañero para ver sus cartas.' : 'Tocá el mazo de tu compañero para ver sus cartas.');
   nuevaMano4();
   render4();
+  if (window.MODO_IA) IA.ajustar();
 }
 
 const vozDe4 = j => (j === 0 ? miVozEn(M4.keys.filter(Boolean).map(k => PERSONAJES[k].voz)) : PERSONAJES[M4.keys[j]].voz);
