@@ -2,20 +2,6 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
-      "cuando": "11/12 13:00",
-      "carpeta": "rata_topo",
-      "id": "161",
-      "titulo": "La rata topo desnuda: fea como la puta madre y casi inmortal",
-      "anotado": "2026-12-08"
-    },
-    {
-      "cuando": "11/12 19:00",
-      "carpeta": "buitre",
-      "id": "160",
-      "titulo": "El buitre se caga en las patas a propósito para no tener calor",
-      "anotado": "2026-12-08"
-    },
-    {
       "cuando": "12/12 13:00",
       "carpeta": "pez_bruja",
       "id": "162",
@@ -273,6 +259,13 @@
       "id": "199",
       "titulo": "Pato zambullidor",
       "anotado": "2026-12-22"
+    },
+    {
+      "cuando": "27/12 21:30",
+      "carpeta": "chinche",
+      "id": "224",
+      "titulo": "La chinche te chupa la sangre en tu colchón y coge a puñaladas",
+      "anotado": "2026-12-26"
     },
     {
       "cuando": "28/12 19:00",
