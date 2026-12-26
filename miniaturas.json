@@ -399,5 +399,12 @@
       "NO COME",
       "LO QUE CREÉS"
     ]
+  },
+  "249": {
+    "t": 7.1,
+    "texto": [
+      "TE FALTAN",
+      "DOS"
+    ]
   }
 }

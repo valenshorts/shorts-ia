@@ -9,4 +9,4 @@ for w,e,d,v,x in F:
     a=T[v]+x if v is not None else None
 if a is not None: tr.append([round(a,2),round(END-1.3,2)])
 fin=json.load(open(f'tl_{c}.json'))['words'][-1]['e']
-json.dump(dict(END=END,fin=round(fin+.12,2),tema=tema,fxg=.7,voz=f'{M}/voz/{c}.wav',cues=f'{M}/cues_{c}.py',out=f'{M}/{c}.wav',tl=f'{M}/tl_{c}.json',d=f'{M}/d_{c}.js',tramos=tr,rem=round(END-.98,2)),open(f'v_{c}.json','w')); print(c,END,tr)
+json.dump(dict(END=END,fin=round(fin+.12,2),tema=tema,fxg=.8,voz=f'{M}/voz/{c}.wav',cues=f'{M}/cues_{c}.py',out=f'{M}/{c}.wav',tl=f'{M}/tl_{c}.json',d=f'{M}/d_{c}.js',tramos=tr,rem=round(END-.98,2)),open(f'v_{c}.json','w')); print(c,END,tr)
