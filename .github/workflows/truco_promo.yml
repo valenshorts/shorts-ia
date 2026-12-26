@@ -1,0 +1,35 @@
+name: Canal de truco (línea del juego en los videos)
+
+# Corre al cambiar truco3d/canal/promo.env en la rama truco-promo. SOLO_VER=1 solo lee.
+on:
+  push:
+    branches: [truco-promo]
+    paths: [truco3d/canal/promo.env]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truco_promo
+  cancel-in-progress: false
+
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d/canal
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          set -a; . truco3d/canal/promo.env; set +a
+          python truco3d/canal/promo_sitio.py
