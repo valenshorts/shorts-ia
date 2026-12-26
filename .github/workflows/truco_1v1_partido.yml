@@ -1,7 +1,8 @@
 name: Truco 1 contra 1 (partido entero, render por capas)
 # Partido mano a mano completo con el motor visual nuevo (truco3d/duo/partido.py). Se lanza al cambiar
 # truco3d/duo/partido.txt (PARTIDO=..., y CUADROS="12.5,80" si es solo una muestra de instantes; DE=<run> + REHACER="120-300,900-960" para volver a
-# renderizar solo esos cuadros y tomar el resto de una corrida anterior, o DE=<run> solo para rehacer nada más que el montaje). Las voces tienen que estar en
+# renderizar solo esos cuadros y tomar el resto de una corrida anterior, o DE=<run> solo para rehacer nada más que el montaje; si los fondos salieron
+# de otra corrida, FONDOS=<run>). Las voces tienen que estar en
 # demo/truco/<PARTIDO>/voces de la misma rama. Deja el video en partes en la rama "render-1v1-partido". No publica nada.
 on:
   push:
@@ -18,13 +19,13 @@ env:
 jobs:
   leer:
     runs-on: ubuntu-24.04
-    outputs: {de: "${{ steps.x.outputs.de }}", rehacer: "${{ steps.x.outputs.rehacer }}"}
+    outputs: {de: "${{ steps.x.outputs.de }}", rehacer: "${{ steps.x.outputs.rehacer }}", fondos: "${{ steps.x.outputs.fondos }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: truco3d/duo, filter: "blob:none"}
       - id: x
         run: |
-          . truco3d/duo/partido.txt; echo "de=$DE" >> $GITHUB_OUTPUT; echo "rehacer=$REHACER" >> $GITHUB_OUTPUT
+          . truco3d/duo/partido.txt; echo "de=$DE" >> $GITHUB_OUTPUT; echo "rehacer=$REHACER" >> $GITHUB_OUTPUT; echo "fondos=$FONDOS" >> $GITHUB_OUTPUT
   render:
     needs: leer
     if: needs.leer.outputs.de == '' || needs.leer.outputs.rehacer != ''
@@ -64,6 +65,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
+      - if: needs.leer.outputs.fondos != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.fondos }}", github-token: "${{ github.token }}"}
       - if: needs.leer.outputs.de != ''
         uses: actions/download-artifact@v4
         with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.de }}", github-token: "${{ github.token }}"}
@@ -89,6 +93,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - if: needs.leer.outputs.fondos != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.fondos }}", github-token: "${{ github.token }}"}
       - if: needs.leer.outputs.de != ''
         uses: actions/download-artifact@v4
         with: {pattern: "p-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.de }}", github-token: "${{ github.token }}"}
