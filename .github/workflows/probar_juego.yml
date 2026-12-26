@@ -30,8 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.56.0 >/dev/null
-          npx playwright install --with-deps ${{ matrix.caso.motor }} >/dev/null 2>&1
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 | tail -2
+          npx playwright install --with-deps ${{ matrix.caso.motor }} 2>&1 | grep -vE '^(Get|Selecting|Preparing|Unpacking|Setting|Hit|\|)' | tail -15
       - run: |
           (cd sitio_jugale_ia && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 1
