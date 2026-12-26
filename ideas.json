@@ -5762,6 +5762,30 @@
     "desde": "2026-12-30"
   },
   {
+    "id": "244",
+    "title": "Consejo absurdo: si tu espejo te bloqueó",
+    "yt_title": "Qué hacer si tu espejo te bloqueó 🪞",
+    "narration": "Si tu espejo te bloqueó y ahora refleja a otro, calmate, papafrita. La mayoría le pide perdón con flores. Zapallos. Esto es un error. Primero: ponele tu ropa a un oso y que vaya a tu laburo. Segundo: hacele un cumpleaños sorpresa a una escoba. Tercero: mandale un audio de ocho minutos a un chancho. Listo. El espejo te desbloqueó, te miró bien, y te volvió a bloquear. Tenía razón, feo de mierda.",
+    "descripcion": "Tu espejo te bloqueó y ahora refleja a otro. Tranquilo: son tres pasos, un oso y una escoba.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_espejo"
+      }
+    ],
+    "tags": [
+      "espejo",
+      "oso",
+      "escoba"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-31"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
