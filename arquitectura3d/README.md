@@ -1,3 +1,15 @@
+# LEER SOLO ESTO: hacer un video gastando poco uso
+Todo lo mecánico lo hace `arq.py`. No abrir main5.js, blend7.py ni ov7.html: `python3 arq.py indice` da las funciones de la biblioteca.
+1. Guion aprobado y voz (una sola vez). `palabras.py N` da los tiempos; van a `vN/words.js`.
+2. Escribir `vN/escena.js` y `vN/conf.py` (copiar la forma de v4; `PORT` es la portada).
+3. `python3 arq.py chequear vN` hasta que diga OK. No cuesta imágenes ni render.
+4. `armar.py` + `hoja.py` para encuadres, y `arq.py mandar vN --cuadros 300:334` para ver cuadros en calidad final.
+5. En la rama arq-prueba: `python3 arq.py mandar vN`. GitHub hace render, textos, música, efectos, portada y control. **Cortar el chat ahí: no esperar.**
+6. Al volver: `python3 arq.py estado`. El video, la portada, la hoja y el control están en el release `arq-vN`.
+   Si el control dice OK, mirar solo la hoja. Para rehacer un tramo: `arq.py mandar vN --cuadros A:B --sobre ID` (ID = la corrida anterior).
+7. Publicar: `arq.py partes VIDEO` da las partes y el código listo para Chrome.
+Los efectos de sonido van en `a/`. Si esa carpeta falta, el video entero no arranca (la hoja de cuadros sí).
+
 # Videos de arquitectura 3D (prueba del 22/12)
 **Video 2, casa en un lote** (main4.js, index4.html, film4.py, mix4.py; 22/12): nueve errores, 1:50, sin línea de progreso (a Valentín no le gusta). Voz: `demo/b3d/arq_lote/voces/01.wav`, ya pagada; words4g.js tiene los tiempos con las pausas de los rebobinados.
 **Versión que vale: la 3** (main3.js, index3.html, film3.py, mix3.py), con el lenguaje del video de referencia: cámara elevada, casa sin techo, piezas que caen, rebobinado VHS, una palabra por vez. La 2 es la primera prueba.

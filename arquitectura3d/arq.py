@@ -6,7 +6,7 @@
   arq.py mandar v5 --cuadros 300:420 --sobre ID   rehace solo esos cuadros sobre una corrida anterior
   arq.py estado                      una linea: como va la ultima corrida
   arq.py revisar VIDEO [PORTADA]     control del archivo final + una sola hoja de cuadros
-  arq.py partes VIDEO                corta en partes de 3,6 MB para subir por Chrome y da el tamano exacto"""
+  arq.py partes VIDEO                corta en partes de 3,6 MB y da el codigo listo para subirlo por Chrome"""
 import sys, os, re, json, subprocess, tempfile, importlib.util, urllib.request
 AQ = os.path.dirname(os.path.abspath(__file__))
 REPO = 'valenshorts/shorts-ia'
@@ -145,7 +145,10 @@ def partes(vid):
     d = tempfile.mkdtemp(prefix='partes_'); q = open(vid, 'rb').read(); T = 3600000
     n = [q[i:i + T] for i in range(0, len(q), T)]
     for i, x in enumerate(n): open(f'{d}/{i:02d}', 'wb').write(x)
-    print(f'{d}  {len(n)} partes, {len(q)} bytes en total')
+    print(f'{d}  {len(n)} partes, {len(q)} bytes en total\n\n--- 1) correr en la pagina, despues subir cada parte a "Partes del video"')
+    print('''(()=>{const i=document.createElement('input');i.type='file';i.multiple=true;i.setAttribute('aria-label','Partes del video');i.style.cssText='position:fixed;top:0;left:0;z-index:2147483647';window.__p={};i.onchange=()=>{for(const f of i.files)window.__p[f.name]=f};document.body.append(i);return 'listo'})()''')
+    print('\n--- 2) con todas las partes subidas y el cuadro de subida de la pagina abierto')
+    print('''(()=>{const k=Object.keys(window.__p).sort(),b=new Blob(k.map(x=>window.__p[x]));if(k.length!==%d||b.size!==%d)return 'FALTA: '+k.length+' partes, '+b.size+' bytes';const t=[...document.querySelectorAll('input[type=file]')].filter(e=>e.getAttribute('aria-label')!=='Partes del video'),e=t.find(x=>/video|mp4/.test(x.accept))||t[0];if(!e)return 'no hay donde ponerlo: abrir primero el cuadro de subida';const d=new DataTransfer();d.items.add(new File([b],%s,{type:'video/mp4'}));e.files=d.files;e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[aria-label="Partes del video"]').remove();return 'OK '+b.size})()''' % (len(n), len(q), json.dumps(os.path.basename(vid))))
 
 if __name__ == '__main__':
     A = sys.argv[1:]; f = dict(indice=indice, estado=estado, chequear=chequear, revisar=revisar, partes=partes)
