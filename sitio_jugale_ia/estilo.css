@@ -1504,3 +1504,5 @@ body.sin-anim .tm-chapa{animation:none}
 }
 @media (max-width:720px){.paño:not(.p4)>.mano.mia{padding-left:46px}.paño:not(.p4)>.mano.mia .carta{width:90px}}
 @media (max-width:370px){.paño:not(.p4)>.mano.mia .carta{width:82px}}
+/* 26/12: todos los botones juntos (sin "Subir"); en el celu se achican para entrar en lo posible en una fila */
+@media (max-width:720px){.acciones.pills .fila-pill.junta{gap:5px}.acciones.pills .fila-pill.junta .btn{padding:10px 9px 9px;font-size:12px}}
