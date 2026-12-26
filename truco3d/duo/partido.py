@@ -10,7 +10,7 @@ import math, os, subprocess, sys, time
 AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI)
 sys.path[:0] = [AQUI, os.path.join(K, "prueba4")]
 VOCES, SAL, MODO = sys.argv[1:4]; ARG = sys.argv[4] if len(sys.argv) > 4 else "0/1"
-os.makedirs(SAL, exist_ok=True); os.environ["DUO"] = "1"; os.environ.setdefault("R6", SAL)
+os.makedirs(SAL, exist_ok=True); RET = os.environ.get("RETRATOS", SAL); os.environ["DUO"] = "1"; os.environ.setdefault("R6", SAL)
 _a = sys.argv; sys.argv = ["m", VOCES, os.path.join(SAL, os.environ.get("PARTIDO", "opus1") + ".mp4")]
 import montaje_duelo as M
 sys.argv = _a
@@ -37,8 +37,8 @@ def tomas():
         if s.get("final") or tp == "cierre": n = NM
         if tp == "cierre" or s.get("intro") and not s.get("rotulo") or tp == "reparto" or tp == "narra": c = "general"
         elif s.get("muestra"): c = "muestra"
-        elif tp in ("tira", "baza") or "tira" in s: c = "alta"
-        elif tp == "puntos": c = ult if ult in ("alta", "muestra", "general") else "general"
+        elif tp in ("tira", "baza") or "tira" in s: c = ("alta_" + q if "tira" in s else ult) if M.VERT else "alta"
+        elif tp == "puntos": c = ult if ult in ("alta", "muestra", "general") or ult.startswith("alta_") else "general"
         else:
             veces[q] = veces.get(q, 0) + 1
             larga = s["dv"] > 2.3 and not s.get("canto") and not s.get("piensa") and not s.get("final") and not s.get("rotulo")
@@ -249,12 +249,15 @@ def crear_escena(n, hora, fondo, detalle=1.0):
                         elif not por and t >= f + 0.2: izq = mez(aba, mesa_i, (t - f - 0.2) / 0.6)
                 for q_, g in GOLPES:
                     if q_ == k and g - 0.34 <= t < g and der[1] == "mesa": u = (t - g + 0.34) / 0.34; der = (der[0] + Vector((0, -0.02, 0.085)) * math.sin(math.pi * u ** 1.7), der[1], der[2])
-                d["der"], d["izq"] = (der[0], der[1], tuple(der[2])), (izq[0], izq[1], tuple(izq[2])); d["incl"] += 11.0 * ext; d["giro"] += giro * ext; d["abre"] = mesa.LADO[k] * mesa.ABRE.get(toma(t)[1][1], 0); Pj.posar(d)
+                d["der"], d["izq"] = (der[0], der[1], tuple(der[2])), (izq[0], izq[1], tuple(izq[2])); d["incl"] += 11.0 * ext; d["giro"] += giro * ext; ab = mesa.ABRE.get(CAM_FIJA or toma(t)[1][1], 0); d["abre"] = mesa.LADO[k] * (ab[k] if isinstance(ab, dict) else ab); Pj.posar(d)
                 if m:
                     M_ = self.raiz[k]
                     for c in self.plan.MANO[k]: p, q = self.pose_carta(c, t); o = self.cartas[c]; o.rotation_mode = "QUATERNION"; o.location = M_ @ p; o.rotation_quaternion = M_.to_quaternion() @ q
             bpy.context.view_layer.update()
     return EscenaPartido(n)
+
+
+CAM_FIJA = None                  # para probar encuadres: todas las tomas con esta cámara
 
 
 def mano_en(t):
@@ -271,7 +274,7 @@ if fallas: raise SystemExit("CABEZAS: vaivén o giros sin motivo\n  " + "\n  ".j
 
 
 fallas = interfaz.revisar(M, TOMAS)
-if fallas: raise SystemExit("INTERFAZ: algo tapa una cara\n  " + "\n  ".join(fallas))
+if fallas and not os.environ.get("PROBAR_ENCUADRE"): raise SystemExit("INTERFAZ: algo tapa una cara\n  " + "\n  ".join(fallas))
 
 
 def toma(t):
@@ -294,6 +297,24 @@ def base(nf):
 
 
 _F = {}
+
+
+def _vertical():
+    """VERT=1: los mismos efectos (brillo, bordes oscuros) y las caras de los íconos, a 1080x1920."""
+    import montaje1v1 as V
+    V.W, V.H = M.W, M.H; y, x = np.mgrid[0:M.H, 0:M.W]; V.VIN = (1 - 0.20 * np.clip(np.hypot((x - M.W / 2) / (M.W / 2), (y - M.H / 2) / (M.H / 2)) - 0.75, 0, 1) ** 1.5)[..., None]
+    f0, i0 = M.foto, M.icono
+    def foto(r):
+        from PIL import Image
+        return Image.open(r).convert("RGB").resize((1920, 1080), Image.LANCZOS) if os.path.basename(r).startswith("ret_") else f0(r)          # retratos: vienen en horizontal
+    def icono(k, s):
+        M.VERT = False
+        try: return i0(k, s)
+        finally: M.VERT = True
+    M.foto, M.icono = foto, icono
+
+
+if M.VERT: _vertical()
 
 
 def acerca(t):
@@ -335,7 +356,7 @@ def resalte_muestra(lz, s, t, nf):
     a = M.ease((t - s["t0"] - 0.95) / 0.3)
     if a <= 0: return
     cam, z = toma(t)[1][1], acerca(t)
-    loc, mira, lens = CAMS[cam]; fw = np.array(mira, float) - loc; fw /= np.linalg.norm(fw); rt = np.cross(fw, [0, 0, 1.0]); rt /= np.linalg.norm(rt); up = np.cross(rt, fw); F = lens / 36 * M.W; g = Image.new("RGBA", lz.size, (0, 0, 0, 0)); d = ImageDraw.Draw(g)
+    loc, mira, lens = CAMS[cam]; fw = np.array(mira, float) - loc; fw /= np.linalg.norm(fw); rt = np.cross(fw, [0, 0, 1.0]); rt /= np.linalg.norm(rt); up = np.cross(rt, fw); F = lens / 36 * max(M.W, M.H); g = Image.new("RGBA", lz.size, (0, 0, 0, 0)); d = ImageDraw.Draw(g)
     for (x, y, yaw) in donde(MOV[s["mano_n"]], s["quien"], s["muestra"]):
         c, sn = math.cos(yaw), math.sin(yaw); q = []
         for ex, ey in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
@@ -359,7 +380,7 @@ def campo(N, desfase, patio=M.patio):
 
 M.patio = campo
 M.llegada_reparto = _lleg
-M.cu = lambda k, pose, b=0: f"{SAL}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
+M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"
 
 

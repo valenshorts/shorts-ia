@@ -1,7 +1,9 @@
 """Medidas de la mesa que también necesita el montaje (sin Blender). Salen de mesa.py leyendo sus constantes."""
 import ast, math, os
 _t = ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mesa.py"), encoding="utf-8").read())
-CAMS = next(ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CAMS")
+_lee = lambda x: next(ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == x)
+VERT = bool(os.environ.get("VERT"))
+CAMS = _lee("CAMS_V" if VERT else "CAMS")
 CW, CH = 0.24 * 0.55, 0.37 * 0.55
 LADO = {"claude": -1, "gpt": 1}; YAW = {"claude": math.pi / 2, "gpt": -math.pi / 2}
 

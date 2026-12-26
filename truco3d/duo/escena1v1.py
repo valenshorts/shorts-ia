@@ -64,7 +64,7 @@ class Escena:
         self.nuestros = set(bpy.data.objects) - medio
         if fondo:
             for o in self.nuestros: o.visible_camera = False
-        sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; W = int(os.environ.get("ANCHO", 1920)); r.resolution_x, r.resolution_y = W, W * 9 // 16
+        sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; V_ = bool(os.environ.get("VERT")); W = int(os.environ.get("ANCHO", 1080 if V_ else 1920)); r.resolution_x, r.resolution_y = W, W * 16 // 9 if V_ else W * 9 // 16
         c = sc.cycles; c.samples = int(os.environ.get("MUESTRAS", 64 if fondo else 20)); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.transparent_max_bounces = 16; c.seed = 7
         c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True
         sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = dict(dorada=0.38, ocaso=0.45, noche=0.55)[hora]
@@ -107,7 +107,7 @@ class Escena:
             ext = 0
             for x in tiros:
                 ext = max(ext, suave((t - x.t0 - 0.1) / 0.7) * (1 - suave((t - x.t2 - 0.08) / 0.6)))
-            d["incl"] += 14.0 * ext; d["giro"] += 13.0 * ext; d["abre"] = mesa.LADO[k] * abre; P.posar(d)       # se inclina y adelanta el hombro
+            d["incl"] += 14.0 * ext; d["giro"] += 13.0 * ext; d["abre"] = mesa.LADO[k] * (abre[k] if isinstance(abre, dict) else abre); P.posar(d)       # se inclina y adelanta el hombro
             for c in pl.MANO[k]:
                 o = self.cartas[c]; x = next((x for x in tiros if x.carta == c), None); M = self.raiz[k]
                 if x is None or t < x.t1: j = quedan.index(c); pp, q = pose_abanico(j, len(quedan))

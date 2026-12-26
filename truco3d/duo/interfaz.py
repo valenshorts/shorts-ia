@@ -12,9 +12,9 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 A6 = os.path.join(AQUI, "..", "prueba4", "montaje6.py")
-IGUALES = ["fuente", "caja_panel", "panel", "lider", "jugadas_hud", "aviso", "lineas_texto", "subt", "hud", "resalte_puntos",
-           "habla_de", "activo_de", "palabras_vistas", "parlante", "rect_panel", "_pisa", "texto_borde", "carta", "bordeada", "tono"]
-MEDIDAS = ["CP", "PARL_W", "CJ", "PAPEL", "TINTA", "ANCHO_SUBT", "CX_SUBT", "Y_SUBT"]
+IGUALES = ["fuente", "medidas", "caja_panel", "panel", "lider", "jugadas_hud", "aviso", "lineas_texto", "subt", "hud", "resalte_puntos",
+           "habla_de", "activo_de", "palabras_vistas", "parlante", "rect_panel", "_pisa", "texto_borde", "carta", "bordeada", "tono", "validar_vertical"]
+MEDIDAS = ["CP", "PARL_W", "CJ", "PAPEL", "TINTA", "ANCHO_SUBT", "CX_SUBT"]
 FILA = 2                          # altura de los dos paneles: la de arriba del pica pica
 
 
@@ -34,15 +34,18 @@ def _cambio(tx, a, b):
 
 def aplicar(M):
     f, c = _a6(); g = M.__dict__
-    for m in M.P["manos"]: m.setdefault("duelo", 0); m.setdefault("act", list(M.ORDEN))
+    V = M.VERT; F = 0 if V else FILA
+    for m in M.P["manos"]: m.setdefault("duelo", int(V))      # en vertical, las medidas grandes del pica pica
+    for m in M.P["manos"]: m.setdefault("act", list(M.ORDEN))
     g["con_giro"] = lambda n: True
     gb = g["ganador_baza"]; g["ganador_baza"] = lambda bz: gb(bz) if len(bz) > 1 else ({v[0]: e for e, v in M.EQUIPOS.items()}[bz[0][0]], bz[0][0])      # una sola tirada: va ganando
     g["NOMBRE_REAL"] = {k: M.CORTO[k].title() for k in M.ORDEN}         # "EL PROFE (Opus 5.6)", como "EL CALCULADOR (Claude)"
     for x in MEDIDAS: exec(c[x], g)
-    g["PANEL"] = {"claude": ("izq", FILA), "gpt": ("der", FILA)}
+    g["PANEL"] = {"claude": ("izq", F), "gpt": ("der", F)}
     g["_fc"].clear(); g["_ico"].clear()                                 # la letra gorda del a 6 (en la otra el 4 parece un 9)
     for x in IGUALES: exec(f[x], g)
     exec(_cambio(_cambio(f["texto_borde"], "stroke_fill=(0, 0, 0, 255)", "stroke_fill=(0, 0, 0, fill[3] if len(fill) > 3 else 255)"), "    if sombra:\n", "    if sombra and (len(fill) < 4 or fill[3] > 200):\n"), g)      # al aparecer, el borde aparece junto con la letra (antes entraba negro)
+    if V: exec(_cambio(f["resalte_puntos"], "AY + 300 ", "AY + 14 "), g)          # en vertical, el "+1" va entre la libreta y las cartas jugadas: más abajo caía sobre una cara
     # la libreta: mismo papel, tinta, tamaño de cuadradito y números
     a = f["anotador"]
     a = _cambio(a, "for j_, q_ in enumerate(EQUIPOS[eq]):        # las tres caras del equipo\n                ic = icono(q_, 24)\n                im.alpha_composite(ic, (int(cx - 39 + j_ * 26), 12))",
@@ -50,7 +53,7 @@ def aplicar(M):
     a = _cambio(a, "        ym = 50 + 3 * 40 + 8\n        d.line((12, ym, AW - 16, ym), fill=TINTA + (255,), width=2)\n", "")
     a = _cambio(a, "for g in range(7):", "for g in range(3):")
     g["_anot_base"] = None; exec(a, g)
-    g["ANCHO_SUBT"] = min(g["ANCHO_SUBT"], int(2 * min(M.CX - M.rect_panel("claude")[2], M.rect_panel("gpt")[0] - M.CX)) - 16)      # los paneles van abajo: el subtítulo no los toca
+    if not V: g["ANCHO_SUBT"] = min(g["ANCHO_SUBT"], int(2 * min(M.CX - M.rect_panel("claude")[2], M.rect_panel("gpt")[0] - M.CX)) - 16)      # los paneles van abajo: el subtítulo no los toca
     motivos(M)
 
 
@@ -88,7 +91,7 @@ def motivos(M):
 def proyecta(M, cam, p, z=1.0):
     from mesa_datos import CAMS
     loc, mira, lens = CAMS[cam]; v = np.array(mira, float) - loc; v /= np.linalg.norm(v); r = np.cross(v, [0, 0, 1.0]); r /= np.linalg.norm(r); u = np.cross(r, v)
-    q = np.array(p, float) - loc; zz = q @ v; F = lens / 36 * M.W; X, Y = M.W / 2 + F * (q @ r) / zz, M.H / 2 - F * (q @ u) / zz; w, h = M.W / z, M.H / z
+    q = np.array(p, float) - loc; zz = q @ v; F = lens / 36 * max(M.W, M.H); X, Y = M.W / 2 + F * (q @ r) / zz, M.H / 2 - F * (q @ u) / zz; w, h = M.W / z, M.H / z
     return (X - (M.W * 0.5 - w / 2)) * z, (Y - min(max(0.45 * M.H - h / 2, 0), M.H - h)) * z, F / zz * z
 
 
@@ -105,12 +108,15 @@ def revisar(M, tomas):
     out = []; hc = int(round(M.CP * 1.54))
     caja = {f"panel de {k}": M.rect_panel(k) for k in M.ORDEN}
     caja["libreta"] = (M.AX, M.AY, M.AX + M.AW, M.AY + M.AH); caja["cartas jugadas"] = (22, 16, 22 + 2 * M.CJ + 14, 16 + 44 + 80 + int(M.CJ * 1.54))
+    if M.VERT:
+        y1 = M.medidas(1)["ysub"]; caja["cartas jugadas"] = (M.W - 70 - 2 * 106 + 14, 250, M.W - 70, 250 + 44 + 2 * 58 + 142); caja["subtítulo"] = (M.CX_SUBT - M.ANCHO_SUBT / 2, y1 - 2 * int(68 * 0.92) - 30, M.CX_SUBT + M.ANCHO_SUBT / 2, y1 + 12)
     for cam in sorted({c for _, c, _ in tomas}):
         for k in M.ORDEN:
             if cam.startswith("hombro_") and not cam.endswith(k): continue           # el de espaldas, adelante
-            if cam in ("claude", "gpt") and cam != k: continue
+            if cam in ("claude", "gpt") and cam != k or cam.startswith("alta_") and not cam.endswith(k): continue
             for z in (1.0, 1.05):
                 x, y, r = cara(M, cam, k, z)
+                if cam != "muestra" and M.VERT and not (60 < x - r and x + r < 1020): out.append(f"{cam}: la cara de {k} se corta al costado ({x - r:.0f} a {x + r:.0f})")
                 for n, (x0, y0, x1, y1) in caja.items():
                     dx, dy = max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1); d = (dx * dx + dy * dy) ** 0.5
                     if d < r * 0.97: out.append(f"{cam}: {n} pisa la cara de {k} por {r - d:.0f} px (z={z})")

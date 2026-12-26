@@ -27,9 +27,23 @@ CAMS = {      # posición, hacia dónde mira, lente
     "mesa": ((0.0, -1.02, 1.42), (0.0, 0.02, 0.77), 46),
 }
 
+# Shorts verticales (1080x1920, VERT=1): las mismas tomas, reencuadradas para que la cara quede entre la libreta y el subtítulo.
+CAMS_V = {
+    "general": ((0.0, -4.35, 1.75), (0.0, 0.0, 1.05), 33),
+    "alta_claude": ((1.55, -1.75, 2.75), (-0.472, 0.0, 0.84), 28.6),      # se ve la cara de Opus y las cartas de los dos
+    "alta_gpt": ((-1.55, -1.75, 2.75), (0.472, 0.0, 0.84), 28.6),
+    "claude": ((0.66, -1.10, 1.46), (-0.722, 0.0, 1.194), 29.9),
+    "gpt": ((-0.66, -1.10, 1.46), (0.722, 0.0, 1.194), 29.9),
+    "hombro_claude": ((1.80, -0.95, 1.62), (-0.591, 0.0, 1.143), 36.9),
+    "hombro_gpt": ((-1.80, -0.95, 1.62), (0.591, 0.0, 1.143), 36.9),
+    "muestra": ((0.0, -1.15, 1.95), (0.0, -0.02, 0.77), 26),
+}
+ABRE_V = {"general": 42, "alta_claude": {"claude": 26, "gpt": 0}, "alta_gpt": {"claude": 0, "gpt": 26}, "claude": 30, "gpt": 30, "hombro_claude": 10, "hombro_gpt": 10, "muestra": 38}
+
 # La cara es un disco: de perfil exacto no se ve nada. En cada toma los dos se abren hacia la cámara lo justo (grados), y los
 # ojos siguen en el rival. No es un movimiento: queda fijo toda la toma.
 ABRE = {"general": 42, "alta": 38, "claude": 30, "gpt": 30, "hombro_claude": 10, "hombro_gpt": 10, "muestra": 38, "mesa": 38, "retrato_claude": 45, "retrato_gpt": 45}
+if os.environ.get("VERT"): CAMS, ABRE = CAMS_V, ABRE_V
 
 
 def caja(nombre, tam, loc, m, bisel=0.006, padre=None, rot=None):

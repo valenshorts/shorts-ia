@@ -1,0 +1,3 @@
+PARTIDO=sonnet1
+DE=
+IDS=
