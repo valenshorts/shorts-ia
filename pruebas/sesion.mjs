@@ -9,7 +9,7 @@ async function jugar(corta, seg = 300) { // toca los botones hasta que corta() d
     if (!s || corta(s)) return s;
     if (s.mt) { await p.waitForTimeout(650); await p.click('#centro', { force: true, position: { x: 5, y: 5 } }).catch(() => {}); }
     else if (s.op.length && s.op.join() !== 'buenas') { await p.waitForTimeout(350);
-      try { if (s.d.tipo === 'jugar') await p.locator('#manoMia .carta').nth(s.d.arg).click({ timeout: 4000 }); else await p.locator(`#acc [data-o="${s.d.tipo}"]`).click({ timeout: 4000 }); } catch (e) { inf.errores.push('no toca ' + s.d.tipo); } }
+      try { if (s.d.tipo === 'jugar') await p.locator('#manoMia .carta').nth(s.d.arg).click({ timeout: 4000 }); else await p.locator(`#acc [data-o="${s.d.tipo}"]`).click({ timeout: 4000 }); } catch (e) { inf.errores.push('no toca ' + s.d.tipo + ' ' + e.message.slice(0, 900)); } }
     await p.waitForTimeout(200);
   }
   inf.errores.push('se pasó de tiempo');

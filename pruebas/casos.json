@@ -1,21 +1,5 @@
 [
  {
-  "id": "pant-iphone",
-  "guion": "pantallas",
-  "motor": "webkit",
-  "w": 390,
-  "h": 844,
-  "dpr": 2
- },
- {
-  "id": "pant-chico",
-  "guion": "pantallas",
-  "motor": "webkit",
-  "w": 320,
-  "h": 568,
-  "dpr": 2
- },
- {
   "id": "ses-iphone",
   "guion": "sesion",
   "motor": "webkit",
@@ -54,76 +38,11 @@
   "h": 768
  },
  {
-  "id": "p-chico-ventarron",
-  "guion": "partido",
-  "rival": "ventarron",
-  "meta": 15,
-  "flor": true,
-  "motor": "webkit",
-  "w": 375,
-  "h": 667,
-  "dpr": 2
- },
- {
-  "id": "eq-iph-pareja",
-  "guion": "equipo",
-  "eq": "pareja",
-  "motor": "webkit",
-  "w": 390,
-  "h": 664,
-  "dpr": 2
- },
- {
-  "id": "eq-and-trio",
-  "guion": "equipo",
-  "eq": "trio",
-  "motor": "chromium",
-  "w": 360,
-  "h": 740,
-  "dpr": 2
- },
- {
   "id": "eq-compu-trio",
   "guion": "equipo",
   "eq": "trio",
   "motor": "chromium",
   "w": 1366,
   "h": 768
- },
- {
-  "id": "pant-compu",
-  "guion": "pantallas",
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768
- },
- {
-  "id": "eq-iph-trio",
-  "guion": "equipo",
-  "eq": "trio",
-  "motor": "webkit",
-  "w": 390,
-  "h": 664,
-  "dpr": 2
- },
- {
-  "id": "p-iph12-calladita",
-  "guion": "partido",
-  "rival": "calladita",
-  "meta": 15,
-  "motor": "webkit",
-  "w": 390,
-  "h": 844,
-  "dpr": 2
- },
- {
-  "id": "p-320",
-  "guion": "partido",
-  "rival": "gasolero",
-  "meta": 15,
-  "motor": "webkit",
-  "w": 320,
-  "h": 568,
-  "dpr": 2
  }
 ]

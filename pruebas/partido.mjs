@@ -25,7 +25,7 @@ while (Date.now() - t0 < (CASO.seg || 780) * 1000) {
     const d = s.d; try {
       if (d.tipo === 'jugar') await p.locator('#manoMia .carta').nth(d.arg).click({ timeout: 4000 }); else await p.locator(`#acc [data-o="${d.tipo}"]`).click({ timeout: 4000 });
       jug++; if (jug % 6 === 1) { await p.waitForTimeout(260); await foto(p, 'despues_' + d.tipo, 2); }
-    } catch (e) { inf.errores.push('no pude tocar ' + d.tipo + ': ' + e.message.split('\n')[0]); await foto(p, 'no_toca', 3); }
+    } catch (e) { inf.errores.push('no pude tocar ' + d.tipo + ': ' + e.message.slice(0, 900)); await foto(p, 'no_toca', 3); }
   }
   await p.waitForTimeout(180);
 }

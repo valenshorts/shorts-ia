@@ -26,7 +26,7 @@ jobs:
           C=$(jq -c ".[$1]" pruebas/casos.json); I=$(echo "$C" | jq -r .id); G=$(echo "$C" | jq -r .guion); mkdir -p /tmp/fotos/$I
           CASO="$C" SALIDA=/tmp/fotos/$I timeout 1300 node pruebas/$G.mjs > /tmp/fotos/$I/salida.txt 2>&1 || echo "FALLO $I" | tee -a /tmp/fotos/$I/salida.txt
           S
-          seq 0 $(( $(jq length pruebas/casos.json) - 1 )) | xargs -P 5 -I{} bash uno.sh {}
+          seq 0 $(( $(jq length pruebas/casos.json) - 1 )) | xargs -P 3 -I{} bash uno.sh {}
           for d in /tmp/fotos/*/; do echo "=== $d"; tail -c 6000 $d/salida.txt; done
       - if: always()
         run: |
