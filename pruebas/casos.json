@@ -1,48 +1,9 @@
 [
- {
-  "id": "ses-iphone",
-  "guion": "sesion",
-  "motor": "webkit",
-  "w": 390,
-  "h": 664,
-  "dpr": 2
- },
- {
-  "id": "p-iph-nuevo15",
-  "guion": "partido",
-  "rival": "nuevo",
-  "meta": 15,
-  "motor": "webkit",
-  "w": 390,
-  "h": 664,
-  "dpr": 2
- },
- {
-  "id": "p-and-chamu30",
-  "guion": "partido",
-  "rival": "chamuyero",
-  "meta": 30,
-  "flor": true,
-  "motor": "chromium",
-  "w": 360,
-  "h": 740,
-  "dpr": 2
- },
- {
-  "id": "p-compu-vet15",
-  "guion": "partido",
-  "rival": "veterano",
-  "meta": 15,
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768
- },
- {
-  "id": "eq-compu-trio",
-  "guion": "equipo",
-  "eq": "trio",
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768
- }
+ {"id":"copa-iphone","guion":"copa","motor":"webkit","w":390,"h":664,"dpr":2},
+ {"id":"copa-chico","guion":"copa","motor":"webkit","w":320,"h":568,"dpr":2,"pts":[[13,2],[2,14]]},
+ {"id":"copa-compu","guion":"copa","motor":"chromium","w":1366,"h":768,"pts":[[13,2],[13,2],[3,14]]},
+ {"id":"lec-iphone","guion":"leccion","motor":"webkit","w":390,"h":664,"dpr":2},
+ {"id":"lec-chico","guion":"leccion","motor":"webkit","w":320,"h":568,"dpr":2},
+ {"id":"lec-compu","guion":"leccion","motor":"chromium","w":1366,"h":768},
+ {"id":"ses-android","guion":"sesion","motor":"chromium","w":360,"h":740,"dpr":2}
 ]
