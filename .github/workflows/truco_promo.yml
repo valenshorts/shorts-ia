@@ -35,5 +35,6 @@ jobs:
         run: |
           pip install -q google-api-python-client google-auth
           set -a; . truco3d/canal/promo.env; set +a
-          python truco3d/canal/promo_sitio.py
+          if [ -n "${IDS:-}" ]; then python truco3d/canal/promo_sitio.py; fi
+          if [ -n "${BIO:-}${SHORTS:-}" ]; then python truco3d/canal/promo_perfil.py; fi
           if [ -n "${VER_IG:-}" ]; then python truco3d/canal/ver_ig.py; fi
