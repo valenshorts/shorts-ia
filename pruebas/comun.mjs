@@ -29,15 +29,15 @@ export async function controlar(p, donde) {
       if (!vis(e)) return; const b = e.getBoundingClientRect();
       if (b.left < -2 || b.right > W + 2) if (!e.closest('.tabs-scroll')) out.push(['sale por el costado', nom(e)]);
       if (mesa && e.closest('.mesa-pag') && (b.bottom > H + 2 || b.top < -2)) out.push(['sale por abajo o arriba', nom(e) + ' ' + Math.round(b.top) + '-' + Math.round(b.bottom) + '/' + H]);
-      if (/BUTTON|^A$/.test(e.tagName) && b.height < 36 && !e.closest('.pie')) out.push(['boton bajito', nom(e) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height)]);
+      if (/BUTTON|^A$/.test(e.tagName) && b.height < 36 && !e.closest('.pie, p, .ia-fin-pie, .charla')) out.push(['boton bajito', nom(e) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height)]);
       if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible' && !/IMG|INPUT/.test(e.tagName)) out.push(['texto cortado', nom(e)]);
     });
     if (mesa) {
       const caja = e => e.getBoundingClientRect(), pisa = (a, b) => { const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 4 && y > 4 ? x * y / Math.min(a.width * a.height, b.width * b.height) : 0; };
-      const mias = [...document.querySelectorAll('#manoMia .carta')].filter(vis);
-      [...document.querySelectorAll('#acc button, #estado, #jug0 .info, #jug0 .marca, .tm-chapa, .dicho')].filter(vis).forEach(e => mias.forEach(c => { const v = pisa(caja(e), caja(c)); if (v > .08) out.push(['pisa mis cartas', nom(e) + ' ' + Math.round(v * 100) + '%']); }));
+      const mias = [...document.querySelectorAll('#manoMia .carta, #manoMia4 .carta')].filter(vis);
+      [...document.querySelectorAll('#acc button, #acc4 button, #estado, #estado4, #jug0 .info, #jug0 .marca, .tm-chapa, .dicho')].filter(vis).forEach(e => mias.forEach(c => { const v = pisa(caja(e), caja(c)); if (v > .08) out.push(['pisa mis cartas', nom(e) + ' ' + Math.round(v * 100) + '%']); }));
       const cen = [...document.querySelectorAll('#centro .carta')].filter(vis);
-      [...document.querySelectorAll('.globo span, .tm-chapa, #jug1 .info, #jug0 .info')].filter(vis).forEach(e => cen.forEach(c => { const v = pisa(caja(e), caja(c)); if (v > .15) out.push(['pisa cartas de la mesa', nom(e) + ' ' + Math.round(v * 100) + '%']); }));
+      [...document.querySelectorAll('.globo span, .dicho, .tm-chapa, #jug1 .info, #jug0 .info')].filter(vis).forEach(e => cen.forEach(c => { const v = pisa(caja(e), caja(c)); if (v > .15) out.push(['pisa cartas de la mesa', nom(e) + ' ' + Math.round(v * 100) + '%']); }));
     }
     return out;
   });

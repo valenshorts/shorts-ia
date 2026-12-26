@@ -15,54 +15,103 @@
   "h": 768
  },
  {
-  "id": "p-iph-nuevo15",
-  "guion": "partido",
+  "id": "pant-chico",
+  "guion": "pantallas",
+  "motor": "webkit",
+  "w": 320,
+  "h": 568,
+  "dpr": 2
+ },
+ {
+  "id": "ses-iphone",
+  "guion": "sesion",
   "motor": "webkit",
   "w": 390,
   "h": 844,
-  "dpr": 2,
-  "rival": "nuevo",
-  "meta": 15
+  "dpr": 2
  },
  {
-  "id": "p-and-vet30",
-  "guion": "partido",
+  "id": "ses-android",
+  "guion": "sesion",
   "motor": "chromium",
   "w": 360,
   "h": 740,
-  "dpr": 2,
-  "rival": "veterano",
+  "dpr": 2
+ },
+ {
+  "id": "p-iph-nuevo15",
+  "guion": "partido",
+  "rival": "nuevo",
+  "meta": 15,
+  "motor": "webkit",
+  "w": 390,
+  "h": 844,
+  "dpr": 2
+ },
+ {
+  "id": "p-and-chamu30",
+  "guion": "partido",
+  "rival": "chamuyero",
   "meta": 30,
-  "flor": true
+  "flor": true,
+  "motor": "chromium",
+  "w": 360,
+  "h": 740,
+  "dpr": 2
  },
  {
   "id": "p-compu-vet15",
   "guion": "partido",
-  "motor": "chromium",
-  "w": 1366,
-  "h": 768,
   "rival": "veterano",
-  "meta": 15
- },
- {
-  "id": "p-compu-nuevo30",
-  "guion": "partido",
+  "meta": 15,
   "motor": "chromium",
   "w": 1366,
-  "h": 768,
-  "rival": "nuevo",
-  "meta": 30,
-  "flor": true
+  "h": 768
  },
  {
-  "id": "p-chico-nuevo15",
+  "id": "p-chico-ventarron",
   "guion": "partido",
+  "rival": "ventarron",
+  "meta": 15,
+  "flor": true,
   "motor": "webkit",
   "w": 375,
   "h": 667,
-  "dpr": 2,
-  "rival": "nuevo",
-  "meta": 15,
-  "flor": true
+  "dpr": 2
+ },
+ {
+  "id": "p-compu-calc30",
+  "guion": "partido",
+  "rival": "calculador",
+  "meta": 30,
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768
+ },
+ {
+  "id": "eq-iph-pareja",
+  "guion": "equipo",
+  "eq": "pareja",
+  "motor": "webkit",
+  "w": 390,
+  "h": 844,
+  "dpr": 2
+ },
+ {
+  "id": "eq-and-trio",
+  "guion": "equipo",
+  "eq": "trio",
+  "motor": "chromium",
+  "w": 360,
+  "h": 740,
+  "dpr": 2
+ },
+ {
+  "id": "eq-compu-trio",
+  "guion": "equipo",
+  "eq": "trio",
+  "motor": "chromium",
+  "w": 1366,
+  "h": 768
  }
 ]

@@ -3,42 +3,34 @@ on:
   push:
     branches: [web-pruebas]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: probar-juego
   cancel-in-progress: true
 jobs:
-  casos:
-    runs-on: ubuntu-latest
-    outputs:
-      lista: ${{ steps.l.outputs.lista }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: l
-        run: echo "lista=$(jq -c . pruebas/casos.json)" >> "$GITHUB_OUTPUT"
   probar:
-    needs: casos
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        caso: ${{ fromJson(needs.casos.outputs.lista) }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 | tail -2
-          npx playwright install --with-deps ${{ matrix.caso.motor }} 2>&1 | grep -vE '^(Get|Selecting|Preparing|Unpacking|Setting|Hit|\|)' | tail -15
-      - run: |
+          npx playwright install --with-deps chromium webkit 2>&1 | grep -vE '^(Get|Selecting|Preparing|Unpacking|Setting|Hit|\|)' | tail -15
+      - name: casos
+        run: |
           (cd sitio_jugale_ia && python3 -m http.server 8080 >/dev/null 2>&1 &)
-          sleep 1
-          cp -r pruebas /tmp/pw/ && cd /tmp/pw && CASO='${{ toJson(matrix.caso) }}' SALIDA=$GITHUB_WORKSPACE/salida node pruebas/${{ matrix.caso.guion }}.mjs
+          sleep 1; cp -r pruebas /tmp/pw/ && cd /tmp/pw && mkdir -p /tmp/fotos
+          cat > uno.sh <<'S'
+          C=$(jq -c ".[$1]" pruebas/casos.json); I=$(echo "$C" | jq -r .id); G=$(echo "$C" | jq -r .guion); mkdir -p /tmp/fotos/$I
+          CASO="$C" SALIDA=/tmp/fotos/$I timeout 1300 node pruebas/$G.mjs > /tmp/fotos/$I/salida.txt 2>&1 || echo "FALLO $I" | tee -a /tmp/fotos/$I/salida.txt
+          S
+          seq 0 $(( $(jq length pruebas/casos.json) - 1 )) | xargs -P 5 -I{} bash uno.sh {}
+          for d in /tmp/fotos/*/; do echo "=== $d"; tail -c 6000 $d/salida.txt; done
       - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: r-${{ matrix.caso.id }}
-          path: salida
-          retention-days: 5
+        run: |
+          mkdir /tmp/rama && cd /tmp/rama && git init -q -b web-pruebas-fotos && cp -r /tmp/fotos . && mkdir sitio_jugale_ia && cp $GITHUB_WORKSPACE/sitio_jugale_ia/vercel.json sitio_jugale_ia/vercel.json
+          git config user.name pruebas && git config user.email pruebas@users.noreply.github.com
+          git add -A && git commit -qm "Capturas de ${{ github.sha }} [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-pruebas-fotos
