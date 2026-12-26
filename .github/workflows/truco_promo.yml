@@ -21,8 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            truco3d/canal
-          sparse-checkout-cone-mode: true
+            /truco3d/canal/*
+            !/truco3d/canal/videos/
+            !/truco3d/canal/miniaturas/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
