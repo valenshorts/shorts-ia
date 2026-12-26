@@ -17,6 +17,7 @@ Object.assign(IA, {
   paginaLeccion() {
     let n = Math.max(0, Math.min(LECCION.length, E.leccionPaso || 0));
     const C = (id, x = '', at = '') => { const c = { n: parseInt(id), p: id.slice(-1) }; return `<img class="carta ${x}" src="${carta(c)}" alt="${Truco.nombreCarta(c)}" ${at}>`; };
+    document.body.classList.toggle('en-leccion', n < LECCION.length);
     if (n >= LECCION.length) {
       app.innerHTML = `<section class="diario-pag"><span class="chip verde">TU PRIMERA MANO</span><h1>Ya sabés jugar</h1>
         <ul class="diario-reglas"><li><b>La mano:</b> gana el que gana dos vueltas.</li><li><b>Envido:</b> dos cartas del mismo palo más 20. Antes de tirar.</li><li><b>Truco:</b> sube la mano a 2, después a 3 y a 4.</li><li><b>Si no tenés nada:</b> no quiero, o al mazo.</li></ul>
@@ -48,7 +49,7 @@ Object.assign(IA, {
           : p.sig ? `<button class="btn amarillo ancho" id="lecSig">${p.sig}</button>`
           : p.boton ? `<button class="btn ${p.cls === 'canto' ? 'verde' : 'amarillo'} ancho" id="lecCanto">${p.boton}</button>`
           : p.ops ? `<div class="lec-ops">${p.ops.map((o, i) => `<button class="btn" data-op="${i}">${o}</button>`).join('')}</div>` : ''}</div></section>`;
-      const listo = () => { est.hecho = true; Sonido.efecto(p.tira ? 'tirar' : 'gana_baza', { vol: .5 }); pintar(); $('#lecSig')?.focus({ preventScroll: true }); $('#lecSig')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+      const listo = () => { est.hecho = true; Sonido.efecto(p.tira ? 'tirar' : 'gana_baza', { vol: .5 }); pintar(); $('#lecSig')?.focus({ preventScroll: true }); };
       const mal = t => { est.aviso = t; pintar(); };
       $('#lecSig')?.addEventListener('click', () => { E.leccionPaso = n + 1; if (n + 1 >= LECCION.length) E.leccionHecha = true; guardar(); IA.paginaLeccion(); scrollTo(0, 0); });
       $('#lecCanto')?.addEventListener('click', () => { Sonido.voz('ramon', p.boton === 'Truco' ? 'truco' : 'envido'); Sonido.voz(PERSONAJES.nuevo.voz, 'quiero', { espera: 6000 }); listo(); });

@@ -79,7 +79,7 @@ Object.assign(IA, {
     const frase = u && E.aj.chicanas !== false ? (CHICANAS[u.rival][u.gane ? 'fp' : 'fg'] || [])[c.id % 2] : '';
     let cab;
     if (campeon) cab = `<div class="copa-ico gana" aria-hidden="true">🏆</div><h1>¡La copa es tuya!</h1><p class="gris">Le ganaste la final ${u.pts[0]} a ${u.pts[1]} a ${PERSONAJES[u.rival].nombre}.</p>`;
-    else if (afuera) cab = `<img class="diario-cara" src="${caraDe(u.rival, 'r')}" alt="${PERSONAJES[u.rival].nombre}" width="120" height="120" style="--c:${PERSONAJES[u.rival].color}"><h1>${u.r === 2 ? 'Subcampeón' : `Quedaste en ${u.r ? 'semifinal' : 'cuartos'}`}</h1><p class="gris">${PERSONAJES[u.rival].nombre} te ganó ${u.pts[1]} a ${u.pts[0]}.${frase ? ` “${frase}”` : ''}${gano ? ` La copa se la llevó ${PERSONAJES[gano].nombre}.` : ''}</p>`;
+    else if (afuera) cab = `<img class="diario-cara" src="${caraDe(u.rival, 'r')}" alt="${PERSONAJES[u.rival].nombre}" width="120" height="120" style="--c:${PERSONAJES[u.rival].color}"><h1>${u.r === 2 ? 'Llegaste a la final' : `Quedaste en ${u.r ? 'semifinal' : 'cuartos'}`}</h1><p class="gris">${PERSONAJES[u.rival].nombre} te ganó ${u.pts[1]} a ${u.pts[0]}.${frase ? ` “${frase}”` : ''}${gano && gano !== u.rival ? ` La copa se la llevó ${PERSONAJES[gano].nombre}.` : ''}</p>`;
     else cab = `${u ? `<h1>Pasaste a la ${m.r === 1 ? 'semifinal' : 'final'}</h1><p class="gris">Le ganaste ${u.pts[0]} a ${u.pts[1]} a ${PERSONAJES[u.rival].nombre}.${frase ? ` “${frase}”` : ''}</p>` : `<h1>Este es tu camino</h1><p class="gris">${PERSONAJES[c.fuera].nombre} quedó afuera: ${AFUERA_COPA[c.fuera]}.</p>`}`;
     const boton = m ? (m.rival && !pend ? `<a class="btn amarillo ancho" href="#/mesa/copa">${g ? `Seguir ${RONDAS_COPA[m.r].toLowerCase()}: van ${g.P.pts[0]} a ${g.P.pts[1]}` : `Jugar ${m.r === 0 ? 'cuartos' : m.r === 1 ? 'la semifinal' : 'la final'} contra ${PERSONAJES[m.rival].nombre}`}</a>` : '<button class="btn ancho" disabled>Se está jugando el otro partido</button>')
       : `${IA.botonesCompartir()}<button class="btn amarillo ancho" id="copaOtra">Jugar otra copa</button><a class="btn fantasma ancho" href="#/">Volver al inicio</a>`;
@@ -90,7 +90,7 @@ Object.assign(IA, {
     if (!m) {
       const txt = campeon ? `Gané la copa de truco contra la IA: ${[0, 1, 2].map(r => { const x = cr[r].find(y => y.a === 'yo' || y.b === 'yo'), yo = x.a === 'yo' ? 0 : 1; return `${x.res[yo]} a ${x.res[1 - yo]} a ${PERSONAJES[yo ? x.a : x.b].nombre}`; }).join(', ')}. ¿Vos la ganás?`
         : `Llegué hasta ${u.r === 2 ? 'la final' : u.r ? 'la semifinal' : 'cuartos'} de la copa de truco contra la IA. Me sacó ${PERSONAJES[u.rival].nombre} ${u.pts[1]} a ${u.pts[0]}. ¿Vos la ganás?`;
-      IA.engancharCompartir(app, { texto: txt, hash: '#/copa', img: { tit: campeon ? 'Gané la copa' : u.r === 2 ? 'Subcampeón de la copa' : `Llegué a ${u.r ? 'semifinal' : 'cuartos'}`, rival: u.rival, pts: u.pts, copa: campeon } });
+      IA.engancharCompartir(app, { texto: txt, hash: '#/copa', img: { tit: campeon ? 'Gané la copa' : u.r === 2 ? 'Llegué a la final' : `Llegué a ${u.r ? 'semifinal' : 'cuartos'}`, rival: u.rival, pts: u.pts, copa: campeon } });
       if (campeon && c.festejo !== true) { c.festejo = true; guardar(); papelitos(document.body); }
     }
     if (pend) setTimeout(() => {

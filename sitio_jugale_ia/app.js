@@ -210,6 +210,7 @@ function ir() {
     return;
   }
   document.body.classList.toggle('en-mesa', r === 'mesa');
+  document.body.classList.toggle('en-leccion', r === 'leccion' && !!window.MODO_IA && (E.leccionPaso || 0) < LECCION.length);
   document.querySelectorAll('.modal, .festejo').forEach(m => m.remove());
   if (r !== 'mesa') { pararMesa(); Sonido.musica('lobby'); }
   asegurarCopas();
