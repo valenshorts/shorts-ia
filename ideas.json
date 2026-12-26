@@ -5786,6 +5786,30 @@
     "desde": "2026-12-31"
   },
   {
+    "id": "245",
+    "title": "Consejo absurdo: si el 2026 no se quiere ir de tu casa",
+    "yt_title": "Qué hacer si el 2026 no se quiere ir 🎆",
+    "narration": "Si el dos mil veintiséis no se quiere ir de tu casa, no le abras otra sidra, pelotudo. La mayoría se duerme antes de las doce. Vejetes. Esto es un error. Primero: escondé el reloj adentro de un matambre. Segundo: ponele calzones rosas a un elefante. Tercero: contá para atrás, pero desde un millón. Listo. Se fue. Y te dejó la panza, los platos sucios y a tu cuñado durmiendo en el piso. Feliz año, forro.",
+    "descripcion": "El 2026 no se quiere ir de tu casa. Tranquilo: son tres pasos, un matambre y un elefante.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_2026"
+      }
+    ],
+    "tags": [
+      "año nuevo",
+      "2027",
+      "elefante"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-31"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
