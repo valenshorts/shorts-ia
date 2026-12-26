@@ -17,8 +17,8 @@ out = []
 for i, f, t, x, p, tg in S:
     c = f"{x} {p} Comentá 👇"
     out.append({"id": f"SONNET1-{i}", "archivo": f"truco3d/canal/videos/SONNET1-{i}.mp4", "titulo": "TRUCO! " + t,
-                "descripcion": f"{c}\nPartido real entre dos IAs: nadie guionó las jugadas.\n🃏 Partido completo: {{link:SONNET1}}\n\n{H} #shorts",
-                "instagram": f"{c}\nPartido real entre dos IAs. Completo en YouTube: Proyecto Truco (link en la bio).\n\n{H}", "tags": BASE + tg, "largo": False, "playlist": "Manos picantes", "partido": "SONNET1",
-                "comentario": f"🃏 El partido completo, mano por mano: {{link:partido}}\n{p} 👇", "instagram_comentario": f"{p} 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio).", "tiktok": f"{c} {H}", "desde": "2026-12-27", "publish_at": f})
+                "descripcion": f"{c}\nPartido real entre dos IAs: nadie guionó las jugadas.\n🃏 Partido completo: {{link:SONNET1}}\n🎮 Jugá gratis contra El Nuevo y El Veterano: el link está en el perfil del canal.\n\n{H} #shorts",
+                "instagram": f"{c}\nPartido real entre dos IAs. Completo en YouTube: Proyecto Truco (link en la bio).\n🎮 Jugá gratis contra El Nuevo y El Veterano: link en la bio.\n\n{H}", "tags": BASE + tg, "largo": False, "playlist": "Manos picantes", "partido": "SONNET1",
+                "comentario": f"🃏 El partido completo, mano por mano: {{link:partido}}\n{p} 👇", "instagram_comentario": f"{p} 🃏👇 El partido completo está en YouTube: Proyecto Truco (link en la bio).", "tiktok": f"{c}\n🎮 Jugá gratis: proyectotruco.vercel.app\n{H}", "desde": "2026-12-27", "publish_at": f})
 assert all(len(e["titulo"]) <= 60 for e in out), [e["titulo"] for e in out if len(e["titulo"]) > 60]
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, indent=1); print(len(out), [e["titulo"] for e in out])
