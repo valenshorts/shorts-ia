@@ -14,6 +14,7 @@ os.makedirs(SAL, exist_ok=True); os.environ["DUO"] = "1"; os.environ.setdefault(
 _a = sys.argv; sys.argv = ["m", VOCES, os.path.join(SAL, os.environ.get("PARTIDO", "opus1") + ".mp4")]
 import montaje_duelo as M
 sys.argv = _a
+import interfaz; interfaz.aplicar(M)          # paneles, subtítulos, libreta y carteles: los del pica pica de a 6
 import numpy as np
 from animar import Actor, FPS, MIRAR, revisar_cabeza, suave
 
@@ -269,6 +270,10 @@ fallas = [x for a in ACT.values() for x in revisar_cabeza(a)]
 if fallas: raise SystemExit("CABEZAS: vaivén o giros sin motivo\n  " + "\n  ".join(fallas[:20]))
 
 
+fallas = interfaz.revisar(M, TOMAS)
+if fallas: raise SystemExit("INTERFAZ: algo tapa una cara\n  " + "\n  ".join(fallas))
+
+
 def toma(t):
     i = max(j for j, x in enumerate(TOMAS) if t >= x[0] - 1e-6); return i, TOMAS[i]
 
@@ -283,12 +288,18 @@ def base(nf):
     if r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
     a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
     if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
-    im = _F[r].copy(); im.paste(a, (0, 0), a); im = V.brillo(im); u = min(1, (nf / M.FPS - t0) / max(t1 - t0, 3.0)); s = M.seg_en(nf / M.FPS); z = 1.0 + (0.045 if cam not in ("muestra", "alta") else 0.02) * (u * u * (3 - 2 * u))
+    im = _F[r].copy(); im.paste(a, (0, 0), a); im = V.brillo(im); s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
     if s.get("canto") and not s.get("respuesta"): z += 0.05 * max(0, 1 - abs(nf / M.FPS - s["voz0"] - 0.12) / 0.16)
     return Image.fromarray(np.clip(np.asarray(M.zoom(im, z, 0.5, 0.45), float) * V.VIN, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
 _F = {}
+
+
+def acerca(t):
+    """Cuánto se acercó la cámara en esta toma."""
+    i, (t0, cam, _) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL; u = min(1, (t - t0) / max(t1 - t0, 3.0))
+    return 1.0 + (0.045 if cam not in ("muestra", "alta") else 0.02) * (u * u * (3 - 2 * u))
 
 
 def cuadro(nf):
@@ -305,10 +316,12 @@ def cuadro(nf):
     n = s["mano_n"]
     if tp == "reparto":
         lleg = M.llegada_reparto(n); pop = {c: (tl - ta) / 0.35 for c, (k, ta) in lleg.items() if 0 <= tl - ta < 0.35}; quedan = {c for c, (k, ta) in lleg.items() if tl >= ta}
-        M.hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[]); M.aviso(ov, [(f"MANO {n}  -  REPARTE {M.CORTO[M.MANOS[n]['reparte']]}", (255, 255, 255), 22)], tl, D); return M.fin(lz, t, ov)
+        M.hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[]); M.aviso(ov, [(f"MANO {n}", (255, 236, 140), 30), (f"REPARTE {M.CORTO[M.MANOS[n]['reparte']]}", (255, 255, 255), 24)], tl, D, y=112); return M.fin(lz, t, ov)
+    cam = toma(t)[1][1]
+    if tp == "linea" and cam in ("alta", "general") and M.habla_de(s, t) and not s.get("piensa") and not s.get("muestra"): interfaz.parlante_cabeza(M, lz, cam, s["quien"], acerca(t), t)
     M.hud(ov, s, t, pts, p_ant, u_p, baza_viva=s if tp == "baza" else None)
     if tp == "baza":
-        x = [(f"{M.ORDINAL[s['n']]} PARDA", (255, 236, 140), 26)] if s["gana"] == "parda" else [(f"{M.ORDINAL[s['n']]} PARA", (255, 255, 255), 22), (M.NOM_EQ[s["gana"]], M.COL[s["jugador"]], 26)]; M.aviso(ov, x, tl, D)
+        x = [(f"{M.ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), ("PARDA", (255, 236, 140), 26)] if s["gana"] == "parda" else [(f"{M.ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), (M.NOM_EQ[s["gana"]], M.COL[s["jugador"]], 26)]; M.aviso(ov, x, tl, D)
     if s.get("muestra"): resalte_muestra(lz, s, t, nf)
     if tp == "linea": M.subt(ov, s, t)
     if tp == "puntos": lz.alpha_composite(ov); ov = Image.new("RGBA", (M.W, M.H), (0, 0, 0, 0)); M.resalte_puntos(lz, ov, s, t, pts, p_ant, u_p)
@@ -321,7 +334,7 @@ def resalte_muestra(lz, s, t, nf):
     from mesa_datos import CAMS, CW, CH, donde
     a = M.ease((t - s["t0"] - 0.95) / 0.3)
     if a <= 0: return
-    i, (t0, cam, _) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL; u = min(1, (t - t0) / max(t1 - t0, 3.0)); z = 1 + (0.045 if cam not in ("muestra", "alta") else 0.02) * (u * u * (3 - 2 * u))
+    cam, z = toma(t)[1][1], acerca(t)
     loc, mira, lens = CAMS[cam]; fw = np.array(mira, float) - loc; fw /= np.linalg.norm(fw); rt = np.cross(fw, [0, 0, 1.0]); rt /= np.linalg.norm(rt); up = np.cross(rt, fw); F = lens / 36 * M.W; g = Image.new("RGBA", lz.size, (0, 0, 0, 0)); d = ImageDraw.Draw(g)
     for (x, y, yaw) in donde(MOV[s["mano_n"]], s["quien"], s["muestra"]):
         c, sn = math.cos(yaw), math.sin(yaw); q = []
@@ -335,9 +348,25 @@ def _lleg(n):
     o = MOV[n]; return {c: (o["dueno"][c], x[0][1] - o["t0"]) for c, x in o["cartas"].items()}
 
 
+def campo(N, desfase, patio=M.patio):
+    """Fondo del campo, como en la prueba que aprobó: viento suave, los pájaros de siempre mientras hay sol y grillos a la noche."""
+    SR = M.SR; T = np.arange(N) / SR + desfase; r = np.random.default_rng(5 + int(desfase)).normal(size=N); F = np.fft.rfft(r); fr = np.fft.rfftfreq(N, 1 / SR)
+    v = np.fft.irfft(F * np.exp(-((np.log10(fr + 1) - 2.35) / 0.34) ** 2), N); v = v / np.sqrt((v ** 2).mean()) * (0.7 + 0.3 * np.sin(2 * np.pi * T / 7.3) * np.sin(2 * np.pi * T / 4.1 + 1))
+    noche = min([x[0] for x in TOMAS if x[2] == "noche"], default=1e9); t = np.arange(N) / SR; n = np.clip((t - noche + 1) / 3, 0, 1); p = patio(N, desfase); p = p / (np.sqrt((p ** 2).mean()) + 1e-9)
+    g = np.sin(2 * np.pi * 4300 * T) * np.clip(np.sin(2 * np.pi * 26 * T), 0, 1) * np.convolve((np.sin(2 * np.pi * 1.35 * T) > 0.1).astype(float), np.ones(960) / 960, "same"); g /= np.sqrt((g ** 2).mean())
+    return (0.55 * v + p * (1 - n) + 0.45 * g * n).astype(np.float32)
+
+
+M.patio = campo
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{SAL}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"
+
+
+def parejo(w):
+    """Volumen del video entero a -15 LUFS con una sola ganancia (nada que suba y baje solo) y un tope en los picos."""
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", w, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return f"volume={-15 - float(e.rsplit('I:', 1)[1].split()[0]):.2f}dB,alimiter=limit=0.84:level=false"
 
 
 def main():
@@ -373,7 +402,7 @@ def main():
                 mesa.camara("retrato_" + k); r = f"{SAL}/ret_{k}_{nom}.png"; E.render(r); a = Image.open(r).convert("RGBA"); f = Image.open(f"{SAL}/f/fondo_dorada_retrato_{k}.png").convert("RGB").resize(a.size); f.paste(a, (0, 0), a); f.save(r)
     elif MODO in ("cuadros", "montar", "unir"):
         if not os.path.exists(f"{SAL}/final.png"):
-            try: base(int((TOTAL - 0.1) * M.FPS)).convert("RGB").save(f"{SAL}/final.png")
+            try: base(int((TOTAL - 0.1) * M.FPS)).convert("RGB").save(f"{SAL}/final{os.getpid()}.png"); os.replace(f"{SAL}/final{os.getpid()}.png", f"{SAL}/final.png")
             except FileNotFoundError: pass
         if MODO == "cuadros":
             os.makedirs(f"{SAL}/control", exist_ok=True)
@@ -384,7 +413,7 @@ def main():
             ff.stdin.close(); assert ff.wait() == 0
         else:
             w = M.audio(); l = M.SALIDA + ".txt"; open(l, "w").write("".join(f"file '{os.path.abspath(M.SALIDA)}.p{j:02d}.mp4'\n" for j in range(int(ARG))))
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", l, "-i", w, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", M.SALIDA], check=True); print("OK", M.SALIDA)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", l, "-i", w, "-c:v", "copy", "-af", parejo(w), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", M.SALIDA], check=True); print("OK", M.SALIDA)
 
 
 if __name__ == "__main__": main()

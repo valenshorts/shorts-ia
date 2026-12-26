@@ -30,14 +30,14 @@ jobs:
       - run: pip install -q bpy==5.3.1 numpy pillow
       - name: Render (parte ${{ matrix.k }} de 40)
         run: |
-          set -a; . truco3d/duo/partido.txt; set +a
+          set -o pipefail; set -a; . truco3d/duo/partido.txt; set +a
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
           V=demo/truco/$PARTIDO/voces; R="python3 truco3d/duo/partido.py $V r"; mkdir -p r
-          [ ${{ matrix.k }} = 0 ] && $R probar 0/1 | grep -v Saved
-          $R fondos ${{ matrix.k }}/40 | grep -v Saved
+          [ ${{ matrix.k }} = 0 ] && $R probar 0/1 | sed '/Saved/d'
+          $R fondos ${{ matrix.k }}/40 | sed '/Saved/d'
           if [ -n "$CUADROS" ]; then
-            Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | grep -v Saved
-          else ANCHO=1600 MUESTRAS=12 $R actores ${{ matrix.k }}/40 | grep -v Saved; fi
+            Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | sed '/Saved/d'
+          else ANCHO=1600 MUESTRAS=14 $R actores ${{ matrix.k }}/40 | sed '/Saved/d'; fi
           rm -f r/*.png; ls r/* | wc -l
       - uses: actions/upload-artifact@v4
         with: {name: "p-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
@@ -53,9 +53,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "p-*", path: r, merge-multiple: true}
       - run: |
-          set -a; . truco3d/duo/partido.txt; set +a
+          set -o pipefail; set -a; . truco3d/duo/partido.txt; set +a
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
-          python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r retratos | grep -v Saved; mkdir ret; cp r/ret_*.png ret/; ls ret
+          python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r retratos | sed '/Saved/d'; mkdir ret; cp r/ret_*.png ret/; ls ret
       - uses: actions/upload-artifact@v4
         with: {name: retratos, path: ret/, retention-days: 5}
   montaje:
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "*", path: r, merge-multiple: true}
       - run: |
-          set -a; . truco3d/duo/partido.txt; set +a
+          set -o pipefail; set -a; . truco3d/duo/partido.txt; set +a
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
           R="python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r"; mkdir s
           if [ -n "$CUADROS" ]; then [ ${{ matrix.k }} = 0 ] && $R cuadros $CUADROS && cp r/control/*.jpg s/; true
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "s-*", path: r, merge-multiple: true}
       - run: |
-          set -a; . truco3d/duo/partido.txt; set +a
+          set -o pipefail; set -a; . truco3d/duo/partido.txt; set +a
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos; mkdir sal
           if [ -n "$CUADROS" ]; then cp r/*.jpg sal/
           else python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r unir 20; split -b 45M -d -a 2 r/$PARTIDO.mp4 sal/$PARTIDO.mp4.part; fi
