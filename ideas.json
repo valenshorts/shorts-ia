@@ -5594,6 +5594,30 @@
     "desde": "2026-12-27"
   },
   {
+    "id": "237",
+    "title": "Consejo absurdo: si tu perro consiguió laburo y vos no",
+    "yt_title": "Qué hacer si tu perro consiguió laburo y vos no 🐶",
+    "narration": "Si tu perro consiguió laburo y vos no, felicitalo, sorete. La mayoría le pide plata prestada. Mamertos. Esto es un error. Primero: aprendé a hacerte el muerto. Segundo: mordé al cartero, pero con respeto. Tercero: perseguí tu propia cola hasta que te llamen de recursos humanos. Listo. Tenés laburo. De perro. Y tu perro es tu jefe, y te saca a mear dos veces por día, infeliz.",
+    "descripcion": "Tu perro consiguió laburo y vos seguís en el sillón. Tranquilo: son tres pasos y un cartero.",
+    "scenes": [
+      {
+        "image": "cartoon consejo_perro"
+      }
+    ],
+    "tags": [
+      "perro",
+      "trabajo",
+      "cartero"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [
+      "error"
+    ],
+    "question": "¿Qué otro problema absurdo te resuelvo?",
+    "solo_youtube": true,
+    "desde": "2026-12-27"
+  },
+  {
     "id": "201",
     "title": "Rana incubadora gástrica",
     "yt_title": "Esta rana vomitaba a sus propios hijos 🐸",
