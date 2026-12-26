@@ -1,34 +1,35 @@
-# Estado automático (23/12 04:04)
+# Estado automático (26/12 15:34)
 
-**Próximo id libre: 220**  ·  próximo día libre en YouTube: 2026-12-24
+**Próximo id libre: 246**  ·  próximo día libre en YouTube: 2026-12-28
 
 ## YouTube
-Programados: 23/12: 09:30 203
-En cola sin subir: 16 (24/12: 204; 25/12: 205; 26/12: 206; 27/12: 211; 28/12: 207; 29/12: 208; 30/12: 214; 31/12: 209; 01/01: 210; 02/01: 217; 03/01: 212; 04/01: 213; 05/01: 216; 06/01: 215; 07/01: 218; 08/01: 219)
+Programados: 26/12: 21:30 211; 27/12: 09:30 208, 14:30 214, 21:30 236
+En cola sin subir: 30 (27/12: 237; 28/12: 238, 239; 29/12: 240, 241; 30/12: 242, 243; 31/12: 244, 245, 233; 01/01: 209, 210, 225; 02/01: 217, 230, 227; 03/01: 212, 234, 229; 04/01: 213, 224, 232; 05/01: 216, 228, 231; 06/01: 215, 235, 226; 07/01: 218; 08/01: 219)
+En la cola sin manual/<id>.mp4 (los arma el generador automático): 209, 210, 212, 213, 215, 216, 217, 218, 219, 237, 238, 239, 240, 241, 242
 En pausa (no salen): 177
-Hay material hasta el 08/01 (16 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), gato (146), tiburon_blanco (148), airbus_a380 (151), messi_papa_de_cristiano (152), subs_pedidos (153), mosca (170), koala (171), estrella_de_mar (172), langosta (173), hormiga_zombi (174), partido1_completo (178), bora18t (184)
+Hay material hasta el 08/01 (13 días)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 23/12: 13:00 avestruz | 19:00 pinguino | 21:30 rape
-- 24/12: 13:00 castor | 19:00 hiena | 21:30 lamprea
-- 25/12: 13:00 fulmar | 19:00 vaca | 21:30 equidna
-- 26/12: 13:00 termita_reina | 19:00 ballena_azul | 21:30 gusano_bobbit
-- 27/12: 13:00 hormiga_bala | 19:00 pato_zambullidor | 21:30 **vacío**
-- 28/12: 13:00 **vacío** | 19:00 bagre | 21:30 **vacío**
-- 29/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-- 30/12: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 9
+- 26/12: 19:00 ballena_azul | 21:30 gusano_bobbit
+- 27/12: 13:00 hormiga_bala | 19:00 pato_zambullidor | 21:30 chinche
+- 28/12: 13:00 bonobo | 19:00 bagre | 21:30 zorro_gris
+- 29/12: 13:00 conejo | 19:00 oso_wojtek | 21:30 tigre
+- 30/12: 13:00 elefante | 19:00 lobo_marino | 21:30 toro
+- 31/12: 13:00 chancho | 19:00 pulpo_paul | 21:30 balano
+- 01/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 02/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+Huecos en los próximos 8 días: 6
 
 ## Otras colas
-Instagram: 4 públicos en YouTube sin subir a Instagram
-TikTok (borradores del workflow): 0 sin mandar
-ElevenLabs: quedan 60,766 de 121,312 caracteres (~93 videos) hasta el 08/01  (leído 22/12 16:11)
-Pedidos de seguidores sin hacer: 6 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta; Erikamelina-n1v: Bue por que nos bardes la cdtm; LuisCorrado-f6z: Pendejo tu voludo por que tu eres humano; susanacepeda7429: Yo supongo que la de afuera por que tiene el telef
+Instagram: 5 en cola (217, 212, 220, 213, 221)
+TikTok (borradores del workflow): 2 sin mandar
+ElevenLabs: quedan 39,464 de 121,312 caracteres (~60 videos) hasta el 08/01  (leído 26/12 14:37)
+Más pedidos por los seguidores: tigre (1)  (ranking_pedidos)
+Pedidos de seguidores sin hacer: 7 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta; Erikamelina-n1v: Bue por que nos bardes la cdtm; LuisCorrado-f6z: Pendejo tu voludo por que tu eres humano; susanacepeda7429: Yo supongo que la de afuera por que tiene el telef
 
 ## Corridas de GitHub (48 h)
-Fallaron: Subir largo a YouTube (12-22T20:50), Arquitectura 3D (render en Blender) (12-22T17:06), Arquitectura 3D (render en Blender) (12-22T17:03)
+Todo OK
 
 ## Notas (canal.py nota)
 1. 22/12 Consejo absurdo (166-168): en la semana del 14 al 20/12 fueron los DOS Shorts más vistos de YouTube (168: 6.185 vistas y 85 % de retención; 167: 2.247 y 65 %). Son videos de 3D sin datos. Preguntarle a Valentín si quiere hacer más (el 'random' de tautologías, 135, es otra cosa y sigue rechazado).
@@ -49,3 +50,10 @@ Fallaron: Subir largo a YouTube (12-22T20:50), Arquitectura 3D (render en Blende
 16. 23/12 Loris (204) listo en papel nuevo. TikTok 23/12: avestruz cambiado (nuevo programado, viejo borrado); siguen pinguino, rape, castor, hiena, lamprea, fulmar, vaca, equidna. Orden: programar el nuevo, esperar OK, borrar el viejo.
 17. 23/12 23/12: papel nuevo COMPLETO (17 videos). TikTok: cambiados avestruz, pinguino, rape, castor; el resto en curso, ver tt programados. El pez globo sale en YouTube 23/12 9:30 con la version vieja (ya estaba subido).
 18. 23/12 23/12: TikTok COMPLETO, los 13 programados del 23/12 13:00 al 27/12 13:00 son papel nuevo y se borraron los viejos (controlado en TikTok Studio). Quedan huecos desde 27/12 21:30; el leopardo (219) no tiene horario en TikTok. Truco: tras 'OK programado' la lista puede tardar 2 min en mostrar el nuevo; no borrar el viejo hasta verlo.
+19. 23/12 23/12 Consejos 220 y 221 aprobados por Valentín y en cola de YouTube para el 26/12 (solo YouTube). Pendiente sin OK: programar pato y bagre en TikTok (están en el registro, no en TikTok Studio) y corregir la descripción pública de 167 y 168. LARGOS: quiere más, pero primero decidir si hay voz gratis en vez de ElevenLabs (la está probando en otro chat; la primera prueba no le gustó).
+20. 25/12 25/12 Vaquita (223) para la campaña Six Seven de TikTok (cierra ~29/12): la versión SIN música la sube Valentín a mano desde Crear con el sonido oficial (canción 20-25). YouTube 27/12 e Instagram detrás, con cumbia CC0. No programarla en TikTok desde acá. Cuando la suba: tt marcar vaquita_de_san_antonio DD/MM HH:MM
+21. 25/12 Arañas (222, pedido de Juan Cruz, suscriptor): sale 25/12 20:00 en YouTube (Cv3pBDhAF8g), TikTok e Instagram. Hora exacta = "publicar_ar" en ideas.json (YouTube e Instagram la respetan). TikTok: `__auto` programó con el texto "aranas" (la descripción no se guardó); mirar SIEMPRE en TikTok Studio que el título de la lista sea el texto; si no, escribirlo con el teclado (computer type) y correr el resto de __auto.
+22. 25/12 25/12 Vaquita (223): SOLO TikTok por pedido de Valentín (sacada de YouTube e Instagram; está en no_ig de tiktok_programados.json). La primera versión no le gustó por lenta; la rápida de 14 s la sube él desde Crear con el sonido oficial. Reemplaza la nota anterior de la vaquita.
+23. 25/12 PRÓXIMA TANDA DE TIKTOK: poner la miniatura propia desde el Chrome de Valentín (aprobado 25/12). Pasos en 'tt archivo' (d = portada, e = programar). Probar con un video primero. La vaquita 223 no tiene miniatura: hacerla antes.
+24. 26/12 26/12 Tanda 224-245 aprobada por Valentin: 12 bichos y 10 consejos en papel nuevo, en cola de YouTube e Instagram del 27/12 al 06/01 (lamprea 209 paso al 01/01). TikTok: 12 bichos + pato y bagre ESPERAN a que prenda la compu (Chrome 462c); horarios 27/12 21:30 al 31/12 21:30, un hueco por video, en el orden 224-235. Antes de subir pato y bagre mirar si ya estan en TikTok Studio.
+25. 26/12 26/12: TikTok, 13 de 14 programados y vistos en TikTok Studio (pato 27/12 19:00 y los 12 bichos del 27/12 21:30 al 31/12 21:30). FALTA el bagre del 28/12 19:00: figura en el registro pero NO esta en TikTok; espera el OK de Valentin por el nombre de un pedazo del archivo.
