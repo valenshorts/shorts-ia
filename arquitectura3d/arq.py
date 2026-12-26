@@ -2,7 +2,7 @@
 """Todo lo mecanico de un video, sin gastar uso de Claude en leer ni en esperar. Solo usa Python, ffmpeg y node.
   arq.py indice                      firmas de la biblioteca (en vez de leer main5.js entero)
   arq.py chequear v5                 errores de indices, palabras, efectos y sintaxis ANTES de renderizar
-  arq.py mandar v5                   renderiza y arma el video entero en GitHub (arq_video.yml)
+  arq.py mandar v5                   EN PAUSA (render en GitHub, ver README)
   arq.py mandar v5 --cuadros 300:420 --sobre ID   rehace solo esos cuadros sobre una corrida anterior
   arq.py estado                      una linea: como va la ultima corrida
   arq.py revisar VIDEO [PORTADA]     control del archivo final + una sola hoja de cuadros
@@ -84,6 +84,7 @@ def chequear(v):
     cerrar(f'OK {v}: {n} frases, {len(W)} palabras, {len(usados)} efectos')
 
 def mandar(v, a):
+    sys.exit('EN PAUSA: las reglas del proyecto dicen que el render no va en GitHub. Esperar la decision de Valentin.')
     r = corre(sys.executable, __file__, 'chequear', v); print(r.stdout.strip() or r.stderr[-600:])
     if r.returncode: sys.exit('No se mando: primero corregir lo de arriba')
     op = lambda k, df: a[a.index(k) + 1] if k in a else df

@@ -3,10 +3,9 @@ Todo lo mecánico lo hace `arq.py`. No abrir main5.js, blend7.py ni ov7.html: `p
 1. Guion aprobado y voz (una sola vez). `palabras.py N` da los tiempos; van a `vN/words.js`.
 2. Escribir `vN/escena.js` y `vN/conf.py` (copiar la forma de v4; `PORT` es la portada).
 3. `python3 arq.py chequear vN` hasta que diga OK. No cuesta imágenes ni render.
-4. `armar.py` + `hoja.py` para encuadres, y `arq.py mandar vN --cuadros 300:334` para ver cuadros en calidad final.
-5. En la rama arq-prueba: `python3 arq.py mandar vN`. GitHub hace render, textos, música, efectos, portada y control. **Cortar el chat ahí: no esperar.**
-6. Al volver: `python3 arq.py estado`. El video, la portada, la hoja y el control están en el release `arq-vN`.
-   Si el control dice OK, mirar solo la hoja. Para rehacer un tramo: `arq.py mandar vN --cuadros A:B --sobre ID` (ID = la corrida anterior).
+4. `armar.py` + `hoja.py` para encuadres.
+5. Render con `blend7.py` en el chat, NO en GitHub (regla del proyecto). El render en GitHub quedó en pausa en `en_pausa/` hasta que Valentín decida: no usar `arq.py mandar`.
+6. Con los cuadros en `vN/base`: `montar.sh vN SALIDA` hace textos, música, efectos, portada y control de una vez. Si el control dice OK, mirar solo la hoja.
 7. Publicar: `arq.py partes VIDEO` da las partes y el código listo para Chrome.
 Los efectos de sonido están en `a/` (31 .wav). Los originales se perdieron: estos salen del audio publicado de v1, v3 y v4, restando voz y música.
 Vueltos a mezclar dan lo mismo que lo publicado (correlación 0,994 a 0,998). `can`, `clink`, `ham` y `who` quedaron con restos de otros sonidos: no usarlos.
