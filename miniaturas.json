@@ -17,29 +17,22 @@
     "cy": 1085
   },
   "208": {
-    "t": 40.2,
+    "estilo": "C",
     "texto": [
-      "¿Helado",
-      "de castor?"
-    ],
-    "zoom": 1.15,
-    "cx": 620
+      "¿vainilla?"
+    ]
   },
   "209": {
-    "t": 5.6,
+    "estilo": "C",
     "texto": [
-      "Un rey murió",
-      "por comerla"
-    ],
-    "zoom": 1.1
+      "abuelita"
+    ]
   },
   "210": {
-    "t": 12.9,
+    "estilo": "C",
     "texto": [
-      "No lo",
-      "abraces"
-    ],
-    "zoom": 1.2
+      "abrazame"
+    ]
   },
   "211": {
     "t": 3.5,
@@ -51,99 +44,64 @@
     "cy": 1000
   },
   "212": {
-    "t": 12.9,
+    "estilo": "C",
     "texto": [
-      "Pone huevos",
-      "y da leche"
-    ],
-    "zoom": 1.45,
-    "cx": 480,
-    "cy": 1020
+      "¿mamífero?"
+    ]
   },
   "213": {
-    "t": 0.1,
+    "estilo": "C",
     "texto": [
-      "20.000 huevos",
-      "por día"
-    ],
-    "zoom": 1.15,
-    "cx": 440,
-    "cy": 1000
+      "majestad"
+    ]
   },
   "214": {
-    "t": 13.9,
+    "estilo": "C",
     "texto": [
-      "Acá mandan",
-      "las hembras"
-    ],
-    "zoom": 1.4,
-    "cx": 600,
-    "cy": 980
+      "jefa"
+    ]
   },
   "215": {
-    "t": 11.3,
+    "estilo": "C",
     "texto": [
-      "Tres metros",
-      "bajo la arena"
-    ],
-    "zoom": 1.15,
-    "cy": 1000
+      "¿lombriz?"
+    ]
   },
   "216": {
-    "t": 27.0,
+    "estilo": "C",
     "texto": [
-      "Respirás",
-      "gracias a esto"
-    ],
-    "zoom": 1.2
+      "respirá"
+    ]
   },
   "217": {
-    "t": 3.6,
+    "estilo": "C",
     "texto": [
-      "Calienta",
-      "el planeta"
-    ],
-    "zoom": 1.15,
-    "cy": 1060
+      "perdón"
+    ]
   },
   "218": {
-    "t": 8.3,
+    "estilo": "C",
     "texto": [
-      "Duele como",
-      "un balazo"
-    ],
-    "zoom": 1.3,
-    "cx": 600,
-    "cy": 1000
+      "¿pica?"
+    ]
   },
   "219": {
-    "t": 3.4,
+    "estilo": "C",
     "texto": [
-      "250 veces",
-      "en una semana"
-    ],
-    "zoom": 1.35,
-    "cx": 640,
-    "cy": 980
+      "¿otra vez?"
+    ]
   },
   "220": {
-    "t": 1.9,
+    "estilo": "C",
     "texto": [
-      "Tu sombra",
-      "renunció"
-    ],
-    "zoom": 1.25,
-    "cx": 560,
-    "cy": 900
+      "chau"
+    ]
   },
   "221": {
-    "t": 1.9,
+    "estilo": "C",
     "texto": [
-      "Terapia con",
-      "tu microondas"
-    ],
-    "zoom": 1.25,
-    "cy": 980
+      "contame"
+    ]
   },
   "222": {
     "t": 0.6,
@@ -157,268 +115,171 @@
     "suscriptor": true
   },
   "224": {
-    "t": 17.6,
+    "estilo": "C",
     "texto": [
-      "Amor a",
-      "puñaladas"
-    ],
-    "zoom": 1.15,
-    "cx": 540,
-    "cy": 900
+      "¿dormís?"
+    ]
   },
   "225": {
-    "t": 11.6,
+    "estilo": "C",
     "texto": [
-      "¿Pelea?",
-      "Besos"
-    ],
-    "zoom": 1.15,
-    "cx": 540,
-    "cy": 900
+      "¿un besito?"
+    ]
   },
   "226": {
-    "t": 14.9,
+    "estilo": "C",
     "texto": [
-      "El ladrón",
-      "de ojotas"
-    ],
-    "zoom": 1.1,
-    "cx": 470,
-    "cy": 980
+      "inocente"
+    ]
   },
   "227": {
-    "t": 38.6,
+    "estilo": "C",
     "texto": [
-      "24 coparon",
-      "un continente"
-    ],
-    "zoom": 1.1,
-    "cx": 540,
-    "cy": 900
+      "¿chocolate?"
+    ]
   },
   "228": {
-    "t": 24.2,
+    "estilo": "C",
     "texto": [
-      "Llegó",
-      "a cabo"
-    ],
-    "zoom": 1.15,
-    "cx": 560,
-    "cy": 900
+      "¡salud!"
+    ]
   },
   "229": {
-    "t": 22.4,
+    "estilo": "C",
     "texto": [
-      "Un pasto",
-      "con dientes"
-    ],
-    "zoom": 1.25,
-    "cx": 540,
-    "cy": 1040
+      "invisible"
+    ]
   },
   "230": {
-    "t": 29.8,
+    "estilo": "C",
     "texto": [
-      "Le teme",
-      "a esto"
-    ],
-    "zoom": 1.1,
-    "cx": 640,
-    "cy": 900
+      "¡socorro!"
+    ]
   },
   "231": {
-    "t": 3.0,
+    "estilo": "C",
     "texto": [
-      "Vive",
-      "de arriba"
-    ],
-    "zoom": 1.15,
-    "cx": 540,
-    "cy": 980
+      "gratis"
+    ]
   },
   "232": {
-    "t": 4.6,
+    "estilo": "C",
     "texto": [
-      "Ni",
-      "lo ve"
-    ],
-    "zoom": 1.1,
-    "cx": 540,
-    "cy": 860
+      "daltónico"
+    ]
   },
   "233": {
-    "t": 7.6,
+    "estilo": "C",
     "texto": [
-      "Juega",
-      "a la play"
-    ],
-    "zoom": 1.2,
-    "cx": 640,
-    "cy": 1020
+      "gamer"
+    ]
   },
   "234": {
-    "t": 11.8,
+    "estilo": "C",
     "texto": [
-      "Eligió",
-      "Alemania"
-    ],
-    "zoom": 1.1,
-    "cx": 540,
-    "cy": 900
+      "vidente"
+    ]
   },
   "235": {
-    "t": 3.4,
+    "estilo": "C",
     "texto": [
-      "Récord",
-      "mundial"
-    ],
-    "zoom": 1.05,
-    "cx": 540,
-    "cy": 900
+      "¿cuánto?"
+    ]
   },
   "236": {
-    "t": 1.6,
+    "estilo": "C",
     "texto": [
-      "Papá Noel",
-      "no se va"
-    ],
-    "zoom": 1.15,
-    "cx": 520,
-    "cy": 900
+      "okupa"
+    ]
   },
   "237": {
-    "t": 1.0,
+    "estilo": "C",
     "texto": [
-      "Tu perro",
-      "es tu jefe"
-    ],
-    "zoom": 1.15,
-    "cx": 480,
-    "cy": 860
+      "jefe"
+    ]
   },
   "238": {
-    "t": 1.9,
+    "estilo": "C",
     "texto": [
-      "No le",
-      "contestes"
-    ],
-    "zoom": 1.15,
-    "cx": 560,
-    "cy": 960
+      "hola"
+    ]
   },
   "239": {
-    "t": 1.9,
+    "estilo": "C",
     "texto": [
-      "Tu cama",
-      "quiere el divorcio"
-    ],
-    "zoom": 1.12,
-    "cx": 560,
-    "cy": 960
+      "me voy"
+    ]
   },
   "240": {
-    "t": 1.9,
+    "estilo": "C",
     "texto": [
-      "Se fue",
-      "con otra"
-    ],
-    "zoom": 1.35,
-    "cx": 600,
-    "cy": 1040
+      "infiel"
+    ]
   },
   "241": {
-    "t": 2.0,
+    "estilo": "C",
     "texto": [
-      "No abras",
-      "el placard"
-    ],
-    "zoom": 1.15,
-    "cx": 560,
-    "cy": 940
+      "¡sorpresa!"
+    ]
   },
   "242": {
-    "t": 3.0,
+    "estilo": "C",
     "texto": [
-      "Está",
-      "ofendido"
-    ],
-    "zoom": 1.15,
-    "cx": 560,
-    "cy": 900
+      "recalculando"
+    ]
   },
   "243": {
-    "t": 2.4,
+    "estilo": "C",
     "texto": [
-      "Te",
-      "encontró"
-    ],
-    "zoom": 1.12,
-    "cx": 500,
-    "cy": 920
+      "¿venís?"
+    ]
   },
   "244": {
-    "t": 1.5,
+    "estilo": "C",
     "texto": [
-      "Te",
-      "bloqueó"
-    ],
-    "zoom": 1.1,
-    "cx": 560,
-    "cy": 920
+      "ocupado"
+    ]
   },
   "245": {
-    "t": 2.6,
+    "estilo": "C",
     "texto": [
-      "No se",
-      "quiere ir"
-    ],
-    "zoom": 1.1,
-    "cx": 540,
-    "cy": 900
+      "me quedo"
+    ]
   },
   "246": {
-    "t": 4.55,
+    "estilo": "C",
     "texto": [
-      "ESTO YA TIENE",
-      "VÓMITO"
+      "provecho"
     ]
   },
   "247": {
-    "t": 4.0,
+    "estilo": "C",
     "texto": [
-      "MATALA",
-      "SI PODÉS"
-    ],
-    "zoom": 1.4,
-    "cx": 620.0,
-    "cy": 1010.0
+      "¿muerta?"
+    ]
   },
   "248": {
-    "t": 2.5,
+    "estilo": "C",
     "texto": [
-      "NO COME",
-      "LO QUE CREÉS"
+      "carnívoro"
     ]
   },
   "249": {
-    "t": 7.1,
+    "estilo": "C",
     "texto": [
-      "TE FALTAN",
-      "DOS"
+      "enamorado"
     ]
   },
   "250": {
-    "t": 22.3,
+    "estilo": "C",
     "texto": [
-      "¿PAPÁ",
-      "O MAMÁ?"
+      "¿mamá?"
     ]
   },
   "251": {
-    "t": 17.15,
+    "estilo": "C",
     "texto": [
-      "¿DÓNDE",
-      "LOS TIENE?"
+      "misterio"
     ]
   },
   "252": {

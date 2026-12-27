@@ -15,10 +15,13 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
 - **Alternar temas** según el video (nunca dos seguidos iguales) y reusar siempre la voz pagada (`voz_sola.m4a`).
 
 ## Miniaturas: TODOS los Shorts (Valentín, 25/12)
-- **YouTube e Instagram: automático.** `python3 canal.py miniatura <c> <segundo> "LÍNEA 1" "LÍNEA 2" [zoom cx cy] [--suscriptor]`
-  la dibuja (cuadro del video sin subtítulo + 2 líneas, la segunda amarilla) en `manual/miniaturas/<id>.jpg` y la anota en
-  `miniaturas.json`. MIRARLA (ojos abiertos, bicho entero, texto que no lo tape), commit + push. `publicar` se niega si falta.
-- Texto: 2 a 5 palabras por video, que den curiosidad y NO repitan el título. **Sin puteadas** (YouTube no paga si la miniatura putea).
+- **ESTILO C, elegido por Valentín el 26/12:** fondo crema, círculo de color, el bicho dibujado a propósito (no un cuadro del video) y UNA
+  palabra chica en minúscula (letra Gabarito). Minimalista, nada zarpada. Las viejas (cuadro + dos líneas amarillas) no van más.
+- **Cómo se hace:** agregar una línea a `MINI` en `demo/papel_nuevo/2d/minic.js` (`v` = nombre corto del video, `w` = palabra, `c` = color, `f` = la
+  función del bicho en (0,0); se mide y centra sola). En el taller (LEEME.md, + `assets/gabarito.woff2` de `mini/`): `node minic.cjs ID` → `fr/minic/ID.jpg`.
+  MIRARLA, copiarla a `manual/miniaturas/ID.jpg`, anotar `{"estilo":"C","texto":["palabra"]}` en `miniaturas.json`, commit y push.
+  Respaldo sin dibujo: `canal.py miniatura <c> <segundo> "palabra" ""` pone un cuadro del video adentro del círculo. `publicar` se niega si falta.
+- La palabra da curiosidad o hace un chiste con el dato y NO repite el título. **Sin puteadas** (YouTube no paga si la miniatura putea).
 - YouTube la recibe del workflow «Miniaturas de YouTube» (`miniaturas_yt.py`) cuando termina de procesar el video; registro en
   `mini_yt.json`. Para cambiar una: pisar el jpg y subirlo. Si no hay diseñada, generate.py hace una automática con el título.
 - Instagram: `cover_url` en crosspost.py. Si Instagram la rechaza, el video sale igual sin ella.

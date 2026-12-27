@@ -5,8 +5,7 @@ Los chats de Duet no se pudieron leer: si falta un detalle, preguntarle. Si él 
 Reglas y forma de trabajar: `CLAUDE.md`. Antes de tocar nada: `python3 canal.py estado` (`ESTADO.md` puede estar atrasado).
 
 ## Espera una decisión de Valentín
-1. **Miniaturas:** elegir A, B o C en `demo/papel_nuevo/mini/opciones.jpg`. Las de ahora le parecen básicas; las quiere minimalistas y con otra letra.
-   Después: pasar el estilo a `miniatura.py` y `canal.py`, y rehacer las de la cola.
+1. ~~Miniaturas~~ HECHO 26/12: Valentín eligió la C; las de la cola (208-251) ya están rehechas.
 2. **Clásicos 252 a 261** en papel nuevo: hechos, sin encolar ni programar. Necesitan que los vea y dé el OK. Lista y horarios propuestos en `demo/papel_nuevo/LEEME.md`.
 3. **Plan de 26 mejoras** (https://claude.ai/artifact/JWwT3aVzpE1QzimAYdRiFW): elige por número. Recomendadas para arrancar: 1, 2, 3, 13 y 15. Al escribirlo no se había aplicado ninguna.
 
