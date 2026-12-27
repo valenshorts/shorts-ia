@@ -10,8 +10,7 @@ Reglas y forma de trabajar: `CLAUDE.md`. Antes de tocar nada: `python3 canal.py 
 3. **Plan de 26 mejoras** (https://claude.ai/artifact/JWwT3aVzpE1QzimAYdRiFW): elige por número. Recomendadas para arrancar: 1, 2, 3, 13 y 15. Al escribirlo no se había aplicado ninguna.
 
 ## Frenado, sigue después de lo anterior
-- **TikTok de los clásicos 246 a 251:** sin programar hasta tener la portada nueva. Horarios anotados: 246 el 28/12 19:00, 247 el 1/1 19:00, 248 el 2/1 19:00.
-  Se hace desde el Chrome 462c, confirmando antes que la cuenta sea @boludatos.ok.
+- ~~TikTok de los clásicos 246 a 251~~ HECHO 26/12: los seis programados con portada nueva.
 - **Textos de TikTok:** variar el cierre. El texto de un video ya programado no se puede editar.
 
 ## Le toca a él

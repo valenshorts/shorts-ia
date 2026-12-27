@@ -26,10 +26,10 @@ No leer los docs viejos del proyecto de Claude salvo que haga falta algo puntual
   `mini_yt.json`. Para cambiar una: pisar el jpg y subirlo. Si no hay diseñada, generate.py hace una automática con el título.
 - Instagram: `cover_url` en crosspost.py. Si Instagram la rechaza, el video sale igual sin ella.
 - **Vale para todos los proyectos** (BASE, truco, ICT MAZT, Antes del ladrillo; Valentín, 25/12). TikTok se sube SIEMPRE desde la compu: la portada va en ese momento.
-- **TikTok:** la API no acepta imagen; se puede en TikTok Studio de la compu ("Editar portada" → "Subir portada") al programar.
-  **Valentín aprobó (25/12) hacerlo desde su Chrome en la próxima tanda.** `tt archivo` ahora va: a, b, c (carga el video),
-  d (portada) y e (recién ahí programa). Probar con UN video, mirar en TikTok Studio que quedó la nuestra y seguir con el resto.
-  Si la portada falla, programar igual (la portada no frena la tanda) y avisarle. Si anda, automatizar el paso d.
+- **TikTok (probado el 26/12, anda):** la API no acepta imagen; se carga en TikTok Studio al programar, desde el Chrome 462c (cuenta Boludatos).
+  Con el video ya cargado: "Editar portada" → input "Cargar portada" con `file_upload` del png → "Guardar" → recién ahí `js e`. La portada
+  y el texto de un video YA programado no se pueden editar: habría que volver a subirlo y borrar el viejo.
+  `__auto`, `__sched` y `__fin` (localStorage de ese Chrome) solo entendían "dic 2026": arreglados el 26/12, sirven para cualquier mes y año.
 
 ## Regla del suscriptor (Valentín, 25/12)
 Si el video lo pidió un SUSCRIPTOR, tiene que notarse con cosas distintas que los demás videos no llevan. Versión aprobada por Valentín el 25/12 ("quedó re bien"; 222, arañas),
