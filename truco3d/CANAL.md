@@ -1,5 +1,7 @@
 # Canal aparte de truco (09/12/2026)
 
+> **Traspaso de Claude Duet (26/12/2026): leer `truco3d/TRASPASO_DUET.md` antes de seguir. Cuando sus pendientes estén cerrados, borrar esta línea y el archivo.**
+
 Valentín: "quiero un canal aparte para truco, porque la puedo romper toda". Todo lo técnico ya está armado en este
 repo y NO toca nada de Boludatos: cola propia, token propio, horarios propios.
 

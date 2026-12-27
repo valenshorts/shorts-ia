@@ -1,5 +1,7 @@
 # Boludatos (ex "El Porqué de Todo") — lo único que hay que leer al arrancar
 
+> **Traspaso de Claude Duet (26/12/2026): leer `TRASPASO_DUET.md` (Boludatos), `truco3d/TRASPASO_DUET.md` (Proyecto Truco) o, en la rama `arq-prueba`, `arquitectura3d/TRASPASO_DUET.md` (Antes del ladrillo) antes de seguir. Cuando sus pendientes estén cerrados, borrar esta línea y el archivo.**
+
 Canal de Shorts de curiosidades con puteadas argentinas (YouTube @elxqdetodoyt, IG @elporquedetodo.ok, TikTok @boludatos.ok).
 **Terror y truco están cancelados para este canal** (Valentín, 18/12): todo lo de truco va a Proyecto Truco. Los loops, también dados de baja.
 Todo lo mecánico lo hace `canal.py` (está en este repo). **Primer comando de cada chat: `python3 canal.py estado`**
