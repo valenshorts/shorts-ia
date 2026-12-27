@@ -275,6 +275,13 @@
       "anotado": "2026-12-26"
     },
     {
+      "cuando": "28/12 19:00",
+      "carpeta": "mosca_nueva",
+      "id": "246",
+      "titulo": "La mosca te vomita la comida antes de comerla (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
       "cuando": "28/12 21:30",
       "carpeta": "zorro_gris",
       "id": "226",
@@ -342,6 +349,20 @@
       "carpeta": "balano",
       "id": "235",
       "titulo": "El balano tiene la pija ocho veces más larga que el cuerpo",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "01/01 19:00",
+      "carpeta": "cucaracha_nueva",
+      "id": "247",
+      "titulo": "La cucaracha vive una semana sin cabeza (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "02/01 13:00",
+      "carpeta": "calamar_nuevo",
+      "id": "249",
+      "titulo": "El calamar: tres corazones, sangre azul y cerebro de dona (papel nuevo)",
       "anotado": "2026-12-26"
     }
   ],
