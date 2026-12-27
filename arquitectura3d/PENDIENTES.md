@@ -1,5 +1,7 @@
 # Antes del ladrillo: por dónde seguir (26/12/2026, 15:00)
 
+> **Traspaso de Claude Duet (26/12/2026): leer `arquitectura3d/TRASPASO_DUET.md` antes de seguir. Cuando sus pendientes estén cerrados, borrar esta línea y el archivo.**
+
 Reglas: publicar rápido y seguido, siempre con miniatura en todas las plataformas. Sin puteadas. Valentín pone contraseñas y códigos.
 
 ## Falta
