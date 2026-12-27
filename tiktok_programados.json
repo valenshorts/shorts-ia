@@ -364,6 +364,27 @@
       "id": "249",
       "titulo": "El calamar: tres corazones, sangre azul y cerebro de dona (papel nuevo)",
       "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "02/01 19:00",
+      "carpeta": "panda_nuevo",
+      "id": "248",
+      "titulo": "El panda es carnívoro y come pasto (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "03/01 13:00",
+      "carpeta": "pez_payaso_nuevo",
+      "id": "250",
+      "titulo": "El pez payaso: todos nacen machos y el papá de Nemo tendría que ser la mamá (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "04/01 13:00",
+      "carpeta": "anguila_nueva",
+      "id": "251",
+      "titulo": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos (papel nuevo)",
+      "anotado": "2026-12-26"
     }
   ],
   "no_publicar": [
