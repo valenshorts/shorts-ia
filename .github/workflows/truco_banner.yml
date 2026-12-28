@@ -1,0 +1,42 @@
+name: Banner del canal de truco
+
+# Corre al cambiar truco3d/canal/marca/elegido/banner.jpg o el script en una rama de trabajo.
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - truco3d/canal/marca/elegido/banner.jpg
+      - truco3d/canal/banner_yt.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truco_banner
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            truco3d/canal
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poner el banner
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python truco3d/canal/banner_yt.py 2>&1 | tee truco3d/canal/marca/elegido/registro.txt
+      - name: Guardar el registro
+        if: always()
+        run: |
+          git config user.name "truco-bot"; git config user.email "actions@users.noreply.github.com"
+          git add truco3d/canal/marca/elegido; git commit -m "Banner del canal de truco: registro" || exit 0
+          git pull --rebase -q origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"
