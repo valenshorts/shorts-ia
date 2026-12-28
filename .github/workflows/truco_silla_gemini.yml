@@ -1,0 +1,30 @@
+name: Truco - silla de Gemini
+# Gemini se sienta a la mesa de duelo.py por el puente de silla_remota.py (truco3d/ia/silla_gemini.py): lee solo lo que ve su
+# silla y contesta. Usa la clave gratis del truco (GEMINI_API_KEY_TRUCO), nunca la de Boludatos. No publica nada.
+# Se lanza al cambiar truco3d/ia/silla_gemini.txt: MODO=probar (lista modelos y prueba cuáles tienen cupo) o MODO=jugar.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/ia/silla_gemini.txt]
+permissions:
+  contents: write
+concurrency:
+  group: silla-gemini-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  silla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d/ia}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Silla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_TRUCO }}
+          GH_TOKEN: ${{ github.token }}
+          RAMA: ${{ github.ref_name }}
+        run: |
+          set -a; . truco3d/ia/silla_gemini.txt; set +a
+          python3 -u truco3d/ia/silla_gemini.py $MODO
