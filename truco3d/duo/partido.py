@@ -14,6 +14,7 @@ os.makedirs(SAL, exist_ok=True); RET = os.environ.get("RETRATOS", SAL); os.envir
 _a = sys.argv; sys.argv = ["m", VOCES, os.path.join(SAL, os.environ.get("PARTIDO", "opus1") + ".mp4")]
 import montaje_duelo as M
 sys.argv = _a
+if getattr(sys.modules["guion_duelo"].G, "RIVAL", None): os.environ["RIVAL"] = sys.modules["guion_duelo"].G.RIVAL          # quién se sienta a la derecha (personajes.py)
 import interfaz; interfaz.aplicar(M)          # paneles, subtítulos, libreta y carteles: los del pica pica de a 6
 import numpy as np
 from animar import Actor, FPS, MIRAR, revisar_cabeza, suave
@@ -378,7 +379,17 @@ def campo(N, desfase, patio=M.patio):
     return (0.55 * v + p * (1 - n) + 0.45 * g * n).astype(np.float32)
 
 
-M.patio = campo
+def parque(N, desfase, patio=M.patio):
+    """Fondo del parque: hojas con brisa, los pájaros de siempre mientras hay sol, la ciudad lejos y, de noche, apenas unos grillos."""
+    SR = M.SR; T = np.arange(N) / SR + desfase; F = np.fft.rfft(np.random.default_rng(15 + int(desfase)).normal(size=N)); fr = np.fft.rfftfreq(N, 1 / SR)
+    banda = lambda c, a: (lambda x: x / np.sqrt((x ** 2).mean()))(np.fft.irfft(F * np.exp(-((np.log10(fr + 1) - c) / a) ** 2), N))
+    hojas = banda(3.35, 0.22) * (0.55 + 0.45 * np.sin(2 * np.pi * T / 9.1) * np.sin(2 * np.pi * T / 5.3 + 0.7)); ciudad = banda(2.05, 0.20) * (0.8 + 0.2 * np.sin(2 * np.pi * T / 13.7))
+    noche = min([x[0] for x in TOMAS if x[2] == "noche"], default=1e9); t = np.arange(N) / SR; n = np.clip((t - noche + 1) / 3, 0, 1); p = patio(N, desfase); p = p / (np.sqrt((p ** 2).mean()) + 1e-9)
+    g = np.sin(2 * np.pi * 4100 * T) * np.clip(np.sin(2 * np.pi * 24 * T), 0, 1) * np.convolve((np.sin(2 * np.pi * 0.9 * T) > 0.45).astype(float), np.ones(960) / 960, "same"); g /= np.sqrt((g ** 2).mean())
+    return (0.30 * hojas + (0.40 + 0.15 * n) * ciudad + p * (1 - n) + 0.22 * g * n).astype(np.float32)
+
+
+M.patio = {"campo": campo, "parque": parque}[os.environ.get("LUGAR", "campo")]
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"
