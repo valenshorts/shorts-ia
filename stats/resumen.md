@@ -1,35 +1,37 @@
-# Semana 15/12 – 21/12
+# Semana 21/12 – 27/12
 
-- YouTube: 23.523 vistas en la semana (+42% vs 08/12-14/12: 16.612); 171.769 en total, 161 videos.
-- Instagram: 1.019.699 vistas en total, 154 reels (+500.987 desde el 14/12).
-- Publicados esta semana: 20.
-- Retención promedio YouTube: 84% (29 s vistos).
+- YouTube: 13.762 vistas en la semana (-54% vs 14/12-20/12: 30.104); 190.927 en total, 180 videos.
+- Instagram: 1.525.505 vistas en total, 166 reels (+594.407 desde el 20/12).
+- Publicados esta semana: 17.
+- Retención promedio YouTube: 74% (27 s vistos).
 
 ## Top 5 de la semana (YouTube)
-- 187 Mike, el pollo que vivió un año y medio sin cabe: 1.844 vistas, 59% retención
-- 168 Consejo absurdo: si tu almohada te cobra alquile: 1.734 vistas, 92% retención
-- 180 La cucaracha parte 2: aguanta un mes sin comer y: 1.498 vistas, 66% retención
-- 188 El bicho que se come la lengua del pez y hace de: 1.406 vistas, 51% retención
-- 196 La mantis religiosa le arranca la cabeza al novi: 1.272 vistas, 69% retención
+- 205 El camarón mantis pega como una bala y rompe vid: 1.495 vistas, 59% retención
+- 220 Consejo absurdo: si tu sombra renunció y labura : 1.319 vistas, 78% retención
+- 204 El loris perezoso: cara de peluche y el único pr: 1.230 vistas, 66% retención
+- 207 El rape abisal: el macho se pega a la hembra y s: 1.230 vistas, 69% retención
+- 203 Pez globo: 1.123 vistas, 58% retención
 
 ## Los que no arrancaron (publicados esta semana, <300 vistas hasta hoy)
-- 201 Rana incubadora gástrica: 0 vistas (2026-12-22)
+- 239 Consejo absurdo: si tu cama te pidió el divorcio: 0 vistas (2026-12-28)
+- 222 Las arañas viven en tu casa y no pagan alquiler: 61 vistas (2026-12-25)
 
 ## Vistas medias de la semana por tipo de tema
-- El bicho más hijo de puta: 1.109 (18 videos)
-- Curiosidades: 162 (19 videos)
-- Lugares increíbles: 7 (6 videos)
-- Animales increíbles: 6 (32 videos)
-- Cuerpo humano: 5 (12 videos)
-- Comida increíble: 5 (8 videos)
-- Mitos falsos: 4 (5 videos)
-- Ciencia loca: 3 (11 videos)
-- Espacio: 3 (8 videos)
+- Curiosidades: 335 (26 videos)
+- El bicho más hijo de puta: 205 (22 videos)
+- Mitos falsos: 8 (4 videos)
+- Animales increíbles: 8 (32 videos)
+- Lugares increíbles: 6 (6 videos)
+- Comida increíble: 5 (7 videos)
+- Cuerpo humano: 4 (11 videos)
+- Ciencia loca: 4 (12 videos)
+- Espacio: 3 (7 videos)
+- Naturaleza: 1 (3 videos)
 
 ## Top 3 Instagram (total)
-- 199 Pato zambullidor: 185.298 vistas, 8035 compartidos
-- 123 El panda es carnívoro y come bambú: 160.544 vistas, 7286 compartidos
-- 159 El pepino de mar te tira las tripas por el culo : 77.083 vistas, 4093 compartidos
+- 199 Pato zambullidor: 221.480 vistas, 9658 compartidos
+- 200 Zángano: 218.008 vistas, 9677 compartidos
+- 123 El panda es carnívoro y come bambú: 184.472 vistas, 8423 compartidos
 
 ## TikTok (perfil público, leído 2026-12-22)
 - 172 estrella de mar: 154.600 vistas, 5.0 compartidos cada 100
@@ -41,6 +43,7 @@
 - Se comparten mucho (3+ cada 100, ojo para parte 2): 200 zangano #7, 199 pato #6, 173 langosta, 169 arena caca de pez, 171 koala
 
 ## Candidatos a parte 2 (100 mil o más en TikTok o Instagram)
-- 199 Pato zambullidor: 185.298 en Instagram (sin parte 2)
-- 123 El panda es carnívoro y come b: 160.544 en Instagram (ya tiene parte 2)
+- 199 Pato zambullidor: 221.480 en Instagram (sin parte 2)
+- 200 Zángano: 218.008 en Instagram (sin parte 2)
+- 123 El panda es carnívoro y come b: 184.472 en Instagram (ya tiene parte 2)
 - 172 estrella de mar: 154.600 en TikTok (sin parte 2)
