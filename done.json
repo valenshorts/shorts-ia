@@ -1196,8 +1196,7 @@
     "youtube_id": "rNTCazOHJv0",
     "date": "2026-12-28",
     "style": "manual",
-    "publish_at": "2026-12-28T17:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-28T17:30:00Z"
   },
   "239": {
     "title": "Consejo absurdo: si tu cama te pidió el divorcio",
@@ -1229,6 +1228,14 @@
     "date": "2026-12-29",
     "style": "manual",
     "publish_at": "2026-12-30T00:30:00Z",
+    "comment_pending": true
+  },
+  "242": {
+    "title": "Consejo absurdo: si tu GPS se ofendió con vos",
+    "youtube_id": "qOKoS756Lho",
+    "date": "2026-12-30",
+    "style": "manual",
+    "publish_at": "2026-12-30T12:30:00Z",
     "comment_pending": true
   }
 }
