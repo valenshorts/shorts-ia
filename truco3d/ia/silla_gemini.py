@@ -31,7 +31,7 @@ def preguntar(modelo, sistema, texto):
 
 
 def error(e):
-    return f"{e.code} {re.sub(r'\s+', ' ', e.read().decode(errors='replace'))[:700]}" if isinstance(e, urllib.error.HTTPError) else repr(e)[:300]
+    return f"{e.code} {re.sub(r'\s+', ' ', e.read().decode(errors='replace'))[:1500]}" if isinstance(e, urllib.error.HTTPError) else repr(e)[:300]
 
 
 def probar():

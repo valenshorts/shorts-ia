@@ -18,6 +18,12 @@ FICHAS = {
     "claude": dict(color=(0.74, 0.17, 0.035), aro=(0.98, 0.85, 0.75), nombre="OPUS 5.6", tam=0.075),       # anteojos redondos y sombrero de paja
     "gpt": dict(color=(0.60, 0.028, 0.16), aro=(1.0, 0.86, 0.90), nombre="SONNET 5.6", tam=0.066),         # la boina de siempre, con color y nombre propios
 }
+# Quién se sienta a la derecha: RIVAL=gemini (lo pone partido.py con el RIVAL de lineas_<partido>.py). Sin nada, Sonnet.
+RIVALES = {
+    "sonnet": FICHAS["gpt"],
+    "gemini": dict(color=(0.16, 0.30, 0.85), aro=(0.82, 0.88, 1.0), nombre="GEMINI", tam=0.08, gorro="memoriosa"),   # la Memoriosa del a 6
+}
+FICHAS["gpt"] = RIVALES[os.environ.get("RIVAL", "sonnet")]
 
 
 class Personaje:
@@ -85,6 +91,14 @@ class Personaje:
             for ex in (-0.13, 0.13): P(self._toro(0.105, 0.013, (ex, 0.08, 0.075), MA, n=48))
             cubo((0, 0.1, 0.075), (0.03, 0.008, 0.008), MA)
             for r_, h_, y_, m_ in ((0.36, 0.02, 0.45, PA), (0.2, 0.18, 0.55, PA), (0.205, 0.045, 0.485, CI)): P(self._cil(r_, h_, (0, y_, 0), m_, 64, (math.radians(90), 0, 0)))
+        elif f.get("gorro") == "memoriosa":      # boina azul con palito, lápiz en la oreja y pelo castaño (escena6.py)
+            BO = mat("boina", (0.05, 0.07, 0.25), 0.8); o = bola(0.3, (0.06, 0.43, 0), (1.05, 0.33, 1.0), BO); o.rotation_euler = (0, 0, math.radians(-12))
+            P(self._cil(0.015, 0.07, (0.08, 0.54, 0), BO, 12, (math.radians(90), 0, 0)))
+            LA = mat("lapiz", (0.95, 0.75, 0.10), 0.5); PU = mat("punta_lapiz", (0.85, 0.65, 0.45), 0.6); r_ = (0, math.radians(90), math.radians(25))
+            P(self._cil(0.022, 0.34, (-0.36, 0.2, 0.04), LA, 6, r_))
+            bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, radius2=0.0, depth=0.06, location=(-0.215, 0.268, 0.04), rotation=r_); o = bpy.context.active_object; o.data.materials.append(PU); P(o)
+            PE = mat("pelo", (0.20, 0.075, 0.03), 0.55)
+            for loc, esc in (((0, -0.08, -0.06), (0.57, 0.64, 0.06)), ((-0.47, -0.22, -0.01), (0.055, 0.42, 0.04)), ((0.47, -0.22, -0.01), (0.055, 0.42, 0.04))): bola(1, loc, esc, PE)
         else:                    # boina de paño
             BO = mat("boina", (0.05, 0.05, 0.07), 0.8); o = bola(0.3, (0.06, 0.43, 0), (1.15, 0.36, 1.0), BO); o.rotation_euler = (0, 0, math.radians(-12))
             P(self._cil(0.015, 0.07, (0.08, 0.55, 0), BO, 12, (math.radians(90), 0, 0)))
