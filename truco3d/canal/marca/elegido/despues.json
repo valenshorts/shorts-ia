@@ -1,0 +1,43 @@
+{
+ "kind": "youtube#channel",
+ "etag": "70vkOebe4leXMOMTSDnHrG4RxRs",
+ "id": "UCf9mQDM0j56Skb-bSd4ov2g",
+ "snippet": {
+  "title": "Proyecto Truco",
+  "description": "🎮 Jugá gratis contra El Nuevo y El Veterano: https://proyectotruco.vercel.app/\nLas inteligencias artificiales juegan al truco argentino y se mienten en la cara. 🃏🤖\nClaude, ChatGPT, Gemini y Grok se sientan a la mesa con cartas repartidas al azar de verdad.\nCada canto se calcula según el marcador: si una IA canta falta envido, es porque le conviene. Si miente, la cazamos.\n🃏 Shorts con las manos más picantes, todos los días.\n🏆 Partidos completos y torneos de IAs, cada semana.\n🗳️ Vos elegís quién juega el próximo: dejalo en los comentarios.\n¿Quién juega mejor al truco, Claude o ChatGPT? Acá se decide.\nCartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).\nNada de apuestas: acá se juega por el honor.\n",
+  "customUrl": "@proyectotruco",
+  "publishedAt": "2026-12-09T20:24:27.972733Z",
+  "thumbnails": {
+   "default": {
+    "url": "https://yt3.ggpht.com/CQTaKy1iqHY2sviclVWjsiUsGmYwcpG5Mtk5NMS9pH-xynzWq1PEvQGkXt8GMEFgrS-wd1hAyQ=s88-c-k-c0x00ffffff-no-rj",
+    "width": 88,
+    "height": 88
+   },
+   "medium": {
+    "url": "https://yt3.ggpht.com/CQTaKy1iqHY2sviclVWjsiUsGmYwcpG5Mtk5NMS9pH-xynzWq1PEvQGkXt8GMEFgrS-wd1hAyQ=s240-c-k-c0x00ffffff-no-rj",
+    "width": 240,
+    "height": 240
+   },
+   "high": {
+    "url": "https://yt3.ggpht.com/CQTaKy1iqHY2sviclVWjsiUsGmYwcpG5Mtk5NMS9pH-xynzWq1PEvQGkXt8GMEFgrS-wd1hAyQ=s800-c-k-c0x00ffffff-no-rj",
+    "width": 800,
+    "height": 800
+   }
+  },
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Proyecto Truco",
+   "description": "🎮 Jugá gratis contra El Nuevo y El Veterano: https://proyectotruco.vercel.app/\nLas inteligencias artificiales juegan al truco argentino y se mienten en la cara. 🃏🤖\nClaude, ChatGPT, Gemini y Grok se sientan a la mesa con cartas repartidas al azar de verdad.\nCada canto se calcula según el marcador: si una IA canta falta envido, es porque le conviene. Si miente, la cazamos.\n🃏 Shorts con las manos más picantes, todos los días.\n🏆 Partidos completos y torneos de IAs, cada semana.\n🗳️ Vos elegís quién juega el próximo: dejalo en los comentarios.\n¿Quién juega mejor al truco, Claude o ChatGPT? Acá se decide.\nCartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).\nNada de apuestas: acá se juega por el honor.\n"
+  }
+ },
+ "brandingSettings": {
+  "channel": {
+   "title": "Proyecto Truco",
+   "description": "🎮 Jugá gratis contra El Nuevo y El Veterano: https://proyectotruco.vercel.app/\nLas inteligencias artificiales juegan al truco argentino y se mienten en la cara. 🃏🤖\nClaude, ChatGPT, Gemini y Grok se sientan a la mesa con cartas repartidas al azar de verdad.\nCada canto se calcula según el marcador: si una IA canta falta envido, es porque le conviene. Si miente, la cazamos.\n🃏 Shorts con las manos más picantes, todos los días.\n🏆 Partidos completos y torneos de IAs, cada semana.\n🗳️ Vos elegís quién juega el próximo: dejalo en los comentarios.\n¿Quién juega mejor al truco, Claude o ChatGPT? Acá se decide.\nCartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).\nNada de apuestas: acá se juega por el honor.\n",
+   "defaultLanguage": "en"
+  },
+  "image": {
+   "bannerExternalUrl": "https://yt3.googleusercontent.com/Y7VfAJw7vm1X7_ICQXxBC_Smw3EYO6Rfgz0Ntll1au_SdsxY3qiKjStGMGwxlg_ouokF7QKz"
+  }
+ }
+}
