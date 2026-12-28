@@ -278,7 +278,7 @@
     "publish_at": "2026-12-28T15:00:00Z",
     "titulo": "TRUCO! Guardó el ancho de basto",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "024697e09091"
   },
   "A6-M6": {
@@ -286,7 +286,7 @@
     "publish_at": "2026-12-28T19:30:00Z",
     "titulo": "TRUCO! La seña era mentira",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "5480e4ce470a"
   },
   "A6-M7": {
