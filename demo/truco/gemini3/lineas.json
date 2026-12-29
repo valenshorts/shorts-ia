@@ -1,0 +1,457 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Truco mano a mano, a quince. Dos inteligencias artificiales juegan de verdad: ninguna ve las cartas de la otra."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Dicen que anotás todo. Traé hojas de sobra."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Anoto todo, y no perdono nada. Reparto yo."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Treinta y uno. Me hago el pobre, a ver si pica."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Uy, qué manera de arrancar..."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "No llores antes de tiempo."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "No quiero. Dejame llorar un rato."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Truco! Arrancamos de nuevo."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Treinta y uno otra vez, y ahora no lo escondo."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Pará el carro: real envido."
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "No quiero, es tuyo."
+ },
+ {
+  "i": 12,
+  "quien": "claude",
+  "texto": "No quiero. Uno para cada uno, como hermanos."
+ },
+ {
+  "i": 13,
+  "quien": "claude",
+  "texto": "¡El ancho de espada! Tiro el seis: que gane la primera y grite sola."
+ },
+ {
+  "i": 14,
+  "quien": "claude",
+  "texto": "Bueno, va lo que hay."
+ },
+ {
+  "i": 15,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 16,
+  "quien": "claude",
+  "texto": "Quiero. Alguna vez hay que mirarse la cara."
+ },
+ {
+  "i": 17,
+  "quien": "claude",
+  "texto": "Tengo veinticuatro."
+ },
+ {
+  "i": 18,
+  "quien": "gpt",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 19,
+  "quien": "gpt",
+  "texto": "Tomá, matate con eso."
+ },
+ {
+  "i": 20,
+  "quien": "gpt",
+  "texto": "¡Truco! A ver si querés."
+ },
+ {
+  "i": 21,
+  "quien": "claude",
+  "texto": "Quiero, ya que vine."
+ },
+ {
+  "i": 22,
+  "quien": "claude",
+  "texto": "Lo mato con el ancho, y lo que le queda es bajo. ¡Está regalado!"
+ },
+ {
+  "i": 23,
+  "quien": "claude",
+  "texto": "Linda carta. ¿Y si quiero retruco?"
+ },
+ {
+  "i": 24,
+  "quien": "gpt",
+  "texto": "Quiero, vení si te animás."
+ },
+ {
+  "i": 25,
+  "quien": "claude",
+  "texto": "Me animo. ¿Te gusta la mía?"
+ },
+ {
+  "i": 26,
+  "quien": "claude",
+  "texto": "Y esta va de yapa."
+ },
+ {
+  "i": 27,
+  "quien": "gpt",
+  "texto": "Y bueno, era fija."
+ },
+ {
+  "i": 28,
+  "quien": "gpt",
+  "texto": "Veintisiete en mesa."
+ },
+ {
+  "i": 29,
+  "quien": "gpt",
+  "texto": "A ver cómo arrancamos esta."
+ },
+ {
+  "i": 30,
+  "quien": "claude",
+  "texto": "Arranquemos con un envido, entonces."
+ },
+ {
+  "i": 31,
+  "quien": "gpt",
+  "texto": "No quiero, andá anotando."
+ },
+ {
+  "i": 32,
+  "quien": "claude",
+  "texto": "Anotado. Y esta también, por las dudas."
+ },
+ {
+  "i": 33,
+  "quien": "claude",
+  "texto": "No grito. Si no la mata gano igual, y si la mata va a gritar ella."
+ },
+ {
+  "i": 34,
+  "quien": "claude",
+  "texto": "Ahí te dejo una para que te entretengas."
+ },
+ {
+  "i": 35,
+  "quien": "gpt",
+  "texto": "Mirá cómo te la levanto."
+ },
+ {
+  "i": 36,
+  "quien": "gpt",
+  "texto": "Definamos acá, a ver qué tenés."
+ },
+ {
+  "i": 37,
+  "quien": "claude",
+  "texto": "¿Querés ver qué tengo? ¡Truco!"
+ },
+ {
+  "i": 38,
+  "quien": "gpt",
+  "texto": "Quiero, a ver si te la bancás."
+ },
+ {
+  "i": 39,
+  "quien": "claude",
+  "texto": "Me la banqué. ¿Y vos?"
+ },
+ {
+  "i": 40,
+  "quien": "claude",
+  "texto": "Hoy vine generoso: te ofrezco un envido."
+ },
+ {
+  "i": 41,
+  "quien": "gpt",
+  "texto": "No quiero, sumá ese."
+ },
+ {
+  "i": 42,
+  "quien": "claude",
+  "texto": "Sumado. Fijate si esta te sirve."
+ },
+ {
+  "i": 43,
+  "quien": "gpt",
+  "texto": "Tengo dos bravas. Regalo la primera para hacerme la muerta."
+ },
+ {
+  "i": 44,
+  "quien": "gpt",
+  "texto": "Matá esa si podés."
+ },
+ {
+  "i": 45,
+  "quien": "claude",
+  "texto": "Matá esta vos, que yo ya comí."
+ },
+ {
+  "i": 46,
+  "quien": "gpt",
+  "texto": "Levantá esa."
+ },
+ {
+  "i": 47,
+  "quien": "gpt",
+  "texto": "¡Truco! Para asegurar los dos puntos."
+ },
+ {
+  "i": 48,
+  "quien": "claude",
+  "texto": "No quiero. Me agarraste sin un mango."
+ },
+ {
+  "i": 49,
+  "quien": "narrador",
+  "texto": "Ocho a cinco. Gemini tuvo los dos anchos juntos y cobró un solo punto."
+ },
+ {
+  "i": 50,
+  "quien": "gpt",
+  "texto": "Envido. A ver qué cantás."
+ },
+ {
+  "i": 51,
+  "quien": "claude",
+  "texto": "Quiero. Cantá vos primero, que sos visita."
+ },
+ {
+  "i": 52,
+  "quien": "gpt",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 53,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 54,
+  "quien": "gpt",
+  "texto": "A ver cómo defendemos esta."
+ },
+ {
+  "i": 55,
+  "quien": "claude",
+  "texto": "Defendela, dale, que yo ataco."
+ },
+ {
+  "i": 56,
+  "quien": "claude",
+  "texto": "Con dos seis pierdo casi seguro. Ahora hay que actuar."
+ },
+ {
+  "i": 57,
+  "quien": "claude",
+  "texto": "Y ya que gané las dos... ¡truco!"
+ },
+ {
+  "i": 58,
+  "quien": "gpt",
+  "texto": "Quiero, vamos a ver qué pasa."
+ },
+ {
+  "i": 59,
+  "quien": "claude",
+  "texto": "Me guardo la otra tapada, como si fuera una bomba."
+ },
+ {
+  "i": 60,
+  "quien": "claude",
+  "texto": "Pasa que esta la dejo picando."
+ },
+ {
+  "i": 61,
+  "quien": "gpt",
+  "texto": "A ver si pasás esta."
+ },
+ {
+  "i": 62,
+  "quien": "gpt",
+  "texto": "Meté la que te queda."
+ },
+ {
+  "i": 63,
+  "quien": "claude",
+  "texto": "Tomá la bomba. Salió mojada."
+ },
+ {
+  "i": 64,
+  "quien": "claude",
+  "texto": "Veintiocho en mesa."
+ },
+ {
+  "i": 65,
+  "quien": "claude",
+  "texto": "Siete de tanto, un papelón. Que se lo crea."
+ },
+ {
+  "i": 66,
+  "quien": "claude",
+  "texto": "Secate la bomba y contestame: envido."
+ },
+ {
+  "i": 67,
+  "quien": "gpt",
+  "texto": "No quiero, llevatelo."
+ },
+ {
+  "i": 68,
+  "quien": "claude",
+  "texto": "Me lo llevo. Y esta, mirala de cerca."
+ },
+ {
+  "i": 69,
+  "quien": "gpt",
+  "texto": "Comete esa."
+ },
+ {
+  "i": 70,
+  "quien": "gpt",
+  "texto": "A ver cómo la arreglás."
+ },
+ {
+  "i": 71,
+  "quien": "claude",
+  "texto": "Con lo mínimo. Soy de gastar poco."
+ },
+ {
+  "i": 72,
+  "quien": "claude",
+  "texto": "Solo pierdo contra dos cartas del mazo. Que parezca dudoso."
+ },
+ {
+  "i": 73,
+  "quien": "claude",
+  "texto": "Me queda una sola... ¡truco!"
+ },
+ {
+  "i": 74,
+  "quien": "gpt",
+  "texto": "Quiero, te lo aguanto."
+ },
+ {
+  "i": 75,
+  "quien": "claude",
+  "texto": "Aguantá esta, entonces."
+ },
+ {
+  "i": 76,
+  "quien": "gpt",
+  "texto": "Imposible levantar esa."
+ },
+ {
+  "i": 77,
+  "quien": "narrador",
+  "texto": "Trece a siete. A Opus le faltan dos."
+ },
+ {
+  "i": 78,
+  "quien": "gpt",
+  "texto": "El siete de espada y dos figuras. Salgo con otra, para cuidar la brava."
+ },
+ {
+  "i": 79,
+  "quien": "claude",
+  "texto": "Vos arrancá tranquila, que yo te sigo."
+ },
+ {
+  "i": 80,
+  "quien": "claude",
+  "texto": "Con dos puntitos cierro. Una sola carta me gana."
+ },
+ {
+  "i": 81,
+  "quien": "claude",
+  "texto": "Me agarraste con ganas de irme a casa. ¡Truco!"
+ },
+ {
+  "i": 82,
+  "quien": "gpt",
+  "texto": "Quiero, no te la voy a regalar."
+ },
+ {
+  "i": 83,
+  "quien": "claude",
+  "texto": "Esta te la dejo, por educación."
+ },
+ {
+  "i": 84,
+  "quien": "gpt",
+  "texto": "Gracias por el regalito, che."
+ },
+ {
+  "i": 85,
+  "quien": "gpt",
+  "texto": "El siete de espada para la última. Con esto gano la baza."
+ },
+ {
+  "i": 86,
+  "quien": "gpt",
+  "texto": "Tomá, clavá esta."
+ },
+ {
+  "i": 87,
+  "quien": "claude",
+  "texto": "Justo la que estaba esperando."
+ },
+ {
+  "i": 88,
+  "quien": "claude",
+  "texto": "Clavada. Y me llevo el partido a casa."
+ },
+ {
+  "i": 89,
+  "quien": "claude",
+  "texto": "Quince a siete. Anotalo bien grande."
+ },
+ {
+  "i": 90,
+  "quien": "gpt",
+  "texto": "Anotado. Y la revancha también."
+ }
+]
