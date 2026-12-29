@@ -200,6 +200,10 @@ def tiktok_connect(code):
     """Cambia el código de autorización por tokens y guarda el refresh token cifrado."""
     if code.strip().lower() == "estado":
         return tiktok_status()
+    # 29/12: se puede pegar el link entero de la barra (…/?code=XXX&scopes=…) o solo el código, con o sin %2A
+    from urllib.parse import unquote
+    m = re.search(r"[?&]code=([^&#]+)", code)
+    code = unquote(m.group(1) if m else code.strip())
     key, sec = os.environ["TIKTOK_CLIENT_KEY"], os.environ["TIKTOK_CLIENT_SECRET"]
     t = _tt_token({"client_key": key, "client_secret": sec, "code": code, "grant_type": "authorization_code",
                    "redirect_uri": os.environ.get("TIKTOK_REDIRECT", "https://valenshorts.github.io/")})
