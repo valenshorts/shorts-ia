@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 29,
+ "n": 30,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -31,9 +31,10 @@
   "- turno 26: jugaste «tirar 1b (ancho de basto)», dijiste «Tomá, comete esa.»",
   "- turno 27: jugaste «tirar 4o (4 de oro)», dijiste «A ver cómo la arreglás.»",
   "- turno 28: jugaste «quiero», dijiste «Quiero, te lo aguanto.»",
-  "- turno 29: jugaste «tirar 3c (3 de copa)», dijiste «Imposible levantar esa.»"
+  "- turno 29: jugaste «tirar 3c (3 de copa)», dijiste «Imposible levantar esa.»",
+  "- turno 30: jugaste «tirar 12b (12 de basto)», dijiste «A ver cómo arrancamos.»"
  ],
- "jugada": "tirar 3c (3 de copa)",
- "frase": "Imposible levantar esa.",
- "pensamiento": "Tengo un 3 y tiró el 7 de oro. Me gana la baza y la mano, no zafé."
+ "jugada": "tirar 12b (12 de basto)",
+ "frase": "A ver cómo arrancamos.",
+ "pensamiento": "Tengo el 7 de espada y dos figuras. Salgo con el 12 de basto para cuidar la brava."
 }
