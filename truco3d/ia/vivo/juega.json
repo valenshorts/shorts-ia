@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 10,
+ "n": 11,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -12,9 +12,10 @@
   "- turno 7: jugaste «cantar truco», dijiste «¡Truco! A ver si querés.»",
   "- turno 8: jugaste «tirar 7e (siete de espada)», dijiste «Tomá esto.»",
   "- turno 9: jugaste «quiero», dijiste «Quiero, vení si te animás.»",
-  "- turno 10: jugaste «tirar 5c (5 de copa)», dijiste «Y bueno, era fija.»"
+  "- turno 10: jugaste «tirar 5c (5 de copa)», dijiste «Y bueno, era fija.»",
+  "- turno 11: jugaste «tirar 4c (4 de copa)», dijiste «A ver cómo arrancamos esta.»"
  ],
- "jugada": "tirar 5c (5 de copa)",
- "frase": "Y bueno, era fija.",
- "pensamiento": "Tengo un cinco pelado contra su tres, no zafamos de esta."
+ "jugada": "tirar 4c (4 de copa)",
+ "frase": "A ver cómo arrancamos esta.",
+ "pensamiento": "Tengo el ancho de basto y basura. Salgo con el cuatro para ver qué hace."
 }
