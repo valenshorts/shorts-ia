@@ -1203,8 +1203,7 @@
     "youtube_id": "5My0_St0oZ0",
     "date": "2026-12-28",
     "style": "manual",
-    "publish_at": "2026-12-29T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-29T00:30:00Z"
   },
   "240": {
     "title": "Consejo absurdo: si tu media se fugó con otra media",
@@ -1236,6 +1235,14 @@
     "date": "2026-12-30",
     "style": "manual",
     "publish_at": "2026-12-30T12:30:00Z",
+    "comment_pending": true
+  },
+  "243": {
+    "title": "Consejo absurdo: si tu gimnasio te toca el timbre",
+    "youtube_id": "77zkPDVpG-c",
+    "date": "2026-12-30",
+    "style": "manual",
+    "publish_at": "2026-12-30T17:30:00Z",
     "comment_pending": true
   }
 }
