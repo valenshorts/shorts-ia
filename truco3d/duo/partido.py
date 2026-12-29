@@ -145,7 +145,7 @@ def dirigir():
             a = s["t_tiro"] + s["d_vuelo"]; D.m(q, a - 0.75, "mesa"); D.g(q, a - 0.7, frunce=0.1, ceja=0.2, sonrisa=0.15); D.m(j(q), a - 0.25, "manos_rival")
             if s.get("dv", 0) > 1.2: D.m(q, a + 0.3, "rival"); D.g(q, a + 0.2, ceja=0.5, sonrisa=0.4)
         elif tp == "baza" and s["gana"] != "parda": g = M.EQUIPOS[s["gana"]][0]; D.m(g, t0 + 0.1, "rival"); D.g(g, t0 + 0.1, sonrisa=0.55, ceja=0.4); D.g(j(g), t0 + 0.15, sonrisa=-0.2, ceja=0.05)
-        elif tp == "puntos": g = M.EQUIPOS[s["eq"]][0]; D.m(g, t0 + 0.1, "rival"); D.m(j(g), t0 + 0.3, "vaso" if s["idx"] % 3 == 0 else "rival"); D.g(g, t0 + 0.1, sonrisa=0.6, ceja=0.35); D.g(j(g), t0 + 0.1, sonrisa=-0.2, ceja=0.1)
+        elif tp == "puntos": g = M.EQUIPOS[s["eq"]][0]; D.m(g, t0 + 0.1, "rival"); D.m(j(g), t0 + 0.3, "vaso" if s["idx"] % 3 == 0 and not any(o is not s and o["tipo"] == "puntos" and abs(o["t0"] - s["t0"]) < 3 for o in SEGS) else "rival"); D.g(g, t0 + 0.1, sonrisa=0.6, ceja=0.35); D.g(j(g), t0 + 0.1, sonrisa=-0.2, ceja=0.1)
         elif tp == "cierre": g = M.EQUIPOS[P["ganador"]][0]; D.g(g, t0, sonrisa=0.9, ceja=0.6); D.g(j(g), t0, sonrisa=0.1)
     return D.armar(), D.golpes
 
