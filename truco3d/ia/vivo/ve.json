@@ -1,5 +1,5 @@
 {
  "partida": "gemini3",
- "n": 4,
- "texto": "TURNO 4\nMANO 2. Marcador: vos (Gemini) 1 — Opus 5.6 0 (a 15).\nSos mano (es mano Gemini).\nTus cartas: ancho de espada, 12 de oro, 10 de oro. Tu envido: 20.\nLo último que se dijo en la mesa:\n  Vos: \"¡Truco! Arrancamos de nuevo.\"\n  Opus 5.6: \"Pará el carro: ¡real envido!\"\nManos anteriores: mano 1: no quiso el truco, quedó Opus 5.6 0 - Gemini 1\n\nOpus 5.6 te cantó REAL ENVIDO (cadena: real envido; querido vale 3).\n\nJugadas legales (copiá una EXACTA):\n- quiero\n- no quiero\n- cantar falta envido"
+ "n": 5,
+ "texto": "TURNO 5\n--- Terminó la mano 2: no quiso el truco ---\n  vos: TRUCO «¡Truco! Arrancamos de nuevo.»\n  Opus 5.6: REAL ENVIDO «Pará el carro: ¡real envido!»\n  vos: no quiero «No quiero, es tuyo.»\n  Opus 5.6: no quiero «No quiero. Uno para cada uno, como hermanos.»\n  Opus 5.6: +1 (envido)\n  vos: +1 (truco)\n\nMANO 3. Marcador: vos (Gemini) 2 — Opus 5.6 1 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: siete de espada, 5 de copa, 2 de copa. Tu envido: 27.\nBaza 1 en curso: Opus 5.6 tiró 6 de basto.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"Bueno, va lo que hay.\"\nManos anteriores: mano 1: no quiso el truco, quedó Opus 5.6 0 - Gemini 1 | mano 2: no quiso el truco, quedó Opus 5.6 1 - Gemini 2\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 7e (siete de espada)\n- tirar 5c (5 de copa)\n- tirar 2c (2 de copa)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo"
 }
