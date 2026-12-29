@@ -23,10 +23,10 @@
 - Si lo sube él: `python3 canal.py tt manual <c>` o `tt semana`.
 
 ## Vuelta mensual de los virales (`virales.py`, 29/12)
-- Lo que pasó las 85 mil vistas en TikTok o Instagram vuelve a salir 30 días después de su última vez, en cualquier red: mismo guion y voz, otro acabado
-  (`imprenta`, `tarde`, `album`, `noche`), otra música, otro título y otro texto (`virales_textos.json`). No gasta voz.
+- Lo que pasó las 85 mil vistas en TikTok o Instagram vuelve a salir 30 días después de su última vez, en cualquier red: mismo guion y misma voz, **la animación levemente distinta**
+  (`espejo`, `baile`, `exagerado`, `cerca`: cambian cómo se mueven los bichos, los gestos, para qué lado miran y la cámara; nunca filtros ni bordes, Valentín 29/12), otra música, otro título y otro texto (`virales_textos.json`). No gasta voz.
 - `virales.yml` corre los lunes: analiza, arma las que tocan esa semana (hasta 5) y las encola en YouTube; Instagram las sigue. **TikTok se programa como siempre** (`canal.py estado` las lista).
-- Solo salen acabados aprobados por Valentín: `config.json` → `virales.estilos_ok`. Las demás quedan armadas y no se publican.
+- Solo salen las animaciones aprobadas por Valentín: `config.json` → `virales.estilos_ok`. Las demás quedan armadas y no se publican.
 - `python3 virales.py mes --dias 40` muestra el calendario. Un viral nuevo necesita versión en papel nuevo y dos textos en `virales_textos.json`.
 - Reemplaza a `mejores.py`, que resubía el mismo archivo viejo.
 

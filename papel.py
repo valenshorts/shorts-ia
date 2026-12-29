@@ -229,7 +229,8 @@ def preparar(c, quiet=False):
     # acabado de la variante: se agrega al html después de run.js (y se saca si el video es el original)
     h = re.sub(r'<script>VARIANTE=.*', '', open(f'{M}/{v}.html', encoding='utf-8').read(), flags=re.S).rstrip()
     if var:
-        h += f'<script>VARIANTE={{estilo:"{var["estilo"]}"}}</script><script src="variante.js"></script>'
+        pulso = leer(f'{P}/musica/oye.json')[var['tema']]['P']            # para que la versión "baile" vaya al ritmo del tema
+        h += f'<script>VARIANTE={{estilo:"{var["estilo"]}",pulso:{pulso:.4f},n:{int(var.get("vuelta", 2))}}}</script><script src="variante.js"></script>'
     open(f'{M}/{v}.html', 'w', encoding='utf-8').write(h + '\n')
     vj.update(voz=f'{M}/voz/{v}.wav', cues=f'{M}/cues_{v}.py', out=f'{M}/{v}.wav', tl=f'{M}/tl_{v}.json', d=f'{M}/d_{v}.js')
     escribir(f'{M}/v_{v}.json', vj)

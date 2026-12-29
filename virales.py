@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""virales.py (29/12, pedido de Valentín): aprende de lo que explotó y lo vuelve a subir una vez por mes con otro acabado. No gasta voz.
+"""virales.py (29/12, pedido de Valentín): aprende de lo que explotó y lo vuelve a subir una vez por mes con la animación levemente distinta. No gasta voz.
 
   python3 virales.py analizar            junta YouTube + Instagram + TikTok, mide qué tienen los guiones que pegaron
                                          → stats/virales.json, stats/virales.md y reglas/receta.md (lo que se lee para escribir)
@@ -7,7 +7,7 @@
   python3 virales.py tt 170=451mil …     cargar vistas de TikTok a mano (hasta que la API tenga permiso)
   python3 virales.py viejos              virales del motor anterior que todavía no se rehicieron en papel nuevo
   python3 virales.py mes [--dias 7]      qué virales toca volver a subir (30 días desde la última vez, en cualquier red)
-  python3 virales.py mes --preparar      crea las carpetas de esas variantes (mismo guion y voz, otro acabado, música y texto)
+  python3 virales.py mes --preparar      crea las carpetas de esas variantes (mismo guion y voz; otra animación, música y texto)
   python3 virales.py encolar <c> …       ya armadas y con control OK → miniatura y cola de YouTube/Instagram
   python3 virales.py variante <c> <estilo> [AAAA-MM-DD]   una variante suelta
 
@@ -17,8 +17,8 @@ import datetime as dt, glob, json, os, random, re, shutil, statistics as st, sub
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, REPO)
-ESTILOS = ['imprenta', 'tarde', 'album', 'noche']      # los de demo/papel_nuevo/2d/variante.js, en orden de rotación
-COLORES = {'imprenta': '#ff5a4e', 'tarde': '#f2a03d', 'album': '#7ed0b2', 'noche': '#5b6be0'}   # círculo de la miniatura
+ESTILOS = ['espejo', 'baile', 'exagerado', 'cerca']    # versiones de animación de demo/papel_nuevo/2d/variante.js, en orden de rotación
+COLORES = {'espejo': '#ff5a4e', 'baile': '#f2a03d', 'exagerado': '#7ed0b2', 'cerca': '#5b6be0'}   # círculo de la miniatura
 NUNCA = {'135', '136', '140', '153', '198'}            # 198 bagre: TikTok lo censuró
 AR = dt.timezone(dt.timedelta(hours=-3))
 
@@ -330,7 +330,7 @@ def toca(dias):
         d = (u or dt.datetime.now(AR).date()) + dt.timedelta(days=c['cada_dias'])
         hechas = [P[i].get('estilo') for i in sorted(f['ids'], key=int) if P[i].get('variante_de')]
         ok = [e for e in ESTILOS if e in c['estilos_ok']] or ESTILOS
-        desfase = sorted(int(x['id']) for x in F.values() if x['papel']).index(int(f['id']))   # que no salgan todos con el mismo acabado
+        desfase = sorted(int(x['id']) for x in F.values() if x['papel']).index(int(f['id']))   # que no salgan todos con la misma animación
         L.append(dict(f=f, cuando=max(d, dt.datetime.now(AR).date() + dt.timedelta(days=1)), estilo=ok[(desfase + len(hechas)) % len(ok)], n=len(hechas) + 2, toca=d <= hasta,
                       frenada=next((P[i]['c'] for i in f['ids'] if P[i].get('variante_de') and i not in en_cola), None)))
     L.sort(key=lambda x: (x['cuando'], -max(x['f']['tt'], x['f']['ig'])))
@@ -354,7 +354,7 @@ def tema_nuevo(c, usados=()):
 
 
 def variante(c, estilo, fecha=None, n=None):
-    """Carpeta nueva con el mismo guion, tiempos y voz; cambia el acabado, la música, el título y el texto."""
+    """Carpeta nueva con el mismo guion, tiempos y voz; cambia la animación, la música, el título y el texto."""
     import canal
     if estilo not in ESTILOS:
         sys.exit(f'estilos: {", ".join(ESTILOS)}')
@@ -376,10 +376,10 @@ def variante(c, estilo, fecha=None, n=None):
     idea.update({k: v[k] for k in ('yt_title', 'tiktok', 'question') if v.get(k)})
     idea['title'] = re.sub(r'\s*\((papel nuevo|versión[^)]*)\)$', '', idea.get('title', c)) + f' (versión {n})'
     idea['desde'] = str(fecha or dt.datetime.now(AR).date() + dt.timedelta(days=1))
-    s.update(id=i, title=idea['title'], idea=idea, nota=f'Vuelta mensual de {c} con acabado {estilo}. Misma voz y guion (virales.py).')
+    s.update(id=i, title=idea['title'], idea=idea, nota=f'Vuelta mensual de {c} con la animación {estilo}. Misma voz y guion (virales.py).')
     escribir(f'demo/manual/{bn}/storyboard.json', s)
     d = f'{REPO}/demo/plugin/{cn}'; os.makedirs(d)
-    escribir(f'demo/plugin/{cn}/plugin.json', {'base': bn, 'id': i, 'variante_de': c, 'estilo': estilo, 'tema': tema_nuevo(c)})
+    escribir(f'demo/plugin/{cn}/plugin.json', {'base': bn, 'id': i, 'variante_de': c, 'estilo': estilo, 'vuelta': n, 'tema': tema_nuevo(c)})
     escribir(f'demo/plugin/{cn}/PAPEL_NUEVO', 'Variante mensual hecha con virales.py.')
     # miniatura: el mismo dibujo con otro color de círculo
     f = f'{REPO}/demo/papel_nuevo/2d/minic.js'; t = open(f, encoding='utf-8').read()
@@ -388,7 +388,7 @@ def variante(c, estilo, fecha=None, n=None):
         nueva = re.sub(r"c:'#\w+'", f"c:'{COLORES[estilo]}'", re.sub(r'^\d+:', f'{i}:', m[0]), count=1)
         nueva += '' if nueva.endswith(',') else ','
         open(f, 'w', encoding='utf-8').write(t[:m.start()] + nueva + '\n' + t[m.start():])
-    print(f'{cn}: id {i}, acabado {estilo}, desde {idea["desde"]}')
+    print(f'{cn}: id {i}, animación {estilo}, desde {idea["desde"]}')
     return cn
 
 
@@ -398,7 +398,7 @@ def encolar(cs):
     for c in cs:
         p, d = P[c], f'{REPO}/demo/plugin/{c}'
         if p.get('estilo') not in ok:
-            print(f'{c}: armada pero NO sale: falta que Valentín apruebe el acabado "{p.get("estilo")}"'); continue
+            print(f'{c}: armada pero NO sale: falta que Valentín apruebe la animación "{p.get("estilo")}"'); continue
         if not os.path.exists(f'{d}/video.mp4') or not os.path.exists(f'{d}/qa.txt') or open(f'{d}/qa.txt').read().strip():
             print(f'{c}: NO sale, el control encontró problemas'); continue
         if any(str(x['id']) == p['id'] for x in ideas):

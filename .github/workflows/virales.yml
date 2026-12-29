@@ -1,8 +1,8 @@
 name: Virales
 
 # (29/12) Los lunes, después de las estadísticas: mide qué tienen los guiones que explotaron (reglas/receta.md) y arma la vuelta
-# mensual de los virales que tocan esa semana: mismo guion y voz, otro acabado. NUNCA gasta ElevenLabs.
-# Solo se publican los acabados que aprobó Valentín (config.json → virales.estilos_ok). Lo demás queda armado, sin salir.
+# mensual de los virales que tocan esa semana: mismo guion y voz, animación levemente distinta. NUNCA gasta ElevenLabs.
+# Solo se publican las animaciones que aprobó Valentín (config.json → virales.estilos_ok). Lo demás queda armado, sin salir.
 on:
   schedule:
     - cron: "10 13 * * 1"   # lunes 10:10 AR (stats.yml corre 08:20)
@@ -63,7 +63,7 @@ jobs:
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
           if [ "$ACCION" != encolar ]; then python virales.py analizar; fi
           if [ "$ACCION" = todo ]; then python virales.py mes --preparar
-          elif [ "$ACCION" = ensayo ]; then python virales.py variante calamar_nuevo noche && echo "carpetas=calamar_nuevo_v2" >> "$GITHUB_OUTPUT"
+          elif [ "$ACCION" = ensayo ]; then python virales.py variante calamar_nuevo baile && echo "carpetas=calamar_nuevo_v2" >> "$GITHUB_OUTPUT"
           else echo "carpetas=" >> "$GITHUB_OUTPUT"; fi
       - if: steps.elegir.outputs.carpetas != '' || github.event.inputs.accion == 'encolar'
         name: Instalar
