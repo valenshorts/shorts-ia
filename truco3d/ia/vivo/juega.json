@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 24,
+ "n": 25,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -26,9 +26,10 @@
   "- turno 21: jugaste «tirar 10o (10 de oro)», dijiste «A ver cómo defendemos ésta.»",
   "- turno 22: jugaste «quiero», dijiste «Quiero, vamos a ver qué pasa.»",
   "- turno 23: jugaste «tirar 7o (siete de oro)», dijiste «A ver si pasás esta.»",
-  "- turno 24: jugaste «tirar 1c (1 de copa)», dijiste «Meté la que te queda.»"
+  "- turno 24: jugaste «tirar 1c (1 de copa)», dijiste «Meté la que te queda.»",
+  "- turno 25: jugaste «no quiero», dijiste «No quiero, llevatelo.»"
  ],
- "jugada": "tirar 1c (1 de copa)",
- "frase": "Meté la que te queda.",
- "pensamiento": "Tengo el ancho falso en la última. Veamos si su última carta es peor."
+ "jugada": "no quiero",
+ "frase": "No quiero, llevatelo.",
+ "pensamiento": "Tengo 4 de tanto, imposible pelear. Le doy uno y guarden el ancho para el truco."
 }
