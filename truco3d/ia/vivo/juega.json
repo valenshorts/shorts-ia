@@ -1,8 +1,8 @@
 {
  "partida": "gemini2",
- "n": 1,
+ "n": 2,
  "modelo": "gemini-4-helium",
- "jugada": "tirar 12c (12 de copa)",
- "frase": "Arrancamos, a ver qué traés.",
- "pensamiento": "Mano 0-0, poco tanto (7) y juego medio. Salgo con el 12c y guardo el 1o."
+ "jugada": "no quiero",
+ "frase": "No quiero, llevátelo.",
+ "pensamiento": "Tengo 7 de tanto y ya tiré el 12; es mano 1, no vale arriesgar puntos al pedo."
 }
