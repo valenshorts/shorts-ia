@@ -11,7 +11,7 @@
 ## Instagram (sale solo)
 - `cola_ig.py` es la única lógica: entra lo que ya salió en YouTube o TikTok, hasta 5 por día, de 10:00 a 01:00, con 2 h y media entre dos. `python3 cola_ig.py` la muestra.
 
-## TikTok (se programa desde el Chrome de Valentín, cuenta @boludatos.ok; **preguntarle siempre qué navegador usar** antes de abrir paneles)
+## TikTok (se programa desde el Chrome de Valentín, cuenta @boludatos.ok; **preguntarle siempre qué navegador usar** antes de abrir paneles; el confirmado el 29/12 es el fa111f19: TikTok, YouTube Studio e Instagram de Boludatos. Si no está conectado, pedirle que lo abra, sin nombres técnicos)
 - 13:00 (el fuerte del día), 19:00 y 21:30. **Nunca dos a la misma hora.** Nunca "Publicar ahora".
 - Texto: arranca con "Este bicho…", sin "hijo de puta", termina en pregunta. **Variar el cierre y los hashtags**: `python3 canal.py tt textos` dice cuáles se repiten.
   El texto y la portada de un video ya programado no se pueden editar.
