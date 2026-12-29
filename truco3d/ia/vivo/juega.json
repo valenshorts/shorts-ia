@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 12,
+ "n": 13,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -14,9 +14,10 @@
   "- turno 9: jugaste «quiero», dijiste «Quiero, vení si te animás.»",
   "- turno 10: jugaste «tirar 5c (5 de copa)», dijiste «Y bueno, era fija.»",
   "- turno 11: jugaste «tirar 4c (4 de copa)», dijiste «A ver cómo arrancamos esta.»",
-  "- turno 12: jugaste «no quiero», dijiste «No quiero, andá anotando.»"
+  "- turno 12: jugaste «no quiero», dijiste «No quiero, andá anotando.»",
+  "- turno 13: jugaste «tirar 1b (ancho de basto)», dijiste «Tomá, mirá cómo te la levanto.»"
  ],
- "jugada": "no quiero",
- "frase": "No quiero, andá anotando.",
- "pensamiento": "Tengo veintiuno de tanto, no vale la pena arriesgar. Guardo el ancho de basto para el truco."
+ "jugada": "tirar 1b (ancho de basto)",
+ "frase": "Tomá, mirá cómo te la levanto.",
+ "pensamiento": "Mato su tres con el ancho de basto para ir a la tercera baza."
 }
