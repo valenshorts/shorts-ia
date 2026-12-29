@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 31,
+ "n": 32,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -33,9 +33,10 @@
   "- turno 28: jugaste «quiero», dijiste «Quiero, te lo aguanto.»",
   "- turno 29: jugaste «tirar 3c (3 de copa)», dijiste «Imposible levantar esa.»",
   "- turno 30: jugaste «tirar 12b (12 de basto)», dijiste «A ver cómo arrancamos.»",
-  "- turno 31: jugaste «quiero», dijiste «Quiero, no te la voy a regalar.»"
+  "- turno 31: jugaste «quiero», dijiste «Quiero, no te la voy a regalar.»",
+  "- turno 32: jugaste «tirar 11o (11 de oro)», dijiste «Gracias por el regalito, che.»"
  ],
- "jugada": "quiero",
- "frase": "Quiero, no te la voy a regalar.",
- "pensamiento": "Tengo el siete de espada, la tercera brava. Con esto y el caballo le peleamos el truco."
+ "jugada": "tirar 11o (11 de oro)",
+ "frase": "Gracias por el regalito, che.",
+ "pensamiento": "Tiro el 11 de oro para ganarle al 4 y me guardo el siete de espada para definir en la última."
 }
