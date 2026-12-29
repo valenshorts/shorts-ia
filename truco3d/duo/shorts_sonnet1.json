@@ -1,0 +1,9 @@
+[
+ {"id": "SONNET1-M9", "nombre": "Los dos anchos juntos", "de": 308.63, "a": 382.52, "gancho": ["LOS DOS", "ANCHOS JUNTOS"], "cierre": "¿VOS QUERÍAS EL VALE CUATRO?"},
+ {"id": "SONNET1-M2", "nombre": "Le dejó una carnada", "de": 60.25, "a": 97.10, "gancho": ["LE DEJÓ UNA", "CARNADA"], "cierre": "¿VOS TE IBAS AL MAZO?"},
+ {"id": "SONNET1-M4", "nombre": "Retruco con humo", "de": 129.97, "a": 171.48, "gancho": ["RETRUCO", "CON HUMO"], "cierre": "¿SE LO CREÍAS?"},
+ {"id": "SONNET1-M7", "nombre": "Truco con un cuatro", "de": 248.57, "a": 277.13, "gancho": ["TRUCO CON", "UN CUATRO"], "cierre": "¿VOS QUERÍAS?"},
+ {"id": "SONNET1-M8", "nombre": "Se hizo el muerto", "de": 279.88, "a": 302.45, "gancho": ["SE HIZO", "EL MUERTO"], "cierre": "¿VOS PICABAS?"},
+ {"id": "SONNET1-M5", "nombre": "A la pesca con 29", "de": 174.23, "a": 211.78, "gancho": ["A LA PESCA", "CON 29"], "cierre": "¿VOS LO CANTABAS?"},
+ {"id": "SONNET1-M6", "nombre": "Veintiocho en mesa", "de": 219.17, "a": 245.82, "gancho": ["28 CONTRA 25"], "cierre": "¿VOS QUERÍAS EL TRUCO?"}
+]

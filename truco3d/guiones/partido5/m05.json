@@ -1,0 +1,178 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido5_m05",
+ "titulo": "Truco en el patio, mano 5",
+ "titulo_mano": "MANO 5",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 12,
+  "gpt": 6
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "3c",
+   "12c",
+   "10c"
+  ],
+  "claude": [
+   "1o",
+   "2o",
+   "7c"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "claude",
+   "texto": "Doce a seis. Reparto",
+   "accion": "repartir",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 1
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un tres y dos figuras de copa. Lo apuro de entrada",
+   "idx": 2
+  },
+  {
+   "quien": "claude",
+   "texto": "Quiero",
+   "pose": {
+    "ceja": 1
+   },
+   "pensamiento_antes": "ancho falso, un dos y un siete de copa. Se queda",
+   "idx": 3
+  },
+  {
+   "quien": "gpt",
+   "texto": "Diez de copa",
+   "accion": "tirar",
+   "carta": "10c",
+   "idx": 4
+  },
+  {
+   "quien": "claude",
+   "texto": "Ancho de oro",
+   "accion": "tirar",
+   "carta": "1o",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 5
+  },
+  {
+   "quien": "claude",
+   "texto": "Siete de copa",
+   "accion": "tirar",
+   "carta": "7c",
+   "pensamiento_antes": "gané la primera. Tiro el siete y me guardo el dos",
+   "idx": 6
+  },
+  {
+   "quien": "gpt",
+   "texto": "Doce de copa",
+   "accion": "tirar",
+   "carta": "12c",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 7
+  },
+  {
+   "quien": "gpt",
+   "texto": "Y el tres",
+   "accion": "tirar",
+   "carta": "3c",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "idx": 8
+  },
+  {
+   "quien": "claude",
+   "texto": "Dos de oro… no llega",
+   "accion": "tirar",
+   "carta": "2o",
+   "pose": {
+    "sudor": 1,
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 2
+   },
+   "idx": 9
+  },
+  {
+   "quien": "gpt",
+   "texto": "Ocho a doce. Acá estoy",
+   "pose": {
+    "sonrisa": 1
+   },
+   "idx": 10
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   74
+  ],
+  [
+   9,
+   66
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "8 A 12",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido5 (semilla 124802), mano 5: jugadas del cerebro sin tocar."
+}

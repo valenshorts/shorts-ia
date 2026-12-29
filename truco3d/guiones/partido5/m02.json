@@ -1,0 +1,130 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido5_m02",
+ "titulo": "Truco en el patio, mano 2",
+ "titulo_mano": "MANO 2",
+ "dur_titulo": 1.1,
+ "subtitulo": "",
+ "puntos_inicio": {
+  "claude": 5,
+  "gpt": 0
+ },
+ "mano": "claude",
+ "manos": {
+  "claude": [
+   "1b",
+   "5o",
+   "11e"
+  ],
+  "gpt": [
+   "2o",
+   "3b",
+   "12e"
+  ]
+ },
+ "eventos": [
+  {
+   "tipo": "titulo"
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cinco a cero. Reparto yo, y se terminó la joda",
+   "accion": "repartir",
+   "pose": {
+    "ceja": 1
+   },
+   "idx": 1
+  },
+  {
+   "quien": "claude",
+   "texto": "Cinco de oro",
+   "accion": "tirar",
+   "carta": "5o",
+   "pensamiento_antes": "ancho de basto, un once y un cinco. Abro con el cinco",
+   "idx": 2
+  },
+  {
+   "quien": "gpt",
+   "texto": "¡Truco!",
+   "canto": "TRUCO",
+   "pose": {
+    "sonrisa": 1
+   },
+   "pensamiento_antes": "un dos, un tres y un doce. Esta es mía y se tiene que ir",
+   "idx": 3
+  },
+  {
+   "quien": "claude",
+   "texto": "No quiero",
+   "pose": {
+    "mirada": 1
+   },
+   "puntos": {
+    "gpt": 1
+   },
+   "pensamiento_antes": "el ancho gana una sola. La primera ya la pierdo, y con el once no gano nada",
+   "idx": 4
+  },
+  {
+   "quien": "gpt",
+   "texto": "Cinco a uno. Arrancó el Chamuyero",
+   "pose": {
+    "sonrisa": 1,
+    "salto": 1
+   },
+   "idx": 5
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   70
+  ],
+  [
+   4,
+   66
+  ]
+ ],
+ "cierre": {
+  "linea1": "GANÓ CHATGPT",
+  "linea2": "1 A 5",
+  "pregunta": "¿Revancha? Comentá"
+ },
+ "nota_reglas": "partido5 (semilla 124802), mano 2: jugadas del cerebro sin tocar."
+}
