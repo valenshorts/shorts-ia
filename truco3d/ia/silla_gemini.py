@@ -53,7 +53,7 @@ def jugar():
     sistema += '\n\nContestá SOLO un JSON con "jugada" (copiada EXACTA de la lista), "frase" (puede ir vacía) y "pensamiento".'
     hecho, historia = 0, []
     d = S.leer(silla, S.JUEGA)[0]
-    if d and d.get("partida") == partida: hecho = d["n"]             # la corrida se cortó: sigue donde estaba
+    if d and d.get("partida") == partida: hecho, historia = d["n"], d.get("historia", [])             # la corrida se cortó: sigue donde estaba
     else: S.listo(silla, partida, modelo)
     pausa = 5
     while True:
@@ -66,15 +66,17 @@ def jugar():
         while True:
             try: r = preguntar(modelo, sistema, base + aviso)
             except Exception as e:
-                print("espera", pausa, error(e)); time.sleep(pausa); pausa = min(900, pausa * 2); continue
+                error2 = error(e); print("espera", pausa, error2, flush=True)
+                if pausa == 80: S.escribir(silla, "truco3d/ia/vivo/silla_espera.json", dict(partida=partida, n=v["n"], error=error2), "Truco en vivo: Gemini sin cupo, espera")
+                time.sleep(pausa); pausa = min(900, pausa * 2); continue
             pausa = 5
             mal = "la jugada no es una de la lista, copiala exacta" if r["jugada"] not in legales else frase_mal(r["jugada"], r["frase"], r["pensamiento"])
             if not mal: break
             print("rechazada:", mal); aviso = f"\n\nTu respuesta anterior fue {json.dumps(r, ensure_ascii=False)} y la mesa la rechazó: {mal}. Mandala de nuevo."
             time.sleep(4)
-        S.escribir(silla, S.JUEGA, dict(partida=partida, n=v["n"], modelo=modelo, **r), f"Truco en vivo: jugada {v['n']}")
+        historia.append(f"- turno {v['n']}: jugaste «{r['jugada']}», dijiste «{r['frase']}»")
+        S.escribir(silla, S.JUEGA, dict(partida=partida, n=v["n"], modelo=modelo, historia=historia, **r), f"Truco en vivo: jugada {v['n']}")
         hecho = v["n"]; print("turno", hecho, "contestado", flush=True)
-        historia.append(f"- turno {hecho}: jugaste «{r['jugada']}», dijiste «{r['frase']}»")
         time.sleep(4)
 
 

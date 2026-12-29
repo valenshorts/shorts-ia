@@ -3,10 +3,11 @@ name: Truco 1 contra 1 (partido entero, render por capas)
 # truco3d/duo/partido.txt (PARTIDO=..., y CUADROS="12.5,80" si es solo una muestra de instantes; DE=<run> + REHACER="120-300,900-960" para volver a
 # renderizar solo esos cuadros y tomar el resto de una corrida anterior, o DE=<run> solo para rehacer nada más que el montaje; si los fondos salieron
 # de otra corrida, FONDOS=<run>). Las voces tienen que estar en
-# demo/truco/<PARTIDO>/voces de la misma rama. Deja el video en partes en la rama "render-1v1-partido". No publica nada.
+# demo/truco/<PARTIDO>/voces de la misma rama. LUGAR=parque|campo elige el lugar. Deja el video en partes en la rama
+# "render-1v1-partido"; si se lanza desde una rama claude/, en demo/truco/<PARTIDO>/video de esa rama. No publica nada.
 on:
   push:
-    branches: ["truco-1v1-*"]
+    branches: ["truco-1v1-*", "claude/project-thread-lyjwcx"]
     paths: [truco3d/duo/partido.txt]
 permissions:
   contents: write
@@ -126,5 +127,11 @@ jobs:
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos; mkdir sal
           if [ -n "$CUADROS" ]; then cp r/*.jpg sal/
           else python3 truco3d/duo/partido.py demo/truco/$PARTIDO/voces r unir 20; split -b 45M -d -a 2 r/$PARTIDO.mp4 sal/$PARTIDO.mp4.part; fi
+          if [ "${GITHUB_REF_NAME#claude/}" != "$GITHUB_REF_NAME" ]; then
+            D=demo/truco/$PARTIDO/${CUADROS:+control}; [ -n "$CUADROS" ] || D=${D}video; git sparse-checkout add $D; mkdir -p $D; rm -f $D/*; cp sal/* $D/
+            git config user.name shorts-bot; git config user.email shorts-bot@users.noreply.github.com
+            git add $D; git commit -qm "Render $PARTIDO (sin publicar)"
+            for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
+          fi
           cd sal && git init -q -b render-1v1-partido && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Render $PARTIDO (sin publicar)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-1v1-partido
