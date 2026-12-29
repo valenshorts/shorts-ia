@@ -416,5 +416,23 @@
     ],
     "cy": 1010,
     "zoom": 1.12
+  },
+  "262": {
+    "estilo": "C",
+    "texto": [
+      "¿mamá?"
+    ]
+  },
+  "263": {
+    "estilo": "C",
+    "texto": [
+      "defectuoso"
+    ]
+  },
+  "264": {
+    "estilo": "C",
+    "texto": [
+      "culpable"
+    ]
   }
 }
