@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 8,
+ "n": 9,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -10,9 +10,10 @@
   "- turno 5: jugaste «cantar envido», dijiste «¡Envido!»",
   "- turno 6: jugaste «tirar 2c (2 de copa)», dijiste «Tomá, matate con eso.»",
   "- turno 7: jugaste «cantar truco», dijiste «¡Truco! A ver si querés.»",
-  "- turno 8: jugaste «tirar 7e (siete de espada)», dijiste «Tomá esto.»"
+  "- turno 8: jugaste «tirar 7e (siete de espada)», dijiste «Tomá esto.»",
+  "- turno 9: jugaste «quiero», dijiste «Quiero, vení si te animás.»"
  ],
- "jugada": "tirar 7e (siete de espada)",
- "frase": "Tomá esto.",
- "pensamiento": "Tengo el siete de espada y gané la primera. Con esto aseguro la segunda y ganamos el truco."
+ "jugada": "quiero",
+ "frase": "Quiero, vení si te animás.",
+ "pensamiento": "Ya gané la primera y tiré el 7 de espada. Con eso y el retruco quiero de una."
 }
