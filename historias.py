@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 AR = timezone(timedelta(hours=-3))
-CUENTA = "elporquedetodo.ok"   # si el token es de otra cuenta, no publica
+CUENTA = "boludatos.ok"   # el nombre actual (antes elporquedetodo.ok). Si el token es de otra cuenta, no publica
 VENTANA = 3                     # horas: pasado eso la historia se pierde (mejor perderla que saludar el 31 el día 2)
 REPO = os.environ.get("GITHUB_REPOSITORY", "valenshorts/shorts-ia")
 DONE = ROOT / "historias_done.json"
@@ -167,6 +167,9 @@ def publicar():
 
 def probar(ids):
     cp, uid, tok = _credenciales()
+    reels = {v.get("ig_id") for v in leer("ig_done.json", {}).values()}
+    ult = [m["id"] for m in cp.http(f"{cp.IG_API}/{uid}/media?fields=id&limit=10&access_token={tok}").get("data", [])]
+    print(f"[historias] Es la cuenta de los reels: {sum(i in reels for i in ult)} de los últimos {len(ult)} están en ig_done.json", flush=True)
     ids = ids or [a for h in leer("historias.json", {}).get("historias", []) for a in h["archivos"]]
     mal = 0
     for a in ids:

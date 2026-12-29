@@ -25,7 +25,7 @@ bicho_2026:{d:13,musica:'d87e71f4',b:{perezoso:['perezoso',250,250],panda:['pand
  f(t,h){h.fondo();h.txt('¿qué bicho fuiste',540,330,86,{q:0});h.txt('en 2026?',540,435,118,{q:.2,c:'#e23b3b'});
   const L=[['perezoso',C.ver,'hiciste todo','mañana'],['panda',C.ros,'morfaste, dormiste','y a otra cosa'],['cuca',C.vio,'te pasó de todo','y acá seguís'],['mosca',C.am,'jodiste en todos','los asados'],['toro',C.roj,'te calentaste','por cualquier cosa'],['chinche',C.cel,'viviste en','cama ajena']];
   L.forEach(([b,c,a,z],i)=>{const x=i%2?775:305,y=630+(i/2|0)*300,q=.8+i*.45,k=h.pop(t-q);h.disco(x,y,104,c,k);h.bicho(b,t,x,y-4,k*.84);h.num(i+1,x-165,y-80,k);h.txt(a,x,y+134,37,{q:q+.1,max:430});h.txt(z,x,y+172,37,{q:q+.1,max:430})});
-  h.txt('sacá captura, marcá el tuyo y subila',540,1505,48,{q:4.8,max:920});h.txt('etiquetá a @elporquedetodo.ok',540,1570,44,{q:5.2,max:900,c:'#e23b3b'})}},
+  h.txt('sacá captura, marcá el tuyo y subila',540,1505,48,{q:4.8,max:920});h.txt('etiquetá a @boludatos.ok',540,1570,44,{q:5.2,max:900,c:'#e23b3b'})}},
 perro_cohetes:{d:10,musica:'5fd8de3d',b:{perro:['perro',720,620]},fx:[['explof',.4,-20],['explof',1.7,-22],['llanto',2,-24],['pop',2.6,-14],['pop',3.4,-14],['pop',4.2,-14]],
  f(t,h){h.noche(t);h.txt('esta noche tu perro',540,340,84,{q:0,c:'#fff'});h.txt('se c*ga de miedo',540,440,100,{q:.2,c:'#ffd22e'});
   h.disco(540,860,330,'#3f3a86',h.pop(t-.3));h.bicho('perro',t,540+5*Math.sin(t*38),870,1);

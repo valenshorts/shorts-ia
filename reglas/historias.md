@@ -1,6 +1,6 @@
 # Historias de Instagram (salen solas, 29/12)
 
-Cuenta @elporquedetodo.ok. Qué sale y cuándo: `historias.json`. Quién publica: `.github/workflows/historias.yml` (mira cada media hora). `python3 historias.py` muestra la cola.
+Cuenta @boludatos.ok. Qué sale y cuándo: `historias.json`. Quién publica: `.github/workflows/historias.yml` (mira cada media hora). `python3 historias.py` muestra la cola.
 
 ## Qué deja la API de Meta (documentación leída el 29/12/2026)
 - Historias de imagen (JPEG) o video (3 a 60 s, 9:16, hasta 100 MB), con los mismos permisos que ya usan los reels.

@@ -1,6 +1,6 @@
 # Boludatos: lo único que hay que leer al arrancar
 
-Canal de Shorts de curiosidades con puteadas argentinas: YouTube @elxqdetodoyt, Instagram @elporquedetodo.ok, TikTok @boludatos.ok.
+Canal de Shorts de curiosidades con puteadas argentinas: YouTube @elxqdetodoyt, Instagram @boludatos.ok (antes @elporquedetodo.ok), TikTok @boludatos.ok.
 Todo lo mecánico lo hacen `canal.py`, `papel.py` y `virales.py`. Correr cualquiera sin argumentos muestra la ayuda.
 
 ## Arranque (liviano: sin bajar los ~10 GB de videos)
