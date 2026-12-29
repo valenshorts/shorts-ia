@@ -54,6 +54,9 @@ const MINI={
 259:{v:'pepi',w:'¿hay lugar?',c:'#4cc3c0',f:()=>pep(0,0,1.4,tq,{r:-.04,e:{lid:.35,look:[-4,2],boca:'side',brow:14,brow2:0}})},
 260:{v:'gota',w:'divino',c:'#ffb3cf',f:()=>got(0,0,1.8,tq,{der:.55,e:{look:[2,3],lid:.35,brow:10}})},
 261:{v:'poll',w:'cabezón',c:'#ff6b4a',f:()=>pol(0,0,1.6,tq,{w:1,mv:.2,ala:-.4})},
+262:{v:'chic',w:'¿mamá?',c:'#ff9ac0',f:()=>obeb(0,0,1.6,tq,{gorro:1,look:[4,-7],ez:1.15,boca:'o'})},
+263:{v:'cuna',w:'defectuoso',c:'#7fc0f0',f:()=>cajaC(0,0,1.4,tq,()=>cun(0,30,tq,{s:1,sha:0,look:[3,2],lid:.35,boca:'grin',hA:[190,-420],hB:[-190,-420]}))},
+264:{v:'mila',w:'culpable',c:'#f2c84a',f:()=>milaP(0,0,1.3,tq,{mad:1,pena:-1.2,look:[2,0],boca:'side',hA:[320,-90],hB:[-320,40]})},
 };
 const ID=+new URLSearchParams(location.search).get('id'),M_=MINI[ID];
 const fit=(s,f,mx,z0)=>{let z=z0;do{ctx.font=f.replace('Z',z);if(ctx.measureText(s).width<=mx)break;z-=2}while(z>40);return z};

@@ -1,7 +1,24 @@
 {
  "corto": "cuna",
- "claves": [],
- "libs": [],
- "tema": "e14ebfce",
- "frenadas": []
+ "claves": [
+  "cuñado",
+  "cabra",
+  "ticket"
+ ],
+ "libs": [
+  "cons",
+  "cons2",
+  "absu",
+  "absp"
+ ],
+ "tema": "e78e8064",
+ "frenadas": [
+  [
+   "Es",
+   4,
+   -0.1,
+   5,
+   0
+  ]
+ ]
 }

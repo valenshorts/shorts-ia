@@ -1,7 +1,26 @@
 {
  "corto": "mila",
- "claves": [],
- "libs": [],
- "tema": "5fd8de3d",
- "frenadas": []
+ "claves": [
+  "milanesa",
+  "limón",
+  "tupper",
+  "huevo"
+ ],
+ "libs": [
+  "cons",
+  "cons2",
+  "micr",
+  "absu",
+  "absp"
+ ],
+ "tema": "57cab530",
+ "frenadas": [
+  [
+   "apagada",
+   5,
+   -0.05,
+   null,
+   0
+  ]
+ ]
 }

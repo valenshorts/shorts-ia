@@ -1,5 +1,7 @@
 # Guiones absurdos sin grabar (29/12)
 
+Ya hechos: chicle (262), cuñado (263), milanesa (264).
+
 Escritos para elegir; ninguno tiene voz paga. `/` = cambio de escena. Al usar uno: `canal.py nuevo`, `"formato": "consejo"`, y borrarlo de acá.
 Reglas del dibujo y del ritmo: `reglas/consejos.md`. En los que no son consejos no van "La mayoría…", "Error." ni los tres pasos.
 
@@ -11,25 +13,13 @@ Reglas del dibujo y del ritmo: `reglas/consejos.md`. En los que no son consejos 
 Observen a este pelotudo en su hábitat: el sillón. / Abre la heladera. No hay nada. La cierra. / Vuelve a los cuatro minutos, convencido de que la comida se reprodujo. / La heladera lo mira. Ella también está cansada. / En la sexta visita, la heladera se mudó. Dejó una nota. Y una mayonesa. / El macho adopta la mayonesa. Le pone Graciela. / Graciela ya terminó la secundaria. Vos no, sorete.
 > Dibujo: el especialista escondido en un potus con binoculares; Graciela con delantal, mochila y diploma.
 
-### 3. Tutorial · Devolver un cuñado sin ticket
-Cómo devolver un cuñado sin el ticket, papafrita. / Paso uno: ponelo en la caja original. Si no entra, sacale el asado. / Paso dos: la garantía cubre ronquidos, no opiniones. / Paso tres: te lo cambian por dos primos o una cabra. Vos agarrá la cabra. / Paso cuatro: la cabra ya opina de fútbol. Es él. Cambió de envase. / Listo. No aceptan devoluciones. Pero tu hermana encontró el ticket tuyo, gil de goma.
-> Dibujo: mostrador de cambios con fila de gente y cuñados envueltos en burbujas; el final, vos adentro de la caja.
-
 ### 4. Contestador · Servicio técnico de tu vida
 Gracias por llamar, pelotudo. Este es el servicio técnico de tu vida. / Si se te cayó el pelo, marque uno. Si apareció en la sopa, marque dos. / Para hablar con tu ex, marque tres. Ella no quiere. / Para hablar con un humano, relinche. / Su relincho es muy importante para nosotros. Tiene noventa caballos adelante. / Ahora lo atiende un caballo. Se llama Rubén. Es el gerente. / Rubén revisó tu caso: no es una falla, zapallo. Venís así de fábrica.
 > Dibujo: Rubén con vincha de teléfono y corbata; al final, una cinta de fábrica llena de vos, todos fallados.
 
-### 5. Juicio · Te denunció una milanesa
-Te denunció una milanesa, sorete. El juicio es hoy. / Dice que la dejaste en la heladera desde marzo, en un tupper que no era tuyo. / Testigo uno: medio limón seco. Lo vio todo. / Testigo dos: el tupper. Llora. Extraña a su tapa. / Tu abogado es un huevo duro. Se quebró en la primera pregunta. / Sentencia: culpable. / Veinte años adentro de la heladera, con la luz apagada. Y sí, boludo: se apaga.
-> Dibujo: el estante es el tribunal, la jueza es una berenjena con peluca; el huevo se quiebra de verdad; termina en negro con tus ojos.
-
 ### 6. Telecompras · Codo Plus
 ¿Cansado de tener solamente dos codos, salame? / Llegó Codo Plus: el codo que se pone donde quieras. / En la frente. En la espalda. En un amigo. / Llamá ya y te llevás de regalo una rodilla que habla portugués. / Marta se puso nueve codos. Ahora es una escalera. Muy feliz. / Contraindicaciones: puede doblar para adentro y ver el futuro. / Precio: tu dedo gordo. Total, nunca lo usaste para laburar, pelandrún.
 > Dibujo: antes y después, precio tachado, Marta escalera con gente subiendo; la rodilla con sombrerito.
-
-### 7. Reacción en cadena · El chicle
-Tiraste un chicle en la vereda, forro. Mirá lo que hiciste. / Lo pisó una paloma. Ahora la paloma mide doce metros. / Se sentó arriba del Obelisco. Cree que es un huevo. / Lo está empollando. / Nació un obelisquito. Tiene hambre y come colectivos. El sesenta, con papas. / Ya hay una pareja de obelisquitos. Piden una pileta. / Y todo por no caminar dos metros hasta el tacho, sorete.
-> Dibujo: la cámara se aleja en cada paso (vereda, cuadra, ciudad, planeta). El mejor para arrancar con el motor nuevo: escala pura.
 
 ### 8. Consejo · Tu nombre se fue
 Mamerto: tu nombre se cansó de vos y se fue. No lo llames. No viene. / La mayoría usa el del hermano. Ladrones. Error. / Primero: alquilá uno. Quedan dos: Ricardo y Estufa. / Segundo: Ricardo tiene deudas, así que sos Estufa. / Tercero: llegó el invierno y hay ocho señoras sentadas alrededor tuyo. / Listo. Por fin alguien te quiere cerca. Hasta septiembre, gil.

@@ -1,7 +1,23 @@
 {
  "corto": "chic",
- "claves": [],
- "libs": [],
- "tema": "e78e8064",
- "frenadas": []
+ "claves": [
+  "paloma",
+  "Obelisco",
+  "obelisquito"
+ ],
+ "libs": [
+  "cons",
+  "absu",
+  "absp"
+ ],
+ "tema": "43780832",
+ "frenadas": [
+  [
+   "hiciste",
+   0,
+   0.3,
+   1,
+   0
+  ]
+ ]
 }
