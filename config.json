@@ -55,7 +55,11 @@
     "14:30",
     "21:30"
   ],
-  "extra_slots_ar": [],
+  "extra_slots_ar": [
+    "12:00",
+    "19:00"
+  ],
+  "extra_si_atrasados": 3,
   "min_gap_hours": 2.5,
   "min_lead_minutes": 25,
   "max_hours_ahead": 40,

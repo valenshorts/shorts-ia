@@ -735,7 +735,7 @@ def slot_day(s):
 
 def slots(now, days=6):
     """Horarios de publicación de los próximos días: [(hora UTC, es_principal)], en orden.
-    publish_slots_ar = los principales (siempre se llenan); extra_slots_ar = solo si sobran videos."""
+    publish_slots_ar = los principales (siempre se llenan); extra_slots_ar = solo para ponerse al día con TikTok (extra_si_atrasados)."""
     out, start = [], now.astimezone(AR).date() - timedelta(days=1)
     for dd in range(days + 1):
         day = start + timedelta(days=dd)
@@ -759,7 +759,14 @@ def next_slot(done, now=None):
     free = [(t, main) for t, main in slots(now) if t >= now + lead and all(abs(t - x) >= gap for x in taken)]
     best = next((t for t, main in free if main), None)
     extra = next((t for t, main in free if not main and (best is None or t < best)), None)
-    if extra and (best is None or queued >= CFG.get("extra_if_queued", 1)):
+    # 29/12 (Valentín): los extra (12:00 y 19:00) ponen a YouTube al día con TikTok y se apagan solos: se usan solo si
+    # hay al menos extra_si_atrasados videos que ya salieron en TikTok y en YouTube no.
+    n = CFG.get("extra_si_atrasados")
+    if extra and n:
+        ideas = json.loads((ROOT / "ideas.json").read_text(encoding="utf-8"))
+        if len(adelantables(ideas, done, extra)) >= n:
+            return extra
+    elif extra and (best is None or queued >= CFG.get("extra_if_queued", 1)):
         return extra
     return best
 
