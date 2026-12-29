@@ -363,12 +363,12 @@ def variante(c, estilo, fecha=None, n=None):
     cn, b, bn, i = f'{c}_v{n}', pj['base'], f'{pj["base"]}_v{n}', str(canal.proximo_id())
     if os.path.exists(f'{REPO}/demo/plugin/{cn}'):
         print(f'{cn}: ya existe'); return cn
-    voz = f'{REPO}/demo/manual/{b}/voz_sola.m4a'
-    if not os.path.exists(voz):                                # clon liviano: la voz no está bajada
-        d = subprocess.run(['git', 'show', f'HEAD:demo/manual/{b}/voz_sola.m4a'], cwd=REPO, capture_output=True)
-        if d.returncode:
-            sys.exit(f'{c}: no hay voz_sola.m4a (nunca se paga otra)')
-        open(voz, 'wb').write(d.stdout)
+    for r in subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', f'demo/manual/{b}'], cwd=REPO, capture_output=True, text=True).stdout.split('\n'):
+        if re.search(r'(voz_sola\.m4a|/sfx/[^/]+)$', r) and not os.path.exists(f'{REPO}/{r}'):    # clon liviano: la voz y los efectos no están bajados
+            os.makedirs(os.path.dirname(f'{REPO}/{r}'), exist_ok=True)
+            open(f'{REPO}/{r}', 'wb').write(subprocess.run(['git', 'show', f'HEAD:{r}'], cwd=REPO, capture_output=True, check=True).stdout)
+    if not os.path.exists(f'{REPO}/demo/manual/{b}/voz_sola.m4a'):
+        sys.exit(f'{c}: no hay voz_sola.m4a (nunca se paga otra)')
     shutil.copytree(f'{REPO}/demo/manual/{b}', f'{REPO}/demo/manual/{bn}')
     s = leer(f'demo/manual/{bn}/storyboard.json'); idea = dict(s.get('idea') or {})
     alt = (leer('virales_textos.json', {}).get(c) or [])

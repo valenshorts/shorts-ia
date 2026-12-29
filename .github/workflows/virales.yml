@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "todo, analizar, o encolar (con carpetas ya armadas)"
+        description: "todo, analizar, encolar (carpetas ya armadas) o ensayo (arma una variante del calamar y no guarda nada)"
         required: true
         default: "analizar"
       carpetas:
@@ -62,7 +62,9 @@ jobs:
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
           if [ "$ACCION" != encolar ]; then python virales.py analizar; fi
-          if [ "$ACCION" = todo ]; then python virales.py mes --preparar; else echo "carpetas=" >> "$GITHUB_OUTPUT"; fi
+          if [ "$ACCION" = todo ]; then python virales.py mes --preparar
+          elif [ "$ACCION" = ensayo ]; then python virales.py variante calamar_nuevo noche && echo "carpetas=calamar_nuevo_v2" >> "$GITHUB_OUTPUT"
+          else echo "carpetas=" >> "$GITHUB_OUTPUT"; fi
       - if: steps.elegir.outputs.carpetas != '' || github.event.inputs.accion == 'encolar'
         name: Instalar
         run: |
@@ -75,6 +77,7 @@ jobs:
         run: |
           MAL=0
           for c in $NUEVAS; do python papel.py armar "$c" || { echo "::warning::falló $c"; MAL=1; }; done
+          if [ "$ACCION" = ensayo ]; then ls -la demo/plugin/calamar_nuevo_v2; [ -s demo/plugin/calamar_nuevo_v2/qa.txt ] && MAL=1; exit $MAL; fi
           if [ "$ACCION" = encolar ]; then
             for c in $PEDIDAS; do git sparse-checkout add "/demo/plugin/$c/"; done
           fi
