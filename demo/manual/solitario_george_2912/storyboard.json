@@ -1,0 +1,260 @@
+{
+ "id": "265",
+ "title": "El Solitario George: el último de su especie que no la quiso poner",
+ "nota": "Papel nuevo. Guion con forma nueva (mejora 1), aprobado para grabar por Valentín el 29/12. NO publicar sin que lo vea.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este tortugo hijo de puta era el último de su especie y no la quiso poner."
+  },
+  {
+   "key": "e2",
+   "text": "Arranca el partido en Galápagos, año setenta y uno. Encuentran a George, solo como un hongo, el forro."
+  },
+  {
+   "key": "e3",
+   "text": "Le buscan novia por todos lados, con diez mil dólares de premio. ¿Y? Nadie. La puta madre."
+  },
+  {
+   "key": "e4",
+   "text": "Entran dos hembras de otra isla. Y George, ni bola. Años, el muy sorete."
+  },
+  {
+   "key": "e5",
+   "text": "Minuto noventa: dos mil ocho. ¡La pone, la pone! Trece huevos, boludo."
+  },
+  {
+   "key": "e6",
+   "text": "Revisan el VAR. De los trece no nació ninguno. Cero, la concha de la lora."
+  },
+  {
+   "key": "e7",
+   "text": "Final del partido: dos mil doce. Se murió con unos cien años y se llevó puesta a toda la especie, el pelotudo."
+  },
+  {
+   "key": "cierre",
+   "text": "Le pusieron novias, plata y un país mirando, y ni así. Vos tampoco la ponés, pero a vos no te embalsaman, salame."
+  }
+ ],
+ "keywords": [
+  "último",
+  "Galápagos",
+  "novia",
+  "premio",
+  "hembras",
+  "huevos",
+  "VAR",
+  "cero",
+  "cien",
+  "especie",
+  "embalsaman",
+  "ponés"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El Solitario George: el último de su especie que no la quiso poner",
+  "yt_title": "Era el último y no quiso 🐢",
+  "narration": "El Solitario George fue la última tortuga gigante de la isla Pinta, en Galápagos. Lo encontraron en 1971, se ofrecieron 10.000 dólares por una pareja y convivió con dos hembras de otra especie. En 2008 hubo 13 huevos, pero ninguno era fértil. Murió en 2012, con unos cien años, y con él se extinguió su especie. Hoy está embalsamado en Galápagos.",
+  "scenes": [
+   {
+    "image": "cartoon giant tortoise"
+   }
+  ],
+  "tags": [
+   "animales",
+   "tortuga",
+   "galápagos",
+   "solitario george",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "último",
+   "Galápagos"
+  ],
+  "question": "¿Quién de tus amigos es el Solitario George? 🐢",
+  "tiktok": "Este bicho era el último de su especie, le pusieron dos novias y ofrecieron diez mil dólares por otra 🐢 Y ni así. ¿A qué amigo le decís que todavía tiene chances? #solitariogeorge #tortuga #galapagos #datoscuriosos #boludatos",
+  "desde": "2027-01-13",
+  "estructura": "partido"
+ }
+}

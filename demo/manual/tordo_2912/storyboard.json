@@ -1,0 +1,261 @@
+{
+ "id": "266",
+ "title": "El tordo deja los hijos en nidos ajenos y no cría a ninguno",
+ "nota": "Papel nuevo. Guion con forma nueva (mejora 1), aprobado para grabar por Valentín el 29/12. NO publicar sin que lo vea.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este tordo hijo de puta te deja los pibes en la puerta y no te pasa un mango."
+  },
+  {
+   "key": "e2",
+   "text": "Se lo acusa de okupa. No hace nido: nunca armó uno, el muy chanta."
+  },
+  {
+   "key": "e3",
+   "text": "Cargo dos: abandono. La hembra pone el huevo en casa ajena y se raja, la turra. En segundos."
+  },
+  {
+   "key": "e4",
+   "text": "¿Y sabés qué hace antes de irse? Le pica los huevos al dueño de casa, la reverenda forra."
+  },
+  {
+   "key": "e5",
+   "text": "Cargo tres: reincidente. Dejó huevos en nidos de más de doscientas especies, la concha de la lora."
+  },
+  {
+   "key": "e6",
+   "text": "La ratona pesa quince gramos y le cría un pibe que de grande pesa el triple. Quince, la pobre boluda."
+  },
+  {
+   "key": "e7",
+   "text": "¿Y el chingolo? Le da de comer al hijo de otro y ni pregunta, el papafrita."
+  },
+  {
+   "key": "cierre",
+   "text": "Veredicto: culpable. Y vos no te rías, que tenés treinta y seguís en el nido de tu vieja, gil de goma."
+  }
+ ],
+ "keywords": [
+  "mango",
+  "okupa",
+  "nido",
+  "abandono",
+  "segundos",
+  "huevos",
+  "reincidente",
+  "doscientas",
+  "quince",
+  "triple",
+  "hijo",
+  "culpable",
+  "vieja"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El tordo deja los hijos en nidos ajenos y no cría a ninguno",
+  "yt_title": "El peor padre del barrio 🐦‍⬛",
+  "narration": "El tordo renegrido no construye nido: pone sus huevos en nidos de más de 200 especies y deja que otros críen a sus pichones. La puesta dura segundos, y la hembra suele picar los huevos del dueño. La ratona, de unos 15 gramos, termina criando un pichón que de grande pesa el triple. También parasita al chingolo.",
+  "scenes": [
+   {
+    "image": "cartoon black cowbird"
+   }
+  ],
+  "tags": [
+   "animales",
+   "aves",
+   "tordo",
+   "argentina",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "mango",
+   "okupa"
+  ],
+  "question": "¿Conocés a algún tordo? 🐦‍⬛",
+  "tiktok": "Este bicho nunca armó un nido: te deja los pibes en la puerta, te rompe los huevos y se va 🐦‍⬛ La ratona labura gratis para él. ¿A quién denunciás en los comentarios? #tordo #aves #pajaros #datoscuriosos #argentina",
+  "desde": "2027-01-14",
+  "estructura": "juicio"
+ }
+}
