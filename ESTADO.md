@@ -1,4 +1,4 @@
-# Estado automático (29/12 18:39)
+# Estado automático (29/12 18:46)
 
 **Próximo id libre: 267**  ·  próximo día libre en YouTube: 2027-01-01
 
@@ -7,7 +7,7 @@ Programados: 29/12: 19:00 210, 21:30 246; 30/12: 09:30 242, 12:00 217, 14:30 243
 En cola sin subir: 39 (29/12: 247; 30/12: 248; 31/12: 244, 233; 01/01: 225; 02/01: 230, 227; 03/01: 234, 229; 04/01: 224, 232; 05/01: 228, 231, 252, 171; 06/01: 215, 235, 226, 253, 174; 07/01: 218, 249, 256, 184; 08/01: 219, 250, 255, 173; 09/01: 251, 258, 152; 10/01: 257, 148; 11/01: 260, 151; 12/01: 259, 146; 13/01: 254; 14/01: 261)
 En pausa (no salen): 177
 Hay material hasta el 14/01 (16 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), absurdo_chicle (262), absurdo_cunado (263), absurdo_milanesa (264)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), absurdo_chicle (262), absurdo_cunado (263), absurdo_milanesa (264), solitario_george (265), tordo (266)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
@@ -47,3 +47,5 @@ Fallaron: Papel nuevo (12-29T21:36), Historias de Instagram (12-29T21:19), Canal
 13. 29/12 FIJA REPARTO entre Claude normal y Duet (Valentin, 29/12: que nada se pise). Duet: videos de George y el tordo, TikTok de los clasicos 252-261 y su prueba del cartelito, historias de Instagram, marcas. Claude normal: consejos absurdos (absu.js, reglas/consejos.md). Tablero compartido: https://claude.ai/artifact/P4MVmq5ErdHwuraQHdmdE2 . Antes de cambiar algo: git pull. Subtitulos: desde el 29/12 TODOS con el de la estrella de mar; lo pone solo 2d/estilos.js, tambien en los consejos.
 14. 29/12 FIJA Historias de Instagram: las lleva Duet (hilo de historias). Primera tanda (11, del 30/12 al 3/1) hecha y APAGADA en historias.json hasta el OK de Valentin; se prende con activa y aprobada en true. Reglas en reglas/historias.md. Claude normal: no tocar historias.json, historias.py ni manual/historias/. La cuenta de Instagram ahora se llama @boludatos.ok; pedidos.py linea 84 todavia compara con el nombre viejo.
 15. 29/12 29/12 Absurdos 262 chicle, 263 cuñado y 264 milanesa: armados, control OK, con miniatura. ESPERAN OK de Valentín. Con su OK: canal.py publicar absurdo_chicle absurdo_cunado absurdo_milanesa (desde 1/1, 2/1 y 3/1, solo YouTube).
+16. 29/12 29/12 George (265) y el tordo (266): grabados, armados, control OK y con miniatura. ESPERAN OK de Valentin (no encolar). Propuesto: TikTok 3/1 y 4/1 19:00; YouTube e Instagram 13/1 y 14/1. Los lleva Duet.
+17. 29/12 29/12 Subtitulo viejo en la cola de YouTube/IG: 252, 254, 256, 258 y 260 ya rehechos en demo/plugin/<c>/video.mp4 (falta copiarlos a manual/ con el OK de Valentin); sin rehacer 247 248 244 233 230 227 229 224 231 215 235 249 251. No reemplazar sin su OK. Los lleva Duet.
