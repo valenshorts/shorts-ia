@@ -19,4 +19,7 @@ for(let i=0;i<Math.floor(END/PASO);i++){const t=+(i*PASO).toFixed(2);L=[];try{gl
  const V=new Map();for(const q of L)V.set(q.s+'|'+Math.round((q.c[0]+q.c[2])/90)+'|'+Math.round((q.c[1]+q.c[3])/90),q);const A=[...V.values()];
  for(const q of A){const[a,b,c,d]=q.c,w=c-a,al=d-b,vis=Math.max(0,Math.min(1080,c)-Math.max(0,a))*Math.max(0,Math.min(1920,d)-Math.max(0,b))/(w*al);if(vis>.25&&vis<.97)ver('c'+q.s,t,{tipo:'cortado',textos:[q.s],caja:q.c})}
  for(let m=0;m<A.length;m++)for(let n=m+1;n<A.length;n++){const p=A[m],q=A[n];if(p.s===q.s||(p.sub&&q.sub))continue;const w=Math.min(p.c[2],q.c[2])-Math.max(p.c[0],q.c[0]),al=Math.min(p.c[3],q.c[3])-Math.max(p.c[1],q.c[1]);if(w<=0||al<=0)continue;const ar=z=>(z[2]-z[0])*(z[3]-z[1]);if(w*al/Math.min(ar(p.c),ar(q.c))>.12)ver('p'+p.s+'|'+q.s,t,{tipo:'pisado',textos:[p.s,q.s],caja:[Math.min(p.c[0],q.c[0]),Math.min(p.c[1],q.c[1]),Math.max(p.c[2],q.c[2]),Math.max(p.c[3],q.c[3])]})}}
-O.push(...Object.values(abiertos));console.log(JSON.stringify(O.filter(q=>q.tipo==='error'||q.b-q.a>=.3).sort((a,b)=>a.a-b.a)))})();
+O.push(...Object.values(abiertos));
+// consejos absurdos (absu.js): ninguna toma de más de 1,3 s
+if(globalThis.ritmo){const R=globalThis.ritmo();for(let i=0;i<R.length-1;i++)if(R[i+1]-R[i]>1.3)O.push({tipo:'toma larga',a:R[i],b:R[i+1],textos:[(R[i+1]-R[i]).toFixed(2)+' s: partirla en dos'],caja:[0,0,1080,1920]});console.log('ritmo: '+(R.length-1)+' tomas, '+(R.at(-1)/(R.length-1)).toFixed(2)+' s cada una')}
+console.log(JSON.stringify(O.filter(q=>q.tipo==='error'||q.b-q.a>=.3).sort((a,b)=>a.a-b.a)))})();

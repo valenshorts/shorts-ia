@@ -277,7 +277,11 @@ def controlar(c, listo=False):
     v = corto_de(c)
     if not listo:
         v, _ = preparar(c, quiet=True)
-    P_ = json.loads(run('node', 'textos_nc.js', v).strip().splitlines()[-1])
+    sal = run('node', 'textos_nc.js', v).strip().splitlines()
+    P_ = json.loads(sal[-1])
+    for x in sal[:-1]:
+        if x.startswith('ritmo:'):       # consejos absurdos (absu.js)
+            print(x)
     mp4 = f'{M}/out_{v}.mp4' if os.path.exists(f'{M}/out_{v}.mp4') else f'{REPO}/demo/plugin/{c}/video.mp4'
     extra = []
     if os.path.exists(mp4):

@@ -512,7 +512,7 @@ def validar(carpetas, solo_guion=False):
         seg = len(texto.split()) / PALABRAS_SEG
         if solo_guion:
             print(f'{c}: dura unos {seg:.0f} s' + ('  → RECORTAR antes de dibujar (regla 35-55 s)' if seg > 55 else
-                  '  → alargar un poco (regla 35-55 s)' if seg < 35 else '  → bien, ya se puede dibujar'))
+                  '  → alargar un poco (regla 35-55 s)' if seg < 35 and sb.get('formato') != 'consejo' else '  → bien, ya se puede dibujar'))
         if seg > 58:
             E(f'dura unos {seg:.0f} s: pasa el minuto de los Shorts')
         elif seg > 50 or seg < 15:
@@ -524,6 +524,15 @@ def validar(carpetas, solo_guion=False):
         if sb.get('formato') == 'consejo':   # 23/12: arranca con el problema surrealista y putea al final de la frase
             if not any(norm(w) in {norm(i) for i in INSULTOS} for w in palabras(esc[0]['text'])):
                 A('el problema del consejo no putea al que mira')
+            # 29/12: versión rápida (reglas/consejos.md). "La mayoría" y "Esto es un error" son donde más gente se va
+            for s_ in esc:
+                if re.match(r'\W*esto es un error\W*$', s_['text'], re.I):
+                    A('"Esto es un error" en una escena aparte: es donde más gente se va. Pegar "Error." al final de "La mayoría…"')
+                m_ = re.match(r'\W*(la mayor[ií]a[^.!?]*)', s_['text'], re.I)
+                if m_ and len(palabras(m_[1])) > 8:
+                    A(f'"La mayoría…" tiene {len(palabras(m_[1]))} palabras (máx. 8)')
+            if seg > 26:
+                A(f'consejo de unos {seg:.0f} s: tiene que durar 18 a 26')
         elif not any(norm(w) in {norm(i) for i in INSULTOS} or norm(w) in {'forro', 'sorete', 'pajero', 'chanta'}
                    for w in palabras(frase1)):
             E('la primera frase tiene que pegar: dato fuerte + puteada (al protagonista o un llamado tipo "Escuchame, forro:"). '

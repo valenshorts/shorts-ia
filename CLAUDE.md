@@ -15,6 +15,7 @@ Los videos y voces que hagan falta se bajan solos.
 | Tarea | Archivo |
 |---|---|
 | Escribir un guion | `reglas/receta.md` y `reglas/guion.md` |
+| Consejo absurdo (guion y dibujo) | `reglas/consejos.md` |
 | Dibujar, sonido, armar, miniatura | `reglas/papel_nuevo.md` |
 | Programar o publicar, números, vuelta mensual | `reglas/publicar.md` |
 | Decisiones pendientes que dejó Duet | `TRASPASO_DUET.md` |

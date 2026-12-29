@@ -1,0 +1,7 @@
+{
+ "corto": "esp2",
+ "claves": ["espejo", "oso", "escoba", "chancho"],
+ "libs": ["cons", "wojt", "chan", "cons2", "perz", "glob", "espe", "absu"],
+ "tema": "e4db575f",
+ "frenadas": [["calmate", 0, -0.1, 1, 0], ["Tenia", 6, -0.1, null, 0]]
+}

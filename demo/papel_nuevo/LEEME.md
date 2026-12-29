@@ -89,7 +89,7 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 241 | consejo_suegra (sueg), YouTube e Instagram | tema cbc2b7e5 | tanda 25/12 |
 | 242 | consejo_gps (gps), YouTube e Instagram | tema 107c8120 | tanda 25/12 |
 | 243 | consejo_gimnasio (gimn), YouTube e Instagram | tema e97672ca | tanda 25/12 |
-| 244 | consejo_espejo (espe), YouTube e Instagram | tema b80b2fb9 | tanda 25/12 |
+| 244 | consejo_espejo (esp2; la primera versión es espe), YouTube | tema e4db575f | versión rápida 29/12 |
 | 245 | consejo_2026 (anio), YouTube e Instagram | tema d87e71f4 | tanda 25/12 |
 | 246 | mosca_nueva (mosc), clásico rehecho | Make Funk (59e9467f) | A |
 | 247 | cucaracha_nueva (cuc2), clásico rehecho | Secret Agent Rock (57cab530) | A |
@@ -117,6 +117,7 @@ Valentín (22/12, 22:56): el rape le encantó; seguir con la música libre (no g
 Ojo al terminar: medir el pico del mp4 ya armado (`ebur128=peak=true`); el leopardo salió en +0,2 y hubo que pasarle `alimiter=limit=0.78` solo al audio.
 
 ## Consejos absurdos (23/12)
+**Desde el 29/12 van en versión rápida: `reglas/consejos.md` y `2d/absu.js`.** Lo de abajo sirve para reusar piezas.
 Van 2 por día, solo a YouTube. `2d/cons.js` tiene lo que se repite: `espec` (el especialista del "Esto es un error"), `sil` (sombra viva), `calle`.
 Personajes para reusar: flamenco, semáforo y ventilador (`somb.js`); microondas, gallina, milanesa, licuadora, diván, playa y taxi (`micr.js`).
 En el html va `cons.js` antes de `<corto>.js`. `junta.sh <corto>` mezcla el sonido y arma el mp4 si los cuadros ya están filmados.
