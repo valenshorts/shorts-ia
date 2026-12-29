@@ -1,8 +1,8 @@
 {
  "partida": "gemini2",
- "n": 5,
+ "n": 6,
  "modelo": "gemini-4-helium",
- "jugada": "tirar 1b (ancho de basto)",
- "frase": "Llenalo tranquilo, acá te freno.",
- "pensamiento": "Tengo 1b, 12e y 10o. Gano primera con 1b y evito arriesgar puntos antes de ver qué trae en segunda."
+ "jugada": "cantar truco",
+ "frase": "¡Truco! Ahora pagás de contado.",
+ "pensamiento": "Gané primera y tengo 12 y 10. Si cantó envido capaz tiene bajas. Apuro con truco antes de tirar el rey."
 }
