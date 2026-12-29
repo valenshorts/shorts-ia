@@ -1674,6 +1674,7 @@ if __name__ == '__main__':
     elif cmd == 'guion':
         ok = validar(args, solo_guion=True)
         subprocess.run([sys.executable, os.path.join(REPO, 'virales.py'), 'guion'] + args, cwd=REPO)  # 29/12: puntaje contra lo que explotó
+        subprocess.run([sys.executable, os.path.join(REPO, 'variedad.py')] + args, cwd=REPO)  # 29/12: avisa si se parece a los últimos 10 (reglas/estructuras.md)
         sys.exit(0 if ok else 1)
     elif cmd == 'subir': subir(args, forzar)
     elif cmd in ('armar', 'publicar'): lanzar(args, cmd)

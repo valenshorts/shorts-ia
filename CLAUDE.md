@@ -14,7 +14,7 @@ Los videos y voces que hagan falta se bajan solos.
 ## Leer SOLO lo que toque
 | Tarea | Archivo |
 |---|---|
-| Escribir un guion | `reglas/receta.md` y `reglas/guion.md` |
+| Escribir un guion | `reglas/receta.md`, `reglas/guion.md` y `reglas/estructuras.md` |
 | Consejo absurdo (guion y dibujo) | `reglas/consejos.md` |
 | Dibujar, sonido, armar, miniatura | `reglas/papel_nuevo.md` |
 | Programar o publicar, números, vuelta mensual | `reglas/publicar.md` |

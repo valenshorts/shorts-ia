@@ -2,6 +2,7 @@
 
 Leer antes de escribir un guion, junto con **`reglas/receta.md`** (corta, se actualiza sola cada lunes con lo que explotó). Lo mecánico lo revisa
 `canal.py guion <c>`, que además le pone puntaje contra los virales y dice qué le falta. **Con menos puntos que la mediana de los virales, reescribir antes de dibujar.**
+Elegir una de las seis formas de **`reglas/estructuras.md`** y ponerla en `"estructura"` del bloque idea (29/12): los guiones venían saliendo todos iguales.
 Si la receta contradice algo de acá, mirar cuántos guiones la respaldan: "dudoso" no alcanza para cambiar una regla.
 
 ## Fórmula ganadora (08/12, pedido de Valentín: TODOS los videos nuevos así)
