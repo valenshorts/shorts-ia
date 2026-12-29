@@ -6,7 +6,7 @@ Instagram: IG_USER_ID + token (ig_token.enc, renovado cada mes por ig_token.yml;
 TikTok:    TIKTOK_CLIENT_KEY + TIKTOK_CLIENT_SECRET + tt_token.enc (refresh token cifrado; se crea con
            `python crosspost.py --tiktok-code CODIGO`). Queda en tus borradores de TikTok hasta que la app esté auditada.
 """
-import json, os, time, urllib.parse, urllib.request
+import json, os, re, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
