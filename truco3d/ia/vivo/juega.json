@@ -1,11 +1,5 @@
 {
- "partida": "gemini2",
- "n": 8,
- "modelo": "gemini-4-helium",
- "historia": [
-  "- turno 8: jugaste «tirar 10o (10 de oro)», dijiste «Matá esta si te da el cuero.»"
- ],
- "jugada": "tirar 10o (10 de oro)",
- "frase": "Matá esta si te da el cuero.",
- "pensamiento": "Tengo 12e y 10o. Gané primera: salgo con la baja y guardo el 12e para definir."
+ "partida": "gemini3",
+ "n": 0,
+ "modelo": "gemini-3.5-flash-lite"
 }
