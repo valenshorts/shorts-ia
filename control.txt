@@ -1,0 +1,4 @@
+OK    GEMINI3-M3.mp4 48 s
+OK    GEMINI3-M5.mp4 29 s
+OK    GEMINI3-M6.mp4 44 s
+OK    GEMINI3-M8.mp4 39 s
