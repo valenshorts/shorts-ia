@@ -44,6 +44,16 @@ const MINI={
 249:{v:'cala',w:'enamorado',c:'#5cc0ee',f:()=>cal(0,0,1.3,tq,{look:[2,2],lid:.35,boca:'grin',brow:14,brow2:4,rub:1,hA:[190,-150],hB:[-190,-150],enc:()=>{}})},
 250:{v:'paya',w:'¿mamá?',c:'#4cc3c0',f:()=>pp(0,0,1.75,tq,{f:1,look:[2,2],lid:.35,boca:'grin',brow:14,enc:()=>peluca(96,-84,.95)})},
 251:{v:'angu',w:'misterio',c:'#ffb65c',sale:1,fijo:[-20,90],k:.78,f:()=>an([[-160,1000],[-60,760],[110,560],[120,360],[30,180],[-6,60],[0,-60]],190,tq,{hs:1.55,look:[3,2],lid:.35,boca:'side',brow:14,brow2:-2,enc:()=>som(26,-78,1.02,-.08)})},
+252:{v:'esca',w:'calentito',c:'#ff8f6b',f:()=>esb(0,0,1.4,tq,{sha:0,look:[4,2],lid:.35,mad:.4,brow:12,boca:'grin',ca:.06,hum:1})},
+253:{v:'estr',w:'brillante',c:'#5cc0ee',f:()=>est(0,0,1.5,tq,{look:[2,2],lid:.3,boca:'risa',brow:14,rub:1})},
+254:{v:'pato',w:'cordobés',c:'#8fd08a',f:()=>pat(0,0,1.5,tq,{look:[4,2],lid:.35,brow:14,brow2:-2,boca:.2,enc:()=>boina()})},
+255:{v:'zang',w:'te amo',c:'#ff8fa8',f:()=>abe(0,0,1.5,tq,{vuela:0,look:[2,2],lid:.3,boca:'risa',brow:12,hA:[150,-60],hB:[-130,90],after:()=>corazon(175,-90,.8,'#e8303a',.15)})},
+256:{v:'pere',w:'mañana',c:'#6fc08a',f:()=>{prz(0,410,1.5,tq,{hA:[132,-250],hB:[-132,-250],fA:[120,250],fB:[-120,250],lid:.6,boca:'sonr',bs:1.2,look:[2,2]})}},
+257:{v:'jira',w:'petisa',c:'#ffc93c',sale:1,fijo:[0,-60],k:.85,f:()=>{jcue([[-90,1000],[-60,520],[0,60]],180,130,tq,{n:7});jcab(0,0,1.75,tq,{look:[2,6],lid:.35,brow:14,brow2:0,boca:'grin'})}},
+258:{v:'ura',w:'inquilino',c:'#b48cf0',f:()=>urf(0,0,1.6,tq,{e:{look:[2,2],lid:.35,brow:14,brow2:2,boca:'grin'},hA:[150,-130],hB:[-150,-130]})},
+259:{v:'pepi',w:'¿hay lugar?',c:'#4cc3c0',f:()=>pep(0,0,1.4,tq,{r:-.04,e:{lid:.35,look:[-4,2],boca:'side',brow:14,brow2:0}})},
+260:{v:'gota',w:'divino',c:'#ffb3cf',f:()=>got(0,0,1.8,tq,{der:.55,e:{look:[2,3],lid:.35,brow:10}})},
+261:{v:'poll',w:'cabezón',c:'#ff6b4a',f:()=>pol(0,0,1.6,tq,{w:1,mv:.2,ala:-.4})},
 };
 const ID=+new URLSearchParams(location.search).get('id'),M_=MINI[ID];
 const fit=(s,f,mx,z0)=>{let z=z0;do{ctx.font=f.replace('Z',z);if(ctx.measureText(s).width<=mx)break;z-=2}while(z>40);return z};

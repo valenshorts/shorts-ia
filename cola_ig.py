@@ -2,7 +2,7 @@
 
 24/12: Instagram copiaba a YouTube. Cuando YouTube bajó a 1 Short por día, Instagram bajó con él aunque TikTok
 siguiera con 3. Ahora un video entra a la cola apenas salió en YouTube O en TikTok, lo que pase primero.
-24/12 (Valentín): los consejos absurdos también van a Instagram, a prueba. "solo_youtube" ahora solo los saca de TikTok.
+29/12 (Valentín): los consejos absurdos ("solo_youtube") ya NO van a Instagram: 1,7 y 2,2 mil vistas contra ~16 mil del resto.
 Uso: python3 cola_ig.py            (muestra la cola)
      python3 cola_ig.py --decidir  (lo usa instagram.yml: escribe id=… en GITHUB_OUTPUT)"""
 import json, os, sys
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 AR = timezone(timedelta(hours=-3))
 MIN_ENTRE = 150      # minutos entre dos subidas
-MAX_DIA = 5          # subidas por día (hora AR): 3 bichos + 2 consejos absurdos
+MAX_DIA = 5          # subidas por día (hora AR): solo bichos, los consejos no van desde el 29/12
 DESDE, HASTA = 10, 25  # solo se publica de 10:00 a 01:00 AR (25 = 1 de la madrugada)
 
 
@@ -59,7 +59,7 @@ def pendientes(ahora=None):
     r = []
     for k, t in salio.items():
         i = ideas.get(k)
-        if (t > ahora or k in ig or k in nunca or not i or i.get("largo") or i.get("pausa")
+        if (t > ahora or k in ig or k in nunca or not i or i.get("largo") or i.get("pausa") or i.get("solo_youtube")
                 or fail.get(k, {}).get("n", 0) >= 3):
             continue
         r.append((k, t))
@@ -78,7 +78,7 @@ def exactos(ahora):
     """[(id, hora)] con hora exacta ("publicar_ar" en ideas.json) que falta subir a Instagram, de las últimas 24 h en adelante."""
     ig, fail = leer("ig_done.json", {}), leer("ig_fail.json", {})
     r = [(str(i["id"]), datetime.strptime(i["publicar_ar"], "%Y-%m-%d %H:%M").replace(tzinfo=AR))
-         for i in leer("ideas.json", []) if i.get("publicar_ar")]
+         for i in leer("ideas.json", []) if i.get("publicar_ar") and not i.get("solo_youtube")]
     return sorted([(k, t) for k, t in r if k not in ig and fail.get(k, {}).get("n", 0) < 3
                    and t > ahora - timedelta(hours=24)], key=lambda x: x[1])
 

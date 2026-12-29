@@ -44,8 +44,8 @@ público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana,
   hizo ~10 mil de mediana contra ~70 mil del resto, y medusa y zángano casi no salieron en Para ti. Es una sospecha, no está
   probado (ácaros y avispa hicieron 50 y 44 mil). El insulto sigue en la voz y en el video. `validar` da ERROR si aparece.
 - **El fuerte del día va a las 13:00** (prueba de una semana desde el 28/12; antes 19:00): `TT_FUERTE` en canal.py.
-- **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van a YouTube **y a Instagram** (24/12, Valentín, a prueba),
-  **a TikTok no**: llevan `"solo_youtube": true` en el bloque idea, que hoy significa "no va a TikTok" (`tt plan` los saltea). Son lo más visto en YouTube y de lo menos visto en Instagram.
+- **YouTube: 3 Shorts por día** = 1 bicho + **2 consejos absurdos**. Los consejos van **solo a YouTube** (29/12, Valentín: se sacaron de Instagram),
+  **a TikTok no**: llevan `"solo_youtube": true` en el bloque idea: no van a TikTok (`tt plan` los saltea) ni a Instagram (`cola_ig.py` los saltea). Son lo más visto en YouTube y de lo menos visto en Instagram.
   **25/12: horarios fijos 09:30, 14:30 y 21:30** (`publish_slots_ar`). Primero sale lo que toca por `"desde"`; si queda un horario
   vacío, `adelantables()` de generate.py lo llena con lo que ya salió en TikTok, sin esperar su `"desde"`. No hace falta tocar fechas.
   **29/12: el orden lo decide `en_orden()`** (generate.py): primero lo más atrasado (cuándo salió en TikTok o su `"desde"`, lo que pase antes), y

@@ -97,16 +97,16 @@ Copiar `2d/`, `sonido/` y `musica/` a un taller (`/home/claude/m`, `/home/claude
 | 249 | calamar_nuevo (cala), clásico rehecho, en cola | Pirates libertaires (Komiku) (858efd34) | A |
 | 250 | pez_payaso_nuevo (paya), clásico rehecho, en cola | Sambaal (Malaventura) (2d865ba9) | A |
 | 251 | anguila_nueva (angu), clásico rehecho, en cola | High on Loungin' (Wax Lyricist) (53597ace) | A |
-| 252 | escarabajo_nuevo (esca), clásico rehecho, SIN ENCOLAR | Western ShowDown (HoliznaCC0) (813bf2df) | A |
-| 253 | estrella_nueva (estr), clásico rehecho, SIN ENCOLAR | Surfing (Komiku) (3115cf23) | A |
-| 254 | pato_nuevo (pato), clásico rehecho, SIN ENCOLAR | Balkan Gypsy Party (John Bartmann) (d87e71f4) | A |
-| 255 | zangano_nuevo (zang), clásico rehecho, SIN ENCOLAR | Breeze Funk (Malaventura) (a83d0dcc) | A |
-| 256 | perezoso_nuevo (pere), clásico rehecho, SIN ENCOLAR | Lost In The Jungle (HoliznaCC0) (d8b110b4) | A |
-| 257 | jirafa_nueva (jira), clásico rehecho, SIN ENCOLAR | Bouncy Gypsy Beats (John Bartmann) (170fd4e9) | A |
-| 258 | moscardon_nuevo (ura), clásico rehecho, SIN ENCOLAR | Shake Dem Hips (Irockus) (ca8600d5) | A |
-| 259 | pepino_nuevo (pepi), clásico rehecho, SIN ENCOLAR | Back In The 80s (HoliznaCC0) (e97672ca) | A |
-| 260 | pez_gota_nuevo (gota), clásico rehecho, SIN ENCOLAR | Bohemian Groove (HoliznaCC0) (b80b2fb9) | A |
-| 261 | pollo_mike_nuevo (poll), clásico rehecho, SIN ENCOLAR | Dirty shoes blues (Loyalty Freak Music) (aac366cb) | A |
+| 252 | escarabajo_nuevo (esca), clásico rehecho, en cola | Western ShowDown (HoliznaCC0) (813bf2df) | A |
+| 253 | estrella_nueva (estr), clásico rehecho, en cola | Surfing (Komiku) (3115cf23) | A |
+| 254 | pato_nuevo (pato), clásico rehecho, en cola | Balkan Gypsy Party (John Bartmann) (d87e71f4) | A |
+| 255 | zangano_nuevo (zang), clásico rehecho, en cola | Breeze Funk (Malaventura) (a83d0dcc) | A |
+| 256 | perezoso_nuevo (pere), clásico rehecho, en cola | Lost In The Jungle (HoliznaCC0) (d8b110b4) | A |
+| 257 | jirafa_nueva (jira), clásico rehecho, en cola | Bouncy Gypsy Beats (John Bartmann) (170fd4e9) | A |
+| 258 | moscardon_nuevo (ura), clásico rehecho, en cola | Shake Dem Hips (Irockus) (ca8600d5) | A |
+| 259 | pepino_nuevo (pepi), clásico rehecho, en cola | Back In The 80s (HoliznaCC0) (e97672ca) | A |
+| 260 | pez_gota_nuevo (gota), clásico rehecho, en cola | Bohemian Groove (HoliznaCC0) (b80b2fb9) | A |
+| 261 | pollo_mike_nuevo (poll), clásico rehecho, en cola | Dirty shoes blues (Loyalty Freak Music) (aac366cb) | A |
 | 211 | pingüino | Make Funk (HoliznaCC0) | D |
 
 Los temas salen de github.com/SoundSafari/CC0-1.0-Music (`musica/sel.json`, 35 analizados en `oye.json`). La licencia CC0 figura en esa colección;
@@ -144,7 +144,7 @@ Si la sílaba tónica queda grave y pareja y el tono salta en la última, suena 
 Criterio: 100 mil vistas o más en TikTok o en Instagram. Son videos NUEVOS (id y carpeta propios, base `<carpeta>_2612`); los viejos no se borran.
 En cola de YouTube/Instagram: 246 mosca (28/12), 247 cucaracha (29/12), 248 panda (30/12), 249 calamar (7/1), 250 pez payaso (8/1), 251 anguila (9/1). OK de Valentín 26/12.
 TikTok de esos seis: cuando avise que prendió la compu (mosca 28/12 19:00, cucaracha 1/1 19:00, panda 2/1 19:00, calamar 2/1 13:00, pez payaso 3/1 13:00, anguila 4/1 13:00).
-**Los 13 clásicos están hechos.** SIN ENCOLAR NI PROGRAMAR hasta que Valentín los vea y diga que sí: 252 escarabajo, 253 estrella, 254 pato, 255 zángano, 256 perezoso, 257 jirafa, 258 moscardón (ura), 259 pepino, 260 pez gota, 261 pollo Mike.
+**Los 13 clásicos están hechos.** 29/12: Valentín aprobó 252 a 261; en cola de YouTube/Instagram del 5/1 al 14/1 (uno por día, en el orden de la propuesta) con miniatura C. FALTA programarlos en TikTok (preguntarle antes qué Chrome usar): 252 escarabajo, 253 estrella, 254 pato, 255 zángano, 256 perezoso, 257 jirafa, 258 moscardón (ura), 259 pepino, 260 pez gota, 261 pollo Mike.
 Propuesta (TikTok 13:00, uno por día; YouTube/IG): escarabajo 5/1 y 10/1, estrella 6/1 y 11/1, perezoso 7/1 y 12/1, zángano 8/1 y 13/1, ura 9/1 y 14/1, jirafa 10/1 y 15/1, pez gota 11/1 y 16/1, pepino 12/1 y 17/1, pato 13/1 y 18/1 (lejos del pato viejo del 27/12), pollo Mike 14/1 y 19/1. TikTok deja programar hasta 10 días para adelante.
 Para encolar: copiar demo/plugin/<c>/video.mp4 a manual/<id>.mp4 y agregar la idea del storyboard a ideas.json con "id" y "desde" (como el commit 80801ce).
 Dibujos nuevos para reusar: jirz.js (jirafa, vértebra, corazón, perro verde), uraz.js (moscardón, larva, mosquito, piel en corte, Sudamérica, valija, panceta), pepz.js (pepino, pez perla, pez grande, faroles, billetes), gotz.js (pez gota, pez normal, urna, submarino, red), polz.js (pollo sin cabeza, cabeza suelta, granjero, gotero, jeringa, micro).

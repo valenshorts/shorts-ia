@@ -283,73 +283,63 @@
     ]
   },
   "252": {
-    "t": 1.75,
+    "estilo": "C",
     "texto": [
-      "TE HIERVE",
-      "LA CARA"
+      "calentito"
     ]
   },
   "253": {
-    "t": 1.7,
+    "estilo": "C",
     "texto": [
-      "NO TIENE",
-      "CEREBRO"
+      "brillante"
     ]
   },
   "254": {
-    "t": 4.4,
+    "estilo": "C",
     "texto": [
-      "¿CUÁNTO",
-      "LE MIDE?"
+      "cordobés"
     ]
   },
   "255": {
-    "t": 2.6,
+    "estilo": "C",
     "texto": [
-      "UNA SOLA",
-      "VEZ Y CHAU"
+      "te amo"
     ]
   },
   "256": {
-    "t": 19.3,
+    "estilo": "C",
     "texto": [
-      "¿TODO ESO",
-      "HIZO?"
+      "mañana"
     ]
   },
   "257": {
-    "t": 14.6,
+    "estilo": "C",
     "texto": [
-      "¡QUÉ LENGUA",
-      "NEGRA!"
+      "petisa"
     ]
   },
   "258": {
-    "t": 19.6,
+    "estilo": "C",
     "texto": [
-      "INQUILINO",
-      "BAJO LA PIEL"
+      "inquilino"
     ]
   },
   "259": {
-    "t": 18.6,
+    "estilo": "C",
     "texto": [
-      "LE ALQUILA",
-      "LA COLA"
+      "¿hay lugar?"
     ]
   },
   "260": {
-    "t": 0.9,
+    "estilo": "C",
     "texto": [
-      "ES FEO POR",
-      "TU CULPA"
+      "divino"
     ]
   },
   "261": {
-    "t": 16.9,
+    "estilo": "C",
     "texto": [
-      "SIN CABEZA",
-      "Y CANCHERO"
+      "cabezón"
     ]
   }
 }
