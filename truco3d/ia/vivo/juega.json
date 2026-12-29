@@ -1,14 +1,15 @@
 {
  "partida": "gemini3",
- "n": 4,
+ "n": 5,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
   "- turno 2: jugaste «cantar truco», dijiste «¡Truco!»",
   "- turno 3: jugaste «cantar truco», dijiste «¡Truco! Arrancamos de nuevo.»",
-  "- turno 4: jugaste «no quiero», dijiste «No quiero, es tuyo.»"
+  "- turno 4: jugaste «no quiero», dijiste «No quiero, es tuyo.»",
+  "- turno 5: jugaste «cantar envido», dijiste «¡Envido!»"
  ],
- "jugada": "no quiero",
- "frase": "No quiero, es tuyo.",
- "pensamiento": "Tengo 20 de tanto, no me da para el real envido. Mejor cedo esos puntos."
+ "jugada": "cantar envido",
+ "frase": "¡Envido!",
+ "pensamiento": "Tengo 27 de tanto con dos copas. El mano tiró callado, aprovecho y le canto envido."
 }
