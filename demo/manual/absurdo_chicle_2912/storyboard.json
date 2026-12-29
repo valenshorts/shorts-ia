@@ -1,0 +1,240 @@
+{
+ "id": "262",
+ "title": "Tiraste un chicle en la vereda",
+ "nota": "Absurdo, versión rápida (29/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Tiraste un chicle en la vereda, forro. Mirá lo que hiciste."
+  },
+  {
+   "key": "paloma",
+   "text": "Lo pisó una paloma. Ahora la paloma mide doce metros."
+  },
+  {
+   "key": "obelisco",
+   "text": "Se sentó arriba del Obelisco. Cree que es un huevo. Lo está empollando."
+  },
+  {
+   "key": "bebe",
+   "text": "Nació un obelisquito. Tiene hambre y come colectivos. El sesenta, con papas."
+  },
+  {
+   "key": "pareja",
+   "text": "Ya hay una pareja de obelisquitos. Piden una pileta."
+  },
+  {
+   "key": "cierre",
+   "text": "Y todo por no caminar dos metros hasta el tacho, sorete."
+  }
+ ],
+ "keywords": [
+  "paloma",
+  "Obelisco",
+  "obelisquito"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Tiraste un chicle en la vereda",
+  "yt_title": "Tiraste un chicle y mirá lo que pasó 🐦",
+  "narration": "Tiraste un chicle en la vereda, forro. Mirá lo que hiciste. Lo pisó una paloma. Ahora la paloma mide doce metros. Se sentó arriba del Obelisco. Cree que es un huevo. Lo está empollando. Nació un obelisquito. Tiene hambre y come colectivos. El sesenta, con papas. Ya hay una pareja de obelisquitos. Piden una pileta. Y todo por no caminar dos metros hasta el tacho, sorete.",
+  "scenes": [
+   {
+    "image": "cartoon tiraste un chicle en la "
+   }
+  ],
+  "tags": [
+   "chicle",
+   "paloma",
+   "obelisco",
+   "humor argentino"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [],
+  "question": "¿Qué otra pavada puede terminar en desastre?",
+  "desde": "2027-01-01",
+  "descripcion": "Un chicle, una paloma de doce metros y un Obelisco bebé con hambre. La próxima, usá el tacho.",
+  "solo_youtube": true
+ },
+ "formato": "consejo"
+}
