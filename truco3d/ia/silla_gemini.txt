@@ -1,10 +1,9 @@
+# 29/12: gemini-4-helium anda gratis pero da 20 pedidos por día (los 503 también cuentan): gemini2 se cortó en la mano 3.
 MODO=jugar
-MODELO=gemini-4-helium
-PARTIDA=gemini2
+MODELO=gemini-3.5-flash-lite
+PIENSA=high
+PARTIDA=gemini3
 RAMA_MESA=claude/project-thread-lyjwcx
 RAMA_SILLA=claude/project-thread-lyjwcx
 UNO="Opus 5.6=claude-opus-5-6"
-DOS="Gemini 4=gemini-4-helium"
-# corrida 2
-# corrida 3
-# corrida 4
+DOS="Gemini=gemini-3.5-flash-lite"

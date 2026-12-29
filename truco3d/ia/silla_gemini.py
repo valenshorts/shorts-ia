@@ -25,7 +25,7 @@ def api(ruta, datos=None):
 def preguntar(modelo, sistema, texto):
     r = api(f"models/{modelo}:generateContent", {
         "systemInstruction": {"parts": [{"text": sistema}]}, "contents": [{"role": "user", "parts": [{"text": texto}]}],
-        "generationConfig": {"responseMimeType": "application/json", "responseSchema": ESQUEMA}})
+        "generationConfig": {"responseMimeType": "application/json", "responseSchema": ESQUEMA, **({"thinkingConfig": {"thinkingLevel": os.environ["PIENSA"]}} if os.environ.get("PIENSA") else {})}})
     d = json.loads("".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought")))
     return {c: str(d.get(c, "")).strip() for c in CAMPOS}
 
