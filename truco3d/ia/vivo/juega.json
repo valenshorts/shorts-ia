@@ -1,8 +1,8 @@
 {
  "partida": "gemini2",
- "n": 2,
+ "n": 3,
  "modelo": "gemini-4-helium",
  "jugada": "no quiero",
- "frase": "No quiero, llevátelo.",
- "pensamiento": "Tengo 7 de tanto y ya tiré el 12; es mano 1, no vale arriesgar puntos al pedo."
+ "frase": "No quiero, hoy no compro.",
+ "pensamiento": "Perdí la primera y me queda 1o y 7b; necesito ganar dos seguidas y el 7b es poco."
 }
