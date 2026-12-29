@@ -1,0 +1,98 @@
+name: Truco 1 contra 1 (shorts verticales)
+# Shorts verticales (1080x1920) de un partido mano a mano, TERMINADOS: render, montaje, sonido del largo, portada y control.
+# Se lanza con `truco.py lanzar <partido> shorts`, que cambia truco3d/duo/shorts.txt (PARTIDO=..., LUGAR=..., y opcional DE=<run> para
+# tomar los cuadros de esa corrida y rehacer solo el montaje, IDS="..." para armar solo algunos). El sonido sale del largo que está en
+# truco3d/canal/videos/<PARTIDO>.mp4 (entero o en partes). Deja mp4, jpg y control.txt en la rama render-1v1-shorts-<partido>;
+# se bajan con `truco.py traer <partido>`. No publica nada.
+on:
+  push:
+    branches: ["truco-1v1-*", "claude/**"]
+    paths: [truco3d/duo/shorts.txt]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: truco-1v1-shorts-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  VERT: "1"
+jobs:
+  leer:
+    runs-on: ubuntu-24.04
+    outputs: {de: "${{ steps.x.outputs.de }}", ids: "${{ steps.x.outputs.ids }}", partido: "${{ steps.x.outputs.partido }}", lugar: "${{ steps.x.outputs.lugar }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d/duo, filter: "blob:none"}
+      - id: x
+        run: |
+          . truco3d/duo/shorts.txt; echo "de=$DE" >> $GITHUB_OUTPUT; echo "partido=$PARTIDO" >> $GITHUB_OUTPUT; echo "lugar=$LUGAR" >> $GITHUB_OUTPUT
+          echo "ids=$(IDS="$IDS" python3 -c "import json,os;x=os.environ['IDS'].split() or [c['id'] for c in json.load(open('truco3d/duo/shorts_$PARTIDO.json'))];print(json.dumps(x))")" >> $GITHUB_OUTPUT
+  render:
+    needs: leer
+    if: needs.leer.outputs.de == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env: {PARTIDO: "${{ needs.leer.outputs.partido }}", LUGAR: "${{ needs.leer.outputs.lugar }}"}
+    strategy:
+      fail-fast: false
+      max-parallel: 14          # GitHub da 20 máquinas a la vez: las otras quedan para las subidas diarias
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d/duo, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 28)
+        run: |
+          set -o pipefail; git sparse-checkout set --no-cone '/truco3d/' '!/truco3d/canal/videos/' "/demo/truco/$PARTIDO/voces/" "/demo/truco/$PARTIDO/retratos/" '/demo/truco/sonidos/'
+          V=demo/truco/$PARTIDO/voces; R="python3 truco3d/duo/shorts.py $V r"; mkdir -p r
+          [ ${{ matrix.k }} != 0 ] || $R probar
+          if [ ${{ matrix.k }} = 1 ] && [ ! -d demo/truco/$PARTIDO/retratos ]; then VERT= python3 truco3d/duo/partido.py $V ret retratos | sed '/Saved/d'; cp ret/ret_*.png r/; fi
+          $R fondos ${{ matrix.k }}/28 | sed '/Saved/d'
+          ANCHO=900 MUESTRAS=14 $R actores ${{ matrix.k }}/28 | sed '/Saved/d'
+          N=$(python3 -c "import json;print(len(json.load(open('truco3d/duo/shorts_$PARTIDO.json'))))")
+          [ ${{ matrix.k }} -ge $N ] || python3 truco3d/duo/portadas.py $V r/p render ${{ matrix.k }}/$N | sed '/Saved/d'
+      - uses: actions/upload-artifact@v4
+        with: {name: "v-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
+  montaje:
+    needs: [leer, render]
+    if: always() && !cancelled() && needs.leer.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {PARTIDO: "${{ needs.leer.outputs.partido }}", LUGAR: "${{ needs.leer.outputs.lugar }}", ID: "${{ matrix.id }}"}
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.leer.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: truco3d/duo, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "v-*", path: r, merge-multiple: true, run-id: "${{ needs.leer.outputs.de || github.run_id }}", github-token: "${{ github.token }}"}
+      - run: |
+          M=$(echo $PARTIDO | tr a-z A-Z); git sparse-checkout set --no-cone '/truco3d/' '!/truco3d/canal/videos/' "/truco3d/canal/videos/$M.mp4*" '/fonts/' "/demo/truco/$PARTIDO/voces/" "/demo/truco/$PARTIDO/retratos/" '/demo/truco/sonidos/'
+          V=demo/truco/$PARTIDO/voces; [ ! -d demo/truco/$PARTIDO/retratos ] || export RETRATOS=demo/truco/$PARTIDO/retratos
+          L=truco3d/canal/videos/$M.mp4; [ -f $L ] || cat $L.part* > /tmp/largo.mp4; [ ! -f $L ] || cp $L /tmp/largo.mp4
+          python3 truco3d/duo/shorts.py $V r montar $ID /tmp/largo.mp4
+          FONDOS=r/f python3 truco3d/duo/portadas.py $V r/p armar fonts/Montserrat.ttf $ID
+          mkdir s; mv r/$ID.mp4 s/; cp r/p/$ID.jpg s/
+          python3 truco3d/truco.py control s/$ID.mp4 --hoja s/problemas_$ID.jpg | tee s/control_$ID.txt || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "s-${{ matrix.id }}", path: s/, retention-days: 5, compression-level: 0}
+  guardar:
+    needs: [leer, montaje]
+    if: always() && !cancelled() && needs.montaje.result == 'success'
+    runs-on: ubuntu-24.04
+    env: {PARTIDO: "${{ needs.leer.outputs.partido }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s-*", path: sal, merge-multiple: true}
+      - run: |
+          cd sal && cat control_*.txt > control.txt && rm control_*.txt && cat control.txt && ls -la
+          git init -q -b render-1v1-shorts-$PARTIDO && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Shorts verticales de $PARTIDO (sin publicar)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-1v1-shorts-$PARTIDO

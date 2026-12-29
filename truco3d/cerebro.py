@@ -8,7 +8,7 @@ Dos piezas:
 2) Probabilidades de la mano: P(gano el envido) y P(gano las bazas), sorteando cientos de manos posibles del
    rival con las cartas que no vi (Monte Carlo), y jugándolas con la misma política de cartas.
 """
-import functools, random
+import functools, random, zlib
 
 PALOS = "oceb"
 NUMS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
@@ -22,6 +22,12 @@ def rank(c):
     if c in esp:
         return esp[c]
     return {3: 10, 2: 9, 1: 8, 12: 7, 11: 6, 10: 5, 7: 4, 6: 3, 5: 2, 4: 1}[num(c)]
+
+def al_ultimo_4(nb, rivales):
+    """Regla de Valentín (16/12 y 26/12): al último 4 no se le canta truco (ni retruco ni vale cuatro). Si en la tercera
+    baza los rivales ya tiraron todos y lo mejor que pusieron es un 4, se tira la carta y listo.
+    nb: bazas terminadas; rivales: la carta que tiró cada rival en esta baza (None si todavía no tiró)."""
+    return nb == 2 and all(rivales) and max(rank(c) for c in rivales) == 1
 
 def envido(m):
     v = lambda c: 0 if num(c) >= 10 else num(c)
@@ -102,7 +108,7 @@ def p_envido(rng, mias, vistas, soy_mano, filtro=None):
 def filtro_canto(canto, mentiroso):
     """Qué envido es creíble que tenga el que cantó (con un poco de margen para la mentira)."""
     piso = {"ENVIDO": 24, "ENVIDO ENVIDO": 27, "REAL ENVIDO": 26, "FALTA ENVIDO": 28}.get(canto, 0)
-    rnd = random.Random(hash((canto, mentiroso)) & 0xffff)
+    rnd = random.Random(zlib.crc32(f"{canto}|{mentiroso}".encode()) & 0xffff)   # hash() de str cambia en cada corrida
     return lambda m: envido(m) >= piso or rnd.random() < mentiroso
 
 def resolver(b, mano):

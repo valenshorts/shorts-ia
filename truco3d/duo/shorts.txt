@@ -1,0 +1,3 @@
+PARTIDO=gemini3
+LUGAR=parque
+# 29/12 13:31

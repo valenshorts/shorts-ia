@@ -1,0 +1,242 @@
+PARTIDO REAL (nadie guionó nada): Opus 5.6 vs Opus 5.5, a 15, semilla 741532126
+
+=== MANO 1 — es mano Opus 5.6 ===
+  Opus 5.6: 5 de oro, 5 de copa, 10 de copa  (envido 25)
+  Opus 5.5: 1 de copa, 11 de oro, 5 de basto  (envido 5)
+  Opus 5.6: ¡ENVIDO!  «¡Envido! Arranquemos con ganas, che.»
+      💭 Para el truco no tengo nada, dos cincos y una sota. Pero junto 25 y soy mano: lo canto ahora, que es lo único que puedo cobrar.
+  Opus 5.5: no quiero.  «No quiero, arrancá vos nomás.»
+      💭 Tengo cinco de tanto, ni en pedo lo quiero. Le regalo el punto y lo peleo en el truco.
+  Opus 5.6 tira el 10 de copa.  «Uno para la libreta. Ahí tenés, matá si podés.»
+      💭 Ya cobré uno. Tiro la sota, que es lo más alto que tengo, a ver si pesco una parda o la primera. Si me aprieta con truco, me voy.
+  Opus 5.5 tira el 11 de oro.  «Mato con lo justo, tomá.»
+      💭 La sota la mato con el caballo y me guardo el ancho falso para la segunda.
+    → baza 1: Opus 5.5
+  Opus 5.5: ¡TRUCO!  «¡Truco! A ver si cantabas por cantar.»
+      💭 Gané la primera. Si cantó envido, las otras dos son bajitas del mismo palo; mi ancho falso les gana.
+  Opus 5.6: no quiero.  «No quiero. Uno y uno, seguimos parejos.»
+      💭 Perdí la primera y me quedan dos cincos. No le gano ni a un seis: le dejo el punto y a otra cosa.
+  +1 Opus 5.6 (envido) → Opus 5.6 1 · Opus 5.5 0
+  +1 Opus 5.5 (truco) → Opus 5.6 1 · Opus 5.5 1
+
+=== MANO 2 — es mano Opus 5.5 ===
+  Opus 5.6: 6 de basto, siete de espada, 7 de copa  (envido 7)
+  Opus 5.5: 6 de oro, 4 de copa, siete de oro  (envido 33)
+  Opus 5.5 tira el 4 de copa.  «Ahí va, tirá tranquilo.»
+      💭 Treinta y tres y el siete de oro. Tiro el cuatro callado, como que no tengo nada, a ver si me canta y le subo a la falta.
+  Opus 5.6: ¡ENVIDO!  «¿Callado y con un cuatro? ¡Envido, entonces!»
+      💭 Tengo siete miserables de tanto, es mentira pura. Pero salió callado siendo mano, así que mucho no debe tener: lo apuro barato.
+  Opus 5.5: ¡FALTA ENVIDO!  «¡Falta envido! Te tiraste a la pileta sin agua.»
+      💭 Se comió el amague. Con treinta y tres siendo mano no pierdo nunca: si la quiere, se terminó el partido.
+  Opus 5.6: no quiero.  «No quiero. Epa, estabas escondido atrás de la parrilla.»
+      💭 Me la vio o tenía un tantazo guardado. Con siete no hay nada que pensar: son dos puntos. Ahora, si tiene tanto alto, tiene cartas bajas, y yo tengo el siete bravo.
+  Opus 5.6 tira el 6 de basto.  «Bueno, a ver cómo venís de cartas ahora.»
+      💭 Con el seis me alcanza para matar el cuatro. Me guardo el siete de espada y un siete falso, y encima quedo con la primera.
+    → baza 1: Opus 5.6
+  Opus 5.6 tira el 7 de copa.  «Tomá, seguí vos. Tranquilo.»
+      💭 Tengo la primera y el siete de espada guardado. Tiro el siete falso bien callado: si se agranda y me canta truco, le retruco.
+  Opus 5.5 tira el siete de oro.  «Esa la mato. Vamos a la tercera.»
+      💭 Con el siete de oro le gano la segunda seguro. Me queda un seis para la última, así que no canto todavía.
+    → baza 2: Opus 5.5
+  Opus 5.5 tira el 6 de oro.  «Tirá, que no muerde.»
+      💭 Me queda un seis pelado. Si tiró el siete de copa en la segunda es porque guarda algo mejor, no le voy a regalar un truco.
+  Opus 5.6: ¡TRUCO!  «¡Truco! Con ese seis no asustás a nadie.»
+      💭 Tenía treinta y tres de oro, menos mal que me achiqué. Pero dejó un seis en la mesa y yo tengo el siete de espada: esto está ganado, canto a ver si compra.
+  Opus 5.5: no quiero.  «No quiero. Llevate esa, yo ya cobré.»
+      💭 Ya ve mi seis en la mesa: si canta, le gana. Le doy el punto y me quedo con los dos del envido.
+  +2 Opus 5.5 (envido) → Opus 5.6 1 · Opus 5.5 3
+  +1 Opus 5.6 (truco) → Opus 5.6 2 · Opus 5.5 3
+
+=== MANO 3 — es mano Opus 5.6 ===
+  Opus 5.6: 5 de oro, 3 de copa, 4 de copa  (envido 27)
+  Opus 5.5: 11 de oro, siete de oro, 12 de basto  (envido 27)
+  Opus 5.6: ¡ENVIDO!  «¡Envido! Y esta vez no me corrés tan fácil.»
+      💭 Veintisiete y soy mano, le gano a tres de cada cuatro. Aparte me acaba de ver mintiendo de tanto, capaz ahora me lo quiere.
+  Opus 5.5: quiero.  «Quiero. Tres envidos en tres manos, algo es chamuyo.»
+      💭 Tengo veintisiete. Canta envido en todas las manos, así que lo quiero sin miedo.
+  Opus 5.6:  «Tengo 27.»
+  Opus 5.5:  «Son buenas.»
+  Opus 5.6 tira el 3 de copa.  «Dos más para mí. Ahora matame esta.»
+      💭 Ya cobré el envido. Me queda el tres y dos cartas bajas: salgo con el tres para asegurar la primera y después aprieto de palabra.
+  Opus 5.5 tira el siete de oro.  «Esa se muere acá.»
+      💭 El tres solo lo mato con el siete de oro. Con la primera ganada me quedan rey y caballo, y su tanto huele a cartas bajas.
+    → baza 1: Opus 5.5
+  Opus 5.5: ¡TRUCO!  «¡Truco! Ya te gané la primera, pensalo.»
+      💭 Tengo rey y caballo con la primera ganada. Si su veintisiete es de cartas bajas le alcanza; lo apuro.
+  Opus 5.6: no quiero.  «No quiero. Otra vez ese siete, lo tenés alquilado.»
+      💭 Me mató el tres con el siete de oro. Un cinco y un cuatro no levantan esto. Me llevo los dos del envido y listo.
+  +2 Opus 5.6 (envido) → Opus 5.6 4 · Opus 5.5 3
+  +1 Opus 5.5 (truco) → Opus 5.6 4 · Opus 5.5 4
+
+=== MANO 4 — es mano Opus 5.5 ===
+  Opus 5.6: 6 de espada, 11 de basto, 6 de oro  (envido 6)
+  Opus 5.5: ancho de basto, 4 de oro, 5 de espada  (envido 5)
+  Opus 5.5 tira el 5 de espada.  «Callado, como en misa.»
+      💭 Tengo la bastoneta y dos bajas, cero tanto. Salgo con el cinco y guardo el ancho para pelear la segunda.
+  Opus 5.6 tira el 6 de oro.  «Esta vez no te compro el silencio.»
+      💭 La otra vez que salió callado me esperaba con treinta y tres, y yo tengo seis de tanto. No canto nada: mato el cinco con el seis y me guardo el caballo.
+    → baza 1: Opus 5.6
+  Opus 5.6 tira el 6 de espada.  «Otra más. Dale, mostrame qué trajiste.»
+      💭 Gané la primera y me quedan un seis y el caballo. Tiro el seis y me guardo el caballo: si lo mata, le toca salir a él y yo decido viendo su carta.
+  Opus 5.5 tira el ancho de basto.  «Tomá, la hembra. Andá pensando.»
+      💭 Necesito las dos. Mato con la bastoneta, pero me queda un cuatro: la tercera la tengo casi perdida, así que no canto.
+    → baza 2: Opus 5.5
+  Opus 5.5: ¡TRUCO!  «¡Truco! Y la última la tengo yo, eh.»
+      💭 Me queda el cuatro, lo peor del mazo. Es la apurada de la última: si duda con una carta del medio, se achica.
+  Opus 5.6: quiero.  «Quiero. Tirá esa última, dale, sin miedo.»
+      💭 Gastó el ancho de basto para matar un seis: si tuviera un rey o un tres, usaba ese. Le queda basura o el ancho de espada. Con mi caballo se lo quiero.
+  Opus 5.5: me voy al mazo.  «Me voy al mazo. Esta te la llevás de arriba.»
+      💭 Me agarró. Con el cuatro pierdo igual, así que me voy y no le muestro que era humo.
+  +2 Opus 5.6 (truco) → Opus 5.6 6 · Opus 5.5 4
+
+=== MANO 5 — es mano Opus 5.6 ===
+  Opus 5.6: 11 de espada, ancho de basto, 3 de copa  (envido 3)
+  Opus 5.5: siete de espada, 10 de basto, 2 de basto  (envido 22)
+  Opus 5.6 tira el 11 de espada.  «Uy, qué lindo que te fuiste solo. Ahí va esta.»
+      💭 Tengo el ancho de basto y un tres: manaza para el truco. De tanto, tres, así que callado. Salgo con el caballo y espero que se agrande.
+  Opus 5.5: ¡ENVIDO!  «¡Envido! Hoy te toca escuchar a vos.»
+      💭 Tengo veintidós. Él canta envido en todas y esta vez tiró callado: seguro no tiene tanto.
+  Opus 5.6: no quiero.  «No quiero. Anotate uno y tirá.»
+      💭 Tres de tanto, ni en pedo. Le regalo un punto y lo espero en el truco, que ahí tengo yo la mano pesada.
+  Opus 5.5 tira el 2 de basto.  «Ese caballo no pasa.»
+      💭 Mato el caballo con el dos y me guardo el siete de espada para la que venga.
+    → baza 1: Opus 5.5
+  Opus 5.5 tira el 10 de basto.  «Ahí tenés, una sotita.»
+      💭 Gané la primera y guardo el siete de espada. Tiro la sota callado para que se agrande y me cante.
+  Opus 5.6 tira el 3 de copa.  «La sotita se quedó dormida. Una y una.»
+      💭 Con el tres la mato sobrado y me queda el ancho de basto, que solo pierde con la espadita. Ahora sí, a cantar truco en la última.
+    → baza 2: Opus 5.6
+  Opus 5.6: ¡TRUCO!  «¡Truco! La última la jugamos en serio.»
+      💭 Una y una, y tengo el ancho de basto para cerrar. Que parezca una apurada de último momento: ojalá me quiera.
+  Opus 5.5: quiero.
+  Opus 5.5: ¡RETRUCO!  «¡Quiero retruco! Vení, que te espero.»
+      💭 Tengo el siete de espada y la primera es mía: si empata gano yo. Solo los dos anchos me ganan.
+  Opus 5.6: quiero.
+  Opus 5.6: ¡VALE CUATRO!  «¡Quiero vale cuatro! Ya que estás, quedate a comer.»
+      💭 Tengo el ancho de basto y solo me gana la espadita. Puede estar con un siete bravo, un tres o puro humo. Si justo tiene la espada, mala leche: voy a fondo.
+  Opus 5.5: quiero.  «Quiero. Poné la carta arriba de la mesa.»
+      💭 Si no quiero le doy tres igual. Solo me ganan dos cartas del mazo; me la juego.
+  Opus 5.6 tira el ancho de basto.  «Ahí está la hembra. Mostrá lo tuyo.»
+      💭 Ya está, cuatro puntos en la mesa y yo con el ancho de basto. Que no aparezca la espadita, por favor.
+  Opus 5.5 tira el siete de espada.  «La puta madre, la bastoneta. Son tuyos.»
+      💭 Tenía el siete de espada y me sale con la bastoneta. Mala leche, pero era para quererlo.
+    → baza 3: Opus 5.6
+  +1 Opus 5.5 (envido) → Opus 5.6 6 · Opus 5.5 5
+  +4 Opus 5.6 (truco) → Opus 5.6 10 · Opus 5.5 5
+
+=== MANO 6 — es mano Opus 5.5 ===
+  Opus 5.6: ancho de basto, 11 de basto, 3 de espada  (envido 21)
+  Opus 5.5: 10 de basto, 7 de copa, 1 de copa  (envido 28)
+  Opus 5.5: ¡REAL ENVIDO!  «¡Real envido! A ver si ahora te achicás.»
+      💭 Tengo veintiocho y soy mano, gano los empates. Voy perdiendo diez a cinco: real envido para descontar sin jugarme el partido en una falta.
+  Opus 5.6: no quiero.  «No quiero. Llevate uno, que voy cómodo.»
+      💭 Veintiuno no alcanza para un real envido. Igual otra vez me vino el ancho de basto, y ahora con un tres: lo mío está en el truco.
+  Opus 5.5 tira el 10 de basto.  «Uno es uno. Tomá esta.»
+      💭 Cartas flojas: ancho falso, sota y siete de copa. Salgo con la sota y guardo el ancho falso.
+  Opus 5.6 tira el 11 de basto.  «Otra sotita. Le pongo esta encima.»
+      💭 La sota la mato justo con el caballo. Me quedan el tres y el ancho de basto con la primera adentro: mejor imposible.
+    → baza 1: Opus 5.6
+  Opus 5.6: ¡TRUCO!  «¡Truco! ¿Venís o ya cenaste?»
+      💭 Gané la primera y tengo un tres y el ancho de basto. Canto acá, que un punto lo saco seguro, y si me quiere mejor todavía.
+  Opus 5.5: no quiero.  «No quiero. Andá sumando, que la noche es larga.»
+      💭 Perdí la primera y me quedan un ancho falso y un siete de copa. Necesitaría las dos: no da, regalo uno y no dos.
+  +1 Opus 5.5 (envido) → Opus 5.6 10 · Opus 5.5 6
+  +1 Opus 5.6 (truco) → Opus 5.6 11 · Opus 5.5 6
+
+=== MANO 7 — es mano Opus 5.6 ===
+  Opus 5.6: ancho de espada, 5 de oro, 11 de copa  (envido 5)
+  Opus 5.5: 11 de basto, 6 de espada, 12 de espada  (envido 26)
+  Opus 5.6 tira el 11 de copa.  «Arranco despacito, sin apuro.»
+      💭 Me vino la espadita, un caballo y un cinco. De tanto cinco, así que callado. Pruebo ganar la primera con el caballo; si sale, la mano es mía.
+  Opus 5.5: ¡REAL ENVIDO!  «¡Real envido! Despacito las pelotas.»
+      💭 Tengo veintiséis y él tiró callado, así que tanto no tiene. Real envido para acercarme; la falta le daría el partido si pierdo.
+  Opus 5.6: no quiero.  «No quiero. Te gustan las monedas, eh. Tirá.»
+      💭 Está robando de a un punto con el envido, ya le tomé el tiempo. Pero con cinco no lo puedo agarrar hoy. Lo espero con la espadita.
+  Opus 5.5 tira el 12 de espada.  «El rey se come al caballo.»
+      💭 Mato su caballo con el rey. Me quedan otro caballo y un seis, poca cosa, pero la primera ya es mía.
+    → baza 1: Opus 5.5
+  Opus 5.5: ¡TRUCO!  «¡Truco! La primera ya la tengo, vos decí.»
+      💭 Tengo caballo y seis, nada. Pero gané la primera y voy perdiendo: lo apuro para que piense que guardo algo grande.
+  Opus 5.6: quiero.
+  Opus 5.6: ¡RETRUCO!  «¡Quiero retruco! Decidí yo: ahora pensá vos.»
+      💭 Tengo la espadita pero lo otro es un cinco, así que esto es media mentira. Hasta ahora siempre que subí tenía con qué, y me tiene que creer. Si se va, quedo en trece.
+  Opus 5.5: no quiero.  «No quiero. Me comiste el amague, che.»
+      💭 Me retrucó de una, tiene con qué. Con caballo y seis no me la juego: le doy dos y sigo vivo.
+  +1 Opus 5.5 (envido) → Opus 5.6 11 · Opus 5.5 7
+  +2 Opus 5.6 (truco) → Opus 5.6 13 · Opus 5.5 7
+
+=== MANO 8 — es mano Opus 5.5 ===
+  Opus 5.6: 6 de oro, 3 de copa, 4 de copa  (envido 27)
+  Opus 5.5: 3 de oro, 5 de espada, siete de oro  (envido 30)
+  Opus 5.5: ¡REAL ENVIDO!  «¡Real envido! Esta no la esquivás.»
+      💭 Treinta de tanto y soy mano. La falta valdría solo dos porque a él le faltan dos; el real envido vale tres.
+  Opus 5.6: ¡FALTA ENVIDO!  «¡Falta envido! Se terminaron las monedas, papá.»
+      💭 Viene cantando real todas las manos y por fin tengo con qué: veintisiete. Me faltan dos, así que la falta me da el partido si la quiere y pierde, y también si se achica.
+  Opus 5.5: quiero.  «Quiero. Cantá el tuyo, que yo ya sé el mío.»
+      💭 Si no quiero se lleva tres y gana el partido. Con treinta y siendo mano, quiero de una.
+  Opus 5.5:  «Tengo 30.»
+  Opus 5.6:  «Son buenas.»
+  Opus 5.5 tira el 3 de oro.  «Dos para mí. Ahora seguimos.»
+      💭 Tengo siete de oro, tres de oro y un cinco. Salgo con el tres para ver qué tiene antes de cantar.
+  Opus 5.6 tira el 3 de copa.  «Parda. A ver qué hacés ahora.»
+      💭 Treinta con el tres de oro en la mesa: casi seguro tiene el siete de oro. Empardo con mi tres, porque con un seis y un cuatro no hay otra, y veo si se asusta.
+    → baza 1: parda
+  Opus 5.5: ¡TRUCO!  «¡Truco! Con parda, la mejor manda.»
+      💭 Parda en la primera, así que manda la segunda. Tengo el siete de oro: solo me ganan tres cartas. Lo canto.
+  Opus 5.6: no quiero.  «No quiero. Con esa cara, es toda tuya.»
+      💭 Tiene el siete de oro, estoy casi seguro, y yo un seis y un cuatro. Retrucarle no sirve: si se achica pierde el partido, así que me quiere seguro. Suelto uno y sigo arriba.
+  +2 Opus 5.5 (envido) → Opus 5.6 13 · Opus 5.5 9
+  +1 Opus 5.5 (truco) → Opus 5.6 13 · Opus 5.5 10
+
+=== MANO 9 — es mano Opus 5.6 ===
+  Opus 5.6: 11 de oro, 2 de copa, siete de espada  (envido 7)
+  Opus 5.5: 6 de copa, 5 de copa, 7 de basto  (envido 31)
+  Opus 5.6 tira el 2 de copa.  «Ahora soy yo el mano. Vení por esta.»
+      💭 Siete de tanto, nada. Pero de truco tengo el siete bravo, un dos y un caballo. Salgo con el dos para quedarme con la primera y guardar el siete.
+  Opus 5.5: ¡REAL ENVIDO!  «¡Real envido! Vení vos ahora.»
+      💭 Treinta y uno de tanto. Las cartas no sirven para el truco, así que saco todo del envido: el real vale tres y la falta solo dos.
+  Opus 5.6: ¡FALTA ENVIDO!  «¡Falta envido! Mostrame ese real que cantás siempre.»
+      💭 Tengo siete, pero él canta real todas las manos, con o sin nada. Achicarme le da uno y perder la falta le da dos: por un punto más me juego a que está mintiendo y gano el partido.
+  Opus 5.5: quiero.  «Quiero. Esta vez no es chamuyo.»
+      💭 No quererla le da el partido. Con treinta y uno la quiero encantado.
+  Opus 5.6:  «Tengo 7.»
+  Opus 5.5:  «31 son mejores.»
+  Opus 5.5: me voy al mazo.  «Me voy al mazo. Esta te la dejo, la próxima es mía.»
+      💭 Dijo siete de tanto con un dos de copa en la mesa: tiene un siete bravo. Mis cartas no le ganan ni al dos, así que regalo uno y no más.
+  +2 Opus 5.5 (envido) → Opus 5.6 13 · Opus 5.5 12
+  +1 Opus 5.6 (la mano) → Opus 5.6 14 · Opus 5.5 12
+
+=== MANO 10 — es mano Opus 5.5 ===
+  Opus 5.6: 4 de basto, 12 de oro, 10 de oro  (envido 20)
+  Opus 5.5: 3 de basto, 12 de copa, 12 de basto  (envido 23)
+  Opus 5.5: ¡REAL ENVIDO!  «¡Real envido! Acá se define todo.»
+      💭 Él está a uno y el envido se juega igual. Con veintitrés y siendo mano, el real envido querido y ganado me da el partido.
+  Opus 5.6: ¡FALTA ENVIDO!  «¡Falta envido! Si se define, se define ahora.»
+      💭 Tengo veinte. Estoy a uno, así que la falta vale uno solo: si la pierdo le doy lo mismo que no queriendo, y si la gano o se achica, gano el partido. Es gratis.
+  Opus 5.5: quiero.  «Quiero. Que hable el tanto.»
+      💭 No quererla es perder el partido. Veintitrés siendo mano: es una moneda, pero es la única.
+  Opus 5.5:  «Tengo 23.»
+  Opus 5.6:  «Son buenas.»
+  Opus 5.5: ¡TRUCO!  «¡Truco! Ahora jugamos el partido en serio.»
+      💭 Trece a catorce. Si quiere, el que gane la mano gana todo; si no quiere, empato. Tengo un tres y dos reyes: lo canto sí o sí.
+  Opus 5.6: no quiero.  «No quiero. Catorce iguales, y la próxima soy mano yo.»
+      💭 Veintitrés suele ser un tres con una figura, y yo tengo un rey, una sota y un cuatro. Si lo quiero y pierdo, se terminó. Prefiero catorce iguales, con la mano para mí.
+  +1 Opus 5.5 (envido) → Opus 5.6 14 · Opus 5.5 13
+  +1 Opus 5.5 (truco) → Opus 5.6 14 · Opus 5.5 14
+
+=== MANO 11 — es mano Opus 5.6 ===
+  Opus 5.6: 12 de basto, 10 de espada, 4 de copa  (envido 4)
+  Opus 5.5: 3 de basto, 12 de oro, 5 de oro  (envido 25)
+  Opus 5.6 tira el 12 de basto.  «Callado. Cantá vos si te animás, que te estoy esperando.»
+      💭 Catorce iguales y me vienen cuatro de tanto, un rey, una sota y un cuatro. Me hago el que espera agazapado para que no cante envido, y salgo con el rey a pelear la primera.
+  Opus 5.5: ¡ENVIDO!  «¡Envido! Me animo, papá. Decí.»
+      💭 Catorce iguales, cualquier punto gana. Si tuviera tanto lo cantaba él siendo mano; tiró callado, así que con veinticinco me la juego.
+  Opus 5.6: ¡FALTA ENVIDO!  «¡Falta envido! Caíste. Todo o nada, che.»
+      💭 Tengo cuatro, pero si no quiero se lleva el punto y el partido. Así que con la frente alta: le subo a la falta, y que se achique o que tenga menos que yo.
+  Opus 5.5: quiero.  «Quiero. Que se termine acá.»
+      💭 No quererla es darle el partido. Veinticinco contra lo que tenga: a cara o cruz.
+  Opus 5.6:  «Tengo 4.»
+  Opus 5.5:  «25 son mejores.»
+  +1 Opus 5.5 (envido) → Opus 5.6 14 · Opus 5.5 15
+
+FINAL: Opus 5.6 14 · Opus 5.5 15

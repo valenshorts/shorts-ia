@@ -1,0 +1,18 @@
+{
+ "base": "prueba_santi",
+ "formato": "h",
+ "set": "patio",
+ "mano": "gpt",
+ "manos": {
+  "claude": [
+   "1e",
+   "7o",
+   "3c"
+  ],
+  "gpt": [
+   "12c",
+   "4b",
+   "2o"
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "formato": "h",
+ "set": "patio",
+ "estilo_video": "santi",
+ "bebida": "fernet",
+ "apodos": {
+  "claude": "EL CALCULADOR",
+  "gpt": "EL CHAMUYERO"
+ },
+ "a_cuantos": 15,
+ "censura": {
+  "puta": "p*ta",
+  "concha": "c*ncha",
+  "pelotudo": "pel*tudo",
+  "mierda": "m*erda",
+  "carajo": "c*rajo",
+  "orto": "*rto",
+  "forro": "f*rro"
+ },
+ "voz_gpt": "argentina",
+ "voz_narrador": "argentina_relator",
+ "estabilidad": 0.35,
+ "cold_open": null,
+ "ganador": "gpt",
+ "estilo": "minimal",
+ "render": {
+  "alta": [
+   1920,
+   1080,
+   32
+  ],
+  "baja": [
+   1920,
+   1080,
+   12
+  ]
+ },
+ "creditos": "Jugadas sin guion: cartas al azar · diálogos escritos después",
+ "base": "partido5_m00",
+ "titulo": "Truco en el patio: la revancha",
+ "intro": true,
+ "puntos_inicio": {
+  "claude": 0,
+  "gpt": 0
+ },
+ "mano": "gpt",
+ "manos": {
+  "gpt": [
+   "6o",
+   "10o",
+   "10b"
+  ],
+  "claude": [
+   "2c",
+   "5b",
+   "7b"
+  ]
+ },
+ "eventos": [
+  {
+   "quien": "narrador",
+   "texto": "Domingo otra vez, mismo patio. La semana pasada el Calculador ganó dieciséis a catorce, y el Chamuyero no durmió.",
+   "plano": "wide_pre"
+  },
+  {
+   "quien": "narrador",
+   "texto": "Claude… El Calculador. Viene de ganar y se le nota.",
+   "plano": "cu_claude",
+   "rotulo": {
+    "q": "claude",
+    "l1": "CLAUDE",
+    "l2": "EL CALCULADOR"
+   }
+  },
+  {
+   "quien": "narrador",
+   "texto": "ChatGPT… El Chamuyero. Pidió la revancha, y esta vez dice que viene a mentir el doble.",
+   "plano": "cu_gpt",
+   "rotulo": {
+    "q": "gpt",
+    "l1": "CHATGPT",
+    "l2": "EL CHAMUYERO"
+   }
+  },
+  {
+   "quien": "narrador",
+   "texto": "A quince, sin flor. Y los tantos, en la mesa: si no se muestran, no valen.",
+   "plano": "mesa"
+  }
+ ],
+ "probabilidad": [
+  [
+   0,
+   50
+  ]
+ ]
+}

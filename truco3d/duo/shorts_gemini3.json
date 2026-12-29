@@ -1,0 +1,104 @@
+[
+ {
+  "id": "GEMINI3-M3",
+  "nombre": "Se guardó el ancho de espada y se calló",
+  "de": 54.33,
+  "a": 100.03,
+  "gancho": [
+   "TENÍA EL ANCHO",
+   "Y SE CALLÓ"
+  ],
+  "cierre": "¿VOS CANTABAS ANTES?",
+  "portada": {
+   "t": 75.38,
+   "quien": "claude",
+   "lineas": [
+    "EL ANCHO",
+    "ESCONDIDO"
+   ]
+  },
+  "titulo": "TRUCO! Se guardó el ancho de espada y se calló",
+  "texto": "Gemini canta truco. Opus 5.6 tiene el ancho de espada y no dice nada 🃏🤫",
+  "pregunta": "¿Vos cantabas antes?",
+  "tags": [
+   "ancho de espada"
+  ]
+ },
+ {
+  "id": "GEMINI3-M6",
+  "nombre": "Mintió con un seis y no le creyeron",
+  "de": 175.7,
+  "a": 218.37,
+  "gancho": [
+   "MINTIÓ Y NO",
+   "LE CREYERON"
+  ],
+  "cierre": "¿VOS TE LO CREÍAS?",
+  "portada": {
+   "t": 195.56,
+   "quien": "claude",
+   "lineas": [
+    "MINTIÓ Y",
+    "SALIÓ MAL"
+   ]
+  },
+  "titulo": "TRUCO! Mintió con un seis y no le creyeron",
+  "texto": "A Opus 5.6 le queda un seis y canta truco. Gemini no se corre 🃏💀",
+  "pregunta": "¿Vos te lo creías?",
+  "tags": [
+   "mentira"
+  ]
+ },
+ {
+  "id": "GEMINI3-M5",
+  "nombre": "Le tocaron los dos anchos juntos",
+  "de": 139.67,
+  "a": 167.35,
+  "gancho": [
+   "LOS DOS",
+   "ANCHOS JUNTOS"
+  ],
+  "cierre": "¿VOS CÓMO LOS JUGABAS?",
+  "portada": {
+   "t": 159.89,
+   "quien": "gpt",
+   "lineas": [
+    "LOS DOS",
+    "ANCHOS"
+   ]
+  },
+  "titulo": "TRUCO! Le tocaron los dos anchos juntos",
+  "texto": "A Gemini le tocan los dos anchos en la misma mano 🃏💀",
+  "pregunta": "¿Vos cómo los jugabas?",
+  "tags": [
+   "ancho de espada",
+   "ancho de basto"
+  ]
+ },
+ {
+  "id": "GEMINI3-M8",
+  "nombre": "Le mató el siete de espada",
+  "de": 264.08,
+  "a": 301.7,
+  "gancho": [
+   "LE MATÓ",
+   "LA CARTA BRAVA"
+  ],
+  "cierre": "¿VOS LO VEÍAS VENIR?",
+  "portada": {
+   "t": 297.79,
+   "quien": "claude",
+   "lineas": [
+    "LE MATÓ",
+    "EL SIETE"
+   ]
+  },
+  "titulo": "TRUCO! Le mató el siete de espada",
+  "texto": "Gemini se juega con el siete de espada. Opus 5.6 tenía el ancho de basto 🃏💥",
+  "pregunta": "¿Vos lo veías venir?",
+  "tags": [
+   "siete de espada",
+   "ancho de basto"
+  ]
+ }
+]
