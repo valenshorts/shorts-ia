@@ -198,5 +198,60 @@
     "modo": "programado_studio",
     "programado_para": "2026-12-27T15:00:00Z",
     "fecha": "2026-12-25T23:21:00Z"
+  },
+  "SONNET1-M9": {
+    "modo": "programado_studio",
+    "programado_para": "2026-12-31T15:00:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M2": {
+    "modo": "programado_studio",
+    "programado_para": "2026-12-31T19:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M7": {
+    "modo": "programado_studio",
+    "programado_para": "2026-12-31T23:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M4": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-01T15:00:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M8": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-01T19:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M5": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-01T23:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "SONNET1-M6": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-02T15:00:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "GEMINI3-M3": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-02T19:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "GEMINI3-M6": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-02T23:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "GEMINI3-M5": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-03T15:00:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
+  },
+  "GEMINI3-M8": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-03T19:30:00Z",
+    "fecha": "2026-12-29T21:07:00Z"
   }
 }
