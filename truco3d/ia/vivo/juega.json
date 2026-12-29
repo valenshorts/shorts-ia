@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 19,
+ "n": 20,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -21,9 +21,10 @@
   "- turno 16: jugaste «no quiero», dijiste «No quiero, sumá ese.»",
   "- turno 17: jugaste «tirar 5c (5 de copa)», dijiste «Matá esa si podés.»",
   "- turno 18: jugaste «tirar 1b (ancho de basto)», dijiste «Levantá esa si podés.»",
-  "- turno 19: jugaste «cantar truco», dijiste «¡Truco! A ver si te la bancás.»"
+  "- turno 19: jugaste «cantar truco», dijiste «¡Truco! A ver si te la bancás.»",
+  "- turno 20: jugaste «cantar envido», dijiste «¡Envido! A ver qué cantás.»"
  ],
- "jugada": "cantar truco",
- "frase": "¡Truco! A ver si te la bancás.",
- "pensamiento": "Tengo el ancho de espada para la última baza. Canto truco para asegurar los dos puntos."
+ "jugada": "cantar envido",
+ "frase": "¡Envido! A ver qué cantás.",
+ "pensamiento": "Tengo 27 con el siete de oro. Arranco cantando envido."
 }
