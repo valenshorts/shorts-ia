@@ -7,6 +7,9 @@ VOCES, SAL, MODO, ARG = sys.argv[1:5]; SOLO = sys.argv[5:]; sys.argv = ["p", VOC
 import partido as X
 import json
 P = [(c["id"], c["portada"]["t"], c["portada"]["quien"], *(c["portada"]["lineas"] + [""])[:2]) for c in json.load(open(f"{AQUI}/shorts_{os.environ.get('PARTIDO', 'sonnet1')}.json", encoding="utf-8")) if c.get("portada") and (not SOLO or c["id"] in SOLO)]          # 29/12: salen de shorts_<partido>.json (truco.py shorts)
+def despierto(t, k):          # 29/12: que la portada no caiga en un parpadeo
+    return next((t + d * s for d in [x * 0.05 for x in range(20)] for s in (1, -1) if max(X.ACT[k].pose(t + d * s + e)["parp"] for e in (-0.03, 0, 0.03)) < 0.05), t)
+P = [(i, despierto(t, k), k, *l) for i, t, k, *l in P]
 os.makedirs(SAL, exist_ok=True)
 if MODO == "render":
     import mesa
