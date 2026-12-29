@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 27,
+ "n": 28,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -29,9 +29,10 @@
   "- turno 24: jugaste «tirar 1c (1 de copa)», dijiste «Meté la que te queda.»",
   "- turno 25: jugaste «no quiero», dijiste «No quiero, llevatelo.»",
   "- turno 26: jugaste «tirar 1b (ancho de basto)», dijiste «Tomá, comete esa.»",
-  "- turno 27: jugaste «tirar 4o (4 de oro)», dijiste «A ver cómo la arreglás.»"
+  "- turno 27: jugaste «tirar 4o (4 de oro)», dijiste «A ver cómo la arreglás.»",
+  "- turno 28: jugaste «quiero», dijiste «Quiero, te lo aguanto.»"
  ],
- "jugada": "tirar 4o (4 de oro)",
- "frase": "A ver cómo la arreglás.",
- "pensamiento": "Gané la primera. Salgo con el cuatro de oro y me guardo el tres de copa para el final."
+ "jugada": "quiero",
+ "frase": "Quiero, te lo aguanto.",
+ "pensamiento": "Tengo el 3 de copa para la última. Gané la primera, esto se define acá."
 }
