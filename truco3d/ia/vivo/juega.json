@@ -1,8 +1,11 @@
 {
  "partida": "gemini2",
- "n": 7,
+ "n": 8,
  "modelo": "gemini-4-helium",
- "jugada": "quiero",
- "frase": "Quiero, no me asusta el recargo.",
- "pensamiento": "Tengo 12e y 10o, gané la 1ra y gano pardas. Riesgo 1 extra por 3, y puede venir apurando."
+ "historia": [
+  "- turno 8: jugaste «tirar 10o (10 de oro)», dijiste «Matá esta si te da el cuero.»"
+ ],
+ "jugada": "tirar 10o (10 de oro)",
+ "frase": "Matá esta si te da el cuero.",
+ "pensamiento": "Tengo 12e y 10o. Gané primera: salgo con la baja y guardo el 12e para definir."
 }
