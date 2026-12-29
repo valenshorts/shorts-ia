@@ -193,6 +193,7 @@ def preparar(c, quiet=False):
             W = [w for w in W if w['t'] < pj['corte']]
         fin = W[-1]['e']; END = round(fin + 1.0, 2); n = max(w['s'] for w in W) + 1
         T = [min(w['t'] for w in W if w['s'] == i) for i in range(n)]; T[0] = 0
+        taller([pj['tema']])                 # primero el taller: en GitHub la carpeta todavía no existe
         escribir(f'{M}/tl_{v}.json', dict(words=W, total=END, scenes=[
             dict(key=f'e{i + 1}', a=T[i], b=T[i + 1] if i + 1 < n else END) for i in range(n)]))
         cr = dict(SIN)
@@ -201,7 +202,6 @@ def preparar(c, quiet=False):
                 cr[a.lower()] = z
         S = subtitulos(W, {limpio(k) for k in pj.get('claves') or sb.get('keywords') or []}, cr)
         TL = dict(T=T, END=END, W=[[w['s'], w['t'], limpio(w['x'])] for w in W])
-        taller([pj['tema']])
         with open(f'{M}/d_{v}.js', 'w', encoding='utf-8') as f:
             f.write('const SUB=' + json.dumps(S, ensure_ascii=False) + ';\nconst TL=' + json.dumps(TL) + ';')
         libs = ''.join(f'<script src="{x}.js"></script>' for x in ['comun', 'tanda'] + pj.get('libs', []))
