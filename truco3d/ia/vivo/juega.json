@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 21,
+ "n": 22,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -23,9 +23,10 @@
   "- turno 18: jugaste «tirar 1b (ancho de basto)», dijiste «Levantá esa si podés.»",
   "- turno 19: jugaste «cantar truco», dijiste «¡Truco! A ver si te la bancás.»",
   "- turno 20: jugaste «cantar envido», dijiste «¡Envido! A ver qué cantás.»",
-  "- turno 21: jugaste «tirar 10o (10 de oro)», dijiste «A ver cómo defendemos ésta.»"
+  "- turno 21: jugaste «tirar 10o (10 de oro)», dijiste «A ver cómo defendemos ésta.»",
+  "- turno 22: jugaste «quiero», dijiste «Quiero, vamos a ver qué pasa.»"
  ],
- "jugada": "tirar 10o (10 de oro)",
- "frase": "A ver cómo defendemos ésta.",
- "pensamiento": "Tengo el siete de oro y dos cartas medias. Salgo con el diez de oro para medir al rival."
+ "jugada": "quiero",
+ "frase": "Quiero, vamos a ver qué pasa.",
+ "pensamiento": "Perdí la primera pero tengo el 7 de oro. Hay que pelear la segunda."
 }
