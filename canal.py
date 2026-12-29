@@ -790,7 +790,8 @@ def esperar(run_id=None):
         time.sleep(30)
     ok = st.endswith('success')
     log = sh('gh', 'run', 'view', str(run_id), '--log', check=False)
-    avisos = sorted({l.split('::warning::')[-1] for l in log.splitlines() if '::warning::' in l})
+    avisos = sorted({re.split(r'::warning::|##\[warning\]', l)[-1] for l in log.splitlines()
+                     if ('::warning::' in l or '##[warning]' in l) and '\x1b[36;1m' not in l and 'Node.js 20' not in l})
     print(f'corrida {run_id}: {"OK" if ok else "FALLÓ"}')
     for a in avisos:
         print('  aviso:', a)
