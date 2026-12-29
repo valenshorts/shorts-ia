@@ -1,0 +1,241 @@
+{
+ "id": "264",
+ "title": "Te denunció una milanesa",
+ "nota": "Absurdo, versión rápida (29/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Te denunció una milanesa, sorete. El juicio es hoy."
+  },
+  {
+   "key": "cargo",
+   "text": "Dice que la dejaste en la heladera desde marzo, en un tupper que no era tuyo."
+  },
+  {
+   "key": "limon",
+   "text": "Testigo uno: medio limón seco. Lo vio todo."
+  },
+  {
+   "key": "tupper",
+   "text": "Testigo dos: el tupper. Llora. Extraña a su tapa."
+  },
+  {
+   "key": "huevo",
+   "text": "Tu abogado es un huevo duro. Se quebró en la primera pregunta."
+  },
+  {
+   "key": "cierre",
+   "text": "Sentencia: culpable. Veinte años adentro de la heladera, con la luz apagada. Y sí, boludo: se apaga."
+  }
+ ],
+ "keywords": [
+  "milanesa",
+  "limón",
+  "tupper",
+  "huevo"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Te denunció una milanesa",
+  "yt_title": "Te denunció una milanesa ⚖️",
+  "narration": "Te denunció una milanesa, sorete. El juicio es hoy. Dice que la dejaste en la heladera desde marzo, en un tupper que no era tuyo. Testigo uno: medio limón seco. Lo vio todo. Testigo dos: el tupper. Llora. Extraña a su tapa. Tu abogado es un huevo duro. Se quebró en la primera pregunta. Sentencia: culpable. Veinte años adentro de la heladera, con la luz apagada. Y sí, boludo: se apaga.",
+  "scenes": [
+   {
+    "image": "cartoon te denuncio una milanesa"
+   }
+  ],
+  "tags": [
+   "milanesa",
+   "juicio",
+   "heladera",
+   "humor argentino"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [],
+  "question": "¿Culpable o inocente?",
+  "desde": "2027-01-03",
+  "descripcion": "El juicio más importante de tu heladera. Testigos: un limón seco y un tupper sin tapa.",
+  "solo_youtube": true
+ },
+ "formato": "consejo"
+}
