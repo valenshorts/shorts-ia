@@ -302,7 +302,7 @@
     "publish_at": "2026-12-29T15:00:00Z",
     "titulo": "TRUCO! Tenía el ancho de espada y perdió",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "150ae2d4636c"
   },
   "A6-M3": {
@@ -368,5 +368,13 @@
     "en_lista": true,
     "comentado": false,
     "miniatura": "8002a49a6961"
+  },
+  "GEMINI3": {
+    "youtube_id": "AB2Oj5jN2RQ",
+    "publish_at": "2026-12-30T16:00:00Z",
+    "titulo": "TRUCO! Opus 5.6 vs Gemini",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "fbcd296e5d9b"
   }
 }
