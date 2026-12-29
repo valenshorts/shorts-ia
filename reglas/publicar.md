@@ -22,6 +22,14 @@
 - Al final: `python3 canal.py tt marcar …`. Cancelar: `window.__fin=()=>{}`. Borrar: `window.__delOld('texto')` en tiktokstudio/content, solo si él lo pide.
 - Si lo sube él: `python3 canal.py tt manual <c>` o `tt semana`.
 
+## Vuelta mensual de los virales (`virales.py`, 29/12)
+- Lo que pasó las 85 mil vistas en TikTok o Instagram vuelve a salir 30 días después de su última vez, en cualquier red: mismo guion y voz, otro acabado
+  (`imprenta`, `tarde`, `album`, `noche`), otra música, otro título y otro texto (`virales_textos.json`). No gasta voz.
+- `virales.yml` corre los lunes: analiza, arma las que tocan esa semana (hasta 5) y las encola en YouTube; Instagram las sigue. **TikTok se programa como siempre** (`canal.py estado` las lista).
+- Solo salen acabados aprobados por Valentín: `config.json` → `virales.estilos_ok`. Las demás quedan armadas y no se publican.
+- `python3 virales.py mes --dias 40` muestra el calendario. Un viral nuevo necesita versión en papel nuevo y dos textos en `virales_textos.json`.
+- Reemplaza a `mejores.py`, que resubía el mismo archivo viejo.
+
 ## Números
 - YouTube e Instagram: `stats/resumen.md` (lunes), gratis por API. TikTok: `stats/tiktok.md` cuando estén los permisos `user.info.stats` y `video.list`; mientras, TikTok Studio.
 - No usar vidIQ para números propios: cobra 5 créditos por consulta y su perfil público esconde videos.

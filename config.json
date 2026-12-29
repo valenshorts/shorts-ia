@@ -78,14 +78,12 @@
   "responder_pedidos": false,
   "respuesta_pedido": "Listo, {autor}, la concha de la lora: ya salió tu video de {tema}. Andá a verlo y comentá, salame 😂",
   "solo_manual": true,
-  "tt_mejores": [
-    "113",
-    "123",
-    "141",
-    "116",
-    "142",
-    "119"
-  ],
   "serie_bichos": 6,
-  "yt_corto": false
+  "yt_corto": false,
+  "virales": {
+    "estilos_ok": [],
+    "minimo": 85000,
+    "cada_dias": 30,
+    "por_semana": 5
+  }
 }

@@ -1,0 +1,1921 @@
+{
+  "generado": "2026-12-29 12:31",
+  "guiones": 56,
+  "rasgos": [
+    {
+      "rasgo": "nombre famoso o caso real",
+      "con": 6,
+      "sin": 50,
+      "veces": 2.36,
+      "firme": 0.85
+    },
+    {
+      "rasgo": "hace una pregunta en el medio",
+      "con": 8,
+      "sin": 48,
+      "veces": 1.96,
+      "firme": 0.94
+    },
+    {
+      "rasgo": "2 o más remates de 1 a 3 palabras",
+      "con": 8,
+      "sin": 48,
+      "veces": 1.85,
+      "firme": 0.88
+    },
+    {
+      "rasgo": "sexo o reproducción",
+      "con": 25,
+      "sin": 31,
+      "veces": 1.73,
+      "firme": 0.98
+    },
+    {
+      "rasgo": "arranca con \"el/la <bicho> es el/la…\" o \"este…\"",
+      "con": 35,
+      "sin": 21,
+      "veces": 1.68,
+      "firme": 0.98
+    },
+    {
+      "rasgo": "mito que se da vuelta",
+      "con": 7,
+      "sin": 49,
+      "veces": 1.67,
+      "firme": 0.8
+    },
+    {
+      "rasgo": "guiño argentino",
+      "con": 16,
+      "sin": 40,
+      "veces": 1.57,
+      "firme": 0.94
+    },
+    {
+      "rasgo": "cierre contra vos",
+      "con": 46,
+      "sin": 10,
+      "veces": 1.43,
+      "firme": 0.91
+    },
+    {
+      "rasgo": "insulto en 3 de cada 4 escenas",
+      "con": 42,
+      "sin": 14,
+      "veces": 1.32,
+      "firme": 0.85
+    },
+    {
+      "rasgo": "insulto en las primeras 8 palabras",
+      "con": 41,
+      "sin": 15,
+      "veces": 1.26,
+      "firme": 0.79
+    },
+    {
+      "rasgo": "caca, vómito o tripas",
+      "con": 39,
+      "sin": 17,
+      "veces": 1.18,
+      "firme": 0.72
+    },
+    {
+      "rasgo": "muerte, corte o amenaza al cuerpo",
+      "con": 38,
+      "sin": 18,
+      "veces": 1.04,
+      "firme": 0.56
+    },
+    {
+      "rasgo": "ninguna frase de más de 20 palabras al arranque",
+      "con": 31,
+      "sin": 25,
+      "veces": 0.99,
+      "firme": 0.53
+    },
+    {
+      "rasgo": "te habla a vos en las dos primeras escenas",
+      "con": 28,
+      "sin": 28,
+      "veces": 0.81,
+      "firme": 0.79
+    },
+    {
+      "rasgo": "primera frase de 14 palabras o menos",
+      "con": 26,
+      "sin": 30,
+      "veces": 0.6,
+      "firme": 0.97
+    },
+    {
+      "rasgo": "número en la primera escena",
+      "con": 3,
+      "sin": 53,
+      "veces": null,
+      "firme": 0
+    }
+  ],
+  "familias": [
+    {
+      "id": "113",
+      "ids": [
+        "247",
+        "113"
+      ],
+      "tt": 1900000,
+      "ig": 9213,
+      "yt": 2920,
+      "comp": 243,
+      "papel": "cucaracha_nueva",
+      "c": "cucaracha",
+      "xtt": 62.6,
+      "xig": 2.93,
+      "xyt": 2.49,
+      "puntos": 68,
+      "viral": true
+    },
+    {
+      "id": "123",
+      "ids": [
+        "248",
+        "123"
+      ],
+      "tt": 1200000,
+      "ig": 184472,
+      "yt": 1211,
+      "comp": 8423,
+      "papel": "panda_nuevo",
+      "c": "panda",
+      "xtt": 39.54,
+      "xig": 58.62,
+      "xyt": 1.03,
+      "puntos": 67,
+      "viral": true
+    },
+    {
+      "id": "170",
+      "ids": [
+        "170",
+        "246"
+      ],
+      "tt": 451000,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": "mosca_nueva",
+      "c": "mosca",
+      "xtt": 14.86,
+      "xig": null,
+      "xyt": null,
+      "puntos": 64,
+      "viral": true
+    },
+    {
+      "id": "141",
+      "ids": [
+        "141",
+        "249"
+      ],
+      "tt": 383000,
+      "ig": 1934,
+      "yt": 1143,
+      "comp": 59,
+      "papel": "calamar_nuevo",
+      "c": "calamar",
+      "xtt": 12.62,
+      "xig": 0.61,
+      "xyt": 0.98,
+      "puntos": 30,
+      "viral": true
+    },
+    {
+      "id": "186",
+      "ids": [
+        "186",
+        "250"
+      ],
+      "tt": 284000,
+      "ig": 36395,
+      "yt": 1175,
+      "comp": 414,
+      "papel": "pez_payaso_nuevo",
+      "c": "pez_payaso",
+      "xtt": 9.36,
+      "xig": 11.56,
+      "xyt": 1.0,
+      "puntos": 67,
+      "viral": true
+    },
+    {
+      "id": "199",
+      "ids": [
+        "199",
+        "254"
+      ],
+      "tt": 9800,
+      "ig": 221480,
+      "yt": 425,
+      "comp": 9658,
+      "papel": "pato_nuevo",
+      "c": "pato_zambullidor",
+      "xtt": 0.32,
+      "xig": 70.38,
+      "xyt": 0.36,
+      "puntos": 57,
+      "viral": true
+    },
+    {
+      "id": "200",
+      "ids": [
+        "255",
+        "200"
+      ],
+      "tt": 6100,
+      "ig": 218008,
+      "yt": 1109,
+      "comp": 9677,
+      "papel": "zangano_nuevo",
+      "c": "zangano",
+      "xtt": 0.2,
+      "xig": 69.27,
+      "xyt": 0.95,
+      "puntos": 49,
+      "viral": true
+    },
+    {
+      "id": "195",
+      "ids": [
+        "195",
+        "251"
+      ],
+      "tt": 197000,
+      "ig": 4564,
+      "yt": 1151,
+      "comp": 17,
+      "papel": "anguila_nueva",
+      "c": "anguila",
+      "xtt": 6.49,
+      "xig": 1.45,
+      "xyt": 0.98,
+      "puntos": 66,
+      "viral": true
+    },
+    {
+      "id": "189",
+      "ids": [
+        "189",
+        "252"
+      ],
+      "tt": 167000,
+      "ig": 5751,
+      "yt": 1113,
+      "comp": 59,
+      "papel": "escarabajo_nuevo",
+      "c": "escarabajo_bombardero",
+      "xtt": 5.5,
+      "xig": 1.83,
+      "xyt": 0.95,
+      "puntos": 39,
+      "viral": true
+    },
+    {
+      "id": "172",
+      "ids": [
+        "253",
+        "172"
+      ],
+      "tt": 154600,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": "estrella_nueva",
+      "c": "estrella_de_mar",
+      "xtt": 5.09,
+      "xig": null,
+      "xyt": null,
+      "puntos": 45,
+      "viral": true
+    },
+    {
+      "id": "114",
+      "ids": [
+        "256",
+        "114"
+      ],
+      "tt": 146000,
+      "ig": 4852,
+      "yt": 1080,
+      "comp": 112,
+      "papel": "perezoso_nuevo",
+      "c": "perezoso",
+      "xtt": 4.81,
+      "xig": 1.54,
+      "xyt": 0.92,
+      "puntos": 48,
+      "viral": true
+    },
+    {
+      "id": "118",
+      "ids": [
+        "118",
+        "257"
+      ],
+      "tt": 133000,
+      "ig": 2039,
+      "yt": 1320,
+      "comp": 7,
+      "papel": "jirafa_nueva",
+      "c": "jirafa",
+      "xtt": 4.38,
+      "xig": 0.65,
+      "xyt": 1.13,
+      "puntos": 19,
+      "viral": true
+    },
+    {
+      "id": "193",
+      "ids": [
+        "258",
+        "193"
+      ],
+      "tt": 108000,
+      "ig": 5288,
+      "yt": 1454,
+      "comp": 40,
+      "papel": "moscardon_nuevo",
+      "c": "moscardon",
+      "xtt": 3.56,
+      "xig": 1.68,
+      "xyt": 1.24,
+      "puntos": 57,
+      "viral": true
+    },
+    {
+      "id": "194",
+      "ids": [
+        "194",
+        "260"
+      ],
+      "tt": 107000,
+      "ig": 4859,
+      "yt": 1306,
+      "comp": 50,
+      "papel": "pez_gota_nuevo",
+      "c": "pez_gota",
+      "xtt": 3.53,
+      "xig": 1.54,
+      "xyt": 1.11,
+      "puntos": 34,
+      "viral": true
+    },
+    {
+      "id": "187",
+      "ids": [
+        "261",
+        "187"
+      ],
+      "tt": 97000,
+      "ig": 19977,
+      "yt": 1879,
+      "comp": 592,
+      "papel": "pollo_mike_nuevo",
+      "c": "pollo_mike",
+      "xtt": 3.2,
+      "xig": 6.35,
+      "xyt": 1.6,
+      "puntos": 45,
+      "viral": true
+    },
+    {
+      "id": "116",
+      "ids": [
+        "116"
+      ],
+      "tt": 97000,
+      "ig": 1896,
+      "yt": 1330,
+      "comp": 5,
+      "papel": null,
+      "c": "ajolote",
+      "xtt": 3.2,
+      "xig": 0.6,
+      "xyt": 1.13,
+      "puntos": 37,
+      "viral": true
+    },
+    {
+      "id": "159",
+      "ids": [
+        "159",
+        "259"
+      ],
+      "tt": 0,
+      "ig": 85500,
+      "yt": 123,
+      "comp": 4555,
+      "papel": "pepino_nuevo",
+      "c": "pepino_de_mar",
+      "xtt": null,
+      "xig": 27.17,
+      "xyt": 0.1,
+      "puntos": 10,
+      "viral": true
+    },
+    {
+      "id": "124",
+      "ids": [
+        "124"
+      ],
+      "tt": 0,
+      "ig": 74474,
+      "yt": 4306,
+      "comp": 3691,
+      "papel": null,
+      "c": "ornitorrinco",
+      "xtt": null,
+      "xig": 23.67,
+      "xyt": 3.67,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "207",
+      "ids": [
+        "207"
+      ],
+      "tt": 34000,
+      "ig": 72688,
+      "yt": 1240,
+      "comp": 3072,
+      "papel": "rape",
+      "c": "rape",
+      "xtt": 1.12,
+      "xig": 23.1,
+      "xyt": 1.06,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "196",
+      "ids": [
+        "196"
+      ],
+      "tt": 71000,
+      "ig": 6053,
+      "yt": 1377,
+      "comp": 26,
+      "papel": null,
+      "c": "mantis",
+      "xtt": 2.34,
+      "xig": 1.92,
+      "xyt": 1.17,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "142",
+      "ids": [
+        "142"
+      ],
+      "tt": 61000,
+      "ig": 24083,
+      "yt": 119,
+      "comp": 467,
+      "papel": null,
+      "c": "capibara",
+      "xtt": 2.01,
+      "xig": 7.65,
+      "xyt": 0.1,
+      "puntos": 14,
+      "viral": false
+    },
+    {
+      "id": "191",
+      "ids": [
+        "191"
+      ],
+      "tt": 59000,
+      "ig": 3686,
+      "yt": 1134,
+      "comp": 20,
+      "papel": null,
+      "c": "sapo_surinam",
+      "xtt": 1.94,
+      "xig": 1.17,
+      "xyt": 0.97,
+      "puntos": 57,
+      "viral": false
+    },
+    {
+      "id": "169",
+      "ids": [
+        "169"
+      ],
+      "tt": 51200,
+      "ig": 4617,
+      "yt": 1052,
+      "comp": 63,
+      "papel": null,
+      "c": "pez_loro",
+      "xtt": 1.69,
+      "xig": 1.47,
+      "xyt": 0.9,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "184",
+      "ids": [
+        "184"
+      ],
+      "tt": 50000,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": null,
+      "c": "bora18t",
+      "xtt": 1.65,
+      "xig": null,
+      "xyt": null,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "197",
+      "ids": [
+        "197"
+      ],
+      "tt": 50000,
+      "ig": 11201,
+      "yt": 1249,
+      "comp": 237,
+      "papel": null,
+      "c": "acaros",
+      "xtt": 1.65,
+      "xig": 3.56,
+      "xyt": 1.07,
+      "puntos": 32,
+      "viral": false
+    },
+    {
+      "id": "152",
+      "ids": [
+        "152"
+      ],
+      "tt": 49000,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": null,
+      "c": "messi_papa_de_cristiano",
+      "xtt": 1.61,
+      "xig": null,
+      "xyt": null,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "202",
+      "ids": [
+        "202"
+      ],
+      "tt": 44000,
+      "ig": 4433,
+      "yt": 1356,
+      "comp": 49,
+      "papel": null,
+      "c": "avispa_esmeralda",
+      "xtt": 1.45,
+      "xig": 1.41,
+      "xyt": 1.16,
+      "puntos": 39,
+      "viral": false
+    },
+    {
+      "id": "119",
+      "ids": [
+        "119"
+      ],
+      "tt": 44000,
+      "ig": 484,
+      "yt": 1212,
+      "comp": 0,
+      "papel": null,
+      "c": "caracol",
+      "xtt": 1.45,
+      "xig": 0.15,
+      "xyt": 1.03,
+      "puntos": 27,
+      "viral": false
+    },
+    {
+      "id": "161",
+      "ids": [
+        "161"
+      ],
+      "tt": 42300,
+      "ig": 3741,
+      "yt": 1303,
+      "comp": 29,
+      "papel": null,
+      "c": "rata_topo",
+      "xtt": 1.39,
+      "xig": 1.19,
+      "xyt": 1.11,
+      "puntos": 34,
+      "viral": false
+    },
+    {
+      "id": "165",
+      "ids": [
+        "165"
+      ],
+      "tt": 41400,
+      "ig": 8966,
+      "yt": 1518,
+      "comp": 153,
+      "papel": null,
+      "c": "zorrino",
+      "xtt": 1.36,
+      "xig": 2.85,
+      "xyt": 1.3,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "061",
+      "ids": [
+        "061"
+      ],
+      "tt": 39000,
+      "ig": 2109,
+      "yt": 1138,
+      "comp": 26,
+      "papel": null,
+      "c": "mosquitos",
+      "xtt": 1.29,
+      "xig": 0.67,
+      "xyt": 0.97,
+      "puntos": 20,
+      "viral": false
+    },
+    {
+      "id": "208",
+      "ids": [
+        "208"
+      ],
+      "tt": 11200,
+      "ig": 37792,
+      "yt": 1167,
+      "comp": 443,
+      "papel": "castor",
+      "c": "castor",
+      "xtt": 0.37,
+      "xig": 12.01,
+      "xyt": 1.0,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "063",
+      "ids": [
+        "063"
+      ],
+      "tt": 34000,
+      "ig": 2623,
+      "yt": 1172,
+      "comp": 0,
+      "papel": null,
+      "c": "muralla",
+      "xtt": 1.12,
+      "xig": 0.83,
+      "xyt": 1.0,
+      "puntos": 13,
+      "viral": false
+    },
+    {
+      "id": "122",
+      "ids": [
+        "122"
+      ],
+      "tt": 33000,
+      "ig": 3928,
+      "yt": 1306,
+      "comp": 31,
+      "papel": null,
+      "c": "hipopotamo",
+      "xtt": 1.09,
+      "xig": 1.25,
+      "xyt": 1.11,
+      "puntos": 27,
+      "viral": false
+    },
+    {
+      "id": "206",
+      "ids": [
+        "206"
+      ],
+      "tt": 27700,
+      "ig": 20287,
+      "yt": 1100,
+      "comp": 85,
+      "papel": "avestruz",
+      "c": "avestruz",
+      "xtt": 0.91,
+      "xig": 6.45,
+      "xyt": 0.94,
+      "puntos": 57,
+      "viral": false
+    },
+    {
+      "id": "203",
+      "ids": [
+        "203"
+      ],
+      "tt": 25000,
+      "ig": 8344,
+      "yt": 1139,
+      "comp": 155,
+      "papel": "pez_globo",
+      "c": "pez_globo",
+      "xtt": 0.82,
+      "xig": 2.65,
+      "xyt": 0.97,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "190",
+      "ids": [
+        "190"
+      ],
+      "tt": 25000,
+      "ig": 9160,
+      "yt": 1321,
+      "comp": 90,
+      "papel": null,
+      "c": "tiburon_toro",
+      "xtt": 0.82,
+      "xig": 2.91,
+      "xyt": 1.13,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "171",
+      "ids": [
+        "171"
+      ],
+      "tt": 24500,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": null,
+      "c": "koala",
+      "xtt": 0.81,
+      "xig": null,
+      "xyt": null,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "192",
+      "ids": [
+        "192"
+      ],
+      "tt": 24000,
+      "ig": 3283,
+      "yt": 1126,
+      "comp": 16,
+      "papel": null,
+      "c": "murcielago_vampiro",
+      "xtt": 0.79,
+      "xig": 1.04,
+      "xyt": 0.96,
+      "puntos": 57,
+      "viral": false
+    },
+    {
+      "id": "128",
+      "ids": [
+        "128"
+      ],
+      "tt": 23900,
+      "ig": 2685,
+      "yt": 1159,
+      "comp": 10,
+      "papel": null,
+      "c": "miel",
+      "xtt": 0.79,
+      "xig": 0.85,
+      "xyt": 0.99,
+      "puntos": 16,
+      "viral": false
+    },
+    {
+      "id": "164",
+      "ids": [
+        "164"
+      ],
+      "tt": 23400,
+      "ig": 7660,
+      "yt": 1873,
+      "comp": 117,
+      "papel": null,
+      "c": "lagarto_cornudo",
+      "xtt": 0.77,
+      "xig": 2.43,
+      "xyt": 1.6,
+      "puntos": 18,
+      "viral": false
+    },
+    {
+      "id": "173",
+      "ids": [
+        "173"
+      ],
+      "tt": 23100,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": null,
+      "c": "langosta",
+      "xtt": 0.76,
+      "xig": null,
+      "xyt": null,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "174",
+      "ids": [
+        "174"
+      ],
+      "tt": 19900,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": null,
+      "c": "hormiga_zombi",
+      "xtt": 0.66,
+      "xig": null,
+      "xyt": null,
+      "puntos": 5,
+      "viral": false
+    },
+    {
+      "id": "211",
+      "ids": [
+        "211"
+      ],
+      "tt": 13900,
+      "ig": 18319,
+      "yt": 1036,
+      "comp": 179,
+      "papel": "pinguino",
+      "c": "pinguino",
+      "xtt": 0.46,
+      "xig": 5.82,
+      "xyt": 0.88,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "205",
+      "ids": [
+        "205"
+      ],
+      "tt": 7700,
+      "ig": 16974,
+      "yt": 1528,
+      "comp": 209,
+      "papel": "camaron_mantis",
+      "c": "camaron_mantis",
+      "xtt": 0.25,
+      "xig": 5.39,
+      "xyt": 1.3,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "157",
+      "ids": [
+        "157"
+      ],
+      "tt": 16200,
+      "ig": 5000,
+      "yt": 910,
+      "comp": 33,
+      "papel": null,
+      "c": "tortuga_caiman",
+      "xtt": 0.53,
+      "xig": 1.59,
+      "xyt": 0.78,
+      "puntos": 57,
+      "viral": false
+    },
+    {
+      "id": "214",
+      "ids": [
+        "214"
+      ],
+      "tt": 4300,
+      "ig": 15998,
+      "yt": 995,
+      "comp": 47,
+      "papel": "hiena",
+      "c": "hiena",
+      "xtt": 0.14,
+      "xig": 5.08,
+      "xyt": 0.85,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "139",
+      "ids": [
+        "139"
+      ],
+      "tt": 14600,
+      "ig": 1221,
+      "yt": 1168,
+      "comp": 11,
+      "papel": null,
+      "c": "bostezo",
+      "xtt": 0.48,
+      "xig": 0.39,
+      "xyt": 1.0,
+      "puntos": 5,
+      "viral": false
+    },
+    {
+      "id": "131",
+      "ids": [
+        "131"
+      ],
+      "tt": 14500,
+      "ig": 1059,
+      "yt": 1101,
+      "comp": 2,
+      "papel": null,
+      "c": "dormir",
+      "xtt": 0.48,
+      "xig": 0.34,
+      "xyt": 0.94,
+      "puntos": 12,
+      "viral": false
+    },
+    {
+      "id": "130",
+      "ids": [
+        "130"
+      ],
+      "tt": 13600,
+      "ig": 2240,
+      "yt": 1263,
+      "comp": 0,
+      "papel": null,
+      "c": "luna",
+      "xtt": 0.45,
+      "xig": 0.71,
+      "xyt": 1.08,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "127",
+      "ids": [
+        "127"
+      ],
+      "tt": 12700,
+      "ig": 2295,
+      "yt": 1071,
+      "comp": 2,
+      "papel": null,
+      "c": "cleopatra",
+      "xtt": 0.42,
+      "xig": 0.73,
+      "xyt": 0.91,
+      "puntos": 6,
+      "viral": false
+    },
+    {
+      "id": "204",
+      "ids": [
+        "204"
+      ],
+      "tt": 12000,
+      "ig": 4102,
+      "yt": 1272,
+      "comp": 16,
+      "papel": "loris",
+      "c": "loris",
+      "xtt": 0.4,
+      "xig": 1.3,
+      "xyt": 1.09,
+      "puntos": 42,
+      "viral": false
+    },
+    {
+      "id": "188",
+      "ids": [
+        "188"
+      ],
+      "tt": 12000,
+      "ig": 8283,
+      "yt": 1447,
+      "comp": 76,
+      "papel": null,
+      "c": "cymothoa",
+      "xtt": 0.4,
+      "xig": 2.63,
+      "xyt": 1.23,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "185",
+      "ids": [
+        "185"
+      ],
+      "tt": 5800,
+      "ig": 11554,
+      "yt": 1179,
+      "comp": 120,
+      "papel": null,
+      "c": "medusa_inmortal",
+      "xtt": 0.19,
+      "xig": 3.67,
+      "xyt": 1.01,
+      "puntos": 49,
+      "viral": false
+    },
+    {
+      "id": "155",
+      "ids": [
+        "155"
+      ],
+      "tt": 10600,
+      "ig": 2676,
+      "yt": 101,
+      "comp": 37,
+      "papel": null,
+      "c": "mate",
+      "xtt": 0.35,
+      "xig": 0.85,
+      "xyt": 0.09,
+      "puntos": 22,
+      "viral": false
+    },
+    {
+      "id": "129",
+      "ids": [
+        "129"
+      ],
+      "tt": 10600,
+      "ig": 865,
+      "yt": 1744,
+      "comp": 7,
+      "papel": null,
+      "c": "mitos",
+      "xtt": 0.35,
+      "xig": 0.27,
+      "xyt": 1.49,
+      "puntos": 12,
+      "viral": false
+    },
+    {
+      "id": "222",
+      "ids": [
+        "222"
+      ],
+      "tt": 0,
+      "ig": 9243,
+      "yt": 61,
+      "comp": 67,
+      "papel": "aranas",
+      "c": "aranas",
+      "xtt": null,
+      "xig": 2.94,
+      "xyt": 0.05,
+      "puntos": 81,
+      "viral": false
+    },
+    {
+      "id": "156",
+      "ids": [
+        "156"
+      ],
+      "tt": 9100,
+      "ig": 2715,
+      "yt": 517,
+      "comp": 8,
+      "papel": null,
+      "c": "agujero_negro",
+      "xtt": 0.3,
+      "xig": 0.86,
+      "xyt": 0.44,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "158",
+      "ids": [
+        "158"
+      ],
+      "tt": 0,
+      "ig": 9030,
+      "yt": 1296,
+      "comp": 77,
+      "papel": null,
+      "c": "cocodrilo",
+      "xtt": null,
+      "xig": 2.87,
+      "xyt": 1.11,
+      "puntos": 35,
+      "viral": false
+    },
+    {
+      "id": "181",
+      "ids": [
+        "181"
+      ],
+      "tt": 0,
+      "ig": 8436,
+      "yt": 1243,
+      "comp": 129,
+      "papel": null,
+      "c": "panda2",
+      "xtt": null,
+      "xig": 2.68,
+      "xyt": 1.06,
+      "puntos": 32,
+      "viral": false
+    },
+    {
+      "id": "201",
+      "ids": [
+        "201"
+      ],
+      "tt": 7900,
+      "ig": 5773,
+      "yt": 1083,
+      "comp": 29,
+      "papel": null,
+      "c": "rana_gastrica",
+      "xtt": 0.26,
+      "xig": 1.83,
+      "xyt": 0.92,
+      "puntos": 67,
+      "viral": false
+    },
+    {
+      "id": "180",
+      "ids": [
+        "180"
+      ],
+      "tt": 0,
+      "ig": 5978,
+      "yt": 1533,
+      "comp": 38,
+      "papel": null,
+      "c": "cucaracha2",
+      "xtt": null,
+      "xig": 1.9,
+      "xyt": 1.31,
+      "puntos": 40,
+      "viral": false
+    },
+    {
+      "id": "160",
+      "ids": [
+        "160"
+      ],
+      "tt": 0,
+      "ig": 5526,
+      "yt": 1313,
+      "comp": 54,
+      "papel": null,
+      "c": "buitre",
+      "xtt": null,
+      "xig": 1.76,
+      "xyt": 1.12,
+      "puntos": 6,
+      "viral": false
+    },
+    {
+      "id": "125",
+      "ids": [
+        "125"
+      ],
+      "tt": 0,
+      "ig": 5473,
+      "yt": 1521,
+      "comp": 205,
+      "papel": null,
+      "c": "cuerpo",
+      "xtt": null,
+      "xig": 1.74,
+      "xyt": 1.3,
+      "puntos": 14,
+      "viral": false
+    },
+    {
+      "id": "162",
+      "ids": [
+        "162"
+      ],
+      "tt": 0,
+      "ig": 5448,
+      "yt": 1287,
+      "comp": 19,
+      "papel": null,
+      "c": "pez_bruja",
+      "xtt": null,
+      "xig": 1.73,
+      "xyt": 1.1,
+      "puntos": 27,
+      "viral": false
+    },
+    {
+      "id": "163",
+      "ids": [
+        "163"
+      ],
+      "tt": 0,
+      "ig": 4906,
+      "yt": 1323,
+      "comp": 33,
+      "papel": null,
+      "c": "escarabajo_pelotero",
+      "xtt": null,
+      "xig": 1.56,
+      "xyt": 1.13,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "115",
+      "ids": [
+        "115"
+      ],
+      "tt": 0,
+      "ig": 4439,
+      "yt": 1361,
+      "comp": 100,
+      "papel": null,
+      "c": "wombat",
+      "xtt": null,
+      "xig": 1.41,
+      "xyt": 1.16,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "210",
+      "ids": [
+        "210"
+      ],
+      "tt": 4000,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": "fulmar",
+      "c": "fulmar",
+      "xtt": 0.13,
+      "xig": null,
+      "xyt": null,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "144",
+      "ids": [
+        "144"
+      ],
+      "tt": 0,
+      "ig": 3891,
+      "yt": 84,
+      "comp": 51,
+      "papel": null,
+      "c": "foca",
+      "xtt": null,
+      "xig": 1.24,
+      "xyt": 0.07,
+      "puntos": 16,
+      "viral": false
+    },
+    {
+      "id": "209",
+      "ids": [
+        "209"
+      ],
+      "tt": 3400,
+      "ig": 0,
+      "yt": 0,
+      "comp": 0,
+      "papel": "lamprea",
+      "c": "lamprea",
+      "xtt": 0.11,
+      "xig": null,
+      "xyt": null,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "117",
+      "ids": [
+        "117"
+      ],
+      "tt": 0,
+      "ig": 3147,
+      "yt": 1121,
+      "comp": 20,
+      "papel": null,
+      "c": "colibri",
+      "xtt": null,
+      "xig": 1.0,
+      "xyt": 0.96,
+      "puntos": 6,
+      "viral": false
+    },
+    {
+      "id": "143",
+      "ids": [
+        "143"
+      ],
+      "tt": 0,
+      "ig": 2832,
+      "yt": 1239,
+      "comp": 5,
+      "papel": null,
+      "c": "erizos",
+      "xtt": null,
+      "xig": 0.9,
+      "xyt": 1.06,
+      "puntos": 26,
+      "viral": false
+    },
+    {
+      "id": "137",
+      "ids": [
+        "137"
+      ],
+      "tt": 0,
+      "ig": 2703,
+      "yt": 1109,
+      "comp": 19,
+      "papel": null,
+      "c": "kiwi",
+      "xtt": null,
+      "xig": 0.86,
+      "xyt": 0.95,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "120",
+      "ids": [
+        "120"
+      ],
+      "tt": 0,
+      "ig": 2607,
+      "yt": 1088,
+      "comp": 1,
+      "papel": null,
+      "c": "tiburon",
+      "xtt": null,
+      "xig": 0.83,
+      "xyt": 0.93,
+      "puntos": 17,
+      "viral": false
+    },
+    {
+      "id": "068",
+      "ids": [
+        "068"
+      ],
+      "tt": 0,
+      "ig": 2576,
+      "yt": 1457,
+      "comp": 0,
+      "papel": null,
+      "c": "pisa",
+      "xtt": null,
+      "xig": 0.82,
+      "xyt": 1.24,
+      "puntos": 22,
+      "viral": false
+    },
+    {
+      "id": "105b",
+      "ids": [
+        "105b"
+      ],
+      "tt": 0,
+      "ig": 2533,
+      "yt": 1262,
+      "comp": 0,
+      "papel": null,
+      "c": "monje",
+      "xtt": null,
+      "xig": 0.8,
+      "xyt": 1.08,
+      "puntos": 0,
+      "viral": false
+    },
+    {
+      "id": "121",
+      "ids": [
+        "121"
+      ],
+      "tt": 0,
+      "ig": 2360,
+      "yt": 88,
+      "comp": 12,
+      "papel": null,
+      "c": "pulga",
+      "xtt": null,
+      "xig": 0.75,
+      "xyt": 0.08,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "055",
+      "ids": [
+        "055"
+      ],
+      "tt": 0,
+      "ig": 2331,
+      "yt": 3761,
+      "comp": 0,
+      "papel": null,
+      "c": "olor",
+      "xtt": null,
+      "xig": 0.74,
+      "xyt": 3.21,
+      "puntos": 17,
+      "viral": false
+    },
+    {
+      "id": "149",
+      "ids": [
+        "149"
+      ],
+      "tt": 0,
+      "ig": 2322,
+      "yt": 1076,
+      "comp": 4,
+      "papel": null,
+      "c": "loro_amazonas_frente_azu",
+      "xtt": null,
+      "xig": 0.74,
+      "xyt": 0.92,
+      "puntos": 8,
+      "viral": false
+    },
+    {
+      "id": "150",
+      "ids": [
+        "150"
+      ],
+      "tt": 0,
+      "ig": 2291,
+      "yt": 504,
+      "comp": 9,
+      "papel": null,
+      "c": "gallina_river_boca",
+      "xtt": null,
+      "xig": 0.73,
+      "xyt": 0.43,
+      "puntos": 45,
+      "viral": false
+    },
+    {
+      "id": "050",
+      "ids": [
+        "050"
+      ],
+      "tt": 0,
+      "ig": 2286,
+      "yt": 1074,
+      "comp": 0,
+      "papel": null,
+      "c": "gallina",
+      "xtt": null,
+      "xig": 0.73,
+      "xyt": 0.92,
+      "puntos": 0,
+      "viral": false
+    },
+    {
+      "id": "132",
+      "ids": [
+        "132"
+      ],
+      "tt": 0,
+      "ig": 2265,
+      "yt": 521,
+      "comp": 3,
+      "papel": null,
+      "c": "cachalote",
+      "xtt": null,
+      "xig": 0.72,
+      "xyt": 0.44,
+      "puntos": 27,
+      "viral": false
+    },
+    {
+      "id": "060",
+      "ids": [
+        "060"
+      ],
+      "tt": 0,
+      "ig": 2240,
+      "yt": 1171,
+      "comp": 1,
+      "papel": null,
+      "c": "dias",
+      "xtt": null,
+      "xig": 0.71,
+      "xyt": 1.0,
+      "puntos": 0,
+      "viral": false
+    },
+    {
+      "id": "145",
+      "ids": [
+        "145"
+      ],
+      "tt": 0,
+      "ig": 2239,
+      "yt": 1215,
+      "comp": 5,
+      "papel": null,
+      "c": "pez_luna",
+      "xtt": null,
+      "xig": 0.71,
+      "xyt": 1.04,
+      "puntos": 42,
+      "viral": false
+    },
+    {
+      "id": "078",
+      "ids": [
+        "078"
+      ],
+      "tt": 0,
+      "ig": 2163,
+      "yt": 427,
+      "comp": 2,
+      "papel": null,
+      "c": "luciernagas",
+      "xtt": null,
+      "xig": 0.69,
+      "xyt": 0.36,
+      "puntos": 28,
+      "viral": false
+    },
+    {
+      "id": "079",
+      "ids": [
+        "079"
+      ],
+      "tt": 0,
+      "ig": 2136,
+      "yt": 1058,
+      "comp": 7,
+      "papel": null,
+      "c": "anana",
+      "xtt": null,
+      "xig": 0.68,
+      "xyt": 0.9,
+      "puntos": 11,
+      "viral": false
+    },
+    {
+      "id": "133",
+      "ids": [
+        "133"
+      ],
+      "tt": 0,
+      "ig": 2019,
+      "yt": 1099,
+      "comp": 8,
+      "papel": null,
+      "c": "perros",
+      "xtt": null,
+      "xig": 0.64,
+      "xyt": 0.94,
+      "puntos": 6,
+      "viral": false
+    },
+    {
+      "id": "126",
+      "ids": [
+        "126"
+      ],
+      "tt": 0,
+      "ig": 1994,
+      "yt": 1074,
+      "comp": 1,
+      "papel": null,
+      "c": "venus",
+      "xtt": null,
+      "xig": 0.63,
+      "xyt": 0.92,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "086",
+      "ids": [
+        "086"
+      ],
+      "tt": 0,
+      "ig": 1897,
+      "yt": 1041,
+      "comp": 9,
+      "papel": null,
+      "c": "estomago",
+      "xtt": null,
+      "xig": 0.6,
+      "xyt": 0.89,
+      "puntos": 21,
+      "viral": false
+    },
+    {
+      "id": "083",
+      "ids": [
+        "083"
+      ],
+      "tt": 0,
+      "ig": 1864,
+      "yt": 1921,
+      "comp": 2,
+      "papel": null,
+      "c": "libertad",
+      "xtt": null,
+      "xig": 0.59,
+      "xyt": 1.64,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "134",
+      "ids": [
+        "134"
+      ],
+      "tt": 0,
+      "ig": 1257,
+      "yt": 1592,
+      "comp": 1,
+      "papel": null,
+      "c": "banana",
+      "xtt": null,
+      "xig": 0.4,
+      "xyt": 1.36,
+      "puntos": 35,
+      "viral": false
+    },
+    {
+      "id": "147",
+      "ids": [
+        "147"
+      ],
+      "tt": 0,
+      "ig": 1077,
+      "yt": 670,
+      "comp": 0,
+      "papel": null,
+      "c": "animales_con_sindrome_de",
+      "xtt": null,
+      "xig": 0.34,
+      "xyt": 0.57,
+      "puntos": 34,
+      "viral": false
+    },
+    {
+      "id": "154",
+      "ids": [
+        "154"
+      ],
+      "tt": 0,
+      "ig": 1023,
+      "yt": 468,
+      "comp": 0,
+      "papel": null,
+      "c": "dengue",
+      "xtt": null,
+      "xig": 0.33,
+      "xyt": 0.4,
+      "puntos": 48,
+      "viral": false
+    },
+    {
+      "id": "071",
+      "ids": [
+        "071"
+      ],
+      "tt": 0,
+      "ig": 926,
+      "yt": 1432,
+      "comp": 2,
+      "papel": null,
+      "c": "tripas",
+      "xtt": null,
+      "xig": 0.29,
+      "xyt": 1.22,
+      "puntos": 14,
+      "viral": false
+    },
+    {
+      "id": "047",
+      "ids": [
+        "047"
+      ],
+      "tt": 0,
+      "ig": 870,
+      "yt": 1126,
+      "comp": 0,
+      "papel": null,
+      "c": "frutilla",
+      "xtt": null,
+      "xig": 0.28,
+      "xyt": 0.96,
+      "puntos": 6,
+      "viral": false
+    },
+    {
+      "id": "056",
+      "ids": [
+        "056"
+      ],
+      "tt": 0,
+      "ig": 752,
+      "yt": 1451,
+      "comp": 0,
+      "papel": null,
+      "c": "aji",
+      "xtt": null,
+      "xig": 0.24,
+      "xyt": 1.24,
+      "puntos": 17,
+      "viral": false
+    },
+    {
+      "id": "074",
+      "ids": [
+        "074"
+      ],
+      "tt": 0,
+      "ig": 723,
+      "yt": 1068,
+      "comp": 0,
+      "papel": null,
+      "c": "sal",
+      "xtt": null,
+      "xig": 0.23,
+      "xyt": 0.91,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "088",
+      "ids": [
+        "088"
+      ],
+      "tt": 0,
+      "ig": 715,
+      "yt": 1047,
+      "comp": 0,
+      "papel": null,
+      "c": "jupiter",
+      "xtt": null,
+      "xig": 0.23,
+      "xyt": 0.89,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "044",
+      "ids": [
+        "044"
+      ],
+      "tt": 0,
+      "ig": 613,
+      "yt": 1168,
+      "comp": 0,
+      "papel": null,
+      "c": "tardigrado",
+      "xtt": null,
+      "xig": 0.19,
+      "xyt": 1.0,
+      "puntos": 17,
+      "viral": false
+    },
+    {
+      "id": "058",
+      "ids": [
+        "058"
+      ],
+      "tt": 0,
+      "ig": 532,
+      "yt": 102,
+      "comp": 0,
+      "papel": null,
+      "c": "elefantes",
+      "xtt": null,
+      "xig": 0.17,
+      "xyt": 0.09,
+      "puntos": 4,
+      "viral": false
+    },
+    {
+      "id": "081",
+      "ids": [
+        "081"
+      ],
+      "tt": 0,
+      "ig": 530,
+      "yt": 1005,
+      "comp": 0,
+      "papel": null,
+      "c": "cerebro",
+      "xtt": null,
+      "xig": 0.17,
+      "xyt": 0.86,
+      "puntos": 10,
+      "viral": false
+    },
+    {
+      "id": "075",
+      "ids": [
+        "075"
+      ],
+      "tt": 0,
+      "ig": 489,
+      "yt": 1083,
+      "comp": 0,
+      "papel": null,
+      "c": "cosquillas",
+      "xtt": null,
+      "xig": 0.16,
+      "xyt": 0.92,
+      "puntos": 31,
+      "viral": false
+    },
+    {
+      "id": "051",
+      "ids": [
+        "051"
+      ],
+      "tt": 0,
+      "ig": 461,
+      "yt": 1115,
+      "comp": 0,
+      "papel": null,
+      "c": "corazon",
+      "xtt": null,
+      "xig": 0.15,
+      "xyt": 0.95,
+      "puntos": 0,
+      "viral": false
+    },
+    {
+      "id": "038",
+      "ids": [
+        "038"
+      ],
+      "tt": 0,
+      "ig": 426,
+      "yt": 1289,
+      "comp": 1,
+      "papel": null,
+      "c": "oidos",
+      "xtt": null,
+      "xig": 0.14,
+      "xyt": 1.1,
+      "puntos": 0,
+      "viral": false
+    },
+    {
+      "id": "112",
+      "ids": [
+        "112"
+      ],
+      "tt": 0,
+      "ig": 168,
+      "yt": 1323,
+      "comp": 0,
+      "papel": null,
+      "c": "pulpo",
+      "xtt": null,
+      "xig": 0.05,
+      "xyt": 1.13,
+      "puntos": 31,
+      "viral": false
+    }
+  ]
+}

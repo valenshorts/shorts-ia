@@ -1,6 +1,8 @@
 # Guion: qué escribir y cómo
 
-Leer antes de escribir un guion. Lo mecánico lo revisa `canal.py guion <c>`.
+Leer antes de escribir un guion, junto con **`reglas/receta.md`** (corta, se actualiza sola cada lunes con lo que explotó). Lo mecánico lo revisa
+`canal.py guion <c>`, que además le pone puntaje contra los virales y dice qué le falta. **Con menos puntos que la mediana de los virales, reescribir antes de dibujar.**
+Si la receta contradice algo de acá, mirar cuántos guiones la respaldan: "dudoso" no alcanza para cambiar una regla.
 
 ## Fórmula ganadora (08/12, pedido de Valentín: TODOS los videos nuevos así)
 TikTok REAL (`stats/tiktok_top.md`, TikTok Studio): cucaracha 1,9 M, panda 1,2 M, calamar de Platense 383 mil, perezoso

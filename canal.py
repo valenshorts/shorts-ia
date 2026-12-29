@@ -38,8 +38,7 @@ Estado:
   canal.py nota --borrar N          saca la nota N
   canal.py cierre                   escribe ESTADO.md en el repo (estado + notas) y lo sube. Al terminar cada chat
   canal.py resumen                  resumen de la semana (stats/resumen.md)
-  canal.py mejores [--aplicar] [--n 4]   ranking de los que mejor andan; --aplicar los vuelve a encolar (el 1 de
-                                    cada mes lo hace solo el workflow mejores.yml). TikTok: tt_mejores en config.json
+  canal.py virales …                 lo que explotó, puntaje de guiones y vuelta mensual (ver virales.py)
   canal.py pedido hecho texto       marca hecho el pedido cuyo autor o texto contiene "texto"
 TikTok (registro en tiktok_programados.json del repo):
   canal.py tt plan [carpetas…]      huecos + descripción + línea JS que baja el video del repo y lo programa
@@ -1594,10 +1593,11 @@ def estado(imprimir=True):
           f'Instagram: {len(igp)} en cola ({", ".join(k for k, _ in igp) or "nada"})' +
           (f'  ⚠️ {cola_ig.problema()}' if cola_ig.problema() else ''),
           f'TikTok (borradores del workflow): {len([k for k in publicos if k not in ttd and num(k) >= 4])} sin mandar']
-    ttr = leer('tt_resubir.json', [])
-    if ttr:  # resubida mensual de los mejores (mejores.py): falta programarlos en TikTok
-        L.append(f'Resubir en TikTok (los mejores del mes, mejores.py): {len(ttr)} → ' +
-                 ', '.join(x['carpeta'] for x in ttr) + '  (tt archivo …; al terminar, vaciar tt_resubir.json)')
+    en_tt = {str(p.get('id')) for p in tt_reg()['programados']}
+    ttr = [x for x in leer('tt_resubir.json', []) if str(x['id']) not in en_tt]
+    if ttr:  # vuelta mensual de los virales (virales.py): falta programarlos en TikTok; salen solos de la lista con tt marcar
+        L.append(f'Resubir en TikTok (vuelta mensual, virales.py): {len(ttr)} → ' +
+                 ', '.join(x['carpeta'] for x in ttr) + '  (tt archivo …)')
     el = leer('stats/eleven.json', {})
     if el.get('limite'):
         resto = el['limite'] - el.get('usados', 0)
@@ -1662,7 +1662,10 @@ if __name__ == '__main__':
     forzar = '--forzar' in args
     args = [a for a in args if a != '--forzar']
     if cmd == 'validar': sys.exit(0 if validar(args) else 1)
-    elif cmd == 'guion': sys.exit(0 if validar(args, solo_guion=True) else 1)
+    elif cmd == 'guion':
+        ok = validar(args, solo_guion=True)
+        subprocess.run([sys.executable, os.path.join(REPO, 'virales.py'), 'guion'] + args, cwd=REPO)  # 29/12: puntaje contra lo que explotó
+        sys.exit(0 if ok else 1)
     elif cmd == 'subir': subir(args, forzar)
     elif cmd in ('armar', 'publicar'): lanzar(args, cmd)
     elif cmd == 'voz' and args: sys.exit(0 if all([voz(c, forzar) for c in args]) else 1)
@@ -1697,7 +1700,7 @@ if __name__ == '__main__':
     elif cmd == 'repetido': repetido(args)
     elif cmd == 'id': print(proximo_id())
     elif cmd == 'estado': estado()
-    elif cmd == 'mejores': subprocess.run([sys.executable, os.path.join(REPO, 'mejores.py')] + args, cwd=REPO)
+    elif cmd == 'virales': subprocess.run([sys.executable, os.path.join(REPO, 'virales.py')] + args, cwd=REPO)
     elif cmd == 'nota' and args: nota(args)
     elif cmd == 'cierre': cierre()
     elif cmd == 'resumen': resumen()

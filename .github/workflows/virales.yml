@@ -1,0 +1,90 @@
+name: Virales
+
+# (29/12) Los lunes, después de las estadísticas: mide qué tienen los guiones que explotaron (reglas/receta.md) y arma la vuelta
+# mensual de los virales que tocan esa semana: mismo guion y voz, otro acabado. NUNCA gasta ElevenLabs.
+# Solo se publican los acabados que aprobó Valentín (config.json → virales.estilos_ok). Lo demás queda armado, sin salir.
+on:
+  schedule:
+    - cron: "10 13 * * 1"   # lunes 10:10 AR (stats.yml corre 08:20)
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "todo, analizar, o encolar (con carpetas ya armadas)"
+        required: true
+        default: "analizar"
+      carpetas:
+        description: "Solo para encolar: carpetas separadas por espacio"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: virales
+  cancel-in-progress: false
+
+jobs:
+  virales:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ACCION: ${{ github.event.inputs.accion || 'todo' }}
+      PEDIDAS: ${{ github.event.inputs.carpetas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*.py
+            /*.json
+            /*.md
+            /stats/
+            /reglas/
+            /demo/papel_nuevo/
+            !/demo/papel_nuevo/largo/
+            /demo/plugin/*.py
+            /demo/plugin/*/*.json
+            /demo/plugin/*/PAPEL_NUEVO
+            /demo/plugin/*/qa.txt
+            /demo/manual/*/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Analizar y elegir
+        id: elegir
+        run: |
+          case "$PEDIDAS" in *[!a-zA-Z0-9_\ ]*) echo "::error::nombre raro"; exit 1;; esac
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          if [ "$ACCION" != encolar ]; then python virales.py analizar; fi
+          if [ "$ACCION" = todo ]; then python virales.py mes --preparar; else echo "carpetas=" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.elegir.outputs.carpetas != '' || github.event.inputs.accion == 'encolar'
+        name: Instalar
+        run: |
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          pip install -q numpy scipy soundfile librosa soxr pedalboard pillow
+      - name: Armar, encolar y guardar
+        env:
+          NUEVAS: ${{ steps.elegir.outputs.carpetas }}
+        run: |
+          MAL=0
+          for c in $NUEVAS; do python papel.py armar "$c" || { echo "::warning::falló $c"; MAL=1; }; done
+          if [ "$ACCION" = encolar ]; then
+            for c in $PEDIDAS; do git sparse-checkout add "/demo/plugin/$c/"; done
+          fi
+          for c in $NUEVAS $PEDIDAS; do python virales.py encolar "$c" || MAL=1; done
+          git add --sparse -A stats reglas/receta.md demo/plugin demo/manual demo/papel_nuevo/2d/minic.js
+          for f in ideas.json tt_resubir.json miniaturas.json manual; do [ -e "$f" ] && git add --sparse "$f"; done
+          git commit -qm "Virales: $ACCION $NUEVAS $PEDIDAS" || { echo "nada para guardar"; exit $MAL; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase && git push -q; then exit $MAL; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

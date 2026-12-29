@@ -1,7 +1,7 @@
 # Boludatos: lo único que hay que leer al arrancar
 
 Canal de Shorts de curiosidades con puteadas argentinas: YouTube @elxqdetodoyt, Instagram @elporquedetodo.ok, TikTok @boludatos.ok.
-Todo lo mecánico lo hacen `canal.py` y `papel.py`. Correr cualquiera sin argumentos muestra la ayuda.
+Todo lo mecánico lo hacen `canal.py`, `papel.py` y `virales.py`. Correr cualquiera sin argumentos muestra la ayuda.
 
 ## Arranque (liviano: sin bajar los ~10 GB de videos)
 ```
@@ -14,9 +14,9 @@ Los videos y voces que hagan falta se bajan solos.
 ## Leer SOLO lo que toque
 | Tarea | Archivo |
 |---|---|
-| Escribir un guion | `reglas/guion.md` |
+| Escribir un guion | `reglas/receta.md` y `reglas/guion.md` |
 | Dibujar, sonido, armar, miniatura | `reglas/papel_nuevo.md` |
-| Programar o publicar, números | `reglas/publicar.md` |
+| Programar o publicar, números, vuelta mensual | `reglas/publicar.md` |
 | Decisiones pendientes que dejó Duet | `TRASPASO_DUET.md` |
 | Videos largos | `demo/papel_nuevo/largo/LEEME.md` |
 | Algo que no está en ningún lado | buscar con grep en `reglas/historial_2912.md` y `notas_archivo.md` |

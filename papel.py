@@ -49,7 +49,13 @@ def base_de(c):
     return pj['base'] if pj else sys.exit(f'papel: no existe demo/plugin/{c}/plugin.json')
 
 
+def original_de(c):
+    """Las variantes mensuales (virales.py) usan los dibujos del original: plugin.json dice "variante_de"."""
+    return (leer(f'{REPO}/demo/plugin/{c}/plugin.json') or {}).get('variante_de') or c
+
+
 def corto_de(c):
+    c = original_de(c)
     pj = leer(f'{REPO}/demo/plugin/{c}/papel.json')
     if pj:
         return pj['corto']
@@ -165,13 +171,19 @@ def preparar(c, quiet=False):
     """Deja en el taller tl_, d_, html y v_ de <corto>. Devuelve (corto, hay_voz)."""
     v, b = corto_de(c), base_de(c)
     D = f'{REPO}/demo/manual/{b}'
-    pj = leer(f'{REPO}/demo/plugin/{c}/papel.json')
+    var = leer(f'{REPO}/demo/plugin/{c}/plugin.json') or {}
+    var = var if var.get('variante_de') else {}
+    pj = leer(f'{REPO}/demo/plugin/{original_de(c)}/papel.json')
+    if pj and var:
+        pj = dict(pj, tema=var['tema'])
     sb, tl = leer(f'{D}/storyboard.json'), leer(f'{D}/timeline.json')
     hay = bool(tl) and os.path.exists(f'{D}/voz_sola.m4a')
     if not pj:                               # hecho antes del 29/12: usa sus archivos guardados tal cual
         if not hay:
             sys.exit(f'papel: {c} no tiene voz_sola.m4a y timeline.json en demo/manual/{b}')
         vj = leer(f'{P}/sonido/v_{v}.json') or sys.exit(f'papel: falta sonido/v_{v}.json')
+        if var:
+            vj['tema'] = var['tema']
         taller([vj['tema']])
         tl['total'] = vj['END']
         escribir(f'{M}/tl_{v}.json', tl)
@@ -214,6 +226,11 @@ def preparar(c, quiet=False):
         if not quiet:
             print(' | '.join(' '.join(('^' if w[3] else '') + w[0] for w in x['w']) for x in S))
             print('voz REAL' if hay else 'voz ESTIMADA (sin gastar)', 'escenas en', [round(t, 2) for t in T], 'dura', END)
+    # acabado de la variante: se agrega al html después de run.js (y se saca si el video es el original)
+    h = re.sub(r'<script>VARIANTE=.*', '', open(f'{M}/{v}.html', encoding='utf-8').read(), flags=re.S).rstrip()
+    if var:
+        h += f'<script>VARIANTE={{estilo:"{var["estilo"]}"}}</script><script src="variante.js"></script>'
+    open(f'{M}/{v}.html', 'w', encoding='utf-8').write(h + '\n')
     vj.update(voz=f'{M}/voz/{v}.wav', cues=f'{M}/cues_{v}.py', out=f'{M}/{v}.wav', tl=f'{M}/tl_{v}.json', d=f'{M}/d_{v}.js')
     escribir(f'{M}/v_{v}.json', vj)
     for s in glob.glob(f'{D}/sfx/*.wav'):    # los efectos propios del video le ganan al banco
