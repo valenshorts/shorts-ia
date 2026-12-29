@@ -1,0 +1,62 @@
+name: Historias de Instagram
+
+# 29/12 (Valentín): historias que salen solas. Qué sale y cuándo: historias.json. Cómo decide: historias.py.
+# APAGADO mientras "activa" sea false en historias.json: mira y no hace nada.
+# GitHub se saltea horarios: mira cada media hora y además cada vez que termina "Solo Instagram".
+# A mano: Run workflow → modo "probar" carga los videos en Instagram y NO los publica.
+on:
+  schedule:
+    - cron: "4,34 13-23 * * *"   # 10:04 a 20:34 AR
+    - cron: "4,34 0-3 * * *"     # 21:04 a 00:34 AR
+  workflow_run:
+    workflows: ["Solo Instagram"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "probar = ensayo sin publicar; publicar = lo que toca ahora"
+        type: choice
+        options: [probar, publicar]
+        default: probar
+      ids:
+        description: "Para probar: historias separadas por coma (vacío = todas)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historias
+  cancel-in-progress: false
+
+jobs:
+  historias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          # Solo lo que usa: el repo pesa ~10 GB.
+          sparse-checkout: |
+            /*
+            !/*/
+            /manual/historias/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Historias
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}  # clave para leer ig_token.enc
+          MODO: ${{ github.event.inputs.modo || 'publicar' }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          export GITHUB_SHA_VIDEO="$(git rev-parse HEAD)"
+          python historias.py
+          if [ "$MODO" = "probar" ]; then python historias.py probar "$IDS"; else python historias.py publicar; fi

@@ -74,6 +74,9 @@ if hoy_yt and os.environ.get('YT_CLIENT_ID'):
 import cola_ig
 if cola_ig.problema(ahora):
     problemas.append(cola_ig.problema(ahora) + ' @valenshorts')
+import historias   # 29/12: historias de Instagram (historias.json)
+if historias.problema(ahora):
+    problemas.append(historias.problema(ahora) + ' @valenshorts')
 
 #    TikTok (borradores): ¿subió algo hoy si había cola?
 publicos = [k for k, v in done.items() if v.get('youtube_id') and ar(v.get('publish_at') or (v['date'] + 'T12:00:00Z')) <= ahora.astimezone(AR)]

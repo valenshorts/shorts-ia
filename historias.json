@@ -1,0 +1,19 @@
+{
+  "activa": false,
+  "tandas": {
+    "1": {"aprobada": false, "nota": "Armada el 29/12/2026. Pasa a true recién con el OK de Valentín."}
+  },
+  "historias": [
+    {"tanda": 1, "cuando": "2026-12-30 13:00", "archivos": ["duelo_cuca_panda"]},
+    {"tanda": 1, "cuando": "2026-12-30 19:00", "archivos": ["toro_pregunta", "toro_respuesta"]},
+    {"tanda": 1, "cuando": "2026-12-30 22:00", "archivos": ["dato_mosca"], "necesita": "246"},
+    {"tanda": 1, "cuando": "2026-12-31 12:30", "archivos": ["bicho_2026"]},
+    {"tanda": 1, "cuando": "2026-12-31 18:00", "archivos": ["perro_cohetes"]},
+    {"tanda": 1, "cuando": "2027-01-01 13:00", "archivos": ["resaca_fulmar"]},
+    {"tanda": 1, "cuando": "2027-01-01 19:00", "archivos": ["bicho_mes"]},
+    {"tanda": 1, "cuando": "2027-01-02 12:30", "archivos": ["vacaciones"]},
+    {"tanda": 1, "cuando": "2027-01-02 19:00", "archivos": ["vaca_pregunta", "vaca_respuesta"]},
+    {"tanda": 1, "cuando": "2027-01-03 13:00", "archivos": ["perezoso_manda"]},
+    {"tanda": 1, "cuando": "2027-01-03 21:00", "archivos": ["dato_cuca"], "necesita": "247"}
+  ]
+}
