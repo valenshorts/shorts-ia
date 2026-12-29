@@ -254,12 +254,18 @@ def eleven_full(sb, work):
     body = json.dumps({"text": text, "model_id": model, "voice_settings": eleven_settings(model)}).encode()
     jh = {"Content-Type": "application/json"}
     mp3 = work / "eleven_full.mp3"
+    import sys as _s; _s.path.insert(0, str(ROOT)); import voz_freno   # 29/12: cuenta el costo y frena si no conviene
+    voz_freno.revisar(text, largo=bool(sb.get("largo")), propia=Path(sb["_dir"]).name if sb.get("_dir") else None, log=log)
     try:
         r = json.loads(eleven_call(base + "/with-timestamps?output_format=mp3_44100_128", body, jh))
         mp3.write_bytes(base64.b64decode(r["audio_base64"]))
         heard = chars_to_words(r.get("normalized_alignment") or r["alignment"])
         log(f"ElevenLabs {model}: audio con tiempos ({len(heard)} palabras)")
     except Exception as e:
+        # 29/12: solo se vuelve a pedir si ElevenLabs RECHAZÓ el pedido (400/404/422: no cobró). Con cualquier otro error, el
+        # audio pudo haberse cobrado y pedirlo de nuevo lo paga dos veces.
+        if not re.search(r"ElevenLabs (400|404|422)", str(e)):
+            raise
         log(f"ElevenLabs {model} sin tiempos directos ({str(e)[:150]}); uso alineación forzada")
         mp3.write_bytes(eleven_call(base + "?output_format=mp3_44100_128", body, jh))
         heard = forced_align(mp3, text)

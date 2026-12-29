@@ -1,11 +1,11 @@
 """canal.py — maneja el repo valenshorts/shorts-ia sin navegador (git + gh CLI) y hace las cuentas mecánicas.
 
-Arranque de cada chat: add_repo(valenshorts, shorts-ia, access="push"), clonar en /home/claude/shorts-ia y
-`python3 canal.py estado`. canal.py vive en el repo: no hace falta copiarlo del proyecto.
+Arranque de cada chat: add_repo(valenshorts, shorts-ia, access="push"), clon LIVIANO (ver CLAUDE.md: segundos, sin videos) y
+`python3 canal.py estado`. Los videos y voces que hagan falta se bajan solos.
 
 Video nuevo:
-  canal.py nuevo "tema" [--pedido Nombre] [--carpeta x] [--serie] [--estrella]   arma carpeta, plugin.json,
-                                    storyboard y film.js con id libre, día libre, caption_replace y playlist; solo
+  canal.py nuevo "tema" [--pedido Nombre] [--carpeta x] [--serie] [--estrella] [--corto x]
+                                    arma todo en PAPEL NUEVO: storyboard, dibujo y sonido con id y día libres; solo
                                     queda escribir (ESCRIBIR). --serie: "El bicho más hijo de puta #N" (numera solo,
                                     y va a las 13:00 de TikTok). --estrella: el fuerte del día (13:00 de TikTok)
   canal.py miniatura c SEGUNDO "LÍNEA 1" "LÍNEA 2" [zoom cx cy] [--suscriptor]   miniatura del Short (obligatoria para publicar)
@@ -24,12 +24,13 @@ Tandas:
   canal.py guion    carpetas…       solo el storyboard: duración y reglas. Correrlo ANTES de dibujar el film.js
   canal.py validar  carpetas…       revisa storyboards y film.js ANTES de gastar una corrida (lo corre subir solo)
   canal.py subir    carpetas…       valida + commit + push de demo/plugin/<c> y demo/manual/<base>
-  canal.py armar    carpetas…       lanza plugin.yml accion=armar
+  canal.py voz      c [--forzar]    cuenta cuánto gasta y paga la voz UNA vez; frena si no conviene (voz_freno.py)
+  canal.py armar    carpetas…       filma en GitHub (papel nuevo: papel.yml; estilo viejo: plugin.yml)
   canal.py publicar carpetas…       lanza plugin.yml accion=publicar y marca hechos los pedidos de esos videos
   canal.py esperar  [id]            espera la corrida y dice si salió bien (si falla, muestra el error)
   canal.py revisar  carpetas…       duración, control, movimiento por escena y hoja chica (un cuadro por escena)
                                     (--tt: además versión TikTok < 3,7 MB para file_upload; --manual 125)
-  canal.py todo     carpetas…       subir + armar + esperar + revisar + escuchar
+  canal.py todo     carpetas…       voz (si falta) + subir + armar + esperar + control. Solo se miran los cuadros con problemas
   canal.py escuchar carpetas…       earshot escucha el video en GitHub → demo/plugin/<c>/escucha.md (efectos, sync, volumen)
 Estado:
   canal.py estado                   cola de YouTube, ids, armados sin publicar, TikTok, pedidos, corridas, notas
@@ -49,6 +50,7 @@ TikTok (registro en tiktok_programados.json del repo):
   canal.py tt semana [N]            paquete semanal para subir a mano: los N próximos (los "estrella" a las 13:00),
                                     cada uno con video original + portada + descripción y horario en semana.txt
   canal.py tt manual c [c2 …]       copia el video original a outputs + descripción, para que Valentín suba a mano
+  canal.py tt textos [c…]           avisa cierres, hashtags o arranques repetidos (también lo hacen validar y tt plan)
   canal.py tt marcar c DD/MM HH:MM [c2 DD/MM HH:MM …]   anota lo programado (varios en un solo push)
   canal.py tt borrar DD/MM HH:MM    saca un programado del registro
 """
@@ -118,6 +120,37 @@ def escribir(p, data):
         f.write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
 
+_INDICE = None
+
+
+def hay(p):
+    """¿Está en el repo? Mira el índice de git, así anda también en un clon liviano (sin los videos bajados)."""
+    global _INDICE
+    if _INDICE is None:
+        _INDICE = set(sh('git', '-c', 'core.quotepath=off', 'ls-files').splitlines())
+    return p in _INDICE or os.path.exists(os.path.join(REPO, p))
+
+
+def videos_en_cola():
+    hay('')
+    return ({os.path.basename(f)[:-4] for f in _INDICE if re.fullmatch(r'manual/[^/]+\.mp4', f)} |
+            {os.path.basename(f)[:-4] for f in glob.glob(f'{REPO}/manual/*.mp4')})
+
+
+def bajar(p):
+    """Trae un archivo pesado (video, voz) que el clon liviano no bajó. Devuelve True si quedó en disco."""
+    r = os.path.join(REPO, p)
+    if not os.path.exists(r) and hay(p):
+        with open(r + '.tmp', 'wb') as f:
+            ok = subprocess.run(['git', 'cat-file', 'blob', f'HEAD:{p}'], cwd=REPO, stdout=f).returncode == 0
+        os.replace(r + '.tmp', r) if ok else os.remove(r + '.tmp')
+    return os.path.exists(r)
+
+
+def es_papel(c):
+    return hay(f'demo/plugin/{c}/PAPEL_NUEVO')
+
+
 def num(i):
     m = re.match(r'\d+', str(i))
     return int(m.group()) if m else -1
@@ -128,11 +161,13 @@ def ahora():
 
 
 def pull():
+    global _INDICE
+    _INDICE = None
     sh('git', 'pull', '--rebase', '--autostash', '-q', 'origin', 'main')
 
 
 def push(rutas, mensaje):
-    sh('git', 'add', *rutas)
+    sh('git', 'add', '--sparse', *rutas)
     if not sh('git', 'diff', '--cached', '--name-only'):
         return False
     sh('git', '-c', 'user.name=shorts-bot', '-c', 'user.email=shorts-bot@users.noreply.github.com',
@@ -172,7 +207,7 @@ def todos_los_ids():
         pj = plugin(c)
         if pj and pj.get('id'):
             ids.add(str(pj['id']))
-    ids |= {os.path.basename(f)[:-4] for f in glob.glob(f'{REPO}/manual/*.mp4')}
+    ids |= videos_en_cola()
     return ids
 
 
@@ -259,25 +294,7 @@ def ultimo_storyboard():
     return {}
 
 
-FILM = '''// {titulo}. Zona útil: y 560-1340 (etiquetas ≤ 1260, subtítulos 1390-1530).
-// Dibujos ya hechos para reusar: python3 canal.py dibujos <palabra>
-(function () {{
-  const G = globalThis.G, C = globalThis.C;
-  const {{ CX, clamp, lerp, pop, out, cue }} = C;
-  // cue(escena, 'comienzo de palabra') = segundo en que se dice. Uno por cada cosa que aparece.
-  const ev = {{
-{cues}
-  }};
-  const BIG = (ctx, t, t0, s, x, y, color = '#FFD22E', size = 100) => {{ if (t > t0) C.text(ctx, s, x, y, {{ size: size * pop(t, t0, 0.35), color, stroke: '#0b1030', strokeW: 14 }}); }};
-  // titular con curvas GSAP (15/12, estándar desde los ácaros): el gancho cae letra por letra, el resto palabra por palabra
-  C.film([
-{escenas}
-  ], {{ titular: 'gsap' }});
-}})();
-'''
-
-
-def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
+def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False, corto=None):
     pull()
     h = parecidos(tema)
     if h:
@@ -320,7 +337,7 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
     if nserie:
         sb['serie'] = nserie
         sb['estrella'] = True
-        sb['idea']['tiktok'] = (f'Este bicho {FALTA} ¿Qué bicho querés que putee? 👇 '
+        sb['idea']['tiktok'] = (f'Este bicho {FALTA} (pregunta propia de este video) '
                                 f'El #{nserie + 1} lo eligen los subs 👑')
         sb['idea']['playlist'] = SERIE_PLAYLIST
         sb['idea']['question'] = f'¿Qué bicho querés que putee en el #{nserie + 1}? 👇'
@@ -330,23 +347,20 @@ def nuevo(tema, pedido=None, carpeta=None, serie=False, estrella=False):
     os.makedirs(f'{REPO}/demo/plugin/{c}', exist_ok=True)
     escribir(f'demo/manual/{base}/storyboard.json', sb)
     escribir(f'demo/plugin/{c}/plugin.json', {'base': base, 'id': cid})
-    cues = '\n'.join(f"    // {k}: cue({i}, '{FALTA}')," for i, k in enumerate(keys))
-    esc = []
-    for i, k in enumerate(keys):
-        cuerpo = ("      C.bg(ctx, '#2A3A6A', '#0A1030');\n      // " + FALTA + ': dibujo que se mueve TODO el tiempo\n'
-                  f"      return ['{('El bicho más hdp #' + str(nserie)) if (k == 'hook' and nserie) else 'kicker'}', "
-                  f"'{('Este hijo de p#ta *' + FALTA + '*') if k == 'hook' else '*' + FALTA + '*'}'];")
-        esc.append(f'    function {k}(ctx, t, a, b, d) {{\n{cuerpo}\n    }},')
-    with open(f'{REPO}/demo/plugin/{c}/film.js', 'w', encoding='utf-8') as f:
-        f.write(FILM.format(titulo=titulo, cues=cues, escenas='\n'.join(esc)))
     if nserie:
         cfg = leer('config.json', {}); cfg['serie_bichos'] = nserie + 1; escribir('config.json', cfg)
-    print(f'nuevo: {c}  id {cid}  base {base}  desde {sb["idea"]["desde"]}' + (f'  serie #{nserie}' if nserie else ''))
-    print('  recordá: insulto en las primeras palabras Y en el titular de la escena 0 (censura con #: "p#ta"), '
-          'cierre con remate gracioso y punto (sin loop) y "tiktok" que termine en pregunta')
-    print(f'  guion:   demo/manual/{base}/storyboard.json  (completar todo lo que dice {FALTA}, keywords y sfx)')
-    print(f'  dibujo:  demo/plugin/{c}/film.js')
-    print(f'  después: python3 canal.py todo {c}')
+    sb['sfx'] = []      # en papel nuevo el sonido va en cues_<corto>.py
+    escribir(f'demo/manual/{base}/storyboard.json', sb)
+    import papel
+    corto = corto or next(x for x in [slug(tema).replace('_', '')[:4]] + [slug(tema).replace('_', '')[:3] + str(i) for i in range(2, 10)]
+                          if not os.path.exists(f'{REPO}/demo/papel_nuevo/2d/{x}.js'))
+    papel.nuevo(c, corto)
+    print(f'nuevo: {c}  id {cid}  base {base}  corto {corto}  desde {sb["idea"]["desde"]}' + (f'  serie #{nserie}' if nserie else ''))
+    print(f"""  1) guion:   demo/manual/{base}/storyboard.json → python3 canal.py guion {c}
+  2) dibujo:  demo/papel_nuevo/2d/{corto}.js y sonido/cues_{corto}.py (papel.py piezas / efectos <palabra>)
+     mirar:   python3 papel.py hoja {c}   (tiempos estimados: no gasta voz)
+  3) todo:    python3 canal.py todo {c}   (cuenta y paga la voz una vez, filma en GitHub y controla)
+  4) línea en 2d/minic.js → python3 papel.py miniatura {cid} → mirarla → canal.py publicar {c}""")
 
 
 # ---------------------------------------------------------------- dibujos ya hechos
@@ -435,8 +449,23 @@ def validar(carpetas, solo_guion=False):
         otros = [o for o in ids_otros.get(cid, []) if o != c]
         if otros:
             E(f'el id {cid} ya lo usa otra carpeta: {", ".join(otros)}')
+        papel = es_papel(c)
         if solo_guion:
             pass
+        elif papel:
+            pn = leer(f'demo/plugin/{c}/papel.json')
+            if pn:
+                for f in (f'demo/papel_nuevo/2d/{pn["corto"]}.js', f'demo/papel_nuevo/sonido/cues_{pn["corto"]}.py'):
+                    if not os.path.exists(f'{REPO}/{f}'):
+                        E(f'falta {f}'); continue
+                    t = open(f'{REPO}/{f}', encoding='utf-8').read()
+                    if FALTA in t:
+                        E(f'{f} todavía dice {FALTA} (línea {t[:t.index(FALTA)].count(chr(10)) + 1})')
+                    r = subprocess.run(['node', '--check', f'{REPO}/{f}'] if f.endswith('.js') else
+                                       [sys.executable, '-c', f'compile(open({f!r}).read(), {f!r}, "exec")'],
+                                       cwd=REPO, capture_output=True, text=True)
+                    if r.returncode:
+                        E(f'{f} tiene un error de sintaxis: ' + next((l for l in r.stderr.splitlines() if 'Error' in l), '?')[:160])
         elif not os.path.exists(f'{d}/film.js'):
             E('falta film.js')
         else:
@@ -457,8 +486,8 @@ def validar(carpetas, solo_guion=False):
                 if 'C.globo' not in linea and 'C.cartel' not in linea:
                     E(f'film.js arma su propio {m.group(1)} (línea {js[:m.start()].count(chr(10)) + 1}): globos y carteles '
                       'SOLO con C.globo / C.cartel, que agrandan la caja según el texto (si no, el texto se sale)')
-        armado = os.path.exists(f'{d}/video.mp4')
-        if not solo_guion and os.path.exists(f'{d}/film.js'):
+        armado = hay(f'demo/plugin/{c}/video.mp4')
+        if not solo_guion and not papel and os.path.exists(f'{d}/film.js'):
             # 08/12: la puteada también EN PANTALLA en el primer segundo (mucha gente mira sin sonido).
             # En el titular se censura con # ("hija de p#ta"): el * marca la palabra amarilla.
             m0 = re.search(r"return\s*\[\s*(['\"`])(.*?)\1\s*,\s*(['\"`])(.*?)\3", js)
@@ -562,7 +591,9 @@ def validar(carpetas, solo_guion=False):
             elif re.search(r'hij[oa] de p|\bhdp\b', idea['tiktok'], re.I) and num(cid) >= NUEVAS_REGLAS_DESDE:
                 # 23/12: la serie con "hijo de puta" en el texto quedó en ~10 mil (medusa 22 % en Para ti) y los demás en ~70 mil
                 E('"tiktok" dice "hijo de puta": en el TEXTO de TikTok no va (arrancá con "Este bicho…"); el insulto queda en el video')
-            elif '?' not in idea['tiktok']:
+            for m in (tt_repetido(idea['tiktok'], c) if idea.get('tiktok') else []):
+                A(m)
+            if idea.get('tiktok') and '?' not in idea['tiktok']:
                 A('"tiktok" sin pregunta: terminala con una (ej. "¿Qué bicho querés que putee?") para sumar comentarios')
             if re.search(r'\(pedido', idea.get('yt_title', ''), re.I):
                 A('yt_title con "(pedido de …)": en YouTube nadie conoce al seguidor (igual se saca solo al subir)')
@@ -621,7 +652,8 @@ def completar(c):
 
 # ---------------------------------------------------------------- subir / lanzar / esperar / revisar
 MOTOR = ['canal.py', 'demo/manual/render.py', 'demo/plugin/_base', 'demo/plugin/preparar.py', 'corto.py', 'music.py',
-         'generate.py', 'escuchar.py', '.github/workflows/plugin.yml', '.github/workflows/escuchar.yml']
+         'generate.py', 'escuchar.py', 'papel.py', 'voz_freno.py', 'demo/papel_nuevo', '.github/workflows/papel.yml',
+         '.github/workflows/voz_sola.yml', '.github/workflows/plugin.yml', '.github/workflows/escuchar.yml']
 
 
 def subir(carpetas, forzar=False):
@@ -660,17 +692,74 @@ def ultima_corrida(wf='plugin.yml'):
     return sh('gh', 'run', 'list', '-w', wf, '-L', '1', '--json', 'databaseId', '-q', '.[0].databaseId')
 
 
+def disparar(wf, **inputs):
+    """Lanza un workflow y devuelve el id de la corrida nueva."""
+    antes = ultima_corrida(wf)
+    a = ['gh', 'api', '-X', 'POST', f'repos/valenshorts/shorts-ia/actions/workflows/{wf}/dispatches', '-f', 'ref=main']
+    for k, v in inputs.items():
+        a += ['-f', f'inputs[{k}]={v}']
+    for _ in range(4):
+        r = subprocess.run(a, cwd=REPO, capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+        time.sleep(5)
+    else:
+        sys.exit(f'{wf}: no se pudo lanzar\n{r.stderr}')
+    for _ in range(30):
+        time.sleep(2)
+        n = ultima_corrida(wf)
+        if n != antes:
+            print(f'{wf}: lanzado (corrida {n})'); return n
+    print(f'{wf}: lanzado (todavía no aparece la corrida)')
+
+
+def voz(c, forzar=False):
+    """(29/12) Paga la voz UNA vez, después de contar cuánto gasta. Sin --forzar frena si no conviene (voz_freno.py)."""
+    import voz_freno
+    pull()
+    pj = plugin(c) or sys.exit(f'voz: no existe {c}')
+    if hay(f'demo/manual/{pj["base"]}/voz_sola.m4a') or hay(f'demo/manual/{pj["base"]}/voz.m4a'):
+        print(f'voz: {c} ya la tiene, no se paga de nuevo'); return True
+    if not validar([c], solo_guion=True) and not forzar:
+        sys.exit('voz: arreglá el guion ANTES de pagar la voz')
+    sb = storyboard(c)
+    try:
+        voz_freno.revisar(' '.join(x['text'] for x in sb['scenes']), largo=bool(sb.get('largo')), propia=pj['base'], forzar=forzar)
+    except voz_freno.Freno as e:
+        sys.exit(f'voz: FRENO. {e}')
+    completar(c)
+    push([f'demo/plugin/{c}', f'demo/manual/{pj["base"]}'] + [r for r in MOTOR if hay_cambios(r)], f'Guion: {c}')
+    ok = esperar(disparar('voz_sola.yml', carpeta=c))
+    pull()
+    return ok
+
+
+def hay_cambios(r):
+    return bool(sh('git', 'status', '--porcelain', '--', r))
+
+
 def lanzar(carpetas, accion):
-    # (22/12) los hechos en papel nuevo se filman aparte: armarlos de nuevo los pisaria con el estilo viejo
-    if accion == 'armar':
-        nuevos = [c for c in carpetas if os.path.exists(os.path.join(REPO, 'demo/plugin', c, 'PAPEL_NUEVO'))]
-        if nuevos:
-            sys.exit(f'armar: {", ".join(nuevos)} ya está en papel nuevo (ver demo/papel_nuevo/LEEME.md). No se rehace con el motor viejo.')
+    # (29/12) papel nuevo va por papel.yml (papel.py) y lo demás por plugin.yml: nunca se pisan los estilos
+    nuevos = [c for c in carpetas if es_papel(c)]
+    if nuevos and len(nuevos) < len(carpetas):
+        sys.exit(f'{accion}: no mezclar estilos en un pedido. En papel nuevo: {", ".join(nuevos)}')
+    if nuevos and accion == 'publicar':
+        for c in nuevos:
+            q = f'{REPO}/demo/plugin/{c}/qa.txt'
+            if not hay(f'demo/plugin/{c}/video.mp4'):
+                sys.exit(f'publicar: {c} no está armado')
+            if os.path.exists(q) and open(q).read().strip():
+                sys.exit(f'publicar: {c} tiene problemas sin arreglar:\n{open(q).read()}')
     if accion == 'publicar':  # 25/12 (Valentín): ningún Short sale sin miniatura
-        sin = [c for c in carpetas if not os.path.exists(f'{REPO}/manual/miniaturas/{(plugin(c) or {}).get("id")}.jpg')]
+        sin = [c for c in carpetas if not hay(f'manual/miniaturas/{(plugin(c) or {}).get("id")}.jpg')]
         if sin:
             sys.exit(f'publicar: falta la miniatura de {", ".join(sin)}. canal.py miniatura <c> <segundo> "LÍNEA 1" "LÍNEA 2" '
                      '(mirarla y subirla al repo)')
+    if nuevos:
+        rid = disparar('papel.yml', carpeta=' '.join(carpetas), accion=accion)
+        if accion == 'publicar':
+            marcar_pedidos(carpetas)
+        return rid
     antes = ultima_corrida()
     for intento in range(4):
         r = subprocess.run(['gh', 'api', '-X', 'POST',
@@ -708,6 +797,18 @@ def esperar(run_id=None):
     if not ok:
         print(sh('gh', 'run', 'view', str(run_id), '--log-failed', check=False)[-3000:])
     return ok
+
+
+def papel_resultado(carpetas):
+    """Lo que hay que mirar después de armar en papel nuevo: nada si el control dio bien; si no, UNA imagen con los problemas."""
+    pull()
+    for c in carpetas:
+        d = f'demo/plugin/{c}'
+        q = open(f'{REPO}/{d}/qa.txt', encoding='utf-8').read().strip() if os.path.exists(f'{REPO}/{d}/qa.txt') else 'sin control'
+        if not hay(f'{d}/video.mp4'):
+            print(f'{c}: NO se armó'); continue
+        print(f'{c}: ' + ('control OK, no hace falta mirar cuadros' if not q else f'ARREGLAR\n{q}' +
+              (f'\nMIRAR SOLO: {REPO}/{d}/problemas.jpg' if hay(f'{d}/problemas.jpg') else '')))
 
 
 def escuchar(carpetas):
@@ -764,7 +865,7 @@ def revisar(carpetas, manual=False, tt=False):
     filas = []
     for c in carpetas:
         mp4 = f'{REPO}/manual/{c}.mp4' if manual else f'{REPO}/demo/plugin/{c}/video.mp4'
-        if not os.path.exists(mp4):
+        if not bajar(mp4[len(REPO) + 1:]):
             print(f'{c}: falta el video'); continue
         qa_f = f'{REPO}/demo/plugin/{c}/qa.txt'
         qa = open(qa_f).read().strip() if (not manual and os.path.exists(qa_f)) else ''
@@ -882,6 +983,56 @@ def tt_desc(c):
     return q or None
 
 
+def _cierre_tt(d):
+    """Última frase del texto, sin hashtags ni emojis, para comparar cierres."""
+    d = re.sub(r'#\w+', '', d)
+    fr = [f for f in re.split(r'(?<=[.!?])\s+|¿', d) if palabras(f)]
+    return ' '.join(palabras(norm(fr[-1]))) if fr else ''
+
+
+def _tags_tt(d):
+    return {norm(x) for x in re.findall(r'#(\w+)', d)}
+
+
+def tt_repetido(desc, c=None, n=8):
+    """(29/12) Compara un texto con los n que salen antes: mismo cierre, mismos hashtags o mismo arranque."""
+    reg = [p['carpeta'] for p in tt_reg()['programados']]
+    ult = (reg[:reg.index(c)] if c in reg[1:] else [x for x in reg if x != c])[-n:]   # los n que salen antes que este
+    otros = [(o, tt_desc(o) or '') for o in ult]
+    cie, tg, arr = _cierre_tt(desc), _tags_tt(desc), palabras(norm(desc))[:4]
+    m = []
+    q = [o for o, d in otros if cie and _cierre_tt(d) == cie]
+    if len(q) >= 2:
+        m.append(f'texto de TikTok: el cierre «{cie}» ya está en {len(q)} de los últimos {len(otros)} ({", ".join(q[:4])}): poné otro')
+    q = [o for o, d in otros if tg and len(tg & _tags_tt(d)) >= len(tg) - 1]
+    if len(q) >= 3:
+        fijos = set.intersection(tg, *[_tags_tt(d) for o, d in otros if o in q])
+        m.append(f'texto de TikTok: hashtags casi iguales a {len(q)} de los últimos {len(otros)}. Se repiten siempre: '
+                 f'{" ".join("#" + x for x in sorted(fijos))}: cambiá al menos dos por otros del tema')
+    q = [o for o, d in otros if len(arr) == 4 and palabras(norm(d))[:4] == arr]
+    if len(q) >= 2:
+        m.append(f'texto de TikTok: arranca igual que {", ".join(q[:4])} («{" ".join(arr)}…»)')
+    return m
+
+
+def tt_textos(carpetas):
+    """canal.py tt textos [carpetas…]: qué textos se repiten. Sin carpetas: todo lo que falta salir."""
+    if not carpetas:
+        t = ahora()
+        def fecha(p):
+            d, m = int(p['cuando'][:2]), int(p['cuando'][3:5])
+            return dt.datetime(t.year + (m < t.month - 6), m, d, int(p['cuando'][6:8]), int(p['cuando'][9:11]), tzinfo=AR)
+        carpetas = [p['carpeta'] for p in tt_reg()['programados'] if fecha(p) > t]
+    malos = 0
+    for c in carpetas:
+        d = tt_desc(c)
+        m = tt_repetido(d, c) if d else ['sin texto de TikTok']
+        malos += bool(m)
+        for x in m:
+            print(f'  {c}: {x}')
+    print(f'textos: {len(carpetas)} revisados, {malos} con algo repetido')
+
+
 JS_SUBIR = ("(async()=>{{const r=await fetch({url});if(!r.ok)return 'no bajó el video: '+r.status;"
             "const b=await r.blob();const i=document.querySelector('input[type=file]');if(!i)return 'no encontré el input';"
             "const d=new DataTransfer();d.items.add(new File([b],{nombre},{{type:'video/mp4'}}));i.files=d.files;"
@@ -901,7 +1052,7 @@ def tt_plan(carpetas):
         carpetas = []
         for c in carpetas_plugin():
             pj = plugin(c) or {}
-            if (num(pj.get('id')) > tope and str(pj.get('id')) not in map(str, reg['no_publicar'])
+            if (num(pj.get('id')) > tope and str(pj.get('id')) not in map(str, reg['no_publicar'] + reg.get('esperan_ok', []))
                     and not ((storyboard(c) or {}).get('idea') or {}).get('solo_youtube')):
                 carpetas.append(c)
         carpetas.sort(key=lambda c: num(plugin(c)['id']))
@@ -910,7 +1061,7 @@ def tt_plan(carpetas):
         qa = f'{REPO}/demo/plugin/{c}/qa.txt'
         if c in hechos:
             problemas.append(f'{c}: ya está programado')
-        elif not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
+        elif not hay(f'demo/plugin/{c}/video.mp4'):
             problemas.append(f'{c}: no está armado')
         elif os.path.exists(qa) and open(qa).read().strip():
             problemas.append(f'{c}: tiene tramos quietos')
@@ -942,6 +1093,8 @@ def tt_plan(carpetas):
                     hh=f'{t:%H}', mm=f'{t:%M}')
         print(f'## {t:%d/%m %H:%M}  {c}' + ('   FALTA descripción ("tiktok" en el bloque idea)' if desc == 'DESCRIPCIÓN' else ''))
         print('   ' + desc.replace('\n', ' | '))
+        for m in tt_repetido(desc, c):
+            print('   ⚠️ ' + m)
         print('   js: ' + JS_SUBIR.format(url=json.dumps(url), nombre=json.dumps(f'{c}.mp4'), **args))
         print("   respaldo (si el fetch falla): canal.py revisar --tt " + c + " → file_upload de "
               f"{TT}/tt_{c}.mp4 → const AF=Object.getPrototypeOf(async function(){{}}).constructor; "
@@ -1011,7 +1164,7 @@ def tt_manual(args):
     pull()
     for c in args:
         mp4 = f'{REPO}/demo/plugin/{c}/video.mp4'
-        if not os.path.exists(mp4):
+        if not bajar(f'demo/plugin/{c}/video.mp4'):
             print(f'{c}: no está armado'); continue
         os.makedirs('/mnt/user-data/outputs', exist_ok=True)
         dst = f'/mnt/user-data/outputs/{c}.mp4'
@@ -1043,7 +1196,7 @@ def tt_archivo(args):
     print('  3) file_upload de cada parte  4) js c (las pega)  5) portada (d)  6) js e (programa)  7) esperar ~10-12 min (revisión de TikTok) y leer window.__st hasta "OK … programado"')
     print('  NO tocar "Programar" a mano antes: el cartel que sale ofrece "Publicar ahora" (prohibido).\n')
     for c, cuando in pedidos:
-        if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4'):
+        if not bajar(f'demo/plugin/{c}/video.mp4'):
             print(f'{c}: no está armado'); continue
         if c in {p['carpeta'] for p in reg['programados']}:
             print(f'  ojo: {c} ya figura programado en TikTok')
@@ -1147,7 +1300,7 @@ def corto(carpetas):
         r = subprocess.run([sys.executable, os.path.join(REPO, 'corto.py'), c], capture_output=True, text=True, cwd=REPO)
         print(f'{c}: ' + (r.stdout.strip() or r.stderr.strip()[-300:]))
         y = f'{REPO}/demo/plugin/{c}/video_yt.mp4'
-        if r.stdout.startswith('OK') and pj.get('id') and os.path.exists(f'{REPO}/manual/{pj["id"]}.mp4'):
+        if r.stdout.startswith('OK') and pj.get('id') and hay(f'manual/{pj["id"]}.mp4'):
             os.makedirs(f'{REPO}/manual/yt', exist_ok=True)
             shutil.copy(y, f'{REPO}/manual/yt/{pj["id"]}.mp4')
             rutas.append(f'manual/yt/{pj["id"]}.mp4')
@@ -1259,7 +1412,7 @@ def tt_semana(args):
         qa = f'{REPO}/demo/plugin/{c}/qa.txt'
         if (c in hechos or num(pj.get('id')) <= tope or ((storyboard(c) or {}).get('idea') or {}).get('solo_youtube')
                 or str(pj.get('id')) in map(str, reg['no_publicar'])
-                or not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4') or (os.path.exists(qa) and open(qa).read().strip())):
+                or not bajar(f'demo/plugin/{c}/video.mp4') or (os.path.exists(qa) and open(qa).read().strip())):
             continue
         listos.append(c)
     pares = tt_pares(listos[:n])
@@ -1285,7 +1438,7 @@ def recopilado(carpetas):
     pull()
     import recopilado as R
     carpetas = carpetas or [c for c, _ in R.TOP]
-    faltan = [c for c in carpetas if not os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4')]
+    faltan = [c for c in carpetas if not bajar(f'demo/plugin/{c}/video.mp4')]
     if faltan:
         sys.exit('recopilado: no están armados: ' + ', '.join(faltan))
     cid = str(proximo_id())
@@ -1346,6 +1499,26 @@ def nota(args):
     print(f'notas: {len(ns)}')
 
 
+def archivar_notas(dias=10):
+    """(29/12) Las notas de más de `dias` días pasan solas a notas_archivo.md. Las que empiezan con "FIJA" se quedan."""
+    t = ahora(); quedan, viejas = [], []
+    for n in notas():
+        m = re.match(r'(\d{2})/(\d{2}) ', n)
+        if m and not re.match(r'\d{2}/\d{2} FIJA', n):
+            d, me = int(m[1]), int(m[2])
+            f = dt.datetime(t.year - (me > t.month), me, d, tzinfo=AR)
+            if (t - f).days > dias:
+                viejas.append(n); continue
+        quedan.append(n)
+    if viejas:
+        with open(f'{REPO}/notas_archivo.md', 'a', encoding='utf-8') as f:
+            f.write(''.join(f'- {n}\n' for n in viejas))
+        with open(f'{REPO}/{NOTAS}', 'w', encoding='utf-8') as f:
+            f.write('# Notas para el próximo chat (canal.py nota "…" / canal.py nota --borrar N)\n\n' + ''.join(f'- {n}\n' for n in quedan))
+        print(f'notas: {len(viejas)} viejas pasaron a notas_archivo.md')
+    return bool(viejas)
+
+
 def estado(imprimir=True):
     pull()
     t = ahora()
@@ -1368,7 +1541,7 @@ def estado(imprimir=True):
     L += ['', '## YouTube']
     L.append('Programados: ' + ('; '.join(f'{d}: {", ".join(sorted(v))}' for d, v in sorted(
         prog.items(), key=lambda kv: kv[0][3:] + kv[0][:2])) or 'ninguno'))
-    con_video = {os.path.basename(f)[:-4] for f in glob.glob(f'{REPO}/manual/*.mp4')}
+    con_video = videos_en_cola()
     L.append(f'En cola sin subir: {len(pend)} ' + ('(' + '; '.join(
         f'{"ya" if d == "ya" else d[8:] + "/" + d[5:7]}: {", ".join(v)}' for d, v in sorted(cola.items())) + ')'
         if pend else ''))
@@ -1388,7 +1561,7 @@ def estado(imprimir=True):
     for c in carpetas_plugin():
         pj = plugin(c) or {}
         i = str(pj.get('id'))
-        if os.path.exists(f'{REPO}/demo/plugin/{c}/video.mp4') and i not in con_video and i not in done:
+        if hay(f'demo/plugin/{c}/video.mp4') and i not in con_video and i not in done:
             arm.append(f'{c} ({i})')
     reg = tt_reg()
     if arm:
@@ -1453,12 +1626,13 @@ def estado(imprimir=True):
 
 
 def cierre():
+    pull()
+    archivar_notas()
     texto = estado(imprimir=False)
     with open(f'{REPO}/ESTADO.md', 'w', encoding='utf-8') as f:
         f.write(texto + '\n')
-    push(['ESTADO.md'], 'Estado al cierre del chat')
-    print(texto)
-    print('\ncierre: ESTADO.md actualizado en el repo')
+    push(['ESTADO.md', NOTAS, 'notas_archivo.md'], 'Estado al cierre del chat')
+    print('cierre: ESTADO.md actualizado en el repo')
 
 
 # ---------------------------------------------------------------- resumen semanal
@@ -1490,20 +1664,28 @@ if __name__ == '__main__':
     elif cmd == 'guion': sys.exit(0 if validar(args, solo_guion=True) else 1)
     elif cmd == 'subir': subir(args, forzar)
     elif cmd in ('armar', 'publicar'): lanzar(args, cmd)
+    elif cmd == 'voz' and args: sys.exit(0 if all([voz(c, forzar) for c in args]) else 1)
     elif cmd == 'esperar': sys.exit(0 if esperar(args[0] if args else None) else 1)
     elif cmd == 'revisar': revisar([a for a in args if not a.startswith('--')], '--manual' in args, '--tt' in args)
     elif cmd == 'todo':
-        subir(args, forzar)
-        rid = lanzar(args, 'armar')
-        if esperar(rid):
-            revisar(args)
-            escuchar(args)
+        if args and all(es_papel(c) for c in args):
+            for c in args:
+                voz(c, forzar)
+            subir(args, forzar)
+            esperar(lanzar(args, 'armar'))
+            papel_resultado(args)
+        else:
+            subir(args, forzar)
+            rid = lanzar(args, 'armar')
+            if esperar(rid):
+                revisar(args)
+                escuchar(args)
     elif cmd == 'escuchar' and args: escuchar(args)
     elif cmd == 'nuevo':
-        ped, car = opcion(args, '--pedido'), opcion(args, '--carpeta')
+        ped, car, cor = opcion(args, '--pedido'), opcion(args, '--carpeta'), opcion(args, '--corto')
         ser, est = '--serie' in args, '--estrella' in args
         args = [a for a in args if a not in ('--serie', '--estrella')]
-        nuevo(' '.join(args), ped, car, ser, est)
+        nuevo(' '.join(args), ped, car, ser, est, cor)
     elif cmd == 'corto' and args: corto(args)
     elif cmd == 'miniatura' and len(args) >= 4: miniatura_cmd(args)
     elif cmd == 'portada' and args: portada(args, '/mnt/user-data/outputs')
@@ -1520,6 +1702,7 @@ if __name__ == '__main__':
     elif cmd == 'resumen': resumen()
     elif cmd == 'pedido' and args[:1] == ['hecho'] and len(args) > 1: pedido_hecho(' '.join(args[1:]))
     elif cmd == 'tt' and args[:1] == ['plan']: tt_plan(args[1:])
+    elif cmd == 'tt' and args[:1] == ['textos']: tt_textos(args[1:])
     # (22/12) --forzar se perdía acá arriba y estos dos comandos nunca lo veían: se les vuelve a pasar
     elif cmd == 'tt' and args[:1] == ['marcar']: tt_marcar(args[1:] + ['--forzar'] * forzar)
     elif cmd == 'tt' and args[:1] == ['archivo'] and len(args) > 1: tt_archivo(args[1:] + ['--forzar'] * forzar)

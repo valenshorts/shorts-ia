@@ -1,10 +1,13 @@
-import numpy as np,subprocess,wave,json,sys
+import numpy as np,subprocess,wave,json,sys,os
 from scipy.signal import butter,sosfilt,fftconvolve
 SR=48000;M='/home/claude/m';V=json.load(open(sys.argv[1])); TM=V['tema']; sys.path.insert(0,M);END=V['END'];N=int(END*SR);T=0
 def rd(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(np.float64)
 C={}
 def s(n):
-    if n not in C: C[n]=rd(f'{M}/sfx/{n}.wav'); C[n]=C[n]/np.abs(C[n]).max()
+    if n not in C:
+        q=next((f'{M}/sfx/{n}.{e}' for e in('wav','ogg') if os.path.exists(f'{M}/sfx/{n}.{e}')),None)
+        if not q: raise SystemExit(f'mezcla: no existe el efecto "{n}". Los que hay: papel.py efectos [palabra]')
+        C[n]=rd(q); C[n]=C[n]/np.abs(C[n]).max()
     return C[n]
 def rate(x,r): k=np.arange(0,len(x)-1,r); return np.stack([np.interp(k,np.arange(len(x)),x[:,c]) for c in(0,1)],1)
 def filt(x,f,t='low',o=2): return sosfilt(butter(o,f,t,fs=SR,output='sos'),x,axis=0)
@@ -24,7 +27,7 @@ def ad(n,t,g=-10,r=1.,pan=0.,pk=False,dur=None,fo=.03,lp=None,hp=None,bus=None,f
     if e>i:b[i:e]+=x[:e-i]
 exec(open(V['cues']).read())
 import soundfile as sf,os
-from musica2 import armar
+sys.path.insert(0,'/home/claude/mus/b'); from musica2 import armar
 tm=armar(V).astype(np.float64); tm=np.vstack([tm,np.zeros((N,2))])[:N]
 tt=np.arange(N)/SR
 def lufs(x):

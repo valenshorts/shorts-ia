@@ -395,5 +395,7 @@
   "_nota_140": "140 = subs_perroverde: video exclusivo para subs, nunca público",
   "no_ig": [
     "223"
-  ]
+  ],
+  "esperan_ok": [],
+  "_nota_esperan_ok": "Ids hechos que esperan el OK de Valentín: tt plan no los ofrece. Vacío = nada esperando."
 }

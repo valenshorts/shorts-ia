@@ -1,5 +1,5 @@
 exec(open('/home/claude/m/lib_cues.py').read())
-import os; SFXN={f[:-4] for f in os.listdir('/home/claude/m/sfx')}
+import os; SFXN={f.rsplit('.',1)[0] for f in os.listdir('/home/claude/m/sfx')}
 amb('grillos',0,T[1],-23); la=K(0,'largo'); ad('estira',.12,-7,dur=1.3,fo=.2,r=.8)
 for i in range(4): ad('whoosh',.25+i*.3,-10,r=.9+.12*i,pan=(-.5,.5)[i%2])
 ad('popb_2',la+.05,-7,r=.8); pe=K(0,'perro')-.3; corte(pe); ad('juguete_2',pe+.12,-6); ad('juguete_1',K(0,'boludo')-.05,-8)

@@ -1,0 +1,224 @@
+{
+"sounds": [
+{
+"name": "besito",
+"want": "kiss lips",
+"sound": "kiss/lips"
+},
+{
+"name": "buu",
+"want": "crowd boo",
+"sound": "crowd/boo"
+},
+{
+"name": "calor",
+"want": "water sizzle",
+"sound": "water/sizzle"
+},
+{
+"name": "camara",
+"want": "camera shutter",
+"sound": "camera/shutter"
+},
+{
+"name": "chinchin",
+"want": "glass cheers",
+"sound": "glass/cheers"
+},
+{
+"name": "chipla",
+"want": "jump chip double",
+"sound": "jump/chip_double"
+},
+{
+"name": "chipmon",
+"want": "coin chip",
+"sound": "coin/chip"
+},
+{
+"name": "chipup",
+"want": "jump chip",
+"sound": "jump/chip"
+},
+{
+"name": "chipsal",
+"want": "jump chip",
+"sound": "jump/chip"
+},
+{
+"name": "corazon",
+"want": "heart beat",
+"sound": "heart/beat"
+},
+{
+"name": "cucharita",
+"want": "spoon stir",
+"sound": "spoon/stir"
+},
+{
+"name": "explofi",
+"want": "explosion near",
+"sound": "explosion/near"
+},
+{
+"name": "explolej",
+"want": "explosion far",
+"sound": "explosion/far"
+},
+{
+"name": "gato",
+"want": "cat meow",
+"sound": "cat/meow"
+},
+{
+"name": "hielos",
+"want": "ice cubes",
+"sound": "ice/cubes"
+},
+{
+"name": "hinchada",
+"want": "crowd cheer",
+"sound": "crowd/cheer"
+},
+{
+"name": "inodoro",
+"want": "toilet flush",
+"sound": "toilet/flush"
+},
+{
+"name": "jadeo",
+"want": "breath pant",
+"sound": "breath/pant"
+},
+{
+"name": "jump",
+"want": "jump soft",
+"sound": "jump/soft"
+},
+{
+"name": "jumpx",
+"want": "jump heavy",
+"sound": "jump/heavy"
+},
+{
+"name": "lechuza",
+"want": "owl hoot",
+"sound": "owl/hoot"
+},
+{
+"name": "leon",
+"want": "lion roar",
+"sound": "lion/roar"
+},
+{
+"name": "llanto",
+"want": "baby cry",
+"sound": "baby/cry"
+},
+{
+"name": "lobito",
+"want": "wolf howl",
+"sound": "wolf/howl"
+},
+{
+"name": "martillo",
+"want": "hammer nail",
+"sound": "hammer/nail"
+},
+{
+"name": "monedas",
+"want": "coins handful",
+"sound": "coins/handful"
+},
+{
+"name": "motor",
+"want": "car engine start",
+"sound": "car_engine/start"
+},
+{
+"name": "naipe",
+"want": "paper card",
+"sound": "paper/card"
+},
+{
+"name": "oveja",
+"want": "sheep bleat",
+"sound": "sheep/bleat"
+},
+{
+"name": "papelr",
+"want": "paper tear",
+"sound": "paper/tear"
+},
+{
+"name": "perro",
+"want": "dog bark",
+"sound": "dog/bark"
+},
+{
+"name": "polvo",
+"want": "land dirt",
+"sound": "land/dirt"
+},
+{
+"name": "purr",
+"want": "cat purr",
+"sound": "cat/purr"
+},
+{
+"name": "ratonc",
+"want": "mouse squeak",
+"sound": "mouse/squeak"
+},
+{
+"name": "sello",
+"want": "stamp press",
+"sound": "stamp/press"
+},
+{
+"name": "sirvo",
+"want": "water poured into a glass",
+"sound": "water/pour"
+},
+{
+"name": "suspiro",
+"want": "sigh person",
+"sound": "sigh/person"
+},
+{
+"name": "tensa",
+"want": "drone dark",
+"sound": "drone/dark"
+},
+{
+"name": "tose",
+"want": "cough person",
+"sound": "cough/person"
+},
+{
+"name": "triadas",
+"want": "success triad",
+"sound": "success/triad"
+},
+{
+"name": "vacaa",
+"want": "cow moo",
+"sound": "cow/moo"
+},
+{
+"name": "gemido",
+"want": "sigh person",
+"sound": "sigh/person"
+},
+{
+"name": "chorrito",
+"want": "water pour",
+"sound": "water/pour"
+},
+{
+"name": "chipdown",
+"want": "delete drop",
+"sound": "delete/drop"
+}
+]
+}
