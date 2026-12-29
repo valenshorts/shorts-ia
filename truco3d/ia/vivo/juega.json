@@ -1,5 +1,11 @@
 {
  "partida": "gemini3",
- "n": 0,
- "modelo": "gemini-3.5-flash-lite"
+ "n": 1,
+ "modelo": "gemini-3.5-flash-lite",
+ "historia": [
+  "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»"
+ ],
+ "jugada": "tirar 7c (7 de copa)",
+ "frase": "No llores antes de tiempo.",
+ "pensamiento": "El 7 falso mata el 5. Guardo el 2 y el 11."
 }
