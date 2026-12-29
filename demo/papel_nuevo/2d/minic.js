@@ -57,6 +57,8 @@ const MINI={
 262:{v:'chic',w:'¿mamá?',c:'#ff9ac0',f:()=>obeb(0,0,1.6,tq,{gorro:1,look:[4,-7],ez:1.15,boca:'o'})},
 263:{v:'cuna',w:'defectuoso',c:'#7fc0f0',f:()=>cajaC(0,0,1.4,tq,()=>cun(0,30,tq,{s:1,sha:0,look:[3,2],lid:.35,boca:'grin',hA:[190,-420],hB:[-190,-420]}))},
 264:{v:'mila',w:'culpable',c:'#f2c84a',f:()=>milaP(0,0,1.3,tq,{mad:1,pena:-1.2,look:[2,0],boca:'side',hA:[320,-90],hB:[-320,40]})},
+265:{v:'geor',w:'soltero',c:'#7fd0b0',f:()=>tor(0,0,1.4,tq,{sha:0,hx:270,hy:-320,e:{look:[2,3],lid:.45,boca:'side',brow:14,brow2:0}})},
+266:{v:'tord',w:'mal padre',c:'#b48cf0',f:()=>paj(0,0,1.6,tq,{sha:0,pico:.4,e:{look:[3,3],lid:.4,brow:14,brow2:-2,boca:undefined}})},
 };
 const ID=+new URLSearchParams(location.search).get('id'),M_=MINI[ID];
 const fit=(s,f,mx,z0)=>{let z=z0;do{ctx.font=f.replace('Z',z);if(ctx.measureText(s).width<=mx)break;z-=2}while(z>40);return z};
