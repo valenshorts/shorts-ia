@@ -1,5 +1,5 @@
 {
  "partida": "gemini3",
- "n": 1,
- "texto": "TURNO 1\nMANO 1. Marcador: vos (Gemini) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 11 de oro, 2 de basto, 7 de copa. Tu envido: 7.\nBaza 1 en curso: Opus 5.6 tiró 5 de basto.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"Uy, qué manera de arrancar...\"\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 11o (11 de oro)\n- tirar 2b (2 de basto)\n- tirar 7c (7 de copa)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo"
+ "n": 2,
+ "texto": "TURNO 2\nMANO 1. Marcador: vos (Gemini) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 11 de oro, 2 de basto. Tu envido: 7.\nYa tiraste: 7 de copa.\nBaza 1: vos 7 de copa, Opus 5.6 5 de basto → la ganaste vos.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"Uy, qué manera de arrancar...\"\n  Vos: \"No llores antes de tiempo.\"\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 11o (11 de oro)\n- tirar 2b (2 de basto)\n- cantar truco\n- irse al mazo"
 }
