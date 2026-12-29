@@ -38,6 +38,7 @@ Los videos y voces que hagan falta se bajan solos.
 ## Reglas que no se rompen
 - El insulto ES el hook: puteada en las primeras 8 palabras. Datos reales y verificados. 35-55 s. Cierre contra el espectador, completo, sin loop.
 - Todo en papel nuevo, minimalista, con música baja. Nunca texto cortado, textos pisados ni imagen quieta.
+- Subtítulos: siempre el de la estrella de mar (una línea, letra blanca chica, clave subrayada en amarillo; Valentín, 29/12). Lo pone solo el motor.
 - Todos los Shorts con miniatura. Un estilo nuevo lo ve Valentín antes de publicar.
 - Si lo pidió un SUSCRIPTOR, el video lleva cosas distintas (`reglas/guion.md`, al final).
 - **Prohibido:** tocar secretos o tokens; videos con IA de Hugging Face; "Publicar ahora" en TikTok; borrar contenido sin que lo pida; arrancar tandas sin que las pida;

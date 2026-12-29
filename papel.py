@@ -417,7 +417,7 @@ DIBUJO = """// {titulo}
 // q = segundos desde que arranca la escena; K('palabra') = cuándo se dice; t = tiempo para que todo se mueva siempre.
 // Buscar piezas hechas: python3 papel.py piezas <palabra> (y sumar el archivo a "libs" de papel.json)
 {escenas}
-VID=pel([{lista}],{{est:'A',col:'20,12,10'}});
+VID=pel([{lista}],{{col:'20,12,10'}});
 """
 SONIDO = """exec(open('/home/claude/m/lib_cues.py').read())
 # K(escena,'palabra') = cuándo se dice. ad('efecto',segundo,volumen_dB). Efectos: python3 papel.py efectos [palabra]

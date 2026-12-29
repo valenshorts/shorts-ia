@@ -1,6 +1,8 @@
 # Papel nuevo: armar un video
 
-Estilo fijo desde el 22/12 (piso: el camarón mantis; "siempre mejor"). Papel con capas y cámara, minimalista, subtítulo limpio (`est:'A'`) o documental (`'D'`).
+Estilo fijo desde el 22/12 (piso: el camarón mantis; "siempre mejor"). Papel con capas y cámara, minimalista.
+**Subtítulo: uno solo para TODOS los videos (Valentín, 29/12), el de la estrella de mar (253):** una línea abajo, letra blanca chica, cada palabra se prende al decirse y la
+palabra clave va subrayada en amarillo. Lo pone solo `2d/estilos.js`; lo que diga `est` en los dibujos viejos ya no cuenta. No volver al grueso y grande del pez gota.
 
 ## Pasos
 1. `python3 canal.py nuevo "tema" [--pedido Nombre] [--estrella] [--serie] [--corto abcd]` crea todo con ESCRIBIR donde falta.

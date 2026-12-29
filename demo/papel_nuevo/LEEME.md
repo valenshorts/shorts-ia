@@ -1,7 +1,7 @@
 # Papel nuevo (22/12): cómo se hicieron el pingüino (211) y el camarón mantis (205)
 
 Estilo aprobado por Valentín el 22/12: papel con capas de profundidad y cámara, sin titulares ni palabras sueltas,
-subtítulo "limpio" (A) o "documental" (D), efectos de sonido por acción y música grabada editada a los cortes.
+subtítulo "documental" (D) en todos desde el 29/12 (antes también "limpio", A), efectos de sonido por acción y música grabada editada a los cortes.
 
 **OJO:** `demo/plugin/camaron_mantis/video.mp4` y `demo/plugin/pinguino/video.mp4` ya son estas versiones.
 No correr `canal.py armar` ni `todo` sobre esas dos carpetas: las pisaría con el estilo viejo.

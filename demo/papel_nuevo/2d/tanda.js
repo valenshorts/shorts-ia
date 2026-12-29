@@ -33,4 +33,4 @@ function cua(x,y,s,t,d,o={}){vidr(x,y,o.rot||0,s,()=>{ctx.scale((o.dir||1)*(1+.1
 function vel(t,n=16,c='rgba(255,255,255,.5)',d=1){for(let i=0;i<n;i++){const y=160+(i*137)%1150,u=((t*2.6+i*.27)%1),x=d>0?1300-1700*u:-300+1700*u;ctx.strokeStyle=c;ctx.lineWidth=5+i%3*2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(180+i%4*50)*d,y);ctx.stroke()}}
 function calor(t,x,y,n=3,c='rgba(255,255,255,.8)'){for(let i=0;i<n;i++){const u=(t*.9+i/n)%1;ell(x+30*S(i*2+t*2),y-170*u,16+22*u,14+20*u,c.replace(/[\d.]+\)$/,(.8*(1-u)).toFixed(2)+')'),40300+i,0,0,.03)}}
 const bandera=(x,y,s,cs,sd=40320,v=0,sol_=0)=>vidr(x,y,0,s,()=>{const h=120/cs.length;cs.forEach((c,i)=>{ctx.fillStyle=c;v?ctx.fillRect(-90+i*180/cs.length,-60,180/cs.length+1,120):ctx.fillRect(-90,-60+i*h,180,h+1)});if(sol_)ell(0,0,14,14,'#f2b83a',sd+3,0,3,0);G.shape(ctx,G.polyPts([[-90,-60],[90,-60],[90,60],[-90,60]]),{lw:7,seed:sd})});
-var VID;const pel=(ES,o={})=>({T:TL.T.slice(1),END:TL.END,ES,est:'A',col:'20,12,10',...o});
+var VID;const pel=(ES,o={})=>({T:TL.T.slice(1),END:TL.END,ES,est:'D',col:'20,12,10',...o});
