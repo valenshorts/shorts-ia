@@ -25,6 +25,8 @@ Los videos y voces que hagan falta se bajan solos.
 `canal.py nuevo "tema"` → guion → `canal.py guion <c>` → dibujo y sonido → `papel.py hoja <c>` → `canal.py todo <c>` → miniatura → `canal.py publicar <c>`.
 
 ## Para gastar poco
+- **Modelos (Valentín, 29/12):** lo simple va a los que gastan menos. Buscar o leer muchos archivos: agente `Explore` (Haiku). Pasos mecánicos ya decididos: agente `mecanico` (Sonnet).
+  Guiones, diseño, código difícil y decisiones: Opus. Para algo de uno o dos comandos no abrir un agente: arrancarlo cuesta más que hacerlo.
 - **No mirar cuadros si el control dio OK.** Si no, mirar solo `problemas.jpg`.
 - Dibujar y corregir con tiempos estimados; la voz se paga al final y una sola vez (`canal.py voz` cuenta y frena).
 - Reusar dibujos (`papel.py piezas <palabra>`) y efectos (`papel.py efectos <palabra>`) antes de hacer nuevos.
