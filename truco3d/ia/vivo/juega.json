@@ -1,13 +1,14 @@
 {
  "partida": "gemini3",
- "n": 3,
+ "n": 4,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
   "- turno 2: jugaste «cantar truco», dijiste «¡Truco!»",
-  "- turno 3: jugaste «cantar truco», dijiste «¡Truco! Arrancamos de nuevo.»"
+  "- turno 3: jugaste «cantar truco», dijiste «¡Truco! Arrancamos de nuevo.»",
+  "- turno 4: jugaste «no quiero», dijiste «No quiero, es tuyo.»"
  ],
- "jugada": "cantar truco",
- "frase": "¡Truco! Arrancamos de nuevo.",
- "pensamiento": "Tengo el ancho de espada y dos figuras. Salgo cantando truco para aprovechar mi as."
+ "jugada": "no quiero",
+ "frase": "No quiero, es tuyo.",
+ "pensamiento": "Tengo 20 de tanto, no me da para el real envido. Mejor cedo esos puntos."
 }
