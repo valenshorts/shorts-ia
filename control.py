@@ -89,6 +89,14 @@ por_dia = max(len(cfg.get('publish_slots_ar') or []), 1)
 if len(pend) < 2 * por_dia:  # 25/12: se cuentan videos, no la última fecha (con uno por día parecía que sobraba)
     problemas.append(f'Quedan {len(pend)} videos para YouTube (salen {por_dia} por día): hace falta una tanda')
 
+# 5) 29/12: ¿hay videos que salieron en TikTok hace más de una semana y en YouTube no? (11 bichos quedaron así sin que nadie avisara)
+salio_tt = cola_ig._tiktok(ahora)
+nunca = {str(x) for x in cola_ig.leer('tiktok_programados.json', {}).get('no_publicar', [])}
+tarde = [str(x['id']) for x in pend if str(x['id']) in salio_tt and str(x['id']) not in nunca
+         and salio_tt[str(x['id'])] < ahora - timedelta(days=7)]
+if tarde:
+    problemas.append(f'YouTube: {len(tarde)} videos salieron en TikTok hace más de 7 días y en YouTube todavía no ({", ".join(tarde[:15])})')
+
 # ---------------------------------------------------------------- aviso
 titulo = f'Control diario {hoy:%d/%m}'
 abiertos = json.loads(gh('issue', 'list', '-R', REPO, '--state', 'open', '--search', 'Control diario in:title',

@@ -48,6 +48,9 @@ público de TikTok (vidIQ) esconde videos; el 22/12 no mostraba 7 de esa semana,
   **a TikTok no**: llevan `"solo_youtube": true` en el bloque idea, que hoy significa "no va a TikTok" (`tt plan` los saltea). Son lo más visto en YouTube y de lo menos visto en Instagram.
   **25/12: horarios fijos 09:30, 14:30 y 21:30** (`publish_slots_ar`). Primero sale lo que toca por `"desde"`; si queda un horario
   vacío, `adelantables()` de generate.py lo llena con lo que ya salió en TikTok, sin esperar su `"desde"`. No hace falta tocar fechas.
+  **29/12: el orden lo decide `en_orden()`** (generate.py): primero lo más atrasado (cuándo salió en TikTok o su `"desde"`, lo que pase antes), y
+  máximo 2 consejos por día. Antes iba por posición en ideas.json y 11 bichos ya publicados en TikTok quedaron sin salir en YouTube.
+  Un video con fecha obligada (ej. fin de año) lleva `"publicar_ar"`. control.py avisa si algo lleva más de 7 días en TikTok y falta en YouTube.
 - **Consejo absurdo:** `"formato": "consejo"` en el storyboard y `"descripcion"` en idea (es lo que se lee en YouTube: en 167
   y 168 salió publicada la nota interna del guion). Se dibuja en papel nuevo. Valentín los mira antes de publicar.
 

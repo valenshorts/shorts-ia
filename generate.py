@@ -919,6 +919,30 @@ def adelantables(ideas, done, slot, ya=()):
     return sorted(r, key=lambda i: salio[i["id"]])
 
 
+def en_orden(pending, ideas, done, slot):
+    """29/12: orden de salida en YouTube. Antes se tomaba el orden de ideas.json: 11 bichos ya publicados en TikTok quedaron
+    esperando hasta enero mientras salían los consejos, y el 28/12 fueron tres consejos y ningún bicho.
+    Ahora sale primero lo más atrasado (el día que salió en TikTok o su "desde", lo que pase antes) y como mucho
+    max_consejos_dia consejos absurdos ("solo_youtube") por día, siempre que haya otra cosa para poner."""
+    try:
+        import cola_ig
+        salio = cola_ig._tiktok(now_utc())
+    except Exception as e:
+        log(f"No pude leer lo que salió en TikTok ({str(e)[:100]}): ordeno solo por fecha.")
+        salio = {}
+    hora = slot or now_utc()
+    dia = slot_day(iso(slot)) if slot else today_ar()
+    consejo = {i["id"] for i in ideas if i.get("solo_youtube")}
+    hoy = sum(1 for k, v in done.items() if k in consejo and v.get("publish_at") and slot_day(v["publish_at"]) == dia)
+    lleno = hoy >= CFG.get("max_consejos_dia", 2)
+
+    def clave(i):
+        t = salio.get(i["id"])
+        fechas = [x for x in (i.get("desde"), slot_day(iso(t)) if t and t <= hora else None) if x]
+        return (lleno and i["id"] in consejo, min(fechas) if fechas else "9999", t.timestamp() if t else 9e12)
+    return sorted(pending, key=clave)
+
+
 # ---------------------------------------------------------------- Principal
 def make_one(ideas, done, slot):
     """Avanza el próximo video. Devuelve "uploaded", "wait" (le falta algo; sigue en otro intento) o "noideas"."""
@@ -939,6 +963,7 @@ def make_one(ideas, done, slot):
     dia = slot_day(iso(slot)) if slot else today_ar()  # "desde" en ideas.json: esa idea no sale antes de ese día (AR)
     pending = [i for i in ideas if i["id"] not in done and i.get("desde", "") <= dia]
     pending += adelantables(ideas, done, slot, {i["id"] for i in pending})
+    pending = en_orden(pending, ideas, done, slot)
     if CFG.get("solo_manual"):  # solo los hechos a mano (manual/<id>.mp4); el resto espera, sin generar nada
         sin = [i["id"] for i in pending if i["id"] not in hechos]
         pending = [i for i in pending if i["id"] in hechos]
