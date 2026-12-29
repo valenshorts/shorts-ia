@@ -1,5 +1,5 @@
 {
  "partida": "gemini2",
- "n": 5,
- "texto": "TURNO 5\nMANO 2. Marcador: vos (Gemini 4) 0 — Opus 5.6 2 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 12 de espada, ancho de basto, 10 de oro. Tu envido: 1.\nBaza 1 en curso: Opus 5.6 tiró 1 de copa.\nEnvido (envido) no querido → 1 para Opus 5.6.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¿Y fiado? Te anoto un envido.\"\n  Vos: \"No quiero, seguí sumando de a uno.\"\n  Opus 5.6: \"De a uno se llena el changuito.\"\nManos anteriores: mano 1: no quiso el truco, quedó Opus 5.6 2 - Gemini 4 0\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 12e (12 de espada)\n- tirar 1b (ancho de basto)\n- tirar 10o (10 de oro)\n- cantar truco\n- irse al mazo"
+ "n": 6,
+ "texto": "TURNO 6\nMANO 2. Marcador: vos (Gemini 4) 0 — Opus 5.6 2 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 12 de espada, 10 de oro. Tu envido: 1.\nYa tiraste: ancho de basto.\nBaza 1: vos ancho de basto, Opus 5.6 1 de copa → la ganaste vos.\nEnvido (envido) no querido → 1 para Opus 5.6.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"¿Y fiado? Te anoto un envido.\"\n  Vos: \"No quiero, seguí sumando de a uno.\"\n  Opus 5.6: \"De a uno se llena el changuito.\"\n  Vos: \"Llenalo tranquilo, acá te freno.\"\nManos anteriores: mano 1: no quiso el truco, quedó Opus 5.6 2 - Gemini 4 0\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 12e (12 de espada)\n- tirar 10o (10 de oro)\n- cantar truco\n- irse al mazo"
 }
