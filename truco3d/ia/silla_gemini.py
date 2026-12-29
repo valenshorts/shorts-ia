@@ -19,7 +19,7 @@ ESQUEMA = {"type": "OBJECT", "required": list(CAMPOS), "properties": {c: {"type"
 def api(ruta, datos=None):
     r = urllib.request.Request(f"{URL}/{ruta}", data=json.dumps(datos).encode() if datos else None,
                                headers={"x-goog-api-key": CLAVE, "Content-Type": "application/json"})
-    return json.loads(urllib.request.urlopen(r, timeout=180).read())
+    return json.loads(urllib.request.urlopen(r, timeout=75).read())
 
 
 def preguntar(modelo, sistema, texto):
@@ -68,7 +68,9 @@ def jugar():
             except Exception as e:
                 error2 = error(e); print("espera", pausa, error2, flush=True)
                 if pausa == 80: S.escribir(silla, "truco3d/ia/vivo/silla_espera.json", dict(partida=partida, n=v["n"], error=error2), "Truco en vivo: Gemini sin cupo, espera")
-                time.sleep(pausa); pausa = min(900, pausa * 2); continue
+                time.sleep(pausa)
+                pausa = min(900, pausa * 2) if error2.startswith("429") else 8          # sin cupo se espera largo; saturado (503) o colgado, se insiste
+                continue
             pausa = 5
             mal = "la jugada no es una de la lista, copiala exacta" if r["jugada"] not in legales else frase_mal(r["jugada"], r["frase"], r["pensamiento"])
             if not mal: break

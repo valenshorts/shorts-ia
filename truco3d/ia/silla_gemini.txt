@@ -7,3 +7,4 @@ UNO="Opus 5.6=claude-opus-5-6"
 DOS="Gemini 4=gemini-4-helium"
 # corrida 2
 # corrida 3
+# corrida 4
