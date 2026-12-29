@@ -98,7 +98,7 @@ class Personaje:
             P(self._cil(0.022, 0.34, (-0.36, 0.2, 0.04), LA, 6, r_))
             bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, radius2=0.0, depth=0.06, location=(-0.215, 0.268, 0.04), rotation=r_); o = bpy.context.active_object; o.data.materials.append(PU); P(o)
             PE = mat("pelo", (0.20, 0.075, 0.03), 0.55)
-            for loc, esc in (((0, -0.08, -0.06), (0.57, 0.64, 0.06)), ((-0.47, -0.22, -0.01), (0.055, 0.42, 0.04)), ((0.47, -0.22, -0.01), (0.055, 0.42, 0.04))): bola(1, loc, esc, PE)
+            for loc, esc in (((0, -0.11, -0.06), (0.60, 0.575, 0.06)), ((-0.47, -0.22, -0.01), (0.055, 0.42, 0.04)), ((0.47, -0.22, -0.01), (0.055, 0.42, 0.04))): bola(1, loc, esc, PE)
         else:                    # boina de paño
             BO = mat("boina", (0.05, 0.05, 0.07), 0.8); o = bola(0.3, (0.06, 0.43, 0), (1.15, 0.36, 1.0), BO); o.rotation_euler = (0, 0, math.radians(-12))
             P(self._cil(0.015, 0.07, (0.08, 0.55, 0), BO, 12, (math.radians(90), 0, 0)))
