@@ -1,8 +1,25 @@
 exec(open('/home/claude/m/lib_cues.py').read())
-# K(escena,'palabra') = cuándo se dice. ad('efecto',segundo,volumen_dB). Efectos: python3 papel.py efectos [palabra]
-corte(T[1])  # ESCRIBIR
-corte(T[2])  # ESCRIBIR
-corte(T[3])  # ESCRIBIR
-corte(T[4])  # ESCRIBIR
-corte(T[5])  # ESCRIBIR
-fin_(END-.7,-8)
+amb('olasr',0,K(0,'era')-.15,-21); chispas(.1,1.5); ad('papel',.35,-10,dur=.25,fo=.08); er=K(0,'era')-.15; corte(er); ad('foto_1',er+.05,-6)
+for i in range(5): ad('popb_%d'%(i%3+1),K(0,'ultimo')-.1+i*.11,-9,r=.7-.04*i)
+yy=K(0,'y')-.12; corte(yy); ad('puerta',yy+.3,-7); ad('candado',yy+.55,-7); ad('goma',yy+1.0,-12)
+corte(T[1]); amb('hinchada',T[1],K(1,'encuentran')-.2,-17); ad('silbato',T[1]+.1,-11,dur=.5,fo=.15); ad('patada',K(1,'partido')-.05,-5,pk=True); an=K(1,'ano')-.15; corte(an); ad('ding',an+.1,-9)
+en_=K(1,'encuentran')-.15; corte(en_); ad('pasto',en_+.1,-12,dur=.6,fo=.2); ad('camara',en_+.4,-11); so=K(1,'solo')-.15; corte(so); ad('viento',so+.05,-13,dur=1.6,fo=.4); ad('plop',so+.6,-6); ad('golpe',K(1,'forro')-.2,-9)
+corte(T[2])
+for i in range(4): ad('tick',T[2]+.25+i*.38,-10,r=1.3)
+ad('juguete_1',T[2]+.6,-13); co=K(2,'con')-.15; corte(co); ad('papelr',co+.02,-8,dur=.3,fo=.1); ad('caja',co+.45,-6); ad('monedas',co+.6,-10,dur=.7,fo=.2)
+yy=K(2,'y')-.15; corte(yy); amb('grillos',yy+.1,K(2,'la')-.25,-13); la=K(2,'la')-.2; corte(la); ad('grito',la+.1,-14,dur=.9,fo=.25); pum(la+.1,-5)
+corte(T[3]); amb('hinchada',T[3],K(3,'y')-.2,-16); ad('silbato',T[3]+.1,-12,dur=.35,fo=.1); pasos(T[3]+.3,T[3]+1.5,.16,-11,.8); ad('beso',K(3,'hembras')-.05,-9)
+yy=K(3,'y')-.15; corte(yy); amb('olasr',yy,K(3,'anos')-.2,-22); globos(yy+.2,yy+1.3,.27,-13); ad('goma',K(3,'bola')-.02,-7); an=K(3,'anos')-.15; corte(an)
+for i in range(6): ad('papel',an+.02+i*.11,-10,dur=.1,fo=.03,r=1+.06*i)
+ad('ronquido',an+.25,-13,dur=.6,fo=.2); so=K(3,'sorete')-.25; corte(so); ad('splat',so+.08,-5,pk=True); ad('pedito',so+.3,-9,dur=.3,fo=.1); ad('moscas',so+.3,-17,dur=.6,fo=.2)
+corte(T[4]); amb('hinchada',T[4],K(4,'trece')-.2,-15); ad('tictac',T[4]+.1,-9,dur=1.2,fo=.2); ad('ding',K(4,'dos')-.1,-8); la=K(4,'la')-.12; corte(la); ad('whoosh',la+.1,-9); ad('patada',la+.28,-3,pk=True); ad('vivas',la+.6,-9,dur=1.0,fo=.4); ad('fanfarria',la+.7,-13,dur=.8,fo=.3)
+tr=K(4,'trece')-.15; corte(tr)
+for i in range(13): ad('plop',tr+.02+i*.055,-10,r=.75+.05*i)
+corte(T[5]); ad('silbato',T[5]+.05,-13,dur=.25,fo=.08); ad('zoom',T[5]+.35,-13); de=K(5,'de')-.12; corte(de)
+for i in range(13): ad('errorr' if i%4==3 else 'buzzer',K(5,'no')-.1+i*.085,-15,dur=.08,fo=.03,r=1.2-.03*i)
+ce=K(5,'cero')-.15; corte(ce); ad('campana',ce+.1,-7); ad('abucheo2',ce+.2,-13,dur=.5,fo=.2); la=K(5,'la')-.15; corte(la); ad('cacareo',la+.1,-9,dur=.8,fo=.2,r=1.5); ad('aleteo',la+.3,-10,dur=.6,fo=.2)
+corte(T[6]); ad('silbato',T[6]+.08,-9,dur=1.0,fo=.2); ad('ding',K(6,'dos')-.1,-9); se=K(6,'se')-.12; corte(se); ad('arpa',se+.05,-9); ad('suspiro',se+.4,-11); yy=K(6,'y')-.12; corte(yy)
+for i in range(4): ad('tijera',yy+.08+i*.16,-11)
+ad('click',K(6,'especie')-.02,-3,pk=True); ad('desinfla',K(6,'especie')+.02,-15,dur=.4,fo=.2); pe=K(6,'pelotudo')-.3; corte(pe)
+for i in range(2): ad('goma',pe+.1+i*.45,-8)
+corte(T[7]); ad('beso',T[7]+.2,-11); ad('monedas',K(7,'plata')-.1,-9,dur=.7,fo=.2); amb('hinchada',K(7,'un')-.15,K(7,'ni')-.2,-14); ad('ronquido',K(7,'ni')-.1,-11,dur=.7,fo=.2); vv=K(7,'vos')-.12; corte(vv); amb('grillos',vv+.1,K(7,'pero')-.15,-17); ad('notif',vv+.3,-14,r=.8); pe=K(7,'pero')-.12; corte(pe); ad('brillo',pe+.3,-10); ad('clinkv',pe+.15,-13); sa=K(7,'salame')-.25; corte(sa); ad('cuchillo',sa+.05,-8); fin_(END-.7,-8)
