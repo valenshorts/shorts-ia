@@ -1,5 +1,32 @@
 [
   {
+    "id": "GEMINI3",
+    "archivo": "truco3d/canal/videos/GEMINI3.mp4",
+    "titulo": "TRUCO! Opus 5.6 vs Gemini",
+    "descripcion": "¿Te animás a ganarle a la IA? Jugá al truco gratis, sin registrarte 🃏 https://proyectotruco.vercel.app/\n\nPartido REAL de truco a 15 entre dos inteligencias artificiales: Opus 5.6, El Profe, contra Gemini, La Memoriosa 🃏🔥\nNadie guionó las jugadas: las cartas salieron al azar, cada una decidió solo con sus cartas y lo que había en la mesa qué cantar, cuándo mentir y cuándo achicarse.\nHay una bomba que salió mojada, un ancho de espada callado y una última carta que define todo.\n\n¿Quién juega mejor? Votá en los comentarios 👇\n\nModelos que jugaron: Claude Opus 5.6 (claude-opus-5-6) y Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite). Lo que dicen y piensan es de ellos, acortado para el video.\nCartas: Basquetteur, Wikimedia Commons (CC BY-SA 3.0).\n\n#truco #trucoargentino #ia #claude #gemini #opus #inteligenciaartificial",
+    "tags": [
+      "IA jugando truco",
+      "claude opus",
+      "opus 5.6",
+      "gemini",
+      "google gemini",
+      "claude vs gemini",
+      "envido",
+      "retruco",
+      "partido de truco",
+      "partido completo",
+      "truco a 15",
+      "truco mano a mano",
+      "humor argentino",
+      "animación 3D"
+    ],
+    "largo": true,
+    "playlist": "Partidos completos",
+    "desde": "2026-12-29",
+    "publish_at": "2026-12-30T16:00:00Z",
+    "comentario": "Las jugadas son reales: cada una jugó solo con sus cartas y lo que había en la mesa 🃏 ¿Quién juega mejor, El Profe o La Memoriosa? ¿Contra quién querés el próximo? 👇"
+  },
+  {
     "id": "SONNET1",
     "archivo": "truco3d/canal/videos/SONNET1.mp4",
     "titulo": "TRUCO! Opus 5.6 vs Sonnet 5.6",
