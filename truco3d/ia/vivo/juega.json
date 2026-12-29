@@ -1,6 +1,6 @@
 {
  "partida": "gemini3",
- "n": 17,
+ "n": 18,
  "modelo": "gemini-3.5-flash-lite",
  "historia": [
   "- turno 1: jugaste «tirar 7c (7 de copa)», dijiste «No llores antes de tiempo.»",
@@ -19,9 +19,10 @@
   "- turno 14: jugaste «tirar 11b (11 de basto)», dijiste «Definamos acá, a ver qué tenés.»",
   "- turno 15: jugaste «quiero», dijiste «Quiero, a ver si te la bancás.»",
   "- turno 16: jugaste «no quiero», dijiste «No quiero, sumá ese.»",
-  "- turno 17: jugaste «tirar 5c (5 de copa)», dijiste «Matá esa si podés.»"
+  "- turno 17: jugaste «tirar 5c (5 de copa)», dijiste «Matá esa si podés.»",
+  "- turno 18: jugaste «tirar 1b (ancho de basto)», dijiste «Levantá esa si podés.»"
  ],
- "jugada": "tirar 5c (5 de copa)",
- "frase": "Matá esa si podés.",
- "pensamiento": "Tengo dos bravas. Regalo la primera con el cinco para hacerme el muerto."
+ "jugada": "tirar 1b (ancho de basto)",
+ "frase": "Levantá esa si podés.",
+ "pensamiento": "Tengo los dos anchos. Tiro el de basto para ganar la baza y guardo el de espada."
 }
