@@ -81,7 +81,12 @@
   "serie_bichos": 6,
   "yt_corto": false,
   "virales": {
-    "estilos_ok": [],
+    "estilos_ok": [
+      "espejo",
+      "baile",
+      "exagerado",
+      "cerca"
+    ],
     "minimo": 85000,
     "cada_dias": 30,
     "por_semana": 5
