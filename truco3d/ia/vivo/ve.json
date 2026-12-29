@@ -1,5 +1,5 @@
 {
  "partida": "gemini3",
- "n": 2,
- "texto": "TURNO 2\nMANO 1. Marcador: vos (Gemini) 0 — Opus 5.6 0 (a 15).\nSos pie (es mano Opus 5.6).\nTus cartas: 11 de oro, 2 de basto. Tu envido: 7.\nYa tiraste: 7 de copa.\nBaza 1: vos 7 de copa, Opus 5.6 5 de basto → la ganaste vos.\nLo último que se dijo en la mesa:\n  Opus 5.6: \"Uy, qué manera de arrancar...\"\n  Vos: \"No llores antes de tiempo.\"\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 11o (11 de oro)\n- tirar 2b (2 de basto)\n- cantar truco\n- irse al mazo"
+ "n": 3,
+ "texto": "TURNO 3\n--- Terminó la mano 1: no quiso el truco ---\n  Opus 5.6: tira 5 de basto «Uy, qué manera de arrancar...»\n  vos: tira 7 de copa «No llores antes de tiempo.»\n  vos: TRUCO «¡Truco!»\n  Opus 5.6: no quiero «No quiero. Dejame llorar un rato.»\n  vos: +1 (truco)\n\nMANO 2. Marcador: vos (Gemini) 1 — Opus 5.6 0 (a 15).\nSos mano (es mano Gemini).\nTus cartas: ancho de espada, 12 de oro, 10 de oro. Tu envido: 20.\nManos anteriores: mano 1: no quiso el truco, quedó Opus 5.6 0 - Gemini 1\n\nTe toca jugar.\n\nJugadas legales (copiá una EXACTA):\n- tirar 1e (ancho de espada)\n- tirar 12o (12 de oro)\n- tirar 10o (10 de oro)\n- cantar envido\n- cantar real envido\n- cantar falta envido\n- cantar truco\n- irse al mazo"
 }
