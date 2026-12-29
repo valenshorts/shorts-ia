@@ -1,8 +1,8 @@
 {
  "partida": "gemini2",
- "n": 6,
+ "n": 7,
  "modelo": "gemini-4-helium",
- "jugada": "cantar truco",
- "frase": "¡Truco! Ahora pagás de contado.",
- "pensamiento": "Gané primera y tengo 12 y 10. Si cantó envido capaz tiene bajas. Apuro con truco antes de tirar el rey."
+ "jugada": "quiero",
+ "frase": "Quiero, no me asusta el recargo.",
+ "pensamiento": "Tengo 12e y 10o, gané la 1ra y gano pardas. Riesgo 1 extra por 3, y puede venir apurando."
 }
