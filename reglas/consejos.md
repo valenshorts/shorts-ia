@@ -24,9 +24,7 @@ Se van en la mitad previsible; el que llega a los pasos se queda. Son solo 3 vid
 - **Último chiste mudo** en el segundo que queda después de la voz.
 - Un sonido por toma, atado a la misma palabra (`P()` en `cues_esp2.py`).
 
-## Guiones listos, sin grabar (elegir antes de pagar la voz)
-**Tostadora presidenta.** Si tu tostadora ganó las elecciones, no le digas nada, salame. / La mayoría le hace juicio. Mamertos. Error. / Primero: afiliá a un pingüino. Con foto carnet. / Segundo: el pingüino quiere aguinaldo, así que vendele el Obelisco. / Tercero: sin Obelisco se vuela Buenos Aires. Atala a una abuela. / Listo. Renunció la tostadora. Ahora gobierna la abuela, y a vos te mandó a dormir a las ocho, pelandrún.
-
-**Rodilla con novio.** Si tu rodilla se puso de novia y no te avisó, respirá, cabeza de termo. / La mayoría se pone pantalón largo. Papafritas. Error. / Primero: invitá al novio a cenar. Es un codo. De Rosario. / Segundo: el codo se trajo a toda la familia: alquilá un estadio. / Tercero: en el estadio ya jugaba Brasil. Metele un gol con la nuca. / Listo. Se casaron. Y vos no fuiste invitado, porque caminás raro, gil de goma.
-
-**Vecino en la sopa.** Si tu vecino vive en tu sopa y pide que bajes la música, no soples, zapallo. / La mayoría la toma igual. Animales. Error. / Primero: tirale una escalera de fideos. Con habilitación municipal. / Segundo: subieron cuarenta y dos personas. Cobrales expensas. / Tercero: hicieron un edificio y tapa el sol. Avisale al sol. / Listo. Se mudaron todos. Pero el sol quedó ofendido, y vos tomás sopa a oscuras, sorete.
+## No siempre "Si tu X hizo Y"
+Alternar formatos (nunca dos iguales seguidos): consejo, noticiero, documental, tutorial, contestador, juicio, telecompras, reacción en cadena, horóscopo, receta, novela.
+Lo que no cambia: insulto en las primeras 8 palabras, algo del principio que vuelve al final, cierre contra vos, 18 a 26 s.
+Hay 15 escritos sin grabar en `reglas/consejos_guiones.md`.
