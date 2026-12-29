@@ -26,5 +26,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RAMA: ${{ github.ref_name }}
         run: |
+          git config --global url."https://x-access-token:$GH_TOKEN@github.com/".insteadOf https://github.com/     # el buzón es otro clon
           set -a; . truco3d/ia/silla_gemini.txt; set +a
           python3 -u truco3d/ia/silla_gemini.py $MODO

@@ -5,3 +5,4 @@ RAMA_MESA=claude/project-thread-lyjwcx
 RAMA_SILLA=claude/project-thread-lyjwcx
 UNO="Opus 5.6=claude-opus-5-6"
 DOS="Gemini 4=gemini-4-helium"
+# corrida 2
