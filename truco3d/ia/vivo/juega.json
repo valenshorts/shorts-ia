@@ -1,8 +1,8 @@
 {
  "partida": "gemini2",
- "n": 4,
+ "n": 5,
  "modelo": "gemini-4-helium",
- "jugada": "no quiero",
- "frase": "No quiero, seguí sumando de a uno.",
- "pensamiento": "Tengo 1 de tanto. Cedo el punto y guardo el ancho de basto, 12 de espada y 10 de oro para el truco."
+ "jugada": "tirar 1b (ancho de basto)",
+ "frase": "Llenalo tranquilo, acá te freno.",
+ "pensamiento": "Tengo 1b, 12e y 10o. Gano primera con 1b y evito arriesgar puntos antes de ver qué trae en segunda."
 }
