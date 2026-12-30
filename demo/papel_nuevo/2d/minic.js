@@ -59,6 +59,9 @@ const MINI={
 264:{v:'mila',w:'culpable',c:'#f2c84a',f:()=>milaP(0,0,1.3,tq,{mad:1,pena:-1.2,look:[2,0],boca:'side',hA:[320,-90],hB:[-320,40]})},
 265:{v:'geor',w:'soltero',c:'#7fd0b0',f:()=>tor(0,0,1.4,tq,{sha:0,hx:270,hy:-320,e:{look:[2,3],lid:.45,boca:'side',brow:14,brow2:0}})},
 266:{v:'tord',w:'mal padre',c:'#b48cf0',f:()=>paj(0,0,1.6,tq,{sha:0,pico:.4,e:{look:[3,3],lid:.4,brow:14,brow2:-2,boca:undefined}})},
+267:{v:'lune',w:'¿feriado?',c:'#f2b82e',f:()=>dia(0,0,1.3,tq,'LUN',{mudo:1,len:1,ojo:1,sha:0,boca:'risa',hA:[230,-560],hB:[-240,-200]})},
+268:{v:'rube',w:'gerente',c:'#7fb6d6',f:()=>vidr(0,0,0,2.2,()=>hcab(tq,{vin:1,look:[3,2],lid:.3,brow:10,boca:'grin'}))},
+269:{v:'estu',w:'calentito',c:'#ff9a5a',f:()=>nomb(0,0,1.3,tq,'',{c:'#e8601a',ez:1.2,look:[5,-4],boca:'risa',hA:[290,-190],hB:[-290,-130]})},
 };
 const ID=+new URLSearchParams(location.search).get('id'),M_=MINI[ID];
 const fit=(s,f,mx,z0)=>{let z=z0;do{ctx.font=f.replace('Z',z);if(ctx.measureText(s).width<=mx)break;z-=2}while(z>40);return z};

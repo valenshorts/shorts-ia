@@ -16,5 +16,5 @@ def _todo():
     z('slide',T[6],-9,.25); z('papelr',T[6]+.02,-8,.35); x=P(6,'vos'); corte(x,-13); z('ronca',x+.05,-4,.7); rafaga('tictac',x,x+.75,.36,-10,1,0,1,dur=.3); y=P(6,'siempre')+.1; entra(y,-8); amb('mosca',y,y+.8,-12); ad('gota_1',y+.45,-5); aa=P(6,'Hace')
     for i_ in range(4): ad('sweep',aa+i_*.27,-9,r=1+.1*i_)
     rafaga('hoja_1',aa,aa+1.0,.09,-9); z('sube',aa+.1,-16,.8)
-    bb=P(6,'nadie'); corte(bb,-11); z('aleteo',bb+.02,-6,.35); z('tela',bb+.1,-9,.25); cc=P(6,'nota')+.12; ad('sello',cc,-6); ad('buzzer',cc+.35,-13,dur=.2,fo=.05); dd=P(6,'diferencia')+.42; z('slide',dd,-10,.3); z('resorte',dd+.3,-9,.3); z('ronquido',dd+.45,-5,.5); z('risitas',dd+.5,-15,.4)
+    bb=P(6,'nadie'); corte(bb,-11); z('aleteo',bb+.02,-6,.35); z('tela',bb+.1,-9,.25); cc=P(6,'nota')+.12; ad('sello',cc,-6); ad('buzzer',cc+.35,-13,dur=.2,fo=.05); dd=P(6,'diferencia')+.62; z('slide',dd,-10,.3); z('resorte',dd+.3,-9,.3); z('ronquido',dd+.45,-5,.5); z('risitas',dd+.5,-15,.4)
 _todo()
