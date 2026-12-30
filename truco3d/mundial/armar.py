@@ -171,9 +171,9 @@ def sonido(PZ, TOT, sal):
     m = wav(f"{REPO}/demo/truco/sonidos/musica_menu.mp3"); m = m / (np.sqrt((m ** 2).mean()) + 1e-9); g = np.zeros(N, np.float32)
     for p in PZ:
         if p["tipo"] != "mano": g[int(p["t0"] * SR):int((p["t0"] + p["d"]) * SR)] = 1
-    k = int(0.8 * SR); c = np.cumsum(np.insert(g.astype(np.float64), 0, 0)); g2 = np.zeros(N, np.float32); g2[k // 2:N - k // 2 + 1] = ((c[k:] - c[:-k]) / k)[:N - k // 2 + 1 - k // 2]; g2[:k // 2] = g2[k // 2]; mus = np.resize(m, N) * g2 * 0.055
+    k = int(0.8 * SR); c = np.cumsum(np.insert(g.astype(np.float64), 0, 0)); g2 = np.zeros(N, np.float32); g2[k // 2:N - k // 2 + 1] = ((c[k:] - c[:-k]) / k)[:N - k // 2 + 1 - k // 2]; g2[:k // 2] = g2[k // 2]; mus = np.resize(m, N) * g2 * getattr(G, "MUSICA", 0.11)
     a = wav(f"{K}/sonidos/{getattr(G, 'AMBIENTE', 'bodegon.wav')}"); a = a / (np.sqrt((a ** 2).mean()) + 1e-9); e = np.abs(voz); q = int(0.12 * SR); c = np.cumsum(np.insert(e.astype(np.float64), 0, 0)); e = np.concatenate([(c[q:] - c[:-q]) / q, np.zeros(q - 1)]); duck = 1 - 0.45 * np.clip(e / (np.percentile(e[e > 1e-4], 90) if (e > 1e-4).any() else 1), 0, 1)
-    est = np.stack([voz + mus + np.resize(np.roll(a, -int(s * SR)), N) * 0.022 * duck for s in (0, 7.3)], 1).astype(np.float32); est *= np.clip(np.minimum(np.arange(N) / SR / 0.5, (TOT - np.arange(N) / SR) / 0.7), 0, 1)[:, None]; est *= 0.89 / (np.abs(est).max() + 1e-9)
+    est = np.stack([voz + mus + np.resize(np.roll(a, -int(s * SR)), N) * 0.036 * duck for s in (0, 7.3)], 1).astype(np.float32); est *= np.clip(np.minimum(np.arange(N) / SR / 0.5, (TOT - np.arange(N) / SR) / 0.7), 0, 1)[:, None]; est *= 0.89 / (np.abs(est).max() + 1e-9)
     with wave.open(sal, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((est * 32767).astype(np.int16).tobytes())
 
 
