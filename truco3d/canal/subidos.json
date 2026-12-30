@@ -326,7 +326,7 @@
     "publish_at": "2026-12-30T15:00:00Z",
     "titulo": "TRUCO! La revancha sigue cargando",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "320e5c2871f1"
   },
   "A6-M12": {
@@ -400,5 +400,13 @@
     "en_lista": true,
     "comentado": false,
     "miniatura": "6eb4278563ef"
+  },
+  "HAIKU1": {
+    "youtube_id": "bd44hGCKx2c",
+    "publish_at": "2026-12-30T16:33:00Z",
+    "titulo": "TRUCO! Sonnet 5.6 vs Haiku 5.5",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "070d310e000e"
   }
 }
