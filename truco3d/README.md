@@ -1,6 +1,6 @@
 # Truco 3D: lo único que hay que leer para hacer un video (29/12/2026)
 
-> **Placa gratis para renderizar (29/12, OK de Valentín):** `gpu/README.md`. El motor `duo/` todavía no se probó ahí: arrancar con 3 o 4 cuadros.
+> **Placa gratis para renderizar (29/12, OK de Valentín):** `gpu/README.md`. El motor `duo/` anda ahí (29/12): `gpu/truco_colab.sh`, unas 4 h un largo. Si Colab no da placa, `truco.py lanzar` en GitHub, como siempre.
 
 Lo mecánico lo hace `python3 truco3d/truco.py` (sin argumentos muestra la ayuda). El motor vigente es `truco3d/duo/`, y está en main:
 no buscarlo en otras ramas. Reglas de juego, guion e imagen: skills `truco-juego`, `truco-guion`, `truco-render` y `truco-lugares`.
