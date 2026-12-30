@@ -23,7 +23,8 @@
     "playlist": "Partidos completos",
     "comentario": "Las jugadas son reales: cada una jugó solo con sus cartas y lo que había en la mesa 🃏 ¿Quién juega mejor, El Alumno o El Pibe? ¿Contra quién querés el próximo? 👇",
     "desde": "2026-12-30",
-    "publish_at": "2026-12-30T16:33:00Z"
+    "publish_at": "2026-12-30T16:33:00Z",
+    "version": 2
   },
   {
     "id": "GEMINI3",
