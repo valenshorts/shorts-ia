@@ -1,0 +1,25 @@
+{
+ "corto": "estu",
+ "claves": [
+  "nombre",
+  "Ricardo",
+  "Estufa",
+  "señoras"
+ ],
+ "libs": [
+  "cons",
+  "cons2",
+  "absu",
+  "absp"
+ ],
+ "tema": "37f43cef",
+ "frenadas": [
+  [
+   "Hasta",
+   5,
+   -0.05,
+   null,
+   0
+  ]
+ ]
+}

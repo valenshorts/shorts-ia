@@ -1,0 +1,241 @@
+{
+ "id": "269",
+ "title": "Tu nombre se fue",
+ "nota": "Absurdo, versión rápida (29/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Mamerto: tu nombre se cansó de vos y se fue. No lo llames. No viene."
+  },
+  {
+   "key": "error",
+   "text": "La mayoría usa el del hermano. Ladrones. Error."
+  },
+  {
+   "key": "uno",
+   "text": "Primero: alquilá uno. Quedan dos: Ricardo y Estufa."
+  },
+  {
+   "key": "dos",
+   "text": "Segundo: Ricardo tiene deudas, así que sos Estufa."
+  },
+  {
+   "key": "tres",
+   "text": "Tercero: llegó el invierno y hay ocho señoras sentadas alrededor tuyo."
+  },
+  {
+   "key": "listo",
+   "text": "Listo. Por fin alguien te quiere cerca. Hasta septiembre, gil."
+  }
+ ],
+ "keywords": [
+  "nombre",
+  "Ricardo",
+  "Estufa",
+  "señoras"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Tu nombre se fue",
+  "yt_title": "Tu nombre se cansó de vos y se fue 🧳",
+  "narration": "Mamerto: tu nombre se cansó de vos y se fue. No lo llames. No viene. La mayoría usa el del hermano. Ladrones. Error. Primero: alquilá uno. Quedan dos: Ricardo y Estufa. Segundo: Ricardo tiene deudas, así que sos Estufa. Tercero: llegó el invierno y hay ocho señoras sentadas alrededor tuyo. Listo. Por fin alguien te quiere cerca. Hasta septiembre, gil.",
+  "scenes": [
+   {
+    "image": "cartoon tu nombre se fue"
+   }
+  ],
+  "tags": [
+   "nombre",
+   "consejos",
+   "estufa",
+   "humor argentino"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [],
+  "question": "¿Ricardo o Estufa?",
+  "desde": "2027-01-06",
+  "descripcion": "Qué hacer si tu nombre te abandona. Quedan dos para alquilar: Ricardo y Estufa.",
+  "solo_youtube": true
+ },
+ "formato": "consejo"
+}
