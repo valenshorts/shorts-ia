@@ -79,9 +79,9 @@ def fondo():
 
 
 def tablero(t, dur, u0, u1):
-    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 92), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9)); d.text((W / 2, 160), "ASÍ VAN LOS OCHO PARTIDOS", fill=(255, 255, 255), font=F("negra", 34), anchor="mm")
+    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 72), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9)); d.text((W / 2, 136), "ASÍ VAN LOS OCHO PARTIDOS", fill=(255, 255, 255), font=F("negra", 34), anchor="mm")
     for i, p in enumerate(PS):
-        a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 205 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
+        a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
         if a <= 0: continue
         c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], u); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
         for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=(255, 255, 255), font=F("negra", z), anchor=an)
@@ -95,14 +95,14 @@ def tablas(t, dur):
     for gi, g in enumerate("ABCD"):
         a = ease((t - 0.18 * gi) / 0.35)
         if a <= 0: continue
-        c = CG[g]; o = Image.new("RGBA", (860, 396), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, 859, 395), 24, fill=NOCHE + (236,)); q.rounded_rectangle((0, 0, 859, 62), 24, fill=c + (255,)); q.rectangle((0, 34, 859, 62), fill=c + (255,)); q.text((28, 31), f"GRUPO {g}", fill=NOCHE, font=F("negra", 34), anchor="lm")
+        c = CG[g]; o = Image.new("RGBA", (860, 350), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, 859, 349), 24, fill=NOCHE + (236,)); q.rounded_rectangle((0, 0, 859, 62), 24, fill=c + (255,)); q.rectangle((0, 34, 859, 62), fill=c + (255,)); q.text((28, 31), f"GRUPO {g}", fill=NOCHE, font=F("negra", 34), anchor="lm")
         for x, tx in ((560, "PJ"), (665, "DIF"), (785, "PTS")): q.text((x, 32), tx, fill=NOCHE, font=F("negra", 25), anchor="mm")
         for i, f in enumerate(T[g]):
-            y = 105 + i * 80
-            if i < 2: q.rounded_rectangle((12, y - 37, 847, y + 37), 14, fill=c + (46,))
-            q.text((40, y), str(i + 1), fill=c, font=F("negra", 32), anchor="mm"); o.alpha_composite(cara(f["k"], 66), (70, y - 33)); q.text((156, y), IAS[f["k"]]["nombre"], fill=(255, 255, 255), font=F("negra", 32), anchor="lm"); df = f["pf"] - f["pc"]
+            y = 101 + i * 69
+            if i < 2: q.rounded_rectangle((12, y - 33, 847, y + 33), 14, fill=c + (46,))
+            q.text((40, y), str(i + 1), fill=c, font=F("negra", 32), anchor="mm"); o.alpha_composite(cara(f["k"], 60), (72, y - 30)); q.text((156, y), IAS[f["k"]]["nombre"], fill=(255, 255, 255), font=F("negra", 32), anchor="lm"); df = f["pf"] - f["pc"]
             for x, tx, col in ((560, str(f["pj"]), (205, 212, 228)), (665, f"{df:+d}", (205, 212, 228)), (785, str(f["pts"]), (255, 214, 90))): q.text((x, y), tx, fill=col, font=F("negra", 32), anchor="mm")
-        o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (90 + gi % 2 * 880, int(172 + gi // 2 * 414 + 24 * (1 - a))))
+        o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (90 + gi % 2 * 880, int(162 + gi // 2 * 370 + 24 * (1 - a))))
     return im
 
 
