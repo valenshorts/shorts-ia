@@ -15,6 +15,7 @@ _a = sys.argv; sys.argv = ["m", VOCES, os.path.join(SAL, os.environ.get("PARTIDO
 import montaje_duelo as M
 sys.argv = _a
 if getattr(sys.modules["guion_duelo"].G, "RIVAL", None): os.environ["RIVAL"] = sys.modules["guion_duelo"].G.RIVAL          # quién se sienta a la derecha (personajes.py)
+if getattr(sys.modules["guion_duelo"].G, "IZQUIERDA", None): os.environ["IZQUIERDA"] = sys.modules["guion_duelo"].G.IZQUIERDA      # 30/12: quién se sienta a la izquierda
 if not os.environ.get("LUGAR"): os.environ["LUGAR"] = getattr(sys.modules["guion_duelo"].G, "LUGAR", "campo")          # 29/12: dónde se juega
 import interfaz; interfaz.aplicar(M)          # paneles, subtítulos, libreta y carteles: los del pica pica de a 6
 import numpy as np
@@ -288,17 +289,19 @@ def base(nf):
     """Fondo + jugadores de ese cuadro, con la cámara empujando despacio."""
     import montaje1v1 as V
     from PIL import Image
-    t = nf / M.FPS; f = min(int(t * FPS), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
+    t = nf / M.FPS; f = min(int(t * FPS + 1e-6), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
     r = f"{SAL}/f/fondo_{hora}_{cam}.png"
     if r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
-    a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
-    if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
-    im = _F[r].copy(); im.paste(a, (0, 0), a); im = V.brillo(im); s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
+    if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez
+        a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
+        if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
+        im = _F[r].copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
+    im = _B["im"]; s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
     if s.get("canto") and not s.get("respuesta"): z += 0.05 * max(0, 1 - abs(nf / M.FPS - s["voz0"] - 0.12) / 0.16)
     return Image.fromarray(np.clip(np.asarray(M.zoom(im, z, 0.5, 0.45), float) * V.VIN, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-_F = {}
+_F, _B = {}, {}
 
 
 def _vertical():
@@ -390,7 +393,16 @@ def parque(N, desfase, patio=M.patio):
     return (0.30 * hojas + (0.40 + 0.15 * n) * ciudad + p * (1 - n) + 0.22 * g * n).astype(np.float32)
 
 
-M.patio = {"campo": campo, "parque": parque}[os.environ.get("LUGAR", "campo")]
+def bodegon(N, desfase, patio=M.patio):
+    """Fondo del bodegón: gente, platos y copas (cafe/busy de earshot, aprendido de grabaciones reales).
+    30/12: el murmullo con heladera hecho a mano con código le pareció feo a Valentín, y sin ambiente tampoco le gustó: quiere que se note el bodegón."""
+    import wave
+    with wave.open(os.path.join(M.K, "sonidos", "bodegon.wav")) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; sr = w.getframerate()
+    assert sr == M.SR, sr; return np.resize(np.roll(x, -int(desfase * sr)), N).copy()
+
+
+M.patio = {"campo": campo, "parque": parque, "bodegon": bodegon}[os.environ.get("LUGAR", "campo")]
+if os.environ.get("LUGAR") == "bodegon": M.FONDO = 0.022
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"
@@ -417,7 +429,7 @@ def main():
         for h, c in pares[i::n]: E = crear_escena(0, h, True, float(os.environ.get("DETALLE", 1))); E.poner(0.5); mesa.camara(c); E.render(f"{SAL}/f/fondo_{h}_{c}.png"); print("fondo", h, c, flush=True)
     elif MODO in ("actores", "algunos"):
         import mesa
-        os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, (i + 1) * NF // n)
+        os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, min(NF, (i + 1) * NF // n + 1))      # +1: el montaje a 60 del mismo bloque pisa el primer cuadro del siguiente
         if MODO == "actores" and os.environ.get("REHACER"):
             fr = [f for x in os.environ["REHACER"].split(",") for f in range(int(x.split("-")[0]), int(x.split("-")[1]) + 1)]; fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
         E = None; t0 = time.time()
@@ -448,7 +460,7 @@ def main():
             os.makedirs(f"{SAL}/control", exist_ok=True)
             for x in ARG.split(","): cuadro(int(round(float(x) * M.FPS))).save(f"{SAL}/control/t{float(x):07.2f}.jpg", quality=90)
         elif MODO == "montar":
-            N = int(TOTAL * M.FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", f"{M.SALIDA}.p{i:02d}.mp4"], stdin=subprocess.PIPE)
+            N = int(TOTAL * M.FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", *os.environ.get("CODEC", "-c:v libx264 -preset medium -crf 19").split(), "-pix_fmt", "yuv420p", f"{M.SALIDA}.p{i:02d}.mp4"], stdin=subprocess.PIPE)
             for q in range(i * N // n, (i + 1) * N // n): ff.stdin.write(cuadro(q).tobytes())
             ff.stdin.close(); assert ff.wait() == 0
         else:

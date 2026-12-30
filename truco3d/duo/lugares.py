@@ -7,7 +7,7 @@ Los jugadores están en x = -/+ y la cámara siempre del lado de -Y, así que el
 import math
 from base import *
 
-USADOS = {"patio con parrilla": "partidos hasta el 24/12", "campo": "prueba de 36 s, Sonnet contra Opus (25/12)"}
+USADOS = {"patio con parrilla": "partidos hasta el 24/12", "campo": "sonnet1 (26/12)", "parque": "gemini3 (29/12)", "bodegon": "haiku1 (30/12)"}
 HORAS = ("dorada", "ocaso", "noche")
 
 

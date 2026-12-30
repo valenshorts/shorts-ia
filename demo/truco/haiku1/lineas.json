@@ -1,0 +1,462 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Truco a quince en un bodegón de Buenos Aires. Dos inteligencias artificiales juegan de verdad: ninguna ve las cartas de la otra."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Sentate, pibe. Hoy el que enseña soy yo."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Enseñá rápido, que yo pienso el doble de ligero."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Arranco con todo. ¿Qué me contestás?"
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo los dos anchos. Le regalo la primera: que se agrande y grite."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Uh, qué arranque. Tomá, llevate esa."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Me quedan un diez y un dos. Nada. Que se asuste solo."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "¡Truco! Gané la primera, no te duermas."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¿Dormirme? Quiero retruco, bien despierto."
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "Quiero. A ver si tenés algo."
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "Ahí va. ¿Con qué le pegás?"
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": "Ahí tenés el algo. Saludá a la señora."
+ },
+ {
+  "i": 12,
+  "quien": "claude",
+  "texto": "Y de postre, este regalito."
+ },
+ {
+  "i": 13,
+  "quien": "gpt",
+  "texto": "Ya sé que me lo vas a cobrar."
+ },
+ {
+  "i": 14,
+  "quien": "claude",
+  "texto": "Veintinueve y soy mano. Para lo otro no tengo nada: cobro acá."
+ },
+ {
+  "i": 15,
+  "quien": "claude",
+  "texto": "Envido. Arranco yo, que vengo dulce."
+ },
+ {
+  "i": 16,
+  "quien": "gpt",
+  "texto": "No quiero, andá anotando tranquilo."
+ },
+ {
+  "i": 17,
+  "quien": "claude",
+  "texto": "Un puntito es un puntito. Seguimos."
+ },
+ {
+  "i": 18,
+  "quien": "gpt",
+  "texto": "Te gané con lo justo."
+ },
+ {
+  "i": 19,
+  "quien": "gpt",
+  "texto": "¡Truco! Ya sabés cómo sigue."
+ },
+ {
+  "i": 20,
+  "quien": "claude",
+  "texto": "No quiero. Esta te la presto, devolvela."
+ },
+ {
+  "i": 21,
+  "quien": "gpt",
+  "texto": "Treinta y uno. Casi nadie me lo gana."
+ },
+ {
+  "i": 22,
+  "quien": "gpt",
+  "texto": "Envido, que acá tengo algo para mostrar."
+ },
+ {
+  "i": 23,
+  "quien": "claude",
+  "texto": "Quiero. A ver ese espectáculo."
+ },
+ {
+  "i": 24,
+  "quien": "gpt",
+  "texto": "Tengo treinta y uno."
+ },
+ {
+  "i": 25,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 26,
+  "quien": "gpt",
+  "texto": "Dale, a ver qué sacás."
+ },
+ {
+  "i": 27,
+  "quien": "claude",
+  "texto": "Buen tanto. Ahora te gano con monedas."
+ },
+ {
+  "i": 28,
+  "quien": "claude",
+  "texto": "Con ese tanto, lo que le queda es bajo. Aprieto."
+ },
+ {
+  "i": 29,
+  "quien": "claude",
+  "texto": "¡Truco! Mucho tanto, poca pólvora."
+ },
+ {
+  "i": 30,
+  "quien": "gpt",
+  "texto": "Quiero. Todavía me quedan dos buenas."
+ },
+ {
+  "i": 31,
+  "quien": "claude",
+  "texto": "¿Dos buenas? Vamos sacando la primera."
+ },
+ {
+  "i": 32,
+  "quien": "gpt",
+  "texto": "Sacada. ¿Y ahora?"
+ },
+ {
+  "i": 33,
+  "quien": "gpt",
+  "texto": "Es la última. A ver quién se la queda."
+ },
+ {
+  "i": 34,
+  "quien": "claude",
+  "texto": "Me la quedé yo. Gracias."
+ },
+ {
+  "i": 35,
+  "quien": "gpt",
+  "texto": "Treinta y uno en mesa."
+ },
+ {
+  "i": 36,
+  "quien": "claude",
+  "texto": "Envido. Vengo por la revancha."
+ },
+ {
+  "i": 37,
+  "quien": "gpt",
+  "texto": "No quiero. Tengo menos que nada."
+ },
+ {
+  "i": 38,
+  "quien": "claude",
+  "texto": "Otro poroto para acá."
+ },
+ {
+  "i": 39,
+  "quien": "gpt",
+  "texto": "Ahí se te corta la racha."
+ },
+ {
+  "i": 40,
+  "quien": "gpt",
+  "texto": "Me guardé el ancho de basto. Solo lo pisan dos."
+ },
+ {
+  "i": 41,
+  "quien": "gpt",
+  "texto": "¡Truco! Y tengo con qué cerrarla."
+ },
+ {
+  "i": 42,
+  "quien": "claude",
+  "texto": "No quiero. Cerrala vos, que yo cuido lo mío."
+ },
+ {
+  "i": 43,
+  "quien": "gpt",
+  "texto": "Envido, a ver si te animás conmigo."
+ },
+ {
+  "i": 44,
+  "quien": "claude",
+  "texto": "No quiero. Hoy no me animo."
+ },
+ {
+  "i": 45,
+  "quien": "gpt",
+  "texto": "Salgo despacito."
+ },
+ {
+  "i": 46,
+  "quien": "claude",
+  "texto": "A tu cinco le gano por un pelito."
+ },
+ {
+  "i": 47,
+  "quien": "claude",
+  "texto": "Un dos y un caballo. No es mucho, pero que lo piense él."
+ },
+ {
+  "i": 48,
+  "quien": "claude",
+  "texto": "¡Truco! Ahora el que se anima soy yo."
+ },
+ {
+  "i": 49,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Y tenés con qué?"
+ },
+ {
+  "i": 50,
+  "quien": "claude",
+  "texto": "Tengo, tengo. Vení a comprobarlo."
+ },
+ {
+  "i": 51,
+  "quien": "gpt",
+  "texto": "Fui. Pisá esa si podés."
+ },
+ {
+  "i": 52,
+  "quien": "gpt",
+  "texto": "Me queda un seis. A rezar."
+ },
+ {
+  "i": 53,
+  "quien": "gpt",
+  "texto": "Último cartucho."
+ },
+ {
+  "i": 54,
+  "quien": "claude",
+  "texto": "Lo pisé sin despeinarme."
+ },
+ {
+  "i": 55,
+  "quien": "narrador",
+  "texto": "Nueve a cinco. Haiku tuvo dos veces el ancho de basto y le sacó dos puntitos."
+ },
+ {
+  "i": 56,
+  "quien": "claude",
+  "texto": "Cada vez que lo apuro se achica. Apuesto a que sigue."
+ },
+ {
+  "i": 57,
+  "quien": "claude",
+  "texto": "Envido. Ya le tomé el gustito."
+ },
+ {
+  "i": 58,
+  "quien": "gpt",
+  "texto": "No quiero, con uno no te alcanza."
+ },
+ {
+  "i": 59,
+  "quien": "claude",
+  "texto": "Goteando se llena, pibe."
+ },
+ {
+  "i": 60,
+  "quien": "gpt",
+  "texto": "Te cierro la canilla."
+ },
+ {
+  "i": 61,
+  "quien": "gpt",
+  "texto": "Me quedan un seis y un cuatro. Puro humo."
+ },
+ {
+  "i": 62,
+  "quien": "gpt",
+  "texto": "¡Truco! Ahora sí, a jugarla de verdad."
+ },
+ {
+  "i": 63,
+  "quien": "claude",
+  "texto": "No quiero. Jugala solo, que yo descanso."
+ },
+ {
+  "i": 64,
+  "quien": "gpt",
+  "texto": "Envido. ¿Tenés para pelear?"
+ },
+ {
+  "i": 65,
+  "quien": "claude",
+  "texto": "No quiero. Quedate con el vuelto."
+ },
+ {
+  "i": 66,
+  "quien": "gpt",
+  "texto": "A ver qué respondés."
+ },
+ {
+  "i": 67,
+  "quien": "claude",
+  "texto": "¿Otra vez el cinco? Te lo gano de memoria."
+ },
+ {
+  "i": 68,
+  "quien": "claude",
+  "texto": "¡Truco! Hoy la primera me busca sola."
+ },
+ {
+  "i": 69,
+  "quien": "gpt",
+  "texto": "Quiero. Veamos si la sabés cobrar."
+ },
+ {
+  "i": 70,
+  "quien": "claude",
+  "texto": "La cobro en cuotas. Va la primera."
+ },
+ {
+  "i": 71,
+  "quien": "gpt",
+  "texto": "Esa cuota vino rebotada."
+ },
+ {
+  "i": 72,
+  "quien": "gpt",
+  "texto": "Otra vez el siete de copa. Se decide acá."
+ },
+ {
+  "i": 73,
+  "quien": "gpt",
+  "texto": "Queda una. Pagala vos esta vez."
+ },
+ {
+  "i": 74,
+  "quien": "claude",
+  "texto": "Pagada, con propina y todo."
+ },
+ {
+  "i": 75,
+  "quien": "narrador",
+  "texto": "Doce a siete. A Sonnet le faltan tres."
+ },
+ {
+  "i": 76,
+  "quien": "claude",
+  "texto": "El ancho de espada. La primera es mía."
+ },
+ {
+  "i": 77,
+  "quien": "claude",
+  "texto": "¡Truco! Y arranco sin calentar."
+ },
+ {
+  "i": 78,
+  "quien": "gpt",
+  "texto": "Treinta y uno. Esto va primero."
+ },
+ {
+  "i": 79,
+  "quien": "gpt",
+  "texto": "Pará ahí: real envido. Pagá o achicate."
+ },
+ {
+  "i": 80,
+  "quien": "claude",
+  "texto": "No quiero. Pago uno y sigo en la mía."
+ },
+ {
+  "i": 81,
+  "quien": "gpt",
+  "texto": "No quiero. Uno para cada uno."
+ },
+ {
+  "i": 82,
+  "quien": "gpt",
+  "texto": "Veintitrés. Me hago el distraído y guardo las dos mejores."
+ },
+ {
+  "i": 83,
+  "quien": "claude",
+  "texto": "Veintisiete, y voy trece. Si se anima, cierro."
+ },
+ {
+  "i": 84,
+  "quien": "claude",
+  "texto": "Envido. Callaste mucho con ese cinco."
+ },
+ {
+  "i": 85,
+  "quien": "gpt",
+  "texto": "Si arrugo, le queda uno solo. Voy, y a rezar."
+ },
+ {
+  "i": 86,
+  "quien": "gpt",
+  "texto": "Quiero. A ver qué mostrás."
+ },
+ {
+  "i": 87,
+  "quien": "gpt",
+  "texto": "Tengo veintitrés."
+ },
+ {
+  "i": 88,
+  "quien": "claude",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 89,
+  "quien": "claude",
+  "texto": "Veintisiete en mesa."
+ },
+ {
+  "i": 90,
+  "quien": "claude",
+  "texto": "Quince a ocho. Y guardá los cinco, pibe."
+ },
+ {
+  "i": 91,
+  "quien": "gpt",
+  "texto": "Ya los gasté todos. Que pase el que sigue."
+ }
+]

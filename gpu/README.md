@@ -15,7 +15,14 @@ Valentín aprobó usarla en todos los proyectos el 29/12/2026. Es una **Tesla T4
 5. Bajar los cuadros **antes** de cerrar: al cortarse la sesión se borra todo. Para renders largos, montar Drive y escribir ahí
    (el permiso de Drive lo da Valentín): si se corta, el mismo comando sigue donde quedó.
 
+## Partidos de truco
+Celda única: `!curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/truco_colab.sh | bash -s todo PARTIDO RAMA` (`muestra` en vez de `todo` = 4 segundos de prueba).
+**Medido el 29/12** con GEMINI3 (316 s, 9.479 cuadros, 1600 de ancho, 14 muestras): 1,1 s por cuadro con dos Blender a la vez y 2 con uno; GitHub, 26 s por máquina. La imagen sale igual.
+Montaje: 90 s cada 4 s de video (Colab tiene 2 núcleos). Entero: unas 4 horas (cálculo) contra 4 h 53 en GitHub con 14 máquinas. Se corta en 20 bloques y sigue donde quedó.
+El mp4 sale con el panel de archivos de Colab (`/content/truco_sal/PARTIDO/`) o por Drive; en las celdas no van claves, así que no se sube solo a GitHub.
+
 ## Límites
+- La FAQ de Colab prohíbe en el plan gratis el control remoto (SSH, escritorios) y manejarlo por fuera del cuaderno: usar siempre el cuaderno, nunca túneles.
 - Gratis: hasta 12 horas por sesión, sin garantía de que haya placa ni de que no se corte. Dejar la pestaña abierta. Por eso **nada diario y automático depende de esto**.
 - No pagar nada ni pasar a Colab Pro. No usar varias cuentas para esquivar los límites (Google lo prohíbe).
 - Un solo render a la vez: si otro chat o Duet la está usando, esperar. Anotarlo en las notas del proyecto.
@@ -25,7 +32,7 @@ Valentín aprobó usarla en todos los proyectos el 29/12/2026. Es una **Tesla T4
 | Proyecto | Uso | Estado |
 |---|---|---|
 | Antes del ladrillo | Todos los renders (`blend7.py`) | Probado |
-| Proyecto Truco | `truco3d/duo/partido.py` (motor vigente): partidos largos, más luz y muestras | Sin probar |
+| Proyecto Truco | `truco_colab.sh` (motor `truco3d/duo/partido.py`): largos | Probado con 4 s, falta un partido entero |
 | BASE | `kit/estudio/base3d.py` y `videos/corto/motor.py`. La serie 3D no usa Blender | Sin probar |
 | Boludatos | Escenas 3D sueltas (`boludatos3d/`). El video diario sigue igual | Sin probar |
 | ICT MAZT | Transcribir sesiones largas para sacar clips | Sin probar |

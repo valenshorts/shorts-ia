@@ -10,12 +10,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Quaternion
 from base import *
-import lugares, mesa, parque
+import bodegon, lugares, mesa, parque
 from personajes import Personaje
 from animar import Actor, FPS, revisar_cabeza, suave
 
-LUGAR = os.environ.get("LUGAR", "campo")       # campo | parque
-LUGARES = {"campo": (lugares.campo, lugares.luces, (0.26, 0.19, 0.08)), "parque": (parque.parque, parque.luces, (0.24, 0.14, 0.07))}
+LUGAR = os.environ.get("LUGAR", "campo")       # campo | parque | bodegon
+LUGARES = {"campo": (lugares.campo, lugares.luces, (0.26, 0.19, 0.08)), "parque": (parque.parque, parque.luces, (0.24, 0.14, 0.07)), "bodegon": (bodegon.bodegon, bodegon.luces, (0.16, 0.12, 0.08))}
 REPOSO = {"der": ((-0.215, -0.335, 0.822), "mesa", (math.radians(-6), 0, 0.10)), "izq": ((0.165, -0.345, 0.868), "abanico", (math.radians(-22), math.radians(62), 0.12)),
           "izq_mesa": ((0.200, -0.340, 0.822), "mesa", (math.radians(-6), 0, -0.10))}
 AB = Vector((0.110, -0.425, 0.985))       # centro del abanico (local del jugador)

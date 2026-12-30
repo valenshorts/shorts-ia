@@ -15,15 +15,18 @@ ESCALA = 0.72                   # tamaño del disco (antes 0.80, con una mesa m�
 FUENTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "canal", "marca", "fuentes", "ArchivoBlack.ttf")
 
 FICHAS = {
-    "claude": dict(color=(0.74, 0.17, 0.035), aro=(0.98, 0.85, 0.75), nombre="OPUS 5.6", tam=0.075),       # anteojos redondos y sombrero de paja
+    "claude": dict(color=(0.74, 0.17, 0.035), aro=(0.98, 0.85, 0.75), nombre="OPUS 5.6", tam=0.075, gorro="paja"),       # anteojos redondos y sombrero de paja
     "gpt": dict(color=(0.60, 0.028, 0.16), aro=(1.0, 0.86, 0.90), nombre="SONNET 5.6", tam=0.066),         # la boina de siempre, con color y nombre propios
 }
 # Quién se sienta a la derecha: RIVAL=gemini (lo pone partido.py con el RIVAL de lineas_<partido>.py). Sin nada, Sonnet.
 RIVALES = {
     "sonnet": FICHAS["gpt"],
     "gemini": dict(color=(0.16, 0.30, 0.85), aro=(0.82, 0.88, 1.0), nombre="GEMINI", tam=0.08, gorro="memoriosa"),   # la Memoriosa del a 6
+    "haiku": dict(color=(0.015, 0.36, 0.33), aro=(0.80, 1.0, 0.95), nombre="HAIKU 5.5", tam=0.072, gorro="gorra"),      # el Pibe (30/12): gorra de costado y pecas
+    "opus": FICHAS["claude"],
 }
-FICHAS["gpt"] = RIVALES[os.environ.get("RIVAL", "sonnet")]
+# Quién se sienta a la izquierda: IZQUIERDA=sonnet (de lineas_<partido>.py). Sin nada, Opus.
+FICHAS = {"claude": RIVALES[os.environ.get("IZQUIERDA", "opus")], "gpt": RIVALES[os.environ.get("RIVAL", "sonnet")]}
 
 
 class Personaje:
@@ -86,7 +89,7 @@ class Personaje:
         self.risa_d = cubo((0, -0.088, 0.053), (0.112, 0.016, 0.006), DI); self.risa_l = bola(0.06, (0, -0.185, 0.05), (1.15, 0.42, 0.15), LE)
         cu = bpy.data.curves.new("nombre", "FONT"); cu.body, cu.size, cu.align_x, cu.align_y, cu.extrude = f["nombre"], f["tam"], "CENTER", "CENTER", 0.006
         cu.font = bpy.data.fonts.load(FUENTE, check_existing=True); o = bpy.data.objects.new("nombre", cu); bpy.context.scene.collection.objects.link(o); o.location = (0, -0.3, 0.035); cu.materials.append(A); P(o)
-        if k == "claude":        # anteojos redondos y sombrero de paja
+        if f.get("gorro") == "paja":        # anteojos redondos y sombrero de paja
             MA = mat("marco", (0.03, 0.03, 0.03), 0.3, metal=0.3); PA = mat("paja", (0.86, 0.72, 0.42), 0.8); CI = mat("cinta", (0.12, 0.12, 0.14), 0.5)
             for ex in (-0.13, 0.13): P(self._toro(0.105, 0.013, (ex, 0.08, 0.075), MA, n=48))
             cubo((0, 0.1, 0.075), (0.03, 0.008, 0.008), MA)
@@ -99,6 +102,12 @@ class Personaje:
             bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, radius2=0.0, depth=0.06, location=(-0.215, 0.268, 0.04), rotation=r_); o = bpy.context.active_object; o.data.materials.append(PU); P(o)
             PE = mat("pelo", (0.20, 0.075, 0.03), 0.55)
             for loc, esc in (((0, -0.11, -0.06), (0.60, 0.575, 0.06)), ((-0.47, -0.22, -0.01), (0.055, 0.42, 0.04)), ((0.47, -0.22, -0.01), (0.055, 0.42, 0.04))): bola(1, loc, esc, PE)
+        elif f.get("gorro") == "gorra":          # gorra con visera de costado, botón arriba, pecas y una curita
+            GO = mat("gorra", (0.80, 0.42, 0.03), 0.75, bump=(140, 0.5)); VI = mat("visera", (0.55, 0.055, 0.04), 0.65); PC = mat("pecas", tuple(c * 0.45 for c in f["color"]), 0.6); CU = mat("curita", (0.80, 0.55, 0.36), 0.7)
+            o = bola(0.3, (0, 0.455, -0.01), (1.12, 0.56, 0.95), GO); o.rotation_euler = (0, 0, math.radians(7)); bola(0.026, (-0.021, 0.625, 0), (1, 0.7, 1), VI)
+            o = bola(0.2, (0.33, 0.385, 0.13), (1.25, 0.10, 1.05), VI); o.rotation_euler = (math.radians(10), 0, math.radians(-13))
+            for a, b in ((-0.215, -0.030), (-0.262, -0.008), (-0.255, -0.058), (0.215, -0.030), (0.262, -0.008), (0.255, -0.058)): bola(0.0105, (a, b, 0.031), (1, 1, 0.35), PC)
+            cubo((-0.30, 0.165, 0.034), (0.046, 0.016, 0.004), CU, math.radians(35))
         else:                    # boina de paño
             BO = mat("boina", (0.05, 0.05, 0.07), 0.8); o = bola(0.3, (0.06, 0.43, 0), (1.15, 0.36, 1.0), BO); o.rotation_euler = (0, 0, math.radians(-12))
             P(self._cil(0.015, 0.07, (0.08, 0.55, 0), BO, 12, (math.radians(90), 0, 0)))

@@ -10,7 +10,7 @@
   truco.py traer     <partido> [--largo]    baja lo terminado a canal/videos y canal/miniaturas (con --largo, el partido entero: control y miniatura incluidos)
   truco.py sonido    <partido> <largo.mp4> <carpeta de mudos> <salida>   pega el sonido del largo a shorts mudos
   truco.py control   <mp4> [más mp4]    volumen, negros, imagen quieta, silencios y medidas; si hay algo, UNA imagen con esos cuadros
-  truco.py miniatura <partido> <largo.mp4> [--t 4.05] [--cartas 1b 7e]   miniatura sin texto: los dos en la mesa y dos cartas
+  truco.py miniatura <partido> <largo.mp4> [--t 4.05] [--cartas 11o 5o 12c]   miniatura sin texto: los dos en la mesa y 2 o 3 cartas, sin repetir las de los últimos largos
   truco.py cola      <partido> [--largo] [--desde 2027-01-02] [--escribir]   arma las entradas en los horarios libres
 
 Sin --escribir ni --lanzar no cambia ni gasta nada. Nada publica solo: sale cuando la cola está en main.
@@ -306,15 +306,17 @@ def control(a):
 
 def miniatura(a):
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-    P = partido(a.partido); W, H = 1280, 720; tir = [e["carta"] for e in P["manos"][-1]["eventos"] if e["tipo"] == "tirar"]; cs = a.cartas or sorted(tir, key=fuerza)[-2:][::-1]; sal = a.salida or f"{CANAL}/miniaturas/{a.partido.upper()}.jpg"
+    P = partido(a.partido); W, H = 1280, 720; tir = sorted({e["carta"] for m in P["manos"] for e in m["eventos"] if e["tipo"] == "tirar"}, key=fuerza)[::-1]
+    fu = f"{CANAL}/miniaturas/cartas.json"; US = leer(fu) if os.path.exists(fu) else {}; ya = {c for k, v in list(US.items())[-4:] if k != a.partido.upper() for c in v}          # 30/12 Valentín: "siempre tiene las mismas cartas"
+    cs = a.cartas or [c for c in tir if c not in ya][:3]; sal = a.salida or f"{CANAL}/miniaturas/{a.partido.upper()}.jpg"
     with tempfile.TemporaryDirectory() as d: corre("ffmpeg", "-y", "-loglevel", "error", "-ss", a.t, "-i", a.largo, "-frames:v", "1", f"{d}/m.png"); im = Image.open(f"{d}/m.png").convert("RGB")
     h = 930; w = h * 16 // 9; x = (1920 - w) // 2 - 5          # sin la franja de los subtítulos
     bg = im.crop((x, 0, x + w, h)).resize((W * 2, H * 2), Image.LANCZOS); bg = ImageEnhance.Brightness(ImageEnhance.Color(bg).enhance(1.12)).enhance(1.12).convert("RGBA")
-    for n, ang, cx, cy, alto in ((cs[0], 7, 520, 505, 400), (cs[1], -7, 762, 505, 400)):
+    for n, ang, cx, cy, alto in (((cs[0], 7, 520, 505, 400), (cs[1], -7, 762, 505, 400)) if len(cs) == 2 else ((cs[0], 13, 478, 540, 365), (cs[2], -13, 802, 540, 365), (cs[1], 0, 640, 500, 400))):
         c = Image.open(f"{AQUI}/cartas/{n}.png").convert("RGBA"); A = alto * 2; b = c.width * A // c.height; c = c.resize((b, A), Image.LANCZOS); m = Image.new("L", (b, A), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, b - 1, A - 1), 36, fill=255)
         f = Image.new("RGBA", (b, A), (252, 252, 250, 255)); f.alpha_composite(c); f.putalpha(m); f = f.rotate(ang, Image.BICUBIC, expand=True); q = (cx * 2 - f.width // 2, cy * 2 - f.height // 2)
         s = Image.new("L", bg.size, 0); s.paste(f.getchannel("A"), (q[0] + 10, q[1] + 18)); s = s.filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * .6)); bg.paste((0, 0, 0, 255), (0, 0), s); bg.alpha_composite(f, q)
-    bg.convert("RGB").resize((W, H), Image.LANCZOS).save(sal, quality=93); print("miniatura:", sal, "cartas", *cs)
+    bg.convert("RGB").resize((W, H), Image.LANCZOS).save(sal, quality=93); US.pop(a.partido.upper(), None); US[a.partido.upper()] = cs; guardar(fu, US); print("miniatura:", sal, "cartas", *cs)
 
 
 # ---------------------------------------------------------------- cola
@@ -386,10 +388,10 @@ def main():
         o[c] = s.add_parser(c)
         if p: o[c].add_argument("partido")
     o["voces"].add_argument("--lanzar", action="store_true"); o["shorts"].add_argument("--max", type=int, default=6); o["shorts"].add_argument("--forzar", action="store_true"); o["shorts"].add_argument("--todas", action="store_true")
-    o["lanzar"].add_argument("que", choices=("largo", "shorts")); o["lanzar"].add_argument("--lugar", choices=("campo", "parque")); o["lanzar"].add_argument("--igual", action="store_true")
+    o["lanzar"].add_argument("que", choices=("largo", "shorts")); o["lanzar"].add_argument("--lugar", choices=("campo", "parque", "bodegon")); o["lanzar"].add_argument("--igual", action="store_true")
     for x in ("largo", "carpeta", "salida"): o["sonido"].add_argument(x)
     o["control"].add_argument("videos", nargs="+"); o["control"].add_argument("--hoja", default="problemas.jpg")
-    o["traer"].add_argument("--largo", action="store_true"); m = o["miniatura"]; m.add_argument("largo"); m.add_argument("--t", default="4.05"); m.add_argument("--cartas", nargs=2); m.add_argument("--salida")
+    o["traer"].add_argument("--largo", action="store_true"); m = o["miniatura"]; m.add_argument("largo"); m.add_argument("--t", default="4.05"); m.add_argument("--cartas", nargs="+"); m.add_argument("--salida")
     q = o["cola"]; q.add_argument("--largo", action="store_true"); q.add_argument("--desde"); q.add_argument("--escribir", action="store_true")
     a = ap.parse_args(); sys.exit(globals()[a.c](a) or 0)
 
