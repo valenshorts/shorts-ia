@@ -394,15 +394,15 @@ def parque(N, desfase, patio=M.patio):
 
 
 def bodegon(N, desfase, patio=M.patio):
-    """Fondo del bodegón: solo el aire de una sala callada (room_tone/quiet de earshot), casi inaudible, para que no haya silencio digital entre líneas.
-    30/12: el murmullo, la heladera y las copas hechos con código le parecieron feos a Valentín. No volver a ponerlos."""
+    """Fondo del bodegón: gente, platos y copas (cafe/busy de earshot, aprendido de grabaciones reales).
+    30/12: el murmullo con heladera hecho a mano con código le pareció feo a Valentín, y sin ambiente tampoco le gustó: quiere que se note el bodegón."""
     import wave
-    with wave.open(os.path.join(M.K, "sonidos", "sala.wav")) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; sr = w.getframerate()
+    with wave.open(os.path.join(M.K, "sonidos", "bodegon.wav")) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; sr = w.getframerate()
     assert sr == M.SR, sr; return np.resize(np.roll(x, -int(desfase * sr)), N).copy()
 
 
 M.patio = {"campo": campo, "parque": parque, "bodegon": bodegon}[os.environ.get("LUGAR", "campo")]
-if os.environ.get("LUGAR") == "bodegon": M.FONDO = 0.006
+if os.environ.get("LUGAR") == "bodegon": M.FONDO = 0.022
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"
