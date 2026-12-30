@@ -306,7 +306,7 @@ def control(a):
 
 def miniatura(a):
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-    P = partido(a.partido); W, H = 1280, 720; tir = [e["carta"] for e in P["manos"][-1]["eventos"] if e["tipo"] == "tirar"]; cs = a.cartas or sorted(tir, key=fuerza)[-2:][::-1]; sal = a.salida or f"{CANAL}/miniaturas/{a.partido.upper()}.jpg"
+    P = partido(a.partido); W, H = 1280, 720; tir = next(t for m in P["manos"][::-1] if len(t := [e["carta"] for e in m["eventos"] if e["tipo"] == "tirar"]) > 1); cs = a.cartas or sorted(tir, key=fuerza)[-2:][::-1]; sal = a.salida or f"{CANAL}/miniaturas/{a.partido.upper()}.jpg"
     with tempfile.TemporaryDirectory() as d: corre("ffmpeg", "-y", "-loglevel", "error", "-ss", a.t, "-i", a.largo, "-frames:v", "1", f"{d}/m.png"); im = Image.open(f"{d}/m.png").convert("RGB")
     h = 930; w = h * 16 // 9; x = (1920 - w) // 2 - 5          # sin la franja de los subtítulos
     bg = im.crop((x, 0, x + w, h)).resize((W * 2, H * 2), Image.LANCZOS); bg = ImageEnhance.Brightness(ImageEnhance.Color(bg).enhance(1.12)).enhance(1.12).convert("RGBA")

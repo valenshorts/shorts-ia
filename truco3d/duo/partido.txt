@@ -1,3 +1,0 @@
-PARTIDO=haiku1
-LUGAR=bodegon
-# 30/12 01:03
