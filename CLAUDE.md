@@ -15,6 +15,7 @@ Los videos y voces que hagan falta se bajan solos.
 | Tarea | Archivo |
 |---|---|
 | Escribir un guion | `reglas/receta.md`, `reglas/guion.md` y `reglas/estructuras.md` |
+| Ritmo de los virales de afuera y 3 guiones de bichos sin grabar | `reglas/virales_afuera_3012.md` |
 | Consejo absurdo (guion y dibujo) | `reglas/consejos.md` |
 | Dibujar, sonido, armar, miniatura | `reglas/papel_nuevo.md` |
 | Programar o publicar, números, vuelta mensual | `reglas/publicar.md` |

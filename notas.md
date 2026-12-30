@@ -18,3 +18,4 @@
 - 29/12 29/12 Absurdos 244, 262, 263 y 264 publicados en la cola con el subtítulo de la estrella de mar (31/12, 1/1, 2/1, 3/1). Quedan 12 guiones en reglas/consejos_guiones.md, sin grabar.
 - 29/12 Absurdos 267 lunes (4/1), 268 Ruben (5/1) y 269 Estufa (6/1): OK de Valentin el 29/12, en la cola de YouTube con miniatura. Solo YouTube. Quedan 9 guiones en reglas/consejos_guiones.md, sin grabar.
 - 29/12 FIJA 29/12 Placa gratis de Colab (T4) para renders 3D, OK de Valentin para todos los proyectos: gpu/README.md. Un render a la vez entre Claude normal y Duet. El video diario NO depende de esto.
+- 30/12 Tres guiones nuevos de bichos en reglas/virales_afuera_3012.md (lombriz solitaria, garrapata, babosa), con dibujo y fuentes. Valentín pidió el 30/12 pasarlos a Boludatos para hacerlos. Sin voz, sin id y sin encolar. Falta fuente directa de dos datos de la garrapata (las patas abiertas, que no salta ni vuela): buscarla antes de pagar la voz.
