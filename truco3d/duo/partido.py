@@ -435,7 +435,7 @@ def main():
         for h, c in pares[i::n]: E = crear_escena(0, h, True, float(os.environ.get("DETALLE", 1))); E.poner(0.5); mesa.camara(c); E.render(f"{SAL}/f/fondo_{h}_{c}.png"); print("fondo", h, c, flush=True)
     elif MODO in ("actores", "algunos"):
         import mesa
-        os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, (i + 1) * NF // n)
+        os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, min(NF, (i + 1) * NF // n + 1))      # +1: el montaje a 60 del mismo bloque pisa el primer cuadro del siguiente
         if MODO == "actores" and os.environ.get("REHACER"):
             fr = [f for x in os.environ["REHACER"].split(",") for f in range(int(x.split("-")[0]), int(x.split("-")[1]) + 1)]; fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
         E = None; t0 = time.time()
