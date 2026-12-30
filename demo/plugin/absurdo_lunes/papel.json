@@ -1,0 +1,25 @@
+{
+ "corto": "lune",
+ "claves": [
+  "lunes",
+  "sábado",
+  "jueves",
+  "dormido"
+ ],
+ "libs": [
+  "cons",
+  "cons2",
+  "absu",
+  "absp"
+ ],
+ "tema": "bcb67340",
+ "frenadas": [
+  [
+   "uno",
+   4,
+   -0.45,
+   5,
+   0
+  ]
+ ]
+}

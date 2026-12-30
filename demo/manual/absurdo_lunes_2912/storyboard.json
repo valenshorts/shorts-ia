@@ -1,0 +1,245 @@
+{
+ "id": "267",
+ "title": "Se escapó un lunes",
+ "nota": "Absurdo, versión rápida (29/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Último momento, forro: se escapó un lunes."
+  },
+  {
+   "key": "flores",
+   "text": "Lo vieron en Flores, disfrazado de sábado. Con ojotas."
+  },
+  {
+   "key": "martes",
+   "text": "Ya contagió a un martes. El martes no quiere laburar y pide asado."
+  },
+  {
+   "key": "jueves",
+   "text": "El gobierno mandó a un jueves a negociar. Se lo comieron."
+  },
+  {
+   "key": "quedan",
+   "text": "Quedan cinco días. Cuatro. Hay uno que no contesta."
+  },
+  {
+   "key": "consejo",
+   "text": "Si ves un lunes suelto, no corras: hacete el dormido."
+  },
+  {
+   "key": "cierre",
+   "text": "Bah, vos seguí como siempre, gil. Hace tres años que nadie nota la diferencia."
+  }
+ ],
+ "keywords": [
+  "lunes",
+  "sábado",
+  "jueves",
+  "dormido"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Se escapó un lunes",
+  "yt_title": "Se escapó un lunes y nadie sabe dónde está 📅",
+  "narration": "Último momento, forro: se escapó un lunes. Lo vieron en Flores, disfrazado de sábado. Con ojotas. Ya contagió a un martes. El martes no quiere laburar y pide asado. El gobierno mandó a un jueves a negociar. Se lo comieron. Quedan cinco días. Cuatro. Hay uno que no contesta. Si ves un lunes suelto, no corras: hacete el dormido. Bah, vos seguí como siempre, gil. Hace tres años que nadie nota la diferencia.",
+  "scenes": [
+   {
+    "image": "cartoon se escapó un lunes"
+   }
+  ],
+  "tags": [
+   "lunes",
+   "noticiero",
+   "calendario",
+   "humor argentino"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [],
+  "question": "¿Lo viste? ¿Dónde estaba?",
+  "desde": "2027-01-04",
+  "descripcion": "Último momento: hay un lunes suelto. Si lo ves, no corras. Hacete el dormido.",
+  "solo_youtube": true
+ },
+ "formato": "consejo"
+}
