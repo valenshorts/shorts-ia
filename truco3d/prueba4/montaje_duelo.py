@@ -1387,6 +1387,9 @@ def musica_menu(dur):
     x = x[:n]
     return x / (np.abs(x).max() + 1e-6)
 
+FONDO = 0.035          # volumen del ambiente
+
+
 def audio():
     N = int((TOTAL + 0.5) * SR)
     voz, pista = np.zeros(N, np.float32), np.zeros(N, np.float32)
@@ -1439,7 +1442,7 @@ def audio():
     duck = pb(1 - 0.5 * np.clip(env * 1.5, 0, 1), int(0.25 * SR))
     L, R = patio(N, 0.0), patio(N, 7.3)
     for x in (L, R):
-        x *= 0.035 / (np.sqrt(np.mean(x ** 2)) + 1e-6)
+        x *= FONDO / (np.sqrt(np.mean(x ** 2)) + 1e-6)
     est = np.stack([pista + L * duck, pista + R * duck], axis=1)
     est *= np.clip((TOTAL - np.arange(N) / SR) / 0.4, 0, 1)[:, None]
     est *= np.clip(np.arange(N) / SR / 0.4, 0, 1)[:, None]
