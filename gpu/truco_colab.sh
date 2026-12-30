@@ -26,6 +26,11 @@ medir)
     s=$(( $(date +%s) - t )); grep -hE '^PLACA|^SIN|Error:|Traceback|cuadros en' $SAL/log$P*.txt || true
     echo "CON $P BLENDER: $(ls $SAL/a | wc -l) cuadros en $s s con el arranque"
   done; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader; echo "TOTAL DEL PARTIDO: $N cuadros. LISTO" ;;
+muestra)      # el camino entero con 4 segundos del partido (80 a 84): sirve para probar un lugar nuevo antes del render largo
+  export SAL=/content/truco_muestra; rm -rf $SAL; mkdir -p $SAL; h() { echo "$1: $(( $(date +%s) - t )) s"; t=$(date +%s); }; t=$(date +%s)
+  B fondos 0/1 | grep -E "$VER"; h "fondos"; REHACER=2380-2459 B actores 0/1 | grep -E "$VER" & REHACER=2460-2540 B actores 0/1 | grep -E "$VER" & wait; h "161 cuadros"
+  B retratos | grep -E "$VER" || true; h "retratos"; pip install -q pillow numpy; t=$(date +%s)
+  R="python3 truco3d/duo/partido.py $V $SAL"; $R montar 20/79; h "montar 4 s de video"; $R cuadros 82.95; ls $SAL $SAL/control; echo LISTO ;;
 todo)
   p() { for i in $(seq 0 $((PROC-1))); do B $1 $i/$PROC | grep -E "$VER" & done; wait; }
   p fondos; p actores; N=$(B probar 1000/1001 | grep -oE '[0-9]+ cuadros' | cut -d' ' -f1); H=$(ls "$SAL/a" | wc -l)
