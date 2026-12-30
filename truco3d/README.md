@@ -5,6 +5,10 @@
 Lo mecánico lo hace `python3 truco3d/truco.py` (sin argumentos muestra la ayuda). El motor vigente es `truco3d/duo/`, y está en main:
 no buscarlo en otras ramas. Reglas de juego, guion e imagen: skills `truco-juego`, `truco-guion`, `truco-render` y `truco-lugares`.
 
+**Los partidos son a 30 puntos (Valentín, 30/12).** Ya es lo que juega `ia/duelo.py` solo. La falta envido vale lo que le falta al que va
+ganando para llegar a 30, también en las malas. La presentación tiene que decir "a treinta" (`truco.py reglas` lo controla).
+Uno a 30 son unas 16 manos, 10 minutos y 6.000 créditos de voz.
+
 ## Un partido, de punta a punta
 | Paso | Comando | Quién |
 |---|---|---|
@@ -12,7 +16,7 @@ no buscarlo en otras ramas. Reglas de juego, guion e imagen: skills `truco-juego
 | Guion | `prueba4/lineas_<partido>.py` (copiar `lineas_gemini3.py`; lleva `RIVAL`, `LUGAR` y `VOCES`) | Claude |
 | Revisar | `truco.py reglas <partido>` | solo |
 | Voces | `truco.py voces <partido>` dice el costo; con `--lanzar` las graba | solo |
-| Render | `truco.py lanzar <partido> largo` (4 a 5 h en GitHub; `truco.py corridas` para ver cómo va) | solo |
+| Render | `truco.py lanzar <partido> largo` (a 15 eran 4 a 6 h en GitHub, a 30 calcular 10; `truco.py corridas` para ver cómo va) | solo |
 | Bajarlo | `truco.py traer <partido> --largo` (control y miniatura incluidos) | solo |
 | A la cola | `truco.py cola <partido> --largo --escribir` | solo |
 | Shorts | `truco.py shorts <partido>`, leer los textos de `duo/shorts_<partido>.json`, `truco.py lanzar <partido> shorts` | Claude lee |

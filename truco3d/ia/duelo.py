@@ -4,9 +4,9 @@ El árbitro queda corriendo en 127.0.0.1 y guarda las cartas SOLO en memoria has
 le contesta únicamente lo que ve desde su silla (usa las reglas de arbitro.Mano). El árbitro NUNCA juega por nadie: una
 jugada ilegal se rechaza y se vuelve a pedir, y espera lo que haga falta.
 
-  python3 truco3d/ia/duelo.py mesa <nombre> [--a 15] [--puerto 8765] --uno "Opus 5.6=claude-opus-5-6" --dos "Sonnet 5.6=claude-sonnet-5-6"
+  python3 truco3d/ia/duelo.py mesa <nombre> [--a 30] [--puerto 8765] --uno "Opus 5.6=claude-opus-5-6" --dos "Sonnet 5.6=claude-sonnet-5-6"
                                                                           # imprime las dos claves de jugador
-  python3 truco3d/ia/duelo.py reglas <uno|dos>                            # el mismo reglamento y manual para los dos
+  python3 truco3d/ia/duelo.py reglas <uno|dos> [--a 30]                   # el mismo reglamento y manual para los dos
   python3 truco3d/ia/duelo.py ver <clave>                                 # espera mi turno y muestra lo que veo
   python3 truco3d/ia/duelo.py jugar <clave> <turno> "<jugada>" "<frase>" "<pensamiento>"   # juega y espera el siguiente
 
@@ -20,6 +20,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 PUERTO = 8765
+A_CUANTOS = 30       # 30/12, Valentín: todos los partidos a 30 a partir de ahora
 ESPERA = 90          # segundos que aguanta cada consulta antes de decir "seguí esperando"
 
 
@@ -154,7 +155,7 @@ def mesa(x):
 
     class Mano(A.Mano):
         def anotar(self):
-            """Como arbitro.Mano, pero los puntos se pasan de la meta (14 + truco = 16) y el tanto ganador se muestra."""
+            """Como arbitro.Mano, pero los puntos se pasan de la meta (29 + truco = 31) y el tanto ganador se muestra."""
             r, t, orden = self.env_res, self.truco_ganado, []
             if r and r["querido"]:
                 g = r["ganador"]
@@ -245,7 +246,7 @@ def mesa(x):
 
 REGLAS_CASA = """
 Reglas de la casa (iguales para los dos):
-- Los puntos se pueden pasar de {a}: a 14, un truco ganado te deja en 16.
+- Los puntos se pueden pasar de {a}: a {uno}, un truco ganado te deja en {pasa}.
 - El que gana un envido querido muestra esas cartas al terminar la mano (el árbitro lo hace por vos).
 - Si el rival está a un punto de ganar, no querer su envido es regalarle el partido: querelo o subile a la falta.
 - Si subís un envido, decí "envido" una sola vez, o "¿Envido dijiste?". Repetirlo es de novato.
@@ -271,7 +272,8 @@ Errores que no se perdonan:
 """
 
 
-def reglas(x, a=15):
+def reglas(x):
+    a = x.a
     sys.path.insert(0, str(AQUI))
     import arbitro as A
     A.NOMBRE.update(claude=x.uno.split("=")[0], gpt=x.dos.split("=")[0])
@@ -279,7 +281,7 @@ def reglas(x, a=15):
     t = A.REGLAS.format(a=a, yo=A.NOMBRE[q], rival=A.NOMBRE[A.OTRO[q]],
                         personaje="Tenés estilo propio: jugá y hablá como te salga a vos.")
     t = t[:t.index("Respondé SOLO con un JSON")].replace(", en un patio después del asado", "").replace("en un patio, ", "").replace(" (máximo ~15 palabras)", "")
-    print(t + REGLAS_CASA.format(a=a, f=LARGO_FRASE, p=LARGO_PIENSA) + "\n" + (AQUI / "estrategia.md").read_text(encoding="utf-8"))
+    print(t + REGLAS_CASA.format(a=a, uno=a - 1, pasa=a + 1, f=LARGO_FRASE, p=LARGO_PIENSA) + "\n" + (AQUI / "estrategia.md").read_text(encoding="utf-8"))
 
 
 def pedir(puerto, **d):
@@ -295,10 +297,10 @@ if __name__ == "__main__":
     ap.add_argument("--dos", default="Sonnet 5.6=claude-sonnet-5-6")
     s = ap.add_subparsers(dest="que", required=True)
     p = s.add_parser("mesa")
-    p.add_argument("nombre"); p.add_argument("--a", type=int, default=15)
+    p.add_argument("nombre"); p.add_argument("--a", type=int, default=A_CUANTOS)
     p.add_argument("--semilla", type=int); p.add_argument("--salida")
     p.add_argument("--seguir", help="json de un partido cortado por una falla"); p.add_argument("--corte", help="mano:eventos que se conservan")
-    p = s.add_parser("reglas"); p.add_argument("quien", choices=("uno", "dos"))
+    p = s.add_parser("reglas"); p.add_argument("quien", choices=("uno", "dos")); p.add_argument("--a", type=int, default=A_CUANTOS)
     p = s.add_parser("ver"); p.add_argument("clave")
     p = s.add_parser("jugar")
     p.add_argument("clave"); p.add_argument("turno", type=int)
