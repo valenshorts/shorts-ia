@@ -334,7 +334,7 @@
     "publish_at": "2026-12-30T19:30:00Z",
     "titulo": "TRUCO! \"Anotalo en la libreta\"",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "9c50701084eb"
   },
   "A6-M19": {
@@ -406,9 +406,17 @@
     "publish_at": "2026-12-30T16:33:00Z",
     "titulo": "TRUCO! Sonnet 5.6 vs Haiku 5.5",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "070d310e000e",
     "version": 3,
     "reemplaza_a": "Lp2vN2R5vSc"
+  },
+  "SONNET1-M5": {
+    "youtube_id": "CcO5-MSizPo",
+    "publish_at": "2027-01-01T23:30:00Z",
+    "titulo": "TRUCO! Fue a la pesca con 29 y no picó nadie",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "38fce31d3cde"
   }
 }
