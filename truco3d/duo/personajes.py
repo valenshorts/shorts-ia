@@ -29,6 +29,9 @@ RIVALES = {
 FICHAS = {"claude": RIVALES[os.environ.get("IZQUIERDA", "opus")], "gpt": RIVALES[os.environ.get("RIVAL", "sonnet")]}
 
 
+EXTRA = {}          # accesorios que suma otro módulo: nombre -> función(personaje, bola, cubo, P)
+
+
 class Personaje:
     def __init__(self, k, loc, yaw, cartas_fn=None):
         self.k, f = k, FICHAS[k]; self.f = f
@@ -108,6 +111,8 @@ class Personaje:
             o = bola(0.2, (0.33, 0.385, 0.13), (1.25, 0.10, 1.05), VI); o.rotation_euler = (math.radians(10), 0, math.radians(-13))
             for a, b in ((-0.215, -0.030), (-0.262, -0.008), (-0.255, -0.058), (0.215, -0.030), (0.262, -0.008), (0.255, -0.058)): bola(0.0105, (a, b, 0.031), (1, 1, 0.35), PC)
             cubo((-0.30, 0.165, 0.034), (0.046, 0.016, 0.004), CU, math.radians(35))
+        elif f.get("gorro") in EXTRA:          # 30/12: los del mundial (mundial/gorros.py)
+            EXTRA[f["gorro"]](self, bola, cubo, P)
         else:                    # boina de paño
             BO = mat("boina", (0.05, 0.05, 0.07), 0.8); o = bola(0.3, (0.06, 0.43, 0), (1.15, 0.36, 1.0), BO); o.rotation_euler = (0, 0, math.radians(-12))
             P(self._cil(0.015, 0.07, (0.08, 0.55, 0), BO, 12, (math.radians(90), 0, 0)))
