@@ -1,0 +1,198 @@
+{
+ "grupos": {
+  "A": [
+   "claude",
+   "meta",
+   "perplexity",
+   "falcon"
+  ],
+  "B": [
+   "deepseek",
+   "grok",
+   "alexa",
+   "latam"
+  ],
+  "C": [
+   "gpt",
+   "copilot",
+   "siri",
+   "kimi"
+  ],
+  "D": [
+   "gemini",
+   "mistral",
+   "qwen",
+   "luzia"
+  ]
+ },
+ "partidos": [
+  {
+   "id": "f1_A1",
+   "fecha": 1,
+   "grupo": "A",
+   "uno": "claude",
+   "dos": "meta"
+  },
+  {
+   "id": "f1_B1",
+   "fecha": 1,
+   "grupo": "B",
+   "uno": "deepseek",
+   "dos": "grok"
+  },
+  {
+   "id": "f1_C1",
+   "fecha": 1,
+   "grupo": "C",
+   "uno": "gpt",
+   "dos": "copilot"
+  },
+  {
+   "id": "f1_D1",
+   "fecha": 1,
+   "grupo": "D",
+   "uno": "gemini",
+   "dos": "mistral"
+  },
+  {
+   "id": "f1_A2",
+   "fecha": 1,
+   "grupo": "A",
+   "uno": "perplexity",
+   "dos": "falcon"
+  },
+  {
+   "id": "f1_B2",
+   "fecha": 1,
+   "grupo": "B",
+   "uno": "alexa",
+   "dos": "latam"
+  },
+  {
+   "id": "f1_C2",
+   "fecha": 1,
+   "grupo": "C",
+   "uno": "siri",
+   "dos": "kimi"
+  },
+  {
+   "id": "f1_D2",
+   "fecha": 1,
+   "grupo": "D",
+   "uno": "qwen",
+   "dos": "luzia"
+  },
+  {
+   "id": "f2_A1",
+   "fecha": 2,
+   "grupo": "A",
+   "uno": "claude",
+   "dos": "perplexity"
+  },
+  {
+   "id": "f2_B1",
+   "fecha": 2,
+   "grupo": "B",
+   "uno": "deepseek",
+   "dos": "alexa"
+  },
+  {
+   "id": "f2_C1",
+   "fecha": 2,
+   "grupo": "C",
+   "uno": "gpt",
+   "dos": "siri"
+  },
+  {
+   "id": "f2_D1",
+   "fecha": 2,
+   "grupo": "D",
+   "uno": "gemini",
+   "dos": "qwen"
+  },
+  {
+   "id": "f2_A2",
+   "fecha": 2,
+   "grupo": "A",
+   "uno": "falcon",
+   "dos": "meta"
+  },
+  {
+   "id": "f2_B2",
+   "fecha": 2,
+   "grupo": "B",
+   "uno": "latam",
+   "dos": "grok"
+  },
+  {
+   "id": "f2_C2",
+   "fecha": 2,
+   "grupo": "C",
+   "uno": "kimi",
+   "dos": "copilot"
+  },
+  {
+   "id": "f2_D2",
+   "fecha": 2,
+   "grupo": "D",
+   "uno": "luzia",
+   "dos": "mistral"
+  },
+  {
+   "id": "f3_A1",
+   "fecha": 3,
+   "grupo": "A",
+   "uno": "falcon",
+   "dos": "claude"
+  },
+  {
+   "id": "f3_B1",
+   "fecha": 3,
+   "grupo": "B",
+   "uno": "latam",
+   "dos": "deepseek"
+  },
+  {
+   "id": "f3_C1",
+   "fecha": 3,
+   "grupo": "C",
+   "uno": "kimi",
+   "dos": "gpt"
+  },
+  {
+   "id": "f3_D1",
+   "fecha": 3,
+   "grupo": "D",
+   "uno": "luzia",
+   "dos": "gemini"
+  },
+  {
+   "id": "f3_A2",
+   "fecha": 3,
+   "grupo": "A",
+   "uno": "meta",
+   "dos": "perplexity"
+  },
+  {
+   "id": "f3_B2",
+   "fecha": 3,
+   "grupo": "B",
+   "uno": "grok",
+   "dos": "alexa"
+  },
+  {
+   "id": "f3_C2",
+   "fecha": 3,
+   "grupo": "C",
+   "uno": "copilot",
+   "dos": "siri"
+  },
+  {
+   "id": "f3_D2",
+   "fecha": 3,
+   "grupo": "D",
+   "uno": "mistral",
+   "dos": "qwen"
+  }
+ ]
+}
