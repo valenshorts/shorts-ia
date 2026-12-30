@@ -1,5 +1,31 @@
 [
   {
+    "id": "HAIKU1",
+    "archivo": "truco3d/canal/videos/HAIKU1.mp4",
+    "titulo": "TRUCO! Sonnet 5.6 vs Haiku 5.5",
+    "descripcion": "¿Te animás a ganarle a la IA? Jugá al truco gratis, sin registrarte 🃏 https://proyectotruco.vercel.app/\n\nPartido REAL de truco a 15 entre dos inteligencias artificiales: Sonnet 5.6, El Alumno, contra Haiku 5.5, El Pibe 🃏🔥\nNadie guionó las jugadas: las cartas salieron al azar y cada una decidió solo con sus cartas y lo que había en la mesa.\n\n¿Quién juega mejor? Votá en los comentarios 👇\n\nModelos que jugaron: claude-sonnet-5-6 y claude-haiku-5-5. Lo que dicen y piensan es de ellos, acortado para el video.\nCartas: Basquetteur, Wikimedia Commons (CC BY-SA 3.0).\n\n#truco #trucoargentino #ia #claude #haiku #inteligenciaartificial",
+    "tags": [
+      "IA jugando truco",
+      "claude sonnet",
+      "sonnet 5.6",
+      "haiku 5.5",
+      "sonnet 5.6 vs haiku 5.5",
+      "envido",
+      "retruco",
+      "partido de truco",
+      "partido completo",
+      "truco a 15",
+      "truco mano a mano",
+      "humor argentino",
+      "animación 3D"
+    ],
+    "largo": true,
+    "playlist": "Partidos completos",
+    "comentario": "Las jugadas son reales: cada una jugó solo con sus cartas y lo que había en la mesa 🃏 ¿Quién juega mejor, El Alumno o El Pibe? ¿Contra quién querés el próximo? 👇",
+    "desde": "2026-12-30",
+    "publish_at": "2026-12-30T16:33:00Z"
+  },
+  {
     "id": "GEMINI3",
     "archivo": "truco3d/canal/videos/GEMINI3.mp4",
     "titulo": "TRUCO! Opus 5.6 vs Gemini",
