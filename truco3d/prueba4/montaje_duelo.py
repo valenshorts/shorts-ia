@@ -26,7 +26,7 @@ CARTAS = os.path.join(K, "cartas")
 FUENTES = os.path.join(AQUI, "fuentes")
 # VERT=1: vertical de verdad (1080x1920) sobre los renders verticales (render_duelo.py VERT=1); lo usa short_duelo.py
 VERT = bool(os.environ.get("VERT"))
-W, H, FPS, SR = (1080, 1920, 60, 48000) if VERT else (1920, 1080, 60, 48000)
+W, H, FPS, SR = (1080, 1920, 60, 48000) if VERT else (1920, 1080, int(os.environ.get("FPSV", 60)), 48000)
 COL = {"claude": (242, 126, 70), "gpt": (176, 132, 255), "narrador": (255, 255, 255)}
 APODO = {"claude": "EL NUEVO", "gpt": "EL VETERANO", "narrador": "EL RELATOR"}
 CORTO = {"claude": "OPUS 5.6", "gpt": "OPUS 5.5"}
@@ -284,7 +284,7 @@ def cara_de(e):
 
 SEGS = []
 t = 0.0
-pts = {"A": 0, "B": 0}
+pts = dict(P.get("inicio") or {"A": 0, "B": 0})
 mano = None
 est = 0
 st = {}
@@ -318,6 +318,12 @@ for i, e in enumerate(EV):
         elif tp == "narra" or (e.get("intro") and e.get("plano")):
             s["plano"] = "intro" if e.get("intro") else "mesa" if e.get("antes") else "alta"
             s["d"] = pre + dv + rit(0.32, 0.2)
+            if e.get("solapa"):          # 30/12 (Mundial): el relator habla mientras juegan. Las jugadas mudas que siguen corren debajo de su voz; la charla espera
+                libre = 0.0
+                for x in EV[i + 1:]:
+                    if x["tipo"] in ("linea", "narra"): break
+                    libre += {"tira": 1.02, "baza": rit(0.9, 0.7), "puntos": rit(1.4, 1.25), "reparto": D_REPARTO}.get(x["tipo"], 0)
+                s["d"] = max(0.12, s["d"] - libre)
         elif e.get("piensa"):
             s["plano"] = "pov"
             s["d"] = pre + dv + rit(0.22, 0.1)
@@ -1322,6 +1328,7 @@ def cierre(s, t, ov):
 def fin(lz, t, ov=None):
     if ov is not None:
         lz.alpha_composite(ov)
+    if P.get("clip"): return lz.convert("RGB")          # una mano del Mundial va pegada a otras: sin fundidos
     if t < 0.4:
         lz.alpha_composite(Image.new("RGBA", lz.size, (0, 0, 0, int(255 * (1 - t / 0.4)))))
     if t > TOTAL - 0.4:
@@ -1428,7 +1435,7 @@ def audio():
         if s["tipo"] == "puntos":            # cuando sube el número del anotador
             mezclar(pista, CHASQ * 0.16, s["t0"] + 0.15)
     # música propia en el final (pedido 18/12)
-    c = next(x for x in SEGS if x["tipo"] == "cierre")
+    c = next((x for x in SEGS if x["tipo"] == "cierre"), dict(t0=1e6))
     m = musica_menu(D_CIERRE + 0.6)
     # más baja (pedido 18/12): por debajo de las voces, entra y sale con fundidos, sin saltos
     m *= np.clip(np.arange(len(m)) / (0.6 * SR), 0, 1)
@@ -1444,6 +1451,7 @@ def audio():
     for x in (L, R):
         x *= FONDO / (np.sqrt(np.mean(x ** 2)) + 1e-6)
     est = np.stack([pista + L * duck, pista + R * duck], axis=1)
+    if P.get("clip"): return pista          # el Mundial mezcla todo junto en mundial/armar.py
     est *= np.clip((TOTAL - np.arange(N) / SR) / 0.4, 0, 1)[:, None]
     est *= np.clip(np.arange(N) / SR / 0.4, 0, 1)[:, None]
     est = est / (np.abs(est).max() + 1e-6) * 0.89

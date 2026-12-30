@@ -1,0 +1,36 @@
+name: Truco Mundial (render por partes)
+# Renderiza lo que pide truco3d/mundial/render.txt: CLIPS="D1_17 B1_33" (manos de guion_*.py), PLANOS=1 (planos generales del salón).
+# Deja los cuadros como artefactos; el video se arma con truco3d/mundial/armar.py. No publica nada.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/mundial/render.txt]
+permissions:
+  contents: read
+concurrency:
+  group: truco-mundial-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render (parte ${{ matrix.k }} de 16)
+        run: |
+          set -o pipefail; set -a; . truco3d/mundial/render.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r
+          f() { sed '/Saved/d;/CUEW/d'; }
+          [ -z "$PLANOS" ] || ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P python3 truco3d/mundial/planos.py r/planos ${{ matrix.k }}/16 | f
+          for c in $CLIPS; do ANCHO=$ANCHO_A MUESTRAS=$MUESTRAS_A truco3d/mundial/lote.sh $c actores ${{ matrix.k }}/16 | f; truco3d/mundial/lote.sh $c fondos ${{ matrix.k }}/16 | f; done
+          find r -type f | wc -l; du -sh r
+      - uses: actions/upload-artifact@v4
+        with: {name: "m-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}

@@ -14,6 +14,7 @@ CUELLO_Z = 1.02                 # donde se apoya la cabeza: sobre ese punto cabe
 ESCALA = 0.72                   # tamaño del disco (antes 0.80, con una mesa más grande)
 FUENTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "canal", "marca", "fuentes", "ArchivoBlack.ttf")
 
+EXTRA = {}          # accesorios que suma otro módulo: nombre -> función(personaje, bola, cubo, P)
 FICHAS = {
     "claude": dict(color=(0.74, 0.17, 0.035), aro=(0.98, 0.85, 0.75), nombre="OPUS 5.6", tam=0.075, gorro="paja"),       # anteojos redondos y sombrero de paja
     "gpt": dict(color=(0.60, 0.028, 0.16), aro=(1.0, 0.86, 0.90), nombre="SONNET 5.6", tam=0.066),         # la boina de siempre, con color y nombre propios
@@ -26,10 +27,10 @@ RIVALES = {
     "opus": FICHAS["claude"],
 }
 # Quién se sienta a la izquierda: IZQUIERDA=sonnet (de lineas_<partido>.py). Sin nada, Opus.
+if os.environ.get("MUNDIAL"):          # 30/12: los 16 del Mundial (mundial/gorros.py), por su id
+    import sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundial")); import gorros; from equipos import IAS as _I
+    EXTRA.update({k: getattr(gorros, k) for k in gorros.FICHAS if hasattr(gorros, k)}); RIVALES.update({k: dict(color=c, aro=a, nombre=_I[k]["nombre"], tam=t, gorro=g) for k, (c, a, t, g) in gorros.FICHAS.items()})
 FICHAS = {"claude": RIVALES[os.environ.get("IZQUIERDA", "opus")], "gpt": RIVALES[os.environ.get("RIVAL", "sonnet")]}
-
-
-EXTRA = {}          # accesorios que suma otro módulo: nombre -> función(personaje, bola, cubo, P)
 
 
 class Personaje:

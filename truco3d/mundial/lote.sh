@@ -1,0 +1,10 @@
+#!/bin/bash
+# Un paso del render de una mano del Mundial: lote.sh <clip> <plan|probar|fondos|actores|cuadros|montar|...> [arg]
+cd "$(dirname "$0")/../.."; C=$1; M=$2; shift 2
+eval $(python3 - "$C" <<'P'
+import json,sys; sys.path.insert(0,'truco3d/mundial'); import clip
+D=clip.guion()[sys.argv[1]]; P=json.load(open(f"truco3d/mundial/partidos/{D['p']}.json")); print(f"export MUNDIAL={D['p']} IZQUIERDA={P['uno']} RIVAL={P['dos']}")
+P
+)
+export LUGAR=salon PARTIDO=m_$C CARPETA_VOCES=mundial/$C; R=${SALIDA_R:-/tmp/mundial}/$C; mkdir -p $R
+exec python3 truco3d/duo/partido.py demo/truco/mundial/$C/voces $R $M "$@"

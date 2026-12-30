@@ -16,6 +16,8 @@ from animar import Actor, FPS, revisar_cabeza, suave
 
 LUGAR = os.environ.get("LUGAR", "campo")       # campo | parque | bodegon
 LUGARES = {"campo": (lugares.campo, lugares.luces, (0.26, 0.19, 0.08)), "parque": (parque.parque, parque.luces, (0.24, 0.14, 0.07)), "bodegon": (bodegon.bodegon, bodegon.luces, (0.16, 0.12, 0.08))}
+if LUGAR == "salon":          # 30/12: el Mundial (mundial/salon.py)
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundial")); import salon; LUGARES["salon"] = (salon.salon, salon.luces, (0.05, 0.07, 0.16))
 REPOSO = {"der": ((-0.215, -0.335, 0.822), "mesa", (math.radians(-6), 0, 0.10)), "izq": ((0.165, -0.345, 0.868), "abanico", (math.radians(-22), math.radians(62), 0.12)),
           "izq_mesa": ((0.200, -0.340, 0.822), "mesa", (math.radians(-6), 0, -0.10))}
 AB = Vector((0.110, -0.425, 0.985))       # centro del abanico (local del jugador)

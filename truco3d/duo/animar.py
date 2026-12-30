@@ -84,6 +84,11 @@ class Actor:
             if i / FPS - ult > 0.62: self.acentos.append((t + i / FPS - 0.06, self.rng.uniform(1.2, 2.9))); ult = i / FPS
         return t + len(ab) / FPS
 
+    def decir_mudo(self, t, d):
+        """Todavía no hay audio (muestra sin voces nuevas): la boca se mueve con sílabas inventadas."""
+        n = int(d * FPS) + 1; r = np.random.default_rng(int(t * 100)); f = r.uniform(4.2, 5.4); x = np.arange(n) / FPS; ab = np.clip(np.abs(np.sin(np.pi * f * x)) * (0.55 + 0.35 * np.sin(2.1 * x + r.uniform(0, 6))), 0, 0.9); ab[-3:] = 0
+        self.habla.append((t, ab, np.full(n, 0.95)))
+
     def mano(self, lado, t, pos, pose, rot, dur):
         """Mueve la muñeca (local del jugador)."""
         L = self.manos[lado]

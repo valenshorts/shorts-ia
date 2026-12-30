@@ -11,8 +11,12 @@ REPO = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, AQUI)
 PARTIDO = os.environ.get("PARTIDO", "opus1")
 CARPETA = os.path.join(REPO, "demo", "truco", os.environ.get("CARPETA_VOCES", PARTIDO))
-CRUDO = json.load(open(os.path.join(REPO, "truco3d", "partidos", PARTIDO + ".json")))
-G = importlib.import_module("lineas_" + PARTIDO)
+if PARTIDO.startswith("m_"):          # 30/12: una mano suelta de un partido del Mundial (mundial/clip.py)
+    sys.path.append(os.path.join(REPO, "truco3d", "mundial")); import clip
+    CRUDO, G = clip.crudo(PARTIDO), clip.lineas(PARTIDO)
+else:
+    CRUDO = json.load(open(os.path.join(REPO, "truco3d", "partidos", PARTIDO + ".json")))
+    G = importlib.import_module("lineas_" + PARTIDO)
 from partido4 import rank, envido, CB
 
 J = ["claude", "gpt"]
@@ -38,7 +42,8 @@ def ab(m):
 
 
 # ---------------------------------------------------------------- P: el partido, con las parejas A y B del montaje
-P = dict(a=CRUDO["a"], ganador=EQUIPO[CRUDO["ganador"]], final=ab(CRUDO["final"]), manos=[])
+CLIP = "inicio" in CRUDO; INICIO = ab(CRUDO["inicio"]) if CLIP else {"A": 0, "B": 0}; RELATO = getattr(G, "RELATO", {})
+P = dict(a=CRUDO["a"], inicio=INICIO, clip=CLIP, ganador=EQUIPO[CRUDO["ganador"]], final=ab(CRUDO["final"]), manos=[])
 for m in CRUDO["manos"]:
     ev = [dict(e, i=i) for i, e in enumerate(m["eventos"])]
     # "quiero" + retruco / vale cuatro es una sola frase: "Quiero retruco"
@@ -48,7 +53,7 @@ for m in CRUDO["manos"]:
     im = next((j for j, e in enumerate(ev) if e["tipo"] == "mazo"), None)
     if im is not None and im + 1 < len(ev) and ev[im + 1]["tipo"] == "muestra":
         ev[im], ev[im + 1] = ev[im + 1], ev[im]
-    P["manos"].append(dict(n=m["n"], mano=m["mano"], reparte=next(k for k in J if k != m["mano"]), cartas=m["cartas"],
+    P["manos"].append(dict(n=m["n"], n_real=m.get("n_real", m["n"]), mano=m["mano"], reparte=next(k for k in J if k != m["mano"]), cartas=m["cartas"],
                            envido=m["envido"], eventos=ev, marcador=ab(m["marcador"])))
 
 # ---------------------------------------------------------------- EV
@@ -58,6 +63,7 @@ for m in P["manos"]:
     n = m["n"]
     if n in G.RELATOR:
         EV.append(dict(tipo="narra", quien=N, texto=G.RELATOR[n], mano=n, antes=True))
+    if (n, -1) in RELATO: EV.append(dict(tipo="narra", quien=N, texto=RELATO[(n, -1)], mano=n, antes=True, solapa=True))
     EV.append(dict(tipo="reparto", mano=n, quien=m["reparte"], reparte=m["reparte"], es_mano=m["mano"], cartas=m["cartas"]))
     for e in m["eventos"]:
         t, q = e["tipo"], e["quien"]
@@ -66,6 +72,8 @@ for m in P["manos"]:
         base = dict(mano=n, ev=e["i"], quien=q)
         if piensa:
             EV.append(dict(base, tipo="linea", texto=piensa, piensa=True))
+        relato = RELATO.get((n, e["i"]))
+        if relato and relato.startswith("<"): EV.append(dict(tipo="narra", quien=N, texto=relato[1:], mano=n, solapa=True)); relato = None          # "<": antes de la jugada
         if t == "tirar":
             EV.append(dict(base, tipo="linea" if dice else "tira", tira=e["carta"], baza=e["baza"],
                            **({"texto": dice} if dice else {})))
@@ -77,12 +85,12 @@ for m in P["manos"]:
             previo = [x for x in m["eventos"] if x["tipo"] == "tanto" and x["i"] < e["i"]]
             nt = UNI[e["tanto"]]
             EV.append(dict(base, tipo="linea", tanto=e["tanto"],
-                           texto=f"{nt.capitalize()} son mejores." if previo else f"Tengo {nt}."))
+                           texto=dice or (f"{nt.capitalize()} son mejores." if previo else f"Tengo {nt}.")))
         elif t == "son_buenas":
-            EV.append(dict(base, tipo="linea", son_buenas=e["tanto"], texto="Son buenas."))
+            EV.append(dict(base, tipo="linea", son_buenas=e["tanto"], texto=dice or "Son buenas."))
         elif t == "muestra":
             EV.append(dict(base, tipo="linea", muestra=e["cartas"], tanto=e["tanto"],
-                           texto=f"{UNI[e['tanto']].capitalize()} en mesa."))
+                           texto=dice or f"{UNI[e['tanto']].capitalize()} en mesa."))
         elif t == "mazo":
             EV.append(dict(base, tipo="linea", mazo=True, texto=dice))
         elif t == "baza":
@@ -92,8 +100,9 @@ for m in P["manos"]:
             EV.append(dict(base, tipo="puntos", eq=EQUIPO[q], suma=e["suma"], por=e["por"], marcador=ab(e["marcador"])))
         else:
             raise SystemExit(f"evento sin contemplar: {e}")
+        if relato: EV.append(dict(tipo="narra", quien=N, texto=relato, mano=n, solapa=True))
 EV.extend(dict(e, tipo="linea", final=True) for e in G.FINAL)
-EV.append(dict(tipo="cierre", ganador=P["ganador"], marcador=P["final"]))
+if not CLIP: EV.append(dict(tipo="cierre", ganador=P["ganador"], marcador=P["final"]))
 
 # ---------------------------------------------------------------- chequeos (CHECKLIST.md, lo que vale mano a mano)
 FALLAS = []
@@ -103,7 +112,7 @@ def regla(ok, *info):
 
 regla(set(G.X) <= usados, "líneas de eventos que no existen", set(G.X) - usados)
 VALE = {None: 1, "TRUCO": 2, "QUIERO RETRUCO": 3, "QUIERO VALE CUATRO": 4}
-pts = {"A": 0, "B": 0}
+pts = dict(INICIO)
 for m in P["manos"]:
     n, ev, todas = m["n"], m["eventos"], m["cartas"]["claude"] + m["cartas"]["gpt"]
     regla(len(set(todas)) == 6, "cartas repetidas", n)
@@ -133,7 +142,7 @@ for m in P["manos"]:
         if e["tipo"] == "puntos":
             pts[EQUIPO[e["quien"]]] += e["suma"]
             regla(pts == ab(e["marcador"]), "marcador mal", n, pts, e["marcador"])
-regla(pts == P["final"] and max(pts.values()) >= P["a"], "final mal", pts)
+regla(pts == P["final"] and (CLIP or max(pts.values()) >= P["a"]), "final mal", pts)
 
 # 30/12: los partidos son a 30. Que la presentación copiada de un partido viejo no diga otra cosa
 for e in G.INTRO:

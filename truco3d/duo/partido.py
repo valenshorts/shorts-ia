@@ -38,7 +38,8 @@ def tomas():
     for s in SEGS:
         tp, q, n = s["tipo"], s.get("quien"), s.get("mano_n") or 1
         if s.get("final") or tp == "cierre": n = NM
-        if tp == "cierre" or s.get("intro") and not s.get("rotulo") or tp == "reparto" or tp == "narra": c = "general"
+        if tp == "narra" and s.get("solapa") and not s.get("antes") and s["d"] < 1.1 and ult: c = ult          # el relator arriba de la jugada: la cámara no se mueve
+        elif tp == "cierre" or s.get("intro") and not s.get("rotulo") or tp == "reparto" or tp == "narra": c = "general"
         elif s.get("muestra"): c = "muestra"
         elif tp in ("tira", "baza") or "tira" in s: c = ("alta_" + q if "tira" in s else ult) if M.VERT else "alta"
         elif tp == "puntos": c = ult if ult in ("alta", "muestra", "general") or ult.startswith("alta_") else "general"
@@ -116,6 +117,7 @@ class Direccion:
             if "i" in s and s["quien"] in A and not s.get("piensa"):
                 r = f"{VOCES}/{int(s['i']):02d}.wav"
                 if os.path.exists(r): A[s["quien"]].decir(s["voz0"], r)
+                elif P.get("clip"): A[s["quien"]].decir_mudo(s["voz0"], s["dv"])
         return A
 
 
@@ -291,17 +293,30 @@ def base(nf):
     from PIL import Image
     t = nf / M.FPS; f = min(int(t * FPS + 1e-6), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
     r = f"{SAL}/f/fondo_{hora}_{cam}.png"
-    if r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
+    vivo = os.environ["LUGAR"] == "salon"
+    if not vivo and r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
     if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez
         a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
         if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
-        im = _F[r].copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
+        im = (fondo_vivo(hora, cam, t) if vivo else _F[r]).copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
     im = _B["im"]; s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
     if s.get("canto") and not s.get("respuesta"): z += 0.05 * max(0, 1 - abs(nf / M.FPS - s["voz0"] - 0.12) / 0.16)
     return Image.fromarray(np.clip(np.asarray(M.zoom(im, z, 0.5, 0.45), float) * V.VIN, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
 _F, _B = {}, {}
+LAZO, FPS_LAZO = 24, 6          # Mundial: las mesas de atrás son un lazo de 4 s que va y vuelve, a 6 cuadros por segundo y fundidos
+
+
+def fondo_vivo(hora, cam, t):
+    """Fondo del salón con las otras mesas jugando."""
+    from PIL import Image
+    r = f"{SAL}/f/fondo_{hora}_{cam}_%02d.jpg"; x = (t * FPS_LAZO) % (2 * (LAZO - 1)); x = x if x < LAZO - 1 else 2 * (LAZO - 1) - x; i = int(x); u = x - i
+    for j in {i, min(i + 1, LAZO - 1)}:
+        if (cam, j) not in _F:
+            for q in [q for q in _F if isinstance(q, tuple) and q[0] != cam]: del _F[q]
+            _F[(cam, j)] = Image.open(r % j).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
+    return Image.blend(_F[(cam, i)], _F[(cam, min(i + 1, LAZO - 1))], u) if u > 0.02 else _F[(cam, i)]
 
 
 def _vertical():
@@ -334,7 +349,9 @@ def cuadro(nf):
     if tp == "cierre": return M.cierre(s, t, ov)
     lz = base(nf)
     if s.get("pts_nuevos"): pts, p_ant, u_p = s["pts_nuevos"], s["pts"], M.ease((tl - 0.15) / 0.9)
-    if s.get("intro") or tp == "narra":
+    if tp != "narra" or not s.get("solapa"): pass
+    elif s.get("antes"): M.anotador(ov, s["pts"]); return M.fin(lz, t, ov)
+    if s.get("intro") or tp == "narra" and not s.get("solapa"):
         if s.get("rotulo"): M.rotulo(lz, s, t)
         elif not s.get("intro"): M.anotador(ov, s["pts"])
         M.subt(ov, s, t, etiqueta=False); return M.fin(lz, t, ov)
@@ -342,7 +359,7 @@ def cuadro(nf):
     n = s["mano_n"]
     if tp == "reparto":
         lleg = M.llegada_reparto(n); pop = {c: (tl - ta) / 0.35 for c, (k, ta) in lleg.items() if 0 <= tl - ta < 0.35}; quedan = {c for c, (k, ta) in lleg.items() if tl >= ta}
-        M.hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[]); M.aviso(ov, [(f"MANO {n}", (255, 236, 140), 30), (f"REPARTE {M.CORTO[M.MANOS[n]['reparte']]}", (255, 255, 255), 24)], tl, D, y=112); return M.fin(lz, t, ov)
+        M.hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[]); M.aviso(ov, [(f"MANO {M.MANOS[n].get('n_real', n)}", (255, 236, 140), 30), (f"REPARTE {M.CORTO[M.MANOS[n]['reparte']]}", (255, 255, 255), 24)], tl, D, y=112); return M.fin(lz, t, ov)
     cam = toma(t)[1][1]
     if tp == "linea" and cam in ("alta", "general") and M.habla_de(s, t) and not s.get("piensa") and not s.get("muestra"): interfaz.parlante_cabeza(M, lz, cam, s["quien"], acerca(t), t)
     M.hud(ov, s, t, pts, p_ant, u_p, baza_viva=s if tp == "baza" else None)
@@ -401,7 +418,7 @@ def bodegon(N, desfase, patio=M.patio):
     assert sr == M.SR, sr; return np.resize(np.roll(x, -int(desfase * sr)), N).copy()
 
 
-M.patio = {"campo": campo, "parque": parque, "bodegon": bodegon}[os.environ.get("LUGAR", "campo")]
+M.patio = {"campo": campo, "parque": parque, "bodegon": bodegon, "salon": bodegon}[os.environ.get("LUGAR", "campo")]
 if os.environ.get("LUGAR") == "bodegon": M.FONDO = 0.022
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
@@ -414,8 +431,25 @@ def parejo(w):
     return f"volume={-15 - float(e.rsplit('I:', 1)[1].split()[0]):.2f}dB,alimiter=limit=0.84:level=false"
 
 
+def caras_mundial():
+    """Las caritas de los paneles y la libreta salen de la lámina (mundial/caras), sin renderizar retratos."""
+    from PIL import Image, ImageDraw
+    quien = {"claude": os.environ["IZQUIERDA"], "gpt": os.environ["RIVAL"]}; hechas = {}
+    def icono(k, s):
+        if (k, s) not in hechas:
+            q = 4; S = (s + 3) * q; c = Image.open(f"{K}/mundial/caras/{quien[k]}.png").convert("RGB").resize((S, S), Image.LANCZOS); o = Image.new("RGBA", (S, S), (0, 0, 0, 0)); ImageDraw.Draw(o).ellipse((0, 0, S - 1, S - 1), fill=(255, 255, 255, 255)); m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).ellipse((6, 6, S - 7, S - 7), fill=255); o.paste(c, (0, 0), m); hechas[(k, s)] = o.resize((s + 3, s + 3), Image.LANCZOS)
+        return hechas[(k, s)]
+    M.icono = icono
+
+
+if os.environ["LUGAR"] == "salon": caras_mundial()
+
+
 def main():
     i, n = (int(x) for x in ARG.split("/")) if "/" in ARG else (0, 1); NF = int(TOTAL * FPS)
+    if MODO == "plan":          # lo que necesita mundial/armar.py para pegar esta mano con las demás
+        import json
+        json.dump(dict(total=TOTAL, camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
     if MODO == "probar":
         print(f"{TOTAL:.1f} s, {NF} cuadros, {len(TOMAS)} tomas, fondos: {len({(h, c) for _, c, h in TOMAS})}"); print("cabezas OK")
         for k in [0] + list(MOV):
@@ -423,6 +457,13 @@ def main():
             a = MOV[k]["t0"] if k else 0; b = MOV[k + 1]["t0"] if k + 1 in MOV else TOTAL
             if b - a < 0.05: continue
             E = crear_escena(k, "dorada", False); [E.poner(t) for t in np.arange(a, b, 0.1)]; print("mano", k, "brazos OK", flush=True)
+    elif MODO == "fondos" and os.environ["LUGAR"] == "salon":          # un lazo por cámara, a media resolución (está fuera de foco)
+        import bpy, mesa, salon
+        os.makedirs(f"{SAL}/f", exist_ok=True); os.environ["ANCHO"] = os.environ.get("ANCHO_F", "960"); os.environ["MUESTRAS"] = os.environ.get("MUESTRAS_F", "20"); L = [(h, c, j) for h, c in sorted({(h, c) for _, c, h in TOMAS}) for j in range(LAZO)]; L = L[i * len(L) // n:(i + 1) * len(L) // n]; E = None
+        for h, c, j in L:
+            if E is None: E = crear_escena(0, h, True); E.poner(0.5); bpy.context.scene.render.image_settings.file_format = "JPEG"; bpy.context.scene.render.image_settings.quality = 93
+            salon.posar_gente(j / FPS_LAZO, 38 if c in ("general", "alta", "muestra") else 24); mesa.camara(c); E.render(f"{SAL}/f/fondo_{h}_{c}_{j:02d}.jpg")
+        print(len(L), "fondos")
     elif MODO == "fondos":
         import mesa
         pares = sorted({(h, c) for _, c, h in TOMAS} | {("dorada", "retrato_claude"), ("dorada", "retrato_gpt")}); os.makedirs(f"{SAL}/f", exist_ok=True)

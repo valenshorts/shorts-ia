@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Gemini contra Mistral. Va ganando dieciséis a ocho."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "narrador",
+  "texto": "¡Canta Mistral! Ojo, que no tiene nada."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo poco."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Cero de tanto! ¡Se la jugó con cero!"
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "No quiero. Hoy no sopla."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Veintiocho en mesa."
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Y son tres puntos más para Gemini!"
+ }
+]

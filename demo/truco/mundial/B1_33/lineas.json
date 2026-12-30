@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "¡Última mano! DeepSeek veintiocho, Grok veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Veintiséis son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Por uno! ¡Lo ganó por uno!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Veintiséis en mesa."
+ }
+]
