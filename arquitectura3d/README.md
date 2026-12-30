@@ -4,7 +4,9 @@ Todo lo mecánico lo hace `arq.py`. No abrir main5.js, blend7.py ni ov7.html: `p
 2. Escribir `vN/escena.js` y `vN/conf.py` (copiar la forma de v4 sin la línea `FPS=30`; `PORT` es la portada, con el segundo del video).
 3. `python3 arq.py chequear vN` hasta que diga OK. No cuesta imágenes ni render.
 4. `armar.py` + `hoja.py` para encuadres.
-5. Render: `render.sh vN`, en el chat (NO en GitHub, regla del proyecto), a 1080 × 1920 y 60 cuadros por segundo (pedido de Valentín, 26/12).
+5. **Render en la placa gratis de Colab (OK de Valentín, 29/12): 3 a 5 s por cuadro, unas 3,5 horas por video.** Instrucciones: https://github.com/valenshorts/shorts-ia/blob/main/gpu/README.md .
+   Subir `vN/esc.xz` al cuaderno, correr `blend7.py` ahí y traer los cuadros a `vN/base`; el paso 6 no cambia.
+   Respaldo si no hay placa: `render.sh vN`, en el chat (NO en GitHub, regla del proyecto), a 1080 × 1920 y 60 cuadros por segundo (pedido de Valentín, 26/12).
    Espera 9 minutos y da una sola línea: repetir el mismo comando, sin mirar cuadros ni comentar nada, hasta que diga LISTO. Dar 600000 ms de límite.
    Medido: unos 21 s por cuadro, 17 horas para 48 s de video. El proceso se corta si el chat se detiene; al repetir el comando sigue donde quedó.
    Preparar una vez por máquina: Python 3.13 con `bpy==5.3.1 numpy scipy librosa soundfile playwright`, `npm i three@0.170.0 esbuild@0.25.0` acá adentro y los enlaces
