@@ -116,9 +116,23 @@ def piezas(R):
         else: d = x
         d = round(d * FPS) / FPS; p = dict(tipo=tipo, x=x, e=e, t0=t, d=d)
         if tipo == "mano": p.update(plan=pl, pid=G.CLIPS[x]["p"], n=G.CLIPS[x]["mano"]); p["rel"] = [(r["t"], r["d"], r["texto"]) for r in pl["relato"]]
-        else: p["rel"] = e.get("relato", [])
+        else:
+            p["rel"] = e.get("relato", [])
+            if p["rel"] and isinstance(p["rel"][0], str):          # el relato manda: la pieza dura lo que tarda en decirlo
+                q, L = 0.35, []
+                for tx in p["rel"]: dv = voz_relato(tx)[1]; L.append((q, dv, tx)); q += dv + 0.22
+                p["rel"] = L; p["d"] = d = round(max(d if tipo != "plano" else 0, q + 0.25) * FPS) / FPS
         out.append(p); t += d
     return out, t
+
+
+_v = {}
+def voz_relato(tx):
+    """(audio o None, segundos) de una frase del relato que va entre las manos. Se graban en demo/truco/mundial/relato/ con su indice.json (texto -> archivo)."""
+    if not _v:
+        r = f"{REPO}/demo/truco/mundial/relato/indice.json"; _v.update(json.load(open(r)) if os.path.exists(r) else {"": ""})
+    if tx in _v: x = wav(f"{REPO}/demo/truco/mundial/relato/{_v[tx]}"); return x, len(x) / SR
+    return None, len(tx) / 15 + 0.2
 
 
 _lee = {}
@@ -135,10 +149,16 @@ def cuadro_mano(p, f):
     return r[2]
 
 
+_np = {}
+def _n(k):
+    if k not in _np: _np[k] = sum(x.startswith(k + "_") for x in os.listdir(f"{R}/planos"))
+    return _np[k]
+
+
 def cuadro(PZ, TOT, nf):
     t = nf / FPS; p = next(x for x in reversed(PZ) if t >= x["t0"] - 1e-6); u = t - p["t0"]; f = int(u * FPS + 1e-6); e = p["e"]
     if p["tipo"] == "plano":
-        im = Image.open(f"{R}/planos/{p['x']}_{f:04d}.jpg").convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+        im = Image.open(f"{R}/planos/{p['x']}_{min(f, _n(p['x']) - 1):04d}.jpg").convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
         if e.get("titulo"):
             a = ease((u - 0.5) / 0.5) * ease((p["d"] - 0.5 - u) / 0.4); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); y = 690; s = 1.06 - 0.06 * ease((u - 0.5) / 0.6)
             d.text((W / 2, y), "MUNDIAL DE TRUCO", font=F("negra", int(140 * s)), fill=(255, 214, 90), anchor="mm", stroke_width=10, stroke_fill=NOCHE); d.text((W / 2, y + 112), "DE INTELIGENCIAS ARTIFICIALES", font=F("negra", 52), fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=NOCHE); o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o)
@@ -168,6 +188,10 @@ def sonido(PZ, TOT, sal):
     for p in PZ:
         i = int(p["t0"] * SR)
         if p["tipo"] == "mano": x = np.load(f"{R}/{p['x']}/pista.npy")[:int(p["d"] * SR)]; voz[i:i + len(x)] += x[:N - i]
+        else:
+            for t0, _, tx in p["rel"]:
+                x = voz_relato(tx)[0] if getattr(G, "VOZ_RELATO", False) else None; j = i + int(t0 * SR)
+                if x is not None: x = x * (0.16 / (np.sqrt((x[np.abs(x) > 0.02] ** 2).mean()) + 1e-9)); voz[j:j + len(x)] += x[:N - j]
     m = wav(f"{REPO}/demo/truco/sonidos/musica_menu.mp3"); m = m / (np.sqrt((m ** 2).mean()) + 1e-9); g = np.zeros(N, np.float32)
     for p in PZ:
         if p["tipo"] != "mano": g[int(p["t0"] * SR):int((p["t0"] + p["d"]) * SR)] = 1
