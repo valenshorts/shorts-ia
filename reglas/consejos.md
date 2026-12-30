@@ -1,6 +1,6 @@
 # Consejos absurdos: versión rápida (29/12, pedido de Valentín: "más dinámicos y absurdos")
 
-Van solo a YouTube, hasta 2 por día (`"formato": "consejo"`, `"solo_youtube": true`). Valentín los mira antes de publicar. Modelos: 244 espejo (`2d/esp2.js`), 262 chicle (`chic.js`), 263 cuñado (`cuna.js`), 264 milanesa (`mila.js`).
+Van solo a YouTube, hasta 2 por día (`"formato": "consejo"`, `"solo_youtube": true`). Valentín los mira antes de publicar. Modelos: 244 espejo (`2d/esp2.js`), 262 chicle (`chic.js`), 263 cuñado (`cuna.js`), 264 milanesa (`mila.js`), 267 lunes (`lune.js`, noticiero), 268 Rubén (`rube.js`, contestador), 269 Estufa (`estu.js`).
 
 ## Por qué se cambió (retención de heladera, sombra y microondas, gente que se va por segundo; canal: 3,1 %)
 problema 4,0 · **"la mayoría…" 6,6 · "esto es un error" 7,4** · paso 1 4,9 · paso 2 2,9 · paso 3 2,6 · cierre 1,5.
@@ -24,9 +24,10 @@ Se van en la mitad previsible; el que llega a los pasos se queda. Son solo 3 vid
 - **Último chiste mudo** en el segundo que queda después de la voz.
 - Un sonido por toma, atado a la misma palabra: `sonido/lib_absu.py` (`P`, `rafaga`, `z`, `escalon`); ejemplo, `cues_chic.py`.
 - Elenco para reusar en `2d/absp.js`: paloma, Obelisco y obelisquito, colectivo 60, tacho, cuñado, cabra, caja, blister, ticket, limón, tupper, jueza berenjena, huevo abogado, heladera por dentro, sorete con cara.
+- Más elenco: en `lune.js`, `dia` (día de almanaque con patas), conductor y estudio de noticiero, `barba`; en `rube.js`, `hcab`/`ruben`/`cabs` (caballos), `tubo`, `tecla`, `pelado`, `pelV` (el pelo solo), fábrica; en `estu.js`, `nomb` (cartelito con nombre), `estV` (vos hecho estufa), `sent` (señora tejiendo).
 - El control no ve si algo tapa una cara o queda fuera de cuadro: mirar una hoja con dos cuadros por toma antes de armar.
 
 ## No siempre "Si tu X hizo Y"
 Alternar formatos (nunca dos iguales seguidos): consejo, noticiero, documental, tutorial, contestador, juicio, telecompras, reacción en cadena, horóscopo, receta, novela.
 Lo que no cambia: insulto en las primeras 8 palabras, algo del principio que vuelve al final, cierre contra vos, 18 a 26 s.
-Hay 12 escritos sin grabar en `reglas/consejos_guiones.md`.
+Hay 9 escritos sin grabar en `reglas/consejos_guiones.md`.

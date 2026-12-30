@@ -1,29 +1,17 @@
 # Guiones absurdos sin grabar (29/12)
 
-Ya hechos: chicle (262), cuñado (263), milanesa (264).
+Ya hechos: chicle (262), cuñado (263), milanesa (264), lunes (267), Rubén (268), Estufa (269).
 
 Escritos para elegir; ninguno tiene voz paga. `/` = cambio de escena. Al usar uno: `canal.py nuevo`, `"formato": "consejo"`, y borrarlo de acá.
 Reglas del dibujo y del ritmo: `reglas/consejos.md`. En los que no son consejos no van "La mayoría…", "Error." ni los tres pasos.
-
-### 1. Noticiero · Se escapó un lunes
-Último momento, forro: se escapó un lunes. / Lo vieron en Flores, disfrazado de sábado. Con ojotas. / Ya contagió a un martes. El martes no quiere laburar y pide asado. / El gobierno mandó a un jueves a negociar. Se lo comieron. / Quedan cinco días. Cuatro. Hay uno que no contesta. / Si ves un lunes suelto, no corras: hacete el dormido. / Bah, vos seguí como siempre, gil. Hace tres años que nadie nota la diferencia.
-> Dibujo: los días son hojas de almanaque con patas; el jueves con chaleco antibalas; al final queda un almanaque pelado.
 
 ### 2. Documental · El macho y la heladera
 Observen a este pelotudo en su hábitat: el sillón. / Abre la heladera. No hay nada. La cierra. / Vuelve a los cuatro minutos, convencido de que la comida se reprodujo. / La heladera lo mira. Ella también está cansada. / En la sexta visita, la heladera se mudó. Dejó una nota. Y una mayonesa. / El macho adopta la mayonesa. Le pone Graciela. / Graciela ya terminó la secundaria. Vos no, sorete.
 > Dibujo: el especialista escondido en un potus con binoculares; Graciela con delantal, mochila y diploma.
 
-### 4. Contestador · Servicio técnico de tu vida
-Gracias por llamar, pelotudo. Este es el servicio técnico de tu vida. / Si se te cayó el pelo, marque uno. Si apareció en la sopa, marque dos. / Para hablar con tu ex, marque tres. Ella no quiere. / Para hablar con un humano, relinche. / Su relincho es muy importante para nosotros. Tiene noventa caballos adelante. / Ahora lo atiende un caballo. Se llama Rubén. Es el gerente. / Rubén revisó tu caso: no es una falla, zapallo. Venís así de fábrica.
-> Dibujo: Rubén con vincha de teléfono y corbata; al final, una cinta de fábrica llena de vos, todos fallados.
-
 ### 6. Telecompras · Codo Plus
 ¿Cansado de tener solamente dos codos, salame? / Llegó Codo Plus: el codo que se pone donde quieras. / En la frente. En la espalda. En un amigo. / Llamá ya y te llevás de regalo una rodilla que habla portugués. / Marta se puso nueve codos. Ahora es una escalera. Muy feliz. / Contraindicaciones: puede doblar para adentro y ver el futuro. / Precio: tu dedo gordo. Total, nunca lo usaste para laburar, pelandrún.
 > Dibujo: antes y después, precio tachado, Marta escalera con gente subiendo; la rodilla con sombrerito.
-
-### 8. Consejo · Tu nombre se fue
-Mamerto: tu nombre se cansó de vos y se fue. No lo llames. No viene. / La mayoría usa el del hermano. Ladrones. Error. / Primero: alquilá uno. Quedan dos: Ricardo y Estufa. / Segundo: Ricardo tiene deudas, así que sos Estufa. / Tercero: llegó el invierno y hay ocho señoras sentadas alrededor tuyo. / Listo. Por fin alguien te quiere cerca. Hasta septiembre, gil.
-> Dibujo: el nombre se va con valija; inmobiliaria de nombres; las ocho señoras tejiendo y vos al rojo vivo.
 
 ### 9. Consejo · El ascensor enamorado
 Zapallo: el ascensor se enamoró de vos. Usá la escalera. / La mayoría le toca todos los botones. Degenerados. Error. / Primero: decile que tenés novia. En el séptimo. / Segundo: ahora no pasa del sexto. Mandale un psicólogo con casco. / Tercero: el psicólogo subió y bajó catorce veces. También se enamoró. / Listo. Se casaron entre el cuatro y el cinco. Y vos quedaste encerrado adentro, de testigo, cabeza de termo.
