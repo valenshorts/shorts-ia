@@ -1,5 +1,7 @@
 # Truco 3D: lo único que hay que leer para hacer un video (29/12/2026)
 
+> **Placa gratis para renderizar (29/12, OK de Valentín):** `gpu/README.md`. `escena.py` todavía no se probó ahí: arrancar con 3 o 4 cuadros.
+
 Lo mecánico lo hace `python3 truco3d/truco.py` (sin argumentos muestra la ayuda). El motor vigente es `truco3d/duo/`, y está en main:
 no buscarlo en otras ramas. Reglas de juego, guion e imagen: skills `truco-juego`, `truco-guion`, `truco-render` y `truco-lugares`.
 

@@ -19,6 +19,7 @@ Los videos y voces que hagan falta se bajan solos.
 | Dibujar, sonido, armar, miniatura | `reglas/papel_nuevo.md` |
 | Programar o publicar, números, vuelta mensual | `reglas/publicar.md` |
 | Decisiones pendientes que dejó Duet | `TRASPASO_DUET.md` |
+| Render 3D con placa gratis (Colab) | `gpu/README.md` |
 | Historias de Instagram | `reglas/historias.md` |
 | Videos largos | `demo/papel_nuevo/largo/LEEME.md` |
 | Algo que no está en ningún lado | buscar con grep en `reglas/historial_2912.md` y `notas_archivo.md` |
