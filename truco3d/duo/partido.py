@@ -15,6 +15,7 @@ _a = sys.argv; sys.argv = ["m", VOCES, os.path.join(SAL, os.environ.get("PARTIDO
 import montaje_duelo as M
 sys.argv = _a
 if getattr(sys.modules["guion_duelo"].G, "RIVAL", None): os.environ["RIVAL"] = sys.modules["guion_duelo"].G.RIVAL          # quién se sienta a la derecha (personajes.py)
+if getattr(sys.modules["guion_duelo"].G, "IZQUIERDA", None): os.environ["IZQUIERDA"] = sys.modules["guion_duelo"].G.IZQUIERDA      # 30/12: quién se sienta a la izquierda
 if not os.environ.get("LUGAR"): os.environ["LUGAR"] = getattr(sys.modules["guion_duelo"].G, "LUGAR", "campo")          # 29/12: dónde se juega
 import interfaz; interfaz.aplicar(M)          # paneles, subtítulos, libreta y carteles: los del pica pica de a 6
 import numpy as np
@@ -390,7 +391,22 @@ def parque(N, desfase, patio=M.patio):
     return (0.30 * hojas + (0.40 + 0.15 * n) * ciudad + p * (1 - n) + 0.22 * g * n).astype(np.float32)
 
 
-M.patio = {"campo": campo, "parque": parque}[os.environ.get("LUGAR", "campo")]
+def bodegon(N, desfase, patio=M.patio):
+    """Fondo del bodegón (30/12): murmullo de salón, la heladera que ronronea y, cada tanto, copas y cubiertos. Todo bajo y sin palabras."""
+    SR = M.SR; T = np.arange(N) / SR + desfase; rg = np.random.default_rng(25 + int(desfase)); fr = np.fft.rfftfreq(N, 1 / SR); nor = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
+    banda = lambda c, a: nor(np.fft.irfft(np.fft.rfft(rg.normal(size=N)) * np.exp(-((np.log10(fr + 1) - c) / a) ** 2), N)); mur = 0
+    for c, f1, f2 in ((2.55, 3.1, 0.37), (2.72, 3.9, 0.29), (2.88, 4.6, 0.43), (3.12, 5.3, 0.31)):          # varias "voces" que suben y bajan a ritmo de sílabas
+        mur = mur + banda(c, 0.055) * np.clip(0.45 + 0.35 * np.sin(2 * np.pi * f1 * T + 2 * np.sin(2 * np.pi * f2 * T)) + 0.35 * np.sin(2 * np.pi * f2 * T + c), 0.05, 1.2)
+    zum = nor(np.sin(2 * np.pi * 50 * T) + 0.5 * np.sin(2 * np.pi * 100 * T + 0.4)); x = 0.62 * nor(mur) + 0.10 * zum + 0.10 * banda(3.3, 0.3)
+    for k in range(int(desfase // 5.3), int((desfase + N / SR) // 5.3) + 1):          # los golpecitos dependen del tiempo del video, no del pedazo
+        r = np.random.default_rng(900 + k); t0 = k * 5.3 + r.uniform(0, 4.5); f = r.choice([2350, 2900, 3600, 4300]); i = int((t0 - desfase) * SR); n = int(0.5 * SR)
+        for g, d in ((1.0, 0), (0.6, int(r.uniform(0.05, 0.16) * SR))):
+            a, b = max(0, i + d), min(N, i + d + n)
+            if b > a: u = (np.arange(a, b) - i - d) / SR; x[a:b] += 0.55 * g * np.exp(-u * 16) * (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.41 * u))
+    return x.astype(np.float32)
+
+
+M.patio = {"campo": campo, "parque": parque, "bodegon": bodegon}[os.environ.get("LUGAR", "campo")]
 M.llegada_reparto = _lleg
 M.cu = lambda k, pose, b=0: f"{RET}/ret_{k}_{'sonrisa' if pose == 'sonrisa' else 'n'}.png"
 M.alta = lambda n, e: f"{SAL}/final.png"

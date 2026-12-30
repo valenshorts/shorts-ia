@@ -1,0 +1,203 @@
+PARTIDO REAL (nadie guionó nada): Sonnet 5.6 vs Haiku 5.5, a 15, semilla 220850047
+
+=== MANO 1 — es mano Haiku 5.5 ===
+  Sonnet 5.6: 7 de copa, ancho de basto, ancho de espada  (envido 7)
+  Haiku 5.5: siete de espada, 10 de copa, 2 de oro  (envido 7)
+  Haiku 5.5 tira el siete de espada.  «Arranco con el siete bravo, a ver qué me contestás.»
+      💭 Tengo el 7 de espada y dos cartas flojas. Juego callado y espero que canten ellos antes de subir.
+  Sonnet 5.6 tira el 7 de copa.  «Uh, qué arranque. Tomá, llevate esa nomás.»
+      💭 Tengo los dos anchos: regalo la primera, las otras dos son mías. Que se agrande y me cante.
+    → baza 1: Haiku 5.5
+  Haiku 5.5: ¡TRUCO!  «¡Truco! Gané la primera, así que no te duermas.»
+      💭 Me queda 10 y 2 de oro, nada. Farol: si quiere se pone feo, si se va me llevo 1.
+  Sonnet 5.6: quiero.
+  Sonnet 5.6: ¡RETRUCO!  «¿Dormirme? ¡Quiero retruco, despierto y con mate!»
+      💭 Tengo ancho de espada y de basto: las dos que quedan son mías. Picó el anzuelo, subo ya.
+  Haiku 5.5: quiero.  «¡Quiero! Dale que es para vos, a ver si tenés algo.»
+      💭 Gané la primera, con uno más me alcanza. Quiero con 10 y 2 de oro, el retruco es para pensarlo.
+  Haiku 5.5 tira el 2 de oro.  «Ahí va, a ver qué tenés para pegarle.»
+      💭 Juego el 2 de oro para tratar de ganar la segunda; me queda el 10 de copa, pobre, pero es lo que hay.
+  Sonnet 5.6 tira el ancho de basto.  «Ahí tenés el algo. Saludá a la señora.»
+      💭 Mato con el de basto y guardo el de espada para la última. Gano la mano seguro.
+    → baza 2: Sonnet 5.6
+  Sonnet 5.6 tira el ancho de espada.  «Y de postre, este regalito. Anotame tres.»
+      💭 Última: ancho de espada. Mano ganada, 3 puntos.
+  Haiku 5.5 tira el 10 de copa.  «Tomá el diez, que ya sé que me lo vas a cobrar.»
+      💭 Me queda sólo el 10 de copa contra su ancho de espada. Lo tiro y pago los tres sin irme al mazo.
+    → baza 3: Sonnet 5.6
+  +3 Sonnet 5.6 (truco) → Sonnet 5.6 3 · Haiku 5.5 0
+
+=== MANO 2 — es mano Sonnet 5.6 ===
+  Sonnet 5.6: 4 de espada, 5 de espada, 4 de copa  (envido 29)
+  Haiku 5.5: 12 de copa, 3 de espada, 12 de oro  (envido 3)
+  Sonnet 5.6: ¡ENVIDO!  «¡Envido! Arranco yo, que vengo dulce.»
+      💭 Tengo 29 y soy mano; para el truco no tengo nada, así que saco puntos acá.
+  Haiku 5.5: no quiero.  «No quiero, andá pagando tranquilo.»
+      💭 Mi tanto es 3, no tengo nada. No quiero y se lleva 1; no voy a regalarle dos.
+  Sonnet 5.6 tira el 4 de copa.  «Un puntito es un puntito. Seguimos.»
+      💭 Mano muerta: 4, 5 y 4. Tiro la peor y veo qué hace; si aprieta, me voy.
+  Haiku 5.5 tira el 12 de copa.  «Ahí va, te gané con lo justo.»
+      💭 Tiene un 4 de copa, mi 12 le gana. Guardo el 3 de espada para la segunda.
+    → baza 1: Haiku 5.5
+  Haiku 5.5: ¡TRUCO!  «¡Truco! Gané la primera, así que ya sabés cómo sigue.»
+      💭 Gané la primera y tengo el 3 de espada con el 12 de oro. Si quiere, lo juego; si se va, me llevo uno.
+  Sonnet 5.6: no quiero.  «No quiero. Esta te la presto, devolvela.»
+      💭 4 y 5 no le ganan a nadie. Perder un punto y a otra cosa.
+  +1 Sonnet 5.6 (envido) → Sonnet 5.6 4 · Haiku 5.5 0
+  +1 Haiku 5.5 (truco) → Sonnet 5.6 4 · Haiku 5.5 1
+
+=== MANO 3 — es mano Haiku 5.5 ===
+  Sonnet 5.6: 1 de oro, 10 de oro, 5 de oro  (envido 26)
+  Haiku 5.5: 4 de copa, 7 de copa, 11 de oro  (envido 31)
+  Haiku 5.5: ¡ENVIDO!  «Envido, que acá tengo algo para mostrar.»
+      💭 Tengo 31 de copa, sólo me gana 33 o 32. Canto envido que está barato y espero que se la crea.
+  Sonnet 5.6: quiero.  «Quiero. A ver ese espectáculo.»
+      💭 26, justo. Pero quererlo sale 1 punto más que achicarse y puedo ganarle. Voy.
+  Haiku 5.5:  «Tengo 31.»
+  Sonnet 5.6:  «Son buenas.»
+  Haiku 5.5 tira el 4 de copa.  «Ahí va el cuatro, a ver qué sacás.»
+      💭 Juego el 4 de copa para ver cómo viene; el 7 falso y el caballo me quedan para pelear.
+  Sonnet 5.6 tira el 5 de oro.  «Buen tanto. Ahora te gano con monedas.»
+      💭 Me ganó con 31: cartas bajas. Mato su 4 con el 5 y me quedo la primera con lo justo.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «¡Truco! Mucho tanto, poca pólvora, me parece.»
+      💭 Gané la primera y tengo el 1 de oro. Con 31 de tanto suele tener cartas bajas. Aprieto.
+  Haiku 5.5: quiero.  «¡Quiero! Vamos, que todavía me quedan dos buenas.»
+      💭 Me quedan el 7 de copa y el caballo. Quiero, no regalo uno; necesito ganar las dos.
+  Sonnet 5.6 tira el 10 de oro.  «¿Dos buenas? Vamos sacando la primera.»
+      💭 Salgo con la sota y guardo el 1 de oro. Que gaste lo bueno antes.
+  Haiku 5.5 tira el 11 de oro.  «Ahí va, a ver si me lo ganás.»
+      💭 Su sota de oro cae ante mi caballo. Gano la segunda y me queda el 7 de copa para la tercera.
+    → baza 2: Haiku 5.5
+  Haiku 5.5 tira el 7 de copa.  «Y esta es la última, a ver quién se queda con la mano.»
+      💭 Juego mi 7 de copa, es lo único que tengo. Si el último de él es menor, me llevo el truco de dos.
+  Sonnet 5.6 tira el 1 de oro.  «Ahí se me quedó la mano a mí. Gracias.»
+      💭 El 1 de oro le gana al 7 de copa. Truco ganado, 2 puntos.
+    → baza 3: Sonnet 5.6
+  +2 Haiku 5.5 (envido) → Sonnet 5.6 4 · Haiku 5.5 3
+  +2 Sonnet 5.6 (truco) → Sonnet 5.6 6 · Haiku 5.5 3
+
+=== MANO 4 — es mano Sonnet 5.6 ===
+  Sonnet 5.6: siete de espada, 10 de copa, 7 de copa  (envido 27)
+  Haiku 5.5: 11 de espada, ancho de basto, 11 de oro  (envido 1)
+  Sonnet 5.6: ¡ENVIDO!  «¡Envido! Vengo por la revancha.»
+      💭 Tengo 27 siendo mano; el empate es mío. Buen momento.
+  Haiku 5.5: no quiero.  «No quiero, andá pagando tranquilo.»
+      💭 Mi tanto es 1, no hay nada que hacer. No quiero y se lleva uno, pero no le regalo dos.
+  Sonnet 5.6 tira el 10 de copa.  «Otro poroto para acá. Ahí va.»
+      💭 Salgo con la del medio y guardo el siete de espada para matar.
+  Haiku 5.5 tira el 11 de oro.  «Ahí va la figura, a ver si sigue la racha.»
+      💭 Su sota cae con mi caballo. Guardo el ancho de basto para pelear las otras dos.
+    → baza 1: Haiku 5.5
+  Haiku 5.5: ¡TRUCO!  «¡Truco! Gané la primera y tengo con qué cerrarla.»
+      💭 Tengo el ancho de basto, sólo lo pisan dos. Canto truco: si se va me llevo uno, si quiere juego por dos.
+  Sonnet 5.6: no quiero.  «No quiero. Cerrala vos, que yo cuido lo mío.»
+      💭 Con el siete de espada y un 7 falso no alcanza para ganar dos bazas. Voy arriba: regalo 1.
+  +1 Sonnet 5.6 (envido) → Sonnet 5.6 7 · Haiku 5.5 3
+  +1 Haiku 5.5 (truco) → Sonnet 5.6 7 · Haiku 5.5 4
+
+=== MANO 5 — es mano Haiku 5.5 ===
+  Sonnet 5.6: 6 de espada, 2 de copa, 11 de oro  (envido 6)
+  Haiku 5.5: ancho de basto, 5 de espada, 6 de basto  (envido 27)
+  Haiku 5.5: ¡ENVIDO!  «Envido, a ver si te animás a venir conmigo.»
+      💭 Tengo 27 con el ancho de basto y el 6. Canto envido, no falta: con el marcador no me conviene arriesgar todo.
+  Sonnet 5.6: no quiero.  «No quiero. Paso, que hoy no me animo.»
+      💭 Tengo 6 de tanto. Regalo 1 y listo.
+  Haiku 5.5 tira el 5 de espada.  «Ahí va el cinco, a ver qué le pasa a tu mano.»
+      💭 Largo el 5 de espada para ver qué tiene; el ancho de basto lo guardo para cerrarla.
+  Sonnet 5.6 tira el 6 de espada.  «A tu cinco le sobra esto, por un pelito.»
+      💭 Le gano el 5 con el 6. Primera mía y me quedan 2 y 11 para apretar.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «¡Truco! El que se anima soy yo ahora.»
+      💭 Gané primera y tengo un 2 y un caballo. Cantó envido: sus altas deben ser pocas.
+  Haiku 5.5: quiero.  «¡Quiero! Y a ver si el que se anima tiene con qué.»
+      💭 Tengo el ancho de basto, que sólo pisan dos. Quiero, porque no es momento de regalar un punto más.
+  Sonnet 5.6 tira el 11 de oro.  «Tengo, tengo. Vení a comprobarlo.»
+      💭 Salgo con el caballo y guardo el 2 para la última.
+  Haiku 5.5 tira el ancho de basto.  «Acá tenés, a ver si lo podés pisar.»
+      💭 Su caballo cae ante mi ancho de basto. Gano la segunda y me queda el 6 para la tercera.
+    → baza 2: Haiku 5.5
+  Haiku 5.5 tira el 6 de basto.  «Último cartucho, a ver quién se queda con la mano.»
+      💭 Me queda sólo el 6 de basto. Si su última carta es más baja, me llevo la mano y el partido se acerca.
+  Sonnet 5.6 tira el 2 de copa.  «Lo pisé sin despeinarme. Sumame dos.»
+      💭 El 2 de copa le gana al 6 de basto. Truco ganado.
+    → baza 3: Sonnet 5.6
+  +1 Haiku 5.5 (envido) → Sonnet 5.6 7 · Haiku 5.5 5
+  +2 Sonnet 5.6 (truco) → Sonnet 5.6 9 · Haiku 5.5 5
+
+=== MANO 6 — es mano Sonnet 5.6 ===
+  Sonnet 5.6: 4 de basto, 5 de oro, 1 de oro  (envido 26)
+  Haiku 5.5: 10 de oro, 6 de espada, 4 de oro  (envido 24)
+  Sonnet 5.6: ¡ENVIDO!  «¡Envido! Ya le tomé el gustito.»
+      💭 26 y mano. Haiku se viene achicando con mis cantos: apuesto a que sigue.
+  Haiku 5.5: no quiero.  «No quiero, que con esto no te alcanza.»
+      💭 Tengo 24 con el 10 y el 4 de oro. Probablemente me gane, así que no quiero y se lleva uno.
+  Sonnet 5.6 tira el 5 de oro.  «Gracias por el puntito, goteando se llena.»
+      💭 Mano floja: 4, 5 y 1 de oro. Salgo con el 5 sin apurar; voy arriba.
+  Haiku 5.5 tira el 10 de oro.  «Ahí va, a ver si alcanza.»
+      💭 Su carta cae ante la mía. Me queda el 6 de espada para pelear la segunda.
+    → baza 1: Haiku 5.5
+  Haiku 5.5: ¡TRUCO!  «¡Truco! Ahora sí, a jugarla de verdad.»
+      💭 Gané la primera con 2 cartas flojas. Canto de farol: si se va me llevo uno, si quiere veo.
+  Sonnet 5.6: no quiero.  «No quiero. Jugala solo, que yo descanso.»
+      💭 Con un 4 y el 1 de oro, habiendo perdido la primera, no vale. Regalo 1.
+  +1 Sonnet 5.6 (envido) → Sonnet 5.6 10 · Haiku 5.5 5
+  +1 Haiku 5.5 (truco) → Sonnet 5.6 10 · Haiku 5.5 6
+
+=== MANO 7 — es mano Haiku 5.5 ===
+  Sonnet 5.6: 11 de copa, 12 de espada, 6 de oro  (envido 6)
+  Haiku 5.5: 7 de copa, 12 de oro, 5 de oro  (envido 25)
+  Haiku 5.5: ¡ENVIDO!  «Envido, a ver si tenés con qué pelear.»
+      💭 Tengo 25 con los dos oros. Falta no, que me da el partido al que me gana. Envido, que es lo razonable.
+  Sonnet 5.6: no quiero.  «No quiero. Quedate con el vuelto.»
+      💭 6 de tanto, no hay mentira que valga. Regalo 1.
+  Haiku 5.5 tira el 5 de oro.  «Ahí va el cinco, a ver qué respondés.»
+      💭 Largo el 5 de oro para ver qué tiene, y guardo el rey y el 7 de copa para pelear.
+  Sonnet 5.6 tira el 6 de oro.  «Otra vez el cinco: te lo gano de memoria.»
+      💭 El 6 le gana al 5 con lo justo. Me quedan 12 y 11 para aguantar.
+    → baza 1: Sonnet 5.6
+  Sonnet 5.6: ¡TRUCO!  «¡Truco! Hoy la primera me busca sola.»
+      💭 Primera ganada, rey y caballo. Para ganarme necesita dos cartas más altas. Aprieto.
+  Haiku 5.5: quiero.  «¡Quiero! Veamos si la sabés cobrar.»
+      💭 Me quedan el 7 de copa y el rey de oro. Quiero, para pelearla hasta el final.
+  Sonnet 5.6 tira el 11 de copa.  «La cobro en cuotas. Va la primera.»
+      💭 Salgo con el caballo y guardo el rey para la última.
+  Haiku 5.5 tira el 12 de oro.  «Ahí va, a ver si me lo ganás.»
+      💭 Su caballo cae ante mi rey. Me queda el 7 de copa para la última y se decide acá.
+    → baza 2: Haiku 5.5
+  Haiku 5.5 tira el 7 de copa.  «Última, a ver si esta vez me la pagás.»
+      💭 Me queda el 7 de copa contra su última. Si no tiene algo mayor, me llevo la mano y el partido se aprieta.
+  Sonnet 5.6 tira el 12 de espada.  «Pagada, con propina y todo.»
+      💭 El rey le gana al 7 de copa. Truco ganado, +2.
+    → baza 3: Sonnet 5.6
+  +1 Haiku 5.5 (envido) → Sonnet 5.6 10 · Haiku 5.5 7
+  +2 Sonnet 5.6 (truco) → Sonnet 5.6 12 · Haiku 5.5 7
+
+=== MANO 8 — es mano Sonnet 5.6 ===
+  Sonnet 5.6: 10 de basto, ancho de espada, 12 de espada  (envido 21)
+  Haiku 5.5: 2 de oro, 6 de copa, 5 de copa  (envido 31)
+  Sonnet 5.6: ¡TRUCO!  «¡Truco! Y arranco sin calentar.»
+      💭 Tengo ancho de espada, primera segura. Si me retruca, mejor: son 3 y cierro el partido.
+  Haiku 5.5: ¡REAL ENVIDO!  «¡Real envido! Pagá o achicate.»
+      💭 Tengo 31 de envido, el envido es mío. Truco sin envido: o tiene mucho o farolea. Subo antes del truco.
+  Sonnet 5.6: no quiero.  «No quiero. Pago uno y sigo en la mía.»
+      💭 Tengo 21 de tanto, poco para real. Regalo 1 y voy al truco con el ancho de espada.
+  Haiku 5.5: no quiero.  «No quiero, andá sumando uno.»
+      💭 Tengo un dos y dos cartas muertas (5 y 6 de copa). Querer es regalarle la mano; prefiero perder uno.
+  +1 Haiku 5.5 (envido) → Sonnet 5.6 12 · Haiku 5.5 8
+  +1 Sonnet 5.6 (truco) → Sonnet 5.6 13 · Haiku 5.5 8
+
+=== MANO 9 — es mano Haiku 5.5 ===
+  Sonnet 5.6: ancho de basto, 6 de basto, 11 de espada  (envido 27)
+  Haiku 5.5: 2 de copa, 1 de copa, 5 de espada  (envido 23)
+  Haiku 5.5 tira el 5 de espada.
+      💭 Soy mano con 23: no canto. Tiro el cinco y guardo el 1 y el 2 de copa, que matan casi todo.
+  Sonnet 5.6: ¡ENVIDO!  «¡Envido! Callaste mucho con ese cinco.»
+      💭 Tengo 27 y voy 13: si quiere y gano, cierro; si no quiere, quedo a uno. Arrancó callado.
+  Haiku 5.5: quiero.  «¡Quiero! Vamos, a ver qué mostrás.»
+      💭 Tengo 23, poco. Pero no quiero me regala el partido casi seguro. Quiero y a rezar.
+  Haiku 5.5:  «Tengo 23.»
+  Sonnet 5.6:  «27 son mejores.»
+  +2 Sonnet 5.6 (envido) → Sonnet 5.6 15 · Haiku 5.5 8
+
+FINAL: Sonnet 5.6 15 · Haiku 5.5 8

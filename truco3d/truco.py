@@ -386,7 +386,7 @@ def main():
         o[c] = s.add_parser(c)
         if p: o[c].add_argument("partido")
     o["voces"].add_argument("--lanzar", action="store_true"); o["shorts"].add_argument("--max", type=int, default=6); o["shorts"].add_argument("--forzar", action="store_true"); o["shorts"].add_argument("--todas", action="store_true")
-    o["lanzar"].add_argument("que", choices=("largo", "shorts")); o["lanzar"].add_argument("--lugar", choices=("campo", "parque")); o["lanzar"].add_argument("--igual", action="store_true")
+    o["lanzar"].add_argument("que", choices=("largo", "shorts")); o["lanzar"].add_argument("--lugar", choices=("campo", "parque", "bodegon")); o["lanzar"].add_argument("--igual", action="store_true")
     for x in ("largo", "carpeta", "salida"): o["sonido"].add_argument(x)
     o["control"].add_argument("videos", nargs="+"); o["control"].add_argument("--hoja", default="problemas.jpg")
     o["traer"].add_argument("--largo", action="store_true"); m = o["miniatura"]; m.add_argument("largo"); m.add_argument("--t", default="4.05"); m.add_argument("--cartas", nargs=2); m.add_argument("--salida")

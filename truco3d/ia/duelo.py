@@ -28,7 +28,7 @@ CANTO = re.compile(r"\b(truco|retruco|envido|vale cuatro|quiero)\b", re.I)
 CARTA_ = re.compile(r"\b(ancho|bastoneta|espadita|hembra|macho|sota|sotita|caballo|rey|(as|dos|tres|cuatro|cinco|seis|siete|diez|once|doce) de (oro|copa|basto|espada)s?)\b", re.I)
 TANTO_ = re.compile(r"\b(2\d|3[0-3]|veinti\w+|veinte|treinta\w*)\b", re.I)
 PIDE = {"cantar envido": "envido", "cantar real envido": "real envido", "cantar falta envido": "falta envido", "cantar truco": "truco",
-        "cantar retruco": "retruco", "cantar vale cuatro": "vale cuatro", "quiero": "quiero", "no quiero": "no quiero",
+        "real envido": "real envido", "falta envido": "falta envido", "cantar retruco": "retruco", "cantar vale cuatro": "vale cuatro", "quiero": "quiero", "no quiero": "no quiero",
         "quiero retruco": "quiero retruco", "quiero vale cuatro": "quiero vale cuatro", "irse al mazo": "mazo"}
 
 
@@ -37,7 +37,8 @@ def frase_mal(jugada, frase, piensa):
     f = frase.lower().replace("¡", "").replace("!", "").replace("¿", "").replace("?", "")
     if len(frase) > LARGO_FRASE: return f"la frase tiene {len(frase)} letras: hasta {LARGO_FRASE}"
     if len(piensa) > LARGO_PIENSA: return f"el pensamiento tiene {len(piensa)} letras: hasta {LARGO_PIENSA}"
-    canto = jugada[jugada.index(": ") + 2:] if jugada.startswith("el envido está primero") else PIDE.get(jugada)
+    # "el envido está primero" ya es el envido cantado; antes se buscaba un ": real envido" atrás y la mesa se caía (30/12)
+    canto = "envido" if jugada == "el envido está primero" else PIDE.get(jugada)
     if jugada.startswith("tampoco"):
         return None if re.search(r"tampoco\W+quiero", f) and "no quiero" not in f else 'la frase tiene que decir "Tampoco... quiero"'
     if canto:
@@ -54,6 +55,27 @@ def frase_mal(jugada, frase, piensa):
     return None
 
 
+def ya_jugado(ruta, corte):
+    """Lo que cada silla decidió en un partido cortado, hasta corte = "mano:eventos" (30/12: para seguir desde una falla de la mesa
+    con las mismas cartas, sin cambiar nada de lo ya jugado)."""
+    n, k = map(int, corte.split(":")); P = json.loads(Path(ruta).read_text(encoding="utf-8")); cola = {"claude": [], "gpt": []}
+    for m in P["manos"][:n]:
+        for e in m["eventos"][:k] if m["n"] == n else m["eventos"]:
+            if "pensamiento" in e: cola[e["quien"]].append(e)
+    return P["semilla"], cola
+
+
+def jugada_de(e, legales):
+    """La jugada legal que corresponde a un evento guardado."""
+    t = e["tipo"]
+    if t == "tirar": op = [l for l in legales if l.startswith(f"tirar {e['carta']} ")]
+    elif t == "canto": c = e["canto"].lower(); op = [l for l in legales if l in (f"cantar {c}", f"quiero {c}", c)]
+    elif t == "quiero" and e.get("viveza"): op = [l for l in legales if l.startswith("tampoco")]
+    else: op = [l for l in legales if l == {"quiero": "quiero", "no_quiero": "no quiero", "mazo": "irse al mazo", "envido_primero": "el envido está primero"}.get(t)]
+    if len(op) != 1: raise SystemExit(f"no puedo repetir {e}: {legales}")
+    return op[0]
+
+
 class Silla:
     """Lugar de un jugador: el partido deja acá la pregunta y se queda esperando la jugada."""
 
@@ -62,10 +84,14 @@ class Silla:
         self.cv = threading.Condition()
         self.turno, self.pregunta, self.legales, self.respuesta = 0, None, [], None
         self.novedades, self.fin, self.rechazos, self.frases_mal = [], None, 0, 0
+        self.repite = []        # decisiones ya tomadas que se repiten al seguir un partido cortado
 
     def decidir(self, situacion, legales):
         with self.cv:
             self.turno += 1
+            if self.repite:
+                e = self.repite.pop(0)
+                return dict(jugada=jugada_de(e, legales), frase=e["frase"], pensamiento=e["pensamiento"])
             nov = "\n".join(self.novedades)
             self.novedades = []
             self.pregunta = (f"TURNO {self.turno}\n" + (f"{nov}\n\n" if nov else "") + situacion
@@ -175,6 +201,9 @@ def mesa(x):
     for k, q in claves.items():
         print(f"CLAVE {A.NOMBRE[q]}: {k}", flush=True)
 
+    if x.seguir:
+        x.semilla, cola = ya_jugado(x.seguir, x.corte)
+        for q in A.J: sillas[q].repite = cola[q]
     semilla = x.semilla if x.semilla is not None else random.SystemRandom().randrange(10 ** 9)
     rng = random.Random(semilla)
     puntos, mano, manos, historial = {"claude": 0, "gpt": 0}, rng.choice(A.J), [], []
@@ -198,7 +227,7 @@ def mesa(x):
     P = dict(real=True, a=x.a, semilla=semilla, nombres=dict(A.NOMBRE), modelos={q: sillas[q].modelo for q in A.J},
              decisiones={q: sillas[q].turno for q in A.J}, rechazos={q: sillas[q].rechazos for q in A.J},
              frases_rechazadas={q: sillas[q].frases_mal for q in A.J},
-             final=dict(puntos), manos=manos, ganador=gan)
+             **({"seguido_desde": x.corte} if x.seguir else {}), final=dict(puntos), manos=manos, ganador=gan)
     sal = Path(x.salida) if x.salida else AQUI.parent / "partidos" / f"{x.nombre}.json"
     sal.write_text(json.dumps(P, ensure_ascii=False, indent=1), encoding="utf-8")
     txt = [f"PARTIDO REAL (nadie guionó nada): {n1} vs {n2}, a {x.a}, semilla {semilla}"]
@@ -268,6 +297,7 @@ if __name__ == "__main__":
     p = s.add_parser("mesa")
     p.add_argument("nombre"); p.add_argument("--a", type=int, default=15)
     p.add_argument("--semilla", type=int); p.add_argument("--salida")
+    p.add_argument("--seguir", help="json de un partido cortado por una falla"); p.add_argument("--corte", help="mano:eventos que se conservan")
     p = s.add_parser("reglas"); p.add_argument("quien", choices=("uno", "dos"))
     p = s.add_parser("ver"); p.add_argument("clave")
     p = s.add_parser("jugar")
