@@ -9,7 +9,8 @@ Valentín aprobó usarla en todos los proyectos el 29/12/2026. Es una **Tesla T4
 2. Al conectar suele salir «No soy un robot»: **lo marca Valentín**.
 3. Celda 1: `!curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/preparar.sh | bash`
 4. Celda 2: `!/content/b5/blender -b -P /content/gpu_on.py -- SCRIPT.py argumentos` (los mismos argumentos de siempre).
-   Sirve para cualquier script que llame a `bpy.ops.render.render(`; no hay que tocarlo.
+   Sirve para cualquier script que llame a `bpy.ops.render.render(`, él o sus módulos; no hay que tocarlo.
+   Las librerías que use el script van en el Python de Blender: `!/content/b5/5.3/python/bin/python3.13 -m pip install soundfile`.
    Ejemplo: `… -- /content/blend7.py /content/esc.xz /content/base 0:2880 1080 1920 8`
 5. Bajar los cuadros **antes** de cerrar: al cortarse la sesión se borra todo. Para renders largos, montar Drive y escribir ahí
    (el permiso de Drive lo da Valentín): si se corta, el mismo comando sigue donde quedó.
@@ -24,7 +25,7 @@ Valentín aprobó usarla en todos los proyectos el 29/12/2026. Es una **Tesla T4
 | Proyecto | Uso | Estado |
 |---|---|---|
 | Antes del ladrillo | Todos los renders (`blend7.py`) | Probado |
-| Proyecto Truco | `truco3d/escena.py`: partidos largos, más luz y muestras | Sin probar |
+| Proyecto Truco | `truco3d/duo/partido.py` (motor vigente): partidos largos, más luz y muestras | Sin probar |
 | BASE | `kit/estudio/base3d.py` y `videos/corto/motor.py`. La serie 3D no usa Blender | Sin probar |
 | Boludatos | Escenas 3D sueltas (`boludatos3d/`). El video diario sigue igual | Sin probar |
 | ICT MAZT | Transcribir sesiones largas para sacar clips | Sin probar |

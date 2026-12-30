@@ -20,18 +20,25 @@ def _placa():
             return t
     raise SystemExit('SIN PLACA: elegir GPU T4 en Colab')
 
-def _gpu_render(*a, **k):
-    _placa()
-    for s in bpy.data.scenes:
-        c = s.cycles
-        if c.device != 'GPU': c.device = 'GPU'
-        if c.use_denoising and c.denoiser != 'OPENIMAGEDENOISE': c.denoiser = 'OPENIMAGEDENOISE'
-        if not c.denoising_use_gpu: c.denoising_use_gpu = True
-    return bpy.ops.render.render(*a, **k)
+class _Render:
+    """bpy.ops.render, pero render() sale por la placa. Vale tambien para los modulos que importe el script."""
+    def __getattr__(self, n): return getattr(_ops.render, n)
+    def render(self, *a, **k):
+        _placa()
+        for s in bpy.data.scenes:
+            c = s.cycles
+            if c.device != 'GPU': c.device = 'GPU'
+            if c.use_denoising and c.denoiser != 'OPENIMAGEDENOISE': c.denoiser = 'OPENIMAGEDENOISE'
+            if not c.denoising_use_gpu: c.denoising_use_gpu = True
+        return _ops.render.render(*a, **k)
 
+class _Ops:
+    render = _Render()
+    def __getattr__(self, n): return getattr(_ops, n)
+
+_ops = bpy.ops
+bpy.ops = _Ops()
 src = open(script, encoding='utf-8').read()
-assert 'bpy.ops.render.render(' in src, 'el script no renderiza directo: hay que adaptarlo'
-src = src.replace('bpy.ops.render.render(', '_gpu_render(')
 sys.argv = [script] + A[1:]
 sys.path.insert(0, os.path.dirname(script))
-exec(compile(src, script, 'exec'), {'__name__': '__main__', '__file__': script, '_gpu_render': _gpu_render})
+exec(compile(src, script, 'exec'), {'__name__': '__main__', '__file__': script})
