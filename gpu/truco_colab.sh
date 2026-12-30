@@ -15,7 +15,7 @@ git fetch -q --depth 1 origin "$REF"; git checkout -q -f FETCH_HEAD; git log -1 
 PY=$(ls /content/b5/5.3/python/bin/python3.1? | head -1); $PY -c 'import PIL' 2>/dev/null || $PY -m pip install -q pillow 2>&1 | grep -v -i warn || true
 V=demo/truco/$PARTIDO/voces; mkdir -p "$SAL"
 B() { /content/b5/blender -b -P /content/gpu_on.py -- truco3d/duo/partido.py $V "$SAL" "$@" 2>&1; }
-VER='^ ?Time:|cuadros|^fondo|^PLACA|^SIN|Error|Traceback|File "/content/truco'
+VER='cuadros|^fondo|^PLACA|^SIN|Error|Traceback|File "/content/truco'
 case $MODO in
 medir)
   SAL=/content/truco_medir; rm -rf $SAL; mkdir -p $SAL; B probar 1000/1001 | grep -E 'cuadros|Error|Traceback' | tee $SAL/n.txt
@@ -23,14 +23,14 @@ medir)
   for P in 1 2; do
     rm -rf $SAL/a; t=$(date +%s)
     for i in $(seq 0 $((P-1))); do Q=$(python3 -c "print(','.join(f'{(k+.5)*$D/40:.3f}' for k in range(40))) if $P==1 else print(','.join([f'{(k+.5)*$D/40:.3f}' for k in range(40)][$i*20:$i*20+20]))"); B algunos $Q > $SAL/log$P$i.txt & done; wait
-    s=$(( $(date +%s) - t )); grep -hE 'PLACA|SIN|Error|Traceback' $SAL/log$P*.txt | sort -u; grep -hoE 'Time: [0-9:.]+' $SAL/log$P*.txt | tr '\n' ' '; grep -hE 'cuadros en' $SAL/log$P*.txt
+    s=$(( $(date +%s) - t )); grep -hE '^PLACA|^SIN|Error:|Traceback|cuadros en' $SAL/log$P*.txt || true
     echo "CON $P BLENDER: $(ls $SAL/a | wc -l) cuadros en $s s con el arranque"
   done; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader; echo "TOTAL DEL PARTIDO: $N cuadros. LISTO" ;;
 todo)
-  p() { for i in $(seq 0 $((PROC-1))); do B $1 $i/$PROC | grep -E "$VER" | grep -v 'Time:' & done; wait; }
+  p() { for i in $(seq 0 $((PROC-1))); do B $1 $i/$PROC | grep -E "$VER" & done; wait; }
   p fondos; p actores; N=$(B probar 1000/1001 | grep -oE '[0-9]+ cuadros' | cut -d' ' -f1); H=$(ls "$SAL/a" | wc -l)
   [ "$H" = "$N" ] || { echo "FALTAN CUADROS: $H de $N. Correr lo mismo de nuevo"; exit 1; }
-  B retratos | grep -E "$VER" | grep -v 'Time:' || true
+  B retratos | grep -E "$VER" || true
   pip install -q pillow numpy; R="python3 truco3d/duo/partido.py $V $SAL"
   for i in 0 1; do $R montar $i/2 & done; wait; $R unir 2; ls -la "$SAL/$PARTIDO.mp4"; echo LISTO ;;
 *) sed -n 2,7p "$0" 2>/dev/null; exit 1 ;;
