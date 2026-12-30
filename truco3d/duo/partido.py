@@ -291,14 +291,16 @@ def base(nf):
     t = nf / M.FPS; f = min(int(t * FPS), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
     r = f"{SAL}/f/fondo_{hora}_{cam}.png"
     if r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
-    a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
-    if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
-    im = _F[r].copy(); im.paste(a, (0, 0), a); im = V.brillo(im); s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
+    if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez
+        a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
+        if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
+        im = _F[r].copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
+    im = _B["im"]; s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
     if s.get("canto") and not s.get("respuesta"): z += 0.05 * max(0, 1 - abs(nf / M.FPS - s["voz0"] - 0.12) / 0.16)
     return Image.fromarray(np.clip(np.asarray(M.zoom(im, z, 0.5, 0.45), float) * V.VIN, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-_F = {}
+_F, _B = {}, {}
 
 
 def _vertical():
@@ -448,7 +450,7 @@ def main():
             os.makedirs(f"{SAL}/control", exist_ok=True)
             for x in ARG.split(","): cuadro(int(round(float(x) * M.FPS))).save(f"{SAL}/control/t{float(x):07.2f}.jpg", quality=90)
         elif MODO == "montar":
-            N = int(TOTAL * M.FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", f"{M.SALIDA}.p{i:02d}.mp4"], stdin=subprocess.PIPE)
+            N = int(TOTAL * M.FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", *os.environ.get("CODEC", "-c:v libx264 -preset medium -crf 19").split(), "-pix_fmt", "yuv420p", f"{M.SALIDA}.p{i:02d}.mp4"], stdin=subprocess.PIPE)
             for q in range(i * N // n, (i + 1) * N // n): ff.stdin.write(cuadro(q).tobytes())
             ff.stdin.close(); assert ff.wait() == 0
         else:
