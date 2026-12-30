@@ -5,7 +5,7 @@ ve un jugador sentado a la mesa: sus 3 cartas, las cartas que ya están en la me
 que dijo el rival. La IA elige UNA jugada de la lista de jugadas legales y devuelve también lo que dice en voz alta
 y lo que piensa. El árbitro valida, aplica reglas y anota. Todo queda en partidos/<nombre>.json + <nombre>.txt.
 
-Uso:  python3 truco3d/ia/arbitro.py [--a 15] [--semilla N] [--nombre real1] [--max-manos 40]
+Uso:  python3 truco3d/ia/arbitro.py [--a 30] [--semilla N] [--nombre real1] [--max-manos 40]
 Env:  ANTHROPIC_API_KEY, OPENAI_API_KEY, (opcional) CLAUDE_MODEL, OPENAI_MODEL
 """
 import argparse, json, os, random, subprocess, sys, time, urllib.request, urllib.error
@@ -555,10 +555,10 @@ def texto(m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--a", type=int, default=15)
+    ap.add_argument("--a", type=int, default=30)
     ap.add_argument("--semilla", type=int)
     ap.add_argument("--nombre", default="real1")
-    ap.add_argument("--max-manos", type=int, default=40)
+    ap.add_argument("--max-manos", type=int, default=80)
     ap.add_argument("--rival", default="chatgpt", choices=("chatgpt", "gemini"))
     ap.add_argument("--claude", default="api", choices=("api", "hilo"))
     ap.add_argument("--rama", default="")

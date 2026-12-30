@@ -10,6 +10,7 @@ on:
   push:
     branches: ["truco-1v1-*", "claude/**"]
     paths: [truco3d/duo/partido.txt]
+# 30/12: 80 partes (antes 40), porque a 30 el partido dura casi el doble y GitHub corta cada máquina a las 6 h.
 permissions:
   contents: write
   actions: read
@@ -37,23 +38,23 @@ jobs:
       fail-fast: false
       max-parallel: 14          # GitHub da 20 máquinas a la vez: las otras quedan para las subidas diarias
       matrix:
-        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79]
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
-      - name: Render (parte ${{ matrix.k }} de 40)
+      - name: Render (parte ${{ matrix.k }} de 80)
         run: |
           set -o pipefail; set -a; . truco3d/duo/partido.txt; set +a
           git sparse-checkout add demo/truco/$PARTIDO/voces demo/truco/sonidos
           V=demo/truco/$PARTIDO/voces; R="python3 truco3d/duo/partido.py $V r"; mkdir -p r
           [ ${{ matrix.k }} = 0 ] && $R probar 0/1 | sed '/Saved/d'
-          [ -n "$DE$FONDOS" ] || $R fondos ${{ matrix.k }}/40 | sed '/Saved/d'
+          [ -n "$DE$FONDOS" ] || $R fondos ${{ matrix.k }}/80 | sed '/Saved/d'
           if [ -n "$CUADROS" ]; then
-            Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::40]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | sed '/Saved/d'
-          else ANCHO=1600 MUESTRAS=14 $R actores ${{ matrix.k }}/40 | sed '/Saved/d'; fi
+            Q=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[${{ matrix.k }}::80]))" "$CUADROS"); [ -n "$Q" ] && $R algunos $Q | sed '/Saved/d'
+          else ANCHO=1600 MUESTRAS=14 $R actores ${{ matrix.k }}/80 | sed '/Saved/d'; fi
           rm -f r/*.png; ls r/* | wc -l
       - uses: actions/upload-artifact@v4
         with: {name: "p-${{ matrix.k }}", path: r/, retention-days: 5, compression-level: 0}
@@ -62,6 +63,7 @@ jobs:
     if: always() && !cancelled() && needs.leer.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h / | tail -1          # lugar para los cuadros: a 15 ya son 11 GB
       - uses: actions/checkout@v4
         with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
@@ -90,6 +92,7 @@ jobs:
       matrix:
         k: [0, 1, 2, 3, 4]
     steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h / | tail -1          # lugar para los cuadros: a 15 ya son 11 GB
       - uses: actions/checkout@v4
         with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5

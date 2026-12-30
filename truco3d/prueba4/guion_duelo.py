@@ -135,6 +135,11 @@ for m in P["manos"]:
             regla(pts == ab(e["marcador"]), "marcador mal", n, pts, e["marcador"])
 regla(pts == P["final"] and max(pts.values()) >= P["a"], "final mal", pts)
 
+# 30/12: los partidos son a 30. Que la presentación copiada de un partido viejo no diga otra cosa
+for e in G.INTRO:
+    k = re.search(r"\ba (quince|treinta|15|30)\b", e["texto"], re.I)
+    regla(not k or {"quince": 15, "treinta": 30}.get(k[1].lower(), k[1]) in (P["a"], str(P["a"])), f"la presentación dice '{k and k[0]}' y el partido es a {P['a']}", e["texto"])
+
 CANTOS_RE = re.compile(r"\b(truco|retruco|envido|vale cuatro|quiero|quiere|quer[ée]s)\b", re.I)
 NUM_RE = re.compile(r"\b(veinti\w*|veinte|treinta\w*|\d+)\b", re.I)
 CARTA_RE = re.compile(r"\b(ancho|bastoneta|espadita|hembra|sotita|(\w+) de (oro|copa|basto|espada)s?)\b", re.I)

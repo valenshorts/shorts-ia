@@ -41,7 +41,7 @@ jobs:
           pip install -q anthropic openai
           NOMBRE=$(python3 -c "import json;print(json.load(open('truco3d/ia/correr.json')).get('nombre','real1'))")
           SEM=$(python3 -c "import json;s=json.load(open('truco3d/ia/correr.json')).get('semilla');print(s if s is not None else '')")
-          A=$(python3 -c "import json;print(json.load(open('truco3d/ia/correr.json')).get('a',15))")
+          A=$(python3 -c "import json;print(json.load(open('truco3d/ia/correr.json')).get('a',30))")
           python3 truco3d/ia/arbitro.py --nombre "$NOMBRE" --a "$A" ${SEM:+--semilla $SEM} 2>&1 | tee "truco3d/partidos/${NOMBRE}.log"
       - name: Guardar resultado
         if: always()

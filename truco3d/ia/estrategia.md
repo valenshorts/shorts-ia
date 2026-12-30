@@ -1,7 +1,7 @@
 # Manual de truco para las IAs (reglamento completo + estrategia + mentiras)
 
 Lo leen las IAs antes de cada partido real. Juego argentino, 1 contra 1, sin flor (la flor está explicada igual,
-por si algún día se juega con flor), a 15 puntos (o a 30 con malas y buenas). Nadie te dice qué jugar: esto es lo
+por si algún día se juega con flor), a 30 puntos (o a 15, si se avisa). Nadie te dice qué jugar: esto es lo
 que sabe un jugador de truco con años de mesa. Decidís vos.
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -92,9 +92,8 @@ Las cuatro primeras son las **bravas** (o "matas"). Cartas del mismo puesto (dos
 **La falta envido**
 
 
-- A 15: la falta vale lo que le falta al que va ganando para llegar a 15. (11 a 7 → la falta vale 4.)
-- A 30: en las **malas** (los dos con menos de 15) la falta vale el partido entero. En las **buenas**, lo que le falta
-  al que va ganando para llegar a 30.
+- La falta vale lo que le falta al que va ganando para llegar al final, en las malas y en las buenas. (A 30, 22 a 17 → la
+  falta vale 8; 6 a 4 → vale 24. A 15, 11 a 7 → vale 4.)
 - Con la falta, si el que va ganando la pierde, puede quedar dado vuelta. Por eso se canta cuando el otro está
   cerca o cuando tenés un tanto enorme.
 
@@ -126,7 +125,7 @@ Las cuatro primeras son las **bravas** (o "matas"). Cartas del mismo puesto (dos
 - **Solo sube el que tiene el quiero**: si yo canté truco y vos quisiste, el próximo canto (retruco) es tuyo, no mío.
 - Se puede subir al toque al contestar: "¡Quiero retruco!" = acepto y subo.
 - Sin truco cantado, la mano vale 1.
-- Truco ganado suma lo que vale aunque te pases del total (a 14, un truco ganado te lleva a 16 = ganaste).
+- Truco ganado suma lo que vale aunque te pases del total (a 29, un truco ganado te lleva a 31 = ganaste).
 
 ### 1.6 Irse al mazo
 
@@ -206,9 +205,9 @@ Las cuatro primeras son las **bravas** (o "matas"). Cartas del mismo puesto (dos
 ### 3.3 La falta según el marcador
 
 - Si la falta te da el partido y tenés 29+, cantá la falta.
-- Si vas ganando cerca del final (12 a 6 a 15), la falta vale poco (3) y no arriesgás nada: es buen canto con tanto.
+- Si vas ganando cerca del final (27 a 18), la falta vale poco (3) y no arriesgás nada: es buen canto con tanto.
 - Si vas perdiendo por mucho, la falta es tu forma de volver: cantala con 30+, o como mentira cuando el otro tiró callado.
-- A 30, en las malas, la falta es el partido entero: solo con 31+ (o con 33, de cajón).
+- En las malas la falta vale 16 o más, casi el partido: solo con 31+ (o con 33, de cajón).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -230,7 +229,7 @@ Las cuatro primeras son las **bravas** (o "matas"). Cartas del mismo puesto (dos
 - Si tenés las dos más altas posibles de lo que queda, cantá y retrucá sin miedo.
 - **Retruco y vale cuatro:** dejá que la mano se desarrolle. De entrada, solo con bravas. Nada de vale cuatro con
   un 2 y un 3: es muy poco. Con la primera ganada y la carta más alta que queda, sí.
-- A **un punto de ganar** (14 a 15): no cantes truco. Si el otro te retruca y gana, se lleva 3 y te da vuelta.
+- A **un punto de ganar** (29 de 30): no cantes truco. Si el otro te retruca y gana, se lleva 3 y te da vuelta.
   Jugá callado: cualquier mano ganada te da el partido.
 - **OBLIGACIÓN:** si el rival está a un punto de ganar, el que va abajo TIENE que cantar truco aunque no tenga nada.
   Si no lo quiere, sumás 1; si lo quiere, igual ganaba con cualquier mano. No cantarlo es regalar.

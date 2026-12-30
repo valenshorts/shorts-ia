@@ -2,9 +2,11 @@
 de pica pica... toda la interfaz, las cartas y eso").
 
 Las funciones no se copian a mano: se leen de prueba4/montaje6.py y se ejecutan adentro de montaje_duelo.py. Así, lo que se
-corrija allá sale igual acá. Lo único distinto es lo que obliga ser dos y jugar a 15:
+corrija allá sale igual acá. Lo único distinto es lo que obliga ser dos:
 - un panel por lado, a la misma altura, en vez de la fila que le tocaba a cada uno en la mesa de seis;
-- la libreta con una cara por columna, tres cuadraditos y sin la raya de malas y buenas (a 15 no lleva, pedido 16/12);
+- la libreta con una cara por columna. A 30 (30/12, Valentín: todos los partidos) es la del pica pica, con la raya de malas y buenas (en
+  el video acostado, más compacta: no puede llegar a la cara del de la derecha);
+  a 15 lleva tres cuadraditos y sin la raya (pedido 16/12);
 - los carteles sin "PICA PICA n DE 3" ni nombre de equipo.
 """
 import ast, os
@@ -50,8 +52,15 @@ def aplicar(M):
     a = f["anotador"]
     a = _cambio(a, "for j_, q_ in enumerate(EQUIPOS[eq]):        # las tres caras del equipo\n                ic = icono(q_, 24)\n                im.alpha_composite(ic, (int(cx - 39 + j_ * 26), 12))",
                 "for q_ in EQUIPOS[eq]:\n                ic = icono(q_, 30)\n                im.alpha_composite(ic, (int(cx - ic.width / 2), 9))")
-    a = _cambio(a, "        ym = 50 + 3 * 40 + 8\n        d.line((12, ym, AW - 16, ym), fill=TINTA + (255,), width=2)\n", "")
-    a = _cambio(a, "for g in range(7):", "for g in range(3):")
+    if M.P["a"] <= 15:
+        a = _cambio(a, "        ym = 50 + 3 * 40 + 8\n        d.line((12, ym, AW - 16, ym), fill=TINTA + (255,), width=2)\n", "")
+        a = _cambio(a, "for g in range(7):", "for g in range(3):")
+    elif V: g["AH"] = 404          # el alto de la libreta de montaje6.py
+    else:          # acostado, con los siete cuadraditos a ese tamaño le tapaba la cara al de la derecha: los mismos, más juntos
+        g["AH"] = 290
+        a = _cambio(a, "ym = 50 + 3 * 40 + 8", "ym = 50 + 3 * 28 + 5")
+        a = _cambio(a, "sz = 26", "sz = 20")
+        a = _cambio(a, "50 + 21 + g * 40 + (16 if g >= 3 else 0)", "50 + 14 + g * 28 + (10 if g >= 3 else 0)")
     g["_anot_base"] = None; exec(a, g)
     if not V: g["ANCHO_SUBT"] = min(g["ANCHO_SUBT"], int(2 * min(M.CX - M.rect_panel("claude")[2], M.rect_panel("gpt")[0] - M.CX)) - 16)      # los paneles van abajo: el subtítulo no los toca
     motivos(M)

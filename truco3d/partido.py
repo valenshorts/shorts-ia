@@ -688,7 +688,7 @@ def partido(a=15, semilla=None, cerebro=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--a", type=int, default=15, choices=(15, 30))
+    ap.add_argument("--a", type=int, default=30, choices=(15, 30))
     ap.add_argument("--semilla", type=int)
     ap.add_argument("--salida")
     ap.add_argument("--sin-cerebro", action="store_true", help="la IA vieja de umbrales")
