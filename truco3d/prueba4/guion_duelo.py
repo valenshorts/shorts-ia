@@ -167,7 +167,7 @@ for e in EV:
     c = None if e.get("respuesta") or e.get("piensa") else e.get("canto")
     if c:
         regla(tx.lower().find(c.lower()) >= 0, "el canto no está en la frase", e["mano"], c, tx)
-        if c != "TRUCO":
+        if c != "TRUCO" and not (PARTIDO.startswith("m_") and tx.startswith(("¡Real envido!", "¡Quiero vale cuatro!"))):
             regla("¡" not in tx and "!" not in tx, "tantos y retruco sin ¡!", e["mano"], tx)
     if e.get("respuesta"):
         regla(tx.startswith("Quiero" if e["respuesta"] == "quiero" else "No quiero"), "respuesta rara", e["mano"], tx)

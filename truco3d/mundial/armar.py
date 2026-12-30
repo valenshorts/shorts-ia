@@ -2,7 +2,7 @@
 contadores de los ocho partidos, el relato y los carteles de cada grupo; el sonido se mezcla todo junto.
   python3 armar.py <carpeta de renders> salida.mp4            EPISODIO=guion_muestra (de ahí sale ORDEN)
   python3 armar.py <carpeta de renders> cuadros 2,8,20 dir    cuadros sueltos para revisar
-Piezas de ORDEN: ("plano", nombre, extra) ("mano", clip, extra) ("tablero", seg, extra) ("tablas", seg, extra). extra: relato=[(t, seg, texto)], grupo="A", avance=0.6"""
+Piezas de ORDEN: ("plano", nombre, extra) ("mano", clip, extra) ("tablero", seg, extra) ("tablas", seg, extra). extra: relato=[(t, seg, texto)], grupo="A", avance=(manos al empezar, manos al terminar) en el tablero"""
 import json, math, os, subprocess as sp, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -27,8 +27,8 @@ def cara(k, s, borde=(255, 255, 255)):
 
 
 def marcador(pid, u):
-    """(puntos, puntos, ¿terminó?) de un partido cuando va por la fracción u de sus manos."""
-    ms = JU[pid]["manos"]; n = int(u * len(ms) + 1e-6); m = ms[min(n, len(ms)) - 1]["marcador"] if n else {"A": 0, "B": 0}; return m["A"], m["B"], n >= len(ms)
+    """(puntos, puntos, ¿terminó?) de un partido con u manos jugadas. El reloj es uno solo para las ocho mesas: una mano por vez en todas."""
+    ms = JU[pid]["manos"]; n = int(u + 1e-6); m = ms[min(n, len(ms)) - 1]["marcador"] if n else {"A": 0, "B": 0}; return m["A"], m["B"], n >= len(ms)
 
 
 _tira = {}
@@ -144,7 +144,7 @@ def cuadro(PZ, TOT, nf):
             d.text((W / 2, y), "MUNDIAL DE TRUCO", font=F("negra", int(140 * s)), fill=(255, 214, 90), anchor="mm", stroke_width=10, stroke_fill=NOCHE); d.text((W / 2, y + 112), "DE INTELIGENCIAS ARTIFICIALES", font=F("negra", 52), fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=NOCHE); o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o)
         if e.get("grupo"): cartel_grupo(im, e["grupo"], u, p["d"])
     elif p["tipo"] == "mano":
-        im = cuadro_mano(p, f).convert("RGBA"); av = e.get("avance", p["n"] / len(JU[p["pid"]]["manos"])); sc = {q["id"]: marcador(q["id"], av) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
+        im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; sc = {q["id"]: marcador(q["id"], av) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
         for tp, n in p["plan"]["puntos"]:
             if u >= tp + 0.5: s = n
         sc[p["pid"]] = (s["A"], s["B"], max(s.values()) >= 30); tira(im, sc, p["pid"])
