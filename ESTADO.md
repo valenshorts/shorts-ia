@@ -1,17 +1,16 @@
-# Estado automático (29/12 21:13)
+# Estado automático (29/12 21:58)
 
-**Próximo id libre: 267**  ·  próximo día libre en YouTube: 2027-01-01
+**Próximo id libre: 270**  ·  próximo día libre en YouTube: 2027-01-01
 
 ## YouTube
-Programados: 29/12: 21:30 246; 30/12: 09:30 242, 12:00 217, 14:30 243, 19:00 212, 21:30 213; 31/12: 09:30 216, 12:00 215, 14:30 245
+Programados: 30/12: 09:30 242, 12:00 217, 14:30 243, 19:00 212, 21:30 213; 31/12: 09:30 216, 12:00 215, 14:30 245
 En cola sin subir: 41 (29/12: 247; 30/12: 248; 31/12: 244, 233; 01/01: 225, 262; 02/01: 230, 227, 263; 03/01: 234, 229, 264; 04/01: 224, 232; 05/01: 228, 231, 252, 171; 06/01: 235, 226, 253, 174; 07/01: 218, 249, 256, 184; 08/01: 219, 250, 255, 173; 09/01: 251, 258, 152; 10/01: 257, 148; 11/01: 260, 151; 12/01: 259, 146; 13/01: 254; 14/01: 261)
 En pausa (no salen): 177
 Hay material hasta el 15/01 (17 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), solitario_george (265), tordo (266)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), solitario_george (265), tordo (266), absurdo_lunes (267), absurdo_ruben (268), absurdo_estufa (269)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 29/12: 21:30 tigre
 - 30/12: 13:00 elefante | 19:00 lobo_marino | 21:30 toro
 - 31/12: 13:00 chancho | 19:00 pulpo_paul | 21:30 balano
 - 01/01: 13:00 **vacío** | 19:00 cucaracha_nueva | 21:30 **vacío**
@@ -22,14 +21,14 @@ No publicar nunca: 135, 136, 140
 Huecos en los próximos 8 días: 10
 
 ## Otras colas
-Instagram: 2 en cola (227, 228)
-TikTok (borradores del workflow): 2 sin mandar
+Instagram: 3 en cola (227, 228, 229)
+TikTok (borradores del workflow): 3 sin mandar
 ElevenLabs: quedan 28,713 de 121,312 caracteres (~44 videos) hasta el 08/01  (leído 29/12 16:52)
 Más pedidos por los seguidores: tigre (1)  (ranking_pedidos)
 Pedidos de seguidores sin hacer: 7 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta; Erikamelina-n1v: Bue por que nos bardes la cdtm; LuisCorrado-f6z: Pendejo tu voludo por que tu eres humano; susanacepeda7429: Yo supongo que la de afuera por que tiene el telef
 
 ## Corridas de GitHub (48 h)
-Fallaron: Papel nuevo (12-29T21:36), Historias de Instagram (12-29T21:19)
+Fallaron: Papel nuevo (12-29T21:36)
 
 ## Notas (canal.py nota)
 1. 29/12 FIJA TikTok por API: Valentín tiene que agregar user.info.stats y video.list en developers.tiktok.com y reconectar con el workflow "TikTok".
@@ -48,3 +47,4 @@ Fallaron: Papel nuevo (12-29T21:36), Historias de Instagram (12-29T21:19)
 14. 29/12 29/12 George (265) y el tordo (266): grabados, armados, control OK y con miniatura. ESPERAN OK de Valentin (no encolar). Propuesto: TikTok 3/1 y 4/1 19:00; YouTube e Instagram 13/1 y 14/1. Los lleva Duet.
 15. 29/12 29/12 Subtitulo viejo en la cola de YouTube/IG: 252, 254, 256, 258 y 260 ya rehechos en demo/plugin/<c>/video.mp4 (falta copiarlos a manual/ con el OK de Valentin); sin rehacer 247 248 244 233 230 227 229 224 231 215 235 249 251. No reemplazar sin su OK. Los lleva Duet.
 16. 29/12 29/12 Absurdos 244, 262, 263 y 264 publicados en la cola con el subtítulo de la estrella de mar (31/12, 1/1, 2/1, 3/1). Quedan 12 guiones en reglas/consejos_guiones.md, sin grabar.
+17. 29/12 Absurdos 267 lunes, 268 Ruben y 269 Estufa: grabados, armados, control OK y con miniatura. ESPERAN OK de Valentin (no encolar). Propuesto: solo YouTube, 4/1, 5/1 y 6/1. Con el OK: canal.py publicar absurdo_lunes absurdo_ruben absurdo_estufa. Quedan 9 guiones en reglas/consejos_guiones.md.
