@@ -16,9 +16,10 @@ Valentín aprobó usarla en todos los proyectos el 29/12/2026. Es una **Tesla T4
    (el permiso de Drive lo da Valentín): si se corta, el mismo comando sigue donde quedó.
 
 ## Partidos de truco
-Celda única: `!curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/truco_colab.sh | bash -s todo PARTIDO RAMA` (`muestra` en vez de `todo` = 4 segundos de prueba).
+Celda única: `!curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/truco_colab.sh | bash -s todo PARTIDO RAMA` (`muestra` en vez de `todo` = unos 4 segundos de prueba).
 **Medido el 29/12** con GEMINI3 (316 s, 9.479 cuadros, 1600 de ancho, 14 muestras): 1,1 s por cuadro con dos Blender a la vez y 2 con uno; GitHub, 26 s por máquina. La imagen sale igual.
-Montaje: 90 s cada 4 s de video (Colab tiene 2 núcleos). Entero: unas 4 horas (cálculo) contra 4 h 53 en GitHub con 14 máquinas. Se corta en 20 bloques y sigue donde quedó.
+Montaje: 90 s cada 4 s de video (Colab tiene 2 núcleos). Entero: unas 4 horas (cálculo) contra 4 h 53 en GitHub con 14 máquinas. Va en 20 bloques y sigue donde quedó.
+**30/12, primer intento con HAIKU1:** se cortó a los 15 min por un error del bloque (ya arreglado) y, al terminar la celda, la máquina se desconectó y pidió «No soy un robot»: sin Valentín ahí no se retoma. Falta un partido entero real.
 El mp4 sale con el panel de archivos de Colab (`/content/truco_sal/PARTIDO/`) o por Drive; en las celdas no van claves, así que no se sube solo a GitHub.
 
 ## Límites

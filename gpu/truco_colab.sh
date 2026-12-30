@@ -2,7 +2,7 @@
 # Partidos de truco (truco3d/duo/partido.py) en la placa gratis de Colab. Se pega en una celda, con el partido y la rama donde están sus voces:
 #   !curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/truco_colab.sh | bash -s medir gemini3 main
 #   medir   40 cuadros repartidos por todo el partido, misma calidad que GitHub: dice los segundos por cuadro y cuánto tardaría entero
-#   muestra 4 segundos (80 a 84) de punta a punta y un cuadro terminado, para mirar un lugar nuevo antes del largo
+#   muestra un 1/80 del partido (unos 4 segundos, al cuarto del video) de punta a punta y un cuadro terminado, para mirar un lugar nuevo antes del largo
 #   todo    el partido entero, en 20 bloques. El mismo comando sigue donde quedó. Con Drive montado (from google.colab import drive;
 #           drive.mount('/content/drive')) sigue aunque se haya perdido la máquina: guarda ahí cada bloque y el video final
 set -eo pipefail
@@ -28,11 +28,11 @@ medir)
     s=$(( $(date +%s) - t )); grep -hE '^PLACA|^SIN|Error:|Traceback|cuadros en' $SAL/log$P*.txt || true
     echo "CON $P BLENDER: $(ls $SAL/a | wc -l) cuadros en $s s con el arranque"
   done; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader; echo "TOTAL DEL PARTIDO: $N cuadros. LISTO" ;;
-muestra)      # el camino entero con 4 segundos del partido (80 a 84): sirve para probar un lugar nuevo antes del render largo
+muestra)      # el camino entero con un 1/80 del partido: sirve para probar un lugar nuevo antes del render largo
   export SAL=/content/truco_muestra; rm -rf $SAL; mkdir -p $SAL; h() { echo "$1: $(( $(date +%s) - t )) s"; t=$(date +%s); }; t=$(date +%s)
-  B fondos 0/1 | grep -E "$VER"; h "fondos"; REHACER=2380-2459 B actores 0/1 | grep -E "$VER" & REHACER=2460-2540 B actores 0/1 | grep -E "$VER" & wait; h "161 cuadros"
+  B fondos 0/1 | grep -E "$VER"; h "fondos"; B actores 40/160 | grep -E "$VER" & B actores 41/160 | grep -E "$VER" & wait; h "$(ls $SAL/a | wc -l) cuadros"
   B retratos | grep -E "$VER" || true; h "retratos"; pip install -q pillow numpy; t=$(date +%s)
-  R="python3 truco3d/duo/partido.py $V $SAL"; $R montar 20/79; h "montar 4 s de video"; $R cuadros 82.95; ls $SAL $SAL/control; echo LISTO ;;
+  R="python3 truco3d/duo/partido.py $V $SAL"; $R montar 20/80; h "montar un 1/80 del video"; X=$(B probar 1000/1001 | grep -oE "^[0-9.]+ s," | cut -d" " -f1); $R cuadros $(python3 -c "print(round($X/4+1,2))"); ls $SAL $SAL/control; echo LISTO ;;
 todo)
   D=${DRIVE:-/content/drive/MyDrive}; if [ -d "$D" ]; then D=$D/truco_colab/$PARTIDO; mkdir -p "$D"; cp -n "$D"/*.p*.mp4 "$SAL"/ 2>/dev/null || true; echo "guarda en Drive: $D"; else D=; echo "SIN DRIVE: si la máquina se corta, se empieza de cero"; fi
   T0=$(date +%s); pip install -q pillow numpy; R="python3 truco3d/duo/partido.py $V $SAL"
@@ -49,7 +49,7 @@ todo)
   done
   $R unir 40; [ -z "$D" ] || cp "$SAL/$PARTIDO.mp4" "$D"/; ls -la "$SAL/$PARTIDO.mp4"; echo "LISTO en $(( ($(date +%s) - T0) / 60 )) min" ;;
 remontar)     # solo para medir el montaje de la muestra
-  export SAL=/content/truco_muestra; t=$(date +%s); python3 truco3d/duo/partido.py $V $SAL montar 20/79; echo "montar 4 s de video: $(( $(date +%s) - t )) s"; ls -la $SAL/*.p20.mp4
+  export SAL=/content/truco_muestra; t=$(date +%s); python3 truco3d/duo/partido.py $V $SAL montar 20/80; echo "montar un 1/80 del video: $(( $(date +%s) - t )) s"; ls -la $SAL/*.p20.mp4
   ffmpeg -hide_banner -i $SAL/$PARTIDO.mp4.p20.mp4 2>&1 | grep Video ;;
 *) sed -n 2,7p "$0" 2>/dev/null; exit 1 ;;
 esac
