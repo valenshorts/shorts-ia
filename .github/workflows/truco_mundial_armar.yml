@@ -22,7 +22,7 @@ jobs:
         run: |
           set -eo pipefail; set -a; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r sal
           for n in $RUN; do gh run download $n -R ${{ github.repository }} -D z/$n; for d in z/$n/*/; do cp -r $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
-          for c in $CLIPS; do truco3d/mundial/lote.sh $c plan >/dev/null; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$c.$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { tail -20 /tmp/$c.*.log; exit 1; }; done; ls r/$c | head; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../$c.mp4); done
+          for c in $CLIPS; do truco3d/mundial/lote.sh $c plan >/dev/null; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$c.$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { for l in /tmp/$c.*.log; do tail -n 20 $l; done; exit 1; }; done; ls r/$c | head; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../$c.mp4); done
           python3 truco3d/mundial/armar.py r sal/$NOMBRE.mp4
           for k in entrada grupo_A grupo_B grupo_C grupo_D; do [ ! -f r/planos/${k}_0000.jpg ] || ffmpeg -y -loglevel error -r 30 -i r/planos/${k}_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p sal/plano_$k.mp4; done
           cp r/*.mp4 sal/ || true; ls -la sal

@@ -296,7 +296,8 @@ def base(nf):
     vivo = os.environ["LUGAR"] == "salon"
     if not vivo and r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
     if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez
-        a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
+        if not os.path.exists(f"{SAL}/a/a{f:05d}.png") and f >= int(TOTAL * FPS) - 3: f = max(k for k in range(f - 3, f) if os.path.exists(f"{SAL}/a/a{k:05d}.png"))          # el total cambia un cuadro según los fps del video
+    a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
         if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
         im = (fondo_vivo(hora, cam, t) if vivo else _F[r]).copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
     im = _B["im"]; s = M.seg_en(nf / M.FPS); z = acerca(nf / M.FPS)
