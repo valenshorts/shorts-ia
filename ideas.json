@@ -6667,6 +6667,29 @@
     "solo_youtube": true
   },
   {
+    "id": "268",
+    "title": "Servicio técnico de tu vida",
+    "yt_title": "Llamaste al servicio técnico de tu vida ☎️",
+    "narration": "Gracias por llamar, pelotudo. Este es el servicio técnico de tu vida. Si se te cayó el pelo, marque uno. Si apareció en la sopa, marque dos. Para hablar con tu ex, marque tres. Ella no quiere. Para hablar con un humano, relinche. Su relincho es muy importante para nosotros. Tiene noventa caballos adelante. Ahora lo atiende un caballo. Se llama Rubén. Es el gerente. Rubén revisó tu caso: no es una falla, zapallo. Venís así de fábrica.",
+    "scenes": [
+      {
+        "image": "cartoon servicio técnico de tu vida"
+      }
+    ],
+    "tags": [
+      "contestador",
+      "servicio técnico",
+      "caballo",
+      "humor argentino"
+    ],
+    "playlist": "Curiosidades",
+    "highlight": [],
+    "question": "¿Qué opción marcás vos?",
+    "desde": "2027-01-05",
+    "descripcion": "Su relincho es muy importante para nosotros. En breve lo atiende Rubén, el gerente.",
+    "solo_youtube": true
+  },
+  {
     "id": "171",
     "title": "El koala de bebé come caca de su mamá",
     "yt_title": "El koala de bebé come caca de su mamá 🐨",
