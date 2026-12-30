@@ -1,0 +1,247 @@
+{
+ "id": "268",
+ "title": "Servicio técnico de tu vida",
+ "nota": "Absurdo, versión rápida (29/12).",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Gracias por llamar, pelotudo. Este es el servicio técnico de tu vida."
+  },
+  {
+   "key": "pelo",
+   "text": "Si se te cayó el pelo, marque uno. Si apareció en la sopa, marque dos."
+  },
+  {
+   "key": "ex",
+   "text": "Para hablar con tu ex, marque tres. Ella no quiere."
+  },
+  {
+   "key": "humano",
+   "text": "Para hablar con un humano, relinche."
+  },
+  {
+   "key": "espera",
+   "text": "Su relincho es muy importante para nosotros. Tiene noventa caballos adelante."
+  },
+  {
+   "key": "ruben",
+   "text": "Ahora lo atiende un caballo. Se llama Rubén. Es el gerente."
+  },
+  {
+   "key": "cierre",
+   "text": "Rubén revisó tu caso: no es una falla, zapallo. Venís así de fábrica."
+  }
+ ],
+ "keywords": [
+  "pelo",
+  "ex",
+  "relinche",
+  "caballos",
+  "Rubén",
+  "fábrica"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Servicio técnico de tu vida",
+  "yt_title": "Llamaste al servicio técnico de tu vida ☎️",
+  "narration": "Gracias por llamar, pelotudo. Este es el servicio técnico de tu vida. Si se te cayó el pelo, marque uno. Si apareció en la sopa, marque dos. Para hablar con tu ex, marque tres. Ella no quiere. Para hablar con un humano, relinche. Su relincho es muy importante para nosotros. Tiene noventa caballos adelante. Ahora lo atiende un caballo. Se llama Rubén. Es el gerente. Rubén revisó tu caso: no es una falla, zapallo. Venís así de fábrica.",
+  "scenes": [
+   {
+    "image": "cartoon servicio técnico de tu vida"
+   }
+  ],
+  "tags": [
+   "contestador",
+   "servicio técnico",
+   "caballo",
+   "humor argentino"
+  ],
+  "playlist": "Curiosidades",
+  "highlight": [],
+  "question": "¿Qué opción marcás vos?",
+  "desde": "2027-01-05",
+  "descripcion": "Su relincho es muy importante para nosotros. En breve lo atiende Rubén, el gerente.",
+  "solo_youtube": true
+ },
+ "formato": "consejo"
+}

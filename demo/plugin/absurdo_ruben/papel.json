@@ -1,0 +1,28 @@
+{
+ "corto": "rube",
+ "claves": [
+  "pelo",
+  "ex",
+  "relinche",
+  "caballos",
+  "Rubén",
+  "fábrica"
+ ],
+ "libs": [
+  "cons",
+  "cons2",
+  "micr",
+  "absu",
+  "absp"
+ ],
+ "tema": "18702340",
+ "frenadas": [
+  [
+   "Ella",
+   2,
+   -0.05,
+   3,
+   0
+  ]
+ ]
+}
