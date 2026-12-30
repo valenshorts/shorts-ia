@@ -288,7 +288,7 @@ def base(nf):
     """Fondo + jugadores de ese cuadro, con la cámara empujando despacio."""
     import montaje1v1 as V
     from PIL import Image
-    t = nf / M.FPS; f = min(int(t * FPS), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
+    t = nf / M.FPS; f = min(int(t * FPS + 1e-6), int(TOTAL * FPS) - 1); t = f / FPS; i, (t0, cam, hora) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL
     r = f"{SAL}/f/fondo_{hora}_{cam}.png"
     if r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
     if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez

@@ -2,10 +2,11 @@
 # Partidos de truco (truco3d/duo/partido.py) en la placa gratis de Colab. Se pega en una celda, con el partido y la rama donde están sus voces:
 #   !curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/truco_colab.sh | bash -s medir gemini3 main
 #   medir   40 cuadros repartidos por todo el partido, misma calidad que GitHub: dice los segundos por cuadro y cuánto tardaría entero
-#   todo    fondos, jugadores, retratos, montaje y video final. Si se corta, el mismo comando sigue donde quedó mientras viva la máquina
-# SAL=/content/drive/MyDrive/truco deja todo en Drive (hay que montarlo antes). PROC=2 usa dos Blender a la vez.
+#   muestra 4 segundos (80 a 84) de punta a punta y un cuadro terminado, para mirar un lugar nuevo antes del largo
+#   todo    el partido entero, en 20 bloques. El mismo comando sigue donde quedó. Con Drive montado (from google.colab import drive;
+#           drive.mount('/content/drive')) sigue aunque se haya perdido la máquina: guarda ahí cada bloque y el video final
 set -eo pipefail
-MODO=$1; export PARTIDO=$2; REF=${3:-main}; PROC=${PROC:-2}; T=/content/truco; SAL=${SAL:-/content/truco_sal}/$PARTIDO
+MODO=$1; export PARTIDO=$2; REF=${3:-main}; T=/content/truco; SAL=${SAL:-/content/truco_sal}/$PARTIDO
 export ANCHO=1600 MUESTRAS=14
 export CODEC="-c:v h264_nvenc -preset p6 -rc vbr -cq 19 -b:v 0"      # el video lo comprime la placa, no el procesador
 [ -x /content/b5/blender ] || curl -fsSL https://raw.githubusercontent.com/valenshorts/shorts-ia/main/gpu/preparar.sh | bash
@@ -33,12 +34,20 @@ muestra)      # el camino entero con 4 segundos del partido (80 a 84): sirve par
   B retratos | grep -E "$VER" || true; h "retratos"; pip install -q pillow numpy; t=$(date +%s)
   R="python3 truco3d/duo/partido.py $V $SAL"; $R montar 20/79; h "montar 4 s de video"; $R cuadros 82.95; ls $SAL $SAL/control; echo LISTO ;;
 todo)
-  p() { for i in $(seq 0 $((PROC-1))); do B $1 $i/$PROC | grep -E "$VER" & done; wait; }
-  p fondos; p actores; N=$(B probar 1000/1001 | grep -oE '[0-9]+ cuadros' | cut -d' ' -f1); H=$(ls "$SAL/a" | wc -l)
-  [ "$H" = "$N" ] || { echo "FALTAN CUADROS: $H de $N. Correr lo mismo de nuevo"; exit 1; }
-  B retratos | grep -E "$VER" || true
-  pip install -q pillow numpy; R="python3 truco3d/duo/partido.py $V $SAL"
-  for i in 0 1; do $R montar $i/2 & done; wait; $R unir 2; ls -la "$SAL/$PARTIDO.mp4"; echo LISTO ;;
+  D=${DRIVE:-/content/drive/MyDrive}; if [ -d "$D" ]; then D=$D/truco_colab/$PARTIDO; mkdir -p "$D"; cp -n "$D"/*.p*.mp4 "$SAL"/ 2>/dev/null || true; echo "guarda en Drive: $D"; else D=; echo "SIN DRIVE: si la máquina se corta, se empieza de cero"; fi
+  T0=$(date +%s); pip install -q pillow numpy; R="python3 truco3d/duo/partido.py $V $SAL"
+  B probar 1000/1001 | grep -E "$VER" || true
+  p() { B $1 $2 | grep -E 'cuadros en|^fondo|^SIN|Error|Traceback' || true; }
+  ls "$SAL"/f/*.png >/dev/null 2>&1 && [ -f "$SAL/fondos_ok" ] || { p fondos 0/2 & p fondos 1/2 & wait; touch "$SAL/fondos_ok"; }
+  ls "$SAL"/ret_*.png >/dev/null 2>&1 || p retratos 0/1
+  for b in $(seq 0 2 38); do c=$((b+1)); x=$(printf '%02d' $b); y=$(printf '%02d' $c)      # 20 bloques: cada uno queda hecho video apenas termina
+    [ -f "$SAL/ok$x" ] || { [ -n "$D" ] && [ -f "$D/ok$x" ]; } && { echo "bloque $x: ya estaba"; continue; }
+    p actores $b/40 & p actores $c/40 & wait
+    $R montar $b/40 & P1=$!; $R montar $c/40 & P2=$!; wait $P1; wait $P2
+    touch "$SAL/ok$x"; [ -z "$D" ] || { cp "$SAL"/$PARTIDO.mp4.p{$x,$y}.mp4 "$D"/; touch "$D/ok$x"; }
+    echo "BLOQUE $((b/2+1)) de 20 listo a los $(( ($(date +%s) - T0) / 60 )) min"
+  done
+  $R unir 40; [ -z "$D" ] || cp "$SAL/$PARTIDO.mp4" "$D"/; ls -la "$SAL/$PARTIDO.mp4"; echo "LISTO en $(( ($(date +%s) - T0) / 60 )) min" ;;
 remontar)     # solo para medir el montaje de la muestra
   export SAL=/content/truco_muestra; t=$(date +%s); python3 truco3d/duo/partido.py $V $SAL montar 20/79; echo "montar 4 s de video: $(( $(date +%s) - t )) s"; ls -la $SAL/*.p20.mp4
   ffmpeg -hide_banner -i $SAL/$PARTIDO.mp4.p20.mp4 2>&1 | grep Video ;;
