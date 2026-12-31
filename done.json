@@ -1281,8 +1281,7 @@
     "youtube_id": "290SJ9JAHTE",
     "date": "2026-12-30",
     "style": "manual",
-    "publish_at": "2026-12-31T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-31T00:30:00Z"
   },
   "216": {
     "title": "La ballena azul: lengua de elefante y caca naranja",
@@ -1330,6 +1329,14 @@
     "date": "2027-01-01",
     "style": "manual",
     "publish_at": "2027-01-01T15:00:00Z",
+    "comment_pending": true
+  },
+  "227": {
+    "title": "El conejo se come su propia caca directo del culo",
+    "youtube_id": "GIKH8MeQMAo",
+    "date": "2027-01-01",
+    "style": "manual",
+    "publish_at": "2027-01-01T17:30:00Z",
     "comment_pending": true
   }
 }
