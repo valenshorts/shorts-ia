@@ -1,5 +1,6 @@
 """Control de una sede sin renderizar (segundos). Correrlo dos veces: antes y después de corregir.
   python3 revisar_sede.py plaza      carteles tapados o cortados en las tomas y en el recorrido, y si algo tapa a un jugador, las cartas o el número en cada mesa
+  python3 revisar_sede.py plaza carteles | mesas      una sola de las dos partes
   Las cámaras de mesa son las del motor de los partidos (duo/mesa.py CAMS), corridas a cada mesa."""
 import sys, collections
 import sedes as S
@@ -65,5 +66,8 @@ def traslados(sede):
     print(f"traslados: {n * (n - 1)}, {'libres' if not mal else str(len(mal)) + ' choques: ' + str(sorted(mal)[:8])}")
 
 
-revisar(sys.argv[1]); mesas(sys.argv[1])
-if sys.argv[1] != "cancha": traslados(sys.argv[1])
+if len(sys.argv) < 3 or sys.argv[2] == "carteles": revisar(sys.argv[1])
+else: S.preparar(sys.argv[1])
+if len(sys.argv) < 3 or sys.argv[2] == "mesas":
+    mesas(sys.argv[1])
+    if sys.argv[1] != "cancha": traslados(sys.argv[1])

@@ -554,7 +554,7 @@ def estadio():
     publico(pts, (0, 0), rng, brillo=0.62, lleno=0.94); cel = mat("celular", (0, 0, 0), emis=((0.80, 0.90, 1.0), 22.0)); mo = esfera("cel", 1.0, (0, 0, 0), cel, nu=6, nv=4); ii = rng.choice(len(pts), 420, replace=False); c = np.array(pts)[ii]; c[:, :2] *= 1 - 0.35 / np.hypot(c[:, 0], c[:, 1])[:, None]; c[:, 2] += rng.uniform(0.75, 1.15, len(c)); copias("celulares", c, np.zeros((len(c), 3)), rng.uniform(0.018, 0.034, len(c)), [mo])
     anillo(13.52, 0.32, 0.95, 28, [([("MUNDIAL DE TRUCO", 0.5, 0.46, 0.95, DOR)],), ([("SEMIFINALES", 0.60, 0.46, 0.70, (255, 255, 255))], [(0.10, 0.5, 0.34, DOR)])], emis=0.9)
     # cubo de cuatro pantallas y estructura del techo
-    C = (0, 1.0, 6.4); caja("cubo", (4.5, 4.5, 2.7), C, gr, 0.04); caras = ([("SEMIFINALES", 0.5, 0.19, 0.24, DOR), ("DOS MESAS", 0.5, 0.52, 0.24, (255, 255, 255)), ("UN LUGAR EN LA FINAL", 0.5, 0.78, 0.17, (120, 190, 255))], [])
+    C = (0, 1.0, 6.4); caja("cubo", (4.5, 4.5, 2.7), C, gr, 0.04); caras = ([("SEMIFINALES", 0.5, 0.19, 0.24, DOR), ("DOS MESAS", 0.5, 0.52, 0.24, (255, 255, 255)), ("DOS LUGARES EN LA FINAL", 0.5, 0.78, 0.17, (120, 190, 255))], [])
     for k in range(4): a = k * math.pi / 2; x, y = C[0] + 2.27 * math.sin(a), C[1] - 2.27 * math.cos(a); cartel(4.4, 2.5, (x, y, C[2]), caras[k % 2], NOCHE, a, 1.7, emb=() if k % 2 == 0 else [(0.5, 0.5, 0.42, DOR)])
     o = cartel(4.4, 4.4, (C[0], C[1], 5.035), [], NOCHE, 0, 0.7, borde=DOR, emb=[(0.5, 0.5, 0.40, DOR)]); o.rotation_euler = (math.pi / 2, 0, 0)
     for z in (5.02, 7.78): [caja("led_c", (4.62 if s[0] == 0 else 0.05, 0.05 if s[0] == 0 else 4.62, 0.07), (C[0] + s[0] * 2.29, C[1] + s[1] * 2.29, z), led, 0.004) for s in ((0, -1), (0, 1), (-1, 0), (1, 0))]
@@ -678,8 +678,12 @@ def recorrido(sede, t):
 
 def traslado(sede, i, j, u):
     """La cámara viaja de la mesa i a la j (desde 0), de u = 0 a 1: sale de la toma "general" del motor, sube por encima de las cabezas y baja en la "general" de la otra. Las mesas no se mueven."""
-    xy = {"club": OCHO, "plaza": RONDA, "teatro": ARCO, "estadio": [(-2.2, 0.0), (2.2, 0.0)]}[sede]; (p, a, l) = T.CAMS["general"]; A, B = Vector((*xy[i], 0)), Vector((*xy[j], 0)); s = u * u * u * (u * (6 * u - 15) + 10); f = math.sin(math.pi * s); c = A.lerp(B, s)
-    return tuple(c + Vector(p) + Vector((0, -0.35 * f, 1.30 * f))), tuple(c + Vector(a) + Vector((0, 0.15 * f, -0.10 * f))), l + (26 - l) * f
+    xy = {"club": OCHO, "plaza": RONDA, "teatro": ARCO, "estadio": [(-2.2, 0.0), (2.2, 0.0)]}[sede]; (p, a, l) = T.CAMS["general"]; A, B = Vector((*xy[i], 0)), Vector((*xy[j], 0)); s = u * u * u * (u * (6 * u - 15) + 10); f = math.sin(math.pi * s); c = A.lerp(B, s); h = f
+    if sede == "plaza":          # la ronda tiene la copa y el mástil en el centro: si el viaje pasa cerca, la rodea
+        d = (B - A).normalized(); O = Vector((0, 3.6 + 3.0, 0)); k = max(0.0, min((B - A).length, (O - A).dot(d))); q = A + d * k - O; e = 2.3 - q.length
+        if e > 0: c += (q.normalized() if q.length > 0.05 else Vector((-d.y, d.x, 0))) * e * f
+        h = f ** 0.6 * 1.12
+    return tuple(c + Vector(p) + Vector((0, -0.35 * f, 1.30 * h))), tuple(c + Vector(a) + Vector((0, 0.15 * f, -0.10 * f))), l + (26 - l) * f
 
 
 _luz0 = {}
