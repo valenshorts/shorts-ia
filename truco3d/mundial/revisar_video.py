@@ -29,7 +29,7 @@ for i, r in enumerate(rep):
 print(f'CONGELADO  lo más largo: {peor[0] / fps:.2f} s, en el segundo {(peor[1] - peor[0]) / fps:.2f}')
 if 1 - rep.mean() < 0.9: mal.append('hay cuadros repetidos: no son 60 de verdad')
 if peor[0] / fps > 0.5: mal.append('imagen congelada')
-neg = np.flatnonzero(luz < 6)
+neg = np.flatnonzero(luz[:-30] < 6)          # el último medio segundo puede fundir a negro
 if len(neg): mal.append(f'cuadros negros, el primero a los {neg[0] / fps:.2f} s')
 salta = [i + 1 for i in range(1, len(dif) - 1) if dif[i] > 6 and dif[i + 1] > 6 and dif2[i] < min(dif[i], dif[i + 1]) * 0.4]     # va y vuelve en un cuadro
 if salta: mal.append(f'cuadros sueltos a los {[round(i / fps, 2) for i in salta[:8]]}')

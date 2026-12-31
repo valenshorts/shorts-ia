@@ -422,12 +422,13 @@ def leidas(ep): f = f"{AQUI}/lectura_{ep}.json"; return json.load(open(f)) if os
 
 def exigir(ep=None):
     """El bloqueo. Lo llaman el PDF, las voces y el render."""
-    ep = ep or os.environ["EPISODIO"]; ep = getattr(importlib.import_module(ep), "PRUEBA", ep)          # una prueba corta usa las manos de su episodio: se controla el episodio
+    ep = pide = ep or os.environ["EPISODIO"]; ep = getattr(importlib.import_module(ep), "PRUEBA", ep)          # una prueba corta usa las manos de su episodio: se controla el episodio
     if ep in VIEJOS: return
     MAL, LEER, _, _ = controlar(ep); ya = set(leidas(ep)); sin = [f for f, _ in LEER if f not in ya]
     for otro in ("controlar.py", "controlar_puntajes.py"):          # las otras dos cuentas, escritas aparte: tienen que dar lo mismo
         c = subprocess.run([sys.executable, f"{AQUI}/{otro}"], env={**os.environ, "EPISODIO": ep}, capture_output=True, text=True)
         if c.returncode: MAL.append((otro, (c.stdout + c.stderr)[-1500:]))
+    os.environ["EPISODIO"] = pide; sys.modules["clip"].EP = pide          # controlar() lo cambia, y los que se largan después (las partes del armado) armaban el episodio entero en vez de la prueba
     if MAL or sin: [print("  FALLA", *x) for x in MAL]; [print("  SIN LEER", f) for f in sin]; raise SystemExit(f"ÁRBITRO: {ep} no pasa ({len(MAL)} fallas, {len(sin)} frases sin leer). No se arma nada.")
     print(f"ÁRBITRO: {ep} aprobado, 0 fallas")
 
