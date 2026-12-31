@@ -1,0 +1,4423 @@
+{
+"a": 30,
+"semilla": 814753492,
+"ganador": "A",
+"final": {
+"A": 30,
+"B": 27
+},
+"manos": [
+{
+"n": 1,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"12b",
+"6e",
+"1e"
+],
+"deepseek": [
+"12e",
+"2e",
+"4c"
+],
+"gpt": [
+"5b",
+"6o",
+"4b"
+],
+"qwen": [
+"7b",
+"10c",
+"4o"
+],
+"gemini": [
+"3b",
+"7o",
+"11b"
+],
+"mistral": [
+"7c",
+"2o",
+"1b"
+]
+},
+"envido": {
+"claude": 27,
+"deepseek": 22,
+"gpt": 29,
+"qwen": 7,
+"gemini": 23,
+"mistral": 7
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "6e",
+"nombre": "6 de espada",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "12e",
+"nombre": "12 de espada",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.63,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.68
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 1,
+"B": 0
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 1
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 1
+}
+},
+{
+"n": 2,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2c",
+"1o",
+"11b"
+],
+"deepseek": [
+"3o",
+"6b",
+"3c"
+],
+"gpt": [
+"7c",
+"2b",
+"4b"
+],
+"qwen": [
+"1c",
+"6c",
+"12o"
+],
+"gemini": [
+"7b",
+"3b",
+"4c"
+],
+"mistral": [
+"5b",
+"10e",
+"12c"
+]
+},
+"envido": {
+"claude": 2,
+"deepseek": 6,
+"gpt": 26,
+"qwen": 27,
+"gemini": 30,
+"mistral": 5
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3o",
+"nombre": "3 de oro",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "11b",
+"nombre": "11 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "6b",
+"nombre": "6 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "1o",
+"nombre": "1 de oro",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2c",
+"nombre": "2 de copa",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.31
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 2
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 2
+}
+},
+{
+"n": 3,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"3c",
+"4b",
+"6o"
+],
+"deepseek": [
+"5o",
+"7b",
+"12c"
+],
+"gpt": [
+"2o",
+"4e",
+"6c"
+],
+"qwen": [
+"1c",
+"10b",
+"7e"
+],
+"gemini": [
+"11b",
+"12b",
+"4o"
+],
+"mistral": [
+"11e",
+"7o",
+"6b"
+]
+},
+"envido": {
+"claude": 6,
+"deepseek": 7,
+"gpt": 6,
+"qwen": 7,
+"gemini": 20,
+"mistral": 7
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "4b",
+"nombre": "4 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5o",
+"nombre": "5 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "7b",
+"nombre": "7 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "3c",
+"nombre": "3 de copa",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "6o",
+"nombre": "6 de oro",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.06
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 3
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 3
+}
+},
+{
+"n": 4,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"10o",
+"2o",
+"1o"
+],
+"deepseek": [
+"3c",
+"3b",
+"4e"
+],
+"gpt": [
+"3e",
+"10b",
+"7o"
+],
+"qwen": [
+"2e",
+"1e",
+"4o"
+],
+"gemini": [
+"11e",
+"4b",
+"1b"
+],
+"mistral": [
+"6e",
+"3o",
+"1c"
+]
+},
+"envido": {
+"claude": 23,
+"deepseek": 4,
+"gpt": 7,
+"qwen": 23,
+"gemini": 25,
+"mistral": 6
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3c",
+"nombre": "3 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "10o",
+"nombre": "10 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "4e",
+"nombre": "4 de espada",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "1o",
+"nombre": "1 de oro",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2o",
+"nombre": "2 de oro",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.24
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 4
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 1,
+"B": 4
+}
+},
+{
+"n": 5,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"3b",
+"12c",
+"1e"
+],
+"deepseek": [
+"7o",
+"2b",
+"11o"
+],
+"gpt": [
+"6b",
+"6c",
+"10e"
+],
+"qwen": [
+"10c",
+"12o",
+"11b"
+],
+"gemini": [
+"5b",
+"2c",
+"2o"
+],
+"mistral": [
+"12e",
+"6o",
+"11c"
+]
+},
+"envido": {
+"claude": 3,
+"deepseek": 27,
+"gpt": 6,
+"qwen": 0,
+"gemini": 5,
+"mistral": 6
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.99,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "envido_primero"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null,
+"primero": true
+},
+{
+"quien": "claude",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "truco_anulado"
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.98,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "QUIERO RETRUCO",
+"farol": false,
+"chance": 0.79,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "QUIERO VALE CUATRO",
+"farol": false,
+"chance": 0.95,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "quiero",
+"chance": 0.77,
+"viveza": null
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "12c",
+"nombre": "12 de copa",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "2b",
+"nombre": "2 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "11o",
+"nombre": "11 de oro",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "3b",
+"nombre": "3 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "1e",
+"nombre": "ancho de espada",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "al_mazo",
+"con": [
+"deepseek"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 1,
+"B": 5
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 4,
+"por": "truco",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 5,
+"B": 5
+}
+}
+],
+"ganador": "A",
+"valor": 4,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 5,
+"B": 5
+}
+},
+{
+"n": 6,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"12e",
+"5e",
+"3b"
+],
+"deepseek": [
+"10c",
+"6c",
+"11c"
+],
+"gpt": [
+"3e",
+"5b",
+"4o"
+],
+"qwen": [
+"6b",
+"4b",
+"3o"
+],
+"gemini": [
+"11b",
+"12c",
+"3c"
+],
+"mistral": [
+"2b",
+"11e",
+"1e"
+]
+},
+"envido": {
+"claude": 25,
+"deepseek": 26,
+"gpt": 5,
+"qwen": 30,
+"gemini": 23,
+"mistral": 21
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "10c",
+"nombre": "10 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "12e",
+"nombre": "12 de espada",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "5e",
+"nombre": "5 de espada",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "6c",
+"nombre": "6 de copa",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 2,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "11c",
+"nombre": "11 de copa",
+"baza": 3
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.12
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 5,
+"B": 6
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 6,
+"B": 6
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 6,
+"B": 6
+}
+},
+{
+"n": 7,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"12b",
+"2e",
+"3b"
+],
+"deepseek": [
+"10c",
+"12c",
+"5b"
+],
+"gpt": [
+"5c",
+"6e",
+"12e"
+],
+"qwen": [
+"7e",
+"3c",
+"11b"
+],
+"gemini": [
+"4o",
+"10e",
+"4e"
+],
+"mistral": [
+"2c",
+"3e",
+"12o"
+]
+},
+"envido": {
+"claude": 23,
+"deepseek": 20,
+"gpt": 26,
+"qwen": 7,
+"gemini": 24,
+"mistral": 3
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.85,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.15
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 7,
+"B": 6
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 7,
+"B": 6
+}
+},
+{
+"n": 8,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"6e",
+"12b",
+"3e"
+],
+"deepseek": [
+"5o",
+"2b",
+"11b"
+],
+"gpt": [
+"7c",
+"4e",
+"2c"
+],
+"qwen": [
+"6b",
+"10c",
+"1b"
+],
+"gemini": [
+"3b",
+"12c",
+"4o"
+],
+"mistral": [
+"12o",
+"7e",
+"11o"
+]
+},
+"envido": {
+"claude": 29,
+"deepseek": 22,
+"gpt": 29,
+"qwen": 27,
+"gemini": 4,
+"mistral": 20
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5o",
+"nombre": "5 de oro",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO Y TRUCO",
+"farol": false,
+"marca": null,
+"chance": 0.93
+},
+{
+"quien": "deepseek",
+"tipo": "respuesta_doble",
+"envido": false,
+"truco": false
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 8,
+"B": 6
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 9,
+"B": 6
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 9,
+"B": 6
+}
+},
+{
+"n": 9,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"10e",
+"10o",
+"6o"
+],
+"deepseek": [
+"12e",
+"12o",
+"5b"
+],
+"gpt": [
+"1c",
+"7e",
+"7b"
+],
+"qwen": [
+"1o",
+"12b",
+"7o"
+],
+"gemini": [
+"10c",
+"11b",
+"6c"
+],
+"mistral": [
+"2b",
+"3b",
+"4c"
+]
+},
+"envido": {
+"claude": 26,
+"deepseek": 5,
+"gpt": 7,
+"qwen": 28,
+"gemini": 26,
+"mistral": 25
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "10e",
+"nombre": "10 de espada",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "12e",
+"nombre": "12 de espada",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "6o",
+"nombre": "6 de oro",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "10o",
+"nombre": "10 de oro",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.11
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 10,
+"B": 6
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 7
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 7
+}
+},
+{
+"n": 10,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2e",
+"12b",
+"7c"
+],
+"deepseek": [
+"3b",
+"1c",
+"5c"
+],
+"gpt": [
+"5e",
+"12c",
+"2o"
+],
+"qwen": [
+"10c",
+"7e",
+"2b"
+],
+"gemini": [
+"3c",
+"10o",
+"1b"
+],
+"mistral": [
+"1e",
+"1o",
+"3e"
+]
+},
+"envido": {
+"claude": 7,
+"deepseek": 26,
+"gpt": 5,
+"qwen": 7,
+"gemini": 3,
+"mistral": 24
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5c",
+"nombre": "5 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "7c",
+"nombre": "7 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.9,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "quiero",
+"chance": 0.37,
+"viveza": null
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "12b",
+"nombre": "12 de basto",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "1c",
+"nombre": "1 de copa",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 2,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3b",
+"nombre": "3 de basto",
+"baza": 3
+},
+{
+"quien": "claude",
+"tipo": "al_mazo",
+"con": [
+"claude"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 10,
+"B": 8
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 2,
+"por": "truco",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 10,
+"B": 10
+}
+}
+],
+"ganador": "B",
+"valor": 2,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 10,
+"B": 10
+}
+},
+{
+"n": 11,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"12o",
+"2e",
+"10o"
+],
+"deepseek": [
+"10b",
+"10e",
+"2b"
+],
+"gpt": [
+"7o",
+"5e",
+"5o"
+],
+"qwen": [
+"2o",
+"2c",
+"1b"
+],
+"gemini": [
+"12c",
+"7c",
+"11o"
+],
+"mistral": [
+"4o",
+"10c",
+"3o"
+]
+},
+"envido": {
+"claude": 20,
+"deepseek": 22,
+"gpt": 32,
+"qwen": 2,
+"gemini": 27,
+"mistral": 27
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "12o",
+"nombre": "12 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "2b",
+"nombre": "2 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "10b",
+"nombre": "10 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2e",
+"nombre": "2 de espada",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "10o",
+"nombre": "10 de oro",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.1
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 11
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 11
+}
+},
+{
+"n": 12,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"5o",
+"1c",
+"1o"
+],
+"deepseek": [
+"3o",
+"12c",
+"2c"
+],
+"gpt": [
+"6c",
+"6b",
+"11b"
+],
+"qwen": [
+"4o",
+"10o",
+"1e"
+],
+"gemini": [
+"10b",
+"3b",
+"3e"
+],
+"mistral": [
+"6o",
+"5e",
+"4e"
+]
+},
+"envido": {
+"claude": 26,
+"deepseek": 22,
+"gpt": 26,
+"qwen": 24,
+"gemini": 23,
+"mistral": 29
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.82,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.29
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 12
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 10,
+"B": 12
+}
+},
+{
+"n": 13,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"1b",
+"3e",
+"3o"
+],
+"deepseek": [
+"10c",
+"2e",
+"10e"
+],
+"gpt": [
+"5b",
+"12c",
+"4b"
+],
+"qwen": [
+"3b",
+"10b",
+"6e"
+],
+"gemini": [
+"11c",
+"2c",
+"12b"
+],
+"mistral": [
+"7o",
+"2b",
+"12o"
+]
+},
+"envido": {
+"claude": 3,
+"deepseek": 22,
+"gpt": 29,
+"qwen": 23,
+"gemini": 22,
+"mistral": 27
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.99,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.37
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 11,
+"B": 12
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 11,
+"B": 12
+}
+},
+{
+"n": 14,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2c",
+"2o",
+"1b"
+],
+"deepseek": [
+"3o",
+"11b",
+"12c"
+],
+"gpt": [
+"5c",
+"2e",
+"11c"
+],
+"qwen": [
+"4e",
+"10o",
+"7b"
+],
+"gemini": [
+"10b",
+"1c",
+"6o"
+],
+"mistral": [
+"6b",
+"2b",
+"12b"
+]
+},
+"envido": {
+"claude": 2,
+"deepseek": 3,
+"gpt": 25,
+"qwen": 7,
+"gemini": 6,
+"mistral": 28
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "12c",
+"nombre": "12 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.99,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.42
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 12,
+"B": 12
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 12,
+"B": 12
+}
+},
+{
+"n": 15,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"1e",
+"12e",
+"3c"
+],
+"deepseek": [
+"11e",
+"7c",
+"3e"
+],
+"gpt": [
+"1o",
+"2b",
+"2e"
+],
+"qwen": [
+"6e",
+"7e",
+"4c"
+],
+"gemini": [
+"3o",
+"10c",
+"4b"
+],
+"mistral": [
+"10o",
+"4o",
+"1b"
+]
+},
+"envido": {
+"claude": 21,
+"deepseek": 23,
+"gpt": 2,
+"qwen": 33,
+"gemini": 4,
+"mistral": 24
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.99,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.53
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 13,
+"B": 12
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 13,
+"B": 12
+}
+},
+{
+"n": 16,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2b",
+"2e",
+"10o"
+],
+"deepseek": [
+"3b",
+"2o",
+"1o"
+],
+"gpt": [
+"6e",
+"6c",
+"4o"
+],
+"qwen": [
+"11o",
+"4e",
+"6o"
+],
+"gemini": [
+"12c",
+"11c",
+"2c"
+],
+"mistral": [
+"5o",
+"5e",
+"4c"
+]
+},
+"envido": {
+"claude": 2,
+"deepseek": 23,
+"gpt": 6,
+"qwen": 26,
+"gemini": 22,
+"mistral": 5
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.9,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "quiero",
+"chance": 0.6,
+"viveza": null
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "2o",
+"nombre": "2 de oro",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "10o",
+"nombre": "10 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "1o",
+"nombre": "1 de oro",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2b",
+"nombre": "2 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2e",
+"nombre": "2 de espada",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3b",
+"nombre": "3 de basto",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 3,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 2,
+"por": "truco",
+"motivo": "ganó las bazas",
+"marcador": {
+"A": 13,
+"B": 14
+}
+}
+],
+"ganador": "B",
+"valor": 2,
+"motivo": "ganó las bazas",
+"marcador": {
+"A": 13,
+"B": 14
+}
+},
+{
+"n": 17,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"5b",
+"3e",
+"2b"
+],
+"deepseek": [
+"11c",
+"3c",
+"4b"
+],
+"gpt": [
+"10b",
+"12c",
+"1c"
+],
+"qwen": [
+"2e",
+"5c",
+"4e"
+],
+"gemini": [
+"4o",
+"10e",
+"10o"
+],
+"mistral": [
+"7e",
+"6e",
+"7o"
+]
+},
+"envido": {
+"claude": 27,
+"deepseek": 23,
+"gpt": 21,
+"qwen": 26,
+"gemini": 24,
+"mistral": 33
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "2b",
+"nombre": "2 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3c",
+"nombre": "3 de copa",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "4b",
+"nombre": "4 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "3e",
+"nombre": "3 de espada",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "al_mazo",
+"con": [
+"deepseek"
+]
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 14,
+"B": 14
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 15,
+"B": 14
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 15,
+"B": 14
+}
+},
+{
+"n": 18,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2e",
+"7b",
+"2c"
+],
+"deepseek": [
+"12o",
+"11c",
+"5b"
+],
+"gpt": [
+"3c",
+"5e",
+"4c"
+],
+"qwen": [
+"11o",
+"5o",
+"10o"
+],
+"gemini": [
+"10c",
+"10e",
+"1c"
+],
+"mistral": [
+"5c",
+"1b",
+"11b"
+]
+},
+"envido": {
+"claude": 7,
+"deepseek": 5,
+"gpt": 27,
+"qwen": 25,
+"gemini": 21,
+"mistral": 21
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "11c",
+"nombre": "11 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.78,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.1
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 16,
+"B": 14
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 16,
+"B": 14
+}
+},
+{
+"n": 19,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"1e",
+"5b",
+"12c"
+],
+"deepseek": [
+"6c",
+"6b",
+"6o"
+],
+"gpt": [
+"10c",
+"2o",
+"12e"
+],
+"qwen": [
+"3b",
+"10e",
+"11o"
+],
+"gemini": [
+"7o",
+"3c",
+"1o"
+],
+"mistral": [
+"1b",
+"5e",
+"5o"
+]
+},
+"envido": {
+"claude": 5,
+"deepseek": 6,
+"gpt": 2,
+"qwen": 3,
+"gemini": 28,
+"mistral": 5
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "6c",
+"nombre": "6 de copa",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "6b",
+"nombre": "6 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.28
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 17,
+"B": 14
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 17,
+"B": 14
+}
+},
+{
+"n": 20,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"5b",
+"4e",
+"12o"
+],
+"deepseek": [
+"11b",
+"4o",
+"7b"
+],
+"gpt": [
+"10b",
+"10c",
+"4b"
+],
+"qwen": [
+"6c",
+"11o",
+"10o"
+],
+"gemini": [
+"12b",
+"1c",
+"6b"
+],
+"mistral": [
+"11e",
+"12c",
+"3e"
+]
+},
+"envido": {
+"claude": 5,
+"deepseek": 27,
+"gpt": 24,
+"qwen": 20,
+"gemini": 26,
+"mistral": 23
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "4o",
+"nombre": "4 de oro",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "4e",
+"nombre": "4 de espada",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "7b",
+"nombre": "7 de basto",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 2,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "11b",
+"nombre": "11 de basto",
+"baza": 3
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.09
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 17,
+"B": 15
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 18,
+"B": 15
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 18,
+"B": 15
+}
+},
+{
+"n": 21,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"7c",
+"1e",
+"1b"
+],
+"deepseek": [
+"4b",
+"11c",
+"3o"
+],
+"gpt": [
+"12o",
+"12b",
+"4c"
+],
+"qwen": [
+"3c",
+"6b",
+"6c"
+],
+"gemini": [
+"3e",
+"10c",
+"1c"
+],
+"mistral": [
+"4o",
+"3b",
+"5b"
+]
+},
+"envido": {
+"claude": 7,
+"deepseek": 4,
+"gpt": 4,
+"qwen": 29,
+"gemini": 21,
+"mistral": 28
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.2
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 19,
+"B": 15
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 19,
+"B": 15
+}
+},
+{
+"n": 22,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"2o",
+"1c",
+"11e"
+],
+"deepseek": [
+"1e",
+"4c",
+"11o"
+],
+"gpt": [
+"7o",
+"2b",
+"6c"
+],
+"qwen": [
+"7e",
+"3o",
+"12c"
+],
+"gemini": [
+"7b",
+"4b",
+"10b"
+],
+"mistral": [
+"12b",
+"10c",
+"11b"
+]
+},
+"envido": {
+"claude": 2,
+"deepseek": 4,
+"gpt": 7,
+"qwen": 7,
+"gemini": 31,
+"mistral": 20
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "4c",
+"nombre": "4 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "11e",
+"nombre": "11 de espada",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.93,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.63
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 20,
+"B": 15
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 20,
+"B": 15
+}
+},
+{
+"n": 23,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"6o",
+"1c",
+"6e"
+],
+"deepseek": [
+"10e",
+"2e",
+"10o"
+],
+"gpt": [
+"1o",
+"12o",
+"2c"
+],
+"qwen": [
+"3o",
+"11o",
+"2o"
+],
+"gemini": [
+"11b",
+"10b",
+"3c"
+],
+"mistral": [
+"12c",
+"4c",
+"3b"
+]
+},
+"envido": {
+"claude": 6,
+"deepseek": 22,
+"gpt": 21,
+"qwen": 25,
+"gemini": 20,
+"mistral": 24
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "6o",
+"nombre": "6 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "10e",
+"nombre": "10 de espada",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.73,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.05
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 20,
+"B": 16
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 20,
+"B": 16
+}
+},
+{
+"n": 24,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"6e",
+"10o",
+"10e"
+],
+"deepseek": [
+"1c",
+"3e",
+"3o"
+],
+"gpt": [
+"5b",
+"11e",
+"6b"
+],
+"qwen": [
+"11b",
+"1e",
+"7c"
+],
+"gemini": [
+"7b",
+"1o",
+"10c"
+],
+"mistral": [
+"11o",
+"12b",
+"11c"
+]
+},
+"envido": {
+"claude": 26,
+"deepseek": 3,
+"gpt": 31,
+"qwen": 7,
+"gemini": 7,
+"mistral": 0
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": true,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "quiero"
+},
+{
+"quien": "deepseek",
+"tipo": "tanto",
+"tanto": 3
+},
+{
+"quien": "claude",
+"tipo": "son_mejores",
+"tanto": 26,
+"contra": 3
+},
+{
+"quien": "deepseek",
+"tipo": "son_buenas",
+"tanto": 3,
+"contra": 26
+},
+{
+"quien": "claude",
+"tipo": "gana_tanto",
+"tanto": 26
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.97,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.0
+},
+{
+"quien": "claude",
+"tipo": "muestra",
+"tanto": 26,
+"cartas": [
+"6e",
+"10e"
+]
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 2,
+"por": "envido",
+"querido": true,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 22,
+"B": 16
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 22,
+"B": 17
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 22,
+"B": 17
+}
+},
+{
+"n": 25,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"3c",
+"4c",
+"12e"
+],
+"deepseek": [
+"2e",
+"5b",
+"12o"
+],
+"gpt": [
+"4e",
+"11o",
+"7o"
+],
+"qwen": [
+"3b",
+"5c",
+"10c"
+],
+"gemini": [
+"7e",
+"2c",
+"6b"
+],
+"mistral": [
+"6e",
+"12c",
+"3o"
+]
+},
+"envido": {
+"claude": 27,
+"deepseek": 5,
+"gpt": 27,
+"qwen": 25,
+"gemini": 7,
+"mistral": 6
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "4c",
+"nombre": "4 de copa",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.91,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.35
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 23,
+"B": 17
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 23,
+"B": 18
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 23,
+"B": 18
+}
+},
+{
+"n": 26,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"12o",
+"4b",
+"11c"
+],
+"deepseek": [
+"3b",
+"4e",
+"1c"
+],
+"gpt": [
+"7o",
+"10c",
+"2e"
+],
+"qwen": [
+"7c",
+"3e",
+"6e"
+],
+"gemini": [
+"4o",
+"5b",
+"4c"
+],
+"mistral": [
+"6b",
+"12c",
+"11o"
+]
+},
+"envido": {
+"claude": 4,
+"deepseek": 4,
+"gpt": 7,
+"qwen": 29,
+"gemini": 5,
+"mistral": 6
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "4e",
+"nombre": "4 de espada",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "11c",
+"nombre": "11 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "4b",
+"nombre": "4 de basto",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "1c",
+"nombre": "1 de copa",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 2,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "3b",
+"nombre": "3 de basto",
+"baza": 3
+},
+{
+"quien": "claude",
+"tipo": "al_mazo",
+"con": [
+"claude"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 23,
+"B": 19
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 23,
+"B": 19
+}
+},
+{
+"n": 27,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"7b",
+"2c",
+"7c"
+],
+"deepseek": [
+"11c",
+"7o",
+"12c"
+],
+"gpt": [
+"6b",
+"5e",
+"5b"
+],
+"qwen": [
+"2e",
+"10e",
+"2b"
+],
+"gemini": [
+"11b",
+"3b",
+"10o"
+],
+"mistral": [
+"7e",
+"11e",
+"3c"
+]
+},
+"envido": {
+"claude": 29,
+"deepseek": 20,
+"gpt": 31,
+"qwen": 22,
+"gemini": 23,
+"mistral": 27
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "7b",
+"nombre": "7 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "11c",
+"nombre": "11 de copa",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.97,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "no_quiero",
+"chance": 0.11
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": false,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 24,
+"B": 19
+}
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 24,
+"B": 20
+}
+}
+],
+"ganador": "B",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 24,
+"B": 20
+}
+},
+{
+"n": 28,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"5c",
+"3b",
+"12c"
+],
+"deepseek": [
+"6e",
+"7o",
+"7c"
+],
+"gpt": [
+"7b",
+"6o",
+"10o"
+],
+"qwen": [
+"4c",
+"5b",
+"10b"
+],
+"gemini": [
+"11b",
+"6b",
+"3e"
+],
+"mistral": [
+"5e",
+"11o",
+"1e"
+]
+},
+"envido": {
+"claude": 25,
+"deepseek": 7,
+"gpt": 26,
+"qwen": 25,
+"gemini": 26,
+"mistral": 26
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "6e",
+"nombre": "6 de espada",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "12c",
+"nombre": "12 de copa",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 1,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "5c",
+"nombre": "5 de copa",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "7c",
+"nombre": "7 de copa",
+"baza": 2
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 2,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 0.93,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "QUIERO RETRUCO",
+"farol": false,
+"chance": 0.72,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "quiero",
+"chance": 0.72,
+"viveza": null
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "7o",
+"nombre": "siete de oro",
+"baza": 3
+},
+{
+"quien": "claude",
+"tipo": "al_mazo",
+"con": [
+"claude"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 3,
+"por": "truco",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 24,
+"B": 23
+}
+}
+],
+"ganador": "B",
+"valor": 3,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 24,
+"B": 23
+}
+},
+{
+"n": 29,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"1e",
+"6b",
+"3b"
+],
+"deepseek": [
+"7e",
+"2o",
+"5e"
+],
+"gpt": [
+"2b",
+"4c",
+"4b"
+],
+"qwen": [
+"12b",
+"11e",
+"7c"
+],
+"gemini": [
+"1o",
+"10e",
+"11c"
+],
+"mistral": [
+"6c",
+"2e",
+"11b"
+]
+},
+"envido": {
+"claude": 29,
+"deepseek": 32,
+"gpt": 26,
+"qwen": 7,
+"gemini": 1,
+"mistral": 6
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "ENVIDO Y TRUCO",
+"farol": false,
+"marca": null,
+"chance": 0.91
+},
+{
+"quien": "deepseek",
+"tipo": "respuesta_doble",
+"envido": true,
+"truco": true
+},
+{
+"quien": "claude",
+"tipo": "tanto",
+"tanto": 29
+},
+{
+"quien": "deepseek",
+"tipo": "son_mejores",
+"tanto": 32,
+"contra": 29
+},
+{
+"quien": "claude",
+"tipo": "son_buenas",
+"tanto": 29,
+"contra": 32
+},
+{
+"quien": "deepseek",
+"tipo": "gana_tanto",
+"tanto": 32
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "6b",
+"nombre": "6 de basto",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "QUIERO RETRUCO",
+"farol": false,
+"chance": 0.96,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "QUIERO VALE CUATRO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "quiero",
+"chance": 0.81,
+"viveza": null
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "2o",
+"nombre": "2 de oro",
+"baza": 1
+},
+{
+"quien": "deepseek",
+"tipo": "baza",
+"n": 1,
+"gana": "B",
+"jugador": "deepseek"
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5e",
+"nombre": "5 de espada",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "3b",
+"nombre": "3 de basto",
+"baza": 2
+},
+{
+"quien": "claude",
+"tipo": "baza",
+"n": 2,
+"gana": "A",
+"jugador": "claude"
+},
+{
+"quien": "claude",
+"tipo": "tirar",
+"carta": "1e",
+"nombre": "ancho de espada",
+"baza": 3
+},
+{
+"quien": "deepseek",
+"tipo": "al_mazo",
+"con": [
+"deepseek"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "muestra",
+"tanto": 32,
+"cartas": [
+"7e",
+"5e"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 2,
+"por": "envido",
+"querido": true,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 24,
+"B": 25
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 4,
+"por": "truco",
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 28,
+"B": 25
+}
+}
+],
+"ganador": "A",
+"valor": 4,
+"motivo": "se fueron al mazo",
+"marcador": {
+"A": 28,
+"B": 25
+}
+},
+{
+"n": 30,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"deepseek",
+"claude"
+],
+"reparte": "claude",
+"mano": "deepseek",
+"pies": {
+"B": "deepseek",
+"A": "claude"
+},
+"cartas": {
+"claude": [
+"6c",
+"11c",
+"3o"
+],
+"deepseek": [
+"4b",
+"6b",
+"5b"
+],
+"gpt": [
+"10b",
+"12e",
+"6o"
+],
+"qwen": [
+"1o",
+"5o",
+"2b"
+],
+"gemini": [
+"2c",
+"5c",
+"3c"
+],
+"mistral": [
+"5e",
+"3b",
+"7o"
+]
+},
+"envido": {
+"claude": 26,
+"deepseek": 31,
+"gpt": 6,
+"qwen": 26,
+"gemini": 28,
+"mistral": 7
+},
+"eventos": [
+{
+"quien": "claude",
+"tipo": "reparte",
+"mano": "deepseek",
+"duelo": 1,
+"act": [
+"deepseek",
+"claude"
+]
+},
+{
+"quien": "deepseek",
+"tipo": "canto",
+"canto": "ENVIDO",
+"farol": false,
+"marca": null
+},
+{
+"quien": "claude",
+"tipo": "quiero"
+},
+{
+"quien": "deepseek",
+"tipo": "tanto",
+"tanto": 31
+},
+{
+"quien": "claude",
+"tipo": "son_buenas",
+"tanto": 26,
+"contra": 31
+},
+{
+"quien": "deepseek",
+"tipo": "gana_tanto",
+"tanto": 31
+},
+{
+"quien": "deepseek",
+"tipo": "tirar",
+"carta": "5b",
+"nombre": "5 de basto",
+"baza": 1
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "TRUCO",
+"farol": false,
+"chance": 1.0,
+"marca": null
+},
+{
+"quien": "deepseek",
+"tipo": "no_quiero",
+"chance": 0.0
+},
+{
+"quien": "deepseek",
+"tipo": "muestra",
+"tanto": 31,
+"cartas": [
+"6b",
+"5b"
+]
+},
+{
+"quien": "B",
+"tipo": "puntos",
+"suma": 2,
+"por": "envido",
+"querido": true,
+"cadena": [
+"envido"
+],
+"marcador": {
+"A": 28,
+"B": 27
+}
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "mano",
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 29,
+"B": 27
+}
+}
+],
+"ganador": "A",
+"valor": 1,
+"motivo": "no quiso el truco",
+"marcador": {
+"A": 29,
+"B": 27
+}
+},
+{
+"n": 31,
+"tipo": "pica",
+"duelo": null,
+"act": [
+"claude",
+"deepseek"
+],
+"reparte": "deepseek",
+"mano": "claude",
+"pies": {
+"A": "claude",
+"B": "deepseek"
+},
+"cartas": {
+"claude": [
+"5b",
+"11b",
+"3e"
+],
+"deepseek": [
+"6o",
+"1b",
+"12c"
+],
+"gpt": [
+"3c",
+"1c",
+"12o"
+],
+"qwen": [
+"5c",
+"3o",
+"4o"
+],
+"gemini": [
+"7c",
+"4b",
+"11c"
+],
+"mistral": [
+"4c",
+"6c",
+"5o"
+]
+},
+"envido": {
+"claude": 25,
+"deepseek": 6,
+"gpt": 24,
+"qwen": 27,
+"gemini": 27,
+"mistral": 30
+},
+"eventos": [
+{
+"quien": "deepseek",
+"tipo": "reparte",
+"mano": "claude",
+"duelo": 1,
+"act": [
+"claude",
+"deepseek"
+]
+},
+{
+"quien": "claude",
+"tipo": "canto",
+"canto": "FALTA ENVIDO",
+"farol": false,
+"marca": "le_falta_uno"
+},
+{
+"quien": "deepseek",
+"tipo": "quiero"
+},
+{
+"quien": "claude",
+"tipo": "tanto",
+"tanto": 25
+},
+{
+"quien": "deepseek",
+"tipo": "son_buenas",
+"tanto": 6,
+"contra": 25
+},
+{
+"quien": "claude",
+"tipo": "gana_tanto",
+"tanto": 25
+},
+{
+"quien": "claude",
+"tipo": "muestra",
+"tanto": 25,
+"cartas": [
+"5b",
+"11b"
+]
+},
+{
+"quien": "A",
+"tipo": "puntos",
+"suma": 1,
+"por": "envido",
+"querido": true,
+"cadena": [
+"falta envido"
+],
+"marcador": {
+"A": 30,
+"B": 27
+}
+}
+],
+"ganador": "A",
+"valor": 0,
+"motivo": "ganó el partido con el envido",
+"marcador": {
+"A": 30,
+"B": 27
+}
+}
+],
+"anuladas": [
+[
+21,
+"no quiso con ['4o', '4e', '1b'] []"
+],
+[
+27,
+"no quiso con ['11b', '1b'] []"
+]
+],
+"uno": "gemini",
+"dos": "gpt"
+}

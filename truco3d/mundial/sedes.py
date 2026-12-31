@@ -132,17 +132,18 @@ def sillas_modelo(estilo):
     return out
 
 
-AUSENTE, AUSENTE_XY, MODELOS = None, (0.0, 0.0), {}          # la mesa del partido, cuando la arma el motor (sede_motor.py)
+AUSENTE, AUSENTE_XY, MODELOS, SENTADOS = None, (0.0, 0.0), {}, []          # la mesa del partido, cuando la arma el motor (sede_motor.py)
 
 
 def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0, 0.93, 0.82), cartelito=None, alto=3.6, semilla=77, numeros=True):
-    """Las mesas con sus dos jugadores. mesas = [(uno, dos, (x, y))]. Cada mesa queda fija en su lugar."""
+    """Las mesas con sus dos jugadores. mesas = [(uno, dos, (x, y))]. Cada mesa queda fija en su lugar. None = asiento vacío, sin cartas."""
     import escena1v1 as E
     from animar import Actor
     global AUSENTE_XY
     rng = np.random.default_rng(semilla); Z = S0.fichas(); Z.FUENTE = LETRA          # 31/12 (Valentín): "toda la misma letra en todo", también el nombre en la cara
     for f_ in Z.FICHAS.values(): f_["tam"] = min(0.150, 0.74 / max(5, len(f_["nombre"])) * 1.55) if not f_.get("vt") else f_["tam"]; f_["vt"] = True
-    S0.GENTE.clear(); lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; T._mat.clear()
+    global SENTADOS
+    SENTADOS = [tuple(m[:2]) for m in mesas]; S0.GENTE.clear(); lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; T._mat.clear()
     ag = agua(); si = sillas_modelo(estilo_silla); modelos = [estilo_mesa, ag, *si.values()]
     MODELOS.update(mesa=estilo_mesa, agua=ag, sillas=si, numeros=numeros, cartelito=None)
     for i, (uno, dos, xy) in enumerate(mesas):
@@ -151,7 +152,7 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
             if numeros: numero(i + 1, xy, *(cartelito or ()))
         else: AUSENTE_XY = xy
         mazo = ["1e", "1b", "7e", "7o", "3e", "3b", "2o", "2c", "12e", "11b", "10o", "6c", "5e", "4b", "3o", "12c", "2e", "7c", "11o", "1c"]; rng.shuffle(mazo); tir = int(rng.integers(0, 4))
-        for lado, k in (("claude", uno), ("gpt", dos)) if i != AUSENTE else ():
+        for lado, k in (("claude", uno), ("gpt", dos)) if i != AUSENTE and uno else ():
             loc = (xy[0] + T.LADO[lado] * T.R, xy[1], 0); P = Z.Personaje("m_" + k, loc, T.YAW[lado]); A = Actor(k, 11 + 7 * i + (lado == "gpt"), 30.0); raiz = Matrix.Translation(loc) @ Matrix.Rotation(T.YAW[lado], 4, "Z"); n = max(1, 3 - (tir + (lado == "gpt")) // 2)
             for j in range(n): o = T.carta(str(mazo.pop())); q, r = E.pose_abanico(j, n); o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
             for j in range(3 - n): o = T.carta(str(mazo.pop())); q, y = T.lugar_jugada(lado, j); o.location = q + Vector((*xy, 0)); o.rotation_euler = (0, 0, y)
@@ -259,7 +260,8 @@ def ondulado(nombre, c, escala, rug=0.45, metal=0.6, fuerza=0.9, eje="X"):
 
 
 GR = json.load(open(f"{AQUI}/mundial.json")); IAS = S0.IAS
-def fecha(n): return [(p["uno"], p["dos"]) for g in "ABCD" for p in GR["partidos"] if p["fecha"] == n and p["id"].split("_")[1][0] == g]
+import quien_juega as QJ          # los que se sientan salen de los resultados, nunca escritos a mano
+def fecha(n): return QJ.cruces({v: k for k, v in QJ.FECHA.items()}[n])
 
 
 def persiana(x, y, z, w, h, baja):
@@ -518,7 +520,7 @@ def teatro():
     oficiales(tv(6.55, 2.5, 0, math.radians(-42))); luz("tras", "AREA", (0, -7.6, 5.5), 70, (1.0, 0.70, 0.50), 2.0, a=(0, -3.6, 2.5)); luz("arania_l", "AREA", (0, 12, 7.6), 480, (1.0, 0.72, 0.42), 3.5, a=(0, 12, 0)); luz("cupula_l", "AREA", (0, 12, 9.4), 160, (1.0, 0.76, 0.48), 3.0, a=(0, 12.5, 12.5)); luz("honor", "AREA", (0, 14.5, 6.6), 230, (1.0, 0.72, 0.42), 3.0, a=(0, 22, 4.6))
     for s in (-1, 1): luz("palcos", "AREA", (s * 3.0, 11.5, 6.0), 230, (1.0, 0.70, 0.40), 3.0, a=(s * 9.2, 12.5, 4.0)); luz("contra_t", "AREA", (s * 4.2, 4.2, 5.6), 95, (1.0, 0.74, 0.46), 1.2, a=(s * 2.6, 0.6, 1.0))
     luz("copa_l", "AREA", (0, 1.6, 4.6), 80, (1.0, 0.86, 0.62), 0.6, a=(0, 4.0, 1.7))
-    sentar([("perplexity", "latam", ARCO[0]), ("grok", "falcon", ARCO[1]), ("copilot", "luzia", ARCO[2]), ("gemini", "gpt", ARCO[3])], pano((0.085, 0.004, 0.010), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
+    sentar([(a, b_, xy) for (a, b_), xy in zip(fecha(4), ARCO)], pano((0.085, 0.004, 0.010), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
 
 
 # ================================================================ 4. SEMIFINALES: EL ESTADIO CUBIERTO
@@ -565,7 +567,7 @@ def estadio():
     luz("copa_l", "SPOT", (0, -0.6, 8.8), 900, (1.0, 0.88, 0.66), 0.3, a=(0, 1.7, 1.5)); bpy.data.lights["copa_l"].spot_size = 0.32; [luz("tribuna_l", "AREA", (9.0 * math.cos(a), 9.0 * math.sin(a), 11.5), 620, (0.24, 0.46, 1.0), 4.0, a=(24 * math.cos(a), 24 * math.sin(a), 6.0)) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]
     for s in (-1, 1): luz("contra_c", "AREA", (s * 5.2, 3.6, 3.6), 34, (0.18, 0.50, 1.0), 1.4, a=(s * 2.4, 0, 1.1))
     luz("trib_f", "AREA", (0, 8.0, 9.5), 700, (0.24, 0.45, 1.0), 6.0, a=(0, 24, 6))
-    br = mat("marco_e", (0.03, 0.035, 0.05), 0.25, metal=0.8); sentar([("claude", "gemini", (-2.2, 0.0)), ("gpt", "deepseek", (2.2, 0.0))], pano((0.010, 0.026, 0.120), br, led), (br, mat("tapiz_e", (0.012, 0.028, 0.11), 0.7, tela=0.5)), (290, 62), color=(1.0, 0.95, 0.88), alto=4.0)
+    br = mat("marco_e", (0.03, 0.035, 0.05), 0.25, metal=0.8); sentar([(a, b_, xy) for (a, b_), xy in zip(fecha(5), ((-2.2, 0.0), (2.2, 0.0)))], pano((0.010, 0.026, 0.120), br, led), (br, mat("tapiz_e", (0.012, 0.028, 0.11), 0.7, tela=0.5)), (290, 62), color=(1.0, 0.95, 0.88), alto=4.0)
 
 
 # ================================================================ 5. FINAL: LA CANCHA
@@ -625,14 +627,17 @@ def cancha():
         luz(f"torre{k}", "AREA", (x * 0.97, y * 0.97, H + 2), 25000, (0.90, 0.95, 1.0), 8.0, a=(0, y * 0.10, 0))
     luz("final_m", "SPOT", (0, -1.0, 9.0), 3800, (1.0, 0.88, 0.70), 0.35, a=(0, 0.4, 0.6)); bpy.data.lights["final_m"].spot_size = 0.60; haz((0, -0.9, 13.0), (0, 0, 0.0), 2.2, (1.0, 0.86, 0.62), 0.022); luz("copa_f", "SPOT", (2.6, -2.8, 6.0), 700, (1.0, 0.88, 0.66), 0.2, a=(2.0, 0.9, 1.6)).data.spot_size = 0.30
     # los catorce que perdieron, en primera fila
-    sentar([("claude", "gpt", (0.0, 0.0))], pano((0.055, 0.240, 0.520), madera("marco_f", (0.10, 0.048, 0.02), (0.21, 0.105, 0.045), (0.33, 0.18, 0.08), (5, 5, 1), 0.22, 0.7, 9)), (mat("silla_f", (0.86, 0.55, 0.14), 0.3, metal=0.8), mat("tapiz_f", (0.66, 0.70, 0.74), 0.7, tela=0.4)), (130, 44), color=(1.0, 0.95, 0.88), alto=4.4, numeros=False)
+    sentar([(*fecha(6)[0], (0.0, 0.0))], pano((0.055, 0.240, 0.520), madera("marco_f", (0.10, 0.048, 0.02), (0.21, 0.105, 0.045), (0.33, 0.18, 0.08), (5, 5, 1), 0.22, 0.7, 9)), (mat("silla_f", (0.86, 0.55, 0.14), 0.3, metal=0.8), mat("tapiz_f", (0.66, 0.70, 0.74), 0.7, tela=0.4)), (130, 44), color=(1.0, 0.95, 0.88), alto=4.4, numeros=False)
     cartel(0.26, 0.15, (0.0, 0.575, TAPA + 0.082), [("FINAL", 0.5, 0.48, 0.66, DOR)], NOCHE, 0, 0.12, incl=math.radians(-12), ppm=900); caja("atril", (0.27, 0.010, 0.158), (0.0, 0.584, TAPA + 0.081), mat("atril", (0.02, 0.02, 0.025), 0.4), 0.003, rot=(math.radians(-12), 0, 0))
     Z = sys.modules["personajes"]; lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; si = sillas_modelo((mat("silla_e", (0.10, 0.12, 0.16), 0.35, metal=0.6), mat("tapiz_f2", (0.02, 0.05, 0.16), 0.7)))["claude"]; si.location = (0, 0, -60); si.rotation_euler = (0, 0, 0); MIRONES.clear(); aa = mat("tarima_e", (0.010, 0.024, 0.090), 0.7)
     for a0, a1 in ((14, 84), (96, 166)):
         t_ = np.radians(np.linspace(a0, a1, 40)); pf = [(5.55, Zp), (5.55, Zp + 0.22), (6.95, Zp + 0.22), (6.95, Zp)]; vs = [(q * math.cos(u), q * math.sin(u), zz) for q, zz in pf for u in t_]; malla("tarima_e", vs, [(i * 40 + k, i * 40 + k + 1, (i + 1) * 40 + k + 1, (i + 1) * 40 + k) for i in range(3) for k in range(39)] + [(0, 40, 80, 120), (39, 79, 119, 159)], aa, False); curva("filo_e", [(5.545 * math.cos(u), 5.545 * math.sin(u), Zp + 0.215) for u in t_], [0.018] * 40, oro, None, 2)
         luz("elim", "AREA", (3.4 * math.cos(math.radians((a0 + a1) / 2)), 3.4 * math.sin(math.radians((a0 + a1) / 2)), 3.6), 70, (0.85, 0.92, 1.0), 2.0, a=(6.2 * math.cos(math.radians((a0 + a1) / 2)), 6.2 * math.sin(math.radians((a0 + a1) / 2)), 0.7)).visible_glossy = False
-    for i, k in enumerate([k for k in IAS if k not in ("claude", "gpt")]):
-        a = math.radians(20 + 9.7 * i if i < 7 else 101.8 + 9.7 * (i - 7)); x, y = 6.2 * math.cos(a), 6.2 * math.sin(a); g = math.atan2(-x, y); P = Z.Personaje("m_" + k, (x, y, Zp + 0.22), g); c = clonar(si); c.location = (x, y, Zp + 0.22); c.rotation_euler = (0, 0, g); A = Actor(k, 200 + i, 30.0); r = np.random.default_rng(300 + i); t = r.uniform(0.3, 1.5)
+    el = QJ.eliminados()[:14]; v0 = (14 - len(el)) // 2          # los que todavía juegan no miran: su silla queda vacía
+    for i, k in enumerate([None] * v0 + el + [None] * (14 - len(el) - v0)):
+        a = math.radians(20 + 9.7 * i if i < 7 else 101.8 + 9.7 * (i - 7)); x, y = 6.2 * math.cos(a), 6.2 * math.sin(a); g = math.atan2(-x, y); c = clonar(si); c.location = (x, y, Zp + 0.22); c.rotation_euler = (0, 0, g)
+        if not k: continue
+        P = Z.Personaje("m_" + k, (x, y, Zp + 0.22), g); A = Actor(k, 200 + i, 30.0); r = np.random.default_rng(300 + i); t = r.uniform(0.3, 1.5)
         while t < 27: A.mirar(t, (float(r.uniform(-14, 14)), float(r.uniform(0, 10)))); A.gesto(t, ceja=r.uniform(0, 0.7), sonrisa=r.choice([-0.3, -0.3, 0.15, 0.45]), incl=r.uniform(0, 4)); t += r.uniform(1.6, 3.4)
         MIRONES.append((P, A))
     Z.Personaje._cil = lento; posar(0.5)
@@ -702,8 +707,16 @@ def momento(sede, t):
         _prender("foquito", u); [_prender(k, v) for k in ("carpa", "borde", "charco", "l_mesa", "l_cara", "copa_l", "frente", "l_puesto")]
 
 
+def controlar_gente(sede):
+    """Mira la escena ya armada: quién quedó sentado de verdad y si cada jugador tiene su botella y su vaso. Si algo no va, no se renderiza."""
+    g = [P.k[2:] for P, *_ in S0.GENTE]; it = iter(g); QJ.controlar(sede, [(next(it), next(it)) if m[0] else (None, None) for m in SENTADOS], [P.k[2:] for P, _ in MIRONES] if sede == "cancha" else ())
+    for i in range(len(SENTADOS)):
+        q = [h.name.split(".")[0] for h in bpy.data.objects[f"mesa_{i}"].children_recursive]
+        if (q.count("botella"), q.count("vaso")) != (2, 4): raise SystemExit(f"{sede}, mesa {i + 1}: {q.count('botella')} botellas y {q.count('vaso') // 2} vasos. No se renderiza.")
+
+
 def preparar(sede):
-    bpy.ops.wm.read_factory_settings(use_empty=True); SEDES[sede](); sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; W = int(os.environ.get("ANCHO", 1280)); r.resolution_x, r.resolution_y = W, W * 9 // 16
+    bpy.ops.wm.read_factory_settings(use_empty=True); SEDES[sede](); controlar_gente(sede); sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; W = int(os.environ.get("ANCHO", 1280)); r.resolution_x, r.resolution_y = W, W * 9 // 16
     c = sc.cycles; c.samples = int(os.environ.get("MUESTRAS", 14)); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_quality = os.environ.get("LIMPIEZA", "HIGH"); c.denoising_prefilter = "FAST" if os.environ.get("LIMPIEZA") else "ACCURATE"; c.max_bounces = 5; c.transparent_max_bounces = 16; c.seed = 7; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.04; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True
     if os.environ.get("RAPIDO"): c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 8; c.adaptive_threshold = 0.12; c.adaptive_min_samples = 4; c.sample_clamp_indirect = 4
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = EXPO.get(sede, 0.3); r.image_settings.file_format = "JPEG"; r.image_settings.quality = 95

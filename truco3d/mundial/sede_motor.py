@@ -19,11 +19,11 @@ _orig = {k: getattr(T, k) for k in ("mesa", "bebidas", "silla")}
 
 def cual():
     """Qué mesa de la sede es la de este partido (0 a 7) y su número."""
-    q = (os.environ.get("MUNDIAL") or "").split("_")[-1]; n = {"club": 2, "plaza": 3}.get(SEDE)
-    if not n: return int(os.environ.get("MESA", 1)) - 1
-    ids = [p["id"].split("_")[-1] for g in "ABCD" for p in S.GR["partidos"] if p["fecha"] == n and p["id"].split("_")[1][0] == g]
-    if q not in ids: raise SystemExit(f"MUNDIAL={q!r}: no es un partido de la fecha {n} ({', '.join(ids)})")
-    return ids.index(q)
+    q = (os.environ.get("MUNDIAL") or "").split("_")[-1]; ids = [p["id"].split("_")[-1] for p in S.QJ.partidos(S.QJ.FECHA[SEDE])]
+    if q not in ids: raise SystemExit(f"MUNDIAL={q!r}: no es un partido de {SEDE} ({', '.join(ids) or 'todavía no hay cruces'})")
+    i = ids.index(q); j = (os.environ.get("IZQUIERDA"), os.environ.get("RIVAL")); c = S.QJ.cruces(SEDE)[i]
+    if all(j) and set(j) != set(c): raise SystemExit(f"{SEDE} {q}: juegan {c} y vino {j}. No se renderiza.")
+    return i
 
 
 def construir():
@@ -34,8 +34,9 @@ def construir():
     bpy.context.view_layer.update(); M = S.MODELOS
 
     def pieza(m, sin=()):
-        g = S.clonar(m); g.location = (0, 0, 0); q = [h for h in g.children_recursive if h.name.split(".")[0] in sin]
+        g = S.clonar(m); g.location = m.location + v + Vector((0, 0, 60)); q = [x for h in g.children_recursive if h.name.split(".")[0] in sin for x in (h, *h.children_recursive)]
         for h in q: bpy.data.objects.remove(h)
+        for h in (g, *g.children_recursive): h.hide_render = False; h.visible_camera = True
         return g
 
     def bebidas(): g = pieza(M["agua"], ("mazo", "carta_dorso")); return [g] + ([S.numero(S.AUSENTE + 1, (0, 0))] if M["numeros"] else [M["cartelito"]((0, 0))] if M["cartelito"] else [])

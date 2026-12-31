@@ -193,6 +193,34 @@
    "grupo": "D",
    "uno": "mistral",
    "dos": "qwen"
+  },
+  {
+   "id": "f4_Q1",
+   "fecha": 4,
+   "grupo": "Q",
+   "uno": "perplexity",
+   "dos": "latam"
+  },
+  {
+   "id": "f4_Q2",
+   "fecha": 4,
+   "grupo": "Q",
+   "uno": "grok",
+   "dos": "falcon"
+  },
+  {
+   "id": "f4_Q3",
+   "fecha": 4,
+   "grupo": "Q",
+   "uno": "copilot",
+   "dos": "luzia"
+  },
+  {
+   "id": "f4_Q4",
+   "fecha": 4,
+   "grupo": "Q",
+   "uno": "gemini",
+   "dos": "gpt"
   }
  ]
 }

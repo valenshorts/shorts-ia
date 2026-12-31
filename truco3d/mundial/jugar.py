@@ -20,20 +20,21 @@ _sube = P6.minimo_sube
 P6.minimo_sube = lambda canto, vale, mano, duelo=False: _sube(canto, vale, mano, False)
 
 
-def partido(a=30, semilla=None, uno=None, dos=None):
+def partido(a=30, semilla=None, uno=None, dos=None, dif=False, desde=None):
+    """dif: en los grupos, el que está por ganar busca la diferencia de tantos (Valentín, 31/12). Desde la fecha 2."""
     import revisar6 as R
     from equipos import IAS
     srng = random.SystemRandom(); semilla = semilla if semilla is not None else srng.randrange(10 ** 9)
     if uno: P6.PERS[UNO], P6.PERS[DOS] = IAS[uno]["pers"], IAS[dos]["pers"]
-    rng = random.Random(semilla); MO.semilla(semilla); pts = {"A": 0, "B": 0}; mano = srng.choice([UNO, DOS]); manos, anuladas = [], []
+    rng = random.Random(semilla); MO.semilla(semilla); pts = dict(desde or {"A": 0, "B": 0}); mano = srng.choice([UNO, DOS]); manos, anuladas = [], []
     while max(pts.values()) < a:
         mazo = list(P6.MAZO); srng.shuffle(mazo); cartas = {p: [] for p in P6.J}; otro = DOS if mano == UNO else UNO; antes = dict(pts)
         for _ in range(3):
             for p in (mano, otro): cartas[p].append(mazo.pop())
         for p in P6.J:          # los cuatro asientos vacíos del motor de seis: cartas de relleno, nadie las mira
             if p not in (UNO, DOS): cartas[p] = [mazo.pop() for _ in range(3)]
-        m = P6.Mano6(rng, srng, pts, len(manos) + 1, otro, a, cartas, act=[mano, otro], duelo=1); m.jugar(); m.anotar(); r = m.resumen(); r["duelo"] = None
-        mal = [f for f in R.revisar(dict(a=a, manos=manos + [r])) if f[0] == r["n"]]
+        m = P6.Mano6(rng, srng, pts, len(manos) + 1, otro, a, cartas, act=[mano, otro], duelo=1); m.dif = dif; m.jugar(); m.anotar(); r = m.resumen(); r["duelo"] = None
+        mal = [f for f in R.revisar(dict(a=a, inicio=desde, manos=manos + [r])) if f[0] == r["n"]]
         if mal: anuladas.append((r["n"], mal[0][1])); pts.update(antes); continue
         manos.append(r); mano = otro
     return dict(a=a, semilla=semilla, ganador=max("AB", key=lambda q: pts[q]), final=dict(pts), manos=manos, anuladas=anuladas, uno=uno, dos=dos)
@@ -73,7 +74,7 @@ def sorteo():
 
 def _jugar(x):
     r = f"{AQUI}/partidos/{x['id']}.json"
-    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"]); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
+    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"], dif=1 < x["fecha"] < 4); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
     return x, json.load(open(r))
 
 
@@ -94,8 +95,23 @@ def tabla(M, hasta=3):
     return T
 
 
+FASES = {4: "cuartos", 5: "semis", 6: "final"}
+
+
+def _gano(M, pid): x = next(p for p in M["partidos"] if p["id"] == pid); return x["uno"] if json.load(open(f"{AQUI}/partidos/{pid}.json"))["ganador"] == "A" else x["dos"]
+
+
+def llaves(M, f):
+    """Los partidos de cada llave (31/12, los cruces que vio Valentín): 1A-2B, 1B-2A, 1C-2D, 1D-2C; semis Q1-Q3 y Q2-Q4, así dos del mismo grupo no se cruzan antes de la final."""
+    if any(p["fecha"] == f for p in M["partidos"]): return
+    if f == 4: T = tabla(M); C = [(T[a][0]["k"], T[b][1]["k"]) for a, b in ("AB", "BA", "CD", "DC")]; assert all(x["pj"] == 3 for v in T.values() for x in v)
+    elif f == 5: C = [(_gano(M, f"f4_Q{a}"), _gano(M, f"f4_Q{b}")) for a, b in ((1, 3), (2, 4))]
+    else: C = [(_gano(M, "f5_S1"), _gano(M, "f5_S2"))]
+    M["partidos"] += [dict(id=f"f{f}_{'QSF'[f - 4]}{i + 1}", fecha=f, grupo="QSF"[f - 4], uno=a, dos=b) for i, (a, b) in enumerate(C)]; json.dump(M, open(f"{AQUI}/mundial.json", "w"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__" and sys.argv[1] in ("sorteo", "fecha"):
-    M = sorteo(); os.makedirs(f"{AQUI}/partidos", exist_ok=True); MO.lib()
+    M = sorteo(); [llaves(M, int(sys.argv[2])) if sys.argv[1:2] == ["fecha"] and int(sys.argv[2]) > 3 else None]; os.makedirs(f"{AQUI}/partidos", exist_ok=True); MO.lib()
     for g, ks in M["grupos"].items(): print("Grupo", g, ks)
     if sys.argv[1] == "fecha":
         with Pool(4) as p: r = p.map(_jugar, [x for x in M["partidos"] if x["fecha"] == int(sys.argv[2])], chunksize=1)

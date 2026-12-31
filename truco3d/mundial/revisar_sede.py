@@ -45,6 +45,7 @@ def mesas(sede):
                 if ok and (loc - o).length > 1.75: mal += 1; print(f"  mesa {i // 2 + 1}, cámara {n}: {ob.name} tapa {que}")
             ok, loc, _, _, ob, _ = sc.ray_cast(dg, p + Vector((0, 0, 0.0)), (o + Vector((0, 0, 1.0)) - p).normalized(), distance=0.25)
             if ok: mal += 1; print(f"  mesa {i // 2 + 1}, cámara {n}: metida en {ob.name}")
+    print("jugadores:", "; ".join(f"mesa {i + 1} {a or 'vacía'}{' contra ' + b if b else ''}" for i, (a, b) in enumerate(S.SENTADOS)), "(salen de los resultados, controlados); agua y vaso para cada uno")
     print(f"mesas: {len(G) // 2}, {'todo a la vista' if not mal else str(mal) + ' para corregir'}")
 
 
