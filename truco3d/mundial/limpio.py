@@ -1,6 +1,24 @@
 """La interfaz del Mundial, minimalista (31/12, Valentín: "que sea más minimalista todo"). Pisa las piezas del a 6 que ya puso duo/interfaz.py:
 sin apodos, sin "HABLA", sin carteles. Quedan el nombre con sus cartas y las cartas jugadas. El subtítulo, la libreta y los textos de los puntos son los del pica pica, sin tocar."""
-from PIL import Image, ImageDraw
+import os
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+AQUI = os.path.dirname(os.path.abspath(__file__)); FU = os.path.join(AQUI, "..", "canal", "marca", "fuentes"); _f = {}
+
+
+def letra(s, peso=800):
+    if (s, peso) not in _f: _f[s, peso] = ImageFont.truetype(f"{FU}/Mont{peso}.ttf", s)
+    return _f[s, peso]
+
+
+def texto(im, xy, t, f, col, a=1.0, ancla="la", sombra=1.0):          # lo usa armar.py (título y grupos)
+    """Texto liso con sombra suave: se lee sobre cualquier fondo sin borde negro."""
+    if a <= 0 or not t: return
+    x0, y0, x1, y1 = f.getbbox(t, anchor=ancla); m = 16; w, h = int(x1 - x0) + 2 * m, int(y1 - y0) + 2 * m; X, Y = int(xy[0] + x0) - m, int(xy[1] + y0) - m
+    s = Image.new("L", (w, h), 0); ImageDraw.Draw(s).text((m - x0, m - y0), t, font=f, fill=255, anchor=ancla, stroke_width=2); s = s.filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, int(v * 1.9 * sombra * a)))
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); c.paste((8, 12, 24, 255), (0, 0), s); n = Image.new("RGBA", (w, h), col[:3] + (0,)); ImageDraw.Draw(n).text((m - x0, m - y0), t, font=f, fill=col[:3] + (int(255 * a),), anchor=ancla); c.alpha_composite(n)
+    p = Image.new("RGBA", im.size, (0, 0, 0, 0)) if X < 0 or Y < 0 or X + w > im.width or Y + h > im.height else None
+    if p is None: im.alpha_composite(c, (X, Y))
+    else: p.paste(c, (X, Y)); im.alpha_composite(p)
 
 
 def aplicar(M):
