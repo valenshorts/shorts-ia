@@ -1,0 +1,37 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano treinta y uno. Gemini, a un punto."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Falta envido. Me sé el final."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero. Yo lo improviso."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Son buenas. Fue un placer, público."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Ganó Gemini! Treinta a veintisiete. ¡A semifinales!"
+ }
+]

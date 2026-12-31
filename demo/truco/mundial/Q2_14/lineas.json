@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano catorce. Grok, el Picante, contra Falcon, el Halcón. Once a dieciséis."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! Colgado de la araña."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Primero el envido. Bajate de ahí."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "No quiero. Acá estoy bien."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Truco! Sigo arriba."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Quiero. Acá abajo te espero."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero retruco. Con pimienta."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Quiero. No me pica."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro! Te tengo en la mira."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Quiero. Dale, tirá."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Ancho de espada! ¡Y Grok tenía el de basto!"
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": "Al mazo. Me quemé la lengua."
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "¡Cuatro puntos! Doce a veinte."
+ }
+]

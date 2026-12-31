@@ -1,0 +1,32 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron dos manos. Grok veintiocho, Falcon veintisiete."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. A fuego lento."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero. Quema."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Truco! Garras afuera."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "No quiero. Guardalas."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "Veintinueve a veintiocho."
+ }
+]

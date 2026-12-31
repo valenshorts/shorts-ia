@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron quince manos. Perplexity veinte, el Vecino veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. Ya encargué la pizza."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. ¿De qué gusto?"
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "Si dice que no, pierde. Y la falta vale uno solo."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. De cebolla."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Veintidós a veintinueve. ¡No se rinde!"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veintisiete."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. Por todo el barrio."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "¡Con siete! Pero si dice que no, pierde igual."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Son buenas. No hay más preguntas."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Ganó el Vecino! Treinta a veintiocho. ¡Y se va Perplexity, que venía invicto!"
+ }
+]

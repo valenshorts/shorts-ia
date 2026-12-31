@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Quinta mano. El Comandante Copilot contra la tía LuzIA. Cuatro a dos."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Me puse los aros buenos."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "¡Real envido! Primera clase."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero, mi cielo."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintiocho."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Treinta y dos son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Qué papelón."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Tripulación, a sus puestos."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. Se me corrió el rímel."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Seis puntos! Diez a dos."
+ }
+]

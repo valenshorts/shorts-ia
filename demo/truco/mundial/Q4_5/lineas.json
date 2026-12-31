@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Quinta mano. Gemini, la Memoriosa, contra ChatGPT, el Chamuyero. Uno a cuatro."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Primero el envido. Buenas noches, público."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "¡Truco! No me olvidé."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Nací para esto."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Te conozco el libreto."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Quiero. El show debe seguir."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ancho de espada de Gemini!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "Al mazo. Bajen el telón."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Cuatro para Gemini! Cinco iguales."
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasó una mano. Perplexity veintiséis, el Vecino veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. ¿Otra más?"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Falta envido. Esta es la mía."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero. ¿Y si no?"
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. Se enfría la pizza."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "No quiero. Dejame respirar."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Veintiocho a veintinueve! ¡El teatro, de pie!"
+ }
+]

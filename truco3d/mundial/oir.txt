@@ -1,3 +1,3 @@
 # qué episodio escuchar (workflow truco_mundial_voces.yml); cambiar el intento para repetir. SOLO= y MODELO= para escuchar unas pocas.
-EPISODIO=guion_ep3
+EPISODIO=guion_ep4
 INTENTO=1

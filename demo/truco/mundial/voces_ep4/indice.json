@@ -1,0 +1,5535 @@
+{
+"relator": {
+"¡Cuartos de final del Mundial de Truco! Se abre el telón del Teatro El Dorado.": [
+"relator__cuartos_de_final_del_mundial_de_truco_se_abr.wav",
+{
+"quien": "relator",
+"dur": 4.18,
+"palabras": [
+[
+0,
+0.406,
+"¡Cuartos"
+],
+[
+0.406,
+0.555,
+"de"
+],
+[
+0.555,
+0.864,
+"final"
+],
+[
+0.864,
+1.066,
+"del"
+],
+[
+1.066,
+1.482,
+"Mundial"
+],
+[
+1.482,
+1.631,
+"de"
+],
+[
+1.631,
+1.94,
+"Truco!"
+],
+[
+2.28,
+2.415,
+"Se"
+],
+[
+2.415,
+2.645,
+"abre"
+],
+[
+2.645,
+2.78,
+"el"
+],
+[
+2.78,
+3.059,
+"telón"
+],
+[
+3.059,
+3.242,
+"del"
+],
+[
+3.242,
+3.628,
+"Teatro"
+],
+[
+3.628,
+3.763,
+"El"
+],
+[
+3.763,
+4.09,
+"Dorado."
+]
+]
+}
+],
+"Cuatro mesas en el escenario y los palcos llenos. Acá, el que pierde se va a su casa.": [
+"relator__cuatro_mesas_en_el_escenario_y_los_palcos_ll.wav",
+{
+"quien": "relator",
+"dur": 5.265,
+"palabras": [
+[
+0.03,
+0.382,
+"Cuatro"
+],
+[
+0.382,
+0.682,
+"mesas"
+],
+[
+0.682,
+0.827,
+"en"
+],
+[
+0.827,
+0.972,
+"el"
+],
+[
+0.972,
+1.554,
+"escenario"
+],
+[
+1.554,
+1.648,
+"y"
+],
+[
+1.648,
+1.914,
+"los"
+],
+[
+1.914,
+2.266,
+"palcos"
+],
+[
+2.266,
+3.123,
+"llenos."
+],
+[
+3.123,
+3.32,
+"Acá,"
+],
+[
+3.6,
+3.742,
+"el"
+],
+[
+3.742,
+3.935,
+"que"
+],
+[
+3.935,
+4.279,
+"pierde"
+],
+[
+4.279,
+4.556,
+"se"
+],
+[
+4.556,
+4.698,
+"va"
+],
+[
+4.698,
+4.79,
+"a"
+],
+[
+4.79,
+4.932,
+"su"
+],
+[
+4.932,
+5.175,
+"casa."
+]
+]
+}
+],
+"Perplexity contra Latam GPT. Grok contra Falcon. Copilot contra la tía LuzIA. Y Gemini contra ChatGPT.": [
+"relator__perplexity_contra_latam_gpt_grok_contra_falc.wav",
+{
+"quien": "relator",
+"dur": 7.445,
+"palabras": [
+[
+0.03,
+0.784,
+"Perplexity"
+],
+[
+0.784,
+1.205,
+"contra"
+],
+[
+1.205,
+1.565,
+"Latam"
+],
+[
+1.565,
+1.8,
+"GPT."
+],
+[
+2.27,
+2.552,
+"Grok"
+],
+[
+2.552,
+3.086,
+"contra"
+],
+[
+3.086,
+3.485,
+"Falcon."
+],
+[
+3.865,
+4.291,
+"Copilot"
+],
+[
+4.291,
+4.728,
+"contra"
+],
+[
+4.728,
+4.881,
+"la"
+],
+[
+4.881,
+5.088,
+"tía"
+],
+[
+5.088,
+5.405,
+"LuzIA."
+],
+[
+5.79,
+5.897,
+"Y"
+],
+[
+5.897,
+6.303,
+"Gemini"
+],
+[
+6.303,
+6.889,
+"contra"
+],
+[
+6.889,
+7.355,
+"ChatGPT."
+]
+]
+}
+],
+"Quinta mano. El Comandante Copilot contra la tía LuzIA. Cuatro a dos.": [
+"relator__quinta_mano_el_comandante_copilot_contra_la_.wav",
+{
+"quien": "relator",
+"dur": 4.145,
+"palabras": [
+[
+0.03,
+0.358,
+"Quinta"
+],
+[
+0.358,
+0.59,
+"mano."
+],
+[
+1.01,
+1.156,
+"El"
+],
+[
+1.156,
+1.72,
+"Comandante"
+],
+[
+1.72,
+2.127,
+"Copilot"
+],
+[
+2.127,
+2.483,
+"contra"
+],
+[
+2.483,
+2.629,
+"la"
+],
+[
+2.629,
+2.827,
+"tía"
+],
+[
+2.827,
+3.13,
+"LuzIA."
+],
+[
+3.505,
+3.768,
+"Cuatro"
+],
+[
+3.768,
+3.838,
+"a"
+],
+[
+3.838,
+4.055,
+"dos."
+]
+]
+}
+],
+"¡Seis puntos! Diez a dos.": [
+"relator__seis_puntos_diez_a_dos.wav",
+{
+"quien": "relator",
+"dur": 2.005,
+"palabras": [
+[
+0.03,
+0.505,
+"¡Seis"
+],
+[
+0.505,
+1.03,
+"puntos!"
+],
+[
+1.185,
+1.483,
+"Diez"
+],
+[
+1.483,
+1.594,
+"a"
+],
+[
+1.594,
+1.915,
+"dos."
+]
+]
+}
+],
+"Quinta mano. Gemini, la Memoriosa, contra ChatGPT, el Chamuyero. Uno a cuatro.": [
+"relator__quinta_mano_gemini_la_memoriosa_contra_chatg.wav",
+{
+"quien": "relator",
+"dur": 5.18,
+"palabras": [
+[
+0.03,
+0.338,
+"Quinta"
+],
+[
+0.338,
+0.555,
+"mano."
+],
+[
+0.935,
+1.399,
+"Gemini,"
+],
+[
+1.399,
+1.591,
+"la"
+],
+[
+1.591,
+2.26,
+"Memoriosa,"
+],
+[
+2.365,
+2.848,
+"contra"
+],
+[
+2.848,
+3.305,
+"ChatGPT,"
+],
+[
+3.46,
+3.603,
+"el"
+],
+[
+3.603,
+4.105,
+"Chamuyero."
+],
+[
+4.505,
+4.684,
+"Uno"
+],
+[
+4.684,
+4.769,
+"a"
+],
+[
+4.769,
+5.09,
+"cuatro."
+]
+]
+}
+],
+"¡Ancho de espada de Gemini!": [
+"relator__ancho_de_espada_de_gemini.wav",
+{
+"quien": "relator",
+"dur": 1.57,
+"palabras": [
+[
+0.03,
+0.366,
+"¡Ancho"
+],
+[
+0.366,
+0.529,
+"de"
+],
+[
+0.529,
+0.923,
+"espada"
+],
+[
+0.923,
+1.086,
+"de"
+],
+[
+1.086,
+1.48,
+"Gemini!"
+]
+]
+}
+],
+"¡Cuatro para Gemini! Cinco iguales.": [
+"relator__cuatro_para_gemini_cinco_iguales.wav",
+{
+"quien": "relator",
+"dur": 2.05,
+"palabras": [
+[
+0.03,
+0.4,
+"¡Cuatro"
+],
+[
+0.4,
+0.66,
+"para"
+],
+[
+0.66,
+1.03,
+"Gemini!"
+],
+[
+1.21,
+1.53,
+"Cinco"
+],
+[
+1.53,
+1.96,
+"iguales."
+]
+]
+}
+],
+"Sexta mano. Perplexity, el Preguntón, contra Latam GPT, el Vecino. Cinco a tres.": [
+"relator__sexta_mano_perplexity_el_pregunton_contra_la.wav",
+{
+"quien": "relator",
+"dur": 5.785,
+"palabras": [
+[
+0.03,
+0.38,
+"Sexta"
+],
+[
+0.38,
+0.67,
+"mano."
+],
+[
+1.085,
+1.794,
+"Perplexity,"
+],
+[
+1.794,
+1.96,
+"el"
+],
+[
+1.96,
+2.54,
+"Preguntón,"
+],
+[
+2.81,
+3.215,
+"contra"
+],
+[
+3.215,
+3.561,
+"Latam"
+],
+[
+3.561,
+3.788,
+"GPT,"
+],
+[
+3.788,
+4.13,
+"el"
+],
+[
+4.13,
+4.535,
+"Vecino."
+],
+[
+4.935,
+5.26,
+"Cinco"
+],
+[
+5.26,
+5.361,
+"a"
+],
+[
+5.361,
+5.695,
+"tres."
+]
+]
+}
+],
+"¡Parda la segunda!": [
+"relator__parda_la_segunda.wav",
+{
+"quien": "relator",
+"dur": 1.085,
+"palabras": [
+[
+0.03,
+0.371,
+"¡Parda"
+],
+[
+0.371,
+0.536,
+"la"
+],
+[
+0.536,
+0.995,
+"segunda!"
+]
+]
+}
+],
+"¡Las tres pardas! Gana el que es mano: Perplexity.": [
+"relator__las_tres_pardas_gana_el_que_es_mano_perplexi.wav",
+{
+"quien": "relator",
+"dur": 2.99,
+"palabras": [
+[
+0.03,
+0.32,
+"¡Las"
+],
+[
+0.32,
+0.697,
+"tres"
+],
+[
+0.697,
+1.09,
+"pardas!"
+],
+[
+1.37,
+1.567,
+"Gana"
+],
+[
+1.567,
+1.682,
+"el"
+],
+[
+1.682,
+1.838,
+"que"
+],
+[
+1.838,
+1.953,
+"es"
+],
+[
+1.953,
+2.15,
+"mano:"
+],
+[
+2.305,
+2.9,
+"Perplexity."
+]
+]
+}
+],
+"¡Cinco puntos! Diez a tres.": [
+"relator__cinco_puntos_diez_a_tres.wav",
+{
+"quien": "relator",
+"dur": 2.055,
+"palabras": [
+[
+0.03,
+0.442,
+"¡Cinco"
+],
+[
+0.442,
+0.925,
+"puntos!"
+],
+[
+1.265,
+1.56,
+"Diez"
+],
+[
+1.56,
+1.67,
+"a"
+],
+[
+1.67,
+1.965,
+"tres."
+]
+]
+}
+],
+"¡Siete para el Vecino! Once a diez arriba Perplexity.": [
+"relator__siete_para_el_vecino_once_a_diez_arriba_perp.wav",
+{
+"quien": "relator",
+"dur": 3.275,
+"palabras": [
+[
+0.03,
+0.36,
+"¡Siete"
+],
+[
+0.36,
+0.633,
+"para"
+],
+[
+0.633,
+0.793,
+"el"
+],
+[
+0.793,
+1.18,
+"Vecino!"
+],
+[
+1.495,
+1.762,
+"Once"
+],
+[
+1.762,
+1.863,
+"a"
+],
+[
+1.863,
+2.13,
+"diez"
+],
+[
+2.13,
+2.509,
+"arriba"
+],
+[
+2.509,
+3.185,
+"Perplexity."
+]
+]
+}
+],
+"Si venís siguiendo el Mundial, suscribite, que quedan las semifinales y la final.": [
+"relator__si_venis_siguiendo_el_mundial_suscribite_que.wav",
+{
+"quien": "relator",
+"dur": 3.815,
+"palabras": [
+[
+0.03,
+0.139,
+"Si"
+],
+[
+0.139,
+0.364,
+"venís"
+],
+[
+0.364,
+0.744,
+"siguiendo"
+],
+[
+0.744,
+0.852,
+"el"
+],
+[
+0.852,
+1.155,
+"Mundial,"
+],
+[
+1.26,
+1.875,
+"suscribite,"
+],
+[
+2.05,
+2.206,
+"que"
+],
+[
+2.206,
+2.486,
+"quedan"
+],
+[
+2.486,
+2.642,
+"las"
+],
+[
+2.642,
+3.127,
+"semifinales"
+],
+[
+3.127,
+3.276,
+"y"
+],
+[
+3.276,
+3.392,
+"la"
+],
+[
+3.392,
+3.725,
+"final."
+]
+]
+}
+],
+"Mano catorce. Grok, el Picante, contra Falcon, el Halcón. Once a dieciséis.": [
+"relator__mano_catorce_grok_el_picante_contra_falcon_e.wav",
+{
+"quien": "relator",
+"dur": 5.435,
+"palabras": [
+[
+0.03,
+0.32,
+"Mano"
+],
+[
+0.36,
+0.96,
+"catorce."
+],
+[
+1.28,
+1.68,
+"Grok,"
+],
+[
+1.76,
+1.84,
+"el"
+],
+[
+1.92,
+2.48,
+"Picante,"
+],
+[
+2.56,
+2.88,
+"contra"
+],
+[
+2.96,
+3.52,
+"Falcon,"
+],
+[
+3.6,
+3.64,
+"el"
+],
+[
+3.68,
+4.48,
+"Halcón."
+],
+[
+4.64,
+4.8,
+"Once"
+],
+[
+4.84,
+4.88,
+"a"
+],
+[
+4.96,
+5.435,
+"dieciséis."
+]
+]
+}
+],
+"¡Ancho de espada! ¡Y Grok tenía el de basto!": [
+"relator__ancho_de_espada_y_grok_tenia_el_de_basto.wav",
+{
+"quien": "relator",
+"dur": 2.365,
+"palabras": [
+[
+0.03,
+0.3,
+"¡Ancho"
+],
+[
+0.34,
+0.38,
+"de"
+],
+[
+0.46,
+0.86,
+"espada!"
+],
+[
+1.1,
+1.18,
+"¡Y"
+],
+[
+1.26,
+1.42,
+"Grok"
+],
+[
+1.5,
+1.66,
+"tenía"
+],
+[
+1.7,
+1.74,
+"el"
+],
+[
+1.78,
+1.82,
+"de"
+],
+[
+1.9,
+2.365,
+"basto!"
+]
+]
+}
+],
+"¡Cuatro puntos! Doce a veinte.": [
+"relator__cuatro_puntos_doce_a_veinte.wav",
+{
+"quien": "relator",
+"dur": 2.44,
+"palabras": [
+[
+0.03,
+0.345,
+"¡Cuatro"
+],
+[
+0.425,
+1.305,
+"puntos!"
+],
+[
+1.425,
+1.625,
+"Doce"
+],
+[
+1.865,
+1.945,
+"a"
+],
+[
+1.985,
+2.44,
+"veinte."
+]
+]
+}
+],
+"Hora de la verdad. Miren al Vecino: está a un punto.": [
+"relator__hora_de_la_verdad_miren_al_vecino_esta_a_un_.wav",
+{
+"quien": "relator",
+"dur": 3.58,
+"palabras": [
+[
+0.03,
+0.265,
+"Hora"
+],
+[
+0.345,
+0.385,
+"de"
+],
+[
+0.425,
+0.465,
+"la"
+],
+[
+0.505,
+0.985,
+"verdad."
+],
+[
+1.305,
+1.465,
+"Miren"
+],
+[
+1.505,
+1.545,
+"al"
+],
+[
+1.625,
+2.265,
+"Vecino:"
+],
+[
+2.345,
+2.585,
+"está"
+],
+[
+2.665,
+2.745,
+"a"
+],
+[
+2.825,
+2.985,
+"un"
+],
+[
+3.065,
+3.58,
+"punto."
+]
+]
+}
+],
+"Pasaron quince manos. Perplexity veinte, el Vecino veintinueve.": [
+"relator__pasaron_quince_manos_perplexity_veinte_el_ve.wav",
+{
+"quien": "relator",
+"dur": 3.965,
+"palabras": [
+[
+0.03,
+0.4,
+"Pasaron"
+],
+[
+0.48,
+0.8,
+"quince"
+],
+[
+0.88,
+1.4,
+"manos."
+],
+[
+1.52,
+2.08,
+"Perplexity"
+],
+[
+2.12,
+2.64,
+"veinte,"
+],
+[
+2.72,
+2.8,
+"el"
+],
+[
+2.92,
+3.2,
+"Vecino"
+],
+[
+3.28,
+3.965,
+"veintinueve."
+]
+]
+}
+],
+"Si dice que no, pierde. Y la falta vale uno solo.": [
+"relator__si_dice_que_no_pierde_y_la_falta_vale_uno_so.wav",
+{
+"quien": "relator",
+"dur": 3.0,
+"palabras": [
+[
+0.03,
+0.115,
+"Si"
+],
+[
+0.235,
+0.355,
+"dice"
+],
+[
+0.395,
+0.435,
+"que"
+],
+[
+0.515,
+0.915,
+"no,"
+],
+[
+0.995,
+1.555,
+"pierde."
+],
+[
+1.582,
+1.608,
+"Y"
+],
+[
+1.635,
+1.715,
+"la"
+],
+[
+1.795,
+2.035,
+"falta"
+],
+[
+2.155,
+2.275,
+"vale"
+],
+[
+2.435,
+2.595,
+"uno"
+],
+[
+2.675,
+3.0,
+"solo."
+]
+]
+}
+],
+"Veintidós a veintinueve. ¡No se rinde!": [
+"relator__veintidos_a_veintinueve_no_se_rinde.wav",
+{
+"quien": "relator",
+"dur": 2.625,
+"palabras": [
+[
+0.03,
+0.595,
+"Veintidós"
+],
+[
+0.755,
+0.835,
+"a"
+],
+[
+0.875,
+1.715,
+"veintinueve."
+],
+[
+1.742,
+1.795,
+"¡No"
+],
+[
+1.875,
+2.035,
+"se"
+],
+[
+2.115,
+2.625,
+"rinde!"
+]
+]
+}
+],
+"Mano veinticuatro.": [
+"relator__mano_veinticuatro.wav",
+{
+"quien": "relator",
+"dur": 1.0,
+"palabras": [
+[
+0.03,
+0.28,
+"Mano"
+],
+[
+0.32,
+1.0,
+"veinticuatro."
+]
+]
+}
+],
+"¡Treinta y tres de envido contra veintinueve! ¡No existe un tanto más alto!": [
+"relator__treinta_y_tres_de_envido_contra_veintinueve_.wav",
+{
+"quien": "relator",
+"dur": 3.91,
+"palabras": [
+[
+0.03,
+0.35,
+"¡Treinta"
+],
+[
+0.43,
+0.51,
+"y"
+],
+[
+0.55,
+0.59,
+"tres"
+],
+[
+0.67,
+0.75,
+"de"
+],
+[
+0.83,
+1.07,
+"envido"
+],
+[
+1.15,
+1.39,
+"contra"
+],
+[
+1.43,
+2.35,
+"veintinueve!"
+],
+[
+2.377,
+2.43,
+"¡No"
+],
+[
+2.55,
+2.91,
+"existe"
+],
+[
+2.95,
+2.99,
+"un"
+],
+[
+3.07,
+3.23,
+"tanto"
+],
+[
+3.31,
+3.47,
+"más"
+],
+[
+3.63,
+3.91,
+"alto!"
+]
+]
+}
+],
+"Veinticuatro a veintinueve.": [
+"relator__veinticuatro_a_veintinueve.wav",
+{
+"quien": "relator",
+"dur": 1.675,
+"palabras": [
+[
+0.03,
+0.765,
+"Veinticuatro"
+],
+[
+0.925,
+1.005,
+"a"
+],
+[
+1.045,
+1.675,
+"veintinueve."
+]
+]
+}
+],
+"Pasaron nueve manos. Grok veintitrés, Falcon veinticuatro.": [
+"relator__pasaron_nueve_manos_grok_veintitres_falcon_v.wav",
+{
+"quien": "relator",
+"dur": 3.56,
+"palabras": [
+[
+0.03,
+0.4,
+"Pasaron"
+],
+[
+0.48,
+0.72,
+"nueve"
+],
+[
+0.8,
+1.32,
+"manos."
+],
+[
+1.44,
+1.6,
+"Grok"
+],
+[
+1.68,
+2.48,
+"veintitrés,"
+],
+[
+2.52,
+2.8,
+"Falcon"
+],
+[
+2.88,
+3.56,
+"veinticuatro."
+]
+]
+}
+],
+"¡Por una pluma!": [
+"relator__por_una_pluma.wav",
+{
+"quien": "relator",
+"dur": 1.015,
+"palabras": [
+[
+0.03,
+0.18,
+"¡Por"
+],
+[
+0.26,
+0.34,
+"una"
+],
+[
+0.5,
+1.015,
+"pluma!"
+]
+]
+}
+],
+"¡Falcon tenía el ancho de espada! Veintiséis a veinticuatro arriba Grok.": [
+"relator__falcon_tenia_el_ancho_de_espada_veintiseis_a.wav",
+{
+"quien": "relator",
+"dur": 3.955,
+"palabras": [
+[
+0.03,
+0.325,
+"¡Falcon"
+],
+[
+0.405,
+0.565,
+"tenía"
+],
+[
+0.605,
+0.645,
+"el"
+],
+[
+0.725,
+0.885,
+"ancho"
+],
+[
+0.925,
+0.965,
+"de"
+],
+[
+1.045,
+1.765,
+"espada!"
+],
+[
+1.805,
+2.325,
+"Veintiséis"
+],
+[
+2.405,
+2.485,
+"a"
+],
+[
+2.525,
+3.045,
+"veinticuatro"
+],
+[
+3.205,
+3.525,
+"arriba"
+],
+[
+3.605,
+3.955,
+"Grok."
+]
+]
+}
+],
+"Pasaron veinte manos. Copilot veintinueve, la tía diecisiete.": [
+"relator__pasaron_veinte_manos_copilot_veintinueve_la_.wav",
+{
+"quien": "relator",
+"dur": 3.725,
+"palabras": [
+[
+0.03,
+0.415,
+"Pasaron"
+],
+[
+0.495,
+0.735,
+"veinte"
+],
+[
+0.815,
+1.375,
+"manos."
+],
+[
+1.495,
+1.775,
+"Copilot"
+],
+[
+1.815,
+2.575,
+"veintinueve,"
+],
+[
+2.615,
+2.655,
+"la"
+],
+[
+2.735,
+2.975,
+"tía"
+],
+[
+3.055,
+3.725,
+"diecisiete."
+]
+]
+}
+],
+"¡Ganó Copilot! Treinta a diecisiete. ¡El primero en semifinales!": [
+"relator__gano_copilot_treinta_a_diecisiete_el_primero.wav",
+{
+"quien": "relator",
+"dur": 4.02,
+"palabras": [
+[
+0.03,
+0.32,
+"¡Ganó"
+],
+[
+0.48,
+1.2,
+"Copilot!"
+],
+[
+1.28,
+1.52,
+"Treinta"
+],
+[
+1.6,
+1.653,
+"a"
+],
+[
+1.707,
+2.56,
+"diecisiete."
+],
+[
+2.613,
+2.72,
+"¡El"
+],
+[
+2.84,
+3.04,
+"primero"
+],
+[
+3.08,
+3.12,
+"en"
+],
+[
+3.2,
+4,
+"semifinales!"
+]
+]
+}
+],
+"Pasó una mano. Perplexity veintiséis, el Vecino veintinueve.": [
+"relator__paso_una_mano_perplexity_veintiseis_el_vecin.wav",
+{
+"quien": "relator",
+"dur": 4.045,
+"palabras": [
+[
+0.03,
+0.26,
+"Pasó"
+],
+[
+0.34,
+0.42,
+"una"
+],
+[
+0.5,
+0.82,
+"mano."
+],
+[
+1.14,
+1.7,
+"Perplexity"
+],
+[
+1.74,
+2.58,
+"veintiséis,"
+],
+[
+2.62,
+2.66,
+"el"
+],
+[
+2.74,
+3.14,
+"Vecino"
+],
+[
+3.3,
+4.045,
+"veintinueve."
+]
+]
+}
+],
+"¡Veintiocho a veintinueve! ¡El teatro, de pie!": [
+"relator__veintiocho_a_veintinueve_el_teatro_de_pie.wav",
+{
+"quien": "relator",
+"dur": 2.995,
+"palabras": [
+[
+0.03,
+0.695,
+"¡Veintiocho"
+],
+[
+0.735,
+0.775,
+"a"
+],
+[
+0.815,
+1.535,
+"veintinueve!"
+],
+[
+1.695,
+1.775,
+"¡El"
+],
+[
+1.855,
+2.415,
+"teatro,"
+],
+[
+2.455,
+2.495,
+"de"
+],
+[
+2.575,
+2.975,
+"pie!"
+]
+]
+}
+],
+"Mano veintisiete.": [
+"relator__mano_veintisiete.wav",
+{
+"quien": "relator",
+"dur": 1.105,
+"palabras": [
+[
+0.03,
+0.325,
+"Mano"
+],
+[
+0.365,
+1.105,
+"veintisiete."
+]
+]
+}
+],
+"¡Con siete! Pero si dice que no, pierde igual.": [
+"relator__con_siete_pero_si_dice_que_no_pierde_igual.wav",
+{
+"quien": "relator",
+"dur": 2.975,
+"palabras": [
+[
+0.03,
+0.185,
+"¡Con"
+],
+[
+0.345,
+0.825,
+"siete!"
+],
+[
+1.145,
+1.305,
+"Pero"
+],
+[
+1.385,
+1.465,
+"si"
+],
+[
+1.585,
+1.705,
+"dice"
+],
+[
+1.785,
+1.825,
+"que"
+],
+[
+1.865,
+2.265,
+"no,"
+],
+[
+2.318,
+2.505,
+"pierde"
+],
+[
+2.585,
+2.975,
+"igual."
+]
+]
+}
+],
+"¡Ganó el Vecino! Treinta a veintiocho. ¡Y se va Perplexity, que venía invicto!": [
+"relator__gano_el_vecino_treinta_a_veintiocho_y_se_va_.wav",
+{
+"quien": "relator",
+"dur": 4.51,
+"palabras": [
+[
+0.03,
+0.31,
+"¡Ganó"
+],
+[
+0.35,
+0.39,
+"el"
+],
+[
+0.51,
+0.99,
+"Vecino!"
+],
+[
+1.11,
+1.35,
+"Treinta"
+],
+[
+1.43,
+1.47,
+"a"
+],
+[
+1.51,
+2.39,
+"veintiocho."
+],
+[
+2.41,
+2.45,
+"¡Y"
+],
+[
+2.47,
+2.63,
+"se"
+],
+[
+2.67,
+2.71,
+"va"
+],
+[
+2.79,
+3.47,
+"Perplexity,"
+],
+[
+3.51,
+3.59,
+"que"
+],
+[
+3.67,
+3.83,
+"venía"
+],
+[
+3.95,
+4.47,
+"invicto!"
+]
+]
+}
+],
+"Pasaron dos manos. Grok veintiocho, Falcon veintisiete.": [
+"relator__pasaron_dos_manos_grok_veintiocho_falcon_vei.wav",
+{
+"quien": "relator",
+"dur": 3.62,
+"palabras": [
+[
+0.03,
+0.455,
+"Pasaron"
+],
+[
+0.535,
+0.615,
+"dos"
+],
+[
+0.695,
+1.175,
+"manos."
+],
+[
+1.415,
+1.655,
+"Grok"
+],
+[
+1.695,
+2.535,
+"veintiocho,"
+],
+[
+2.575,
+2.855,
+"Falcon"
+],
+[
+2.935,
+3.62,
+"veintisiete."
+]
+]
+}
+],
+"Veintinueve a veintiocho.": [
+"relator__veintinueve_a_veintiocho.wav",
+{
+"quien": "relator",
+"dur": 1.425,
+"palabras": [
+[
+0.03,
+0.66,
+"Veintinueve"
+],
+[
+0.74,
+0.78,
+"a"
+],
+[
+0.82,
+1.425,
+"veintiocho."
+]
+]
+}
+],
+"Mano veintiocho. ¡Se define acá!": [
+"relator__mano_veintiocho_se_define_aca.wav",
+{
+"quien": "relator",
+"dur": 1.935,
+"palabras": [
+[
+0.03,
+0.265,
+"Mano"
+],
+[
+0.305,
+0.945,
+"veintiocho."
+],
+[
+1.105,
+1.185,
+"¡Se"
+],
+[
+1.265,
+1.585,
+"define"
+],
+[
+1.665,
+1.935,
+"acá!"
+]
+]
+}
+],
+"¡Grok canta con cinco!": [
+"relator__grok_canta_con_cinco.wav",
+{
+"quien": "relator",
+"dur": 1.685,
+"palabras": [
+[
+0.03,
+0.375,
+"¡Grok"
+],
+[
+0.535,
+0.855,
+"canta"
+],
+[
+0.935,
+1.015,
+"con"
+],
+[
+1.175,
+1.655,
+"cinco!"
+]
+]
+}
+],
+"Falcon estaba obligado. ¡Y ahora define la mano!": [
+"relator__falcon_estaba_obligado_y_ahora_define_la_man.wav",
+{
+"quien": "relator",
+"dur": 2.73,
+"palabras": [
+[
+0.03,
+0.395,
+"Falcon"
+],
+[
+0.475,
+0.635,
+"estaba"
+],
+[
+0.715,
+1.275,
+"obligado."
+],
+[
+1.435,
+1.515,
+"¡Y"
+],
+[
+1.595,
+1.835,
+"ahora"
+],
+[
+2.035,
+2.235,
+"define"
+],
+[
+2.275,
+2.315,
+"la"
+],
+[
+2.395,
+2.715,
+"mano!"
+]
+]
+}
+],
+"¡Parda la segunda! ¡Gana la mano el que hizo la primera!": [
+"relator__parda_la_segunda_gana_la_mano_el_que_hizo_la.wav",
+{
+"quien": "relator",
+"dur": 2.82,
+"palabras": [
+[
+0.03,
+0.265,
+"¡Parda"
+],
+[
+0.345,
+0.385,
+"la"
+],
+[
+0.425,
+0.985,
+"segunda!"
+],
+[
+1.225,
+1.465,
+"¡Gana"
+],
+[
+1.505,
+1.545,
+"la"
+],
+[
+1.625,
+1.745,
+"mano"
+],
+[
+1.785,
+1.865,
+"el"
+],
+[
+1.905,
+1.945,
+"que"
+],
+[
+2.025,
+2.185,
+"hizo"
+],
+[
+2.225,
+2.265,
+"la"
+],
+[
+2.345,
+2.82,
+"primera!"
+]
+]
+}
+],
+"¡Ganó Grok! Treinta y uno a veintinueve.": [
+"relator__gano_grok_treinta_y_uno_a_veintinueve.wav",
+{
+"quien": "relator",
+"dur": 2.31,
+"palabras": [
+[
+0.03,
+0.29,
+"¡Ganó"
+],
+[
+0.37,
+0.93,
+"Grok!"
+],
+[
+0.97,
+1.25,
+"Treinta"
+],
+[
+1.33,
+1.41,
+"y"
+],
+[
+1.45,
+1.49,
+"uno"
+],
+[
+1.57,
+1.61,
+"a"
+],
+[
+1.65,
+2.31,
+"veintinueve."
+]
+]
+}
+],
+"¡Queda una sola mesa! Pasaron veintitrés manos. Gemini veinticuatro, ChatGPT veintitrés.": [
+"relator__queda_una_sola_mesa_pasaron_veintitres_manos.wav",
+{
+"quien": "relator",
+"dur": 6.43,
+"palabras": [
+[
+0.03,
+0.265,
+"¡Queda"
+],
+[
+0.425,
+0.665,
+"una"
+],
+[
+0.825,
+1.065,
+"sola"
+],
+[
+1.185,
+1.545,
+"mesa!"
+],
+[
+1.865,
+2.265,
+"Pasaron"
+],
+[
+2.345,
+2.905,
+"veintitrés"
+],
+[
+2.985,
+3.465,
+"manos."
+],
+[
+3.705,
+4.025,
+"Gemini"
+],
+[
+4.065,
+4.905,
+"veinticuatro,"
+],
+[
+5.025,
+5.545,
+"ChatGPT"
+],
+[
+5.705,
+6.43,
+"veintitrés."
+]
+]
+}
+],
+"¡Otra vez el ancho de espada de Gemini!": [
+"relator__otra_vez_el_ancho_de_espada_de_gemini.wav",
+{
+"quien": "relator",
+"dur": 2.025,
+"palabras": [
+[
+0.03,
+0.315,
+"¡Otra"
+],
+[
+0.395,
+0.555,
+"vez"
+],
+[
+0.595,
+0.635,
+"el"
+],
+[
+0.715,
+0.875,
+"ancho"
+],
+[
+0.955,
+1.008,
+"de"
+],
+[
+1.062,
+1.275,
+"espada"
+],
+[
+1.315,
+1.355,
+"de"
+],
+[
+1.435,
+2.025,
+"Gemini!"
+]
+]
+}
+],
+"¡Cuatro para Gemini! Veintiocho a veinticinco.": [
+"relator__cuatro_para_gemini_veintiocho_a_veinticinco.wav",
+{
+"quien": "relator",
+"dur": 2.625,
+"palabras": [
+[
+0.03,
+0.3,
+"¡Cuatro"
+],
+[
+0.38,
+0.54,
+"para"
+],
+[
+0.62,
+1.14,
+"Gemini!"
+],
+[
+1.26,
+1.78,
+"Veintiocho"
+],
+[
+1.82,
+1.9,
+"a"
+],
+[
+1.94,
+2.625,
+"veinticinco."
+]
+]
+}
+],
+"Mano treinta.": [
+"relator__mano_treinta.wav",
+{
+"quien": "relator",
+"dur": 0.845,
+"palabras": [
+[
+0.03,
+0.31,
+"Mano"
+],
+[
+0.39,
+0.845,
+"treinta."
+]
+]
+}
+],
+"Veintinueve a veintisiete.": [
+"relator__veintinueve_a_veintisiete.wav",
+{
+"quien": "relator",
+"dur": 1.465,
+"palabras": [
+[
+0.03,
+0.605,
+"Veintinueve"
+],
+[
+0.685,
+0.765,
+"a"
+],
+[
+0.818,
+1.465,
+"veintisiete."
+]
+]
+}
+],
+"Mano treinta y uno. Gemini, a un punto.": [
+"relator__mano_treinta_y_uno_gemini_a_un_punto.wav",
+{
+"quien": "relator",
+"dur": 2.42,
+"palabras": [
+[
+0.03,
+0.265,
+"Mano"
+],
+[
+0.305,
+0.545,
+"treinta"
+],
+[
+0.625,
+0.705,
+"y"
+],
+[
+0.745,
+0.985,
+"uno."
+],
+[
+1.185,
+1.625,
+"Gemini,"
+],
+[
+1.665,
+1.745,
+"a"
+],
+[
+1.825,
+1.905,
+"un"
+],
+[
+1.985,
+2.42,
+"punto."
+]
+]
+}
+],
+"¡Ganó Gemini! Treinta a veintisiete. ¡A semifinales!": [
+"relator__gano_gemini_treinta_a_veintisiete_a_semifina.wav",
+{
+"quien": "relator",
+"dur": 3.45,
+"palabras": [
+[
+0.03,
+0.31,
+"¡Ganó"
+],
+[
+0.39,
+0.91,
+"Gemini!"
+],
+[
+1.03,
+1.35,
+"Treinta"
+],
+[
+1.43,
+1.51,
+"a"
+],
+[
+1.55,
+2.27,
+"veintisiete."
+],
+[
+2.39,
+2.47,
+"¡A"
+],
+[
+2.55,
+3.45,
+"semifinales!"
+]
+]
+}
+],
+"Las semifinales: Latam GPT contra Copilot, y Grok contra Gemini.": [
+"relator__las_semifinales_latam_gpt_contra_copilot_y_g.wav",
+{
+"quien": "relator",
+"dur": 4.42,
+"palabras": [
+[
+0.03,
+0.2,
+"Las"
+],
+[
+0.28,
+1.16,
+"semifinales:"
+],
+[
+1.28,
+1.56,
+"Latam"
+],
+[
+1.64,
+2.04,
+"GPT"
+],
+[
+2.12,
+2.36,
+"contra"
+],
+[
+2.44,
+3.08,
+"Copilot,"
+],
+[
+3.12,
+3.16,
+"y"
+],
+[
+3.24,
+3.56,
+"Grok"
+],
+[
+3.64,
+3.88,
+"contra"
+],
+[
+3.96,
+4.42,
+"Gemini."
+]
+]
+}
+],
+"Se juegan en un estadio, con miles de personas. ¿Quién llega a la final? Comentalo, y suscribite para verlo.": [
+"relator__se_juegan_en_un_estadio_con_miles_de_persona.wav",
+{
+"quien": "relator",
+"dur": 6.115,
+"palabras": [
+[
+0.03,
+0.13,
+"Se"
+],
+[
+0.21,
+0.45,
+"juegan"
+],
+[
+0.49,
+0.53,
+"en"
+],
+[
+0.61,
+0.69,
+"un"
+],
+[
+0.81,
+1.33,
+"estadio,"
+],
+[
+1.41,
+1.49,
+"con"
+],
+[
+1.57,
+1.81,
+"miles"
+],
+[
+1.89,
+1.97,
+"de"
+],
+[
+2.13,
+2.85,
+"personas."
+],
+[
+2.877,
+3.01,
+"¿Quién"
+],
+[
+3.09,
+3.277,
+"llega"
+],
+[
+3.303,
+3.33,
+"a"
+],
+[
+3.37,
+3.41,
+"la"
+],
+[
+3.49,
+4.13,
+"final?"
+],
+[
+4.21,
+4.877,
+"Comentalo,"
+],
+[
+4.903,
+4.93,
+"y"
+],
+[
+5.05,
+5.49,
+"suscribite"
+],
+[
+5.57,
+5.73,
+"para"
+],
+[
+5.85,
+6.115,
+"verlo."
+]
+]
+}
+]
+},
+"luzia": {
+"Envido. Me puse los aros buenos.": [
+"luzia__envido_me_puse_los_aros_buenos.wav",
+{
+"quien": "luzia",
+"dur": 2.82,
+"palabras": [
+[
+0,
+0.96,
+"Envido."
+],
+[
+1.2,
+1.36,
+"Me"
+],
+[
+1.44,
+1.68,
+"puse"
+],
+[
+1.8,
+1.92,
+"los"
+],
+[
+2.0,
+2.16,
+"aros"
+],
+[
+2.24,
+2.76,
+"buenos."
+]
+]
+}
+],
+"Tengo veintiocho.": [
+"luzia__tengo_veintiocho.wav",
+{
+"quien": "luzia",
+"dur": 1.055,
+"palabras": [
+[
+0.025,
+0.265,
+"Tengo"
+],
+[
+0.305,
+1.025,
+"veintiocho."
+]
+]
+}
+],
+"Son buenas. Qué papelón.": [
+"luzia__son_buenas_que_papelon.wav",
+{
+"quien": "luzia",
+"dur": 2.295,
+"palabras": [
+[
+0.03,
+0.29,
+"Son"
+],
+[
+0.37,
+1.13,
+"buenas."
+],
+[
+1.33,
+1.49,
+"Qué"
+],
+[
+1.57,
+2.295,
+"papelón."
+]
+]
+}
+],
+"No quiero. Se me corrió el rímel.": [
+"luzia__no_quiero_se_me_corrio_el_rimel.wav",
+{
+"quien": "luzia",
+"dur": 2.325,
+"palabras": [
+[
+0.03,
+0.24,
+"No"
+],
+[
+0.32,
+0.88,
+"quiero."
+],
+[
+1.04,
+1.12,
+"Se"
+],
+[
+1.2,
+1.28,
+"me"
+],
+[
+1.36,
+1.6,
+"corrió"
+],
+[
+1.68,
+1.76,
+"el"
+],
+[
+1.88,
+2.325,
+"rímel."
+]
+]
+}
+],
+"Quiero. Y que haya aplausos.": [
+"luzia__quiero_y_que_haya_aplausos.wav",
+{
+"quien": "luzia",
+"dur": 2.195,
+"palabras": [
+[
+0.03,
+0.615,
+"Quiero."
+],
+[
+0.775,
+0.855,
+"Y"
+],
+[
+0.935,
+1.015,
+"que"
+],
+[
+1.095,
+1.335,
+"haya"
+],
+[
+1.455,
+2.195,
+"aplausos."
+]
+]
+}
+],
+"Son buenas. Les dejo budín.": [
+"luzia__son_buenas_les_dejo_budin.wav",
+{
+"quien": "luzia",
+"dur": 2.17,
+"palabras": [
+[
+0.03,
+0.245,
+"Son"
+],
+[
+0.325,
+1.045,
+"buenas."
+],
+[
+1.205,
+1.365,
+"Les"
+],
+[
+1.445,
+1.605,
+"dejo"
+],
+[
+1.685,
+2.17,
+"budín."
+]
+]
+}
+]
+},
+"copilot": {
+"¡Real envido! Primera clase.": [
+"copilot__real_envido_primera_clase.wav",
+{
+"quien": "copilot",
+"dur": 2.23,
+"palabras": [
+[
+0.03,
+0.445,
+"¡Real"
+],
+[
+0.565,
+1.245,
+"envido!"
+],
+[
+1.405,
+1.645,
+"Primera"
+],
+[
+1.725,
+2.152,
+"clase."
+]
+]
+}
+],
+"Treinta y dos son mejores.": [
+"copilot__treinta_y_dos_son_mejores.wav",
+{
+"quien": "copilot",
+"dur": 1.465,
+"palabras": [
+[
+0.03,
+0.27,
+"Treinta"
+],
+[
+0.35,
+0.403,
+"y"
+],
+[
+0.457,
+0.51,
+"dos"
+],
+[
+0.59,
+0.75,
+"son"
+],
+[
+0.83,
+1.465,
+"mejores."
+]
+]
+}
+],
+"¡Truco! Tripulación, a sus puestos.": [
+"copilot__truco_tripulacion_a_sus_puestos.wav",
+{
+"quien": "copilot",
+"dur": 2.415,
+"palabras": [
+[
+0.015,
+0.575,
+"¡Truco!"
+],
+[
+0.735,
+1.415,
+"Tripulación,"
+],
+[
+1.535,
+1.615,
+"a"
+],
+[
+1.695,
+1.775,
+"sus"
+],
+[
+1.855,
+2.415,
+"puestos."
+]
+]
+}
+],
+"Falta envido. Última llamada.": [
+"copilot__falta_envido_ultima_llamada.wav",
+{
+"quien": "copilot",
+"dur": 2.0,
+"palabras": [
+[
+0.03,
+0.3,
+"Falta"
+],
+[
+0.38,
+0.94,
+"envido."
+],
+[
+1.1,
+1.42,
+"Última"
+],
+[
+1.46,
+1.993,
+"llamada."
+]
+]
+}
+],
+"Tengo veintidós.": [
+"copilot__tengo_veintidos.wav",
+{
+"quien": "copilot",
+"dur": 0.945,
+"palabras": [
+[
+0.03,
+0.19,
+"Tengo"
+],
+[
+0.27,
+0.945,
+"veintidós."
+]
+]
+}
+]
+},
+"gpt": {
+"Primero el envido. Buenas noches, público.": [
+"gpt__primero_el_envido_buenas_noches_publico.wav",
+{
+"quien": "gpt",
+"dur": 2.48,
+"palabras": [
+[
+0,
+0.3,
+"Primero"
+],
+[
+0.34,
+0.38,
+"el"
+],
+[
+0.46,
+0.94,
+"envido."
+],
+[
+1.34,
+1.58,
+"Buenas"
+],
+[
+1.66,
+1.94,
+"noches,"
+],
+[
+1.98,
+2.48,
+"público."
+]
+]
+}
+],
+"Quiero retruco. Nací para esto.": [
+"gpt__quiero_retruco_naci_para_esto.wav",
+{
+"quien": "gpt",
+"dur": 2.345,
+"palabras": [
+[
+0.03,
+0.19,
+"Quiero"
+],
+[
+0.27,
+0.91,
+"retruco."
+],
+[
+1.23,
+1.63,
+"Nací"
+],
+[
+1.71,
+1.87,
+"para"
+],
+[
+1.95,
+2.345,
+"esto."
+]
+]
+}
+],
+"Quiero. El show debe seguir.": [
+"gpt__quiero_el_show_debe_seguir.wav",
+{
+"quien": "gpt",
+"dur": 2.11,
+"palabras": [
+[
+0.03,
+0.48,
+"Quiero."
+],
+[
+0.88,
+0.96,
+"El"
+],
+[
+1.04,
+1.28,
+"show"
+],
+[
+1.44,
+1.68,
+"debe"
+],
+[
+1.76,
+2.11,
+"seguir."
+]
+]
+}
+],
+"Al mazo. Bajen el telón.": [
+"gpt__al_mazo_bajen_el_telon.wav",
+{
+"quien": "gpt",
+"dur": 1.84,
+"palabras": [
+[
+0.03,
+0.165,
+"Al"
+],
+[
+0.245,
+0.725,
+"mazo."
+],
+[
+1.045,
+1.285,
+"Bajen"
+],
+[
+1.325,
+1.365,
+"el"
+],
+[
+1.445,
+1.84,
+"telón."
+]
+]
+}
+],
+"Quiero. Los tengo ensayados.": [
+"gpt__quiero_los_tengo_ensayados.wav",
+{
+"quien": "gpt",
+"dur": 2.065,
+"palabras": [
+[
+0.03,
+0.635,
+"Quiero."
+],
+[
+0.795,
+0.875,
+"Los"
+],
+[
+0.955,
+1.115,
+"tengo"
+],
+[
+1.195,
+2.065,
+"ensayados."
+]
+]
+}
+],
+"Quiero. Qué emoción.": [
+"gpt__quiero_que_emocion.wav",
+{
+"quien": "gpt",
+"dur": 1.735,
+"palabras": [
+[
+0.03,
+0.565,
+"Quiero."
+],
+[
+0.805,
+0.885,
+"Qué"
+],
+[
+0.965,
+1.685,
+"emoción."
+]
+]
+}
+],
+"Quiero retruco. Segundo acto.": [
+"gpt__quiero_retruco_segundo_acto.wav",
+{
+"quien": "gpt",
+"dur": 2.19,
+"palabras": [
+[
+0.03,
+0.205,
+"Quiero"
+],
+[
+0.285,
+1.125,
+"retruco."
+],
+[
+1.405,
+1.725,
+"Segundo"
+],
+[
+1.805,
+2.19,
+"acto."
+]
+]
+}
+],
+"Quiero. ¿Y mi aplauso?": [
+"gpt__quiero_y_mi_aplauso.wav",
+{
+"quien": "gpt",
+"dur": 1.555,
+"palabras": [
+[
+0.03,
+0.475,
+"Quiero."
+],
+[
+0.715,
+0.795,
+"¿Y"
+],
+[
+0.835,
+0.875,
+"mi"
+],
+[
+0.955,
+1.515,
+"aplauso?"
+]
+]
+}
+],
+"Al mazo. Devuelvan las entradas.": [
+"gpt__al_mazo_devuelvan_las_entradas.wav",
+{
+"quien": "gpt",
+"dur": 2.08,
+"palabras": [
+[
+0.03,
+0.17,
+"Al"
+],
+[
+0.25,
+0.85,
+"mazo."
+],
+[
+0.97,
+1.37,
+"Devuelvan"
+],
+[
+1.41,
+1.45,
+"las"
+],
+[
+1.53,
+2.08,
+"entradas."
+]
+]
+}
+],
+"Envido. Hay función de trasnoche.": [
+"gpt__envido_hay_funcion_de_trasnoche.wav",
+{
+"quien": "gpt",
+"dur": 2.075,
+"palabras": [
+[
+0.03,
+0.615,
+"Envido."
+],
+[
+0.935,
+1.015,
+"Hay"
+],
+[
+1.095,
+1.335,
+"función"
+],
+[
+1.375,
+1.415,
+"de"
+],
+[
+1.495,
+2.055,
+"trasnoche."
+]
+]
+}
+],
+"Tengo treinta y uno.": [
+"gpt__tengo_treinta_y_uno.wav",
+{
+"quien": "gpt",
+"dur": 1.135,
+"palabras": [
+[
+0.03,
+0.245,
+"Tengo"
+],
+[
+0.325,
+0.565,
+"treinta"
+],
+[
+0.645,
+0.725,
+"y"
+],
+[
+0.805,
+1.125,
+"uno."
+]
+]
+}
+],
+"No quiero. Soy artista, no tonto.": [
+"gpt__no_quiero_soy_artista_no_tonto.wav",
+{
+"quien": "gpt",
+"dur": 2.325,
+"palabras": [
+[
+0.03,
+0.145,
+"No"
+],
+[
+0.305,
+0.825,
+"quiero."
+],
+[
+0.945,
+1.025,
+"Soy"
+],
+[
+1.105,
+1.665,
+"artista,"
+],
+[
+1.705,
+1.745,
+"no"
+],
+[
+1.825,
+2.305,
+"tonto."
+]
+]
+}
+],
+"Quiero. Yo lo improviso.": [
+"gpt__quiero_yo_lo_improviso.wav",
+{
+"quien": "gpt",
+"dur": 1.47,
+"palabras": [
+[
+0.03,
+0.455,
+"Quiero."
+],
+[
+0.695,
+0.775,
+"Yo"
+],
+[
+0.815,
+0.855,
+"lo"
+],
+[
+0.895,
+1.47,
+"improviso."
+]
+]
+}
+],
+"Son buenas. Fue un placer, público.": [
+"gpt__son_buenas_fue_un_placer_publico.wav",
+{
+"quien": "gpt",
+"dur": 2.225,
+"palabras": [
+[
+0.03,
+0.19,
+"Son"
+],
+[
+0.23,
+0.75,
+"buenas."
+],
+[
+1.07,
+1.15,
+"Fue"
+],
+[
+1.19,
+1.23,
+"un"
+],
+[
+1.31,
+1.71,
+"placer,"
+],
+[
+1.763,
+2.225,
+"público."
+]
+]
+}
+]
+},
+"gemini": {
+"¡Truco! No me olvidé.": [
+"gemini__truco_no_me_olvide.wav",
+{
+"quien": "gemini",
+"dur": 1.45,
+"palabras": [
+[
+0,
+0.425,
+"¡Truco!"
+],
+[
+0.745,
+0.825,
+"No"
+],
+[
+0.905,
+0.945,
+"me"
+],
+[
+0.985,
+1.385,
+"olvidé."
+]
+]
+}
+],
+"¡Quiero vale cuatro! Te conozco el libreto.": [
+"gemini__quiero_vale_cuatro_te_conozco_el_libreto.wav",
+{
+"quien": "gemini",
+"dur": 2.58,
+"palabras": [
+[
+0.03,
+0.23,
+"¡Quiero"
+],
+[
+0.35,
+0.47,
+"vale"
+],
+[
+0.55,
+1.03,
+"cuatro!"
+],
+[
+1.35,
+1.43,
+"Te"
+],
+[
+1.51,
+1.83,
+"conozco"
+],
+[
+1.87,
+1.91,
+"el"
+],
+[
+1.99,
+2.58,
+"libreto."
+]
+]
+}
+],
+"Envido. Anoté todos tus gestos.": [
+"gemini__envido_anote_todos_tus_gestos.wav",
+{
+"quien": "gemini",
+"dur": 2.715,
+"palabras": [
+[
+0.03,
+0.77,
+"Envido."
+],
+[
+0.93,
+1.33,
+"Anoté"
+],
+[
+1.49,
+1.81,
+"todos"
+],
+[
+1.89,
+2.05,
+"tus"
+],
+[
+2.21,
+2.715,
+"gestos."
+]
+]
+}
+],
+"Tengo veintinueve.": [
+"gemini__tengo_veintinueve.wav",
+{
+"quien": "gemini",
+"dur": 1.0,
+"palabras": [
+[
+0.014,
+0.19,
+"Tengo"
+],
+[
+0.27,
+1.0,
+"veintinueve."
+]
+]
+}
+],
+"Son buenas. También lo anoto.": [
+"gemini__son_buenas_tambien_lo_anoto.wav",
+{
+"quien": "gemini",
+"dur": 1.825,
+"palabras": [
+[
+0.03,
+0.19,
+"Son"
+],
+[
+0.27,
+0.75,
+"buenas."
+],
+[
+0.99,
+1.23,
+"También"
+],
+[
+1.31,
+1.35,
+"lo"
+],
+[
+1.39,
+1.79,
+"anoto."
+]
+]
+}
+],
+"¡Truco! Primer acto.": [
+"gemini__truco_primer_acto.wav",
+{
+"quien": "gemini",
+"dur": 1.535,
+"palabras": [
+[
+0.023,
+0.45,
+"¡Truco!"
+],
+[
+0.69,
+1.01,
+"Primer"
+],
+[
+1.09,
+1.49,
+"acto."
+]
+]
+}
+],
+"¡Quiero vale cuatro! Último acto.": [
+"gemini__quiero_vale_cuatro_ultimo_acto.wav",
+{
+"quien": "gemini",
+"dur": 2.345,
+"palabras": [
+[
+0.03,
+0.22,
+"¡Quiero"
+],
+[
+0.3,
+0.46,
+"vale"
+],
+[
+0.62,
+1.1,
+"cuatro!"
+],
+[
+1.5,
+1.82,
+"Último"
+],
+[
+1.9,
+2.3,
+"acto."
+]
+]
+}
+],
+"Quiero. Me quedo.": [
+"gemini__quiero_me_quedo.wav",
+{
+"quien": "gemini",
+"dur": 1.245,
+"palabras": [
+[
+0.03,
+0.54,
+"Quiero."
+],
+[
+0.7,
+0.78,
+"Me"
+],
+[
+0.86,
+1.18,
+"quedo."
+]
+]
+}
+],
+"Son buenas. Esa no la tenía.": [
+"gemini__son_buenas_esa_no_la_tenia.wav",
+{
+"quien": "gemini",
+"dur": 2.02,
+"palabras": [
+[
+0.03,
+0.225,
+"Son"
+],
+[
+0.265,
+0.865,
+"buenas."
+],
+[
+1.025,
+1.265,
+"Esa"
+],
+[
+1.305,
+1.345,
+"no"
+],
+[
+1.425,
+1.505,
+"la"
+],
+[
+1.585,
+2.02,
+"tenía."
+]
+]
+}
+],
+"¡Truco! Pero esta sí.": [
+"gemini__truco_pero_esta_si.wav",
+{
+"quien": "gemini",
+"dur": 1.475,
+"palabras": [
+[
+0.03,
+0.59,
+"¡Truco!"
+],
+[
+0.75,
+0.91,
+"Pero"
+],
+[
+1.03,
+1.15,
+"esta"
+],
+[
+1.23,
+1.47,
+"sí."
+]
+]
+}
+],
+"Falta envido. Me sé el final.": [
+"gemini__falta_envido_me_se_el_final.wav",
+{
+"quien": "gemini",
+"dur": 1.98,
+"palabras": [
+[
+0.03,
+0.21,
+"Falta"
+],
+[
+0.29,
+1.01,
+"envido."
+],
+[
+1.17,
+1.25,
+"Me"
+],
+[
+1.29,
+1.41,
+"sé"
+],
+[
+1.45,
+1.49,
+"el"
+],
+[
+1.69,
+1.98,
+"final."
+]
+]
+}
+],
+"Tengo veinticinco.": [
+"gemini__tengo_veinticinco.wav",
+{
+"quien": "gemini",
+"dur": 1.06,
+"palabras": [
+[
+0.019,
+0.195,
+"Tengo"
+],
+[
+0.275,
+1.06,
+"veinticinco."
+]
+]
+}
+]
+},
+"perplexity": {
+"Envido. ¿Acá se puede aplaudir?": [
+"perplexity__envido_aca_se_puede_aplaudir.wav",
+{
+"quien": "perplexity",
+"dur": 2.365,
+"palabras": [
+[
+0,
+0.665,
+"Envido."
+],
+[
+1.065,
+1.305,
+"¿Acá"
+],
+[
+1.385,
+1.465,
+"se"
+],
+[
+1.545,
+1.705,
+"puede"
+],
+[
+1.785,
+2.365,
+"aplaudir?"
+]
+]
+}
+],
+"¡Truco! ¿Y ahora?": [
+"perplexity__truco_y_ahora.wav",
+{
+"quien": "perplexity",
+"dur": 1.365,
+"palabras": [
+[
+0.03,
+0.615,
+"¡Truco!"
+],
+[
+0.815,
+0.895,
+"¿Y"
+],
+[
+0.975,
+1.365,
+"ahora?"
+]
+]
+}
+],
+"¡Quiero vale cuatro! ¿Cuántos son?": [
+"perplexity__quiero_vale_cuatro_cuantos_son.wav",
+{
+"quien": "perplexity",
+"dur": 2.055,
+"palabras": [
+[
+0.003,
+0.19,
+"¡Quiero"
+],
+[
+0.31,
+0.43,
+"vale"
+],
+[
+0.51,
+1.11,
+"cuatro!"
+],
+[
+1.31,
+1.63,
+"¿Cuántos"
+],
+[
+1.79,
+2.055,
+"son?"
+]
+]
+}
+],
+"Envido. ¿Seguro?": [
+"perplexity__envido_seguro.wav",
+{
+"quien": "perplexity",
+"dur": 1.73,
+"palabras": [
+[
+0.01,
+0.85,
+"Envido."
+],
+[
+1.05,
+1.73,
+"¿Seguro?"
+]
+]
+}
+],
+"Quiero. ¿Me lo jurás?": [
+"perplexity__quiero_me_lo_juras.wav",
+{
+"quien": "perplexity",
+"dur": 1.55,
+"palabras": [
+[
+0.03,
+0.625,
+"Quiero."
+],
+[
+0.785,
+0.865,
+"¿Me"
+],
+[
+0.945,
+0.985,
+"lo"
+],
+[
+1.025,
+1.55,
+"jurás?"
+]
+]
+}
+],
+"Son buenas. Te creo.": [
+"perplexity__son_buenas_te_creo.wav",
+{
+"quien": "perplexity",
+"dur": 1.54,
+"palabras": [
+[
+0.03,
+0.205,
+"Son"
+],
+[
+0.285,
+0.885,
+"buenas."
+],
+[
+1.005,
+1.085,
+"Te"
+],
+[
+1.165,
+1.54,
+"creo."
+]
+]
+}
+],
+"¡Truco! Me queda una pregunta.": [
+"perplexity__truco_me_queda_una_pregunta.wav",
+{
+"quien": "perplexity",
+"dur": 2.27,
+"palabras": [
+[
+0.009,
+0.625,
+"¡Truco!"
+],
+[
+0.825,
+0.905,
+"Me"
+],
+[
+0.985,
+1.145,
+"queda"
+],
+[
+1.385,
+1.545,
+"una"
+],
+[
+1.625,
+2.27,
+"pregunta."
+]
+]
+}
+],
+"Quiero. ¿De qué gusto?": [
+"perplexity__quiero_de_que_gusto.wav",
+{
+"quien": "perplexity",
+"dur": 1.58,
+"palabras": [
+[
+0.03,
+0.605,
+"Quiero."
+],
+[
+0.765,
+0.845,
+"¿De"
+],
+[
+0.925,
+1.005,
+"qué"
+],
+[
+1.085,
+1.58,
+"gusto?"
+]
+]
+}
+],
+"Veintisiete son mejores.": [
+"perplexity__veintisiete_son_mejores.wav",
+{
+"quien": "perplexity",
+"dur": 1.6,
+"palabras": [
+[
+0.03,
+0.615,
+"Veintisiete"
+],
+[
+0.775,
+0.935,
+"son"
+],
+[
+1.015,
+1.6,
+"mejores."
+]
+]
+}
+],
+"¡Truco!": [
+"perplexity__truco.wav",
+{
+"quien": "perplexity",
+"dur": 0.535,
+"palabras": [
+[
+0.03,
+0.535,
+"¡Truco!"
+]
+]
+}
+],
+"¡Real envido! ¿Puedo soñar?": [
+"perplexity__real_envido_puedo_sonar.wav",
+{
+"quien": "perplexity",
+"dur": 2.3,
+"palabras": [
+[
+0.03,
+0.41,
+"¡Real"
+],
+[
+0.53,
+1.29,
+"envido!"
+],
+[
+1.45,
+1.69,
+"¿Puedo"
+],
+[
+1.77,
+2.3,
+"soñar?"
+]
+]
+}
+],
+"Quiero.": [
+"perplexity__quiero.wav",
+{
+"quien": "perplexity",
+"dur": 0.475,
+"palabras": [
+[
+0.03,
+0.475,
+"Quiero."
+]
+]
+}
+],
+"Tengo treinta y tres.": [
+"perplexity__tengo_treinta_y_tres.wav",
+{
+"quien": "perplexity",
+"dur": 1.015,
+"palabras": [
+[
+0.019,
+0.195,
+"Tengo"
+],
+[
+0.275,
+0.515,
+"treinta"
+],
+[
+0.555,
+0.595,
+"y"
+],
+[
+0.795,
+1.015,
+"tres."
+]
+]
+}
+],
+"¡Truco! ¿Sigo soñando?": [
+"perplexity__truco_sigo_sonando.wav",
+{
+"quien": "perplexity",
+"dur": 1.75,
+"palabras": [
+[
+0.014,
+0.63,
+"¡Truco!"
+],
+[
+0.83,
+1.07,
+"¿Sigo"
+],
+[
+1.15,
+1.75,
+"soñando?"
+]
+]
+}
+],
+"Envido. ¿Otra más?": [
+"perplexity__envido_otra_mas.wav",
+{
+"quien": "perplexity",
+"dur": 1.67,
+"palabras": [
+[
+0.03,
+0.83,
+"Envido."
+],
+[
+0.99,
+1.23,
+"¿Otra"
+],
+[
+1.31,
+1.67,
+"más?"
+]
+]
+}
+],
+"Quiero. ¿Y si no?": [
+"perplexity__quiero_y_si_no.wav",
+{
+"quien": "perplexity",
+"dur": 1.36,
+"palabras": [
+[
+0.03,
+0.605,
+"Quiero."
+],
+[
+0.765,
+0.845,
+"¿Y"
+],
+[
+0.925,
+1.005,
+"si"
+],
+[
+1.085,
+1.36,
+"no?"
+]
+]
+}
+],
+"Tengo veintisiete.": [
+"perplexity__tengo_veintisiete.wav",
+{
+"quien": "perplexity",
+"dur": 1.025,
+"palabras": [
+[
+0.03,
+0.19,
+"Tengo"
+],
+[
+0.27,
+1.025,
+"veintisiete."
+]
+]
+}
+],
+"Son buenas. No hay más preguntas.": [
+"perplexity__son_buenas_no_hay_mas_preguntas.wav",
+{
+"quien": "perplexity",
+"dur": 2.11,
+"palabras": [
+[
+0.03,
+0.175,
+"Son"
+],
+[
+0.255,
+0.855,
+"buenas."
+],
+[
+0.975,
+1.055,
+"No"
+],
+[
+1.135,
+1.215,
+"hay"
+],
+[
+1.295,
+1.375,
+"más"
+],
+[
+1.455,
+2.11,
+"preguntas."
+]
+]
+}
+]
+},
+"latam": {
+"No quiero.": [
+"latam__no_quiero.wav",
+{
+"quien": "latam",
+"dur": 0.885,
+"palabras": [
+[
+0.03,
+0.155,
+"No"
+],
+[
+0.315,
+0.885,
+"quiero."
+]
+]
+}
+],
+"Quiero retruco. Traje a todo el barrio.": [
+"latam__quiero_retruco_traje_a_todo_el_barrio.wav",
+{
+"quien": "latam",
+"dur": 2.75,
+"palabras": [
+[
+0.009,
+0.185,
+"Quiero"
+],
+[
+0.265,
+1.105,
+"retruco."
+],
+[
+1.305,
+1.625,
+"Traje"
+],
+[
+1.665,
+1.705,
+"a"
+],
+[
+1.865,
+2.105,
+"todo"
+],
+[
+2.145,
+2.185,
+"el"
+],
+[
+2.265,
+2.745,
+"barrio."
+]
+]
+}
+],
+"Quiero. Llenan dos palcos.": [
+"latam__quiero_llenan_dos_palcos.wav",
+{
+"quien": "latam",
+"dur": 2.325,
+"palabras": [
+[
+0.029,
+0.685,
+"Quiero."
+],
+[
+0.925,
+1.245,
+"Llenan"
+],
+[
+1.325,
+1.565,
+"dos"
+],
+[
+1.645,
+2.325,
+"palcos."
+]
+]
+}
+],
+"Envido. Ahora me toca a mí.": [
+"latam__envido_ahora_me_toca_a_mi.wav",
+{
+"quien": "latam",
+"dur": 2.11,
+"palabras": [
+[
+0.03,
+0.905,
+"Envido."
+],
+[
+1.105,
+1.345,
+"Ahora"
+],
+[
+1.425,
+1.505,
+"me"
+],
+[
+1.585,
+1.745,
+"toca"
+],
+[
+1.785,
+1.825,
+"a"
+],
+[
+1.865,
+2.065,
+"mí."
+]
+]
+}
+],
+"¡Real envido! Segurísimo.": [
+"latam__real_envido_segurisimo.wav",
+{
+"quien": "latam",
+"dur": 2.545,
+"palabras": [
+[
+0.03,
+0.495,
+"¡Real"
+],
+[
+0.615,
+1.215,
+"envido!"
+],
+[
+1.535,
+2.545,
+"Segurísimo."
+]
+]
+}
+],
+"Tengo treinta.": [
+"latam__tengo_treinta.wav",
+{
+"quien": "latam",
+"dur": 0.81,
+"palabras": [
+[
+0.03,
+0.215,
+"Tengo"
+],
+[
+0.295,
+0.81,
+"treinta."
+]
+]
+}
+],
+"No quiero. Fin de la entrevista.": [
+"latam__no_quiero_fin_de_la_entrevista.wav",
+{
+"quien": "latam",
+"dur": 2.03,
+"palabras": [
+[
+0.03,
+0.105,
+"No"
+],
+[
+0.265,
+0.865,
+"quiero."
+],
+[
+1.065,
+1.225,
+"Fin"
+],
+[
+1.265,
+1.305,
+"de"
+],
+[
+1.345,
+1.385,
+"la"
+],
+[
+1.425,
+2.03,
+"entrevista."
+]
+]
+}
+],
+"Falta envido. Ya encargué la pizza.": [
+"latam__falta_envido_ya_encargue_la_pizza.wav",
+{
+"quien": "latam",
+"dur": 2.19,
+"palabras": [
+[
+0.03,
+0.3,
+"Falta"
+],
+[
+0.38,
+1.02,
+"envido."
+],
+[
+1.18,
+1.26,
+"Ya"
+],
+[
+1.34,
+1.58,
+"encargué"
+],
+[
+1.62,
+1.66,
+"la"
+],
+[
+1.74,
+2.19,
+"pizza."
+]
+]
+}
+],
+"Son buenas. De cebolla.": [
+"latam__son_buenas_de_cebolla.wav",
+{
+"quien": "latam",
+"dur": 1.705,
+"palabras": [
+[
+0.03,
+0.22,
+"Son"
+],
+[
+0.26,
+0.9,
+"buenas."
+],
+[
+1.02,
+1.1,
+"De"
+],
+[
+1.22,
+1.705,
+"cebolla."
+]
+]
+}
+],
+"Falta envido. Despertate.": [
+"latam__falta_envido_despertate.wav",
+{
+"quien": "latam",
+"dur": 2.09,
+"palabras": [
+[
+0.03,
+0.28,
+"Falta"
+],
+[
+0.36,
+1.0,
+"envido."
+],
+[
+1.16,
+2.09,
+"Despertate."
+]
+]
+}
+],
+"Son buenas. El dormido era yo.": [
+"latam__son_buenas_el_dormido_era_yo.wav",
+{
+"quien": "latam",
+"dur": 2.21,
+"palabras": [
+[
+0.03,
+0.225,
+"Son"
+],
+[
+0.305,
+0.985,
+"buenas."
+],
+[
+1.105,
+1.185,
+"El"
+],
+[
+1.225,
+1.585,
+"dormido"
+],
+[
+1.705,
+1.825,
+"era"
+],
+[
+1.985,
+2.21,
+"yo."
+]
+]
+}
+],
+"No quiero. Qué pesado.": [
+"latam__no_quiero_que_pesado.wav",
+{
+"quien": "latam",
+"dur": 1.915,
+"palabras": [
+[
+0.03,
+0.105,
+"No"
+],
+[
+0.265,
+0.865,
+"quiero."
+],
+[
+0.985,
+1.065,
+"Qué"
+],
+[
+1.145,
+1.915,
+"pesado."
+]
+]
+}
+],
+"Falta envido. Esta es la mía.": [
+"latam__falta_envido_esta_es_la_mia.wav",
+{
+"quien": "latam",
+"dur": 2.035,
+"palabras": [
+[
+0.03,
+0.275,
+"Falta"
+],
+[
+0.355,
+0.995,
+"envido."
+],
+[
+1.155,
+1.395,
+"Esta"
+],
+[
+1.435,
+1.475,
+"es"
+],
+[
+1.515,
+1.555,
+"la"
+],
+[
+1.635,
+2.035,
+"mía."
+]
+]
+}
+],
+"Son buenas. Se enfría la pizza.": [
+"latam__son_buenas_se_enfria_la_pizza.wav",
+{
+"quien": "latam",
+"dur": 2.06,
+"palabras": [
+[
+0.03,
+0.22,
+"Son"
+],
+[
+0.26,
+0.9,
+"buenas."
+],
+[
+1.02,
+1.1,
+"Se"
+],
+[
+1.18,
+1.42,
+"enfría"
+],
+[
+1.46,
+1.5,
+"la"
+],
+[
+1.58,
+2.06,
+"pizza."
+]
+]
+}
+],
+"No quiero. Dejame respirar.": [
+"latam__no_quiero_dejame_respirar.wav",
+{
+"quien": "latam",
+"dur": 2.015,
+"palabras": [
+[
+0.03,
+0.12,
+"No"
+],
+[
+0.28,
+0.88,
+"quiero."
+],
+[
+1.0,
+1.32,
+"Dejame"
+],
+[
+1.4,
+2.015,
+"respirar."
+]
+]
+}
+],
+"Falta envido. Por todo el barrio.": [
+"latam__falta_envido_por_todo_el_barrio.wav",
+{
+"quien": "latam",
+"dur": 2.255,
+"palabras": [
+[
+0.025,
+0.265,
+"Falta"
+],
+[
+0.345,
+0.945,
+"envido."
+],
+[
+1.065,
+1.225,
+"Por"
+],
+[
+1.385,
+1.625,
+"todo"
+],
+[
+1.705,
+1.785,
+"el"
+],
+[
+1.865,
+2.255,
+"barrio."
+]
+]
+}
+],
+"Tengo veintisiete.": [
+"latam__tengo_veintisiete.wav",
+{
+"quien": "latam",
+"dur": 0.96,
+"palabras": [
+[
+0.03,
+0.195,
+"Tengo"
+],
+[
+0.275,
+0.96,
+"veintisiete."
+]
+]
+}
+]
+},
+"falcon": {
+"¡Truco! Colgado de la araña.": [
+"falcon__truco_colgado_de_la_arana.wav",
+{
+"quien": "falcon",
+"dur": 1.825,
+"palabras": [
+[
+0,
+0.415,
+"¡Truco!"
+],
+[
+0.575,
+1.135,
+"Colgado"
+],
+[
+1.215,
+1.295,
+"de"
+],
+[
+1.335,
+1.375,
+"la"
+],
+[
+1.455,
+1.825,
+"araña."
+]
+]
+}
+],
+"No quiero. Acá estoy bien.": [
+"falcon__no_quiero_aca_estoy_bien.wav",
+{
+"quien": "falcon",
+"dur": 1.66,
+"palabras": [
+[
+0.025,
+0.105,
+"No"
+],
+[
+0.185,
+0.745,
+"quiero."
+],
+[
+0.905,
+1.118,
+"Acá"
+],
+[
+1.172,
+1.305,
+"estoy"
+],
+[
+1.385,
+1.66,
+"bien."
+]
+]
+}
+],
+"¡Truco! Sigo arriba.": [
+"falcon__truco_sigo_arriba.wav",
+{
+"quien": "falcon",
+"dur": 1.52,
+"palabras": [
+[
+0.03,
+0.595,
+"¡Truco!"
+],
+[
+0.755,
+0.995,
+"Sigo"
+],
+[
+1.075,
+1.52,
+"arriba."
+]
+]
+}
+],
+"Quiero. No me pica.": [
+"falcon__quiero_no_me_pica.wav",
+{
+"quien": "falcon",
+"dur": 1.39,
+"palabras": [
+[
+0.024,
+0.6,
+"Quiero."
+],
+[
+0.76,
+0.84,
+"No"
+],
+[
+0.88,
+0.92,
+"me"
+],
+[
+1.0,
+1.39,
+"pica."
+]
+]
+}
+],
+"¡Quiero vale cuatro! Te tengo en la mira.": [
+"falcon__quiero_vale_cuatro_te_tengo_en_la_mira.wav",
+{
+"quien": "falcon",
+"dur": 2.515,
+"palabras": [
+[
+0.03,
+0.22,
+"¡Quiero"
+],
+[
+0.3,
+0.46,
+"vale"
+],
+[
+0.62,
+1.18,
+"cuatro!"
+],
+[
+1.34,
+1.42,
+"Te"
+],
+[
+1.58,
+1.82,
+"tengo"
+],
+[
+1.86,
+1.9,
+"en"
+],
+[
+1.98,
+2.06,
+"la"
+],
+[
+2.14,
+2.515,
+"mira."
+]
+]
+}
+],
+"Envido. Planeando bajito.": [
+"falcon__envido_planeando_bajito.wav",
+{
+"quien": "falcon",
+"dur": 2.055,
+"palabras": [
+[
+0.03,
+0.875,
+"Envido."
+],
+[
+1.075,
+1.475,
+"Planeando"
+],
+[
+1.555,
+2.055,
+"bajito."
+]
+]
+}
+],
+"Tengo veintiséis.": [
+"falcon__tengo_veintiseis.wav",
+{
+"quien": "falcon",
+"dur": 0.975,
+"palabras": [
+[
+0.019,
+0.195,
+"Tengo"
+],
+[
+0.275,
+0.975,
+"veintiséis."
+]
+]
+}
+],
+"Son buenas. Me rozó.": [
+"falcon__son_buenas_me_rozo.wav",
+{
+"quien": "falcon",
+"dur": 1.595,
+"palabras": [
+[
+0,
+0.145,
+"Son"
+],
+[
+0.185,
+0.785,
+"buenas."
+],
+[
+0.945,
+1.025,
+"Me"
+],
+[
+1.105,
+1.595,
+"rozó."
+]
+]
+}
+],
+"No quiero. Estoy a dieta.": [
+"falcon__no_quiero_estoy_a_dieta.wav",
+{
+"quien": "falcon",
+"dur": 1.565,
+"palabras": [
+[
+0.03,
+0.11,
+"No"
+],
+[
+0.19,
+0.71,
+"quiero."
+],
+[
+0.83,
+1.07,
+"Estoy"
+],
+[
+1.11,
+1.15,
+"a"
+],
+[
+1.19,
+1.565,
+"dieta."
+]
+]
+}
+],
+"No quiero. Quema.": [
+"falcon__no_quiero_quema.wav",
+{
+"quien": "falcon",
+"dur": 1.38,
+"palabras": [
+[
+0.03,
+0.11,
+"No"
+],
+[
+0.19,
+0.79,
+"quiero."
+],
+[
+0.91,
+1.38,
+"Quema."
+]
+]
+}
+],
+"¡Truco! Garras afuera.": [
+"falcon__truco_garras_afuera.wav",
+{
+"quien": "falcon",
+"dur": 1.67,
+"palabras": [
+[
+0.014,
+0.59,
+"¡Truco!"
+],
+[
+0.75,
+1.15,
+"Garras"
+],
+[
+1.23,
+1.67,
+"afuera."
+]
+]
+}
+],
+"¡Truco!": [
+"falcon__truco.wav",
+{
+"quien": "falcon",
+"dur": 0.55,
+"palabras": [
+[
+0.03,
+0.55,
+"¡Truco!"
+]
+]
+}
+],
+"Quiero. Te veo la cara.": [
+"falcon__quiero_te_veo_la_cara.wav",
+{
+"quien": "falcon",
+"dur": 1.525,
+"palabras": [
+[
+0.03,
+0.61,
+"Quiero."
+],
+[
+0.73,
+0.81,
+"Te"
+],
+[
+0.85,
+0.97,
+"veo"
+],
+[
+1.05,
+1.13,
+"la"
+],
+[
+1.21,
+1.525,
+"cara."
+]
+]
+}
+],
+"Tengo veinticinco.": [
+"falcon__tengo_veinticinco.wav",
+{
+"quien": "falcon",
+"dur": 0.94,
+"palabras": [
+[
+0.03,
+0.19,
+"Tengo"
+],
+[
+0.27,
+0.94,
+"veinticinco."
+]
+]
+}
+],
+"¡Truco! Ahora sí.": [
+"falcon__truco_ahora_si.wav",
+{
+"quien": "falcon",
+"dur": 1.42,
+"palabras": [
+[
+0.03,
+0.615,
+"¡Truco!"
+],
+[
+0.735,
+1.055,
+"Ahora"
+],
+[
+1.135,
+1.42,
+"sí."
+]
+]
+}
+]
+},
+"grok": {
+"Primero el envido. Bajate de ahí.": [
+"grok__primero_el_envido_bajate_de_ahi.wav",
+{
+"quien": "grok",
+"dur": 2.47,
+"palabras": [
+[
+0,
+0.39,
+"Primero"
+],
+[
+0.55,
+0.63,
+"el"
+],
+[
+0.71,
+1.19,
+"envido."
+],
+[
+1.59,
+1.99,
+"Bajate"
+],
+[
+2.03,
+2.07,
+"de"
+],
+[
+2.15,
+2.47,
+"ahí."
+]
+]
+}
+],
+"Quiero. Acá abajo te espero.": [
+"grok__quiero_aca_abajo_te_espero.wav",
+{
+"quien": "grok",
+"dur": 2.0,
+"palabras": [
+[
+0.03,
+0.68,
+"Quiero."
+],
+[
+0.88,
+1.08,
+"Acá"
+],
+[
+1.12,
+1.36,
+"abajo"
+],
+[
+1.44,
+1.52,
+"te"
+],
+[
+1.68,
+2.0,
+"espero."
+]
+]
+}
+],
+"Quiero retruco. Con pimienta.": [
+"grok__quiero_retruco_con_pimienta.wav",
+{
+"quien": "grok",
+"dur": 2.1,
+"palabras": [
+[
+0.03,
+0.23,
+"Quiero"
+],
+[
+0.31,
+0.87,
+"retruco."
+],
+[
+1.19,
+1.27,
+"Con"
+],
+[
+1.35,
+2.1,
+"pimienta."
+]
+]
+}
+],
+"Quiero. Dale, tirá.": [
+"grok__quiero_dale_tira.wav",
+{
+"quien": "grok",
+"dur": 1.845,
+"palabras": [
+[
+0.03,
+0.645,
+"Quiero."
+],
+[
+0.845,
+1.325,
+"Dale,"
+],
+[
+1.365,
+1.845,
+"tirá."
+]
+]
+}
+],
+"Al mazo. Me quemé la lengua.": [
+"grok__al_mazo_me_queme_la_lengua.wav",
+{
+"quien": "grok",
+"dur": 2.295,
+"palabras": [
+[
+0.03,
+0.245,
+"Al"
+],
+[
+0.325,
+0.925,
+"mazo."
+],
+[
+1.125,
+1.205,
+"Me"
+],
+[
+1.285,
+1.485,
+"quemé"
+],
+[
+1.525,
+1.605,
+"la"
+],
+[
+1.685,
+2.295,
+"lengua."
+]
+]
+}
+],
+"Quiero. Vení, acercate.": [
+"grok__quiero_veni_acercate.wav",
+{
+"quien": "grok",
+"dur": 1.81,
+"palabras": [
+[
+0.03,
+0.555,
+"Quiero."
+],
+[
+0.715,
+1.115,
+"Vení,"
+],
+[
+1.195,
+1.81,
+"acercate."
+]
+]
+}
+],
+"Veintisiete son mejores.": [
+"grok__veintisiete_son_mejores.wav",
+{
+"quien": "grok",
+"dur": 1.5,
+"palabras": [
+[
+0.03,
+0.585,
+"Veintisiete"
+],
+[
+0.665,
+0.825,
+"son"
+],
+[
+0.905,
+1.5,
+"mejores."
+]
+]
+}
+],
+"¡Truco! Doble ración.": [
+"grok__truco_doble_racion.wav",
+{
+"quien": "grok",
+"dur": 1.645,
+"palabras": [
+[
+0.03,
+0.6,
+"¡Truco!"
+],
+[
+0.76,
+1.0,
+"Doble"
+],
+[
+1.08,
+1.645,
+"ración."
+]
+]
+}
+],
+"Envido. A fuego lento.": [
+"grok__envido_a_fuego_lento.wav",
+{
+"quien": "grok",
+"dur": 2.115,
+"palabras": [
+[
+0.03,
+0.85,
+"Envido."
+],
+[
+1.01,
+1.09,
+"A"
+],
+[
+1.25,
+1.49,
+"fuego"
+],
+[
+1.57,
+2.115,
+"lento."
+]
+]
+}
+],
+"No quiero. Guardalas.": [
+"grok__no_quiero_guardalas.wav",
+{
+"quien": "grok",
+"dur": 1.575,
+"palabras": [
+[
+0.03,
+0.145,
+"No"
+],
+[
+0.225,
+0.785,
+"quiero."
+],
+[
+0.945,
+1.575,
+"Guardalas."
+]
+]
+}
+],
+"Falta envido. A todo o nada.": [
+"grok__falta_envido_a_todo_o_nada.wav",
+{
+"quien": "grok",
+"dur": 2.29,
+"palabras": [
+[
+0.03,
+0.265,
+"Falta"
+],
+[
+0.345,
+0.905,
+"envido."
+],
+[
+1.065,
+1.145,
+"A"
+],
+[
+1.305,
+1.545,
+"todo"
+],
+[
+1.705,
+1.785,
+"o"
+],
+[
+1.865,
+2.29,
+"nada."
+]
+]
+}
+],
+"Son buenas. Me descubriste.": [
+"grok__son_buenas_me_descubriste.wav",
+{
+"quien": "grok",
+"dur": 2.035,
+"palabras": [
+[
+0.03,
+0.215,
+"Son"
+],
+[
+0.255,
+0.855,
+"buenas."
+],
+[
+1.015,
+1.095,
+"Me"
+],
+[
+1.215,
+2.035,
+"descubriste."
+]
+]
+}
+],
+"Quiero. Hasta el hueso.": [
+"grok__quiero_hasta_el_hueso.wav",
+{
+"quien": "grok",
+"dur": 1.675,
+"palabras": [
+[
+0.03,
+0.585,
+"Quiero."
+],
+[
+0.745,
+0.985,
+"Hasta"
+],
+[
+1.025,
+1.065,
+"el"
+],
+[
+1.145,
+1.675,
+"hueso."
+]
+]
+}
+]
+}
+}

@@ -1,0 +1,77 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "¡Queda una sola mesa! Pasaron veintitrés manos. Gemini veinticuatro, ChatGPT veintitrés."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. Anoté todos tus gestos."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero. Los tengo ensayados."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Treinta y dos son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Son buenas. También lo anoto."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "¡Truco! Primer acto."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Quiero. Qué emoción."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Segundo acto."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Último acto."
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Y mi aplauso?"
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Otra vez el ancho de espada de Gemini!"
+ },
+ {
+  "i": 12,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 13,
+  "quien": "gpt",
+  "texto": "Al mazo. Devuelvan las entradas."
+ },
+ {
+  "i": 14,
+  "quien": "narrador",
+  "texto": "¡Cuatro para Gemini! Veintiocho a veinticinco."
+ }
+]

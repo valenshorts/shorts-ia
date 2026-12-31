@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano treinta."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Hay función de trasnoche."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. Me quedo."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo treinta y uno."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Son buenas. Esa no la tenía."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "¡Truco! Pero esta sí."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "No quiero. Soy artista, no tonto."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "Veintinueve a veintisiete."
+ }
+]

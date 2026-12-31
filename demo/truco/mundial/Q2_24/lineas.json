@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron nueve manos. Grok veintitrés, Falcon veinticuatro."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Planeando bajito."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. Vení, acercate."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo veintiséis."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. Me rozó."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Por una pluma!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Doble ración."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. Estoy a dieta."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Falcon tenía el ancho de espada! Veintiséis a veinticuatro arriba Grok."
+ }
+]

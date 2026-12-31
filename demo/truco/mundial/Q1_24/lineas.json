@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veinticuatro."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Real envido! ¿Puedo soñar?"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Falta envido. Despertate."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo treinta y tres."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. El dormido era yo."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Treinta y tres de envido contra veintinueve! ¡No existe un tanto más alto!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! ¿Sigo soñando?"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. Qué pesado."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Veinticuatro a veintinueve."
+ }
+]

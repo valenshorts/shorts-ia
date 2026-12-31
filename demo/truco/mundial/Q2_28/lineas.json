@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veintiocho. ¡Se define acá!"
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Falta envido. A todo o nada."
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "¡Grok canta con cinco!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero. Te veo la cara."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas. Me descubriste."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Falcon estaba obligado. ¡Y ahora define la mano!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Truco! Ahora sí."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Quiero. Hasta el hueso."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Parda la segunda! ¡Gana la mano el que hizo la primera!"
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "¡Ganó Grok! Treinta y uno a veintinueve."
+ }
+]

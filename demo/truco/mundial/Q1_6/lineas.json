@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Sexta mano. Perplexity, el Preguntón, contra Latam GPT, el Vecino. Cinco a tres."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. ¿Acá se puede aplaudir?"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Truco! ¿Y ahora?"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Traje a todo el barrio."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! ¿Cuántos son?"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Quiero. Llenan dos palcos."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Parda la primera!"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Parda la segunda!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Las tres pardas! Gana el que es mano: Perplexity."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Cinco puntos! Diez a tres."
+ }
+]

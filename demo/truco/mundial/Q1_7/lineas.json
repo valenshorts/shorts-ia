@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano siguiente."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Ahora me toca a mí."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Envido. ¿Seguro?"
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Real envido! Segurísimo."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Quiero. ¿Me lo jurás?"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Tengo treinta."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas. Te creo."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Me queda una pregunta."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. Fin de la entrevista."
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Siete para el Vecino! Once a diez arriba Perplexity."
+ }
+]
