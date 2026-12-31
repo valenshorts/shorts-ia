@@ -2,7 +2,7 @@
   EPISODIO=guion_ep1 python3 tandas.py   ->  voces_nuevas.json {tanda: {voz, lineas:[...], texto}}"""
 import importlib, json, os, sys; os.environ.setdefault("EPISODIO", "guion_ep1")
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI]
-import clip, banco
+import clip, banco, arbitro; arbitro.exigir()          # con una falla no se piden voces
 G = importlib.import_module(os.environ["EPISODIO"]); B = banco.todo(); GR = B.get("relator", {}); REL, PER = [], {}
 for t, x, e in G.ORDEN:
     if t != "mano": REL += [r for r in e.get("relato", []) if r not in REL and r not in GR]; continue

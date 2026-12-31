@@ -17,6 +17,9 @@ def _mano(cl):
     return D, P, m, ini
 
 
+DOBLE_JUNTO = True
+
+
 def convertir(m):
     """[(número original, evento en el formato del mano a mano)]"""
     out, por = [], None
@@ -24,11 +27,13 @@ def convertir(m):
         t, q = e["tipo"], SILLA.get(e["quien"], e["quien"]); b = dict(quien=q)
         if t == "tirar": out.append((j, dict(b, tipo="tirar", carta=e["carta"], nombre=e["nombre"], baza=e["baza"])))
         elif t == "canto" and e["canto"] == "ENVIDO Y TRUCO": out.append((j, dict(b, tipo="canto", canto="ENVIDO"))); por = q
+        elif t == "respuesta_doble" and DOBLE_JUNTO and e["envido"] and not e["truco"] and not any(x["tipo"] == "puntos" and x["por"] != "envido" for x in m["eventos"]):
+            out.append((j, dict(b, tipo="quiero")))          # con el envido se terminó el partido: el truco no llega a contar. Se dice todo junto ("Envido y truco." / "Quiero el primero. El segundo, no.")
         elif t == "respuesta_doble":          # "envido y truco": se contesta uno por vez, vale lo mismo
             out.append((j, dict(b, tipo="quiero" if e["envido"] else "no_quiero"))); out.append((j + 0.1, dict(quien=por, tipo="canto", canto="TRUCO"))); out.append((j + 0.2, dict(b, tipo="quiero" if e["truco"] else "no_quiero")))
         elif t == "canto": out.append((j, dict(b, tipo="canto", canto={"ENVIDO ENVIDO": "ENVIDO"}.get(e["canto"], e["canto"]))))
         elif t in ("quiero", "no_quiero"): out.append((j, dict(b, tipo=t)))
-        elif t == "baza": out.append((j, dict(b, tipo="baza", n=e["n"], gana=SILLA[e["jugador"]] if e["gana"] else "parda", quien=SILLA[e["jugador"]])))
+        elif t == "baza": out.append((j, dict(b, tipo="baza", n=e["n"], gana=SILLA[e["jugador"]] if e.get("jugador") else "parda", quien=q)))
         elif t in ("tanto", "son_mejores"): out.append((j, dict(b, tipo="tanto", tanto=e["tanto"])))
         elif t == "son_buenas": out.append((j, dict(b, tipo="son_buenas", tanto=e["tanto"])))
         elif t == "muestra": out.append((j, dict(b, tipo="muestra", tanto=e["tanto"], cartas=e["cartas"])))

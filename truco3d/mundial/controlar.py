@@ -27,7 +27,7 @@ def relato(cl, r, pts, tt, suma, P, ini, antes):
         nonlocal t
         for mm in re.finditer(pat, t): f([UN.index(x) for x in mm.groups() if x in UN], mm[0])
         t = re.sub(pat, " | ", t)
-    saca(r"\b" + N + r" manos?\b", lambda n, x: None); saca(r"vale cuatro|siete de (?:oro|espada)|los cuatro|por uno|de uno|una sola", lambda n, x: None)
+    saca(r"\b" + N + r" manos?\b", lambda n, x: None); saca(r"vale cuatro|siete de (?:oro|espada)|siete bravo|los cuatro|por uno|de uno|una sola", lambda n, x: None)
     saca(rf"\b{N} a {N}\b", lambda n, x: mira(sorted(n) == par, cl, "dice un marcador que no está en el anotador", r, pts))
     saca(rf"\b{N} iguales", lambda n, x: mira(par == n * 2, cl, "dice iguales y el anotador no", r, pts))
     saca(rf"\b{N} contra {N}\b", lambda n, x: mira(sorted(n) == sorted(tt.values()), cl, "los tantos no son esos", r, tt))

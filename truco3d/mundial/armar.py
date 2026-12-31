@@ -227,6 +227,7 @@ def sonido(PZ, TOT, sal):
 
 
 if __name__ == "__main__":
+    import arbitro; arbitro.exigir(G.__name__)          # con una falla no se arma
     R = sys.argv[1]; PZ, TOT = piezas(R); NF = round(TOT * FPS); print(f"{TOT:.1f} s"); [print(f"  {p['t0']:6.2f} {p['d']:5.2f} {p['tipo']} {p['x']}") for p in PZ]
     if sys.argv[2] == "cuadros":
         os.makedirs(sys.argv[4], exist_ok=True)

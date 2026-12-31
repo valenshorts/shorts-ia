@@ -2,6 +2,7 @@
 import importlib, json, os, sys; os.environ.setdefault("EPISODIO", "guion_ep1")
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI]
 import clip; from equipos import IAS
+if os.environ.get("BORRADOR") != "1": import arbitro; arbitro.exigir()          # con una falla no hay PDF (BORRADOR=1: solo para el revisor)
 from reportlab.lib.pagesizes import A5
 from reportlab.lib import colors as C
 from reportlab.lib.styles import ParagraphStyle as S
@@ -18,7 +19,7 @@ def tabla_pdf():
     for g, L in jugar.tabla(M, G.FECHA).items(): f[1].append(P("<br/>".join(f"{i + 1}. {IAS[z['k']]['dice']}<br/>&nbsp;&nbsp;&nbsp;{z['pts']} pts, {z['pf'] - z['pc']:+d}" for i, z in enumerate(L)), ch))
     T = Table(f, colWidths=[90] * 4); T.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, C.HexColor("#CCCCCC")), ("VALIGN", (0, 0), (-1, -1), "TOP")])); return o + [T, PageBreak()]
 h1, h2, t, r, ch = S("a", fontName=F2, fontSize=20, leading=24, spaceAfter=4), S("b", fontName=F2, fontSize=12.5, leading=16, spaceBefore=10, spaceAfter=4), S("c", fontName=F1, fontSize=10.5, leading=14.5), S("d", fontName=F2, fontSize=10.5, leading=14.5, textColor=C.HexColor("#B3261E"), leftIndent=8, spaceBefore=1, spaceAfter=1), S("e", fontName=F1, fontSize=9, leading=12, textColor=C.HexColor("#555555"))
-o = [P("Mundial de truco de IAs", h1), P(getattr(G, "TITULO", "Episodio 1: la primera fecha entera"), h2), P(getattr(G, "RESUMEN", f"Ocho partidos a 30 al mismo tiempo, en un solo salón. Se ven {len(G.CLIPS)} manos: cómo arranca cada partido, lo que lo cambia y cómo termina. Los partidos los jugó nuestro programa, sin cartas armadas."), t)]
+o = [P("Mundial de truco de IAs", h1), P(getattr(G, "TITULO", "Episodio 1: la primera fecha entera"), h2), P(getattr(G, "RESUMEN", f"Ocho partidos a 30 al mismo tiempo, en {G.LUGAR if hasattr(G, 'LUGAR') else 'un solo salón'}. Se ven {len(G.CLIPS)} manos: cómo arranca cada partido, lo que lo cambia y cómo termina. Los partidos los jugó nuestro programa, sin cartas armadas."), t)]
 if G.FECHA > 1: o += tabla_pdf()
 o += [P("Los grupos", h2)] if G.FECHA == 1 else []
 for g, L in (M["grupos"].items() if G.FECHA == 1 else ()):
@@ -28,7 +29,7 @@ if G.FECHA == 1: o += [P("Ganar suma 3 y perder 0. Si empatan en puntos, desempa
 f = [[P(f"<b>{x}</b>", ch) for x in ("", "Fecha 1 (episodio 1)", "Fecha 2", "Fecha 3")]]
 for g in M["grupos"]: f.append([P(f"<b>{g}</b>", t)] + [P("<br/>".join(f"{IAS[p['uno']]['dice']} - {IAS[p['dos']]['dice']}" for p in M["partidos"] if p["grupo"] == g and p["fecha"] == n), ch) for n in (1, 2, 3)])
 T = Table(f, colWidths=[38, 108, 108, 108]); T.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, C.HexColor("#CCCCCC")), ("VALIGN", (0, 0), (-1, -1), "MIDDLE")])); o += ([T] if G.FECHA == 1 else []) + [P("El guion", h2), P("En rojo va tu relato. El resto lo dicen los personajes.", ch)]
-TIT = {"plano": "El salón", "tablero": "Los ocho contadores en pantalla", "tablas": "Las tablas de los grupos"}
+TIT = {"plano": getattr(G, "TIT_PLANO", "El salón"), "tablero": "Los ocho contadores en pantalla", "tablas": "Las tablas de los grupos"}
 for tp, x, e in G.ORDEN:
     if tp != "mano":
         b = [P(e.get("pdf") or TIT[tp] + (f": grupo {e['grupo']}" if e.get("grupo") else ""), h2)] + [P(z, r) for z in e.get("relato", [])] + ([P(f"En pantalla: {e['cartel'].lower()}", ch)] if e.get("cartel") else [])

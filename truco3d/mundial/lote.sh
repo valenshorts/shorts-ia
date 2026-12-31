@@ -6,5 +6,6 @@ import json,sys; sys.path.insert(0,'truco3d/mundial'); import clip
 D=clip.guion()[sys.argv[1]]; P=json.load(open(f"truco3d/mundial/partidos/{D['p']}.json")); print(f"export MUNDIAL={D['p']} IZQUIERDA={P['uno']} RIVAL={P['dos']}")
 P
 )
+python3 truco3d/mundial/arbitro.py exigir || exit 9          # con una falla no se renderiza
 export LUGAR=salon PARTIDO=m_$C CARPETA_VOCES=mundial/$C; R=${SALIDA_R:-/tmp/mundial}/$C; mkdir -p $R
 exec ${MOTOR:-python3} truco3d/duo/partido.py demo/truco/mundial/$C/voces $R $M "$@"
