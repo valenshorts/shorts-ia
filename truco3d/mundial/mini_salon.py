@@ -15,5 +15,6 @@ if os.environ.get("SILUETA"):          # las mesas, las sillas y los jugadores, 
                 if hasattr(o.data, "polygons"): o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
     salon.mesa_llena = nueva
 S = planos.armar(); S.posar_gente(1.3, 40); planos.camara("mini", 0); bpy.data.objects["copa"].location.z = -9
-for n in ("pantalla", "marco_p"): bpy.data.objects[n].hide_render = True          # sin texto atrás
+for o in bpy.data.objects:
+    if o.type == "MESH" and o.name.startswith(("pantalla", "marco_p", "ban")): o.hide_render = True          # sin texto atrás
 bpy.context.scene.render.filepath = SAL; bpy.ops.render.render(write_still=True)
