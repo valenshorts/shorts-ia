@@ -7055,6 +7055,32 @@
     "estructura": "prontuario"
   },
   {
+    "id": "283",
+    "title": "El piojo te escribe una carta y te cuenta cómo llegó",
+    "yt_title": "Carta de tu inquilino 💌",
+    "narration": "El piojo de la cabeza come sangre varias veces por día y la hembra pone de seis a diez huevos diarios, pegados al pelo cerca de la oreja y la nuca. No salta ni vuela: pasa caminando, de cabeza a cabeza. No tiene que ver con la limpieza y muere en uno o dos días si se cae. Fuentes: CDC y Universidad de Minnesota.",
+    "scenes": [
+      {
+        "image": "cartoon piojo"
+      }
+    ],
+    "tags": [
+      "animales",
+      "piojos",
+      "escuela",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "cabeza",
+      "alquiler"
+    ],
+    "question": "¿Te picó la cabeza? 😅",
+    "tiktok": "Este bicho te mandó una carta desde tu propia cabeza y al final te cuenta cómo llegó 💌 ¿Ya te estás rascando? #piojos #escuela #mamas #curiosidades #boludatos",
+    "desde": "2027-01-19",
+    "estructura": "carta"
+  },
+  {
     "id": "171",
     "title": "El koala de bebé come caca de su mamá",
     "yt_title": "El koala de bebé come caca de su mamá 🐨",
