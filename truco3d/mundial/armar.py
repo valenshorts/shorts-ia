@@ -240,7 +240,39 @@ def wav(r):
     x = np.frombuffer(sp.run(["ffmpeg", "-loglevel", "error", "-i", r, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32); return x.copy()
 
 
+def musica(PZ, N, sube=0.8):
+    """La música va solo en los tableros, tablas y planos; entra y sale con un fundido."""
+    m = wav(f"{REPO}/demo/truco/sonidos/musica_menu.mp3"); g = np.zeros(N, np.float32); t = np.arange(N, dtype=np.float32) / SR
+    for p in PZ:
+        if p["tipo"] != "mano": g = np.maximum(g, np.clip(np.minimum((t - p["t0"]) / 0.4 + (1 if p["t0"] == 0 else 0), (p["t0"] + p["d"] - t) / sube), 0, 1))
+    return np.resize(m, N) * g
+
+
+def sonido_nuevo(PZ, TOT, sal):
+    """Desde el episodio 2: mezcla.py. La voz manda frase por frase; si algo la tapa o el lugar no es el de la sede, no se arma."""
+    import mezcla as Z; N = int(TOT * SR); voz, fx = np.zeros(N, np.float32), np.zeros(N, np.float32); F_ = []
+    for p in PZ:
+        i = int(p["t0"] * SR)
+        if p["tipo"] == "mano":
+            v, x = np.load(f"{R}/{p['x']}/partes.npy")[:, :int(p["d"] * SR)]; n = min(len(v), N - i); voz[i:i + n] += v[:n]; fx[i:i + n] += x[:n]; JU_ = JU[p["pid"]]; q = {"claude": JU_["uno"], "gpt": JU_["dos"]}
+            F_ += [(p["t0"] + a, p["t0"] + b, q.get(k, k), tx) for a, b, k, tx in p["plan"]["voces"] if tx] + [(p["t0"] + a, p["t0"] + a + d, "relator", tx) for a, d, tx in p["rel"]]
+        else:
+            for t0, _, tx in p["rel"]:
+                x = voz_relato(tx)[0]; j = i + int(t0 * SR)
+                if x is None: raise SystemExit(f"falta grabar: {tx}")
+                n = min(len(x), N - j); voz[j:j + n] += x[:n]; F_.append((p["t0"] + t0, p["t0"] + t0 + len(x) / SR, "relator", tx))
+    sede = getattr(G, "SEDE", None); r = os.environ.get("AMBIENTE") or Z.ambiente(sede); amb = Z.lazo(Z.leer(r), N) if os.path.exists(r) else np.zeros((2, N), np.float32); V, L = Z.mezclar(voz, fx, musica(PZ, N), amb, F_)
+    MAL, TAB = Z.controlar(V, L, F_, sede, r); est = V[None] + L; t = np.arange(N) / SR; est = est * np.clip(np.minimum(t / 0.3, (TOT - t) / 0.7), 0, 1)
+    json.dump(dict(frases=[[round(a, 3), round(b, 3), q, tx] for a, b, q, tx in sorted(F_)], margen=[[round(a, 2), q, round(v, 1), round(m, 1), tx] for a, q, tx, v, m in TAB], fallas=MAL, sede=sede), open(sal + ".json", "w"), ensure_ascii=False, indent=0)
+    ms = [m for *_, m in TAB]; print(f"MEZCLA: {len(F_)} frases, la voz le lleva al fondo {min(ms):.1f} dB como mínimo y {np.median(ms):.1f} en general; {len(MAL)} fallas"); [print("  FALLA", x) for x in MAL[:40]]
+    if MAL and not os.environ.get("MEZCLA_PRUEBA"): raise SystemExit("la mezcla no pasa: no se arma nada")
+    for n_, x in (("", est), (".voz", V[None].repeat(2, 0)), (".fondo", L)):
+        x = x / max(1.0, np.abs(x).max() / 0.98)
+        with wave.open(sal[:-4] + n_ + ".wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x.T * 32767).astype("<i2").tobytes())
+
+
 def sonido(PZ, TOT, sal):
+    if NUEVO: return sonido_nuevo(PZ, TOT, sal)
     N = int(TOT * SR); voz = np.zeros(N, np.float32); mus = np.zeros(N, np.float32)
     for p in PZ:
         i = int(p["t0"] * SR)
@@ -264,6 +296,7 @@ if __name__ == "__main__":
     if sys.argv[2] == "cuadros":
         os.makedirs(sys.argv[4], exist_ok=True)
         for x in sys.argv[3].split(","): cuadro(PZ, TOT, int(float(x) * FPS)).save(f"{sys.argv[4]}/t{float(x):06.2f}.jpg", quality=90)
+    elif sys.argv[2] == "sonido": sonido(PZ, TOT, sys.argv[3])          # solo el sonido, antes de renderizar nada
     elif sys.argv[2] == "parte":
         i, n = map(int, sys.argv[3].split("/")); ff = sp.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", f"{sys.argv[4]}.p{i}.mp4"], stdin=sp.PIPE)
         for f in range(i * NF // n, (i + 1) * NF // n): ff.stdin.write(cuadro(PZ, TOT, f).tobytes())

@@ -450,7 +450,7 @@ def main():
     i, n = (int(x) for x in ARG.split("/")) if "/" in ARG else (0, 1); NF = int(TOTAL * FPS)
     if MODO == "plan":          # lo que necesita mundial/armar.py para pegar esta mano con las demás
         import json
-        json.dump(dict(total=TOTAL, camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
+        json.dump(dict(total=TOTAL, camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); np.save(f"{SAL}/partes.npy", np.stack(M.PARTES).astype(np.float32)); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
     if MODO == "probar":
         print(f"{TOTAL:.1f} s, {NF} cuadros, {len(TOMAS)} tomas, fondos: {len({(h, c) for _, c, h in TOMAS})}"); print("cabezas OK")
         for k in [0] + list(MOV):

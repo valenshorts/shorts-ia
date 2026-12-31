@@ -1423,16 +1423,22 @@ def audio():
                 x = x.reshape(-1, 2).mean(axis=1)
         return x / (np.abs(x).max() + 1e-6)
     carta_s, roce, golpe = son("carta.wav"), son("roce.wav"), son("golpe.wav")
+    # 31/12 (Mundial, desde el episodio 2): efectos de la mesa hechos con earshot, varias tomas de cada uno para que dos cartas seguidas no suenen iguales
+    MESA = os.path.join(SON, "mesa"); mundial = P.get("clip") and os.environ.get("EPISODIO", "") not in ("", "guion_ep1", "guion_muestra") and os.path.isdir(MESA); turno = {}
+    def toma_(k, de):
+        if not mundial: return de
+        L_ = sorted(f for f in os.listdir(MESA) if f.startswith(k + "_")); i_ = turno.get(k, sum(map(ord, os.environ.get("PARTIDO", "")))); turno[k] = i_ + 1; return son("mesa/" + L_[i_ % len(L_)])
+    adel = lambda x: int(np.abs(x).argmax()) / SR if mundial else 0.03          # el golpe de la carta cae justo cuando apoya
     CHASQ = chasquido_puntos()
     for s in SEGS:
         if "tira" in s:
-            mezclar(pista, roce * 0.22, s["t_tiro"])
-            mezclar(pista, carta_s * 0.6, s["t_tiro"] + s["d_vuelo"] - 0.03)
+            mezclar(pista, toma_("roce", roce) * (0.10 if mundial else 0.22), s["t_tiro"])
+            c_ = toma_("carta", carta_s); mezclar(pista, c_ * (0.5 if mundial else 0.6), s["t_tiro"] + s["d_vuelo"] - adel(c_))
         if s["tipo"] == "reparto":
             for c, (k, ta) in llegada_reparto(s["mano_n"]).items():
-                mezclar(pista, carta_s * 0.22, s["t0"] + ta - 0.04)
+                c_ = toma_("carta", carta_s); mezclar(pista, c_ * (0.18 if mundial else 0.22), s["t0"] + ta - 0.01 - adel(c_))
         if s.get("canto") and not s.get("respuesta"):
-            mezclar(pista, golpe * 0.35, s["voz0"] - 0.05)
+            mezclar(pista, toma_("golpe", golpe) * (0.28 if mundial else 0.35), s["voz0"] - (0.16 if mundial else 0.05))
         if s["tipo"] == "puntos":            # cuando sube el número del anotador
             mezclar(pista, CHASQ * 0.16, s["t0"] + 0.15)
     # música propia en el final (pedido 18/12)
@@ -1443,6 +1449,7 @@ def audio():
     m *= np.clip((len(m) - np.arange(len(m))) / (1.8 * SR), 0, 1)
     m *= 0.05 / (np.sqrt(np.mean(m[m != 0] ** 2)) + 1e-6)
     mezclar(pista, m, c["t0"] - 0.15)
+    if P.get("clip"): globals()["PARTES"] = (voz.copy(), pista.copy())          # la voz y los efectos por separado, para mundial/mezcla.py
     pista += voz
     # fondo: patio con pajaritos (no murmullo), un poco distinto a cada lado; baja cuando hablan
     env = pb(np.abs(voz), int(0.08 * SR))
