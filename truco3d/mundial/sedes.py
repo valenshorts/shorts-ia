@@ -43,7 +43,7 @@ def cartel(w, h, loc, lineas, fondo=(8, 16, 44), giro=0.0, emis=0.0, borde=None,
         while d.textlength(t, font=f) > W * ((0.92 if not emb or h > w * 0.7 else 0.74) if an == "mm" else 0.98 - x) and s > 12: s -= 2; f = ImageFont.truetype(LETRA, s)
         d.text((x * W, y * H), t, font=f, fill=c, anchor=an, stroke_width=s // 95, stroke_fill=c)
     for x, y, R, c in emb: emblema(d, x * W, y * H, R * H, c)
-    r = f"/tmp/cartel_{os.getpid()}_{_n[0]}.png"; im.save(r); return imagen(r, w, h, loc, giro, emis, incl, rug)
+    r = f"/tmp/cartel_{os.getpid()}_{_n[0]}.png"; im.save(r); o = imagen(r, w, h, loc, giro, emis, incl, rug); o["texto"] = " ".join(l[0] for l in lineas); return o
 
 
 def imagen(ruta, w, h, loc, giro=0.0, emis=0.0, incl=0.0, rug=0.6):
@@ -204,13 +204,13 @@ def oficiales(puestos):
     for x, y, z, r, sen in puestos: c = clonar(mo[sen]); c.location = (x, y, z); c.rotation_euler = (0, 0, r)
 
 
-def control(x, y, z=0.0, giro=0.0, hora="17:32", alto=True):
+def control(x, y, z=0.0, giro=0.0, hora="17:32", alto=True, zc=2.42):
     """Mesa de control: tres oficiales, tanteador y reloj."""
     g = vacio("control", (x, y, z)); g.rotation_euler = (0, 0, giro); az = mat("mantel_az", (0.010, 0.024, 0.090), 0.85, tela=0.4); go = mat("fil_c", (0.95, 0.60, 0.12), 0.4, metal=0.5); caja("mc", (3.0, 0.70, 0.76), (0, 0, 0.38), az, 0.01, g); caja("mf", (3.02, 0.72, 0.025), (0, 0, 0.765), go, 0.004, g)
-    o = cartel(2.7, 0.44, (0, -0.356, 0.42), [("MESA DE CONTROL", 0.56, 0.47, 0.80, (255, 255, 255))], NOCHE, emb=[(0.09, 0.5, 0.42, DOR)]); o.parent = g
+    o = cartel(2.7, 0.44, (0, -0.356, 0.42), [], NOCHE, emb=[(q, 0.5, 0.40, DOR) for q in (0.12, 0.31, 0.5, 0.69, 0.88)]); o.parent = g
     if alto:
-        for q in (-1.3, 1.3): tubo((q, 0.98, 0), (q, 0.98, 2.62), 0.022, go, None, 8, g)
-        caja("tabla_c", (2.85, 0.05, 0.50), (0, 0.98, 2.42), az, 0.01, g); o = cartel(2.75, 0.44, (0, 0.95, 2.42), [("MESA DE CONTROL", 0.5, 0.46, 0.92, (255, 255, 255))], NOCHE, emis=0.45, borde=DOR); o.parent = g
+        for q in (-1.3, 1.3): tubo((q, 0.98, 0), (q, 0.98, zc + 0.2), 0.022, go, None, 8, g)
+        caja("tabla_c", (2.85, 0.05, 0.50), (0, 0.98, zc), az, 0.01, g); o = cartel(2.75, 0.44, (0, 0.95, zc), [("MESA DE CONTROL", 0.5, 0.46, 0.92, (255, 255, 255))], NOCHE, emis=0.45, borde=DOR); o.parent = g
     ne = mat("carcasa", (0.02, 0.02, 0.025), 0.4); caja("tant", (0.62, 0.10, 0.26), (1.05, 0.02, 0.91), ne, 0.01, g); o = cartel(0.56, 0.20, (1.05, -0.034, 0.91), [(hora, 0.5, 0.45, 1.05, (255, 90, 60))], (12, 6, 6), emis=1.2); o.parent = g
     for i in (-1, 0): caja("papeles", (0.21, 0.29, 0.012), (i * 0.95, -0.06, 0.785), mat("papel_c", (0.80, 0.80, 0.76), 0.8), 0.001, g)
     c, s = math.cos(giro), math.sin(giro); oficiales([(x + c * u - s * 0.60, y + s * u + c * 0.60, z + 0.42, giro, True) for u in (-1.0, 0.0, 1.0)]); return g
@@ -397,7 +397,7 @@ def plaza():
         if o.parent is None: o.location.z = 0.35
     cartel(0.42, 0.42, (0, 3.15 - 0.365, 0.35 + 0.60), [], (5, 5, 8), emis=0.6, emb=[(0.5, 0.5, 0.46, DOR)]); hi = mat("hierro_n", (0.022, 0.024, 0.028), 0.4, metal=0.8); tubo((0, 4.05, 0.3), (0, 4.05, 7.0), 0.075, hi, 0.05, 14); esfera("bocha", 0.13, (0, 4.05, 7.1), fo)
     # dieciséis guirnaldas del mástil a los postes, como una carpa de luz
-    tr = []; po = [(10.9 * math.cos(math.radians(11.25 + 22.5 * k)), 3.4 + 10.4 * math.sin(math.radians(11.25 + 22.5 * k))) for k in range(16)]; po[3], po[4] = (3.9, 13.6), (-3.9, 13.6); zp = [4.86 if k in (3, 4) else 4.1 for k in range(16)]     # las dos del fondo se atan al arco
+    tr = []; po = [(10.9 * math.cos(math.radians(11.25 + 22.5 * k)), 3.4 + 10.4 * math.sin(math.radians(11.25 + 22.5 * k))) for k in range(16)]; po[3], po[4] = (3.9, 13.6), (-3.9, 13.6); po[5] = (-7.7, 10.75); zp = [4.86 if k in (3, 4) else 4.1 for k in range(16)]     # las dos del fondo se atan al arco
     for k, (x, y) in enumerate(po):
         if k not in (3, 4): tubo((x, y, 0), (x, y, 4.15), 0.05, hi, 0.04, 10); torno("base_p", [(0.16, 0), (0.15, 0.10), (0.06, 0.18)], hi, n=16).location = (x, y, 0)
         tr.append(((0, 4.05, 6.9), (x, y, zp[k]), 0.70 if k in (3, 4) else 0.85)); a, c = po[k], po[(k + 1) % 16]
@@ -406,12 +406,12 @@ def plaza():
     for k, g in al_: x, y = po[k]; tubo((x - 0.5, y - 0.06, 3.95), (x + 0.5, y - 0.06, 3.95), 0.014, hi, None, 6); bandera_grupo(g, (x, y - 0.09, 2.88), emis=0.35)
     # arco de entrada, alfombra, cordón, control y fiscales
     for s in (-1, 1): caja("pilar", (0.42, 0.42, 4.75), (s * 3.9, 13.6, 2.37), mat("pilar_az", (0.010, 0.026, 0.10), 0.6), 0.02); caja("tapa_p", (0.52, 0.52, 0.10), (s * 3.9, 13.6, 4.78), fo, 0.02)
-    caja("viga", (7.9, 0.30, 1.05), (0, 13.6, 4.05), mat("viga_az", (0.010, 0.026, 0.10), 0.6), 0.02); cartel(7.6, 0.98, (0, 13.43, 4.05), [("MUNDIAL DE TRUCO", 0.5, 0.46, 0.98, DOR)], NOCHE, emis=1.1, borde=DOR, emb=[(0.075, 0.5, 0.36, DOR), (0.925, 0.5, 0.36, DOR)]); [cartel(2.1, 0.62, (q, 13.42, 3.15), [("FECHA 3", 0.5, 0.46, 0.95, (255, 255, 255))], NOCHE, emis=0.9, borde=DOR) for q in (-2.3, 2.3)]
+    caja("viga", (7.9, 0.30, 1.05), (0, 13.6, 4.05), mat("viga_az", (0.010, 0.026, 0.10), 0.6), 0.02); cartel(7.6, 0.98, (0, 13.43, 4.05), [("MUNDIAL DE TRUCO", 0.5, 0.46, 0.98, DOR)], NOCHE, emis=1.1, borde=DOR, emb=[(0.075, 0.5, 0.36, DOR), (0.925, 0.5, 0.36, DOR)]); cartel(2.9, 0.80, (0, 13.42, 3.02), [("FECHA 3", 0.5, 0.46, 0.95, (255, 255, 255))], NOCHE, emis=0.9, borde=DOR)
     alfombra(-0.5, 0.5, -8.5, 1.62); alfombra(-0.5, 0.5, 5.18, 13.6); El = lambda a, q: (8.35 * q * math.cos(math.radians(a)), 3.4 + 7.95 * q * math.sin(math.radians(a))); an = np.linspace(-60, 82, 14); cordon([(El(an[i], 1), El(an[i + 1], 1)) for i in range(13)] + [(El(180 - an[i], 1), El(180 - an[i + 1], 1)) for i in range(13)], paso=2.4)
-    control(4.35, 8.75, hora="21:04"); oficiales([(-2.75, 3.4, 0, 1.2, False), (2.75, 3.4, 0, -1.2, False)])
+    control(4.80, 8.75, hora="21:04", zc=3.35); oficiales([(-2.75, 3.4, 0, 1.2, False), (2.75, 3.4, 0, -1.2, False)])
     pts = [(*El(a, 1.075 + 0.075 * f), 0.0) for f in range(3) for a in np.arange(-58 + 2 * (f % 2), 229, 4.0) if not 82 < a < 98]; publico(pts, (0, 3.4), rng, parado=True, brillo=0.80, lleno=0.90)
     ven = []
-    for a, n, c in ((7, "EMPANADAS", (0.10, 0.36, 0.70)), (38, "CHORIPÁN", (0.62, 0.07, 0.05)), (119, "TORTAS FRITAS", (0.10, 0.36, 0.70)), (142, "CHOCLOS", (0.12, 0.40, 0.16)), (166, "CHORIPÁN", (0.62, 0.07, 0.05))): x, y = 13.4 * math.cos(math.radians(a)), 3.4 + 12.4 * math.sin(math.radians(a)); g_ = math.atan2(-(x * 0.55), y + 8); puesto(x, y, g_, n, c, rng); ven.append((x - 0.55 * math.sin(g_), y + 0.55 * math.cos(g_), 0.12))
+    for a, n, c in ((7, "EMPANADAS", (0.10, 0.36, 0.70)), (46, "CHORIPÁN", (0.62, 0.07, 0.05)), (119, "TORTAS FRITAS", (0.10, 0.36, 0.70)), (166, "CHORIPÁN", (0.62, 0.07, 0.05))): x, y = 13.4 * math.cos(math.radians(a)), 3.4 + 12.4 * math.sin(math.radians(a)); g_ = math.atan2(-(x * 0.55), y + 8); puesto(x, y, g_, n, c, rng); ven.append((x - 0.55 * math.sin(g_), y + 0.55 * math.cos(g_), 0.12))
     publico(ven, (0, 0), rng, parado=True, brillo=1.0, lleno=1.0, nombre="vendedores"); hj = mat_hoja("hoja_pl", (0.030, 0.075, 0.020), (0.085, 0.14, 0.035), 0.45); tro = madera("tronco_pl", (0.08, 0.06, 0.045), (0.16, 0.12, 0.09), (0.26, 0.2, 0.15), (3, 3, 0.5), 0.95, 0, 6); cs, rs = [], []
     for x, y, h in ((-17.5, 9, 7.5), (-12.6, 18.5, 8.0), (-7.6, 20.5, 7.0), (16.8, 10, 7.6), (13.6, 18, 7.8), (-20, 17, 9), (20.5, 18, 8.8), (-15, 1.5, 6.4), (15.4, 2.0, 6.4)): c, r_ = arbol(x, y, h, rng, hj, tro); cs += c; rs += r_; luz("l_arbol", "AREA", (x * 0.94, y - 1.6, 0.3), 42, (1.0, 0.66, 0.34), 0.6, a=(x, y, h * 0.8))
     hojas_copa("follaje", cs, rs, hj, 15000, 0.30, rng); iglesia(5.4, 27.0)
@@ -511,7 +511,7 @@ def teatro():
     oficiales(tv(6.55, 2.5, 0, math.radians(-42))); luz("tras", "AREA", (0, -7.6, 5.5), 70, (1.0, 0.70, 0.50), 2.0, a=(0, -3.6, 2.5)); luz("arania_l", "AREA", (0, 12, 7.6), 480, (1.0, 0.72, 0.42), 3.5, a=(0, 12, 0)); luz("cupula_l", "AREA", (0, 12, 9.4), 160, (1.0, 0.76, 0.48), 3.0, a=(0, 12.5, 12.5)); luz("honor", "AREA", (0, 14.5, 6.6), 230, (1.0, 0.72, 0.42), 3.0, a=(0, 22, 4.6))
     for s in (-1, 1): luz("palcos", "AREA", (s * 3.0, 11.5, 6.0), 230, (1.0, 0.70, 0.40), 3.0, a=(s * 9.2, 12.5, 4.0)); luz("contra_t", "AREA", (s * 4.2, 4.2, 5.6), 95, (1.0, 0.74, 0.46), 1.2, a=(s * 2.6, 0.6, 1.0))
     luz("copa_l", "AREA", (0, 1.6, 4.6), 80, (1.0, 0.86, 0.62), 0.6, a=(0, 4.0, 1.7))
-    sentar([("claude", "deepseek", ARCO[0]), ("meta", "grok", ARCO[1]), ("gpt", "gemini", ARCO[2]), ("copilot", "mistral", ARCO[3])], pano((0.185, 0.005, 0.016), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
+    sentar([("claude", "deepseek", ARCO[0]), ("meta", "grok", ARCO[1]), ("gpt", "gemini", ARCO[2]), ("copilot", "mistral", ARCO[3])], pano((0.085, 0.004, 0.010), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
 
 
 # ================================================================ 4. SEMIFINALES: EL ESTADIO CUBIERTO
@@ -543,7 +543,7 @@ def estadio():
             a = 2 * math.pi * k / n
             if abs((a * 8 / math.pi + 0.5) % 1 - 0.5) * math.pi / 8 * r > 0.55: pts.append((r * math.sin(a), r * math.cos(a), 0.92 + 0.60 * f))
     publico(pts, (0, 0), rng, brillo=0.62, lleno=0.94); cel = mat("celular", (0, 0, 0), emis=((0.80, 0.90, 1.0), 22.0)); mo = esfera("cel", 1.0, (0, 0, 0), cel, nu=6, nv=4); ii = rng.choice(len(pts), 420, replace=False); c = np.array(pts)[ii]; c[:, :2] *= 1 - 0.35 / np.hypot(c[:, 0], c[:, 1])[:, None]; c[:, 2] += rng.uniform(0.75, 1.15, len(c)); copias("celulares", c, np.zeros((len(c), 3)), rng.uniform(0.018, 0.034, len(c)), [mo])
-    anillo(13.52, 0.32, 0.95, 28, [([("MUNDIAL DE TRUCO", 0.5, 0.46, 0.95, DOR)],), ([("SEMIFINALES", 0.57, 0.46, 0.80, (255, 255, 255))], [(0.12, 0.5, 0.36, DOR)])], emis=0.9)
+    anillo(13.52, 0.32, 0.95, 28, [([("MUNDIAL DE TRUCO", 0.5, 0.46, 0.95, DOR)],), ([("SEMIFINALES", 0.60, 0.46, 0.70, (255, 255, 255))], [(0.10, 0.5, 0.34, DOR)])], emis=0.9)
     # cubo de cuatro pantallas y estructura del techo
     C = (0, 1.0, 6.4); caja("cubo", (4.5, 4.5, 2.7), C, gr, 0.04); caras = ([("SEMIFINALES", 0.5, 0.19, 0.24, DOR), ("DOS MESAS", 0.5, 0.52, 0.24, (255, 255, 255)), ("UN LUGAR EN LA FINAL", 0.5, 0.78, 0.17, (120, 190, 255))], [])
     for k in range(4): a = k * math.pi / 2; x, y = C[0] + 2.27 * math.sin(a), C[1] - 2.27 * math.cos(a); cartel(4.4, 2.5, (x, y, C[2]), caras[k % 2], NOCHE, a, 1.7, emb=() if k % 2 == 0 else [(0.5, 0.5, 0.42, DOR)])
@@ -647,7 +647,7 @@ EXPO = {"club": 0.15, "plaza": 0.35, "teatro": 0.60, "estadio": 0.55, "cancha": 
 # recorrido de 10 segundos: (segundo, posición, mira, lente). Dos claves iguales seguidas = la cámara está parada en esa mesa.
 PASEO = {
     "club": [(0, (0.0, -7.2, 2.9), (0.0, 3.4, 1.60), 21), (2.4, (0.0, -4.5, 2.10), (-0.7, 1.8, 1.25), 23), (4.4, (-1.05, -2.85, 1.80), (-1.55, 0.2, 1.10), 26), (6.2, (-1.15, -2.72, 1.76), (-1.58, 0.1, 1.09), 27), (7.0, (-0.25, -2.25, 1.85), (0.1, 2.6, 1.25), 24), (8.0, (0.15, -0.55, 1.82), (1.1, 3.9, 1.18), 25), (9.2, (1.32, 1.42, 1.76), (1.60, 4.4, 1.14), 27), (10, (1.36, 1.48, 1.75), (1.60, 4.4, 1.14), 27)],
-    "plaza": [(0, (0.0, -9.6, 7.6), (0.0, 4.2, 1.3), 20), (1.5, (0.0, -9.3, 7.0), (0.0, 4.2, 1.5), 20), (4.0, (-1.9, -4.7, 2.15), (-1.3, 1.6, 1.35), 23), (5.0, (-2.4, -3.35, 1.85), (-1.75, 0.0, 1.16), 26), (6.4, (-2.5, -3.25, 1.82), (-1.80, 0.0, 1.15), 27), (8.0, (-5.2, -1.9, 1.85), (-3.0, 2.2, 1.20), 25), (9.4, (-6.55, -0.95, 1.80), (-4.1, 2.2, 1.18), 25), (10, (-6.62, -0.88, 1.80), (-4.1, 2.25, 1.18), 25)],
+    "plaza": [(0, (-7.2, -9.0, 6.9), (0.6, 5.0, 1.5), 20), (1.4, (-6.8, -8.7, 6.2), (0.6, 5.0, 1.6), 20), (2.8, (-4.6, -7.5, 3.0), (-0.3, 3.4, 1.45), 21), (4.0, (-1.9, -4.7, 2.15), (-1.3, 1.6, 1.35), 23), (5.0, (-2.4, -3.35, 1.85), (-1.75, 0.0, 1.16), 26), (6.4, (-2.5, -3.25, 1.82), (-1.80, 0.0, 1.15), 27), (8.0, (-5.2, -1.9, 1.85), (-3.0, 2.2, 1.20), 25), (9.4, (-6.55, -0.95, 1.80), (-4.1, 2.2, 1.18), 25), (10, (-6.62, -0.88, 1.80), (-4.1, 2.25, 1.18), 25)],
     "teatro": [(0, (0.0, -7.2, 1.9), (0.0, 4.0, 1.9), 22), (2.0, (0.0, -6.6, 2.1), (0.0, 7.0, 2.6), 21), (3.8, (0.0, -4.6, 2.5), (0.0, 9.0, 3.1), 20), (5.4, (-2.1, -2.6, 1.95), (-1.5, 2.4, 1.45), 24), (6.7, (-2.0, -2.2, 1.85), (-1.45, 2.2, 1.38), 25), (8.6, (1.35, -2.1, 1.85), (1.65, 2.4, 1.45), 25), (9.5, (1.75, -2.1, 1.85), (1.75, 2.4, 1.45), 25), (10, (1.78, -2.1, 1.85), (1.76, 2.4, 1.45), 25)],
     "estadio": [(0, (0.0, -9.6, 6.6), (0.0, 1.0, 5.9), 22), (1.6, (0.0, -9.6, 5.6), (0.0, 1.0, 3.4), 21), (3.8, (-2.6, -5.0, 2.2), (-1.9, 1.0, 1.35), 24), (5.0, (-2.75, -3.1, 1.85), (-1.95, 0.3, 1.18), 25), (6.4, (-2.55, -3.0, 1.82), (-1.90, 0.3, 1.17), 26), (8.2, (0.4, -3.9, 1.85), (1.2, 0.5, 1.25), 25), (9.4, (2.55, -3.1, 1.82), (1.95, 0.3, 1.17), 25), (10, (2.65, -3.05, 1.82), (1.92, 0.3, 1.17), 25)],
     "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 3.0), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 2.6), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.8, -3.9, 1.90), (0.25, 1.0, 1.52), 22), (8.2, (-1.2, -3.9, 1.88), (0.35, 1.0, 1.55), 22), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.55), 22)],
