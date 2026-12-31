@@ -11,9 +11,15 @@
 - La sede: cosas que no existen en ese lugar o a esa hora.
 - Suscribite: un par en los largos.
 
+- Quién está: `clasificados.py` saca los cruces de las tablas (cuartos 1A-2B, 1B-2A, 1C-2D, 1D-2C; semis y final, de los ganadores). Frena si se sienta, se nombra o se cruza alguien que no clasificó. `mesas.json` tiene los jugadores de cada mesa y `exigir_sentados()` corta un render.
+- Que dos episodios no usen el mismo nombre de mano (se pisan las voces).
+
 **Tres cuentas aparte** tienen que coincidir: `arbitro.py`, `controlar.py` y `controlar_puntajes.py`. Se corre solo `arbitro.py exigir`, que llama a las otras dos.
 
 **Lo que no puede entender** (un chiste, una frase suelta) lo lista como LEER. Se lee al lado de las cartas y recién ahí `arbitro.py leidas`. Si la frase cambia, hay que leerla de nuevo.
+
+**Doble control siempre (Valentín, 31/12: "no pares nunca de corregir 2 veces las cosas")**
+Todo pasa por el control automático y además por una segunda revisión independiente, hecha por alguien que no lo hizo: guiones, voces (`oir_voces.py`: whisper con pista y, lo dudoso, el modelo grande sin pista, más la huella de voz), lugares, personajes y video terminado. Si se corrige algo, se corre todo de nuevo.
 
 **Antes de mandarle un guion a Valentín**
 1. `arbitro.py exigir` en cero.

@@ -1,0 +1,162 @@
+{
+ "fecha 1": [
+  {
+   "mesa": 1,
+   "izquierda": "claude",
+   "derecha": "meta"
+  },
+  {
+   "mesa": 2,
+   "izquierda": "perplexity",
+   "derecha": "falcon"
+  },
+  {
+   "mesa": 3,
+   "izquierda": "deepseek",
+   "derecha": "grok"
+  },
+  {
+   "mesa": 4,
+   "izquierda": "alexa",
+   "derecha": "latam"
+  },
+  {
+   "mesa": 5,
+   "izquierda": "gpt",
+   "derecha": "copilot"
+  },
+  {
+   "mesa": 6,
+   "izquierda": "siri",
+   "derecha": "kimi"
+  },
+  {
+   "mesa": 7,
+   "izquierda": "gemini",
+   "derecha": "mistral"
+  },
+  {
+   "mesa": 8,
+   "izquierda": "qwen",
+   "derecha": "luzia"
+  }
+ ],
+ "fecha 2": [
+  {
+   "mesa": 1,
+   "izquierda": "claude",
+   "derecha": "perplexity"
+  },
+  {
+   "mesa": 2,
+   "izquierda": "falcon",
+   "derecha": "meta"
+  },
+  {
+   "mesa": 3,
+   "izquierda": "deepseek",
+   "derecha": "alexa"
+  },
+  {
+   "mesa": 4,
+   "izquierda": "latam",
+   "derecha": "grok"
+  },
+  {
+   "mesa": 5,
+   "izquierda": "gpt",
+   "derecha": "siri"
+  },
+  {
+   "mesa": 6,
+   "izquierda": "kimi",
+   "derecha": "copilot"
+  },
+  {
+   "mesa": 7,
+   "izquierda": "gemini",
+   "derecha": "qwen"
+  },
+  {
+   "mesa": 8,
+   "izquierda": "luzia",
+   "derecha": "mistral"
+  }
+ ],
+ "fecha 3": [
+  {
+   "mesa": 1,
+   "izquierda": "falcon",
+   "derecha": "claude"
+  },
+  {
+   "mesa": 2,
+   "izquierda": "meta",
+   "derecha": "perplexity"
+  },
+  {
+   "mesa": 3,
+   "izquierda": "latam",
+   "derecha": "deepseek"
+  },
+  {
+   "mesa": 4,
+   "izquierda": "grok",
+   "derecha": "alexa"
+  },
+  {
+   "mesa": 5,
+   "izquierda": "kimi",
+   "derecha": "gpt"
+  },
+  {
+   "mesa": 6,
+   "izquierda": "copilot",
+   "derecha": "siri"
+  },
+  {
+   "mesa": 7,
+   "izquierda": "luzia",
+   "derecha": "gemini"
+  },
+  {
+   "mesa": 8,
+   "izquierda": "mistral",
+   "derecha": "qwen"
+  }
+ ],
+ "cuartos": [
+  {
+   "mesa": 1,
+   "izquierda": "perplexity",
+   "derecha": "latam"
+  },
+  {
+   "mesa": 2,
+   "izquierda": "grok",
+   "derecha": "falcon"
+  },
+  {
+   "mesa": 3,
+   "izquierda": "copilot",
+   "derecha": "luzia"
+  },
+  {
+   "mesa": 4,
+   "izquierda": "gemini",
+   "derecha": "gpt"
+  }
+ ],
+ "semifinales": [
+  {
+   "mesa": 1,
+   "izquierda": "latam",
+   "derecha": "copilot"
+  },
+  {
+   "mesa": 2,
+   "izquierda": "grok",
+   "derecha": "gemini"
+  }
+ ]
+}

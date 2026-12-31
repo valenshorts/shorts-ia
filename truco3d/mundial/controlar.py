@@ -31,6 +31,8 @@ def relato(cl, r, pts, tt, suma, P, ini, antes):
     saca(rf"\b{N} a {N}\b", lambda n, x: mira(sorted(n) == par, cl, "dice un marcador que no está en el anotador", r, pts))
     saca(rf"\b{N} iguales", lambda n, x: mira(par == n * 2, cl, "dice iguales y el anotador no", r, pts))
     saca(rf"\b{N} contra {N}\b", lambda n, x: mira(sorted(n) == sorted(tt.values()), cl, "los tantos no son esos", r, tt))
+    saca(r"las tres pardas|la falta vale uno solo|a un punto", lambda n, x: None)          # las bazas las controla arbitro.py
+    for k_, s_, l_ in ((P["uno"], "claude", "A"), (P["dos"], "gpt", "B")): saca(rf"\b{N} puntos para (?:{IAS[k_]['dice'].split()[0].lower()}|{ {'LA TÍA': 'la tía', 'EL VECINO': 'el vecino'}.get(IAS[k_]['alias'], '@')})", lambda n, x: mira(n[0] == pts[s_] - ini[l_], cl, "no sumó esos puntos en la mano", r, pts[s_] - ini[l_]))
     saca(rf"\b{N} puntos", lambda n, x: mira(n[0] == suma, cl, "no sumó eso", r, suma))
     saca(r"\bun (?:tres|dos)\b", lambda n, x: None)
     saca(r"\b(?:falta|a) uno?\b(?: punto)?", lambda n, x: mira(max(par) == 29, cl, "nadie está a uno", r, pts))

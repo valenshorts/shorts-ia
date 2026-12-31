@@ -18,19 +18,21 @@ def _mano(cl):
 
 
 DOBLE_JUNTO = True
+TRUCO_ANTES = False          # solo para arbitro.py probar: el error viejo, el truco entre el envido querido y los tantos
 
 
 def convertir(m):
     """[(número original, evento en el formato del mano a mano)]"""
-    out, por = [], None
+    out, por, luego = [], None, []
     for j, e in enumerate(m["eventos"]):
+        if luego and e["tipo"] not in ("tanto", "son_mejores", "son_buenas", "gana_tanto"): out += luego; luego = []          # "envido y truco" y se quieren los dos: primero los tantos, después el truco
         t, q = e["tipo"], SILLA.get(e["quien"], e["quien"]); b = dict(quien=q)
         if t == "tirar": out.append((j, dict(b, tipo="tirar", carta=e["carta"], nombre=e["nombre"], baza=e["baza"])))
         elif t == "canto" and e["canto"] == "ENVIDO Y TRUCO": out.append((j, dict(b, tipo="canto", canto="ENVIDO"))); por = q
         elif t == "respuesta_doble" and DOBLE_JUNTO and e["envido"] and not e["truco"] and not any(x["tipo"] == "puntos" and x["por"] != "envido" for x in m["eventos"]):
             out.append((j, dict(b, tipo="quiero")))          # con el envido se terminó el partido: el truco no llega a contar. Se dice todo junto ("Envido y truco." / "Quiero el primero. El segundo, no.")
         elif t == "respuesta_doble":          # "envido y truco": se contesta uno por vez, vale lo mismo
-            out.append((j, dict(b, tipo="quiero" if e["envido"] else "no_quiero"))); out.append((j + 0.1, dict(quien=por, tipo="canto", canto="TRUCO"))); out.append((j + 0.2, dict(b, tipo="quiero" if e["truco"] else "no_quiero")))
+            out.append((j, dict(b, tipo="quiero" if e["envido"] else "no_quiero"))); (luego if e["envido"] and not TRUCO_ANTES else out).extend([(j + 0.1, dict(quien=por, tipo="canto", canto="TRUCO")), (j + 0.2, dict(b, tipo="quiero" if e["truco"] else "no_quiero"))])
         elif t == "canto": out.append((j, dict(b, tipo="canto", canto={"ENVIDO ENVIDO": "ENVIDO"}.get(e["canto"], e["canto"]))))
         elif t in ("quiero", "no_quiero"): out.append((j, dict(b, tipo=t)))
         elif t == "baza": out.append((j, dict(b, tipo="baza", n=e["n"], gana=SILLA[e["jugador"]] if e.get("jugador") else "parda", quien=q)))
@@ -41,7 +43,7 @@ def convertir(m):
         elif t == "puntos": out.append((j, dict(b, tipo="puntos", suma=e["suma"], por="envido" if e["por"] == "envido" else "truco", marcador={SILLA[x]: v for x, v in e["marcador"].items()})))
         elif t in ("reparte", "calla_tanto", "gana_tanto", "envido_primero", "truco_anulado"): pass
         else: raise SystemExit(f"evento sin contemplar: {e}")
-    return out
+    return out + luego
 
 
 def crudo(partido):
