@@ -588,7 +588,7 @@ def cancha():
     bl = mat("plat_b", (0.36, 0.38, 0.41), 0.62); oro = mat("plat_o", (0.95, 0.60, 0.14), 0.28, metal=0.9); ce = mat("plat_c", (0.14, 0.42, 0.80), 0.45); torno("plataforma", [(4.2, Zp), (4.2, Zp + 0.20), (3.6, Zp + 0.20), (3.6, 0.0), (0.0004, 0.0)], bl, n=128, tapas=False).data.shade_flat()
     for r_, zz in ((4.205, Zp + 0.17), (3.605, -0.03)): torno("filo", [(r_, zz - 0.03), (r_ + 0.012, zz), (r_, zz + 0.03)], oro, n=96, tapas=False)
     torno("anillo_c", [(3.40, 0.005), (2.72, 0.005)], ce, n=96, tapas=False); [torno("anillo_o", [(q + 0.025, 0.007), (q - 0.025, 0.007)], oro, n=96, tapas=False) for q in (3.43, 2.69)]
-    S0.copa(2.0, 0.9); cartel(0.42, 0.42, (2.0, 0.9 - 0.365, 0.60), [], (5, 5, 8), emis=0.8, emb=[(0.5, 0.5, 0.46, DOR)]); alfombra(-0.5, 0.5, -34, -4.3, Zp + 0.004); oficiales([(-2.1, 1.7, 0, 0.7, False)]); control(-10.2, 5.2, Zp, 1.0, "23:00")
+    S0.copa(2.0, 0.9); cartel(0.42, 0.42, (2.0, 0.9 - 0.365, 0.60), [], (5, 5, 8), emis=0.8, emb=[(0.5, 0.5, 0.46, DOR)]); alfombra(-0.5, 0.5, -34, -4.3, Zp + 0.004); oficiales([(0.42, 3.15, 0, 0.0, False)]); control(-10.2, 5.2, Zp, 1.0, "23:00")
     # tribunas de dos bandejas en rectángulo redondeado
     def borde(d):
         hx, hy, R = 60.0 + d, 42.0 + d, 18.0 + d; P = []
@@ -630,12 +630,12 @@ def cancha():
     sentar([(*fecha(6)[0], (0.0, 0.0))], pano((0.055, 0.240, 0.520), madera("marco_f", (0.10, 0.048, 0.02), (0.21, 0.105, 0.045), (0.33, 0.18, 0.08), (5, 5, 1), 0.22, 0.7, 9)), (mat("silla_f", (0.86, 0.55, 0.14), 0.3, metal=0.8), mat("tapiz_f", (0.66, 0.70, 0.74), 0.7, tela=0.4)), (130, 44), color=(1.0, 0.95, 0.88), alto=4.4, numeros=False)
     cartel(0.26, 0.15, (0.0, 0.575, TAPA + 0.082), [("FINAL", 0.5, 0.48, 0.66, DOR)], NOCHE, 0, 0.12, incl=math.radians(-12), ppm=900); caja("atril", (0.27, 0.010, 0.158), (0.0, 0.584, TAPA + 0.081), mat("atril", (0.02, 0.02, 0.025), 0.4), 0.003, rot=(math.radians(-12), 0, 0))
     Z = sys.modules["personajes"]; lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; si = sillas_modelo((mat("silla_e", (0.10, 0.12, 0.16), 0.35, metal=0.6), mat("tapiz_f2", (0.02, 0.05, 0.16), 0.7)))["claude"]; si.location = (0, 0, -60); si.rotation_euler = (0, 0, 0); MIRONES.clear(); aa = mat("tarima_e", (0.010, 0.024, 0.090), 0.7)
-    for a0, a1 in ((14, 84), (96, 166)):
+    for a0, a1 in ((4, 44.5), (59, 81), (94, 172)):          # el hueco de la derecha es para la copa: desde la cámara no tapa a nadie
         t_ = np.radians(np.linspace(a0, a1, 40)); pf = [(5.55, Zp), (5.55, Zp + 0.22), (6.95, Zp + 0.22), (6.95, Zp)]; vs = [(q * math.cos(u), q * math.sin(u), zz) for q, zz in pf for u in t_]; malla("tarima_e", vs, [(i * 40 + k, i * 40 + k + 1, (i + 1) * 40 + k + 1, (i + 1) * 40 + k) for i in range(3) for k in range(39)] + [(0, 40, 80, 120), (39, 79, 119, 159)], aa, False); curva("filo_e", [(5.545 * math.cos(u), 5.545 * math.sin(u), Zp + 0.215) for u in t_], [0.018] * 40, oro, None, 2)
         luz("elim", "AREA", (3.4 * math.cos(math.radians((a0 + a1) / 2)), 3.4 * math.sin(math.radians((a0 + a1) / 2)), 3.6), 70, (0.85, 0.92, 1.0), 2.0, a=(6.2 * math.cos(math.radians((a0 + a1) / 2)), 6.2 * math.sin(math.radians((a0 + a1) / 2)), 0.7)).visible_glossy = False
     el = QJ.eliminados()[:14]; v0 = (14 - len(el)) // 2          # los que todavía juegan no miran: su silla queda vacía
     for i, k in enumerate([None] * v0 + el + [None] * (14 - len(el) - v0)):
-        a = math.radians(20 + 9.7 * i if i < 7 else 101.8 + 9.7 * (i - 7)); x, y = 6.2 * math.cos(a), 6.2 * math.sin(a); g = math.atan2(-x, y); c = clonar(si); c.location = (x, y, Zp + 0.22); c.rotation_euler = (0, 0, g)
+        a = math.radians((10, 19.5, 29, 38.5, 65, 75, 100, 109.4, 118.8, 128.2, 137.6, 147, 156.4, 165.8)[i]); x, y = 6.2 * math.cos(a), 6.2 * math.sin(a); g = math.atan2(-x, y); c = clonar(si); c.location = (x, y, Zp + 0.22); c.rotation_euler = (0, 0, g)
         if not k: continue
         P = Z.Personaje("m_" + k, (x, y, Zp + 0.22), g); A = Actor(k, 200 + i, 30.0); r = np.random.default_rng(300 + i); t = r.uniform(0.3, 1.5)
         while t < 27: A.mirar(t, (float(r.uniform(-14, 14)), float(r.uniform(0, 10)))); A.gesto(t, ceja=r.uniform(0, 0.7), sonrisa=r.choice([-0.3, -0.3, 0.15, 0.45]), incl=r.uniform(0, 4)); t += r.uniform(1.6, 3.4)
