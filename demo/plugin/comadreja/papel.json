@@ -1,0 +1,59 @@
+{
+ "corto": "coma",
+ "claves": [
+  "techo",
+  "escobazos",
+  "rata",
+  "canguro",
+  "bolsa",
+  "fea",
+  "lunes",
+  "ataca",
+  "desmaya",
+  "redonda",
+  "olor",
+  "muerto",
+  "labura",
+  "ratones",
+  "alacranes",
+  "veneno",
+  "nada",
+  "inocente",
+  "cucarachas",
+  "mugriento"
+ ],
+ "libs": [
+  "cons2",
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "170fd4e9",
+ "frenadas": [
+  [
+   "culpable",
+   2,
+   -0.12,
+   3,
+   0
+  ],
+  [
+   "desmaya",
+   3,
+   -0.12,
+   4,
+   0
+  ],
+  [
+   "cachivache",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "corto": "orca",
+ "claves": [
+  "treinta",
+  "madre",
+  "medio",
+  "salmón",
+  "ropero",
+  "siete",
+  "orto",
+  "hijos",
+  "carísimo",
+  "echo",
+  "chubut",
+  "playa",
+  "lobo",
+  "enseñan",
+  "muere",
+  "dos",
+  "mamá",
+  "táper",
+  "firma"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "3115cf23",
+ "frenadas": [
+  [
+   "hijos",
+   3,
+   -0.12,
+   4,
+   0
+  ],
+  [
+   "ni",
+   6,
+   -0.12,
+   7,
+   0
+  ],
+  [
+   "firma",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

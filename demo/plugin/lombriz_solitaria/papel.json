@@ -1,0 +1,51 @@
+{
+ "corto": "lomb",
+ "claves": [
+  "diez",
+  "metros",
+  "adentro",
+  "boca",
+  "panza",
+  "comés",
+  "tripa",
+  "chupa",
+  "piel",
+  "sola",
+  "misma",
+  "mil",
+  "suelta",
+  "caminando",
+  "bife",
+  "crudo",
+  "solitaria",
+  "veinticinco",
+  "solitario"
+ ],
+ "libs": [
+  "ene"
+ ],
+ "tema": "e78e8064",
+ "frenadas": [
+  [
+   "coger",
+   3,
+   -0.1,
+   4,
+   0
+  ],
+  [
+   "culo",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "zapallo",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

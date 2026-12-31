@@ -1,0 +1,59 @@
+{
+ "corto": "cang",
+ "claves": [
+  "tres",
+  "una",
+  "entrada",
+  "medio",
+  "salida",
+  "tercera",
+  "segunda",
+  "caramelo",
+  "gramo",
+  "trepa",
+  "bolsa",
+  "minutos",
+  "primera",
+  "pausa",
+  "serie",
+  "play",
+  "teta",
+  "leche",
+  "menús",
+  "pibes",
+  "cactus"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "ca8600d5",
+ "frenadas": [
+  [
+   "caramelo",
+   2,
+   -0.12,
+   3,
+   0
+  ],
+  [
+   "pausa",
+   5,
+   -0.05,
+   6,
+   0
+  ],
+  [
+   "zanguango",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

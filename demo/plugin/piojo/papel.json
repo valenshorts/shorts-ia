@@ -1,0 +1,58 @@
+{
+ "corto": "pioj",
+ "claves": [
+  "cabeza",
+  "alquiler",
+  "escribe",
+  "comida",
+  "pagás",
+  "sucios",
+  "mentira",
+  "salto",
+  "vuelo",
+  "llegué",
+  "diez",
+  "pega",
+  "oreja",
+  "barrio",
+  "shampoo",
+  "sueltes",
+  "dos",
+  "caminando",
+  "acercó",
+  "festejá"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "107c8120",
+ "frenadas": [
+  [
+   "espera",
+   3,
+   -0.12,
+   4,
+   0
+  ],
+  [
+   "diez",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "piojoso",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

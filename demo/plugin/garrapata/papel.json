@@ -1,0 +1,52 @@
+{
+ "corto": "garr",
+ "claves": [
+  "orto",
+  "culpa",
+  "pasto",
+  "patas",
+  "meses",
+  "salta",
+  "vuela",
+  "huele",
+  "sube",
+  "chupa",
+  "semana",
+  "cien",
+  "asado",
+  "ocho",
+  "macho",
+  "techo",
+  "miles",
+  "grieta",
+  "perro",
+  "pipeta",
+  "almohada"
+ ],
+ "libs": [
+  "cons2",
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "pajr",
+  "ene"
+ ],
+ "tema": "74cb17ac",
+ "frenadas": [
+  [
+   "engorda",
+   3,
+   -0.12,
+   4,
+   0
+  ],
+  [
+   "pelandrún",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

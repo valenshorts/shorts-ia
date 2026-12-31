@@ -1,0 +1,52 @@
+{
+ "corto": "gori",
+ "claves": [
+  "doscientos",
+  "chica",
+  "publicidad",
+  "ropero",
+  "rambo",
+  "tres",
+  "tapita",
+  "bolas",
+  "flaco",
+  "cuatro",
+  "testigo",
+  "ganó",
+  "cama",
+  "pecho",
+  "todas",
+  "nadie",
+  "sobra",
+  "inocente",
+  "tamaño",
+  "setenta",
+  "importa"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "41fe8f3e",
+ "frenadas": [
+  [
+   "pija",
+   1,
+   -0.12,
+   2,
+   0
+  ],
+  [
+   "fideo",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "corto": "elma",
+ "claves": [
+  "chubut",
+  "ciento",
+  "novias",
+  "ninguna",
+  "valdés",
+  "cuatro",
+  "nariz",
+  "gana",
+  "pierde",
+  "orilla",
+  "cuello",
+  "pibe",
+  "caro",
+  "semanas",
+  "panza",
+  "flaquito",
+  "gol",
+  "tres",
+  "cien",
+  "noventa",
+  "playa"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "42ab56ae",
+ "frenadas": [
+  [
+   "ninguna",
+   0,
+   -0.12,
+   1,
+   0
+  ],
+  [
+   "gol",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "campeón",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

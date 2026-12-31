@@ -1,0 +1,57 @@
+{
+ "corto": "babo",
+ "claves": [
+  "larga",
+  "cuerpo",
+  "suerte",
+  "quilombo",
+  "partido",
+  "dos",
+  "horas",
+  "calor",
+  "trabó",
+  "tiran",
+  "nada",
+  "boca",
+  "morfa",
+  "nunca",
+  "cambio",
+  "hembra",
+  "comieron",
+  "entera",
+  "adorno"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "43780832",
+ "frenadas": [
+  [
+   "ahora",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "morfa",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "bagre",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

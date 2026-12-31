@@ -1,0 +1,56 @@
+{
+ "corto": "hach",
+ "claves": [
+  "diez",
+  "muerto",
+  "delivery",
+  "hachiko",
+  "estación",
+  "dueño",
+  "igual",
+  "patadas",
+  "cara",
+  "diario",
+  "estatua",
+  "calle",
+  "cuatro",
+  "pinchos",
+  "pollo",
+  "amor",
+  "días",
+  "parrilla"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "53597ace",
+ "frenadas": [
+  [
+   "día",
+   1,
+   -0.12,
+   2,
+   0
+  ],
+  [
+   "cuatro",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "salchicha",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

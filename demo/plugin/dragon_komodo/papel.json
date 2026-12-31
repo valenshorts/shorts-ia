@@ -1,0 +1,57 @@
+{
+ "corto": "komo",
+ "claves": [
+  "pibes",
+  "viejo",
+  "komodo",
+  "tres",
+  "ochenta",
+  "asado",
+  "cabra",
+  "árbol",
+  "postre",
+  "dragoncitos",
+  "diez",
+  "zafan",
+  "árboles",
+  "revuelcan",
+  "propósito",
+  "siete",
+  "nadie",
+  "familia",
+  "olor"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "d8b110b4",
+ "frenadas": [
+  [
+   "dragoncitos",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "mierda",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "roñoso",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

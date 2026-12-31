@@ -1,0 +1,58 @@
+{
+ "corto": "alac",
+ "claves": [
+  "cola",
+  "solo",
+  "pierde",
+  "partido",
+  "tira",
+  "corta",
+  "aguijonazos",
+  "golazo",
+  "var",
+  "punta",
+  "agujero",
+  "nunca",
+  "infla",
+  "revienta",
+  "ocho",
+  "novia",
+  "perdió",
+  "arma",
+  "control",
+  "ñoqui"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "813bf2df",
+ "frenadas": [
+  [
+   "agujero",
+   3,
+   -0.12,
+   4,
+   0
+  ],
+  [
+   "revienta",
+   5,
+   -0.12,
+   6,
+   0
+  ],
+  [
+   "ñoqui",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

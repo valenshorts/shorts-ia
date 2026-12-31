@@ -1,0 +1,53 @@
+{
+ "corto": "came",
+ "claves": [
+  "mintió",
+  "joroba",
+  "agua",
+  "tercera",
+  "grasa",
+  "treinta",
+  "panza",
+  "cien",
+  "diez",
+  "segunda",
+  "cola",
+  "perfume",
+  "primera",
+  "rosa",
+  "lengua",
+  "paladar",
+  "globo",
+  "baba",
+  "camellas",
+  "novia",
+  "importado"
+ ],
+ "libs": [
+  "ene"
+ ],
+ "tema": "d87e71f4",
+ "frenadas": [
+  [
+   "no",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "paladar",
+   5,
+   -0.05,
+   6,
+   0
+  ],
+  [
+   "pavote",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

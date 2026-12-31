@@ -1,0 +1,57 @@
+{
+ "corto": "palm",
+ "claves": [
+  "cara",
+  "fichado",
+  "parís",
+  "buena",
+  "corría",
+  "guardapolvo",
+  "nada",
+  "jeta",
+  "alias",
+  "rata",
+  "leche",
+  "buche",
+  "macho",
+  "vomitan",
+  "proteína",
+  "batido",
+  "auto",
+  "suerte",
+  "personal"
+ ],
+ "libs": [
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "e14ebfce",
+ "frenadas": [
+  [
+   "nada",
+   2,
+   -0.12,
+   3,
+   0
+  ],
+  [
+   "leche",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "papanatas",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

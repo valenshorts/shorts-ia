@@ -1,0 +1,58 @@
+{
+ "corto": "hamo",
+ "claves": [
+  "espacio",
+  "yanqui",
+  "mes",
+  "nasa",
+  "ham",
+  "luz",
+  "palanca",
+  "banana",
+  "corriente",
+  "doscientos",
+  "catorce",
+  "agua",
+  "sonrisa",
+  "contento",
+  "terror",
+  "manzana",
+  "aplauso",
+  "otro",
+  "laburo"
+ ],
+ "libs": [
+  "bono",
+  "clas",
+  "mar4",
+  "paul",
+  "piezas",
+  "tort",
+  "pajr",
+  "ene"
+ ],
+ "tema": "e97672ca",
+ "frenadas": [
+  [
+   "mal",
+   2,
+   -0.12,
+   3,
+   0
+  ],
+  [
+   "terror",
+   6,
+   -0.12,
+   7,
+   0
+  ],
+  [
+   "monigote",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}

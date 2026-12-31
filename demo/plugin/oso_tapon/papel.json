@@ -1,0 +1,51 @@
+{
+ "corto": "osot",
+ "claves": [
+  "seis",
+  "cagar",
+  "segundo",
+  "cueva",
+  "meses",
+  "seca",
+  "corcho",
+  "relleno",
+  "patas",
+  "corazón",
+  "ocho",
+  "muerto",
+  "pare",
+  "roncando",
+  "teta",
+  "primavera",
+  "puerta",
+  "nueve"
+ ],
+ "libs": [
+  "wojt",
+  "ene"
+ ],
+ "tema": "57cab530",
+ "frenadas": [
+  [
+   "corcho",
+   2,
+   -0.12,
+   3,
+   0
+  ],
+  [
+   "muerto",
+   4,
+   -0.12,
+   5,
+   0
+  ],
+  [
+   "lirón",
+   7,
+   -0.1,
+   null,
+   0
+  ]
+ ]
+}
