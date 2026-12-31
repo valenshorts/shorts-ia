@@ -20,8 +20,29 @@ def numeros(tx):
     return out
 def mira(ok, *a):
     if not ok: MAL.append(a)
+def relato(cl, r, pts, tt, suma, P, ini, antes):
+    """Cada número que dice el relator tiene que ser algo que se ve en ese instante: el anotador, un tanto cantado, lo que se acaba de sumar."""
+    t = " " + r.lower() + " "; N = "(" + "|".join(sorted(UN, key=len, reverse=True)) + ")"; par = sorted(pts.values())
+    def saca(pat, f):
+        nonlocal t
+        for mm in re.finditer(pat, t): f([UN.index(x) for x in mm.groups() if x in UN], mm[0])
+        t = re.sub(pat, " | ", t)
+    saca(r"\b" + N + r" manos?\b", lambda n, x: None); saca(r"vale cuatro|siete de (?:oro|espada)|los cuatro|por uno|de uno|una sola", lambda n, x: None)
+    saca(rf"\b{N} a {N}\b", lambda n, x: mira(sorted(n) == par, cl, "dice un marcador que no está en el anotador", r, pts))
+    saca(rf"\b{N} iguales", lambda n, x: mira(par == n * 2, cl, "dice iguales y el anotador no", r, pts))
+    saca(rf"\b{N} contra {N}\b", lambda n, x: mira(sorted(n) == sorted(tt.values()), cl, "los tantos no son esos", r, tt))
+    saca(rf"\b{N} puntos", lambda n, x: mira(n[0] == suma, cl, "no sumó eso", r, suma))
+    saca(r"(?:falta|a) uno?\b(?: punto)?", lambda n, x: mira(max(par) == 29, cl, "nadie está a uno", r, pts))
+    saca(r"dos partidos, dos derrotas", lambda n, x: None)
+    for lado, k, s in (("A", P["uno"], "claude"), ("B", P["dos"], "gpt")):
+        ap = {"LA TÍA": "la tía(?: luzia)?", "EL VECINO": "el vecino"}.get(IAS[k]["alias"], "@")
+        nom = rf"(?:{IAS[k]['dice'].split()[0].lower()}(?: ai| gpt)?|{ap})(?:, (?:el|la) [a-z]+,)?"
+        saca(rf"{nom} (?:remó hasta |está en )?{N}\b", lambda n, x: mira(n[0] == pts[s], cl, "le pone a uno los puntos que no tiene", r, pts))
+        saca(rf"\b{N} (?:tiene|tenía) {nom}", lambda n, x: mira(n[0] == tt[s], cl, "ese tanto no es suyo", r, tt))
+    resto = [UN.index(x) for x in re.findall(r"\b" + N + r"\b", t)]; mira(all(x in tt.values() for x in resto) and not (antes and resto), cl, "un número suelto que no se ve en pantalla", r, resto)
+VISTO = {}
 VALE = {"TRUCO": (2, 1), "QUIERO RETRUCO": (3, 2), "QUIERO VALE CUATRO": (4, 3)}
-for cl in G.CLIPS:
+for cl in [x for tp, x, _ in G.ORDEN if tp == "mano"]:
     n0 = len(MAL); D, P, m, ini = clip._mano(cl); g = clip.lineas("m_" + cl); cr = clip.crudo("m_" + cl); ev = cr["manos"][0]["eventos"]; ca = cr["manos"][0]["cartas"]; otro = {"claude": "gpt", "gpt": "claude"}; EQ = {"claude": "A", "gpt": "B"}; REAL = {"claude": "claude", "gpt": "deepseek"}
     for s in ca: mira(ca[s] == m["cartas"][REAL[s]], cl, "cartas distintas a las del partido", s)
     tt = {s: tanto(ca[s]) for s in ca}; mano = cr["manos"][0]["mano"]; pts = {s: ini[EQ[s]] for s in ca}; mira(len(set(ca["claude"] + ca["gpt"])) == 6, cl, "carta repetida")
@@ -57,13 +78,15 @@ for cl in G.CLIPS:
                 espera = 1 if not tru else VALE[tru][0] if quiso and quiso[0] else VALE[tru][1] if quiso else VALE[tru][1]
             mira(quien == q and espera == e["suma"], cl, "puntos mal", e["por"], (quien, espera), (q, e["suma"])); pts[q] += e["suma"]; mira(pts == e["marcador"], cl, "marcador mal", pts, e["marcador"])
         r = g.RELATO.get((1, i))
-        if r:
-            ok = {D["mano"]} | set(m["marcador"].values()) | set(pts.values()) | set(tt.values()) | {max(pts.values()) - min(pts.values()), abs(tt["claude"] - tt["gpt"]), 30 - max(pts.values()), sum(pts.values()) - sum(ini.values()), 4, 1, 3}
-            mira(set(numeros(re.sub(r"\b(una|un|los dos)\b", "", r.lower()))) <= ok, cl, "el relato dice un número que no va", r, pts, tt)
+        if r: relato(cl, r, pts, tt, sum(e2["suma"] for e2 in ev[:i + 1] if e2["tipo"] == "puntos" and e2["quien"] == (q if t == "puntos" else None)), P, ini, False)
     mira({EQ[s]: v for s, v in pts.items()} == m["marcador"], cl, "termina con otro marcador")
-    r = g.RELATO.get((1, -1), ""); no = [x for x in numeros(r) if x != 1]; mira(set(no) <= {ini["A"], ini["B"], 30 - max(ini.values())}, cl, "el relato arranca con otro marcador", r, ini)
-    for lado, k in (("A", P["uno"]), ("B", P["dos"])):
-        for mm in re.finditer(rf"(?<!a ){IAS[k]['dice'].split()[0]}(?: AI| GPT)? (?:está )?((?:treinta y )?[a-zéó]+)", r):
-            if mm[1] in UN and mm[1] not in ("uno",): mira(UN.index(mm[1]) == ini[lado], cl, "le pone a uno los puntos del otro", r, ini)
+    r = g.RELATO.get((1, -1), ""); relato(cl, r, {"claude": ini["A"], "gpt": ini["B"]}, tt, 0, P, ini, True)
+    # al volver a un partido del que se saltearon manos, se avisa que pasaron y cómo van los dos (minuto 7:50 del episodio 1)
+    if D["p"] in VISTO:
+        salto = D["mano"] - VISTO[D["p"]] - 1; nn = numeros(r); mira(salto >= 0, cl, "va para atrás")
+        if salto: mira(re.search(r"manos?\b", r) and set(nn) >= set(ini.values()), cl, f"se saltean {salto} manos y no se avisa cómo quedó", r, ini)
+        for z in re.findall(r"([a-záéíóú]+(?: y [a-z]+)?) manos", r.lower()):
+            if z in UN: mira(UN.index(z) == salto, cl, "dice mal cuántas manos pasaron", r, salto)
+    VISTO[D["p"]] = D["mano"]
     mesa = "  ".join(f"{IAS[P['uno'] if q == 'claude' else P['dos']]['dice']} {c}" for q, c in tir); print("OK " if len(MAL) == n0 else "MAL", cl, f"{ini['A']}-{ini['B']} -> {pts['claude']}-{pts['gpt']}", "| tantos", tt["claude"], tt["gpt"], "| en la mesa:", mesa or "nada")
 print(len(G.CLIPS), "manos,", len(MAL), "fallas"); [print("  ", *x) for x in MAL]; sys.exit(bool(MAL))

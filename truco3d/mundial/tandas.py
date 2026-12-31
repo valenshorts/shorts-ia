@@ -13,7 +13,7 @@ for t, x, e in G.ORDEN:
         if tx and a not in B.get(q, {}) and a not in PER.get(q, []): PER.setdefault(q, []).append(a)
 DICE = {"LuzIA": "Luzía", "Qwen": "Cuen"}          # cómo se escribe para que la voz lo diga bien
 TAG = dict(relator="[excited] ", meta="[mischievously] ", luzia="[warmly] ", siri="[distracted] ", kimi="[excited] ", copilot="[confident] ", latam="[cheerful] ", perplexity="[curious] ")
-SEP = os.environ.get("SEP", "\n\n[pause]\n\n")          # las marcas también se cobran: la corta; T = {}
+SEP = os.environ.get("SEP", "\n[pause]\n"); T = {}          # las marcas también se cobran: la corta
 for i in range(0, len(REL), 14): T[f"relato{i // 14}"] = dict(voz="relator", lineas=REL[i:i + 14])
 for q, L in PER.items(): T[q] = dict(voz=q, lineas=L)
 for k, v in T.items():
