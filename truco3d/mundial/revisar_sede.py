@@ -8,7 +8,7 @@ from sedes import bpy, Vector, np
 from bpy_extras.object_utils import world_to_camera_view as wc
 
 def revisar(sede):
-    S.preparar(sede); [setattr(o, 'hide_viewport', True) for o in bpy.data.objects if o.name.startswith(('haz', 'halo'))]; sc = bpy.context.scene; tomas = [(n, 6.0, *c) for n, c in S.CAMS[sede].items()] + [(f"{t:.1f}s", t, *S.recorrido(sede, t)) for t in np.arange(0, 10.01, 0.5)]
+    S.preparar(sede); [setattr(o, 'hide_viewport', True) for o in bpy.data.objects if o.name.startswith(('haz', 'halo', 'humo'))]; sc = bpy.context.scene; tomas = [(n, 6.0, *c) for n, c in S.CAMS[sede].items()] + [(f"{t:.1f}s", t, *S.recorrido(sede, t)) for t in np.arange(0, 10.01, 0.5)]
     for nom, t, p, a, l in tomas:
         S.posar(t, p); S.momento(sede, t); S.poner_cam(p, a, l); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; P = Vector(p); sal = []
         for o in [q for q in bpy.data.objects if q.get("texto")]:

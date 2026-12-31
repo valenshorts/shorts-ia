@@ -69,11 +69,12 @@ def _rev(perfil, n, f=lambda p: p):
 COLORES = [(0.42, 0.12, 0.10), (0.10, 0.20, 0.44), (0.12, 0.32, 0.18), (0.46, 0.33, 0.09), (0.28, 0.13, 0.38), (0.36, 0.36, 0.40), (0.08, 0.34, 0.36), (0.45, 0.20, 0.06)]
 
 
-def modelos_publico(parado=False, brillo=1.0, ojos=True):
+ROJIBLANCO = [(0.80, 0.020, 0.026), (0.92, 0.90, 0.86), (0.62, 0.012, 0.020), (0.88, 0.86, 0.82), (0.78, 0.03, 0.03), (0.95, 0.93, 0.90), (0.34, 0.30, 0.30), (0.70, 0.02, 0.03)]
+def modelos_publico(parado=False, brillo=1.0, ojos=True, colores=None):
     """Espectadores: disco liso y cuerpo simple, más apagados y más chicos que los jugadores. Miran a -Y."""
     out = []; bl = mat("pub_ojo", (0.55 * brillo,) * 3, 0.6); ne = mat("pub_pup", (0.01,) * 3, 0.6); h = 0.62 if parado else 0.0
-    for i, c in enumerate(COLORES):
-        g_ = sum(c) / 3; c = tuple(v * 0.62 + g_ * 0.38 for v in c); mc = mat("pub_c", tuple(v * 0.45 * brillo for v in c), 0.8); md = mat("pub_d", tuple(v * 0.80 * brillo for v in c), 0.7); zc = 0.72 + h; al = lambda p: (p[0], -p[2], p[1] + zc)
+    for i, c in enumerate(colores or COLORES):
+        g_ = sum(c) / 3; c = tuple(v * 0.62 + g_ * 0.38 for v in c) if not colores else c; mc = mat("pub_c", tuple(v * 0.45 * brillo for v in c), 0.8); md = mat("pub_d", tuple(v * 0.80 * brillo for v in c), 0.7); zc = 0.72 + h; al = lambda p: (p[0], -p[2], p[1] + zc)
         pz = [(*_rev([(0.03, 0), (0.17, 0.0), (0.19, 0.28 + h), (0.15, 0.42 + h), (0.04, 0.47 + h)], 10), 0), (*_rev([(0.215, -0.03), (0.23, 0), (0.215, 0.03)], 18, al), 1)]
         if ojos:
             for s in (-1, 1):
@@ -87,10 +88,10 @@ def modelos_publico(parado=False, brillo=1.0, ojos=True):
     return out
 
 
-def publico(pts, mirar, rng, parado=False, brillo=1.0, ojos=True, lleno=0.93, nombre="publico"):
+def publico(pts, mirar, rng, parado=False, brillo=1.0, ojos=True, lleno=0.93, nombre="publico", colores=None):
     """pts = [(x, y, z)]; mirar = (x, y) o función(p) -> (x, y)."""
     P = np.array(pts, float); P = P[rng.random(len(P)) < lleno]; n = len(P); P[:, :2] += rng.normal(0, 0.035, (n, 2)); M = np.array([mirar(p) if callable(mirar) else mirar for p in P]); d = M - P[:, :2]
-    g = np.zeros((n, 3)); g[:, 2] = np.arctan2(d[:, 0], -d[:, 1]) + rng.normal(0, 0.16, n); mo = modelos_publico(parado, brillo, ojos); return copias(nombre, P, g, rng.uniform(0.86, 1.12, n) if parado else rng.uniform(0.92, 1.10, n), mo, rng.integers(0, len(mo), n))
+    g = np.zeros((n, 3)); g[:, 2] = np.arctan2(d[:, 0], -d[:, 1]) + rng.normal(0, 0.16, n); mo = modelos_publico(parado, brillo, ojos, colores); return copias(nombre, P, g, rng.uniform(0.86, 1.12, n) if parado else rng.uniform(0.92, 1.10, n), mo, rng.integers(0, len(mo), n))
 
 
 def pano(c1, borde, brillo=None):
@@ -132,7 +133,7 @@ def sillas_modelo(estilo):
     return out
 
 
-AUSENTE, AUSENTE_XY, MODELOS, SENTADOS = None, (0.0, 0.0), {}, []          # la mesa del partido, cuando la arma el motor (sede_motor.py)
+AUSENTE, AUSENTE_XY, MODELOS, SENTADOS, SOLO_LUZ = None, (0.0, 0.0), {}, [], False          # la mesa del partido, cuando la arma el motor (sede_motor.py)
 
 
 def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0, 0.93, 0.82), cartelito=None, alto=3.6, semilla=77, numeros=True):
@@ -147,7 +148,9 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
     ag = agua(); si = sillas_modelo(estilo_silla); modelos = [estilo_mesa, ag, *si.values()]
     MODELOS.update(mesa=estilo_mesa, agua=ag, sillas=si, numeros=numeros, cartelito=None)
     for i, (uno, dos, xy) in enumerate(mesas):
-        if i != AUSENTE:
+        if SOLO_LUZ and i != AUSENTE:          # capa de los jugadores: de las otras mesas queda solo la luz
+            uno = None
+        elif i != AUSENTE:
             g = vacio(f"mesa_{i}", (*xy, 0)); clonar(estilo_mesa, g); clonar(ag, g); [clonar(s, g) for s in si.values()]
             if numeros: numero(i + 1, xy, *(cartelito or ()))
         else: AUSENTE_XY = xy
@@ -588,7 +591,7 @@ def cancha():
     bl = mat("plat_b", (0.36, 0.38, 0.41), 0.62); oro = mat("plat_o", (0.95, 0.60, 0.14), 0.28, metal=0.9); ce = mat("plat_c", (0.14, 0.42, 0.80), 0.45); torno("plataforma", [(4.2, Zp), (4.2, Zp + 0.20), (3.6, Zp + 0.20), (3.6, 0.0), (0.0004, 0.0)], bl, n=128, tapas=False).data.shade_flat()
     for r_, zz in ((4.205, Zp + 0.17), (3.605, -0.03)): torno("filo", [(r_, zz - 0.03), (r_ + 0.012, zz), (r_, zz + 0.03)], oro, n=96, tapas=False)
     torno("anillo_c", [(3.40, 0.005), (2.72, 0.005)], ce, n=96, tapas=False); [torno("anillo_o", [(q + 0.025, 0.007), (q - 0.025, 0.007)], oro, n=96, tapas=False) for q in (3.43, 2.69)]
-    S0.copa(2.0, 0.9); cartel(0.42, 0.42, (2.0, 0.9 - 0.365, 0.60), [], (5, 5, 8), emis=0.8, emb=[(0.5, 0.5, 0.46, DOR)]); alfombra(-0.5, 0.5, -34, -4.3, Zp + 0.004); oficiales([(0.42, 3.15, 0, 0.0, False)]); control(-10.2, 5.2, Zp, 1.0, "23:00")
+    S0.copa(2.0, 0.9); cartel(0.42, 0.42, (2.0, 0.9 - 0.365, 0.60), [], (5, 5, 8), emis=0.8, emb=[(0.5, 0.5, 0.46, DOR)]); alfombra(-0.5, 0.5, -34, -4.3, Zp + 0.004); oficiales([(0.16, 3.15, 0, 0.0, False)]); control(-10.2, 5.2, Zp, 1.0, "23:00")
     # tribunas de dos bandejas en rectángulo redondeado
     def borde(d):
         hx, hy, R = 60.0 + d, 42.0 + d, 18.0 + d; P = []
@@ -604,16 +607,17 @@ def cancha():
                 l = math.hypot(x1 - x0, y1 - y0); s = acc
                 while s < l: pts.append((x0 + (x1 - x0) * s / l, y0 + (y1 - y0) * s / l, z0 + pz * f + 0.03)); s += 0.68
                 acc = s - l
-    pts = [p for p in pts if abs((math.atan2(p[1], p[0]) * 20 / math.pi) % 1 - 0.5) < 0.485]; publico(pts, (0, 0), rng, brillo=1.45, ojos=False, lleno=0.93); print("público de la cancha:", len(pts), flush=True)
+    pts = [p for p in pts if abs((math.atan2(p[1], p[0]) * 20 / math.pi) % 1 - 0.5) < 0.485]; publico(pts, (0, 0), rng, brillo=1.0, ojos=False, lleno=0.93, colores=ROJIBLANCO); print("público de la cancha:", len(pts), flush=True)
     # cinta de carteles, trapos en la bandeja alta y pantalla de la cabecera
     ps = [([("MUNDIAL DE TRUCO", 0.5, 0.46, 0.95, DOR)], [(0.07, 0.5, 0.40, DOR), (0.93, 0.5, 0.40, DOR)]), ([("LA FINAL", 0.5, 0.46, 0.95, (255, 255, 255))], [(0.25, 0.5, 0.40, DOR), (0.75, 0.5, 0.40, DOR)])]; ba = [cartel(7.9, 1.05, (0, 0, -90), a, NOCHE, 0, 0.9, emb=e) for a, e in ps]
     for i in range(13):
         for s in (-1, 1): c = clonar(ba[i % 2]); c.location = (-48 + 8 * i, s * 38.5, Zp + 0.55); c.rotation_euler = (0, 0, 0 if s > 0 else math.pi)
     for i in range(9):
         for s in (-1, 1): c = clonar(ba[i % 2]); c.location = (s * 57.0, -32 + 8 * i, Zp + 0.55); c.rotation_euler = (0, 0, -s * math.pi / 2)
-    tr = [("FALTA ENVIDO", (96, 170, 232), (255, 255, 255)), ("VALE CUATRO", (255, 255, 255), (30, 90, 170)), ("CON 33 ALCANZA", (96, 170, 232), (255, 255, 255)), ("QUIERO RETRUCO", (16, 40, 92), (255, 214, 90)), ("EL ENVIDO ESTÁ PRIMERO", (255, 255, 255), (30, 90, 170)), ("PRIMERA VALE DOBLE", (96, 170, 232), (255, 255, 255)), ("SON BUENAS", (16, 40, 92), (255, 214, 90))]
+    tr = [("FALTA ENVIDO", (196, 22, 30), (255, 255, 255)), ("VALE CUATRO", (248, 246, 240), (190, 18, 26)), ("CON 33 ALCANZA", (196, 22, 30), (255, 255, 255)), ("QUIERO RETRUCO", (248, 246, 240), (190, 18, 26)), ("EL ENVIDO ESTÁ PRIMERO", (196, 22, 30), (255, 255, 255)), ("PRIMERA VALE DOBLE", (248, 246, 240), (190, 18, 26)), ("SON BUENAS", (196, 22, 30), (255, 255, 255))]
     for i, (t_, f_, c_) in enumerate(tr): cartel(10.5, 1.8, (-39 + 13 * i, 42 + 19.1, 13.95), [(t_, 0.5, 0.46, 0.80, c_)], f_, 0, 0.10); cartel(10.5, 1.8, (-39 + 13 * i, -(42 + 19.1), 13.95), [(tr[(i + 3) % 7][0], 0.5, 0.46, 0.80, tr[(i + 3) % 7][2])], tr[(i + 3) % 7][1], math.pi, 0.10)
     caja("marco_pan", (27, 1.2, 10.4), (0, 82.5, 34.5), mat("marco_pan", (0.02, 0.022, 0.03), 0.5), 0.1); cartel(26, 9.6, (0, 81.8, 34.5), [("GRAN FINAL", 0.5, 0.30, 0.44, DOR), ("MUNDIAL DE TRUCO", 0.5, 0.72, 0.32, (255, 255, 255))], NOCHE, 0, 1.5, borde=DOR)
+    import hinchada; hinchada.armar(borde, Zp)          # 31/12, Valentín: "Hacela roja y blanca"
     # cuatro torres de luz, cada una con su material y su foco para poder apagarlas de a una
     hi = mat("torre_h", (0.20, 0.21, 0.23), 0.5, metal=0.6)
     for k, (x, y) in enumerate(((-41, 74), (41, 74), (-41, -74), (41, -74))):
@@ -662,7 +666,7 @@ PASEO = {
     "plaza": [(0, (-7.2, -9.0, 6.9), (0.6, 5.0, 1.5), 20), (1.4, (-6.8, -8.7, 6.2), (0.6, 5.0, 1.6), 20), (2.8, (-4.6, -7.5, 3.0), (-0.3, 3.4, 1.45), 21), (4.0, (-1.9, -4.7, 2.15), (-1.3, 1.6, 1.35), 23), (5.0, (-2.4, -3.35, 1.85), (-1.75, 0.0, 1.16), 26), (6.4, (-2.5, -3.25, 1.82), (-1.80, 0.0, 1.15), 27), (8.0, (-5.2, -1.9, 1.85), (-3.0, 2.2, 1.20), 25), (9.4, (-6.55, -0.95, 1.80), (-4.1, 2.2, 1.18), 25), (10, (-6.62, -0.88, 1.80), (-4.1, 2.25, 1.18), 25)],
     "teatro": [(0, (0.0, -7.2, 1.9), (0.0, 4.0, 1.9), 22), (2.0, (0.0, -6.6, 2.1), (0.0, 7.0, 2.6), 21), (3.8, (0.0, -4.6, 2.5), (0.0, 9.0, 3.1), 20), (5.4, (-2.1, -2.6, 1.95), (-1.5, 2.4, 1.45), 24), (6.7, (-2.0, -2.2, 1.85), (-1.45, 2.2, 1.38), 25), (8.6, (1.35, -2.1, 1.85), (1.65, 2.4, 1.45), 25), (9.5, (1.75, -2.1, 1.85), (1.75, 2.4, 1.45), 25), (10, (1.78, -2.1, 1.85), (1.76, 2.4, 1.45), 25)],
     "estadio": [(0, (0.0, -9.6, 6.6), (0.0, 1.0, 5.9), 22), (1.6, (0.0, -9.6, 5.6), (0.0, 1.0, 3.4), 21), (3.8, (-2.6, -5.0, 2.2), (-1.9, 1.0, 1.35), 24), (5.0, (-2.75, -3.1, 1.85), (-1.95, 0.3, 1.18), 25), (6.4, (-2.55, -3.0, 1.82), (-1.90, 0.3, 1.17), 26), (8.2, (0.4, -3.9, 1.85), (1.2, 0.5, 1.25), 25), (9.4, (2.55, -3.1, 1.82), (1.95, 0.3, 1.17), 25), (10, (2.65, -3.05, 1.82), (1.92, 0.3, 1.17), 25)],
-    "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 3.0), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 2.6), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.8, -3.9, 1.90), (0.25, 1.0, 1.52), 22), (8.2, (-1.2, -3.9, 1.88), (0.35, 1.0, 1.55), 22), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.55), 22)],
+    "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 3.0), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 2.6), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.8, -3.9, 1.90), (0.25, 1.0, 1.74), 19), (8.2, (-1.2, -3.9, 1.88), (0.35, 1.0, 1.78), 19), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.78), 19)],
 }
 # segundos del paseo que se numeran en el plano del dossier
 MARCAS = dict(club=[0, 2.4, 5.2, 8.0, 9.7], plaza=[0, 4.0, 5.8, 8.0, 9.7], teatro=[0, 3.8, 6.0, 9.6], estadio=[0, 5.6, 8.2, 9.7], cancha=[4.4, 6.0, 10.0])
@@ -709,9 +713,10 @@ def momento(sede, t):
         for m in bpy.data.materials:
             if m.name.startswith("haz"): m.node_tree.nodes["haz"].inputs[1].default_value = n if t < 1.5 else sua(1.9, 2.6)
     if sede == "cancha":          # las torres se apagan una por una
-        for k, a in enumerate((7.0, 7.6, 8.2, 8.8)):
+        import hinchada; hinchada.mover(t, max(0.35, sua(7.7, 8.1)))          # lluvia de papelitos cuando queda prendida la mesa
+        for k, a in enumerate((6.0, 6.5, 7.0, 7.5)):
             u = 1 - sua(a, a + 0.12); _prender(f"torre{k}", u); h = bpy.data.materials[f"halo{k}"].node_tree.nodes["halo"]; h.inputs[1].default_value = 0.8 * u
-        _prender("cartel", 1 - 0.9 * sua(8.8, 9.2))
+        _prender("cartel", 1 - 0.75 * sua(7.5, 7.9))
     if sede == "plaza":
         u = 0.02 + 0.98 * sua(1.25, 1.55); v = 0.05 + 0.95 * sua(1.25, 1.75)
         _prender("foquito", u); [_prender(k, v) for k in ("carpa", "borde", "charco", "l_mesa", "l_cara", "copa_l", "frente", "l_puesto")]

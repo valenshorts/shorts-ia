@@ -48,7 +48,10 @@ def salon(hora=None, detalle=1.0, mesas=True): construir()
 
 def luces(hora=None):
     """Para la capa de los jugadores: la luz de la sede con sus paredes, sin nada a la vista ni gente que calcular."""
-    construir(); suyos = {o for P, *_ in S0.GENTE for o in (P.raiz, *P.raiz.children_recursive)}
+    pu = S.publico; S.publico, S.SOLO_LUZ = lambda *a, **k: None, True
+    try: construir()
+    finally: S.publico, S.SOLO_LUZ = pu, False
+    suyos = {o for P, *_ in S0.GENTE for o in (P.raiz, *P.raiz.children_recursive)}
     for o in bpy.data.objects:
         if o.type == "LIGHT": continue
         o.visible_camera = False

@@ -81,9 +81,13 @@ def estadio():
 
 
 def cancha():
-    r = R(5); q = np.clip(1.0 - (T - 6.8) / 2.4, 0.06, 1) * np.clip(1.15 - T / 14, 0.6, 1); m = np.stack([banda(R(60 + c).normal(0, 1, N), 220, 1500) for c in range(2)]) * (0.75 + 0.25 * lenta(r, 0.8)) * 0.11 * q; o = murmullo(r, 34, 1600) * 0.35 * q; v = np.stack([banda(R(70 + c).normal(0, 1, N), 90, 420) for c in range(2)]) * lenta(r, 0.5, 0.3, 1.0) * 0.07; e = np.zeros((2, N))
-    for t, p in ((7.0, -0.6), (7.6, 0.6), (8.2, -0.8), (8.8, 0.8)): golpe(e, t, 58, 0.22, 0.42, p, 0.9, R(int(t * 10)), 2600)          # cada torre que se apaga
-    carta(e, 9.45, 0.42); return sala(o + e + m, 2.8, 0.45) + v
+    """Hinchada (ruido de estadio, sin cantitos), bombos a 1,9 golpes por segundo como en la imagen, torres que se apagan y el estallido cuando queda prendida la mesa."""
+    r = R(5); q = np.interp(T, [0, 1.5, 5.8, 7.6, 7.85, 8.6, 10], [0.9, 1.0, 0.85, 0.22, 0.35, 1.25, 1.05]); m = np.stack([banda(R(60 + c).normal(0, 1, N), 240, 1900) for c in range(2)]) * (0.75 + 0.25 * lenta(r, 0.8)) * 0.32 * q; o = murmullo(r, 34, 1700) * 0.32 * q; v = np.stack([banda(R(70 + c).normal(0, 1, N), 90, 420) for c in range(2)]) * lenta(r, 0.5, 0.3, 1.0) * 0.06; e = np.zeros((2, N)); b = np.zeros((2, N))
+    for n in range(20):          # el acento cada cuatro
+        t = (0.25 + n) / 1.9 - 0.06
+        if 0.02 < t < 9.7: f = float(np.interp(t, [0, 5.8, 7.4, 7.9, 8.1], [1, 1, 0.12, 0.2, 1.15])) * (1.0 if n % 4 == 0 else 0.62); golpe(b, t, 62, 0.20, 0.34 * f, -0.35, 0.35, R(500 + n), 900); golpe(b, t + 0.018, 78, 0.16, 0.22 * f, 0.4, 0.35, R(600 + n), 1100)
+    for t, p in ((6.0, -0.6), (6.5, 0.6), (7.0, -0.8), (7.5, 0.8)): golpe(e, t, 58, 0.22, 0.42, p, 0.9, R(int(t * 10)), 2600)          # cada torre que se apaga
+    return sala(o + e + m + b, 2.8, 0.40) + v
 
 
 def main():
