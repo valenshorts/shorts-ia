@@ -1,0 +1,42 @@
+name: Canal de truco (números, solo lee)
+
+# Lee visitas de YouTube e Instagram de Proyecto Truco y deja stats/truco_numeros.json en la misma rama.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["truco3d/canal/numeros.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  numeros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /truco3d/canal/*
+            !/truco3d/canal/videos/
+            !/truco3d/canal/miniaturas/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_TOKEN_TRUCO: ${{ secrets.IG_TOKEN_TRUCO }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python truco3d/canal/numeros.py
+      - name: Guardar
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add --sparse stats/truco_numeros.json
+          git commit -qm "Números de truco" || exit 0
+          for i in 1 2 3; do if git pull -q --rebase && git push -q; then exit 0; fi; sleep 5; done
+          exit 1

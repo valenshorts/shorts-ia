@@ -1,0 +1,4 @@
+# Qué shorts vivos se hacen (truco3d/duo/vivos.py). Cambiar esto y subirlo lanza el workflow truco_vivos.
+TANDA=prueba
+IDS="MUNDIAL1-C1 HAIKU1-M8"
+PARTES=8

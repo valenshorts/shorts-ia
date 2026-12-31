@@ -1,0 +1,77 @@
+name: Truco (shorts vivos)
+# Shorts con el arranque de los que más pegaron (truco3d/duo/vivos.py). Se lanza cambiando truco3d/duo/vivos.txt:
+#   IDS="MUNDIAL1-C1 HAIKU1-M1"  PARTES=14   (trabajos de render por short)   DE="<corridas>" (toma los cuadros de ahí y rehace solo el montaje)
+# Deja mp4, jpg y control en la rama render-vivos-<TANDA>. No publica nada.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/duo/vivos.txt]
+permissions: {contents: write, actions: read}
+concurrency: {group: "truco-vivos-${{ github.sha }}", cancel-in-progress: false}
+jobs:
+  leer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {lista: "${{ steps.x.outputs.lista }}", ids: "${{ steps.x.outputs.ids }}", de: "${{ steps.x.outputs.de }}", tanda: "${{ steps.x.outputs.tanda }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/duo/vivos.txt", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - id: x
+        run: |
+          set -a; DE=; . truco3d/duo/vivos.txt; set +a
+          python3 -c "
+          import os, json
+          I, n = os.environ['IDS'].split(), int(os.environ['PARTES']); print('ids=' + json.dumps(I)); print('de=' + os.environ['DE']); print('tanda=' + os.environ['TANDA'])
+          print('lista=' + json.dumps([dict(c=c, k=f'{i}/{n}', n=f'{c}-{i}') for c in I for i in range(n)]))" >> $GITHUB_OUTPUT
+  render:
+    needs: leer
+    if: needs.leer.outputs.de == ''
+    name: render ${{ matrix.x.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 17, matrix: {x: "${{ fromJSON(needs.leer.outputs.lista) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 numpy pillow
+      - name: Render
+        run: |
+          set -o pipefail; export SALIDA_R=$PWD/r; mkdir -p r; S=truco3d/duo/vivos.sh; f() { sed '/Saved/d;/CUEW/d'; }
+          $S ${{ matrix.x.c }} fondos ${{ matrix.x.k }} | f; ANCHO=900 MUESTRAS=12 $S ${{ matrix.x.c }} actores ${{ matrix.x.k }} | f; du -sh r
+      - uses: actions/upload-artifact@v4
+        with: {name: "vv-${{ matrix.x.n }}", path: r/, retention-days: 7, compression-level: 0}
+  montaje:
+    needs: [leer, render]
+    if: always() && !cancelled() && needs.leer.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    name: montar ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.leer.outputs.ids) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/sonidos/\n/fonts/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Montar
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ matrix.id }}"}
+        run: |
+          set -eo pipefail; export SALIDA_R=$PWD/r; mkdir -p r s; S=truco3d/duo/vivos.sh
+          for n in ${{ needs.leer.outputs.de || github.run_id }}; do gh run download $n -R ${{ github.repository }} -p "vv-$ID-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done
+          if [ $(python3 -c "import json;print(next(c for c in json.load(open('truco3d/duo/vivos.json')) if c['id']=='$ID')['partido'])") = haiku1 ] && [ ! -d demo/truco/haiku1/retratos ]; then echo "sin retratos: caras de la lámina"; fi
+          $S $ID probar; $S $ID montar; $S $ID portada; mv r/$ID/$ID.mp4 r/$ID/$ID.jpg s/
+          python3 truco3d/truco.py control s/$ID.mp4 --hoja s/problemas_$ID.jpg | tee s/control_$ID.txt || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "ss-${{ matrix.id }}", path: s/, retention-days: 7, compression-level: 0}
+  guardar:
+    needs: [leer, montaje]
+    if: always() && !cancelled() && needs.montaje.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ss-*", path: sal, merge-multiple: true}
+      - run: |
+          cd sal && ls -la && git init -q -b render-vivos-${{ needs.leer.outputs.tanda }} && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Shorts vivos, tanda ${{ needs.leer.outputs.tanda }} (sin publicar)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-vivos-${{ needs.leer.outputs.tanda }}
