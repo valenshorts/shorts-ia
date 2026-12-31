@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter
 M, FPS, SR = X.M, X.FPS, X.M.SR
 C = next(c for c in json.load(open(f"{AQUI}/vivos.json", encoding="utf-8")) if c["id"] == ID)
 X.interfaz.una_letra(M); SALON = os.environ["LUGAR"] == "salon"; X.LAZO = 12; M.P["clip"] = True          # sin fundidos y con la pista de voces sola: el fondo se mezcla acá
-D_FIN, D_GANCHO = 1.35, 2.6
+D_FIN, D_GANCHO, D_SUSC = 1.9, 2.6, 2.8
 _b = sorted({s["t0"] for s in M.SEGS} | {s["t1"] for s in M.SEGS})
 
 
@@ -37,6 +37,26 @@ _i0 = nf(F1) - nf(F0)
 entero = lambda s: any(a - 0.02 <= s["voz0"] and s["voz0"] + s["dv"] <= b + 0.05 for a, b in TRAMOS)
 RELATO = [s for s in M.SEGS if s["tipo"] == "narra" and entero(s)]
 MUDOS = [s for s in M.SEGS if s["tipo"] == "narra" and not entero(s)]          # lo que quedaría cortado no se escucha ni se lee
+
+
+SERIE = C["partido"].startswith("m_"); SUSC = "Y SEGUÍ EL MUNDIAL" if SERIE else "Y NO TE PIERDAS UNA MANO"
+
+
+def _cuando_susc():
+    """El recordatorio de suscribirse va una vez, a un poco más de la mitad de la mano, y nunca arriba de un puntaje (ahí la pantalla se oscurece)."""
+    S = [M.seg_en(f / M.FPS) for _, f in LINEA]; n = int(D_SUSC * M.FPS); ini = _i0 + int((D_GANCHO + 0.4) * M.FPS); meta = _i0 + int(0.52 * (len(LINEA) - _i0))
+    pesa = [9 if s["tipo"] == "puntos" else 1 if s.get("canto") and not s.get("respuesta") else 0 for s in S]          # tampoco arriba de un canto, si se puede
+    c = [(sum(pesa[j:j + n:6]), abs(j - meta), j) for j in range(ini, len(LINEA) - n, 3)]; c = [x for x in c if 9 not in pesa[x[2]:x[2] + n]]; return min(c, key=lambda x: (x[0], x[1]))[2] / M.FPS if c else None
+
+
+T_SUSC = _cuando_susc()
+
+
+def suscribite(im, r):
+    """Abajo de las cartas, en la franja libre: no toca ni el gancho, ni los subtítulos, ni la jugada."""
+    a = M.ease(r / 0.18) * (1 - M.ease((r - D_SUSC + 0.2) / 0.2)); capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa); f = M.fuente("silkb", 32); w1, w2 = d.textlength("SUSCRIBITE", font=f), d.textlength(SUSC, font=f)
+    x = M.CX - (w1 + w2 + 46) / 2; y = 1582 + int(14 * (1 - M.ease(r / 0.18))); d.rectangle((x, y, x + w1 + 28, y + 50), fill=(226, 38, 38, 255), outline=(0, 0, 0, 255), width=3)
+    M.texto_borde(d, (x + 14, y + 5), "SUSCRIBITE", f, (255, 255, 255, 255), borde=2); M.texto_borde(d, (x + w1 + 46, y + 5), SUSC, f, (255, 236, 140, 255), borde=4); im.alpha_composite(M.con_alfa(capa, a))
 
 
 def cuadros_3d(): return sorted({min(int(f / M.FPS * FPS + 1e-6), int(X.TOTAL * FPS) - 1) for _, f in LINEA})
@@ -92,6 +112,7 @@ def cuadro(j):
             a = M.ease((r + 0.10) / 0.2) * (1 - M.ease((r - D_GANCHO + 0.25) / 0.25)); capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa); y = 262
             for l in C["gancho"]: y += int(centrado(d, 536, y, l, 58, (255, 236, 140, 255), 6, 520) * 1.12)
             im.alpha_composite(M.con_alfa(capa, a))
+        if T_SUSC is not None and 0 <= j / M.FPS - T_SUSC < D_SUSC: suscribite(im, j / M.FPS - T_SUSC)
         if r < 0.16: im.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, int(170 * (1 - r / 0.16)))))          # golpe de corte
     assert not M.FUERA_ZONA, f"{ID}, {j / M.FPS:.2f} s: texto fuera de la zona segura: {M.FUERA_ZONA[:3]}"
     return im.convert("RGB")
@@ -106,7 +127,8 @@ def final(u, base):
     ls = [" ".join(l) for l in M.lineas_texto(d, C["cierre"].split(), M.fuente("silkb", 84), 790)]
     for l in ls: centrado(d, M.CX, y, l, int(84 * e), (255, 236, 140, 255), 8, 790); y += 98
     y = max(y + 60, 880)
-    for l, t, c in ((C.get("donde", "PARTIDO COMPLETO"), 46, (255, 255, 255)), ("EN YOUTUBE", 46, (255, 255, 255)), ("PROYECTO TRUCO", 40, M.COL["gpt"])): centrado(d, M.CX, y, l, t, c + (255,), 5, 790); y += 66
+    f = M.fuente("silkb", 60); w = d.textlength("SUSCRIBITE", font=f); d.rectangle((M.CX - w / 2 - 26, y, M.CX + w / 2 + 26, y + 92), fill=(226, 38, 38, 255), outline=(0, 0, 0, 255), width=4); M.texto_borde(d, (M.CX - w / 2, y + 10), "SUSCRIBITE", f, (255, 255, 255, 255), borde=3); y += 118
+    for l, t, c in ((SUSC, 46, (255, 255, 255)), ("PROYECTO TRUCO EN YOUTUBE", 40, M.COL["gpt"])): centrado(d, M.CX, y, l, t, c + (255,), 5, 790); y += 66
     assert not M.FUERA_ZONA, M.FUERA_ZONA[:3]
     return im.convert("RGB")
 

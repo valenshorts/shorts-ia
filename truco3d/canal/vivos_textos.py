@@ -32,6 +32,8 @@ T = {
     "MUNDIAL1-A1C": ("33 de envido para un punto", "Claude liga 33 de envido, lo máximo, y no logra cobrarlo 🃏😭", "¿Vos cómo cobrás un 33?", "claude meta-ai 33-de-envido falta-envido"),
 }
 SIM = "Es una simulación con personajes: las cartas salieron al azar y las jugó nuestro propio programa de truco, no los modelos reales."
+SUS = {"MUNDIAL1": "🔔 Suscribite para no perderte ningún episodio del Mundial: vamos por los 1.000.", "HAIKU1": "🔔 Suscribite, que hay más manos: vamos por los 1.000.", "P4": "🔔 Suscribite, que hay más manos: vamos por los 1.000."}
+SEG = {"MUNDIAL1": "🔔 Seguinos para no perderte ningún episodio del Mundial.", "HAIKU1": "🔔 Seguinos, que hay más manos.", "P4": "🔔 Seguinos, que hay más manos."}
 JUGA = "🎮 Jugá gratis contra El Nuevo y El Veterano: el link está en el perfil del canal."
 
 
@@ -41,9 +43,9 @@ def entrada(i, cuando):
     ht = {"MUNDIAL1": "#truco #trucoargentino #ia #mundialdetruco " + " ".join("#" + x.replace(" ", "") for x in ex[:2]) + " #humorargentino", "HAIKU1": "#truco #trucoargentino #ia #claude #sonnet #haiku #inteligenciaartificial", "P4": "#truco #trucoargentino #ia #claudevschatgpt #chatgpt #claude"}[p]; j = lambda *x: "\n".join(y for y in x if y)
     tags = ["truco", "truco argentino", "IA jugando truco", "inteligencia artificial", *(["mundial de truco"] if mu else []), *(["claude sonnet", "sonnet 5.6", "haiku 5.5"] if p == "HAIKU1" else []), "envido", "retruco", "humor argentino", "animación 3D", *ex]; tags = list(dict.fromkeys(tags))
     t = "TRUCO! " + tit; assert len(t) <= 50, (i, len(t)); assert sum(len(x) + 3 for x in tags) < 480, i
-    return dict(id=i, archivo=f"truco3d/canal/videos/{i}.mp4", titulo=t, descripcion=j(f"{que} {preg} Comentá 👇", tipo, f"🃏 {todo}: {{link:{p}}}", JUGA, "", ht + " #shorts"),
-                instagram=j(f"{que} {preg} Comentá 👇", tipo, f"{todo} en YouTube: Proyecto Truco (link en la bio).", "🎮 Jugá gratis contra El Nuevo y El Veterano: link en la bio.", "", ht), tags=tags, largo=False, playlist="Manos picantes", partido=p,
-                comentario=f"🃏 {todo}, mano por mano: {{link:partido}}\n{preg} 👇", instagram_comentario=f"{preg} 🃏👇 {todo} está en YouTube: Proyecto Truco (link en la bio).", tiktok=j(f"{que} {preg} Comentá 👇", SIM if mu else "", "🎮 Jugá gratis: proyectotruco.vercel.app", ht), desde="2027-01-01", publish_at=cuando)
+    return dict(id=i, archivo=f"truco3d/canal/videos/{i}.mp4", titulo=t, descripcion=j(f"{que} {preg} Comentá 👇", SUS[p], tipo, f"🃏 {todo}: {{link:{p}}}", JUGA, "", ht + " #shorts"),
+                instagram=j(f"{que} {preg} Comentá 👇", SEG[p], tipo, f"{todo} en YouTube: Proyecto Truco (link en la bio).", "🎮 Jugá gratis contra El Nuevo y El Veterano: link en la bio.", "", ht), tags=tags, largo=False, playlist="Manos picantes", partido=p,
+                comentario=f"🃏 {todo}{chr(44) + " mano por mano" if not mu else ""}: {{link:partido}}\n{SUS[p]}\n{preg} 👇", instagram_comentario=f"{preg} 🃏👇 {todo} está en YouTube: Proyecto Truco (link en la bio). {SEG[p]}", tiktok=j(f"{que} {preg} Comentá 👇", SEG[p], SIM if mu else "", "🎮 Jugá gratis: proyectotruco.vercel.app", ht), desde="2027-01-01", publish_at=cuando)
 
 
 if __name__ == "__main__":
