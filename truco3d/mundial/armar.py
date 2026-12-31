@@ -48,13 +48,13 @@ def tira(im, sc, actual=None):
     im.alpha_composite(_tira[k], (0, 0))
 
 
-def relato(im, t, L):
+def relato(im, t, L, ancho=1060):
     """(31/12, Valentín: los subtítulos, como en la muestra: no cambiarlos.) El relato: abajo, palabra por palabra, con su etiqueta. Es el lugar donde va la voz de Valentín."""
     for t0, dur, tx in L:
         if not t0 <= t < t0 + dur + 0.25: continue
         d = ImageDraw.Draw(im); P = tx.split(); f = F("vt", 58); ls, cur = [], []
         for p in P:
-            if cur and d.textlength(" ".join(cur + [p]), font=f) > 1060: ls.append(cur); cur = []
+            if cur and d.textlength(" ".join(cur + [p]), font=f) > ancho: ls.append(cur); cur = []
             cur.append(p)
         ls.append(cur); w_ = voz_palabras(tx); n = sum(t - t0 >= x for x in w_) if w_ else min(len(P), int((t - t0) / max(0.2, dur / len(P))) + 1); y = 1026 - 54 * (len(ls) - 1); w = d.textlength("RELATO DE VALENTÍN", font=F("silk", 20)); x = W / 2 - w / 2 - 16
         d.rounded_rectangle((x - 13, y - 66, x + 1, y - 46), 7, fill=(255, 70, 70), outline=(0, 0, 0), width=2); borde(d, (W / 2 + 4, y - 54), "RELATO DE VALENTÍN", F("silk", 20), (255, 224, 110), 3)
@@ -65,7 +65,7 @@ def relato(im, t, L):
 
 
 def cartel_grupo(im, g, t, dur):
-    a = ease(t / 0.28) * ease((dur - t) / 0.18); s = _sombra(); c = Image.new("RGBA", (W, H), NOCHE + (0,)); c.putalpha(s.point(lambda v: int(v * a))); im.alpha_composite(c); y = int(792 + 16 * (1 - a)); limpio.texto(im, (W / 2, y), f"Grupo {g}", F("gorda", 46), CG[g], a, "mm", 0.6)
+    a = ease(t / 0.28) * ease((dur - t) / 0.18); s = _sombra(); c = Image.new("RGBA", (W, H), NOCHE + (0,)); c.putalpha(s.point(lambda v: int(v * a))); im.alpha_composite(c); y = int(752 + 16 * (1 - a)); limpio.texto(im, (W / 2, y), f"Grupo {g}", F("gorda", 46), CG[g], a, "mm", 0.6)
     for i, k in enumerate(M["grupos"][g]): x = W / 2 + (i - 1.5) * 330; q = cara(k, 74).copy(); q.putalpha(q.split()[3].point(lambda v: int(v * a))); n = IAS[k]["dice"]; f = F("negra", 30); w = 74 + 14 + f.getlength(n); im.alpha_composite(q, (int(x - w / 2), y + 40)); limpio.texto(im, (x - w / 2 + 88, y + 77), n, f, (255, 255, 255), a, "lm", 0.6)
 
 
@@ -82,13 +82,13 @@ def fondo():
 
 
 def tablero(t, dur, u0, u1):
-    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 72), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9)); d.text((W / 2, 136), "ASÍ VAN LOS OCHO PARTIDOS", fill=(255, 255, 255), font=F("negra", 34), anchor="mm")
+    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9))
     for i, p in enumerate(PS):
         a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
         if a <= 0: continue
         c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], u); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
         for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=(255, 255, 255), font=F("negra", z), anchor=an)
-        g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL" if fin else "a 30", fill=c, font=F("negra", 24), anchor="mm")
+        g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL" if fin else "-", fill=c, font=F("negra", 24), anchor="mm")
         o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (x, int(y + 26 * (1 - a))))
     return im
 
@@ -127,6 +127,9 @@ def piezas(R):
                 p["rel"] = L; p["d"] = d = round(max(d if tipo != "plano" else 0, q + 0.25) * FPS) / FPS
         out.append(p); t += d
     return out, t
+
+
+def borde(d, xy, t, f, c, b=4, anchor="mm"): d.text(xy, t, font=f, fill=c, anchor=anchor, stroke_width=b, stroke_fill=(0, 0, 0, c[3] if len(c) > 3 else 255))
 
 
 _w = {}
@@ -190,7 +193,7 @@ def cuadro(PZ, TOT, nf):
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
     elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"])
     else: im = tablas(u, p["d"])
-    relato(im, u, p["rel"])
+    relato(im, u, p["rel"], 1060 if p["tipo"] == "mano" else 1500)          # los tableros llegan más abajo: el relato, en dos renglones como mucho
     if getattr(G, "MUESTRA", None): d = ImageDraw.Draw(im); borde(d, (28, H - 24), G.MUESTRA, F("negra", 20), (255, 255, 255, 200), 3, "lm") if p["tipo"] != "mano" else borde(d, (W / 2, 92), G.MUESTRA, F("negra", 16), (255, 255, 255, 200), 3, "mm")
     if t > TOT - 0.5: im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * min(1, (t - TOT + 0.5) / 0.5)))))
     return im.convert("RGB")
