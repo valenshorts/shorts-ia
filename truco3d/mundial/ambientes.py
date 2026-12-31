@@ -114,7 +114,7 @@ def video(sede, d, mudo, sal, total=-24.0):
     """Los 10 segundos del paseo. Sin voz arriba, el ambiente va más fuerte que en el episodio (total, en LUFS), con los mismos sonidos."""
     n = 10 * SR; T = np.arange(n) / SR; a = a_nivel(bucle(sede, d), -26.0)[:, 2 * SR:12 * SR].copy() if sede != "cancha" else a_nivel(bucle(sede, d), -25.0)[:, :n].copy(); D = detalles(d); o = np.zeros((2, n)); S = lambda k, t, db=8.0, p=0.0: poner(o, D[k], t, db, p, False)
     if sede == "club": S("club - vasos del buffet", 1.4, 8, -0.7); S("club - tabla que cruje", 6.6, 6, 0.3)
-    if sede == "plaza": a *= np.interp(T, [0, 1.3, 1.9], [0.45, 0.45, 1.0]); S("plaza - campana lejana", 0.12, 9, 0.35); S("plaza - se prenden las guirnaldas", 1.24, 9)
+    if sede == "plaza": a *= np.interp(T, [0, 1.3, 1.9], [0.45, 0.45, 1.0]); S("plaza - campana lejana", 0.12, 9, 0.35); S("plaza - se prenden las guirnaldas", 1.24, 1)
     if sede == "teatro": a *= np.interp(T, [0, 0.8, 3.6, 5], [1.5, 1.5, 1.0, 0.9]); S("teatro - telon que corre", 0.35, 11); S("teatro - tabla del escenario", 5.0, 7, -0.2); S("teatro - una tos en la platea", 8.2, 9, 0.7)
     if sede == "estadio": a *= np.interp(T, [0, 0.9, 1.05, 1.9, 3.2], [1.3, 1.3, 0.22, 0.22, 1.0]); S("estadio - apagon", 0.93, 5); [S("estadio - se prende un foco", 1.90, 3, p) for p in (-0.7, 0.7)]
     if sede == "cancha": a *= np.interp(T, [0, 5.8, 7.6, 7.85, 8.4, 10], [1.0, 0.9, 0.35, 0.4, 1.1, 1.0]); [S("cancha - se apaga una torre", t, 0, p) for t, p in ((5.98, -0.6), (6.48, 0.6), (6.98, -0.8), (7.48, 0.8))]; S("cancha - estallido de la hinchada", 7.75, 8)
