@@ -36,7 +36,7 @@ def brillo(im, cx, cy):
 
 a = fondo(960, 420); cara(a, "claude", 285, 40, 1010, 1.3); cara(a, "gpt", 1635, 40, 1010, 1.3); copa(a, "copa", 960); carta(a, "7o", 575, 872, 372, 7); carta(a, "3o", 1345, 872, 372, -7); brillo(a, 960, 170); a.convert("RGB").save(f"{SAL}/1.jpg", quality=94)
 a = fondo(960, 420, 0.22); copa(a, "copa", 960); carta(a, "12o", 300, 560, 740, 6); carta(a, "12e", 1620, 560, 740, -6); brillo(a, 960, 170); a.convert("RGB").save(f"{SAL}/2.jpg", quality=94)
-a = fondo(1390, 420, 0.26); cara(a, "gemini", 880, 90, 900, 1.25); copa(a, "copa_d", 1390); carta(a, "1c", 200, 400, 520, 7); carta(a, "2e", 490, 815, 430, -8); brillo(a, 1390, 170); a.convert("RGB").save(f"{SAL}/3.jpg", quality=94)
+a = fondo(1390, 420, 0.26); cara(a, "gemini", 880, 90, 900, 1.25); copa(a, "copa_d", 1390); carta(a, "1c", 195, 345, 500, 7); carta(a, "2e", 478, 832, 420, -8); brillo(a, 1390, 170); a.convert("RGB").save(f"{SAL}/3.jpg", quality=94)
 o = Image.new("RGB", (3 * 660, 372 + 130), (15, 15, 15))
 for i in (1, 2, 3): im = Image.open(f"{SAL}/{i}.jpg"); o.paste(im.resize((650, 366), Image.LANCZOS), ((i - 1) * 660, 0)); o.paste(im.resize((210, 118), Image.LANCZOS), ((i - 1) * 660 + 200, 376))
 o.save(f"{SAL}/hoja.jpg", quality=92)
