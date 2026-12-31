@@ -313,6 +313,10 @@ def club():
             for y in np.arange(-3.0, 8.2, 2.25): caja("caballete", (0.08, 0.08, z), (x, y, z / 2), hi, 0.006)
     publico(pts, lambda p: (p[0] * 0.2, p[1] + (2.2 - p[1]) * 0.35), rng, brillo=0.80)
     pts = [(-8.0 + 0.62 * i, Y1 - 2.35 - 0.1 * (i % 2), 0) for i in range(4)]; publico(pts, (-6.9, Y1), rng, parado=True, brillo=0.8, lleno=1.0, nombre="cola")
+    # la pared de atrás: puerta doble, cartel de entrada y los campeones del club
+    cuad("zocalo_a", [(-X, Y0 + 0.01, 0), (X, Y0 + 0.01, 0), (X, Y0 + 0.01, 2.1), (-X, Y0 + 0.01, 2.1)], ver); caja("filete", (2 * X, 0.05, 0.09), (0, Y0 + 0.03, 2.12), fil, 0.01)
+    for q in (-0.72, 0.72): caja("puerta", (1.38, 0.07, 2.6), (q, Y0 + 0.05, 1.3), mad, 0.02); caja("vid_p", (0.7, 0.08, 0.9), (q, Y0 + 0.06, 1.75), vi, 0.01)
+    cartel(6.6, 0.95, (0, Y0 + 0.05, 3.55), [("DEL CLUB AL MUNDIAL", 0.5, 0.46, 0.95, DOR)], NOCHE, math.pi, 0.25, borde=DOR); [cartel(1.5, 2.0, (q, Y0 + 0.05, 3.45), [("CAMPEÓN", 0.5, 0.40, 0.15, NOCHE), (n_, 0.5, 0.68, 0.34, NOCHE)], (236, 226, 196), math.pi, 0.1, borde=NOCHE, emb=[(0.5, 0.18, 0.11, NOCHE)]) for q, n_ in ((-5.4, "1978"), (5.4, "1994"))]
     # lo oficial: alfombra, cordones, banderas de grupo, fiscales y mesa de control
     alfombra(-0.50, 0.50, -7.6, Y1 - 2.35); cordon([((s * 6.95, -3.2), (s * 6.95, 8.1)) for s in (-1, 1)])
     for g, x, y in (("A", -7.75, 0.6), ("B", -7.75, 5.0), ("C", 7.75, 0.6), ("D", 7.75, 5.0)): tubo((x - 0.5, y + 0.02, 5.02), (x + 0.5, y + 0.02, 5.02), 0.015, fe, None, 6); bandera_grupo(g, (x, y, 3.95)); tubo((x, y + 0.02, 5.02), (x, y + 0.02, 5.7), 0.008, fe, None, 5)
@@ -353,7 +357,7 @@ def arbol(x, y, alto, rng, hj, tr):
 
 
 def plaza():
-    rng = np.random.default_rng(9); sd = lugares.cielo("noche", -0.36, dict(alto=0.33)); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 1.6
+    rng = np.random.default_rng(9); sd = lugares.cielo("noche", -0.46, dict(alto=0.40, halo=[(0.0, (0, 0, 0)), (0.93, (0, 0, 0)), (0.995, (0.020, 0.028, 0.045)), (0.99962, (0.06, 0.075, 0.10)), (0.99968, (0.95, 0.94, 0.84))])); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 1.6
     # adoquines: piedras redondeadas, cada una con su gris
     pi = bpy.data.materials.new("adoquin"); nt = pi.node_tree; b = nt.nodes["Principled BSDF"]; N, L = nt.nodes.new, nt.links.new; tc = N("ShaderNodeTexCoord"); vo = N("ShaderNodeTexVoronoi"); ent(vo, "Scale").default_value = 5.6; ent(vo, "Randomness").default_value = 0.42; L(tc.outputs["Object"], ent(vo, "Vector")); v2 = N("ShaderNodeTexVoronoi"); v2.feature = "DISTANCE_TO_EDGE"; ent(v2, "Scale").default_value = 5.6; ent(v2, "Randomness").default_value = 0.42; L(tc.outputs["Object"], ent(v2, "Vector"))
     sp = N("ShaderNodeSeparateColor"); L(vo.outputs["Color"], sp.inputs[0]); r = rampa(nt, [(0.0, (0.105, 0.100, 0.098)), (0.5, (0.175, 0.165, 0.155)), (1.0, (0.26, 0.24, 0.215))]); L(sp.outputs[0], r.inputs[0]); e = rampa(nt, [(0.0, (0.12, 0.12, 0.12)), (0.07, (1, 1, 1))]); L(v2.outputs[0], e.inputs[0]); mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; ent(mx, "Factor_Float").default_value = 1.0; L(r.outputs[0], ent(mx, "A_Color")); L(e.outputs[0], ent(mx, "B_Color")); L([q for q in mx.outputs if q.identifier == "Result_Color"][0], ent(b, "Base Color")); ent(b, "Roughness").default_value = 0.42
@@ -377,7 +381,7 @@ def plaza():
     caja("viga", (7.9, 0.30, 1.05), (0, 13.6, 4.05), mat("viga_az", (0.010, 0.026, 0.10), 0.6), 0.02); cartel(7.6, 0.98, (0, 13.43, 4.05), [("MUNDIAL DE TRUCO", 0.5, 0.46, 0.98, DOR)], NOCHE, emis=1.1, borde=DOR, emb=[(0.075, 0.5, 0.36, DOR), (0.925, 0.5, 0.36, DOR)]); cartel(2.3, 0.62, (0, 13.42, 3.15), [("FECHA 3", 0.5, 0.46, 0.95, (255, 255, 255))], NOCHE, emis=0.9, borde=DOR)
     alfombra(-0.5, 0.5, -8.5, 1.62); alfombra(-0.5, 0.5, 5.18, 13.6); El = lambda a, q: (8.35 * q * math.cos(math.radians(a)), 3.4 + 7.95 * q * math.sin(math.radians(a))); an = np.linspace(-60, 82, 14); cordon([(El(an[i], 1), El(an[i + 1], 1)) for i in range(13)] + [(El(180 - an[i], 1), El(180 - an[i + 1], 1)) for i in range(13)], paso=2.4)
     control(4.35, 8.75); oficiales([(-2.75, 3.4, 0, 1.2, False), (2.75, 3.4, 0, -1.2, False)])
-    pts = [(*El(a, 1.075 + 0.075 * f), 0.0) for f in range(3) for a in np.arange(-58 + 2 * (f % 2), 239, 4.0) if not 82 < a < 98]; publico(pts, (0, 3.4), rng, parado=True, brillo=0.85, lleno=0.97)
+    pts = [(*El(a, 1.075 + 0.075 * f), 0.0) for f in range(3) for a in np.arange(-58 + 2 * (f % 2), 239, 4.0) if not 82 < a < 98]; publico(pts, (0, 3.4), rng, parado=True, brillo=1.05, lleno=0.97)
     # puestos, árboles, iglesia y casas
     for a, n, c in ((14, "EMPANADAS", (0.10, 0.36, 0.70)), (38, "CHORIPÁN", (0.62, 0.07, 0.05)), (61, "LIMONADA", (0.70, 0.46, 0.05)), (119, "TORTAS FRITAS", (0.10, 0.36, 0.70)), (142, "CHOCLOS", (0.12, 0.40, 0.16)), (166, "CHORIPÁN", (0.62, 0.07, 0.05))): x, y = 13.4 * math.cos(math.radians(a)), 3.4 + 12.4 * math.sin(math.radians(a)); puesto(x, y, math.atan2(-(x * 0.55), 0 + (y + 8)) , n, c, rng)
     hj = mat_hoja("hoja_pl", (0.030, 0.075, 0.020), (0.085, 0.14, 0.035), 0.45); tro = madera("tronco_pl", (0.08, 0.06, 0.045), (0.16, 0.12, 0.09), (0.26, 0.2, 0.15), (3, 3, 0.5), 0.95, 0, 6); cs, rs = [], []
