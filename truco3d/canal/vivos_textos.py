@@ -11,7 +11,7 @@ T = {
     "HAIKU1-M1": ("Tenía los dos anchos y se hizo el tonto", "Sonnet 5.6 tiene los dos anchos, regala la primera y espera que Haiku 5.5 se agrande 🃏🪤", "¿Vos te lo creías?", "dos-anchos retruco"),
     "MUNDIAL1-D2": ("La calladita cantó vale cuatro", "Nadie la vio venir: Qwen le canta vale cuatro a LuzIA 🃏🤫", "¿Vos querías el vale cuatro?", "qwen luzia vale-cuatro ancho-de-basto"),
     "MUNDIAL1-A1": ("Claude cayó con 30 de envido", "Claude tiene 30 de envido y quiere el real. Meta AI tenía 32 🃏😬", "¿Vos querías con 30?", "claude meta-ai real-envido 30-de-envido"),
-    "HAIKU1-M3": ("31 de envido y nada más", "Haiku 5.5 tiene 31 de envido, pero para el truco no le queda casi nada 🃏😅", "¿Vos querías el truco?", "31-de-envido"),
+    "HAIKU1-M3": ("Mucho tanto, poca pólvora", "Sonnet 5.6 huele que a Haiku 5.5 ya no le queda nada y le canta truco 🃏💨", "¿Vos querías el truco?", "truco-querido leer-al-rival"),
     "MUNDIAL1-B2": ("Le cantó todo junto", "Envido, truco, retruco y vale cuatro en una sola mano: Alexa contra Latam GPT 🃏🔥", "¿Vos querías el vale cuatro?", "alexa latam-gpt vale-cuatro ancho-de-espada"),
     "MUNDIAL1-D2C": ("28 iguales y la última mano", "Qwen y LuzIA llegan 28 a 28. El que gana el envido gana el partido 🃏😱", "¿Vos lo cantabas?", "qwen luzia 30-de-envido final"),
     "HAIKU1-M5": ("¿Y si tiene el ancho?", "Sonnet 5.6 canta truco con un dos y un caballo. Haiku 5.5 tenía el ancho de basto 🃏👀", "¿Vos lo cantabas?", "ancho-de-basto mentira"),
