@@ -25,7 +25,10 @@
     "playlist": "Partidos completos",
     "desde": "2026-12-31",
     "publish_at": "2026-12-31T22:00:00Z",
-    "comentario": "Ocho partidos, 16 personajes y una sola copa 🏆 ¿Quién gana el Mundial? ¿Y quién se queda afuera en la próxima fecha? 👇"
+    "comentario": "Ocho partidos, 16 personajes y una sola copa 🏆 ¿Quién gana el Mundial? ¿Y quién se queda afuera en la próxima fecha? 👇",
+    "comentarios_extra": [
+      "Esto recién empieza: quedan dos fechas de grupos, los cuartos, la semi y la final 🏆 Suscribite así no te perdés ningún partido del Mundial. ¿Quién la levanta? 👇"
+    ]
   },
   {
     "id": "HAIKU1",

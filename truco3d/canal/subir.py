@@ -150,6 +150,24 @@ def comentar(yt, vid, texto):
         return False
 
 
+def comentar_una_vez(yt, vid, texto):
+    """Comentario suelto del canal (campo `comentarios_extra`): solo si no está ya, y después se comprueba que se vea."""
+    def esta():
+        r = yt.commentThreads().list(part='snippet', videoId=vid, maxResults=100, textFormat='plainText').execute()
+        T = [i['snippet']['topLevelComment'] for i in r.get('items', [])]
+        return next((t['id'] for t in T if t['snippet']['textDisplay'].strip() == texto.strip()), None)
+    try:
+        if not esta():
+            print('  comentario nuevo mandado:', yt.commentThreads().insert(part='snippet', body={'snippet': {'videoId': vid, 'topLevelComment': {
+                'snippet': {'textOriginal': texto}}}}).execute()['id'])
+            time.sleep(12)
+        print(f"  comentario extra en {vid}, se ve: {esta()}")
+        return True          # si ya se mandó no se manda otra vez, aunque YouTube tarde en mostrarlo
+    except Exception as e:
+        print(f'  sin comentario extra ({str(e)[:200]})')
+        return False
+
+
 def a_reemplazar(x, subidos, ahora_z):
     """¿Hay una versión nueva de un video que está subido pero todavía no salió?"""
     v = subidos.get(x['id'])
@@ -211,7 +229,8 @@ def main():
     minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
              and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
     faltan = lambda k: [n for n in listas_extra(k, por_id[k]) if n not in subidos[k].get('listas_ok', [])]
-    if not pend and not arreglos and not any(k in por_id and faltan(k) for k in subidos) and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC') \
+    extras = lambda k: [c for c in por_id[k].get('comentarios_extra', []) if c not in subidos[k].get('extras_ok', []) and subidos[k].get('publish_at', '') <= ahora_z]
+    if not pend and not arreglos and not any(k in por_id and (faltan(k) or extras(k)) for k in subidos) and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC') \
             and not os.environ.get('PUBLICAR_YA'):
         print('Canal de truco: nada para subir'); return
     rt = token()
@@ -319,6 +338,11 @@ def main():
         for n in faltan(k):
             if lista(yt, subidos[k]['youtube_id'], n):
                 subidos[k].setdefault('listas_ok', []).append(n)
+                sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for k in [k for k in subidos if k in por_id and extras(k)]:
+        for c in extras(k):
+            if comentar_una_vez(yt, subidos[k]['youtube_id'], c):
+                subidos[k].setdefault('extras_ok', []).append(c)
                 sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
