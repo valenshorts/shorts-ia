@@ -323,7 +323,7 @@ for i, e in enumerate(EV):
                 for x in EV[i + 1:]:
                     if x["tipo"] in ("linea", "narra"): break
                     libre += {"tira": 1.02, "baza": rit(0.9, 0.7), "puntos": rit(1.4, 1.25), "reparto": D_REPARTO}.get(x["tipo"], 0)
-                s["d"] = max(0.12, s["d"] - libre)
+                s["d"] = max(1.65 if os.environ.get("DESDE") and t == 0 else 0.12, s["d"] - libre)          # DESDE: la cámara viene de otra mesa y no se reparte hasta que llega
         elif e.get("piensa"):
             s["plano"] = "pov"
             s["d"] = pre + dv + rit(0.22, 0.1)

@@ -1,2 +1,2 @@
 EPISODIO=guion_ep2
-# intento 1
+# intento 2
