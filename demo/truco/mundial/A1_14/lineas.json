@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano catorce. Claude contra Perplexity, el Preguntón. Nueve a once."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. ¿Estás seguro?"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Lo calculé."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Claude se la juega!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Cuál es la fuente?"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Ancho de espada!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Al mazo. Fuente confirmada."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Claude pasa al frente! Trece a once."
+ }
+]

@@ -1,1 +1,3 @@
-# episodio 1, 06:56
+# qué episodio escuchar; cambiar el intento para repetir
+EPISODIO=guion_ep2
+INTENTO=1

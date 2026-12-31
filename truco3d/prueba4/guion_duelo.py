@@ -56,6 +56,7 @@ for m in CRUDO["manos"]:
     P["manos"].append(dict(n=m["n"], n_real=m.get("n_real", m["n"]), mano=m["mano"], reparte=next(k for k in J if k != m["mano"]), cartas=m["cartas"],
                            envido=m["envido"], eventos=ev, marcador=ab(m["marcador"])))
 
+MUDAS = PARTIDO.startswith("m_") and os.environ.get("EPISODIO", "guion_muestra") not in ("guion_ep1", "guion_muestra")
 # ---------------------------------------------------------------- EV
 EV = [dict(e, tipo="narra" if e["quien"] == N else "linea", intro=True) for e in G.INTRO]
 usados = set()
@@ -90,7 +91,7 @@ for m in P["manos"]:
             EV.append(dict(base, tipo="linea", son_buenas=e["tanto"], texto=dice or "Son buenas."))
         elif t == "muestra":
             EV.append(dict(base, tipo="linea", muestra=e["cartas"], tanto=e["tanto"],
-                           texto=dice or f"{UNI[e['tanto']].capitalize()} en mesa."))
+                           texto=dice or ("" if MUDAS else f"{UNI[e['tanto']].capitalize()} en mesa.")))          # Mundial, desde el ep. 2: muestra las cartas callado
         elif t == "mazo":
             EV.append(dict(base, tipo="linea", mazo=True, texto=dice))
         elif t == "baza":
@@ -156,7 +157,7 @@ for e in EV:
     tx = e.get("texto")
     if e["tipo"] not in ("linea", "narra") or e["quien"] == N:
         continue
-    regla(bool(tx), "evento sin frase", e.get("mano"), e.get("ev"))
+    regla(bool(tx) or bool(MUDAS and e.get("muestra")), "evento sin frase", e.get("mano"), e.get("ev"))
     tx = tx or ""
     if e.get("piensa") or not (e.get("canto") or "mazo" in e):
         regla(not CANTOS_RE.search(tx), "nombra un canto sin cantar", e.get("mano"), tx)

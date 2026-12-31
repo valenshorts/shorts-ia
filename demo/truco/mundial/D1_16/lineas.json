@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano dieciséis. Gemini, la Memoriosa, contra Qwen, la Calladita. Trece a once."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Siete de oro! ¡Un siete bravo, como el club!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Al mazo. Sin comentarios."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Dieciséis a once, y se escapa Gemini."
+ }
+]

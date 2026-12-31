@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano siguiente. ¡Ahora o nunca!"
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. ¿Lo buscamos juntos?"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero, vamos."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo veinticuatro."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Son buenas. Error de redondeo."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Se terminó! ¡Perdió Claude!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¿Te sirvió esta respuesta?"
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Treinta a veintitrés. Para Claude, dos partidos y dos derrotas."
+ }
+]

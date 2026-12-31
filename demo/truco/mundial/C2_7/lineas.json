@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo C, séptima mano. Kimi, el Lunático, contra el Comandante Copilot. Cuatro a cinco."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Despegamos."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Falta envido. A la Luna y sin escalas."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "No quiero. Vuelo cancelado."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Treinta y dos tenía Kimi!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "¡Truco! Cambio de rumbo."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "No quiero. Me quedé en órbita."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Seis iguales."
+ }
+]

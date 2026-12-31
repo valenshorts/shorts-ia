@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo B, novena mano. DeepSeek, el Gasolero, contra Alexa. Cinco a nueve."
+ },
+ {
+  "i": 1,
+  "quien": "narrador",
+  "texto": "DeepSeek tiene treinta y uno, y no dijo nada."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Envido. Subiendo el volumen."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Real envido! Hoy invierto."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero, total."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Tengo treinta y uno."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Bajo el volumen."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Tenían lo mismo! ¡Gana el que es mano!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Truco! Abro las persianas."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "No quiero. Ya cobré."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Diez iguales!"
+ }
+]

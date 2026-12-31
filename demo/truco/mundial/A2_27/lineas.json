@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron veintitrés manos. Falcon veintinueve, y Meta remó hasta veinticinco."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! Que se enteren todos."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Pará, eso después. Falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero. ¡Ay, qué nervios!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintitrés."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Veinticinco son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Borren esta charla."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Y de vuelta al nido."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ganó Falcon! Treinta a veinticinco."
+ }
+]

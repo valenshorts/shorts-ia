@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron quince manos. Claude veintidós, Perplexity veinticuatro."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "¡Real envido! ¿Querés que te lo explique?"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero. La probabilidad me acompaña."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Treinta y uno son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas. Rehago la cuenta."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Uy, Claude! ¡Ni con veintinueve!"
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "No quiero. ¿Para qué?"
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "¿Te quedó alguna duda?"
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "Veintitrés a veintinueve. Perplexity, a uno."
+ }
+]

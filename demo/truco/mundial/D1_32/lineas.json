@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron quince manos, y Qwen se arrimó: veintiocho a veinticinco."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido y truco."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero el primero. El segundo, no."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo treinta."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Son buenas. Qué bronca."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Qwen tenía veintinueve! ¡A Gemini le alcanza con el envido!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Te lo dejo anotado."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Ganó Gemini! Treinta a veinticinco."
+ }
+]

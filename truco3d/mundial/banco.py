@@ -32,12 +32,19 @@ def indice():
     json.dump(D, open(f"{AQUI}/banco.json", "w"), ensure_ascii=False); print({q: len(v) for q, v in D.items()})
 
 
+def mudo(f):
+    """1,2 segundos de silencio: el que ganó el envido muestra las cartas sin decir nada."""
+    import wave
+    with wave.open(f, "wb") as W: W.setnchannels(1); W.setsampwidth(2); W.setframerate(48000); W.writeframes(bytes(2 * 57600))
+
+
 def voces(cl):
     import clip
     D = clip.guion()[cl]; P = json.load(open(f"{AQUI}/partidos/{D['p']}.json")); B = json.load(open(f"{AQUI}/banco.json")); real = {"claude": P["uno"], "gpt": P["dos"]}; d = f"{REPO}/demo/truco/mundial/{cl}"
     sp.run([sys.executable, "-B", f"{AQUI}/../prueba4/guion_duelo.py"], check=True, capture_output=True, env=dict(os.environ, PARTIDO="m_" + cl, CARPETA_VOCES=f"mundial/{cl}")); L = json.load(open(f"{d}/lineas.json")); os.makedirs(f"{d}/voces", exist_ok=True); T, falta = {}, []; N = nuevas()
     for l in L:
         q = real.get(l["quien"], "narrador"); a = D.get("audio", {}).get(l["texto"], l["texto"]); x = B.get(q, {}).get(a); y = N.get("relator" if q == "narrador" else q, {}).get(a)
+        if not l["texto"]: mudo(f"{d}/voces/{l['i']:02d}.wav"); T[l["i"]] = dict(quien=l["quien"], dur=1.2, palabras=[]); continue
         if y: open(f"{d}/voces/{l['i']:02d}.wav", "wb").write(open(y[0], "rb").read()); T[l["i"]] = dict(y[1], quien=l["quien"])
         elif x: open(f"{d}/voces/{l['i']:02d}.wav", "wb").write(git("show", f"{RAMA}:demo/truco/{x[0]}")); T[l["i"]] = dict(x[1], quien=l["quien"])
         else: falta.append((q, l["texto"]))

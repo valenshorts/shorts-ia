@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veintinueve. ChatGPT, el Chamuyero, contra Siri, la Distraída. Veintiuno a veinte."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. ¿O era otra cosa?"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo veintiséis."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. ¿Buenas de qué?"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Quiero. Creo que quise."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Ah, era esto."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada! ¡Lo tenía guardado!"
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "Dos para ChatGPT, tres para Siri: ¡veintitrés iguales!"
+ }
+]

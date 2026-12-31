@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Volvemos con la tía. Pasaron diecinueve manos y Mistral la alcanzó: dieciocho iguales."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! ¿Quién se sirve más?"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Soplo fuerte."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Abrigate."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Otra vez la tía con el vale cuatro!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Y otra vez el ancho de basto!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Al mazo."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "Veintidós a dieciocho."
+ }
+]

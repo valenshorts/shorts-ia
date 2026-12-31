@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron veintiséis manos. Kimi veintinueve, Copilot veintidós."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Falta envido. Cuenta regresiva."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero. Abróchense."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo cinco."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Son buenas. Aterrizaje forzoso."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Cinco de envido contra cuatro! ¡Qué miseria!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Un gran salto para Kimi."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Kimi volteó al mejor de la primera fecha! Treinta a veintidós."
+ }
+]

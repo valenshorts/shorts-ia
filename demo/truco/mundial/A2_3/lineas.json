@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo A, tercera mano. Falcon, el Halcón, contra Meta, la Chusma. Dos a cero gana Meta."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Me lo contó un pajarito."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "¡Real envido! Ese pajarito era yo."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero. ¡Qué momento!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo treinta."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Treinta y uno son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Se lo ganó por uno!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Son buenas. De esto no se habla."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¡Truco! Ya que estoy."
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "No quiero. Cambiemos de tema."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Seis a dos! ¡Lo dio vuelta Falcon!"
+ }
+]

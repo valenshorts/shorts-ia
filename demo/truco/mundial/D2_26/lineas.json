@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron tres manos. La tía veintiséis, Mistral veinte."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "No quiero, corazón."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Truco! La última porción."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Se vuelan las banderas."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Yo las plancho."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡El ancho de basto! ¡Tercera vez!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Al mazo. Me quedé sin aire."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Ganó la tía LuzIA! Treinta a veintiuno."
+ }
+]

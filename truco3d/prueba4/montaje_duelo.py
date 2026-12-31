@@ -735,6 +735,7 @@ def subt(lz, s, t, etiqueta=True, y1=None):
     """'APODO - HABLA' chiquito (nombre en su color) y el texto que se escribe al ritmo de la voz."""
     q = s["quien"]
     texto = s["texto"]
+    if not texto: return          # muestra las cartas callado (Mundial)
     if s.get("piensa"):
         texto = f"({texto})"
     canto = s.get("canto") and not s.get("respuesta")

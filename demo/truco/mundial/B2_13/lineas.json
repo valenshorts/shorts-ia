@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano trece. Latam GPT, el Vecino, siete. Grok, el Picante, quince."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Envido. Y acercá la silla."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero, papá."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintiocho."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Treinta y uno son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. No digan nada."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Pago yo en el buffet."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. Ni loco."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Y todavía no merendé."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Doce a quince. ¡Se acerca el Vecino!"
+ }
+]

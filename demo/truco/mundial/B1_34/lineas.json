@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron veinticuatro manos y siguen pegados: DeepSeek veintiocho, Alexa veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. A todo volumen."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. Me sale lo mismo."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Son buenas. Qué caro salió."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Veintinueve de envido contra veintiocho! ¡Por uno!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Cierro las persianas. Gracias por jugar."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Ganó Alexa! Treinta a veintiocho."
+ }
+]

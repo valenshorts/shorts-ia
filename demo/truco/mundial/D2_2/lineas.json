@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo D, segunda mano. La tía LuzIA contra Mistral, el Ventarrón."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido, tesoro."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero, andá."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Truco! Y comé algo, que estás flaco."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero, mi cielo."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Con postre."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Vale cuatro, y recién van dos manos!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "Quiero, voilà."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto de la tía!"
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "Se paró el viento. Al mazo."
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "¡Cinco puntos! Seis a cero."
+ }
+]

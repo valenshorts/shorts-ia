@@ -1,0 +1,72 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "¡Queda una sola mesa! Pasaron siete manos: ChatGPT veintiocho, Siri veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. ¿Falta mucho?"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. Confíen en mí."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Veintiuno son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. No me enteré."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Sigue vivo ChatGPT!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "¡Truco! Ahora sí me acordé."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Quiero, ¿qué vas a tener?"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto!"
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "¡Esta vez no era chamuyo!"
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "Al mazo. ¿Ya terminó?"
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "¡Se fue al mazo! ¡Lo ganó ChatGPT!"
+ },
+ {
+  "i": 13,
+  "quien": "narrador",
+  "texto": "¡Treinta y uno a veintinueve! ¡No lo puedo creer!"
+ }
+]

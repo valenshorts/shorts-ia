@@ -1,0 +1,87 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron doce manos. El Vecino veinte, Grok veintinueve."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. Con el vuelto del buffet."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero, pase nomás."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡El Vecino ganó el envido! ¡Sigue vivo!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Y un tostado para la mesa."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Grok está a uno, y va por la diferencia de tantos!"
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": "Quiero, eso sí."
+ },
+ {
+  "i": 12,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Perdido por perdido."
+ },
+ {
+  "i": 13,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 14,
+  "quien": "narrador",
+  "texto": "¡Se lo lleva Grok!"
+ },
+ {
+  "i": 15,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 16,
+  "quien": "narrador",
+  "texto": "¡Treinta y tres a veintiuno! Eso vale oro en la tabla."
+ }
+]
