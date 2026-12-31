@@ -74,7 +74,7 @@ def sorteo():
 
 def _jugar(x):
     r = f"{AQUI}/partidos/{x['id']}.json"
-    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"], dif=x["fecha"] > 1); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
+    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"], dif=1 < x["fecha"] < 4); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
     return x, json.load(open(r))
 
 
@@ -95,8 +95,23 @@ def tabla(M, hasta=3):
     return T
 
 
+FASES = {4: "cuartos", 5: "semis", 6: "final"}
+
+
+def _gano(M, pid): x = next(p for p in M["partidos"] if p["id"] == pid); return x["uno"] if json.load(open(f"{AQUI}/partidos/{pid}.json"))["ganador"] == "A" else x["dos"]
+
+
+def llaves(M, f):
+    """Los partidos de cada llave (31/12, los cruces que vio Valentín): 1A-2B, 1B-2A, 1C-2D, 1D-2C; semis Q1-Q3 y Q2-Q4, así dos del mismo grupo no se cruzan antes de la final."""
+    if any(p["fecha"] == f for p in M["partidos"]): return
+    if f == 4: T = tabla(M); C = [(T[a][0]["k"], T[b][1]["k"]) for a, b in ("AB", "BA", "CD", "DC")]; assert all(x["pj"] == 3 for v in T.values() for x in v)
+    elif f == 5: C = [(_gano(M, f"f4_Q{a}"), _gano(M, f"f4_Q{b}")) for a, b in ((1, 3), (2, 4))]
+    else: C = [(_gano(M, "f5_S1"), _gano(M, "f5_S2"))]
+    M["partidos"] += [dict(id=f"f{f}_{'QSF'[f - 4]}{i + 1}", fecha=f, grupo="QSF"[f - 4], uno=a, dos=b) for i, (a, b) in enumerate(C)]; json.dump(M, open(f"{AQUI}/mundial.json", "w"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__" and sys.argv[1] in ("sorteo", "fecha"):
-    M = sorteo(); os.makedirs(f"{AQUI}/partidos", exist_ok=True); MO.lib()
+    M = sorteo(); [llaves(M, int(sys.argv[2])) if sys.argv[1:2] == ["fecha"] and int(sys.argv[2]) > 3 else None]; os.makedirs(f"{AQUI}/partidos", exist_ok=True); MO.lib()
     for g, ks in M["grupos"].items(): print("Grupo", g, ks)
     if sys.argv[1] == "fecha":
         with Pool(4) as p: r = p.map(_jugar, [x for x in M["partidos"] if x["fecha"] == int(sys.argv[2])], chunksize=1)
