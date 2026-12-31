@@ -366,7 +366,7 @@
     "publish_at": "2026-12-31T19:30:00Z",
     "titulo": "TRUCO! Le dejó un seis de carnada",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "8002a49a6961"
   },
   "GEMINI3": {
@@ -448,5 +448,13 @@
     "extras_ok": [
       "Esto recién empieza: quedan dos fechas de grupos, los cuartos, la semi y la final 🏆 Suscribite así no te perdés ningún partido del Mundial. ¿Quién la levanta? 👇"
     ]
+  },
+  "GEMINI3-M6": {
+    "youtube_id": "OGiDrRMR6xI",
+    "publish_at": "2027-01-02T23:30:00Z",
+    "titulo": "TRUCO! Mintió con un seis y no le creyeron",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "7735a4dbfd32"
   }
 }
