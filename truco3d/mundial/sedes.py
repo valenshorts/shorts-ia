@@ -576,7 +576,7 @@ def cancha():
         tubo((s * 52.5, -3.66, Zp + 2.44), (s * 52.5, 3.66, Zp + 2.44), 0.06, li, None, 8)
     raya(0, -34, 0, 34); curvo(0, 0, 9.15, 0, 2 * math.pi)
     # plataforma blanca con filete dorado y anillo celeste
-    bl = mat("plat_b", (0.36, 0.38, 0.41), 0.62); oro = mat("plat_o", (0.95, 0.60, 0.14), 0.28, metal=0.9); ce = mat("plat_c", (0.14, 0.42, 0.80), 0.45); torno("plataforma", [(4.2, Zp), (4.2, Zp + 0.20), (3.6, Zp + 0.20), (3.6, 0.0), (0.01, 0.0)], bl, n=128, tapas=False).data.shade_flat()
+    bl = mat("plat_b", (0.36, 0.38, 0.41), 0.62); oro = mat("plat_o", (0.95, 0.60, 0.14), 0.28, metal=0.9); ce = mat("plat_c", (0.14, 0.42, 0.80), 0.45); torno("plataforma", [(4.2, Zp), (4.2, Zp + 0.20), (3.6, Zp + 0.20), (3.6, 0.0), (0.0004, 0.0)], bl, n=128, tapas=False).data.shade_flat()
     for r_, zz in ((4.205, Zp + 0.17), (3.605, -0.03)): torno("filo", [(r_, zz - 0.03), (r_ + 0.012, zz), (r_, zz + 0.03)], oro, n=96, tapas=False)
     torno("anillo_c", [(3.40, 0.005), (2.72, 0.005)], ce, n=96, tapas=False); [torno("anillo_o", [(q + 0.025, 0.007), (q - 0.025, 0.007)], oro, n=96, tapas=False) for q in (3.43, 2.69)]
     S0.copa(2.0, 0.9); cartel(0.42, 0.42, (2.0, 0.9 - 0.365, 0.60), [], (5, 5, 8), emis=0.8, emb=[(0.5, 0.5, 0.46, DOR)]); alfombra(-0.5, 0.5, -34, -4.3, Zp + 0.004); oficiales([(-2.1, 1.7, 0, 0.7, False)]); control(-10.2, 5.2, Zp, 1.0, "23:00")
