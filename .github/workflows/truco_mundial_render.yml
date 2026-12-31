@@ -24,7 +24,7 @@ jobs:
           python3 -c "
           import os, json
           n, m = int(os.environ.get('PARTES') or 3), int(os.environ.get('PLANOS') or 0)
-          L = [dict(c='planos', k=f'{i}/{m}', n=f'planos-{i}') for i in range(m)] + [dict(c=c, k=f'{i}/{n}', n=f'{c}-{i}') for c in os.environ.get('CLIPS', '').split() for i in range(n)]
+          L = [dict(c='planos', k=f'{i}/{m}', n=f'planos-{i}') for i in range(m)] + [dict(c='fondos', k=f'{i}/{z}', n=f'fondos-{p}-{i}', p=p, m=c) for p, c, z in (x.split(':') for x in os.environ.get('FONDOS', '').split()) for i in range(int(z))] + [dict(c=c, k=f'{i}/{q}', n=f'{c}-{i}') for c in os.environ.get('CLIPS', '').split() for q in [int(os.environ.get('PARTES_' + c) or n)] for i in range(q)]
           print('lista=' + json.dumps(L)); print(len(L), 'trabajos', file=__import__('sys').stderr)" >> $GITHUB_OUTPUT
   render:
     needs: repartir
@@ -48,7 +48,8 @@ jobs:
           f() { sed '/Saved/d;/CUEW/d'; }
           if [ $C = planos ] && [ $FPSA = 60 ]; then ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P RAPIDO=1 LIMPIEZA=BALANCED python3 truco3d/mundial/viajes.py render r/planos $K | f          # desde el episodio 2: la entrada de la sede y la cámara que va de mesa en mesa
           elif [ $C = planos ]; then ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P python3 truco3d/mundial/planos.py r/planos $K | f
-          else truco3d/mundial/lote.sh $C fondos $K | f; ANCHO=$ANCHO_A MUESTRAS=$MUESTRAS_A LIMPIEZA=${LIMPIEZA_A:-HIGH} truco3d/mundial/lote.sh $C actores $K | f; fi
+          elif [ $C = fondos ]; then P=CAMARAS_${{ matrix.x.p }}; CAMARAS=${!P} truco3d/mundial/lote.sh ${{ matrix.x.m }} fondos $K | f; mkdir -p r/fondos/${{ matrix.x.p }}; mv r/${{ matrix.x.m }}/f/* r/fondos/${{ matrix.x.p }}/; rm -r r/${{ matrix.x.m }}          # una vez por mesa: sirven para todas sus manos
+          else [ -n "$FONDOS" ] || truco3d/mundial/lote.sh $C fondos $K | f; ANCHO=$ANCHO_A MUESTRAS=$MUESTRAS_A LIMPIEZA=${LIMPIEZA_A:-HIGH} truco3d/mundial/lote.sh $C actores $K | f; fi
           find r -type f | wc -l; du -sh r
       - uses: actions/upload-artifact@v4
         with: {name: "m-${{ matrix.x.n }}", path: r/, retention-days: 7, compression-level: 0}

@@ -54,7 +54,8 @@ jobs:
         run: |
           pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           set -eo pipefail; set -a; FPSV=30 FPSA=30; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r
-          for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-$c-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
+          for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-$c-*" -D z/$n || true; [ -z "$FONDOS" ] || gh run download $n -R ${{ github.repository }} -p "m-fondos-$(python3 -c "import sys; sys.path.insert(0,'truco3d/mundial'); import clip; print(clip.guion()['$c']['p'])")-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
+          [ -z "$FONDOS" ] || { mkdir -p r/$c/f; cp -l r/fondos/*/* r/$c/f/; }          # los fondos de su mesa
           truco3d/mundial/lote.sh $c plan; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { tail -n 20 /tmp/?.log; exit 1; }; done
           mkdir -p s/$c; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../../s/$c.mp4); cp r/$c/plan.json r/$c/pista.npy r/$c/partes.npy s/$c/; ls -laR s
       - if: matrix.c != 'nada'
