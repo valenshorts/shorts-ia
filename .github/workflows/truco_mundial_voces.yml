@@ -1,0 +1,24 @@
+name: Truco Mundial (escuchar voces)
+# Control de las voces nuevas con whisper y earshot. Solo lee y escribe en el registro; no gasta créditos.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/mundial/oir_voces.py]
+permissions: {contents: read}
+jobs:
+  oir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {que: [texto, sonido]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/mundial/\n/demo/truco/mundial/voces_ep1/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: matrix.que == 'texto'
+        run: pip install -q faster-whisper && python truco3d/mundial/oir_voces.py
+      - if: matrix.que == 'sonido'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu && pip install -q "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" "librosa>=0.10"
+          cd demo/truco/mundial/voces_ep1; earshot realness . 2>&1 | tail -140; for q in relator falcon perplexity copilot luzia meta kimi siri alexa latam; do f=$(ls -S ${q}__*.wav | head -1); echo "== $f"; earshot describe "$f" 2>&1 | head -12; done
