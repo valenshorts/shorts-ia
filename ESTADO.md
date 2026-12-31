@@ -1,34 +1,35 @@
-# Estado automático (29/12 22:13)
+# Estado automático (31/12 02:55)
 
-**Próximo id libre: 270**  ·  próximo día libre en YouTube: 2027-01-01
+**Próximo id libre: 288**  ·  próximo día libre en YouTube: 2027-01-02
 
 ## YouTube
-Programados: 30/12: 09:30 242, 12:00 217, 14:30 243, 19:00 212, 21:30 213; 31/12: 09:30 216, 12:00 215, 14:30 245
-En cola sin subir: 44 (29/12: 247; 30/12: 248; 31/12: 244, 233; 01/01: 225, 262; 02/01: 230, 227, 263; 03/01: 234, 229, 264; 04/01: 224, 232, 267; 05/01: 228, 231, 252, 268, 171; 06/01: 235, 226, 253, 269, 174; 07/01: 218, 249, 256, 184; 08/01: 219, 250, 255, 173; 09/01: 251, 258, 152; 10/01: 257, 148; 11/01: 260, 151; 12/01: 259, 146; 13/01: 254; 14/01: 261)
+Programados: 01/01: 09:30 225, 12:00 226, 14:30 227; 31/12: 09:30 216, 12:00 215, 14:30 245, 19:00 218, 21:30 224
+En cola sin subir: 39 (29/12: 247; 30/12: 248; 31/12: 244, 233; 01/01: 262; 02/01: 230, 263; 03/01: 234, 229, 264; 04/01: 232, 267; 05/01: 228, 231, 252, 268, 171; 06/01: 235, 253, 269, 174; 07/01: 249, 256, 184; 08/01: 219, 250, 255, 173; 09/01: 251, 258, 152; 10/01: 257, 148; 11/01: 260, 151; 12/01: 259, 146; 13/01: 254; 14/01: 261)
 En pausa (no salen): 177
-Hay material hasta el 16/01 (18 días)
-Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), solitario_george (265), tordo (266)
+Hay material hasta el 16/01 (16 días)
+Armados sin publicar: random1 (135), flamencos (136), subs_perroverde (140), subs_pedidos (153), mosca (170), estrella_de_mar (172), partido1_completo (178), vaquita_de_san_antonio (223), solitario_george (265), tordo (266), lombriz_solitaria (270), garrapata (271), babosa_banana (272), vinchuca (273), oveja_dolly (274), canguro (275), paloma (276), orca (277), alacran_sin_cola (278), gorila (279), hachiko (280), oso_tapon (281), dragon_komodo (282), piojo (283), elefante_marino (284), comadreja (285), mono_ham (286), camello (287)
 No publicar nunca: 135, 136, 140
 
 ## TikTok (programados a mano)
-- 30/12: 13:00 elefante | 19:00 lobo_marino | 21:30 toro
 - 31/12: 13:00 chancho | 19:00 pulpo_paul | 21:30 balano
 - 01/01: 13:00 **vacío** | 19:00 cucaracha_nueva | 21:30 **vacío**
 - 02/01: 13:00 calamar_nuevo | 19:00 panda_nuevo | 21:30 **vacío**
 - 03/01: 13:00 pez_payaso_nuevo | 19:00 **vacío** | 21:30 **vacío**
 - 04/01: 13:00 anguila_nueva | 19:00 **vacío** | 21:30 **vacío**
 - 05/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
-Huecos en los próximos 8 días: 10
+- 06/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+- 07/01: 13:00 **vacío** | 19:00 **vacío** | 21:30 **vacío**
+Huecos en los próximos 8 días: 16
 
 ## Otras colas
-Instagram: 3 en cola (227, 228, 229)
+Instagram: 1 en cola (232)
 TikTok (borradores del workflow): 3 sin mandar
-ElevenLabs: quedan 28,713 de 121,312 caracteres (~44 videos) hasta el 08/01  (leído 29/12 16:52)
+ElevenLabs: quedan 24,318 de 121,312 caracteres (~37 videos) hasta el 08/01  (leído 30/12 16:25)
 Más pedidos por los seguidores: tigre (1)  (ranking_pedidos)
 Pedidos de seguidores sin hacer: 7 → sujeto_01_xd: Ya entendi no hace falta el insulto pelotudo; argdudeball: Si guacho la banana te hace poderoso la gran posta; Erikamelina-n1v: Bue por que nos bardes la cdtm; LuisCorrado-f6z: Pendejo tu voludo por que tu eres humano; susanacepeda7429: Yo supongo que la de afuera por que tiene el telef
 
 ## Corridas de GitHub (48 h)
-Todo OK
+Fallaron: Papel nuevo (12-31T05:41), Truco Mundial (armado del video) (12-31T01:08), Truco Mundial (escuchar voces) (12-31T00:38)
 
 ## Notas (canal.py nota)
 1. 29/12 FIJA TikTok por API: Valentín tiene que agregar user.info.stats y video.list en developers.tiktok.com y reconectar con el workflow "TikTok".
@@ -48,3 +49,6 @@ Todo OK
 15. 29/12 29/12 Subtitulo viejo en la cola de YouTube/IG: 252, 254, 256, 258 y 260 ya rehechos en demo/plugin/<c>/video.mp4 (falta copiarlos a manual/ con el OK de Valentin); sin rehacer 247 248 244 233 230 227 229 224 231 215 235 249 251. No reemplazar sin su OK. Los lleva Duet.
 16. 29/12 29/12 Absurdos 244, 262, 263 y 264 publicados en la cola con el subtítulo de la estrella de mar (31/12, 1/1, 2/1, 3/1). Quedan 12 guiones en reglas/consejos_guiones.md, sin grabar.
 17. 29/12 Absurdos 267 lunes (4/1), 268 Ruben (5/1) y 269 Estufa (6/1): OK de Valentin el 29/12, en la cola de YouTube con miniatura. Solo YouTube. Quedan 9 guiones en reglas/consejos_guiones.md, sin grabar.
+18. 29/12 FIJA 29/12 Placa gratis de Colab (T4) para renders 3D, OK de Valentin para todos los proyectos: gpu/README.md. Un render a la vez entre Claude normal y Duet. El video diario NO depende de esto.
+19. 30/12 Tres guiones nuevos de bichos en reglas/virales_afuera_3012.md (lombriz solitaria, garrapata, babosa), con dibujo y fuentes. Valentín pidió el 30/12 pasarlos a Boludatos para hacerlos. Sin voz, sin id y sin encolar. Falta fuente directa de dos datos de la garrapata (las patas abiertas, que no salta ni vuela): buscarla antes de pagar la voz.
+20. 31/12 Tanda de enero (270-287, bases _3112): 18 bichos en papel nuevo ARMADOS, control OK y con miniatura (Duet). ESPERAN OK de Valentin: no encolar ni programar. Incluye la lombriz, la garrapata y la babosa de la nota del 30/12 (ya hechas). Propuesto: TikTok 2/1 al 12/1, YouTube/IG 10/1 al 21/1 (desde ya puesto en cada storyboard). Planos nuevos para reusar en 2d/ene.js. Proximo id libre: 288.
