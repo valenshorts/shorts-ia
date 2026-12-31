@@ -9,6 +9,7 @@ cp m/$ID/mezcla.json s/mezcla_$ID.json          # línea por línea, cuánto má
 F=$(python3 -c "import json; print('salon' if '$ID'.startswith('MUNDIAL') else 'bodegon')")          # segunda escucha, aparte de la mezcla: earshot oye el fondo solo y el video terminado
 (pip install -q "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu && pip install -q "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" "librosa>=0.10") >/dev/null 2>&1 && {
   echo "== fondo solo ($F)"; earshot describe truco3d/sonidos/$F.wav; earshot match truco3d/sonidos/$F.wav "the murmur of an audience in a large indoor hall" --alts "a busy restaurant with clinking dishes" "street traffic" "rain falling" "a forest with birds"; earshot realness truco3d/sonidos/$F.wav
+  for x in truco3d/sonidos/pruebas/*.wav; do [ -e $x ] && { echo "== $x"; earshot describe $x | head -14; earshot match $x "the murmur of an audience in a large indoor hall" --alts "a busy restaurant with clinking dishes" "a cow mooing" "footsteps on a wooden floor"; }; done
   ffmpeg -y -loglevel error -i s/$ID.mp4 -vn -ac 2 -ar 48000 a.wav; echo "== video terminado"; earshot measure a.wav; earshot timeline a.wav --detail low; } > s/earshot_$ID.txt 2>&1 || true
 # a la rama render-vivos-60, uno por vez (si otro short subió justo, se reintenta)
 U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"; B=render-vivos-60

@@ -465,7 +465,7 @@ def main():
     elif MODO == "sonido": sonido(f"{SAL}/{ID}.wav"); print("OK", DUR)
     elif MODO == "montar":
         controlar(); sale = f"{SAL}/{ID}.mp4"; sonido(sale + ".wav"); e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", sale + ".wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; ga = -14.5 - float(e.rsplit("I:", 1)[1].split()[0])
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-i", sale + ".wav", "-map", "0:v", "-map", "1:a", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.80:level=false", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sale], stdin=subprocess.PIPE)
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-i", sale + ".wav", "-map", "0:v", "-map", "1:a", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.76:level=false", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sale], stdin=subprocess.PIPE)
         import multiprocessing as mp
         with mp.get_context("fork").Pool(os.cpu_count() or 2) as pool:          # un cuadro por núcleo, en orden
             for b in pool.imap(_bytes, range(len(LINEA)), chunksize=12): ff.stdin.write(b)

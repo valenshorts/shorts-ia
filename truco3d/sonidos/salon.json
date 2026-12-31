@@ -1,5 +1,2 @@
 {"name":"salon_torneo","says":"the murmur of an audience in a large indoor hall during a tournament","space":"hall","kind":"ambience","dur":40,
- "layers":[
- {"sound":"cafe/busy","seed":1,"dur":40,"lowpass":1500,"highpass":170},
- {"sound":"cafe/busy","seed":2,"dur":40,"pitch":-2,"lowpass":1200,"highpass":150,"gain":-2},
- {"source":"noise","color":"brown","dur":40,"lowpass":180,"gain":-20}]}
+ "layers":[{"sound":"cafe/busy","seed":1,"dur":40,"lowpass":2800,"highpass":200},{"sound":"cafe/busy","seed":3,"dur":40,"lowpass":2200,"highpass":200,"gain":-1}]}
