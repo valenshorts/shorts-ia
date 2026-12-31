@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron veintiséis manos. Mistral veintinueve, Qwen veinticuatro."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Falta envido. La última ráfaga."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Son buenas. Se me voló."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Quiero. Todavía soplo."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto de Mistral!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Y ahora Qwen tenía el ancho de espada!"
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Tres puntos! Veintinueve a veintisiete."
+ }
+]

@@ -8,7 +8,7 @@ Si algo falla no hay PDF, no hay voces y no hay render: guion_pdf.py, tandas.py,
 
 1 cartas y mesa · 2 turnos y derecho a cantar · 3 los puntos salen de los cantos dichos · 4 cada dato del relato · 5 tablas y clasificados
 6 sede, bebidas, nombres y apodos. Cómo se usa y qué falta: ARBITRO.md"""
-import functools, hashlib, importlib, itertools, json, os, re, subprocess, sys
+import glob, functools, hashlib, importlib, itertools, json, os, re, subprocess, sys
 os.environ.setdefault("EPISODIO", "guion_ep2"); AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI]
 VIEJOS = ("guion_ep1", "guion_muestra")          # publicados antes del árbitro: no se bloquean
 UN = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta".split() + ["treinta y uno", "treinta y dos", "treinta y tres"]
@@ -320,6 +320,9 @@ def controlar(ep, G=None):
         JUG[x["id"]] = P
     # el guion, en el orden en que se ve
     sede = SEDES.get(getattr(G, "SEDE", None)); textos, antes, visto = [], [], {}; rel = lambda donde: Relato(lambda t, *a: MAL.append((donde, t, *a)), LEER)
+    for f in sorted(glob.glob(f"{AQUI}/guion_ep*.py")):          # dos episodios con el mismo nombre de mano se pisan las voces (pasó con D2_30)
+        otro = os.path.basename(f)[:-3]
+        if otro != ep: [MAL.append((c, "ese nombre de mano ya es de " + otro)) for c in G.CLIPS if re.search(rf'^\s*"{re.escape(c)}":', open(f).read(), re.M)]
     largo = lambda i: len(JUG[i]["manos"]); fecha = [x["id"] for x in M["partidos"] if x["fecha"] == G.FECHA]
     T1 = tabla(M, R, 1); mejor1 = max((z for L in T1.values() for z in L), key=lambda z: z[2])[0]; reloj = 0
     for tp, cl, e in G.ORDEN:

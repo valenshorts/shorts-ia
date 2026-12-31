@@ -50,7 +50,7 @@ CLIPS = {
     "B1_28": dict(p="f3_B1", mano=28,
         relato={-1: "Mano veintiocho. Latam GPT, el Vecino, contra DeepSeek, el Gasolero. Veintiocho a dieciséis.", 5: "¡Ganó el Vecino! Treinta a dieciséis."},
         dice={2: "Envido. ¿Quién quiere un choripán?", 3: "No quiero. ¿Cuánto sale?", 3.1: "¡Truco! Invita la casa.", 3.2: "No quiero. Ni gratis."}),
-    "D2_30": dict(p="f3_D2", mano=30,
+    "D2_30b": dict(p="f3_D2", mano=30,
         relato={-1: "Pasaron veintiséis manos. Mistral veintinueve, Qwen veinticuatro.", 13: "¡Ancho de basto de Mistral!", 16: "¡Y ahora Qwen tenía el ancho de espada!", 20: "¡Tres puntos! Veintinueve a veintisiete."},
         dice={1: "Falta envido. La última ráfaga.", 2: "Quiero.", 3: "Tengo siete.", 4: "Veintisiete son mejores.", 5: "Son buenas. Se me voló.", 8: "¡Truco!", 9: "Quiero. Todavía soplo."}),
     "D2_31": dict(p="f3_D2", mano=31,
@@ -74,7 +74,7 @@ ORDEN = [
     ("tablero", 5.0, dict(avance=(10, 13), cartel="SUSCRIBITE", relato=["Atención, que se viene la mano más cara de la noche.", "Y si todavía no te suscribiste, dale, que después de esta fecha arrancan los cuartos."])),
     ("mano", "C1_14", {}), ("mano", "C2_17", {}), ("mano", "B2_18", {}), ("mano", "D1_18", {}), ("mano", "A2_19", {}),
     ("tablero", 5.0, dict(avance=(19, 20), relato=["Llegan los finales, y todavía hay lugares en juego."])),
-    ("mano", "D1_21", {}), ("mano", "C2_21", {}), ("mano", "C2_22", {}), ("mano", "A2_28", {}), ("mano", "B1_28", {}), ("mano", "D2_30", {}), ("mano", "D2_31", {}), ("mano", "B2_31", {}), ("mano", "A1_33", {}),
+    ("mano", "D1_21", {}), ("mano", "C2_21", {}), ("mano", "C2_22", {}), ("mano", "A2_28", {}), ("mano", "B1_28", {}), ("mano", "D2_30b", {}), ("mano", "D2_31", {}), ("mano", "B2_31", {}), ("mano", "A1_33", {}),
     ("tablas", 20.0, dict(hasta=3, relato=["Pero no le alcanzó. Claude, Falcon y Meta terminan con tres puntos, y Claude tiene la peor diferencia.", "Falcon y Meta empatan hasta en la diferencia. Pasa Falcon, que le ganó a Meta en la segunda fecha.", "Claude, afuera del Mundial."])),
     ("cruces", 12.0, dict(cartel="SUSCRIBITE", relato=["Los cuartos: Perplexity contra Latam GPT, Grok contra Falcon, Copilot contra la tía LuzIA y Gemini contra ChatGPT.", "Se juegan en el Teatro El Dorado. ¿Quién gana? Dejalo en los comentarios, y suscribite para verlo."])),
 ]
