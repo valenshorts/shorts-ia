@@ -22,3 +22,12 @@ for k, v in yid.items():
     print(f"{k} ({v}): {x['snippet']['title']!r} | {s.get('privacyStatus')} | publishAt {s.get('publishAt')} | "
           f"subida {s.get('uploadStatus')} {s.get('rejectionReason', '')} | vistas {x['statistics'].get('viewCount')} | "
           f"publicado {x['snippet'].get('publishedAt')} | insertar {s.get('embeddable')} | vistas públicas {s.get('publicStatsViewable')}")
+if os.environ.get('IDS', '').strip() == 'ultimos':          # 31/12: lo último del canal, tal cual está en YouTube (para no subir dos veces)
+    ch = yt.channels().list(part='contentDetails,snippet', mine=True).execute()['items'][0]; print('canal', ch['snippet']['title'], ch['snippet'].get('customUrl'))
+    L = [i['contentDetails']['videoId'] for i in yt.playlistItems().list(part='contentDetails', playlistId=ch['contentDetails']['relatedPlaylists']['uploads'], maxResults=25).execute()['items']]
+else:
+    L = list(yid.values())
+for v in yt.videos().list(part='snippet,status,contentDetails,fileDetails,processingDetails', id=','.join(L)).execute().get('items', []):
+    f = (v.get('fileDetails', {}).get('videoStreams') or [{}])[0]; m = v['snippet'].get('thumbnails', {}).get('maxres') or {}
+    print('DETALLE', v['id'], repr(v['snippet']['title']), v['status']['privacyStatus'], v['status'].get('publishAt'), v['contentDetails']['duration'], v['contentDetails']['definition'],
+          f"archivo {f.get('widthPixels')}x{f.get('heightPixels')}", 'proceso', v.get('processingDetails', {}).get('processingStatus'), 'miniatura propia', v['contentDetails'].get('hasCustomThumbnail'), m.get('url'))
