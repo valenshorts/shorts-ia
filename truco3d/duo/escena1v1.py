@@ -18,6 +18,7 @@ LUGAR = os.environ.get("LUGAR", "campo")       # campo | parque | bodegon
 LUGARES = {"campo": (lugares.campo, lugares.luces, (0.26, 0.19, 0.08)), "parque": (parque.parque, parque.luces, (0.24, 0.14, 0.07)), "bodegon": (bodegon.bodegon, bodegon.luces, (0.16, 0.12, 0.08))}
 if LUGAR == "salon":          # 30/12: el Mundial (mundial/salon.py)
     sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundial")); import salon; LUGARES["salon"] = (salon.salon, salon.luces, (0.05, 0.07, 0.16))
+    if os.environ.get("SEDE"): import sede_motor; sede_motor.conectar(LUGARES)          # 31/12: club, plaza, teatro, estadio o cancha (mundial/sede_motor.py)
 REPOSO = {"der": ((-0.215, -0.335, 0.822), "mesa", (math.radians(-6), 0, 0.10)), "izq": ((0.165, -0.345, 0.868), "abanico", (math.radians(-22), math.radians(62), 0.12)),
           "izq_mesa": ((0.200, -0.340, 0.822), "mesa", (math.radians(-6), 0, -0.10))}
 AB = Vector((0.110, -0.425, 0.985))       # centro del abanico (local del jugador)
@@ -71,7 +72,7 @@ class Escena:
         sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; V_ = bool(os.environ.get("VERT")); W = int(os.environ.get("ANCHO", 1080 if V_ else 1920)); r.resolution_x, r.resolution_y = W, W * 16 // 9 if V_ else W * 9 // 16
         c = sc.cycles; c.samples = int(os.environ.get("MUESTRAS", 64 if fondo else 20)); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.transparent_max_bounces = 16; c.seed = 7
         c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True
-        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = dict(dorada=0.38, ocaso=0.45, noche=0.55)[hora]
+        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = sede_motor.EXPO if os.environ.get("SEDE") else dict(dorada=0.38, ocaso=0.45, noche=0.55)[hora]
         r.film_transparent = not fondo; c.film_transparent_glass = True; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB" if fondo else "RGBA"; r.image_settings.compression = 40
 
     # ---------------------------------------------------------------- un instante

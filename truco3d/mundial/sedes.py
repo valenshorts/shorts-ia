@@ -132,19 +132,26 @@ def sillas_modelo(estilo):
     return out
 
 
+AUSENTE, AUSENTE_XY, MODELOS = None, (0.0, 0.0), {}          # la mesa del partido, cuando la arma el motor (sede_motor.py)
+
+
 def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0, 0.93, 0.82), cartelito=None, alto=3.6, semilla=77, numeros=True):
     """Las mesas con sus dos jugadores. mesas = [(uno, dos, (x, y))]. Cada mesa queda fija en su lugar."""
     import escena1v1 as E
     from animar import Actor
+    global AUSENTE_XY
     rng = np.random.default_rng(semilla); Z = S0.fichas(); Z.FUENTE = LETRA          # 31/12 (Valentín): "toda la misma letra en todo", también el nombre en la cara
     for f_ in Z.FICHAS.values(): f_["tam"] = min(0.150, 0.74 / max(5, len(f_["nombre"])) * 1.55) if not f_.get("vt") else f_["tam"]; f_["vt"] = True
     S0.GENTE.clear(); lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; T._mat.clear()
     ag = agua(); si = sillas_modelo(estilo_silla); modelos = [estilo_mesa, ag, *si.values()]
+    MODELOS.update(mesa=estilo_mesa, agua=ag, sillas=si, numeros=numeros, cartelito=None)
     for i, (uno, dos, xy) in enumerate(mesas):
-        g = vacio(f"mesa_{i}", (*xy, 0)); clonar(estilo_mesa, g); clonar(ag, g); [clonar(s, g) for s in si.values()]
-        if numeros: numero(i + 1, xy, *(cartelito or ()))
+        if i != AUSENTE:
+            g = vacio(f"mesa_{i}", (*xy, 0)); clonar(estilo_mesa, g); clonar(ag, g); [clonar(s, g) for s in si.values()]
+            if numeros: numero(i + 1, xy, *(cartelito or ()))
+        else: AUSENTE_XY = xy
         mazo = ["1e", "1b", "7e", "7o", "3e", "3b", "2o", "2c", "12e", "11b", "10o", "6c", "5e", "4b", "3o", "12c", "2e", "7c", "11o", "1c"]; rng.shuffle(mazo); tir = int(rng.integers(0, 4))
-        for lado, k in (("claude", uno), ("gpt", dos)):
+        for lado, k in (("claude", uno), ("gpt", dos)) if i != AUSENTE else ():
             loc = (xy[0] + T.LADO[lado] * T.R, xy[1], 0); P = Z.Personaje("m_" + k, loc, T.YAW[lado]); A = Actor(k, 11 + 7 * i + (lado == "gpt"), 30.0); raiz = Matrix.Translation(loc) @ Matrix.Rotation(T.YAW[lado], 4, "Z"); n = max(1, 3 - (tir + (lado == "gpt")) // 2)
             for j in range(n): o = T.carta(str(mazo.pop())); q, r = E.pose_abanico(j, n); o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
             for j in range(3 - n): o = T.carta(str(mazo.pop())); q, y = T.lugar_jugada(lado, j); o.location = q + Vector((*xy, 0)); o.rotation_euler = (0, 0, y)
@@ -506,12 +513,12 @@ def teatro():
     can = mat("candileja_m", (0, 0, 0), emis=((1.0, 0.66, 0.30), 12.0))
     for x in np.arange(-6.6, 6.7, 0.66):
         if abs(x) > 0.6: esfera("can", 0.055, (x, 4.82, 0.07), can, nu=10, nv=8); torno("pantallita", [(0.10, 0), (0.09, 0.11)], oro, n=14, tapas=False).location = (x, 4.72, 0)
-    alfombra(-0.5, 0.5, -5.8, 3.45); S0.copa(0, 4.06); cartel(0.42, 0.42, (0, 4.06 - 0.365, 0.60), [], (5, 5, 8), emis=0.6, emb=[(0.5, 0.5, 0.46, DOR)]); oficiales([(-1.35, 3.95, 0, 0.15, False), (1.35, 3.95, 0, -0.15, False)]); control(-6.2, 3.1, 0, 0.75, "21:37")
+    alfombra(-0.5, 0.5, -5.8, 3.45); S0.copa(0, 4.06); cartel(0.42, 0.42, (0, 4.06 - 0.365, 0.60), [], (5, 5, 8), emis=0.6, emb=[(0.5, 0.5, 0.46, DOR)]); oficiales([(-1.35, 3.95, 0, 0.15, False), (1.35, 3.95, 0, -0.15, False)]); control(-6.2, 3.1, 0, 0.75, "21:37", alto=False)
     cartel(6.4, 1.30, (0, 4.45, 6.22), [("MUNDIAL DE TRUCO", 0.5, 0.33, 0.54, DOR), ("CUARTOS DE FINAL", 0.5, 0.76, 0.40, (255, 255, 255))], NOCHE, emis=0.55, borde=DOR, emb=[(0.070, 0.5, 0.26, DOR), (0.930, 0.5, 0.26, DOR)]); [tubo((q, 4.47, 6.85), (q, 4.47, 9.1), 0.02, oro, None, 6) for q in (-2.8, 2.8)]
     oficiales(tv(6.55, 2.5, 0, math.radians(-42))); luz("tras", "AREA", (0, -7.6, 5.5), 70, (1.0, 0.70, 0.50), 2.0, a=(0, -3.6, 2.5)); luz("arania_l", "AREA", (0, 12, 7.6), 480, (1.0, 0.72, 0.42), 3.5, a=(0, 12, 0)); luz("cupula_l", "AREA", (0, 12, 9.4), 160, (1.0, 0.76, 0.48), 3.0, a=(0, 12.5, 12.5)); luz("honor", "AREA", (0, 14.5, 6.6), 230, (1.0, 0.72, 0.42), 3.0, a=(0, 22, 4.6))
     for s in (-1, 1): luz("palcos", "AREA", (s * 3.0, 11.5, 6.0), 230, (1.0, 0.70, 0.40), 3.0, a=(s * 9.2, 12.5, 4.0)); luz("contra_t", "AREA", (s * 4.2, 4.2, 5.6), 95, (1.0, 0.74, 0.46), 1.2, a=(s * 2.6, 0.6, 1.0))
     luz("copa_l", "AREA", (0, 1.6, 4.6), 80, (1.0, 0.86, 0.62), 0.6, a=(0, 4.0, 1.7))
-    sentar([("claude", "deepseek", ARCO[0]), ("meta", "grok", ARCO[1]), ("gpt", "gemini", ARCO[2]), ("copilot", "mistral", ARCO[3])], pano((0.085, 0.004, 0.010), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
+    sentar([("perplexity", "latam", ARCO[0]), ("grok", "falcon", ARCO[1]), ("copilot", "luzia", ARCO[2]), ("gemini", "gpt", ARCO[3])], pano((0.085, 0.004, 0.010), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
 
 
 # ================================================================ 4. SEMIFINALES: EL ESTADIO CUBIERTO
