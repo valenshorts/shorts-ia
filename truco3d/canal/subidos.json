@@ -342,7 +342,7 @@
     "publish_at": "2026-12-30T23:30:00Z",
     "titulo": "TRUCO! Vale cuatro para ganar el partido",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "5d10fb3a7b7c"
   },
   "SONNET1": {
