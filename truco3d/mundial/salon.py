@@ -143,7 +143,6 @@ def salon(hora=None, detalle=1.0, mesas=True):
     copa(0, 9.45)
     for i, g in enumerate("ABCD"):
         r = bandera(f"/tmp/mundial_b{g}.png", g); x = (-7.9, -5.35, 5.35, 7.9)[i]; plano("ban" + g, r, 1.30, 3.25, (x, YS - 0.30, 4.35), 0, 0.42)
-        for s in (-1, 1): plano(f"banl{g}{s}", r, 1.30, 3.25, (s * (XS - 0.12), -1.6 + 3.2 * i, 4.55), -s * R_90, 0.36)
     # columnas de luz y reflectores
     for x, c in ((-9.4, (0.10, 0.45, 1.0)), (-6.62, (1.0, 0.62, 0.15)), (6.62, (1.0, 0.62, 0.15)), (9.4, (0.10, 0.45, 1.0))): caja("tira", (0.09, 0.05, 6.2), (x, YS - 0.12, 3.3), mat("tira", (0, 0, 0), emis=(c, 7.0)), 0.004)
     hi = mat("estructura", (0.09, 0.09, 0.10), 0.35, metal=0.8); fo = mat("reflector", (0, 0, 0), emis=((1.0, 0.92, 0.78), 26.0))

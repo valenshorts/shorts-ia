@@ -1,5 +1,5 @@
 """La interfaz del Mundial, minimalista (31/12, Valentín: "que sea más minimalista todo"). Pisa las piezas del a 6 que ya puso duo/interfaz.py:
-sin letra pixelada, sin apodos, sin "HABLA", sin carteles. Quedan el nombre con sus cartas, las cartas jugadas, la libreta y el subtítulo."""
+sin letra pixelada, sin apodos, sin "HABLA", sin carteles. Quedan el nombre con sus cartas, las cartas jugadas, la libreta y el subtítulo (que es el de la muestra, sin tocar)."""
 import math, os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); FU = os.path.join(AQUI, "..", "canal", "marca", "fuentes"); _f = {}
@@ -34,12 +34,6 @@ def aplicar(M):
                 u = pop[c]; e = 0.6 + 0.4 * M.salir(u); j = M.con_alfa(im.resize((max(1, int(im.width * e)), max(1, int(im.height * e))), Image.BICUBIC), M.ease(u / 0.4)); lz.alpha_composite(j, (int(x + (im.width - j.width) / 2), int(yc + (im.height - j.height) / 2)))
             else: lz.alpha_composite(im, (int(x), int(yc)))
 
-    def subt(lz, s, t, etiqueta=True, y1=None):
-        p = s["texto"].split(); d = ImageDraw.Draw(lz); f = letra(50 if s.get("canto") and not s.get("respuesta") else 43); L = g["lineas_texto"](d, p, f, g["ANCHO_SUBT"]); vis = g["palabras_vistas"](s, t, len(p)); y1 = y1 or 1040; a = M.ease((t - s["t0"]) / 0.12); n0 = 0; paso = int(f.size * 1.18)
-        for j, l in enumerate(L[-2:] if len(L) > 2 else L):
-            n = max(0, min(len(l), vis - n0)); n0 += len(l)
-            if n: x = g["CX_SUBT"] - d.textlength(" ".join(l), font=f) / 2; texto(lz, (x, y1 - paso * (min(2, len(L)) - j)), " ".join(l[:n]), f, (255, 255, 255), a)
-
     def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
         a, b = s["tramo"]; k = M.ease((t - a) / 0.25) * (1 - M.ease((t - (b - 0.3)) / 0.3)); eq = s["eq"]; col = M.COL[M.EQUIPOS[eq][0]]; AX, AY, AW, AH = g["AX"], g["AY"], g["AW"], g["AH"]
         capa = Image.new("RGBA", (M.W, M.H), (0, 0, 0, int(95 * k))); ImageDraw.Draw(capa).rectangle((AX - 14, AY - 10, AX + AW + 14, AY + AH + 14), fill=(0, 0, 0, 0)); lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(10))); g["anotador"](ov, pts, p_ant, u_p, resalta=eq, brillo=k * 0.6)
@@ -50,5 +44,10 @@ def aplicar(M):
     try:
         import sys; sys.path.append(AQUI); from equipos import IAS; g["NOMBRE_LINDO"] = {k: next((v["dice"] for v in IAS.values() if v["nombre"] == M.CORTO[k]), M.CORTO[k]) for k in M.ORDEN}
     except ImportError: pass
-    g["fuente"] = lambda n, z: letra(int(z * (1.0 if n == "vt" else 0.95)), 500 if n in ("vt", "silk") else 800)
-    g.update(panel=panel, subt=subt, resalte_puntos=resalte_puntos, aviso=lambda *a, **k: None)
+    pixel, anota = g["fuente"], g["anotador"]          # los subtítulos quedan con la letra de la muestra (31/12, Valentín); la libreta va con la limpia
+
+    def anotador(*a, **k):
+        g["fuente"] = lambda n, z: letra(int(z * 0.95), 800 if n == "silkb" else 500)
+        try: return anota(*a, **k)
+        finally: g["fuente"] = pixel
+    g.update(panel=panel, anotador=anotador, resalte_puntos=resalte_puntos, aviso=lambda *a, **k: None)

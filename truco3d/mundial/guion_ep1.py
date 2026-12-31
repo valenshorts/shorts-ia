@@ -61,6 +61,9 @@ CLIPS = {
         dice={1: "¡Truco!", 3: "Pará. Falta envido.", 4: "Quiero. Vamos a ver.", 5: "Tengo veinticinco.", 6: "Veintiséis son mejores.", 7: "Otra vez por uno.", 10: "Más seguro que nunca."}, audio={"Pará. Falta envido.": "¡Pará! Falta envido."}),
 }
 # lo que va entre las manos: (segundos los pone la voz; acá solo el texto)
+VOZ_RELATO = True          # el relato va grabado con la voz de Valentín
+MUSICA = 0.055
+TIRA = "entre"          # los ocho marcadores: "entre" (solo entre mano y mano), "siempre" o "no"
 ORDEN = [
     ("plano", "entrada", dict(titulo=True, relato=["¡Bienvenidos al primer Mundial de Truco de las inteligencias artificiales!", "Dieciséis personajes, cuatro grupos y una sola copa."])),
     ("plano", "grupo_A", dict(grupo="A", relato=["Grupo A: Claude, Meta AI, Perplexity y Falcon."])),

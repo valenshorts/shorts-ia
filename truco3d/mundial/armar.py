@@ -13,8 +13,9 @@ G = importlib.import_module(os.environ.get("EPISODIO", "guion_muestra")); W, H, 
 M = json.load(open(f"{AQUI}/mundial.json")); PS = [p for p in M["partidos"] if p["fecha"] == FECHA]; PS.sort(key=lambda p: p["id"]); JU = {p["id"]: json.load(open(f"{AQUI}/partidos/{p['id']}.json")) for p in PS}
 CG = dict(A=(255, 196, 61), B=(88, 196, 255), C=(255, 112, 112), D=(126, 222, 128)); NOCHE = (10, 16, 32)
 _f = {}
+def a_mont(n): return f"{K}/canal/marca/fuentes/Mont{dict(negra=800, gorda=900, fina=500)[n]}.ttf"
 def F(n, s):
-    r = f"{K}/canal/marca/fuentes/Mont{dict(negra=800, gorda=900, fina=500)[n]}.ttf"
+    r = f"{K}/prueba4/fuentes/{dict(vt='VT323-Regular', silk='Silkscreen-Bold')[n]}.ttf" if n in ("vt", "silk") else a_mont(n)
     if (n, s) not in _f: _f[(n, s)] = ImageFont.truetype(r, s)
     return _f[(n, s)]
 ease = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x)))
@@ -36,27 +37,31 @@ def tira(im, sc, actual=None):
     """Los contadores: ocho partidos arriba, chiquitos y sin cajas. El que se está viendo, en blanco; los demás, apagados."""
     k = (tuple(sorted(sc.items())), actual)
     if k not in _tira:
-        _tira.clear(); A, X0, Y = 172, 272, 34; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((X0 - 12, Y - 24, X0 + 8 * A + 12, Y + 24), 24, fill=NOCHE + (150,))
+        _tira.clear(); A, X0, Y = 172, 272, 34; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((X0 - 12, Y - 24, X0 + 8 * A + 12, Y + 24), 24, fill=NOCHE + (205,))
         for i, p in enumerate(PS):
-            x = X0 + i * A + A / 2; a, b, fin = sc[p["id"]]; on = p["id"] == actual; al = 1.0 if on else 0.62
-            if on: d.rounded_rectangle((x - A / 2 + 3, Y - 21, x + A / 2 - 3, Y + 21), 21, fill=(255, 255, 255, 46))
-            for q, cx, pt, otro in ((p["uno"], x - 78, a, b), (p["dos"], x + 46, b, a)): g = cara(q, 32).copy(); z = al * (0.4 if fin and pt < otro else 1); g.putalpha(g.split()[3].point(lambda v: int(v * z))); o.alpha_composite(g, (int(cx), Y - 16))
-            for t, xx, an, pt, otro in ((str(a), x - 8, "rm", a, b), (str(b), x + 8, "lm", b, a)): d.text((xx, Y), t, fill=(255, 255, 255, int(255 * al * (0.55 if fin and pt < otro else 1))), font=F("negra", 23), anchor=an)
+            x = X0 + i * A + A / 2; a, b, fin = sc[p["id"]]; on = p["id"] == actual; al = 1.0 if on else 0.78
+            if on: d.rounded_rectangle((x - A / 2 + 6, Y - 20, x + A / 2 - 6, Y + 21), 21, fill=(255, 206, 92, 255))
+            for q, cx, pt, otro in ((p["uno"], x - 75, a, b), (p["dos"], x + 45, b, a)): g = cara(q, 30).copy(); z = al * (0.4 if fin and pt < otro else 1); g.putalpha(g.split()[3].point(lambda v: int(v * z))); o.alpha_composite(g, (int(cx), Y - 15))
+            tn = NOCHE if on else (255, 255, 255)
+            for t, xx, an, pt, otro in ((str(a), x - 9, "rm", a, b), ("-", x, "mm", 1, 1), (str(b), x + 9, "lm", b, a)): d.text((xx, Y), t, fill=tn + (int(255 * al * (0.55 if fin and pt < otro else 1)),), font=F("negra", 21), anchor=an)
         _tira[k] = o
     im.alpha_composite(_tira[k], (0, 0))
 
 
 def relato(im, t, L):
-    """El relato de Valentín: abajo, palabra por palabra, en amarillo suave para no confundirlo con lo que dicen los personajes."""
+    """(31/12, Valentín: los subtítulos, como en la muestra: no cambiarlos.) El relato: abajo, palabra por palabra, con su etiqueta. Es el lugar donde va la voz de Valentín."""
     for t0, dur, tx in L:
-        if not t0 <= t < t0 + dur + 0.18: continue
-        d = ImageDraw.Draw(im); P = tx.split(); f = F("negra", 43); ls, cur = [], []
+        if not t0 <= t < t0 + dur + 0.25: continue
+        d = ImageDraw.Draw(im); P = tx.split(); f = F("vt", 58); ls, cur = [], []
         for p in P:
-            if cur and d.textlength(" ".join(cur + [p]), font=f) > 1080: ls.append(cur); cur = []
+            if cur and d.textlength(" ".join(cur + [p]), font=f) > 1060: ls.append(cur); cur = []
             cur.append(p)
-        ls.append(cur); w = voz_palabras(tx); n = sum(t - t0 >= x for x in w) if w else min(len(P), int((t - t0) / max(0.2, dur / len(P))) + 1); y = 1040 - 51 * len(ls)
+        ls.append(cur); w_ = voz_palabras(tx); n = sum(t - t0 >= x for x in w_) if w_ else min(len(P), int((t - t0) / max(0.2, dur / len(P))) + 1); y = 1026 - 54 * (len(ls) - 1); w = d.textlength("RELATO DE VALENTÍN", font=F("silk", 20)); x = W / 2 - w / 2 - 16
+        d.rounded_rectangle((x - 13, y - 66, x + 1, y - 46), 7, fill=(255, 70, 70), outline=(0, 0, 0), width=2); borde(d, (W / 2 + 4, y - 54), "RELATO DE VALENTÍN", F("silk", 20), (255, 224, 110), 3)
         for l in ls:
-            v = " ".join(l[:max(0, n)]); n -= len(l); limpio.texto(im, (W / 2 - d.textlength(" ".join(l), font=f) / 2, y), v, f, (255, 226, 138)); y += 51
+            v = " ".join(l[:max(0, n)]); n -= len(l); xx = W / 2 - d.textlength(" ".join(l), font=f) / 2
+            if v: borde(d, (xx, y), v, f, (255, 255, 255), 5, "lm")
+            y += 54
 
 
 def cartel_grupo(im, g, t, dur):
@@ -178,7 +183,9 @@ def cuadro(PZ, TOT, nf):
         im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; sc = {q["id"]: marcador(q["id"], av) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
         for tp, n in p["plan"]["puntos"]:
             if u >= tp + 0.5: s = n
-        sc[p["pid"]] = (s["A"], s["B"], max(s.values()) >= 30); tira(im, sc, p["pid"])
+        sc[p["pid"]] = (s["A"], s["B"], max(s.values()) >= 30); modo = getattr(G, "TIRA", "siempre")          # "entre": solo entre mano y mano | "siempre" | "no"
+        z = dict(siempre=1.0, no=0.0).get(modo, max(ease((3.0 - u) / 0.35), ease((u - (p["d"] - 1.5)) / 0.35)))
+        if z > 0: c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tira(c, sc, p["pid"]); c = c.crop((0, 0, W, 90)); c.putalpha(c.split()[3].point(lambda v: int(v * z))); im.alpha_composite(c, (0, 0))
         a = 1 - ease(u / 0.22)
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
     elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"])

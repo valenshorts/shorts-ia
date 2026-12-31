@@ -10,6 +10,7 @@ PLANOS = {
     "grupo_D": (2.2, ((4.95, -2.35, 1.95), (4.30, 3.0, 1.0), 33), ((4.60, -2.30, 1.90), (4.30, 3.0, 1.0), 34)),
 }
 FPS = 30
+for _k, _d in (x.split(":") for x in os.environ.get("DURAN", "").split()): PLANOS[_k] = (float(_d),) + PLANOS[_k][1:]          # con el relato grabado, cada plano dura lo que tarda en decirlo
 ABRE = {"grupo_A": dict(claude=72, gpt=22), "grupo_B": dict(claude=22, gpt=72), "grupo_C": dict(claude=24, gpt=66), "grupo_D": dict(claude=22, gpt=72)}          # para dónde abren la cara: que ninguno quede de canto
 
 

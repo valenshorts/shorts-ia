@@ -1,16 +1,56 @@
 name: Truco Mundial (armado del video)
 # Arma el video con las tomas de "Truco Mundial (render por partes)". truco3d/mundial/armar.txt: RUN="<corridas del render>" CLIPS="..." EPISODIO=guion_x NOMBRE=muestra
-# Deja el resultado en la rama render-mundial, sin publicar.
+# Una máquina por mano y después una que pega todo. Deja el resultado en la rama render-mundial, sin publicar.
+# HECHO="<corrida de este workflow>": reusa las manos ya montadas ahí (para rehacer solo tableros, títulos o sonido general).
 on:
   push:
     branches: ["claude/**"]
     paths: [truco3d/mundial/armar.txt]
 permissions: {contents: write, actions: read}
-concurrency: {group: truco-mundial-armar, cancel-in-progress: true}
+concurrency: {group: truco-mundial-armar, cancel-in-progress: false}
 jobs:
-  armar:
+  repartir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {lista: "${{ steps.a.outputs.lista }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/mundial/armar.txt", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - id: a
+        run: |
+          set -a; REHACER=; . truco3d/mundial/armar.txt; set +a
+          python3 -c "import os, json; L = (os.environ['REHACER'] or ('' if os.environ.get('HECHO') else os.environ['CLIPS'])).split(); print('lista=' + json.dumps(L or ['nada']))" >> $GITHUB_OUTPUT
+  mano:
+    needs: repartir
+    name: mano ${{ matrix.c }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      max-parallel: 18
+      matrix: {c: "${{ fromJSON(needs.repartir.outputs.lista) }}"}
+    steps:
+      - if: matrix.c != 'nada'
+        uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - if: matrix.c != 'nada'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - if: matrix.c != 'nada'
+        name: Montar
+        env: {GH_TOKEN: "${{ github.token }}", c: "${{ matrix.c }}"}
+        run: |
+          pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          set -eo pipefail; set -a; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r
+          for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-$c-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rl $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
+          truco3d/mundial/lote.sh $c plan; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { tail -n 20 /tmp/?.log; exit 1; }; done
+          mkdir -p s/$c; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../../s/$c.mp4); cp r/$c/plan.json r/$c/pista.npy s/$c/; ls -laR s
+      - if: matrix.c != 'nada'
+        uses: actions/upload-artifact@v4
+        with: {name: "mano-${{ matrix.c }}", path: s/, retention-days: 10, compression-level: 0}
+  armar:
+    needs: mano
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
@@ -20,11 +60,13 @@ jobs:
       - name: Armar
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          set -eo pipefail; set -a; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r sal
-          for n in $RUN; do gh run download $n -R ${{ github.repository }} -D z/$n; for d in z/$n/*/; do cp -r $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
-          for c in $CLIPS; do truco3d/mundial/lote.sh $c plan >/dev/null; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$c.$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { for l in /tmp/$c.*.log; do tail -n 20 $l; done; exit 1; }; done; ls r/$c | head; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../$c.mp4); done
-          python3 truco3d/mundial/armar.py r sal/$NOMBRE.mp4
-          for k in entrada grupo_A grupo_B grupo_C grupo_D; do [ ! -f r/planos/${k}_0000.jpg ] || ffmpeg -y -loglevel error -r 30 -i r/planos/${k}_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p sal/plano_$k.mp4; done
-          cp r/*.mp4 sal/ || true; ls -la sal
-          cd sal && git init -q -b render-mundial && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Mundial: $NOMBRE (sin publicar)"
+          set -eo pipefail; set -a; HECHO=; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r sal
+          for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-planos-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done
+          for n in $HECHO ${{ github.run_id }}; do gh run download $n -R ${{ github.repository }} -p "mano-*" -D y/$n || true; for d in y/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done; ls r; ls r/planos | wc -l
+          python3 truco3d/mundial/armar.py r sal/$NOMBRE.mp4; ls -la sal
+          # la rama no admite archivos de más de 100 MB: el máster va en pedazos y aparte una copia liviana para mirar
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 sal/$NOMBRE.mp4); ffmpeg -y -loglevel error -i sal/$NOMBRE.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -b:v 400k -pass 1 -an -f null /dev/null
+          ffmpeg -y -loglevel error -i sal/$NOMBRE.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -b:v 400k -pass 2 -c:a aac -b:a 96k -movflags +faststart sal/$NOMBRE-liviano.mp4
+          cd sal; split -b 45m $NOMBRE.mp4 $NOMBRE.mp4.parte; sha256sum $NOMBRE.mp4 > $NOMBRE.sha; mkdir ../sube; mv *.parte* *.sha *liviano.mp4 ../sube/; cd ../sube; ls -la; echo duracion $D
+          git init -q -b render-mundial && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Mundial: $NOMBRE (sin publicar)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-mundial
