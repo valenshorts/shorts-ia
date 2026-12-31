@@ -50,6 +50,9 @@ def tomas():
         h = hora_de(n)
         if not out or (out[-1][1], out[-1][2]) != (c, h): out.append((s["t0"], c, h))
         ult = c
+    if P.get("clip") and os.environ.get("SEDE") and out[-1][1] != "general":          # la mano termina en la toma general: de ahí sale la cámara para la mesa que sigue
+        s = SEGS[-1]
+        if s["tipo"] == "puntos" and s["t0"] - out[-1][0] > 0.8 and TOTAL - s["t0"] > 1.2: out.append((s["t0"], "general", out[-1][2]))
     return out
 
 
@@ -306,7 +309,7 @@ def base(nf):
 
 
 _F, _B = {}, {}
-LAZO, FPS_LAZO = 24, 6          # Mundial: las mesas de atrás son un lazo de 4 s que va y vuelve, a 6 cuadros por segundo y fundidos
+LAZO, FPS_LAZO = int(os.environ.get("LAZO", 24)), int(os.environ.get("FPS_LAZO", 6))          # Mundial: las mesas de atrás son un lazo de 4 s que va y vuelve, a 6 cuadros por segundo y fundidos
 
 
 def fondo_vivo(hora, cam, t):
@@ -338,9 +341,12 @@ def _vertical():
 if M.VERT: _vertical()
 
 
+VIAJE = 1.6 if P.get("clip") and os.environ.get("SEDE") else 0.0
+
+
 def acerca(t):
     """Cuánto se acercó la cámara en esta toma."""
-    i, (t0, cam, _) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL; u = min(1, (t - t0) / max(t1 - t0, 3.0))
+    i, (t0, cam, _) = toma(t); t1 = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else TOTAL; v = VIAJE if t0 == 0 else 0; u = min(1, max(0, t - t0 - v) / max(t1 - t0 - v, 3.0))          # mientras la cámara viene de la otra mesa, no empuja
     return 1.0 + (0.045 if cam not in ("muestra", "alta") else 0.02) * (u * u * (3 - 2 * u))
 
 
@@ -450,7 +456,7 @@ def main():
     i, n = (int(x) for x in ARG.split("/")) if "/" in ARG else (0, 1); NF = int(TOTAL * FPS)
     if MODO == "plan":          # lo que necesita mundial/armar.py para pegar esta mano con las demás
         import json
-        json.dump(dict(total=TOTAL, camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); np.save(f"{SAL}/partes.npy", np.stack(M.PARTES).astype(np.float32)); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
+        json.dump(dict(total=TOTAL, reparte=next((s["t0"] for s in SEGS if s["tipo"] == "reparto"), 0), camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); np.save(f"{SAL}/partes.npy", np.stack(M.PARTES).astype(np.float32)); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
     if MODO == "probar":
         print(f"{TOTAL:.1f} s, {NF} cuadros, {len(TOMAS)} tomas, fondos: {len({(h, c) for _, c, h in TOMAS})}"); print("cabezas OK")
         for k in [0] + list(MOV):
@@ -460,7 +466,7 @@ def main():
             E = crear_escena(k, "dorada", False); [E.poner(t) for t in np.arange(a, b, 0.1)]; print("mano", k, "brazos OK", flush=True)
     elif MODO == "fondos" and os.environ["LUGAR"] == "salon":          # un lazo por cámara, a media resolución (está fuera de foco)
         import bpy, mesa, salon
-        os.makedirs(f"{SAL}/f", exist_ok=True); os.environ["ANCHO"] = os.environ.get("ANCHO_F", "960"); os.environ["MUESTRAS"] = os.environ.get("MUESTRAS_F", "20"); L = [(h, c, j) for h, c in sorted({(h, c) for _, c, h in TOMAS}) for j in range(LAZO)]; L = L[i * len(L) // n:(i + 1) * len(L) // n]; E = None
+        os.makedirs(f"{SAL}/f", exist_ok=True); os.environ["ANCHO"] = os.environ.get("ANCHO_F", "960"); os.environ["MUESTRAS"] = os.environ.get("MUESTRAS_F", "20"); L = [(h, c, j) for h, c in sorted({(h, c) for q_, (t_, c, h) in enumerate(TOMAS) if not os.environ.get("TRAMO") or (t_ < float(os.environ["TRAMO"].split("-")[1]) and (TOMAS[q_ + 1][0] if q_ + 1 < len(TOMAS) else TOTAL) > float(os.environ["TRAMO"].split("-")[0]))}) for j in range(LAZO)]; L = L[i * len(L) // n:(i + 1) * len(L) // n]; E = None
         for h, c, j in L:
             if E is None: E = crear_escena(0, h, True); E.poner(0.5); bpy.context.scene.render.image_settings.file_format = "JPEG"; bpy.context.scene.render.image_settings.quality = 93
             salon.posar_gente(j / FPS_LAZO, 38 if c in ("general", "alta", "muestra") else 24); mesa.camara(c); E.render(f"{SAL}/f/fondo_{h}_{c}_{j:02d}.jpg")
@@ -472,6 +478,8 @@ def main():
     elif MODO in ("actores", "algunos"):
         import mesa
         os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, min(NF, (i + 1) * NF // n + 1))      # +1: el montaje a 60 del mismo bloque pisa el primer cuadro del siguiente
+        if MODO == "actores" and os.environ.get("TRAMO"):          # TRAMO=5.0-12.5 (segundos): solo ese pedazo de la mano, para una prueba corta
+            a_, b_ = (float(x) for x in os.environ["TRAMO"].split("-")); fr = range(int(a_ * FPS), min(NF, int(b_ * FPS) + 2)); fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
         if MODO == "actores" and os.environ.get("REHACER"):
             fr = [f for x in os.environ["REHACER"].split(",") for f in range(int(x.split("-")[0]), int(x.split("-")[1]) + 1)]; fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
         E = None; t0 = time.time()
@@ -503,7 +511,8 @@ def main():
             for x in ARG.split(","): cuadro(int(round(float(x) * M.FPS))).save(f"{SAL}/control/t{float(x):07.2f}.jpg", quality=90)
         elif MODO == "montar":
             N = int(TOTAL * M.FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", *os.environ.get("CODEC", "-c:v libx264 -preset medium -crf 19").split(), "-pix_fmt", "yuv420p", f"{M.SALIDA}.p{i:02d}.mp4"], stdin=subprocess.PIPE)
-            for q in range(i * N // n, (i + 1) * N // n): ff.stdin.write(cuadro(q).tobytes())
+            a_, b_ = (float(x) for x in os.environ["TRAMO"].split("-")) if os.environ.get("TRAMO") else (0, 1e9); Q = range(int(a_ * M.FPS), min(N, int(b_ * M.FPS) + 1))
+            for q in Q[i * len(Q) // n:(i + 1) * len(Q) // n]: ff.stdin.write(cuadro(q).tobytes())
             ff.stdin.close(); assert ff.wait() == 0
         else:
             w = M.audio(); l = M.SALIDA + ".txt"; open(l, "w").write("".join(f"file '{os.path.abspath(M.SALIDA)}.p{j:02d}.mp4'\n" for j in range(int(ARG))))

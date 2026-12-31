@@ -7,5 +7,7 @@ D=clip.guion()[sys.argv[1]]; P=json.load(open(f"truco3d/mundial/partidos/{D['p']
 P
 )
 python3 truco3d/mundial/arbitro.py exigir || exit 9          # con una falla no se renderiza
+SEDE=$(python3 -c "import sys,importlib,os; sys.path.insert(0,'truco3d/mundial'); print(getattr(importlib.import_module(os.environ['EPISODIO']),'SEDE',''))"); [ -z "$SEDE" ] || export SEDE
+T=TRAMO_$C; [ -z "${!T}" ] || export TRAMO=${!T}
 export LUGAR=salon PARTIDO=m_$C CARPETA_VOCES=mundial/$C; R=${SALIDA_R:-/tmp/mundial}/$C; mkdir -p $R
 exec ${MOTOR:-python3} truco3d/duo/partido.py demo/truco/mundial/$C/voces $R $M "$@"

@@ -422,7 +422,7 @@ def leidas(ep): f = f"{AQUI}/lectura_{ep}.json"; return json.load(open(f)) if os
 
 def exigir(ep=None):
     """El bloqueo. Lo llaman el PDF, las voces y el render."""
-    ep = ep or os.environ["EPISODIO"]
+    ep = ep or os.environ["EPISODIO"]; ep = getattr(importlib.import_module(ep), "PRUEBA", ep)          # una prueba corta usa las manos de su episodio: se controla el episodio
     if ep in VIEJOS: return
     MAL, LEER, _, _ = controlar(ep); ya = set(leidas(ep)); sin = [f for f, _ in LEER if f not in ya]
     for otro in ("controlar.py", "controlar_puntajes.py"):          # las otras dos cuentas, escritas aparte: tienen que dar lo mismo

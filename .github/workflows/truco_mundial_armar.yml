@@ -53,10 +53,10 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", c: "${{ matrix.c }}"}
         run: |
           pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          set -eo pipefail; set -a; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r
+          set -eo pipefail; set -a; FPSV=30 FPSA=30; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r
           for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-$c-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done; find r -type f | sed 's/[0-9]*\.[a-z]*$//' | sort | uniq -c
           truco3d/mundial/lote.sh $c plan; for k in 0 1 2 3; do truco3d/mundial/lote.sh $c montar $k/4 > /tmp/$k.log 2>&1 & done; for p in $(jobs -p); do wait $p || { tail -n 20 /tmp/?.log; exit 1; }; done
-          mkdir -p s/$c; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../../s/$c.mp4); cp r/$c/plan.json r/$c/pista.npy s/$c/; ls -laR s
+          mkdir -p s/$c; (cd r/$c && ls *.p0[0-3].mp4 | sort | sed "s/.*/file '&'/" > l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../../s/$c.mp4); cp r/$c/plan.json r/$c/pista.npy r/$c/partes.npy s/$c/; ls -laR s
       - if: matrix.c != 'nada'
         uses: actions/upload-artifact@v4
         with: {name: "mano-${{ matrix.c }}", path: s/, retention-days: 10, compression-level: 0}
@@ -73,7 +73,7 @@ jobs:
       - name: Armar
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          set -eo pipefail; set -a; HECHO=; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r sal
+          set -eo pipefail; set -a; HECHO= FPSV=30 FPSA=30; . truco3d/mundial/armar.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r sal
           for n in $RUN; do gh run download $n -R ${{ github.repository }} -p "m-planos-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done
           for n in $HECHO ${{ github.run_id }}; do gh run download $n -R ${{ github.repository }} -p "mano-*" -D y/$n || true; for d in y/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done; ls r; ls r/planos | wc -l
           python3 truco3d/mundial/armar.py r sal/$NOMBRE.mp4; ls -la sal

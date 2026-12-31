@@ -44,9 +44,10 @@ jobs:
       - run: pip install -q bpy==5.3.1 numpy pillow
       - name: Render
         run: |
-          set -o pipefail; set -a; . truco3d/mundial/render.txt; set +a; export SALIDA_R=$PWD/r FPSV=30; mkdir -p r; C=${{ matrix.x.c }} K=${{ matrix.x.k }}
+          set -o pipefail; set -a; FPSV=30 FPSA=30; . truco3d/mundial/render.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r; C=${{ matrix.x.c }} K=${{ matrix.x.k }}
           f() { sed '/Saved/d;/CUEW/d'; }
-          if [ $C = planos ]; then ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P python3 truco3d/mundial/planos.py r/planos $K | f
+          if [ $C = planos ] && [ $FPSA = 60 ]; then ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P RAPIDO=1 LIMPIEZA=BALANCED python3 truco3d/mundial/viajes.py render r/planos $K | f          # desde el episodio 2: la entrada de la sede y la cámara que va de mesa en mesa
+          elif [ $C = planos ]; then ANCHO=$ANCHO_P MUESTRAS=$MUESTRAS_P python3 truco3d/mundial/planos.py r/planos $K | f
           else truco3d/mundial/lote.sh $C fondos $K | f; ANCHO=$ANCHO_A MUESTRAS=$MUESTRAS_A truco3d/mundial/lote.sh $C actores $K | f; fi
           find r -type f | wc -l; du -sh r
       - uses: actions/upload-artifact@v4

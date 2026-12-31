@@ -1,12 +1,17 @@
-CLIPS="B1_1 A2_2 C1_3 D2_5 A1_5 C2_15 D1_17 B2_20 A1_21 C1_21 A2_23 C2_24 B2_25 D1_28 A1_28 D2_30 D2_32 B1_33"
-EPISODIO=guion_ep1
-PARTES=3
-PLANOS=4
-DURAN="entrada:8.9 grupo_A:4.9 grupo_B:5.0 grupo_C:4.7 grupo_D:4.7"
+CLIPS="D2_2 A2_3"
+EPISODIO=guion_prueba2
+PARTES=10
+PLANOS=6
+TRAMO_D2_2=28.3-38.6
+TRAMO_A2_3=1.5-18.7
+FPSV=60
+FPSA=60
+LAZO=48
+FPS_LAZO=12
 ANCHO_P=1408
-MUESTRAS_P=12
+MUESTRAS_P=14
 ANCHO_A=1408
-MUESTRAS_A=10
-ANCHO_F=960
+MUESTRAS_A=12
+ANCHO_F=1280
 MUESTRAS_F=16
-# episodio 1 entero
+# prueba corta del episodio 2: 60 cuadros de verdad, cámara de la mesa 8 a la 2

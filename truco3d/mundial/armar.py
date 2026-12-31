@@ -6,7 +6,7 @@ Piezas de ORDEN: ("plano", nombre, extra) ("mano", clip, extra) ("tablero", seg,
 import json, math, os, subprocess as sp, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI); REPO = os.path.dirname(K); sys.path.append(AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI); REPO = os.path.dirname(K); sys.path += [AQUI, f"{K}/duo"]
 import importlib, limpio
 from equipos import IAS
 G = importlib.import_module(os.environ.get("EPISODIO", "guion_muestra")); FECHA = getattr(G, "FECHA", 1); NUEVO = FECHA > 1; W, H, FPS, SR = 1920, 1080, 60 if NUEVO else 30, 48000          # 31/12 (Valentín): desde el episodio 2, 60 cuadros de verdad y una sola letra
@@ -138,6 +138,10 @@ def cartel(im, tx, u, dur):
 
 
 # ---------------------------------------------------------------- línea de tiempo
+import viajes as VJ
+VIAJES, V_DUR = (VJ.viajes(G) if NUEVO and getattr(G, "SEDE", None) else {}), VJ.DUR
+
+
 def piezas(R):
     import planos_datos
     out, t = [], 0.0
@@ -146,7 +150,11 @@ def piezas(R):
         elif tipo == "mano": pl = json.load(open(f"{R}/{x}/plan.json")); d = pl["total"]
         else: d = x
         d = round(d * FPS) / FPS; p = dict(tipo=tipo, x=x, e=e, t0=t, d=d)
-        if tipo == "mano": p.update(plan=pl, pid=G.CLIPS[x]["p"], n=G.CLIPS[x]["mano"]); p["rel"] = [(r["t"], r["d"], r["texto"]) for r in pl["relato"]]
+        if tipo == "mano":
+            o, fin = e.get("tramo", (0.0, pl["total"])); p["off"] = o; p["d"] = d = round((min(fin, pl["total"]) - o) * FPS) / FPS; en = lambda t: o - 0.05 <= t < o + d          # tramo: solo un pedazo de la mano (pruebas cortas)
+            pl = dict(pl, puntos=[(t - o, n) for t, n in pl["puntos"]], voces=[(a - o, b - o, q, tx) for a, b, q, tx in pl["voces"] if en(a) and b <= o + d + 0.3], relato=[dict(r, t=r["t"] - o) for r in pl["relato"] if en(r["t"])])
+            p.update(plan=pl, pid=G.CLIPS[x]["p"], n=G.CLIPS[x]["mano"], viaje=VIAJES.get(x)); p["rel"] = [(r["t"], r["d"], r["texto"]) for r in pl["relato"]]
+            if p["viaje"] and pl.get("reparte", 9) < V_DUR - 0.05: raise SystemExit(f"{x}: reparten a los {pl['reparte']:.1f} s y la cámara llega a los {V_DUR} s")
         else:
             p["rel"] = e.get("relato", [])
             if p["rel"] and isinstance(p["rel"][0], str):          # el relato manda: la pieza dura lo que tarda en decirlo
@@ -192,6 +200,16 @@ def cuadro_mano(p, f):
     return r[2]
 
 
+_vj = [None, None]
+def con_viaje(im, p, u):
+    """Los primeros 1,6 s: la cámara llega de la otra mesa. Al final se funde con la toma general de la mano, que es la misma cámara."""
+    if u >= V_DUR + 0.25: return im
+    a, b = p["viaje"]; k = min(int(u * FPS + 1e-6), int(V_DUR * FPS)); r = f"{R}/planos/viaje_{a + 1}_{b + 1}_{k:04d}.jpg"
+    if _vj[0] != r:
+        import montaje1v1 as V1; j = Image.open(r).convert("RGB").resize((W, H), Image.LANCZOS); j = V1.brillo(j); _vj[:] = r, Image.fromarray(np.clip(np.asarray(j, float) * V1.VIN, 0, 255).astype(np.uint8)).convert("RGBA")          # el mismo acabado que las manos
+    v = _vj[1]; z = ease((u - V_DUR + 0.05) / 0.28); return v.copy() if z <= 0 else Image.blend(v, im, z)
+
+
 _np = {}
 def _n(k):
     if k not in _np: _np[k] = sum(x.startswith(k + "_") for x in os.listdir(f"{R}/planos"))
@@ -218,13 +236,13 @@ def cuadro(PZ, TOT, nf):
             titulo(im, u, ease((min(p["d"], 4.6) - 0.3 - u) / 0.45))          # entero desde el primer cuadro: es lo primero que se ve
         if e.get("grupo"): cartel_grupo(im, e["grupo"], u, p["d"])
     elif p["tipo"] == "mano":
-        im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; V = vistas(PZ, p); sc = {q["id"]: marcador(q["id"], max(av, V.get(q["id"], 0))) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
+        im = cuadro_mano(p, f).convert("RGBA"); im = con_viaje(im, p, u) if p.get("viaje") else im; av = p["n"] - 1; V = vistas(PZ, p); sc = {q["id"]: marcador(q["id"], max(av, V.get(q["id"], 0))) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
         for tp, n in p["plan"]["puntos"]:
             if u >= tp + 0.5: s = n
         sc[p["pid"]] = (s["A"], s["B"], max(s.values()) >= 30); modo = getattr(G, "TIRA", "siempre")          # "entre": solo entre mano y mano | "siempre" | "no"
         z = dict(siempre=1.0, no=0.0).get(modo, max(ease((3.0 - u) / 0.35), ease((u - (p["d"] - 1.5)) / 0.35)))
         if z > 0: c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tira(c, sc, p["pid"]); c = c.crop((0, 0, W, 90)); c.putalpha(c.split()[3].point(lambda v: int(v * z))); im.alpha_composite(c, (0, 0))
-        a = 1 - ease(u / 0.22)
+        a = 1 - ease(u / 0.22) if not p.get("viaje") else 0
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
     elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"], vistas(PZ, p))
     elif p["tipo"] == "cruces": im = cruces(u, p["d"])
@@ -254,14 +272,14 @@ def sonido_nuevo(PZ, TOT, sal):
     for p in PZ:
         i = int(p["t0"] * SR)
         if p["tipo"] == "mano":
-            v, x = np.load(f"{R}/{p['x']}/partes.npy")[:, :int(p["d"] * SR)]; n = min(len(v), N - i); voz[i:i + n] += v[:n]; fx[i:i + n] += x[:n]; JU_ = JU[p["pid"]]; q = {"claude": JU_["uno"], "gpt": JU_["dos"]}
+            o = int(p["off"] * SR); v, x = np.load(f"{R}/{p['x']}/partes.npy")[:, o:o + int(p["d"] * SR)]; n = min(len(v), N - i); voz[i:i + n] += v[:n]; fx[i:i + n] += x[:n]; JU_ = JU[p["pid"]]; q = {"claude": JU_["uno"], "gpt": JU_["dos"]}
             F_ += [(p["t0"] + a, p["t0"] + b, q.get(k, k), tx) for a, b, k, tx in p["plan"]["voces"] if tx] + [(p["t0"] + a, p["t0"] + a + d, "relator", tx) for a, d, tx in p["rel"]]
         else:
             for t0, _, tx in p["rel"]:
                 x = voz_relato(tx)[0]; j = i + int(t0 * SR)
                 if x is None: raise SystemExit(f"falta grabar: {tx}")
                 n = min(len(x), N - j); voz[j:j + n] += x[:n]; F_.append((p["t0"] + t0, p["t0"] + t0 + len(x) / SR, "relator", tx))
-    sede = getattr(G, "SEDE", None); r = os.environ.get("AMBIENTE") or Z.ambiente(sede); amb = Z.lazo(Z.leer(r), N) if os.path.exists(r) else np.zeros((2, N), np.float32); V, L = Z.mezclar(voz, fx, musica(PZ, N), amb, F_)
+    sede = getattr(G, "SEDE", None); r = os.environ.get("AMBIENTE") or Z.ambiente(sede); amb = Z.lazo(Z.leer(r), N) if os.path.exists(r) else np.zeros((2, N), np.float32); de, puestos = Z.detalles(sede, N, F_); print("detalles del lugar en", puestos); V, L = Z.mezclar(voz, fx + de, musica(PZ, N), amb, F_)
     MAL, TAB = Z.controlar(V, L, F_, sede, r); est = V[None] + L; t = np.arange(N) / SR; est = est * np.clip(np.minimum(t / 0.3, (TOT - t) / 0.7), 0, 1)
     json.dump(dict(frases=[[round(a, 3), round(b, 3), q, tx] for a, b, q, tx in sorted(F_)], margen=[[round(a, 2), q, round(v, 1), round(m, 1), tx] for a, q, tx, v, m in TAB], fallas=MAL, sede=sede), open(sal + ".json", "w"), ensure_ascii=False, indent=0)
     ms = [m for *_, m in TAB]; print(f"MEZCLA: {len(F_)} frases, la voz le lleva al fondo {min(ms):.1f} dB como mínimo y {np.median(ms):.1f} en general; {len(MAL)} fallas"); [print("  FALLA", x) for x in MAL[:40]]

@@ -105,7 +105,19 @@ def faltan(Ev, El, Bv, Bl, f):
     return out
 
 
-def ambiente(sede): return f"{K}/sonidos/sedes/{sede}.wav"
+def ambiente(sede): return f"{K}/sonidos/sedes/{sede}.ogg"
+
+
+def detalles(sede, N, F, cada=38.0, hueco=1.1):
+    """Los sonidos sueltos del lugar (un vaso del buffet, una tabla que cruje): solo donde nadie habla, uno cada tanto."""
+    import glob; R = [leer(f, 1)[0] for f in sorted(glob.glob(f"{K}/sonidos/sedes/{sede}_detalle_*.ogg"))]; o = np.zeros(N, np.float32); puestos = []
+    if not R: return o, puestos
+    h = hablando(F, N)[::480]; ult = 6.0 - cada; c = 0; n = int(hueco * 100)
+    for i in range(0, len(h) - n, 10):
+        t = i / 100
+        if t - ult < cada or t > N / SR - 4 or h[i:i + n].max() > 0.01: continue
+        x = R[c % len(R)].copy(); e = max(db(np.array([(pesada(x)[a:a + 4800] ** 2).mean() for a in range(0, max(1, len(x) - 4800), 2400)] or [1e-9]))); x *= 10 ** ((AMB_LIBRE + 6 - e) / 20); j = int((t + 0.1) * SR); m = min(len(x), N - j); o[j:j + m] += x[:m]; puestos.append(round(t + 0.1, 1)); ult = t; c += 1
+    return o, puestos
 
 
 def controlar(voz, fondo, F, sede=None, archivo=None):
@@ -121,7 +133,7 @@ def controlar(voz, fondo, F, sede=None, archivo=None):
         n = float(np.median([db(El.media(t, t + 0.5)) for t in libres]))
         if not SE_OYE[0] <= n <= SE_OYE[1]: MAL.append(f"cuando nadie habla el fondo queda a {n:.1f} LUFS (tiene que estar entre {SE_OYE[0]:.0f} y {SE_OYE[1]:.0f})")
     if sede and archivo is not None:
-        if os.path.basename(archivo) != sede + ".wav": MAL.append(f"el ambiente es {os.path.basename(archivo)} y el episodio se juega en {sede}")
+        if os.path.basename(archivo) != sede + ".ogg": MAL.append(f"el ambiente es {os.path.basename(archivo)} y el episodio se juega en {sede}")
         elif not os.path.exists(archivo): MAL.append(f"falta el ambiente de {sede}: {archivo}")
     if np.abs(voz + fondo).max() > 4: MAL.append("la mezcla satura")
     return MAL, TAB

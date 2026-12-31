@@ -8,7 +8,7 @@ sílaba fuerte, no de costado. revisar_cabeza() mide todo eso y frena el render 
 import math, wave
 import numpy as np
 
-FPS = 30
+FPS = int(__import__("os").environ.get("FPSA", 30))          # 31/12: desde el episodio 2 del Mundial, FPSA=60: los jugadores se renderizan a 60 de verdad
 #            giro, cabeceo (grados, desde el eje del jugador: + es hacia su izquierda y hacia abajo)
 MIRAR = {"rival": (0, 0.5), "cartas": (17, 27), "mesa": (0, 30), "mazo": (-26, 28), "vaso": (34, 24), "lejos": (-24, -5), "arriba": (9, -9), "manos_rival": (0, 19)}
 
