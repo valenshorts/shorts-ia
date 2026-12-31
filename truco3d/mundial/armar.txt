@@ -4,4 +4,4 @@ CLIPS="B1_1 A2_2 C1_3 D2_5 A1_5 C2_15 D1_17 B2_20 A1_21 C1_21 A2_23 C2_24 B2_25 
 EPISODIO=guion_ep1
 NOMBRE=episodio1
 # armado del episodio 1, intento 2
-# intento 4 (31/12, con el episodio visto): la frase de Claude con la voz de Valentín, corregida; los textos de los puntos, los del pica pica. Se montan de nuevo las 18 manos (sin render)
+# intento 5 (31/12, con el episodio visto): la frase de Claude con la voz de Valentín, corregida; los textos de los puntos y los nombres, con la letra del pica pica; el número de la libreta cuenta los palitos. Se montan de nuevo las 18 manos (sin render)
