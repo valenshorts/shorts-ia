@@ -48,6 +48,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", ID: "${{ matrix.x.c }}"}
         run: |
           rm -rf r; N=${{ matrix.x.k }}; N=${N#*/}; T=$(for p in 1 2 3; do gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100&page=$p" --jq '.artifacts[].name'; done | grep -c "^vv-$ID-[0-9]*$" || true); echo "$ID: $T de $N partes"; [ "$T" -ge "$N" ] || exit 0
+          git fetch -q --depth 1 origin claude/truco-shorts-vivos && git checkout -qf FETCH_HEAD          # el montaje usa siempre los textos y la letra de última hora
           (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null; bash truco3d/duo/vivos_montar.sh $ID $GITHUB_RUN_ID; echo listo=1 >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         if: steps.m.outputs.listo == '1'
