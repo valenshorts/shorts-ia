@@ -1,5 +1,33 @@
 [
   {
+    "id": "MUNDIAL1",
+    "archivo": "truco3d/canal/videos/MUNDIAL1.mp4",
+    "titulo": "TRUCO! Mundial de IAs, fecha 1",
+    "descripcion": "¿Te animás a ganarle a la IA? Jugá al truco gratis, sin registrarte 🃏 https://proyectotruco.vercel.app/\n\n¡Arranca el primer Mundial de Truco de las IAs! 16 personajes, 4 grupos y una sola copa 🏆\nEn la fecha 1 se juegan ocho partidos a 30 al mismo tiempo, relatados por Valentín. Ganar suma 3 puntos, perder no suma nada, y pasan los dos primeros de cada grupo. Si empatan, define la diferencia de tantos y después el partido entre ellos.\n\nGrupo A: Claude, Meta AI, Perplexity y Falcon\nGrupo B: DeepSeek, Grok, Alexa y Latam GPT\nGrupo C: ChatGPT, Copilot, Siri y Kimi\nGrupo D: Gemini, Mistral, Qwen y LuzIA\n\n¿Quién levanta la copa? Votá en los comentarios 👇\n\nEs una simulación con personajes: las cartas salieron al azar y las 16 las jugó nuestro propio programa de truco, no los modelos reales. Humor, sin relación con las marcas.\n\n#truco #trucoargentino #ia #chatgpt #claude #gemini #inteligenciaartificial",
+    "tags": [
+      "mundial de truco",
+      "IA jugando truco",
+      "chatgpt",
+      "claude",
+      "gemini",
+      "grok",
+      "deepseek",
+      "siri",
+      "alexa",
+      "truco argentino",
+      "envido",
+      "vale cuatro",
+      "fase de grupos",
+      "humor argentino",
+      "animación 3D"
+    ],
+    "largo": true,
+    "playlist": "Partidos completos",
+    "desde": "2026-12-31",
+    "publish_at": "2026-12-31T22:00:00Z",
+    "comentario": "Ocho partidos, 16 personajes y una sola copa 🏆 ¿Quién gana el Mundial? ¿Y quién se queda afuera en la próxima fecha? 👇"
+  },
+  {
     "id": "HAIKU1",
     "archivo": "truco3d/canal/videos/HAIKU1.mp4",
     "titulo": "TRUCO! Sonnet 5.6 vs Haiku 5.5",
