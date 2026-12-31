@@ -50,4 +50,5 @@ def aplicar(M):
     try:
         import sys; sys.path.append(AQUI); from equipos import IAS; g["NOMBRE_LINDO"] = {k: next((v["dice"] for v in IAS.values() if v["nombre"] == M.CORTO[k]), M.CORTO[k]) for k in M.ORDEN}
     except ImportError: pass
+    g["fuente"] = lambda n, z: letra(int(z * (1.0 if n == "vt" else 0.95)), 500 if n in ("vt", "silk") else 800)
     g.update(panel=panel, subt=subt, resalte_puntos=resalte_puntos, aviso=lambda *a, **k: None)
