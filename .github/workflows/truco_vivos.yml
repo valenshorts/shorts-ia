@@ -1,7 +1,7 @@
 name: Truco (shorts vivos)
 # Shorts con el arranque de los que más pegaron (truco3d/duo/vivos.py). Se lanza cambiando truco3d/duo/vivos.txt:
 #   IDS="MUNDIAL1-C1 HAIKU1-M1"  PARTES=14   (trabajos de render por short)   DE="<corridas>" (toma los cuadros de ahí y rehace solo el montaje)
-# Deja mp4, jpg y control en la rama render-vivos-<TANDA>. No publica nada.
+# Cada short se monta apenas terminan sus partes (lo hace la última) y queda en el artefacto ss-<id>. No publica nada.
 on:
   push:
     branches: ["claude/**"]
@@ -29,23 +29,32 @@ jobs:
     name: render ${{ matrix.x.n }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
-    strategy: {fail-fast: false, max-parallel: 17, matrix: {x: "${{ fromJSON(needs.leer.outputs.lista) }}"}}
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {x: "${{ fromJSON(needs.leer.outputs.lista) }}"}}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/p4m3/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/p4m3/\n/demo/truco/sonidos/\n/fonts/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
       - name: Render
         run: |
           set -o pipefail; export SALIDA_R=$PWD/r; mkdir -p r; S=truco3d/duo/vivos.sh; f() { sed '/Saved/d;/CUEW/d'; }
-          case ${{ matrix.x.n }} in HAIKU1-*-0|P4-M3B-0) p=haiku1; case ${{ matrix.x.c }} in P4-M3B) p=p4m3; export MUNDIAL=1;; esac; VERT= PARTIDO=$p LUGAR=bodegon python3 truco3d/duo/partido.py demo/truco/$p/voces ret retratos | f; unset MUNDIAL; mkdir -p r/${{ matrix.x.c }}; cp ret/ret_*.png r/${{ matrix.x.c }}/;; esac          # las caritas de los paneles
-          $S ${{ matrix.x.c }} fondos ${{ matrix.x.k }} | f; ANCHO=900 MUESTRAS=12 $S ${{ matrix.x.c }} actores ${{ matrix.x.k }} | f; du -sh r
+          case ${{ matrix.x.n }} in HAIKU1-*-0|P4-M3B-0) p=haiku1; case ${{ matrix.x.c }} in P4-M3B) p=p4m3; export MUNDIAL=1;; esac; VERT= ANCHO=960 MUESTRAS=16 PARTIDO=$p LUGAR=bodegon python3 truco3d/duo/partido.py demo/truco/$p/voces ret retratos | f; unset MUNDIAL; mkdir -p r/${{ matrix.x.c }}; cp ret/ret_*.png r/${{ matrix.x.c }}/;; esac          # las caritas de los paneles
+          $S ${{ matrix.x.c }} fondos ${{ matrix.x.k }} | f; ANCHO=810 MUESTRAS=10 $S ${{ matrix.x.c }} actores ${{ matrix.x.k }} | f; du -sh r
       - uses: actions/upload-artifact@v4
-        with: {name: "vv-${{ matrix.x.n }}", path: r/, retention-days: 7, compression-level: 0}
+        with: {name: "vv-${{ matrix.x.n }}", path: r/, retention-days: 4, compression-level: 0}
+      - name: Montar si es la última parte
+        id: m
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ matrix.x.c }}"}
+        run: |
+          rm -rf r; N=${{ matrix.x.k }}; N=${N#*/}; T=$(for p in 1 2 3; do gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100&page=$p" --jq '.artifacts[].name'; done | grep -c "^vv-$ID-[0-9]*$" || true); echo "$ID: $T de $N partes"; [ "$T" -ge "$N" ] || exit 0
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null; bash truco3d/duo/vivos_montar.sh $ID $GITHUB_RUN_ID; echo listo=1 >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        if: steps.m.outputs.listo == '1'
+        with: {name: "ss-${{ matrix.x.c }}", path: s/, retention-days: 14, compression-level: 0, overwrite: true}
   montaje:
-    needs: [leer, render]
-    if: always() && !cancelled() && needs.leer.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    needs: leer
+    if: needs.leer.outputs.de != ''
     name: montar ${{ matrix.id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -56,23 +65,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - name: Montar
-        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ matrix.id }}"}
-        run: |
-          set -eo pipefail; export SALIDA_R=$PWD/r; mkdir -p r s; S=truco3d/duo/vivos.sh
-          for n in ${{ needs.leer.outputs.de || github.run_id }}; do gh run download $n -R ${{ github.repository }} -p "vv-$ID-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done
-          case $ID in HAIKU1-*) if [ ! -f r/$ID/ret_gpt_n.png ]; then for n in ${{ needs.leer.outputs.de }}; do gh run download $n -R ${{ github.repository }} -p "vv-HAIKU1-*-0" -D zz || true; done; cp $(find zz -name 'ret_*.png') r/$ID/ -f; fi;; esac
-          $S $ID probar; $S $ID montar; $S $ID portada; mv r/$ID/$ID.mp4 r/$ID/$ID.jpg s/
-          python3 truco3d/truco.py control s/$ID.mp4 --hoja s/problemas_$ID.jpg | tee s/control_$ID.txt || true
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash truco3d/duo/vivos_montar.sh ${{ matrix.id }} "${{ needs.leer.outputs.de }}"
       - uses: actions/upload-artifact@v4
-        with: {name: "ss-${{ matrix.id }}", path: s/, retention-days: 7, compression-level: 0}
-  guardar:
-    needs: [leer, montaje]
-    if: always() && !cancelled() && needs.montaje.result != 'skipped'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {pattern: "ss-*", path: sal, merge-multiple: true}
-      - run: |
-          cd sal && ls -la && git init -q -b render-vivos-${{ needs.leer.outputs.tanda }} && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Shorts vivos, tanda ${{ needs.leer.outputs.tanda }} (sin publicar)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-vivos-${{ needs.leer.outputs.tanda }}
+        with: {name: "ss-${{ matrix.id }}", path: s/, retention-days: 14, compression-level: 0}

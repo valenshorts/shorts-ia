@@ -1,6 +1,6 @@
 #!/bin/bash
 # Un paso de un short vivo: vivos.sh <id> <ver|probar|fondos|actores|algunos|cuadros|montar|portada> [arg]. Los cuadros van a $SALIDA_R/<id>.
-cd "$(dirname "$0")/../.."; I=$1; M=$2; A=${3:-0/1}
+cd "$(dirname "$0")/../.."; export FPS3D=${FPS3D:-60}; I=$1; M=$2; A=${3:-0/1}
 eval $(python3 - "$I" <<'P'
 import json, sys
 sys.path.insert(0, 'truco3d/mundial'); c = next(c for c in json.load(open('truco3d/duo/vivos.json')) if c['id'] == sys.argv[1]); p = c['partido']; print(f"export PARTIDO={p}")

@@ -742,7 +742,7 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
         d.rectangle(bx, outline=COL[k] + (255,), width=4)
     lz.alpha_composite(con_alfa(ico, 0.45) if afuera and act != k else ico, (int(xi), int(y0)))
     texto_borde(d, (xt, y0 + 9 + dyl), lab, f, (COL[k] + (110,)) if afuera and act != k else (COL[k] + (255,)), borde=2)
-    texto_borde(d, (xt + tw1, y0 + 6 + dyl), lab_n, f2, (235, 235, 235, 110 if afuera and act != k else 235), borde=2)
+    texto_borde(d, (xt + tw1, y0 + 6 + dyl), lab_n, f2, tuple(COL[k][:3]) + (110 if afuera and act != k else 255,), borde=2)          # 31/12 (Valentín): el nombre de cada IA con su color, no blanco
     if hab and hab != "PIENSA":
         if act == k:
             assert bx[0] <= xp_slot and xp_slot + PARL_W <= bx[2], f"parlante fuera del recuadro de {k}"

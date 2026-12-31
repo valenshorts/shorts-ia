@@ -27,7 +27,7 @@ def aplicar(M):
     def panel(lz, k, s, t, quedan, act, hab, pop=None):
         z = g["medidas"](s["mano_n"]); CP, SEP = z["cp"], z["sep"]; x0, y0, w = g["caja_panel"](k, s["mano_n"]); izq = g["PANEL"][k][0] == "izq"; yc = y0 + z["yc"]; vivo = act is None or act == k
         nom = M.CORTO[k]; f = g["fuente"]("silkb", 26); d = ImageDraw.Draw(lz)          # 31/12 (Valentín): el nombre, con la misma letra que los textos de los puntos
-        g["texto_borde"](d, (x0 if izq else x0 + w - d.textlength(nom, font=f), y0 + z["ico"] / 2 - 14), nom, f, (255, 255, 255, 255) if vivo else (176, 182, 196, 255), borde=3)
+        g["texto_borde"](d, (x0 if izq else x0 + w - d.textlength(nom, font=f), y0 + z["ico"] / 2 - 14), nom, f, tuple(int(v * (1 if vivo else 0.74)) for v in M.COL[k][:3]) + (255,), borde=3)          # 31/12 (Valentín): el nombre, con el color de su personaje
         cs = [c for c in M.MANOS[s["mano_n"]]["cartas"][k] if c in quedan]
         for i, c in enumerate(cs):
             x = x0 + i * (CP + SEP) if izq else x0 + w - (len(cs) - i) * (CP + SEP) + SEP; im = g["carta"](c, CP) if vivo else g["tono"](c, CP, 0.55)

@@ -20,6 +20,7 @@ if not os.environ.get("LUGAR"): os.environ["LUGAR"] = getattr(sys.modules["guion
 import interfaz; interfaz.aplicar(M)          # paneles, subtítulos, libreta y carteles: los del pica pica de a 6
 import numpy as np
 from animar import Actor, FPS, MIRAR, revisar_cabeza, suave
+FPS = int(os.environ.get("FPS3D", FPS))          # 31/12: los próximos videos van renderizados a 60 de verdad (FPS3D=60)
 
 SEGS, TOTAL, P = M.SEGS, M.TOTAL, M.P
 OTRO = {"claude": "gpt", "gpt": "claude"}

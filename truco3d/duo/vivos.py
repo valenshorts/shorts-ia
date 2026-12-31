@@ -27,6 +27,7 @@ def toma_exacta(x):
 
 FRIO = next(s for s in M.SEGS if abs(s["t0"] - toma_exacta(C["frio"])) < 1e-6); QUIEN = FRIO["quien"]
 F0, F1 = FRIO["t0"], min(FRIO["t1"], C.get("frio_a", 1e9))
+X.ACT[QUIEN].grito = (FRIO["voz0"], FRIO["voz0"] + FRIO["dv"]) if "voz0" in FRIO else None          # el canto del arranque, con la cara más jugada
 TRAMOS = [(toma_exacta(a), toma_exacta(b)) for a, b in C["tramos"]]
 PIEZAS = [(F0, F1, "frio")] + [(a, b, "mano") for a, b in TRAMOS]
 nf = lambda t: int(round(t * M.FPS))

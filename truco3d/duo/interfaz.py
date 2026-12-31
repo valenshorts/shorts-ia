@@ -41,7 +41,7 @@ def aplicar(M):
     for m in M.P["manos"]: m.setdefault("act", list(M.ORDEN))
     g["con_giro"] = lambda n: True
     gb = g["ganador_baza"]; g["ganador_baza"] = lambda bz: gb(bz) if len(bz) > 1 else ({v[0]: e for e, v in M.EQUIPOS.items()}[bz[0][0]], bz[0][0])      # una sola tirada: va ganando
-    g["NOMBRE_REAL"] = {k: M.CORTO[k].title() for k in M.ORDEN}         # "EL PROFE (Opus 5.6)", como "EL CALCULADOR (Claude)"
+    g["NOMBRE_REAL"] = {k: M.CORTO[k].title().replace("Chatgpt", "ChatGPT") for k in M.ORDEN}         # "EL PROFE (Opus 5.6)", como "EL CALCULADOR (Claude)"
     for x in MEDIDAS: exec(c[x], g)
     g["PANEL"] = {"claude": ("izq", F), "gpt": ("der", F)}
     g["_fc"].clear(); g["_ico"].clear()                                 # la letra gorda del a 6 (en la otra el 4 parece un 9)
