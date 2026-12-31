@@ -346,6 +346,7 @@ def controlar(ep, G=None):
     largo = lambda i: len(JUG[i]["manos"]); fecha = [x["id"] for x in M["partidos"] if x["fecha"] == G.FECHA]
     import clasificados; fase = [x for x in M["partidos"] if x["fecha"] == G.FECHA]; R0 = {k: v for k, v in R.items() if not any(x["id"] == k for x in fase)}          # quién puede estar: 31/12, "Claude no pasó a cuartos y vos pusiste a Claude"
     [MAL.append(("partidos de la fase", f)) for f in clasificados.fallas(G.FECHA, [(x["uno"], x["dos"]) for x in fase], M, R0)]
+    import portada; MAL += [("portada", *f) for f in portada.fallas(G, M)]          # 31/12: "Ocho partidos" en la portada de la final
     if getattr(G, "MESAS", None): [MAL.append(("mesas del guion", f)) for f in clasificados.fallas(G.FECHA, G.MESAS, M, R0)]
     vivos = {k for p in clasificados.cruces(G.FECHA, M, R0) or [] for k in p}
     for c, D in G.CLIPS.items():
@@ -473,6 +474,9 @@ def probar():
     if os.path.exists(f"{AQUI}/guion_ep6.py"):
         e6 = "guion_ep6"; b6 = {repr(x) for x in con(e6, lambda G: None)}
         caso("campeón equivocado", "no es el campeón|no gana", D("F1_26", 7, "¡Ganó Grok! Treinta a veintidós. ¡Copilot es el campeón del Mundial de Truco!", "relato"), e6, b6); caso("invicto de más", "no ganó esos", lambda G: G.ORDEN[-1][2]["relato"].__setitem__(0, "Ganó los siete partidos que jugó."), e6, b6)
+    if os.path.exists(f"{AQUI}/guion_ep6.py"):
+        viejo = lambda txt: (lambda G: setattr(G, "RESUMEN", txt)); caso("portada de la final con ocho partidos", "otra cantidad de partidos", viejo("Ocho partidos a 30 al mismo tiempo, en la cancha. Se ven 13 manos: cómo arranca cada partido."), e6, b6)
+        caso("portada con otra cantidad de manos", "otra cantidad de manos", viejo("Un solo partido a 30, en la cancha. Se ven 14 manos."), e6, b6); caso("título de otra fecha", "título no es", lambda G: setattr(G, "TITULO", "Episodio 5: las semifinales"), e6, b6)
     print(sum(OKS), "de", len(OKS)); return all(OKS)
 
 
