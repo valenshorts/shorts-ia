@@ -6713,6 +6713,32 @@
     "solo_youtube": true
   },
   {
+    "id": "270",
+    "title": "La lombriz solitaria mide diez metros y se embaraza sola",
+    "yt_title": "La solitaria no está sola 🪱",
+    "narration": "La tenia del ganado (Taenia saginata) mide de 4 a 12 metros y llega a 25. No tiene boca ni sistema digestivo: absorbe por la piel. Tiene de 1.000 a 2.000 segmentos, cada uno con los dos sexos, que se sueltan y salen por el ano. Se contagia comiendo carne vacuna cruda o poco cocida y puede durar hasta 25 años. Fuentes: CDC, Animal Diversity Web y Wikipedia.",
+    "scenes": [
+      {
+        "image": "cartoon lombriz solitaria"
+      }
+    ],
+    "tags": [
+      "animales",
+      "parasitos",
+      "tenia",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "diez",
+      "metros"
+    ],
+    "question": "¿Jugoso o cocido? 🥩",
+    "tiktok": "Este bicho no tiene boca, vive de tu almuerzo y se embaraza solo 🪱 Todo por no esperar el asado. ¿Vos cómo pedís el bife? #parasitos #asado #biologia #datoscuriosos #boludatos",
+    "desde": "2027-01-10",
+    "estructura": "prontuario"
+  },
+  {
     "id": "171",
     "title": "El koala de bebé come caca de su mamá",
     "yt_title": "El koala de bebé come caca de su mamá 🐨",
