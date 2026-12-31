@@ -706,12 +706,12 @@ def panel(lz, k, s, t, quedan, act, hab, pop=None):
     CP, SEP = g_["cp"], g_["sep"]
     x0, y0, w = caja_panel(k, s["mano_n"])
     lado = PANEL[k][0]
-    f = fuente("silkb", 18 if VERT else 20)
+    f = fuente("silkb", globals().get("TAM_NOMBRE", 18) if VERT else 20)
     lab = APODO[k]
     ico = icono(k, g_["ico"])
     # 23/12 (Valentín): al lado del apodo, el nombre entre paréntesis, chiquito, para que la gente se oriente
     f2 = fuente("vt", 26 if VERT else 28)          # esta letra tiene minúsculas: "(Claude)"
-    lab_n = f" ({NOMBRE_REAL[k]})"
+    lab_n = f" ({NOMBRE_REAL[k]})" if NOMBRE_REAL[k] else ""
     tw1 = d.textlength(lab, font=f)
     tw = tw1 + d.textlength(lab_n, font=f2)
     if lado == "izq":
@@ -1013,15 +1013,15 @@ def subt(lz, s, t, etiqueta=True, y1=None):
     a = ease((t - s["t0"]) / 0.12)
     if etiqueta and q != "narrador":
         verbo = habla_de(s, t) or ("PIENSA" if s.get("piensa") else "HABLA")
-        fl = fuente("silkb", 20)
+        fl = fuente("silkb", globals().get("TAM_QUIEN", 20))
         lab1, lab2 = APODO[q], f" - {verbo}"
         if s.get("a") and not s.get("piensa"):
             ap = APODO[s["a"]]
             lab2 = " LE HABLA " + ("AL " + ap[3:] if ap.startswith("EL ") else "A " + ap)
         tw = d.textlength(lab1 + lab2, font=fl)
-        xl, yl = CX_SUBT - tw / 2, y0 - 30
-        texto_borde(d, (xl, yl), lab1, fl, COL[q] + (int(255 * a),), borde=2)
-        texto_borde(d, (xl + d.textlength(lab1, font=fl), yl), lab2, fl, (255, 255, 255, int(255 * a)), borde=2)
+        xl, yl = CX_SUBT - tw / 2, y0 - 10 - fl.size - (3 if "TAM_QUIEN" in globals() else 0)
+        texto_borde(d, (xl, yl), lab1, fl, COL[q] + (int(255 * a),), borde=4 if "TAM_QUIEN" in globals() else 2)
+        texto_borde(d, (xl + d.textlength(lab1, font=fl), yl), lab2, fl, (255, 255, 255, int(255 * a)), borde=4 if "TAM_QUIEN" in globals() else 2)
     for j, (k0, ln) in enumerate(mostrar):
         n = max(0, min(len(ln), vis - k0))
         if n <= 0:
@@ -1530,7 +1530,7 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     eq = s["eq"]
     col = COL[EQUIPOS[eq][0]]
     # oscuro alrededor, con el anotador a la vista
-    capa = Image.new("RGBA", (W, H), (0, 0, 0, int(150 * k)))
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, int((0 if "SIN_OSCURO" in globals() else 150) * k)))
     ImageDraw.Draw(capa).rectangle((AX - 14, AY - 10, AX + AW + 14, AY + AH + 14), fill=(0, 0, 0, 0))
     lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(10)))
     pul = 0.5 + 0.5 * math.sin((t - a) * 7)
@@ -1548,7 +1548,8 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     d = ImageDraw.Draw(ov)
     dx = 40 * (1 - ease(tl / 0.3))
     xr = AX - 30 + dx
-    f1, f2, f3 = fuente("silkb", 76), fuente("silkb", 26), fuente("silk", 28)
+    b1, b2, b3 = globals().get("TAM_MAS", (76, 26, 28)); gr = b1 > 76
+    f1, f2, f3 = fuente("silkb", b1), fuente("silkb", b2), fuente("silk", b3)
     t1 = f"+{s['suma']}"
     t2 = NOM_EQ[eq]
     # 19/12 (Valentín): se tiene que distinguir si fue querido o no ("FALTA ENVIDO NO QUERIDA", "TRUCO NO QUERIDO")
@@ -1556,8 +1557,9 @@ def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
     if VERT:     # el anotador está a la izquierda: el texto va a su derecha
         xl, yl = AX + AW + 34 - dx, AY + 300          # 25/12: abajo de las cartas jugadas, que si no las pisa
         texto_borde(d, (xl, yl), t1, f1, col + (int(255 * al),), borde=5)
-        texto_borde(d, (xl, yl + 100), t2, f2, (255, 255, 255, int(255 * al)), borde=3)
-        texto_borde(d, (xl, yl + 140), t3, f3, (255, 236, 140, int(255 * al)), borde=3)
+        while gr and d.textlength(t3, font=f3) > 800 - xl: f3 = fuente("silk", f3.size - 1)
+        texto_borde(d, (xl, yl + (134 if gr else 100)), t2, f2, (255, 255, 255, int(255 * al)), borde=4 if gr else 3)
+        texto_borde(d, (xl, yl + (182 if gr else 140)), t3, f3, (255, 236, 140, int(255 * al)), borde=4 if gr else 3)
         return
     texto_borde(d, (xr - d.textlength(t1, font=f1), AY + 60), t1, f1, col + (int(255 * al),), borde=5)
     texto_borde(d, (xr - d.textlength(t2, font=f2), AY + 160), t2, f2, (255, 255, 255, int(255 * al)), borde=3)

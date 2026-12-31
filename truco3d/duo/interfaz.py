@@ -163,3 +163,19 @@ def una_letra(M, escala=1.5):
 
     def texto_borde(d, xy, txt, f, fill, borde=3, sombra=True): return _tb(d, (xy[0], xy[1] - getattr(f, "sube", 0)), txt, f, fill, borde, sombra)
     g["fuente"], g["texto_borde"] = fuente, texto_borde
+
+
+def leible(M):
+    """31/12: que se lea en un celular. Los nombres van solos (sin apodo), grandes y con el color de cada uno aclarado hasta que se despegue del fondo azul."""
+    def claro(c, meta=158):
+        c = [float(v) for v in c[:3]]; L = lambda q: 0.2126 * q[0] + 0.7152 * q[1] + 0.0722 * q[2]
+        while L(c) < meta: c = [v + (255 - v) * 0.06 for v in c]
+        return tuple(int(v) for v in c)
+    for k in M.ORDEN: M.COL[k] = claro(M.COL[k])
+    M.APODO.update({k: M.CORTO[k] for k in M.ORDEN}); M.__dict__["NOMBRE_REAL"] = {k: "" for k in M.ORDEN}; M.__dict__["TAM_NOMBRE"], M.__dict__["TAM_QUIEN"], M.__dict__["TAM_LIMPIO"] = 26, 31, 34; M.__dict__["TAM_MAS"] = (124, 42, 38)
+    med = M.medidas
+    def medidas(n=None):
+        d = dict(med(n))
+        if d["cp"] == 84: d["cp"] = 116
+        return d
+    M.medidas = M.__dict__["medidas"] = medidas

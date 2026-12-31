@@ -60,6 +60,7 @@ class Actor:
         self.incl, self.giro = Pista(2.0), Pista(0.0)
         self.expr = {n: Pista(v) for n, v in dict(ceja=0.1, ceja_izq=0, frunce=0, entrecierra=0.15, sorpresa=0, sonrisa=0.12, lado=0, roll=0).items()}
         self.habla, self.acentos, self.guinos, self.manos, self.cartas = [], [], [], {"der": [], "izq": []}, []
+        self.caras = []            # [((t0, t1), {gestos})]
         self.grito = None          # (t0, t1): el canto con el que arranca un short vivo, con la cara más jugada
         self.fase = self.rng.uniform(0, 6.28, 12); self.donde = [(0.0, mira)]
         t = self.rng.uniform(0.8, 2.6); self.parp = []
@@ -121,8 +122,11 @@ class Actor:
             elif 0.075 <= u < 0.105: pp = 1.0
             elif 0.105 <= u < 0.25: pp = max(pp, 1 - suave((u - 0.105) / 0.145))
         ab, an = self._emb(t); aire = math.sin(2 * math.pi * t / 3.9 + f[6]); inc = float(self.incl(t)) + 0.22 * aire
-        if self.grito and self.grito[0] - 0.12 < t < self.grito[1] + 0.25:
-            g = suave((t - self.grito[0] + 0.12) / 0.14) * (1 - suave((t - self.grito[1] + 0.05) / 0.3)); ab = min(1.0, ab * (1 + 0.5 * g)); inc += 3.5 * g; e["ceja"] += 0.55 * g; e["sorpresa"] = max(e["sorpresa"], 0.45 * g); e["entrecierra"] *= 1 - g
+        en = lambda v, e_=0.14, s_=0.3: suave((t - v[0] + 0.12) / e_) * (1 - suave((t - v[1] + 0.05) / s_)) if v and v[0] - 0.12 < t < v[1] + 0.25 else 0.0
+        g = en(self.grito)
+        if g: ab = min(1.0, max(ab * (1 + 0.6 * g), 0.45 * g * (self.grito[0] - 0.12 < t < self.grito[0] + 0.16))); inc += 6.0 * g; e["ceja"] = e["ceja"] * (1 - g) - 0.35 * g; e["frunce"] = max(e["frunce"], 1.05 * g); e["sorpresa"] *= 1 - g; e["sonrisa"] = min(e["sonrisa"], 0.2); e["entrecierra"] *= 1 - g; e["ceja_izq"] *= 1 - g
+        for v, cara in self.caras:          # 31/12, shorts vivos: la cara fija de un plano suelto (pillo, hundido), sin hablar
+            if v[0] <= t <= v[1]: ab = 0.0; e.update(cara); y += cara.get("yaw", 0); p += cara.get("pitch", 0); inc += cara.get("inc", 0)
         sac = 0.7 * math.sin(math.floor(t * 1.3 + f[7]) * 12.9898)        # microsaltos de los ojos
         return dict(yaw=y, pitch=p, roll=r, mira=(max(-26, min(26, oy - y + sac)), max(-16, min(20, -(op - p)))), parp=pp, incl=inc, giro=float(self.giro(t)), aire=aire,
                     ceja=e["ceja"] + 0.25 * ab, ceja_izq=e["ceja_izq"], frunce=e["frunce"], entrecierra=e["entrecierra"], sorpresa=e["sorpresa"],

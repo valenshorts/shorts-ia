@@ -1,28 +1,684 @@
 [
- {"id": "MUNDIAL1-C1", "partido": "m_C1_3", "frio": 14.75, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[4.77, 30.88]], "gancho": ["MIRÁ LO QUE", "TENÍA GUARDADO"], "cierre": "¿VOS QUERÍAS EL VALE CUATRO?", "donde": "EPISODIO 1 COMPLETO", "portada": ["VALE CUATRO", "Y TENÍA ESTO"]},
- {"id": "MUNDIAL1-D2", "partido": "m_D2_5", "frio": 12.48, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[3.02, 24.92]], "gancho": ["LA CALLADITA", "SE ANIMÓ"], "cierre": "¿VOS QUERÍAS EL VALE CUATRO?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LA CALLADITA", "SE ANIMÓ"]},
- {"id": "MUNDIAL1-C2", "partido": "m_C2_15", "frio": 9.87, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[3.17, 24.57]], "gancho": ["SE DEFINE EN", "LA ÚLTIMA CARTA"], "cierre": "¿VOS LO VEÍAS VENIR?", "donde": "EPISODIO 1 COMPLETO", "portada": ["VALE CUATRO", "EN LA ÚLTIMA"]},
- {"id": "MUNDIAL1-B2", "partido": "m_B2_20", "frio": 21.12, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[3.15, 31.43]], "gancho": ["LE CANTÓ", "TODO JUNTO"], "cierre": "¿VOS QUERÍAS EL VALE CUATRO?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LE CANTÓ", "TODO JUNTO"]},
- {"id": "MUNDIAL1-A2", "partido": "m_A2_2", "frio": 11.55, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[2.87, 25.53]], "gancho": ["¿SE BANCA", "EL VALE CUATRO?"], "cierre": "¿VOS TE IBAS AL MAZO?", "donde": "EPISODIO 1 COMPLETO", "portada": ["VALE CUATRO", "Y SE FUE"]},
- {"id": "MUNDIAL1-D1", "partido": "m_D1_17", "frio": 2.87, "canto": ["¡ENVIDO!"], "tramos": [[2.87, 23.62]], "gancho": ["CANTÓ ENVIDO", "CON CERO"], "cierre": "¿VOS LO PESCABAS?", "donde": "EPISODIO 1 COMPLETO", "portada": ["CANTÓ ENVIDO", "CON CERO"]},
- {"id": "MUNDIAL1-C2B", "partido": "m_C2_24", "frio": 3.68, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[2.87, 24.02]], "gancho": ["TIENE CUATRO", "DE TANTO"], "cierre": "¿VOS QUERÍAS LA FALTA?", "donde": "EPISODIO 1 COMPLETO", "portada": ["FALTA ENVIDO", "CON CUATRO"]},
- {"id": "MUNDIAL1-B1", "partido": "m_B1_1", "frio": 4.1, "canto": ["¡REAL", "ENVIDO!"], "tramos": [[2.93, 22.72]], "gancho": ["29 CONTRA 30"], "cierre": "¿VOS QUERÍAS CON 29?", "donde": "EPISODIO 1 COMPLETO", "portada": ["PERDIÓ", "CON 29"]},
- {"id": "MUNDIAL1-A2B", "partido": "m_A2_23", "frio": 7.5, "canto": ["¡REAL", "ENVIDO!"], "tramos": [[3.97, 24.2]], "gancho": ["LOS DOS", "TIENEN 29"], "cierre": "¿QUIÉN GANA SI SON IGUALES?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LOS DOS", "TENÍAN 29"]},
- {"id": "MUNDIAL1-A1", "partido": "m_A1_21", "frio": 7.92, "canto": ["¡REAL", "ENVIDO!"], "tramos": [[3.88, 30.08]], "gancho": ["CLAUDE TIENE 30"], "cierre": "¿VOS QUERÍAS CON 30?", "donde": "EPISODIO 1 COMPLETO", "portada": ["CLAUDE CAYÓ", "CON 30"]},
- {"id": "MUNDIAL1-B1B", "partido": "m_B1_33", "frio": 5.27, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[4.33, 23.68]], "gancho": ["LOS DOS A", "PUNTO DE GANAR"], "cierre": "¿VOS LA QUERÍAS?", "donde": "EPISODIO 1 COMPLETO", "portada": ["PERDIÓ", "POR UNO"]},
- {"id": "MUNDIAL1-C1B", "partido": "m_C1_21", "frio": 5.57, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[4.4, 36.25]], "gancho": ["CHATGPT PIERDE", "14 A 29"], "cierre": "¿VOS QUERÍAS LA FALTA?", "donde": "EPISODIO 1 COMPLETO", "portada": ["CHATGPT", "SE LA JUGÓ"]},
- {"id": "MUNDIAL1-A1B", "partido": "m_A1_28", "frio": 4.78, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[3.62, 24.43]], "gancho": ["CLAUDE TIENE", "SEIS DE TANTO"], "cierre": "¿VOS QUERÍAS LA FALTA?", "donde": "EPISODIO 1 COMPLETO", "portada": ["CLAUDE QUISO", "CON SEIS"]},
- {"id": "MUNDIAL1-D2B", "partido": "m_D2_30", "frio": 9.67, "canto": ["¡QUIERO", "RETRUCO!"], "tramos": [[3.92, 24.72]], "gancho": ["LA TÍA TIENE", "EL ANCHO"], "cierre": "¿VOS QUERÍAS EL RETRUCO?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LA TÍA TENÍA", "EL ANCHO"]},
- {"id": "MUNDIAL1-D2C", "partido": "m_D2_32", "frio": 3.88, "canto": ["¡ENVIDO!"], "tramos": [[3.88, 21.43]], "gancho": ["28 IGUALES", "LA ÚLTIMA MANO"], "cierre": "¿VOS LO CANTABAS?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LO DIO VUELTA", "AL FINAL"]},
- {"id": "MUNDIAL1-B2B", "partido": "m_B2_25", "frio": 2.87, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[2.87, 17.05]], "gancho": ["SIETE CONTRA", "CUATRO"], "cierre": "¿VOS CANTABAS CON SIETE?", "donde": "EPISODIO 1 COMPLETO", "portada": ["FALTA ENVIDO", "CON SIETE"]},
- {"id": "MUNDIAL1-D1B", "partido": "m_D1_28", "frio": 3.32, "canto": ["¡FALTA", "ENVIDO!"], "tramos": [[3.32, 19.27]], "gancho": ["LA QUISO CON", "UNO DE TANTO"], "cierre": "¿VOS LA QUERÍAS?", "donde": "EPISODIO 1 COMPLETO", "portada": ["LA QUISO", "CON UNO"]},
- {"id": "MUNDIAL1-A1C", "partido": "m_A1_5", "frio": 4.08, "canto": ["¡TRUCO!"], "tramos": [[4.08, 20.37]], "gancho": ["CLAUDE TIENE 33"], "cierre": "¿CÓMO COBRÁS UN 33?", "donde": "EPISODIO 1 COMPLETO", "portada": ["33 DE TANTO", "PARA UN PUNTO"]},
- {"id": "HAIKU1-M8", "partido": "haiku1", "lugar": "bodegon", "frio": 275.58, "canto": ["¡REAL", "ENVIDO!"], "tramos": [[267.25, 287.98]], "gancho": ["¡PARÁ AHÍ!"], "cierre": "¿VOS QUERÍAS CON 21?", "portada": ["¡PARÁ AHÍ!", "REAL ENVIDO"]},
- {"id": "HAIKU1-M1", "partido": "haiku1", "lugar": "bodegon", "frio": 37.32, "canto": ["¡QUIERO", "RETRUCO!"], "tramos": [[18.13, 55.03]], "gancho": ["TIENE LOS", "DOS ANCHOS"], "cierre": "¿VOS TE LO CREÍAS?", "portada": ["LE TENDIÓ", "LA TRAMPA"]},
- {"id": "HAIKU1-M6", "partido": "haiku1", "lugar": "bodegon", "frio": 216.22, "canto": ["¡TRUCO!"], "tramos": [[203.12, 225.2]], "gancho": ["PURA MENTIRA"], "cierre": "¿VOS LE CREÍAS?", "portada": ["TRUCO CON", "PURO HUMO"]},
- {"id": "HAIKU1-M3", "partido": "haiku1", "lugar": "bodegon", "frio": 105.02, "canto": ["¡TRUCO!"], "tramos": [[87.65, 127.43]], "gancho": ["TIENE 31", "Y NADA MÁS"], "cierre": "¿VOS QUERÍAS EL TRUCO?", "portada": ["31 DE TANTO", "Y NADA MÁS"]},
- {"id": "HAIKU1-M5", "partido": "haiku1", "lugar": "bodegon", "frio": 170.5, "canto": ["¡TRUCO!"], "tramos": [[155.4, 190.87]], "gancho": ["¿Y SI TIENE", "EL ANCHO?"], "cierre": "¿VOS LO QUERÍAS?", "portada": ["GASTÓ", "EL ANCHO"]},
- {"id": "HAIKU1-M4", "partido": "haiku1", "lugar": "bodegon", "frio": 143.92, "canto": ["¡TRUCO!"], "tramos": [[130.18, 152.65]], "gancho": ["SE GUARDÓ", "EL ANCHO"], "cierre": "¿VOS LO QUERÍAS?", "portada": ["SE GUARDÓ", "EL ANCHO"]},
- {"id": "HAIKU1-M9", "partido": "haiku1", "lugar": "bodegon", "frio": 299.95, "canto": ["¡ENVIDO!"], "tramos": [[295.12, 320.1]], "gancho": ["CON ESTO", "GANA EL PARTIDO"], "cierre": "¿VOS QUERÍAS CON 23?", "portada": ["ENVIDO PARA", "GANARLO TODO"]},
- {"id": "P4-M3B", "partido": "p4m3", "lugar": "bodegon", "ias": "claude-gpt", "frio": 21.07, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[2.75, 37.38]], "gancho": ["LE RETRUCÓ", "CON DOS DOSES"], "cierre": "¿VOS RETRUCABAS CON DOS DOSES?", "portada": ["VALE CUATRO", "CON DOS BRAVAS"]}
+ {
+  "id": "MUNDIAL1-C1",
+  "partido": "m_C1_3",
+  "frio": 14.75,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    4.77,
+    30.88
+   ]
+  ],
+  "gancho": [
+   "MIRÁ LO QUE",
+   "TENÍA GUARDADO"
+  ],
+  "cierre": "¿VOS QUERÍAS EL VALE CUATRO?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "VALE CUATRO",
+   "Y TENÍA ESTO"
+  ],
+  "secreto": {
+   "de": "gpt",
+   "cartas": [
+    "1e"
+   ],
+   "texto": [
+    "TIENE",
+    "LA CARTA",
+    "MÁS ALTA"
+   ]
+  },
+  "otro": [
+   "EL OTRO NO",
+   "LO SABE"
+  ],
+  "carteles": {
+   "18.72": {
+    "cartas": [
+     "1b"
+    ],
+    "texto": [
+     "TIENE LA",
+     "2.ª MÁS ALTA"
+    ]
+   },
+   "25.3": {
+    "texto": [
+     "1 A 1:",
+     "LA ÚLTIMA GANA"
+    ]
+   }
+  },
+  "corta": {
+   "16.13": {
+    "dura": 1.0,
+    "texto": "¡Vale cuatro!"
+   }
+  },
+  "remate": 26.32,
+  "relato_remate": 28.12,
+  "pregunta": [
+   "¿VOS",
+   "QUERÍAS?"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-D2",
+  "partido": "m_D2_5",
+  "frio": 12.48,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    3.02,
+    24.92
+   ]
+  ],
+  "gancho": [
+   "LA CALLADITA",
+   "SE ANIMÓ"
+  ],
+  "cierre": "¿VOS QUERÍAS EL VALE CUATRO?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LA CALLADITA",
+   "SE ANIMÓ"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-C2",
+  "partido": "m_C2_15",
+  "frio": 9.87,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    3.17,
+    24.57
+   ]
+  ],
+  "gancho": [
+   "SE DEFINE EN",
+   "LA ÚLTIMA CARTA"
+  ],
+  "cierre": "¿VOS LO VEÍAS VENIR?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "VALE CUATRO",
+   "EN LA ÚLTIMA"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-B2",
+  "partido": "m_B2_20",
+  "frio": 21.12,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    3.15,
+    31.43
+   ]
+  ],
+  "gancho": [
+   "LE CANTÓ",
+   "TODO JUNTO"
+  ],
+  "cierre": "¿VOS QUERÍAS EL VALE CUATRO?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LE CANTÓ",
+   "TODO JUNTO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-A2",
+  "partido": "m_A2_2",
+  "frio": 11.55,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    2.87,
+    25.53
+   ]
+  ],
+  "gancho": [
+   "¿SE BANCA",
+   "EL VALE CUATRO?"
+  ],
+  "cierre": "¿VOS TE IBAS AL MAZO?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "VALE CUATRO",
+   "Y SE FUE"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-D1",
+  "partido": "m_D1_17",
+  "frio": 2.87,
+  "canto": [
+   "¡ENVIDO!"
+  ],
+  "tramos": [
+   [
+    2.87,
+    23.62
+   ]
+  ],
+  "gancho": [
+   "CANTÓ ENVIDO",
+   "CON CERO"
+  ],
+  "cierre": "¿VOS LO PESCABAS?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "CANTÓ ENVIDO",
+   "CON CERO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-C2B",
+  "partido": "m_C2_24",
+  "frio": 3.68,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    2.87,
+    24.02
+   ]
+  ],
+  "gancho": [
+   "TIENE CUATRO",
+   "DE TANTO"
+  ],
+  "cierre": "¿VOS QUERÍAS LA FALTA?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "FALTA ENVIDO",
+   "CON CUATRO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-B1",
+  "partido": "m_B1_1",
+  "frio": 4.1,
+  "canto": [
+   "¡REAL",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    2.93,
+    22.72
+   ]
+  ],
+  "gancho": [
+   "29 CONTRA 30"
+  ],
+  "cierre": "¿VOS QUERÍAS CON 29?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "PERDIÓ",
+   "CON 29"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-A2B",
+  "partido": "m_A2_23",
+  "frio": 7.5,
+  "canto": [
+   "¡REAL",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    3.97,
+    24.2
+   ]
+  ],
+  "gancho": [
+   "LOS DOS",
+   "TIENEN 29"
+  ],
+  "cierre": "¿QUIÉN GANA SI SON IGUALES?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LOS DOS",
+   "TENÍAN 29"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-A1",
+  "partido": "m_A1_21",
+  "frio": 7.92,
+  "canto": [
+   "¡REAL",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    3.88,
+    30.08
+   ]
+  ],
+  "gancho": [
+   "CLAUDE TIENE 30"
+  ],
+  "cierre": "¿VOS QUERÍAS CON 30?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "CLAUDE CAYÓ",
+   "CON 30"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-B1B",
+  "partido": "m_B1_33",
+  "frio": 5.27,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    4.33,
+    23.68
+   ]
+  ],
+  "gancho": [
+   "LOS DOS A",
+   "PUNTO DE GANAR"
+  ],
+  "cierre": "¿VOS LA QUERÍAS?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "PERDIÓ",
+   "POR UNO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-C1B",
+  "partido": "m_C1_21",
+  "frio": 5.57,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    4.4,
+    36.25
+   ]
+  ],
+  "gancho": [
+   "CHATGPT PIERDE",
+   "14 A 29"
+  ],
+  "cierre": "¿VOS QUERÍAS LA FALTA?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "CHATGPT",
+   "SE LA JUGÓ"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-A1B",
+  "partido": "m_A1_28",
+  "frio": 4.78,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    3.62,
+    24.43
+   ]
+  ],
+  "gancho": [
+   "CLAUDE TIENE",
+   "SEIS DE TANTO"
+  ],
+  "cierre": "¿VOS QUERÍAS LA FALTA?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "CLAUDE QUISO",
+   "CON SEIS"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-D2B",
+  "partido": "m_D2_30",
+  "frio": 9.67,
+  "canto": [
+   "¡QUIERO",
+   "RETRUCO!"
+  ],
+  "tramos": [
+   [
+    3.92,
+    24.72
+   ]
+  ],
+  "gancho": [
+   "LA TÍA TIENE",
+   "EL ANCHO"
+  ],
+  "cierre": "¿VOS QUERÍAS EL RETRUCO?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LA TÍA TENÍA",
+   "EL ANCHO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-D2C",
+  "partido": "m_D2_32",
+  "frio": 3.88,
+  "canto": [
+   "¡ENVIDO!"
+  ],
+  "tramos": [
+   [
+    3.88,
+    21.43
+   ]
+  ],
+  "gancho": [
+   "28 IGUALES",
+   "LA ÚLTIMA MANO"
+  ],
+  "cierre": "¿VOS LO CANTABAS?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LO DIO VUELTA",
+   "AL FINAL"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-B2B",
+  "partido": "m_B2_25",
+  "frio": 2.87,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    2.87,
+    17.05
+   ]
+  ],
+  "gancho": [
+   "SIETE CONTRA",
+   "CUATRO"
+  ],
+  "cierre": "¿VOS CANTABAS CON SIETE?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "FALTA ENVIDO",
+   "CON SIETE"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-D1B",
+  "partido": "m_D1_28",
+  "frio": 3.32,
+  "canto": [
+   "¡FALTA",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    3.32,
+    19.27
+   ]
+  ],
+  "gancho": [
+   "LA QUISO CON",
+   "UNO DE TANTO"
+  ],
+  "cierre": "¿VOS LA QUERÍAS?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "LA QUISO",
+   "CON UNO"
+  ]
+ },
+ {
+  "id": "MUNDIAL1-A1C",
+  "partido": "m_A1_5",
+  "frio": 4.08,
+  "canto": [
+   "¡TRUCO!"
+  ],
+  "tramos": [
+   [
+    4.08,
+    20.37
+   ]
+  ],
+  "gancho": [
+   "CLAUDE TIENE 33"
+  ],
+  "cierre": "¿CÓMO COBRÁS UN 33?",
+  "donde": "EPISODIO 1 COMPLETO",
+  "portada": [
+   "33 DE TANTO",
+   "PARA UN PUNTO"
+  ]
+ },
+ {
+  "id": "HAIKU1-M8",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 275.58,
+  "canto": [
+   "¡REAL",
+   "ENVIDO!"
+  ],
+  "tramos": [
+   [
+    267.25,
+    287.98
+   ]
+  ],
+  "gancho": [
+   "¡PARÁ AHÍ!"
+  ],
+  "cierre": "¿VOS QUERÍAS CON 21?",
+  "portada": [
+   "¡PARÁ AHÍ!",
+   "REAL ENVIDO"
+  ]
+ },
+ {
+  "id": "HAIKU1-M1",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 37.32,
+  "canto": [
+   "¡QUIERO",
+   "RETRUCO!"
+  ],
+  "tramos": [
+   [
+    18.13,
+    55.03
+   ]
+  ],
+  "gancho": [
+   "TIENE LOS",
+   "DOS ANCHOS"
+  ],
+  "cierre": "¿VOS TE LO CREÍAS?",
+  "portada": [
+   "LE TENDIÓ",
+   "LA TRAMPA"
+  ]
+ },
+ {
+  "id": "HAIKU1-M6",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 216.22,
+  "canto": [
+   "¡TRUCO!"
+  ],
+  "tramos": [
+   [
+    203.12,
+    225.2
+   ]
+  ],
+  "gancho": [
+   "PURA MENTIRA"
+  ],
+  "cierre": "¿VOS LE CREÍAS?",
+  "portada": [
+   "TRUCO CON",
+   "PURO HUMO"
+  ]
+ },
+ {
+  "id": "HAIKU1-M3",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 105.02,
+  "canto": [
+   "¡TRUCO!"
+  ],
+  "tramos": [
+   [
+    87.65,
+    127.43
+   ]
+  ],
+  "gancho": [
+   "TIENE 31",
+   "Y NADA MÁS"
+  ],
+  "cierre": "¿VOS QUERÍAS EL TRUCO?",
+  "portada": [
+   "31 DE TANTO",
+   "Y NADA MÁS"
+  ]
+ },
+ {
+  "id": "HAIKU1-M5",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 170.5,
+  "canto": [
+   "¡TRUCO!"
+  ],
+  "tramos": [
+   [
+    155.4,
+    190.87
+   ]
+  ],
+  "gancho": [
+   "¿Y SI TIENE",
+   "EL ANCHO?"
+  ],
+  "cierre": "¿VOS LO QUERÍAS?",
+  "portada": [
+   "GASTÓ",
+   "EL ANCHO"
+  ]
+ },
+ {
+  "id": "HAIKU1-M4",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 143.92,
+  "canto": [
+   "¡TRUCO!"
+  ],
+  "tramos": [
+   [
+    130.18,
+    152.65
+   ]
+  ],
+  "gancho": [
+   "SE GUARDÓ",
+   "EL ANCHO"
+  ],
+  "cierre": "¿VOS LO QUERÍAS?",
+  "portada": [
+   "SE GUARDÓ",
+   "EL ANCHO"
+  ]
+ },
+ {
+  "id": "HAIKU1-M9",
+  "partido": "haiku1",
+  "lugar": "bodegon",
+  "frio": 299.95,
+  "canto": [
+   "¡ENVIDO!"
+  ],
+  "tramos": [
+   [
+    295.12,
+    320.1
+   ]
+  ],
+  "gancho": [
+   "CON ESTO",
+   "GANA EL PARTIDO"
+  ],
+  "cierre": "¿VOS QUERÍAS CON 23?",
+  "portada": [
+   "ENVIDO PARA",
+   "GANARLO TODO"
+  ]
+ },
+ {
+  "id": "P4-M3B",
+  "partido": "p4m3",
+  "lugar": "bodegon",
+  "ias": "claude-gpt",
+  "frio": 21.07,
+  "canto": [
+   "¡QUIERO",
+   "VALE CUATRO!"
+  ],
+  "tramos": [
+   [
+    2.75,
+    37.38
+   ]
+  ],
+  "gancho": [
+   "LE RETRUCÓ",
+   "CON DOS DOSES"
+  ],
+  "cierre": "¿VOS RETRUCABAS CON DOS DOSES?",
+  "portada": [
+   "VALE CUATRO",
+   "CON DOS BRAVAS"
+  ]
+ }
 ]
