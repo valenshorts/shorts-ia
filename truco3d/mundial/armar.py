@@ -81,14 +81,14 @@ def fondo():
     return _fondo[0].copy().convert("RGBA")
 
 
-def tablero(t, dur, u0, u1):
+def tablero(t, dur, u0, u1, visto={}):          # visto: la última mano que ya se mostró de cada partido; el contador nunca vuelve para atrás
     im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9))
     for i, p in enumerate(PS):
         a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
         if a <= 0: continue
-        c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], u); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
+        c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], max(u, visto.get(p["id"], 0))); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
         for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=(255, 255, 255), font=F("negra", z), anchor=an)
-        g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL" if fin else "-", fill=c, font=F("negra", 24), anchor="mm")
+        g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL", fill=c, font=F("negra", 24), anchor="mm") if fin else q.rounded_rectangle((453, 109, 481, 115), 3, fill=(255, 255, 255, 120))
         o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (x, int(y + 26 * (1 - a))))
     return im
 
@@ -175,6 +175,11 @@ def titulo(im, u, a):
     g = F("fina", 34); S = "16 inteligencias artificiales  ·  una sola copa"; ImageDraw.Draw(im).rounded_rectangle((W / 2 - 60, y + 38, W / 2 + 60, y + 43), 2, fill=(255, 206, 92, int(255 * a))); limpio.texto(im, (W / 2, y + 98), S, g, (232, 236, 246), a, "mm", 0.7)
 
 
+def vistas(PZ, p):
+    """Hasta qué mano se vio ya cada partido antes de esta pieza (31/12: la tira y el tablero no pueden mostrar menos de lo que se acaba de ver)."""
+    return {q["pid"]: q["n"] for q in PZ if q["tipo"] == "mano" and q["t0"] < p["t0"]}
+
+
 def cuadro(PZ, TOT, nf):
     t = nf / FPS; p = next(x for x in reversed(PZ) if t >= x["t0"] - 1e-6); u = t - p["t0"]; f = int(u * FPS + 1e-6); e = p["e"]
     if p["tipo"] == "plano":
@@ -183,7 +188,7 @@ def cuadro(PZ, TOT, nf):
             titulo(im, u, ease((min(p["d"], 4.6) - 0.3 - u) / 0.45))          # entero desde el primer cuadro: es lo primero que se ve
         if e.get("grupo"): cartel_grupo(im, e["grupo"], u, p["d"])
     elif p["tipo"] == "mano":
-        im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; sc = {q["id"]: marcador(q["id"], av) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
+        im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; V = vistas(PZ, p); sc = {q["id"]: marcador(q["id"], max(av, V.get(q["id"], 0))) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
         for tp, n in p["plan"]["puntos"]:
             if u >= tp + 0.5: s = n
         sc[p["pid"]] = (s["A"], s["B"], max(s.values()) >= 30); modo = getattr(G, "TIRA", "siempre")          # "entre": solo entre mano y mano | "siempre" | "no"
@@ -191,7 +196,7 @@ def cuadro(PZ, TOT, nf):
         if z > 0: c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tira(c, sc, p["pid"]); c = c.crop((0, 0, W, 90)); c.putalpha(c.split()[3].point(lambda v: int(v * z))); im.alpha_composite(c, (0, 0))
         a = 1 - ease(u / 0.22)
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
-    elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"])
+    elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"], vistas(PZ, p))
     else: im = tablas(u, p["d"])
     relato(im, u, p["rel"], 1060 if p["tipo"] == "mano" else 1500)          # los tableros llegan más abajo: el relato, en dos renglones como mucho
     if getattr(G, "MUESTRA", None): d = ImageDraw.Draw(im); borde(d, (28, H - 24), G.MUESTRA, F("negra", 20), (255, 255, 255, 200), 3, "lm") if p["tipo"] != "mano" else borde(d, (W / 2, 92), G.MUESTRA, F("negra", 16), (255, 255, 255, 200), 3, "mm")
@@ -233,4 +238,4 @@ if __name__ == "__main__":
     else:
         sal = sys.argv[2]; n = 4; ps = [sp.Popen([sys.executable, __file__, R, "parte", f"{i}/{n}", sal], stdout=sp.DEVNULL) for i in range(n)]; assert not any(p.wait() for p in ps); sonido(PZ, TOT, sal + ".wav"); open(sal + ".txt", "w").write("".join(f"file '{os.path.abspath(sal)}.p{i}.mp4'\n" for i in range(n)))
         e = sp.run(["ffmpeg", "-hide_banner", "-nostats", "-i", sal + ".wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; ga = -15 - float(e.rsplit("I:", 1)[1].split()[0])
-        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", sal + ".txt", "-i", sal + ".wav", "-c:v", "copy", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", sal], check=True); [os.remove(f"{sal}.p{i}.mp4") for i in range(n)]; print("OK", sal)
+        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", sal + ".txt", "-i", sal + ".wav", "-c:v", "copy", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.77:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", sal], check=True); [os.remove(f"{sal}.p{i}.mp4") for i in range(n)]; print("OK", sal)
