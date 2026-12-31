@@ -1,0 +1,2 @@
+# Dispara "Truco Mundial (video de una sede)". SEDE=club|plaza|teatro|estadio|cancha
+SEDE=club ANCHO=1280 MUESTRAS=16 PARTES=16
