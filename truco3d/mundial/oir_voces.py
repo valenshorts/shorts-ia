@@ -39,9 +39,15 @@ C = {k: huella(np.concatenate(v)) for k, v in C.items()}; quien = {}; [quien.set
 from faster_whisper import WhisperModel
 W = WhisperModel(os.environ.get("MODELO", "medium"), device="cpu", compute_type="int8")
 PISTA = None if os.environ.get("SOLO") else "Truco argentino: envido, real envido, falta envido, quiero retruco, vale cuatro, al mazo. ChatGPT, Copilot, Claude, Meta AI, DeepSeek, Grok, Alexa, Latam GPT, Siri, Kimi, Gemini, Mistral, Qwen, LuzIA, Perplexity, Falcon."
+def oido(M, a, pista): return " ".join(x.text.strip() for x in M.transcribe(np.concatenate([np.zeros(4800, np.float32), a, np.zeros(8000, np.float32)]), language="es", beam_size=5, initial_prompt=pista)[0])
+def igual(tx, o): return difflib.SequenceMatcher(None, " ".join(llano(tx)), " ".join(llano(o))).ratio()
+dudas = []
 for cl, q, tx, f in L:
-    a = audio(f); s, _ = W.transcribe(np.concatenate([np.zeros(4800, np.float32), a, np.zeros(8000, np.float32)]), language="es", beam_size=5, initial_prompt=PISTA); o = " ".join(x.text.strip() for x in s)
-    r = difflib.SequenceMatcher(None, " ".join(llano(tx)), " ".join(llano(o))).ratio(); h = huella(np.tile(a, max(1, int(48000 / len(a)) + 1))[:max(len(a), 48000)]); S = sorted(((float(h @ c), k) for k, c in C.items()), reverse=True); suya = float(h @ C[V[q]]) if V[q] in C else None
-    otra = S[0][1] != V[q]; v = "" if not otra else f"  VOZ: se parece más a {'/'.join(quien[S[0][1]])} ({S[0][0]:.2f} contra {suya if suya is None else round(suya, 2)})"; m = r < 0.88 or otra; mal += m
+    a = audio(f); o = oido(W, a, PISTA); r = igual(tx, o); h = huella(np.tile(a, max(1, int(48000 / len(a)) + 1))[:max(len(a), 48000)]); S = sorted(((float(h @ c), k) for k, c in C.items()), reverse=True); suya = float(h @ C[V[q]])
+    otra = S[0][1] != V[q]; v = "" if not otra else f"  VOZ: se parece más a {'/'.join(quien[S[0][1]])} ({S[0][0]:.2f} contra {suya:.2f})"; m = r < 0.88 or otra; mal += m
     print(f"{'VER' if m else 'OK '} {r:.2f} {cl:11s} {q:10s} {tx}" + ("" if r >= 0.97 else f"   => {o}") + v, flush=True)
-print("para ver:", mal)
+    if r < 0.985 and not os.environ.get("SOLO"): dudas.append((cl, q, tx, f))
+print("para ver:", mal, " para la segunda escucha:", len(dudas), flush=True)
+if dudas:          # doble control (Valentín, 31/12): lo que no salió exacto se escucha de nuevo con el modelo grande y sin pista
+    del W; W = WhisperModel("large-v3", device="cpu", compute_type="int8")
+    for cl, q, tx, f in dudas: o = oido(W, audio(f), None); r = igual(tx, o); print(f"2da {'OK ' if r >= 0.97 else 'VER'} {r:.2f} {cl:11s} {q:10s} {tx}   => {o}", flush=True)

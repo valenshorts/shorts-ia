@@ -306,7 +306,7 @@ def controlar(ep, G=None):
     R, JUG = {}, {}
     for x in M["partidos"]:
         f = f"{AQUI}/partidos/{x['id']}.json"
-        if not os.path.exists(f): continue
+        if not os.path.exists(f) or x["fecha"] > G.FECHA: continue          # los partidos que vienen después se controlan con su propio guion
         P = json.load(open(f)); pts = {"claude": 0, "gpt": 0}; prev = None
         for m in P["manos"]:
             evs = [(e["quien"], e["tipo"], e.get("carta") or e.get("canto") or (e.get("cartas") if e["tipo"] == "muestra" else None) or (e.get("gana") if e["tipo"] == "baza" else e if e["tipo"] == "puntos" else None), None) for _, e in clip.convertir(m)]

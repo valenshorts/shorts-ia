@@ -4,7 +4,7 @@ import json, os, sys, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__)); EP, SAL, *RES = sys.argv[1:]; os.makedirs(SAL, exist_ok=True)
 T = json.load(open(f"{AQUI}/voces_{EP}.json")); V = json.load(open(f"{AQUI}/voz_de_cada_uno.json")); M = {}
 for r in RES:
-    for m in json.load(open(r))["media"]: M.setdefault((m["voice"]["voice_id"], " ".join(m["prompt"].split())), []).append(m)
+    for m in (m for m in json.load(open(r))["media"] if m.get("words")): M.setdefault((m["voice"]["voice_id"], " ".join(m["prompt"].split())), []).append(m)
 mal = 0
 for k, v in T.items():
     c = M.get((V[v["voz"]], " ".join(v["texto"].split())))
