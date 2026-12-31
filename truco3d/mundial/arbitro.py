@@ -8,7 +8,7 @@ Si algo falla no hay PDF, no hay voces y no hay render: guion_pdf.py, tandas.py,
 
 1 cartas y mesa · 2 turnos y derecho a cantar · 3 los puntos salen de los cantos dichos · 4 cada dato del relato · 5 tablas y clasificados
 6 sede, bebidas, nombres y apodos. Cómo se usa y qué falta: ARBITRO.md"""
-import functools, hashlib, importlib, itertools, json, os, re, sys
+import functools, hashlib, importlib, itertools, json, os, re, subprocess, sys
 os.environ.setdefault("EPISODIO", "guion_ep2"); AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI]
 VIEJOS = ("guion_ep1", "guion_muestra")          # publicados antes del árbitro: no se bloquean
 UN = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta".split() + ["treinta y uno", "treinta y dos", "treinta y tres"]
@@ -374,6 +374,9 @@ def exigir(ep=None):
     ep = ep or os.environ["EPISODIO"]
     if ep in VIEJOS: return
     MAL, LEER, _, _ = controlar(ep); ya = set(leidas(ep)); sin = [f for f, _ in LEER if f not in ya]
+    for otro in ("controlar.py", "controlar_puntajes.py"):          # las otras dos cuentas, escritas aparte: tienen que dar lo mismo
+        c = subprocess.run([sys.executable, f"{AQUI}/{otro}"], env={**os.environ, "EPISODIO": ep}, capture_output=True, text=True)
+        if c.returncode: MAL.append((otro, (c.stdout + c.stderr)[-1500:]))
     if MAL or sin: [print("  FALLA", *x) for x in MAL]; [print("  SIN LEER", f) for f in sin]; raise SystemExit(f"ÁRBITRO: {ep} no pasa ({len(MAL)} fallas, {len(sin)} frases sin leer). No se arma nada.")
     print(f"ÁRBITRO: {ep} aprobado, 0 fallas")
 

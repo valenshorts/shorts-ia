@@ -33,7 +33,11 @@ def relato(cl, r, pts, tt, suma, P, ini, antes):
     saca(rf"\b{N} contra {N}\b", lambda n, x: mira(sorted(n) == sorted(tt.values()), cl, "los tantos no son esos", r, tt))
     saca(rf"\b{N} puntos", lambda n, x: mira(n[0] == suma, cl, "no sumó eso", r, suma))
     saca(r"(?:falta|a) uno?\b(?: punto)?", lambda n, x: mira(max(par) == 29, cl, "nadie está a uno", r, pts))
-    saca(r"dos partidos, dos derrotas", lambda n, x: None)
+    saca(r"dos partidos(?:,| y) dos derrotas", lambda n, x: None)       # la tabla la controla arbitro.py
+    saca(rf"\bmano {N}\b", lambda n, x: mira(n[0] == P["mano_actual"], cl, "dice otro número de mano", r, P["mano_actual"]))
+    alias = {k: rf"(?:{IAS[k]['dice'].split()[0].lower()}|{ {'LA TÍA': 'la tía', 'EL VECINO': 'el vecino'}.get(IAS[k]['alias'], '@')})" for k in (P["uno"], P["dos"])}
+    for k, s, l in ((P["uno"], "claude", "A"), (P["dos"], "gpt", "B")):
+        saca(rf"\b{N} para {alias[k]}", lambda n, x: mira(n[0] == pts[s] - ini[l], cl, "no sumó esos puntos en la mano", r, pts[s] - ini[l]))
     for lado, k, s in (("A", P["uno"], "claude"), ("B", P["dos"], "gpt")):
         ap = {"LA TÍA": "la tía(?: luzia)?", "EL VECINO": "el vecino"}.get(IAS[k]["alias"], "@")
         nom = rf"(?:{IAS[k]['dice'].split()[0].lower()}(?: ai| gpt)?|{ap})(?:, (?:el|la) [a-z]+,)?"
@@ -43,7 +47,7 @@ def relato(cl, r, pts, tt, suma, P, ini, antes):
 VISTO = {}
 VALE = {"TRUCO": (2, 1), "QUIERO RETRUCO": (3, 2), "QUIERO VALE CUATRO": (4, 3)}
 for cl in [x for tp, x, _ in G.ORDEN if tp == "mano"]:
-    n0 = len(MAL); D, P, m, ini = clip._mano(cl); g = clip.lineas("m_" + cl); cr = clip.crudo("m_" + cl); ev = cr["manos"][0]["eventos"]; ca = cr["manos"][0]["cartas"]; otro = {"claude": "gpt", "gpt": "claude"}; EQ = {"claude": "A", "gpt": "B"}; REAL = {"claude": "claude", "gpt": "deepseek"}
+    n0 = len(MAL); D, P, m, ini = clip._mano(cl); P = {**P, "mano_actual": D["mano"]}; g = clip.lineas("m_" + cl); cr = clip.crudo("m_" + cl); ev = cr["manos"][0]["eventos"]; ca = cr["manos"][0]["cartas"]; otro = {"claude": "gpt", "gpt": "claude"}; EQ = {"claude": "A", "gpt": "B"}; REAL = {"claude": "claude", "gpt": "deepseek"}
     for s in ca: mira(ca[s] == m["cartas"][REAL[s]], cl, "cartas distintas a las del partido", s)
     tt = {s: tanto(ca[s]) for s in ca}; mano = cr["manos"][0]["mano"]; pts = {s: ini[EQ[s]] for s in ca}; mira(len(set(ca["claude"] + ca["gpt"])) == 6, cl, "carta repetida")
     en, tr, env, envv, tru, truq, quiso, gana_env, tir, baz, sale, dichos, mazo, pend = {s: list(ca[s]) for s in ca}, [], [], None, None, None, None, None, [], [], mano, {}, None, None

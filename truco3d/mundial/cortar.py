@@ -4,6 +4,7 @@ import json, os, re, subprocess as sp, sys, unicodedata, wave
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(AQUI)); EP = sys.argv[2] if len(sys.argv) > 2 else "guion_ep1"; SAL = f"{REPO}/demo/truco/mundial/{EP.replace('guion', 'voces')}"; SR = 48000
 T = json.load(open(f"{AQUI}/{"voces_nuevas" if EP == "guion_ep1" else "voces_" + EP}.json")); E = sys.argv[1]; os.makedirs(SAL, exist_ok=True); IX = {}
+sys.path[:0] = [AQUI]; os.environ["EPISODIO"] = EP; import arbitro; os.environ["EPISODIO"] = EP; arbitro.exigir(EP)          # si el guion cambió y tiene una falla, no se corta
 slug = lambda t: re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()).strip("_")[:44]
 for k, v in T.items():
     x = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", f"{E}/{k}.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32); h = SR // 200; n = len(x) // h; e = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)); um = e.max() * 0.03
