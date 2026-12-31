@@ -34,6 +34,18 @@ def brillo(im, cx, cy):
     for x, y, r in ((cx - 150, cy, 74), (cx + 190, cy - 60, 46)): d.polygon([(x, y - r), (x + r * .11, y - r * .11), (x + r, y), (x + r * .11, y + r * .11), (x, y + r), (x - r * .11, y + r * .11), (x - r, y), (x - r * .11, y - r * .11)], fill=255)
     g = ImageChops.lighter(g, B(g, 9)); im.alpha_composite(Image.merge("RGBA", [Image.new("L", (W, H), z) for z in (255, 250, 230)] + [g]))
 
+def con_salon(foto, brillo_, color, borroso, salida, borde):
+    """La 1, con el torneo oscuro atrás (31/12, Valentín)."""
+    f = Image.open(f"{S}/{foto}").convert("RGB").resize((W, H), Image.LANCZOS); f = ImageEnhance.Brightness(ImageEnhance.Color(B(f, borroso)).enhance(color)).enhance(brillo_)
+    v = Image.new("L", (W, H), borde); ImageDraw.Draw(v).ellipse((160, -60, 1760, 1060), fill=255); f = ImageChops.multiply(f, Image.merge("RGB", [B(v, 170)] * 3))
+    for forma, caja, n, r, c in (("ellipse", (660, 60, 1260, 660), 150, 90, (255, 170, 52)), ("polygon", [(900, -40), (1020, -40), (1400, 800), (520, 800)], 40, 36, (255, 222, 165))): g = Image.new("L", (W, H), 0); getattr(ImageDraw.Draw(g), forma)(caja, fill=n); f = ImageChops.screen(f, Image.composite(Image.new("RGB", (W, H), c), Image.new("RGB", (W, H)), B(g, r)))
+    a = f.convert("RGBA"); cara(a, "claude", 285, 40, 1010, 1.3); cara(a, "gpt", 1635, 40, 1010, 1.3); copa(a, "copa", 960); carta(a, "7o", 575, 872, 372, 7); carta(a, "3o", 1345, 872, 372, -7); brillo(a, 960, 170); a.convert("RGB").save(f"{SAL}/{salida}.jpg", quality=94)
+
+if os.path.exists(f"{S}/salon.jpg"):          # con sus colores, nada de negro ni siluetas
+    con_salon("salon.jpg", 1.0, 1.1, 3.0, "salon_a", 175); con_salon("salon.jpg", 0.66, 1.0, 4.5, "salon_b", 120)
+    o = Image.new("RGB", (1950, 550 + 200), (15, 15, 15))
+    for i, k in enumerate(("salon_a", "salon_b")): im = Image.open(f"{SAL}/{k}.jpg"); o.paste(im.resize((965, 543), Image.LANCZOS), (i * 980, 0)); o.paste(im.resize((336, 189), Image.LANCZOS), (i * 980 + 300, 555))
+    o.save(f"{SAL}/hoja2.jpg", quality=93); sys.exit()
 a = fondo(960, 420); cara(a, "claude", 285, 40, 1010, 1.3); cara(a, "gpt", 1635, 40, 1010, 1.3); copa(a, "copa", 960); carta(a, "7o", 575, 872, 372, 7); carta(a, "3o", 1345, 872, 372, -7); brillo(a, 960, 170); a.convert("RGB").save(f"{SAL}/1.jpg", quality=94)
 a = fondo(960, 420, 0.22); copa(a, "copa", 960); carta(a, "12o", 300, 560, 740, 6); carta(a, "12e", 1620, 560, 740, -6); brillo(a, 960, 170); a.convert("RGB").save(f"{SAL}/2.jpg", quality=94)
 a = fondo(1390, 420, 0.26); cara(a, "gemini", 880, 90, 900, 1.25); copa(a, "copa_d", 1390); carta(a, "1c", 195, 345, 500, 7); carta(a, "2e", 478, 832, 420, -8); brillo(a, 1390, 170); a.convert("RGB").save(f"{SAL}/3.jpg", quality=94)
