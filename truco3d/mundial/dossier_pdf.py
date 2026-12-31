@@ -38,7 +38,7 @@ PL = {
 
 
 class Plano(Flowable):
-    def __init__(self, k, ancho=UT): self.k, self.d = k, PL[k]; x0, x1, y0, y1 = self.d["v"]; self.e = min(ancho / (x1 - x0), 330 / (y1 - y0)); self.w, self.h = ancho, self.e * (y1 - y0)
+    def __init__(self, k, ancho=UT): self.k, self.d = k, PL[k]; x0, x1, y0, y1 = self.d["v"]; self.e = min(ancho / (x1 - x0), 300 / (y1 - y0)); self.w, self.h = ancho, self.e * (y1 - y0)
     def wrap(self, w, h): return self.w, self.h + 4
     def draw(self):
         c, d, e = self.canv, self.d, self.e; x0, x1, y0, y1 = d["v"]; ox = (self.w - e * (x1 - x0)) / 2; X = lambda x: ox + (x - x0) * e; Y = lambda y: (y - y0) * e; H = C.HexColor
@@ -54,7 +54,7 @@ class Plano(Flowable):
             caja(0, 4, 40, 40, H("#E4E2DD")); a = np.linspace(math.radians(-60), math.radians(240), 60)
             for f, q in enumerate((1.075, 1.15, 1.225)): c.setStrokeColor(GE if f % 2 else H("#C3CAD6")); c.setLineWidth(0.55 * e); [c.line(X(8.35 * q * math.cos(u)), Y(3.4 + 7.95 * q * math.sin(u)), X(8.35 * q * math.cos(v)), Y(3.4 + 7.95 * q * math.sin(v))) for u, v in zip(a, a[1:]) if not 82 < math.degrees(u) < 97]
             for i in range(16): b = math.radians(11.25 + 22.5 * i); px, py = 10.9 * math.cos(b), 3.4 + 10.4 * math.sin(b); c.setStrokeColor(H("#E0A92E")); c.setLineWidth(0.6); c.setDash(2, 2); c.line(X(0), Y(4.05), X(px), Y(py)); c.setDash(); circ(px, py, 0.13, NO)
-            for g, n in ((14, "EMPANADAS"), (38, "CHORIPÁN"), (61, "LIMONADA"), (119, "T. FRITAS"), (142, "CHOCLOS"), (166, "CHORIPÁN")): px, py = 13.4 * math.cos(math.radians(g)), 3.4 + 12.4 * math.sin(math.radians(g)); caja(px, py, 3, 1.4, H("#F0B7A8"), NO, math.atan2(-(px * 0.55), py + 8)); rot(px, py, n, 7.5)
+            for g, n in ((7, "EMPANADAS"), (46, "CHORIPÁN"), (119, "T. FRITAS"), (166, "CHORIPÁN")): px, py = 13.4 * math.cos(math.radians(g)), 3.4 + 12.4 * math.sin(math.radians(g)); caja(px, py, 3, 1.4, H("#F0B7A8"), NO, math.atan2(-(px * 0.55), py + 8)); rot(px, py, n, 7.5)
             circ(0, 3.4, 1.72, H("#C9C2B4"), NO); caja(0, 13.6, 8.2, 0.5, NO); rot(0, 14.6, "ARCO DE ENTRADA", 10); rot(0, 16.8, "IGLESIA AL FONDO", 10, GR); rot(-9.3, -3.1, "PÚBLICO DE PARADA", 10, GR, -40)
         if k == "teatro":
             caja(0, -1.4, 17.4, 12.8, H("#D9B48C"), NO); L = 14 + math.pi * 9; pts = [Q.herradura(min(L - 1e-6, L * i / 80)) for i in range(81)]; c.setFillColor(H("#F1DADA")); p = c.beginPath(); p.moveTo(X(pts[0][0]), Y(5)); [p.lineTo(X(x), Y(y)) for x, y, _ in pts]; p.lineTo(X(pts[-1][0]), Y(5)); p.close(); c.drawPath(p, stroke=0, fill=1)
@@ -66,8 +66,8 @@ class Plano(Flowable):
         if k == "cancha":
             for i in range(-4, 5): caja(i * 5.25 / 2 + (0), 0, 2.625, 40, H("#CFE6C6") if i % 2 else H("#BBDAB0"))
             circ(0, 0, 9.15, None, C.white, 1.8); c.setStrokeColor(C.white); c.setLineWidth(1.8); c.line(X(0), Y(-20), X(0), Y(20)); circ(0, 0, 4.2, H("#D7DBE2"), DO, 1.2); circ(0, 0, 3.6, H("#F0F2F5"), DO, 1.2); circ(0, 0, 3.4, H("#A9CDEE")); circ(0, 0, 2.72, H("#F0F2F5"))
-            for a0, a1 in ((14, 84), (96, 166)): c.setStrokeColor(NO); c.setLineWidth(1.4 * e); c.setLineCap(0); u = np.radians(np.linspace(a0, a1, 30)); [c.line(X(6.25 * math.cos(a)), Y(6.25 * math.sin(a)), X(6.25 * math.cos(b)), Y(6.25 * math.sin(b))) for a, b in zip(u, u[1:])]
-            for i in range(14): a = math.radians(20 + 9.7 * i if i < 7 else 101.8 + 9.7 * (i - 7)); circ(6.2 * math.cos(a), 6.2 * math.sin(a), 0.32, H("#FFD65A"))
+            for a0, a1 in ((4, 44.5), (59, 81), (94, 172)): c.setStrokeColor(NO); c.setLineWidth(1.4 * e); c.setLineCap(0); u = np.radians(np.linspace(a0, a1, 30)); [c.line(X(6.25 * math.cos(a)), Y(6.25 * math.sin(a)), X(6.25 * math.cos(b)), Y(6.25 * math.sin(b))) for a, b in zip(u, u[1:])]
+            for i in range(14): a = math.radians((10, 19.5, 29, 38.5, 65, 75, 100, 109.4, 118.8, 128.2, 137.6, 147, 156.4, 165.8)[i]); circ(6.2 * math.cos(a), 6.2 * math.sin(a), 0.32, H("#FFD65A"))
             rot(0, 8.2, "LOS 14 ELIMINADOS", 11); rot(9.0, -9.5, "TRIBUNAS ALREDEDOR", 10, GR)
         al = dict(club=(-7.6, 8.65), plaza=(-8.5, 13.6), teatro=(-5.8, 3.45), estadio=(-6.3, 0.1), cancha=(-34, -4.3))[k]; caja(0, sum(al) / 2, 1.0, al[1] - al[0], NO, DO)
         if k == "plaza": circ(0, 3.4, 1.72, H("#C9C2B4"), NO)
@@ -96,8 +96,8 @@ def tabla(F, w, cab=True):
 from dossier_texto import *
 o = [Portada(), Spacer(1, 14), P(LEMA, co), P("El camino", h2), tabla(CAMINO, [50, 86, 42, 68, 74, 50]), Spacer(1, 6), P(CAMINO_T, t), PageBreak(), P("Identidad oficial", h2)] + [P(x, t) for x in IDENTIDAD] + [P("Protocolo de mesa", h2), tabla(PROTOCOLO, [88, UT - 88]), PageBreak()]
 for i, (k, nom, etapa, conc, F, cam, dist, mom, fotos) in enumerate(SEDES):
-    o += [P(f"Sede {i + 1}. {nom}", h1), P(etapa, S("e", parent=ch, textColor=DO, fontName=F2, spaceBefore=4, spaceAfter=6))] + img(f"{FO}/F_{k}_general.jpg") + [P(conc, co), P("El plano", h2), Plano(k), P(LEYENDA + PLANO_T.get(k, ""), pie), P("Cómo es", h2), tabla(F, [70, UT - 70], False), P("Recorrido de la cámara", h2)] + [P(f"<b>{n + 1}.</b> {x}", t) for n, x in enumerate(cam)]
-    for c_, pt in fotos: o += [KeepTogether(img(f"{FO}/F_{k}_{c_}.jpg", pt))]
+    o += [P(f"Sede {i + 1}. {nom}", h1), P(etapa, S("e", parent=ch, textColor=DO, fontName=F2, spaceBefore=4, spaceAfter=6))] + img(f"{FO}/F_{k}_general.jpg") + [P(conc, co), P("El plano", h2), Plano(k), P(LEYENDA + PLANO_T.get(k, ""), pie), PageBreak(), P("Cómo es", h2), tabla(F, [70, UT - 70], False), P("Recorrido de la cámara", h2)] + [P(f"<b>{n + 1}.</b> {x}", t) for n, x in enumerate(cam)]
+    G = 10; f_ = [img(f"{FO}/F_{k}_{c_}.jpg", pt, (UT - G) / 2 if len(fotos) > 1 else UT * 0.62) for c_, pt in fotos]; T2 = Table([f_], colWidths=[UT / 2 + G / 2, UT / 2 - G / 2] if len(f_) > 1 else [UT], hAlign="LEFT"); T2.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP")] + [(z, (0, 0), (-1, -1), 0) for z in ("LEFTPADDING", "RIGHTPADDING", "TOPPADDING", "BOTTOMPADDING")])); o += [Spacer(1, 4), T2, Spacer(1, 4)]
     o += [P(f"<b>Qué la distingue:</b> {dist}", t), P(f"<b>El momento:</b> {mom}", t), PageBreak()]
 o += [P("Reglas para las cinco", h2)] + [P("• " + x, t) for x in REGLAS]
 def pieh(c, d):

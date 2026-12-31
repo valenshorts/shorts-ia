@@ -28,7 +28,7 @@ jobs:
       matrix: {i: "${{ fromJSON(needs.repartir.outputs.lista) }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "/truco3d/mundial/\n/truco3d/duo/\n/truco3d/cartas/\n/truco3d/prueba4/\n/truco3d/canal/marca/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+        with: {sparse-checkout: "/truco3d/mundial/\n/truco3d/duo/\n/truco3d/cartas/\n/truco3d/prueba4/\n/truco3d/cerebro.py\n/truco3d/canal/marca/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
