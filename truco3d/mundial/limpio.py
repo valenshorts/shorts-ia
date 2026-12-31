@@ -25,7 +25,7 @@ def aplicar(M):
     g = M.__dict__; import importlib, clip
     nuevo = getattr(importlib.import_module(clip.EP), "FECHA", 1) > 1          # 31/12 (Valentín): desde el episodio 2, una sola letra (la de los subtítulos) y cada nombre con el color de su personaje
     if nuevo:
-        base = g["fuente"]; g["fuente"] = lambda n, s: base("vt", s if n == "vt" else round(s * 1.34)); quien = {"claude": os.environ.get("IZQUIERDA"), "gpt": os.environ.get("RIVAL")}
+        base = g["fuente"]; g["fuente"] = lambda n, s: base("vt", s if n == "vt" else round(s * (1.6 if s <= 26 else 1.34))); quien = {"claude": os.environ.get("IZQUIERDA"), "gpt": os.environ.get("RIVAL")}
 
     def color(k, vivo):
         if not nuevo: return (255, 255, 255, 255) if vivo else (176, 182, 196, 255)

@@ -64,6 +64,9 @@ def aplicar(M):
     if os.environ.get("LUGAR") == "salon":          # 31/12: el número de abajo cuenta los palitos ya dibujados (antes subía por su cuenta y a mitad de camino no coincidían)
         a = _cambio(a, "num = str(int(round(p_ant[eq] + (p[eq] - p_ant[eq]) * min(1.0, max(0.0, u)))))",
                     "num = str(antes + sum(u * 6 - j_ * 0.6 >= 0.5 for g in range(7) for j_ in range(min(5, max(0, p[eq] - 5 * g)) - min(5, max(0, antes - 5 * g)))))")
+    if os.environ.get("LUGAR") == "salon":
+        import sys; sys.path.append(os.path.join(AQUI, "..", "mundial")); import clip, importlib
+        if getattr(importlib.import_module(clip.EP), "FECHA", 1) > 1: a = _cambio(a, "AH - 33", "AH - 45")          # la letra única es más alta: el número no toca el borde de la libreta
     g["_anot_base"] = None; exec(a, g)
     if not V: g["ANCHO_SUBT"] = min(g["ANCHO_SUBT"], int(2 * min(M.CX - M.rect_panel("claude")[2], M.rect_panel("gpt")[0] - M.CX)) - 16)      # los paneles van abajo: el subtítulo no los toca
     motivos(M)
