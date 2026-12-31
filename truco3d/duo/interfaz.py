@@ -64,6 +64,7 @@ def aplicar(M):
     g["_anot_base"] = None; exec(a, g)
     if not V: g["ANCHO_SUBT"] = min(g["ANCHO_SUBT"], int(2 * min(M.CX - M.rect_panel("claude")[2], M.rect_panel("gpt")[0] - M.CX)) - 16)      # los paneles van abajo: el subtítulo no los toca
     motivos(M)
+    if os.environ.get("LUGAR") == "salon": import sys; sys.path.append(os.path.join(AQUI, "..", "mundial")); import limpio; limpio.aplicar(M)          # el Mundial va más limpio
 
 
 def motivos(M):
@@ -134,6 +135,7 @@ def revisar(M, tomas):
 
 def parlante_cabeza(M, lz, cam, k, z, t):
     """En la toma de arriba, el parlante al lado de la cabeza del que habla, como en el a 6. Nunca sobre un panel, la libreta o las cartas."""
+    if os.environ.get("LUGAR") == "salon": return
     from PIL import Image, ImageDraw
     x, y, r = cara(M, cam, k, z); oc = [M.rect_panel(q) for q in M.ORDEN] + [(M.W - 260, 0, M.W, M.AY + M.AH + 26), (0, 0, 300, 300)]; s = -1 if k == "claude" else 1
     for X, Y in ((x - s * (r + 160), y - r * 0.25), (x + s * (r + 50), y + 25)):       # al costado y con aire: ni el sombrero ni la boina lo tocan cuando se inclinan a tirar

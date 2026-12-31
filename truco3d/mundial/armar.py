@@ -7,14 +7,14 @@ import json, math, os, subprocess as sp, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI); REPO = os.path.dirname(K); sys.path.append(AQUI)
-import importlib
+import importlib, limpio
 from equipos import IAS
 G = importlib.import_module(os.environ.get("EPISODIO", "guion_muestra")); W, H, FPS, SR = 1920, 1080, 30, 48000; FECHA = getattr(G, "FECHA", 1)
 M = json.load(open(f"{AQUI}/mundial.json")); PS = [p for p in M["partidos"] if p["fecha"] == FECHA]; PS.sort(key=lambda p: p["id"]); JU = {p["id"]: json.load(open(f"{AQUI}/partidos/{p['id']}.json")) for p in PS}
 CG = dict(A=(255, 196, 61), B=(88, 196, 255), C=(255, 112, 112), D=(126, 222, 128)); NOCHE = (10, 16, 32)
 _f = {}
 def F(n, s):
-    r = {"negra": f"{K}/canal/marca/fuentes/ArchivoBlack.ttf", "vt": f"{K}/prueba4/fuentes/VT323-Regular.ttf", "silk": f"{K}/prueba4/fuentes/Silkscreen-Bold.ttf"}[n]
+    r = f"{K}/canal/marca/fuentes/Mont{dict(negra=800, gorda=900, fina=500)[n]}.ttf"
     if (n, s) not in _f: _f[(n, s)] = ImageFont.truetype(r, s)
     return _f[(n, s)]
 ease = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x)))
@@ -33,43 +33,41 @@ def marcador(pid, u):
 
 _tira = {}
 def tira(im, sc, actual=None):
-    """Los contadores: ocho casilleros arriba, uno por mesa. El que se está viendo, encendido."""
+    """Los contadores: ocho partidos arriba, chiquitos y sin cajas. El que se está viendo, en blanco; los demás, apagados."""
     k = (tuple(sorted(sc.items())), actual)
     if k not in _tira:
-        _tira.clear(); A, AL, X0, Y0 = 166, 52, 262, 12; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+        _tira.clear(); A, X0, Y = 172, 272, 34; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((X0 - 12, Y - 24, X0 + 8 * A + 12, Y + 24), 24, fill=NOCHE + (150,))
         for i, p in enumerate(PS):
-            x = X0 + i * (A + 6); a, b, fin = sc[p["id"]]; c = CG[p["grupo"]]; on = p["id"] == actual
-            d.rounded_rectangle((x, Y0, x + A, Y0 + AL), 10, fill=(255, 255, 255, 245) if on else NOCHE + (215,)); d.rounded_rectangle((x, Y0 + AL - 7, x + A, Y0 + AL), 4, fill=c + (255,)); tx = (12, 18, 34) if on else (255, 255, 255)
-            for q, cx, pt, otro in ((p["uno"], x + 5, a, b), (p["dos"], x + A - 37, b, a)): g = cara(q, 32); g = g if not fin or pt > otro else Image.blend(g, Image.merge("RGBA", [Image.new("L", g.size, 40)] * 3 + [g.split()[3]]), 0.62); o.alpha_composite(g, (cx, Y0 + 6))
-            d.text((x + A / 2 - 9, Y0 + 22), str(a), fill=tx, font=F("negra", 23), anchor="rm"); d.text((x + A / 2 + 9, Y0 + 22), str(b), fill=tx, font=F("negra", 23), anchor="lm"); d.text((x + A / 2, Y0 + 21), "-", fill=tx, font=F("negra", 20), anchor="mm")
-            if fin: d.text((x + A / 2, Y0 + 39), "FINAL", fill=c if not on else (90, 90, 100), font=F("negra", 9), anchor="mm")
+            x = X0 + i * A + A / 2; a, b, fin = sc[p["id"]]; on = p["id"] == actual; al = 1.0 if on else 0.62
+            if on: d.rounded_rectangle((x - A / 2 + 3, Y - 21, x + A / 2 - 3, Y + 21), 21, fill=(255, 255, 255, 46))
+            for q, cx, pt, otro in ((p["uno"], x - 78, a, b), (p["dos"], x + 46, b, a)): g = cara(q, 32).copy(); z = al * (0.4 if fin and pt < otro else 1); g.putalpha(g.split()[3].point(lambda v: int(v * z))); o.alpha_composite(g, (int(cx), Y - 16))
+            for t, xx, an, pt, otro in ((str(a), x - 8, "rm", a, b), (str(b), x + 8, "lm", b, a)): d.text((xx, Y), t, fill=(255, 255, 255, int(255 * al * (0.55 if fin and pt < otro else 1))), font=F("negra", 23), anchor=an)
         _tira[k] = o
     im.alpha_composite(_tira[k], (0, 0))
 
 
-def borde(d, xy, t, f, c, b=4, anchor="mm"): d.text(xy, t, font=f, fill=c, anchor=anchor, stroke_width=b, stroke_fill=(0, 0, 0, c[3] if len(c) > 3 else 255))
-
-
 def relato(im, t, L):
-    """El relato: abajo, palabra por palabra, con su etiqueta. Es el lugar donde va la voz de Valentín."""
+    """El relato de Valentín: abajo, palabra por palabra, en amarillo suave para no confundirlo con lo que dicen los personajes."""
     for t0, dur, tx in L:
-        if not t0 <= t < t0 + dur + 0.25: continue
-        d = ImageDraw.Draw(im); P = tx.split(); f = F("vt", 58); ls, cur = [], []
+        if not t0 <= t < t0 + dur + 0.18: continue
+        d = ImageDraw.Draw(im); P = tx.split(); f = F("negra", 43); ls, cur = [], []
         for p in P:
-            if cur and d.textlength(" ".join(cur + [p]), font=f) > 1060: ls.append(cur); cur = []
+            if cur and d.textlength(" ".join(cur + [p]), font=f) > 1080: ls.append(cur); cur = []
             cur.append(p)
-        ls.append(cur); n = min(len(P), int((t - t0) / max(0.2, dur / len(P))) + 1); y = 1026 - 54 * (len(ls) - 1); w = d.textlength("RELATO DE VALENTÍN", font=F("silk", 20)); x = W / 2 - w / 2 - 16
-        d.rounded_rectangle((x - 13, y - 66, x + 1, y - 46), 7, fill=(255, 70, 70), outline=(0, 0, 0), width=2); borde(d, (W / 2 + 4, y - 54), "RELATO DE VALENTÍN", F("silk", 20), (255, 224, 110), 3)
+        ls.append(cur); w = voz_palabras(tx); n = sum(t - t0 >= x for x in w) if w else min(len(P), int((t - t0) / max(0.2, dur / len(P))) + 1); y = 1040 - 51 * len(ls)
         for l in ls:
-            v = " ".join(l[:max(0, n)]); n -= len(l); xx = W / 2 - d.textlength(" ".join(l), font=f) / 2
-            if v: borde(d, (xx, y), v, f, (255, 255, 255), 5, "lm")
-            y += 54
+            v = " ".join(l[:max(0, n)]); n -= len(l); limpio.texto(im, (W / 2 - d.textlength(" ".join(l), font=f) / 2, y), v, f, (255, 226, 138)); y += 51
 
 
 def cartel_grupo(im, g, t, dur):
-    a = ease(t / 0.28) * ease((dur - t) / 0.18); x0, y0 = int(110 - 90 * (1 - a)), 800; o = Image.new("RGBA", (1700, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((0, 0, 1699, 149), 26, fill=NOCHE + (232,)); d.rounded_rectangle((0, 0, 250, 149), 26, fill=CG[g] + (255,)); d.text((125, 45), "GRUPO", fill=NOCHE, font=F("negra", 38), anchor="mm"); d.text((125, 100), g, fill=NOCHE, font=F("negra", 72), anchor="mm")
-    for i, k in enumerate(M["grupos"][g]): o.alpha_composite(cara(k, 104), (275 + i * 355, 23)); s = 34; s = next(q for q in range(36, 16, -1) if d.textlength(IAS[k]["nombre"], font=F("negra", q)) < 212); d.text((392 + i * 355, 62), IAS[k]["nombre"], fill=(255, 255, 255), font=F("negra", s), anchor="lm"); q2 = next(q for q in range(20, 10, -1) if d.textlength(IAS[k]["alias"], font=F("negra", q)) < 228); d.text((392 + i * 355, 98), IAS[k]["alias"], fill=CG[g], font=F("negra", q2), anchor="lm")
-    o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (x0, y0))
+    a = ease(t / 0.28) * ease((dur - t) / 0.18); s = _sombra(); c = Image.new("RGBA", (W, H), NOCHE + (0,)); c.putalpha(s.point(lambda v: int(v * a))); im.alpha_composite(c); y = int(792 + 16 * (1 - a)); limpio.texto(im, (W / 2, y), f"Grupo {g}", F("gorda", 46), CG[g], a, "mm", 0.6)
+    for i, k in enumerate(M["grupos"][g]): x = W / 2 + (i - 1.5) * 330; q = cara(k, 74).copy(); q.putalpha(q.split()[3].point(lambda v: int(v * a))); n = IAS[k]["dice"]; f = F("negra", 30); w = 74 + 14 + f.getlength(n); im.alpha_composite(q, (int(x - w / 2), y + 40)); limpio.texto(im, (x - w / 2 + 88, y + 77), n, f, (255, 255, 255), a, "lm", 0.6)
+
+
+_som = []
+def _sombra():
+    if not _som: x = np.linspace(0, 1, H); v = (np.clip((x - 0.60) / 0.34, 0, 1) ** 1.2 * 205).astype(np.uint8); _som.append(Image.fromarray(np.repeat(v[:, None], W, 1)))
+    return _som[0]
 
 
 _fondo = []
@@ -126,6 +124,13 @@ def piezas(R):
     return out, t
 
 
+_w = {}
+def voz_palabras(tx):
+    """A qué segundo empieza cada palabra del relato."""
+    if not _w: r = f"{REPO}/demo/truco/mundial/voces_ep1/indice.json"; _w.update({k: [q[0] for q in x[1]["palabras"]] for k, x in json.load(open(r))["relator"].items()} if os.path.exists(r) else {"": 0})
+    return _w.get(tx)
+
+
 _v = {}
 def voz_relato(tx):
     """(audio o None, segundos) de una frase del relato que va entre las manos. Salen de demo/truco/mundial/voces_ep1/indice.json (cortar.py)."""
@@ -155,13 +160,19 @@ def _n(k):
     return _np[k]
 
 
+def titulo(im, u, a):
+    if a <= 0: return
+    im.alpha_composite(Image.new("RGBA", (W, H), NOCHE + (int(118 * a),))); y = 520; f = F("gorda", 118); T = "MUNDIAL DE TRUCO"; tr = 7 + 5 * ease(u / 2.5); w = sum(f.getlength(c) + tr for c in T) - tr; x = W / 2 - w / 2
+    for c in T: limpio.texto(im, (x, y), c, f, (255, 255, 255), a, "ls", 0.7); x += f.getlength(c) + tr
+    g = F("fina", 34); S = "16 inteligencias artificiales  ·  una sola copa"; ImageDraw.Draw(im).rounded_rectangle((W / 2 - 60, y + 38, W / 2 + 60, y + 43), 2, fill=(255, 206, 92, int(255 * a))); limpio.texto(im, (W / 2, y + 98), S, g, (232, 236, 246), a, "mm", 0.7)
+
+
 def cuadro(PZ, TOT, nf):
     t = nf / FPS; p = next(x for x in reversed(PZ) if t >= x["t0"] - 1e-6); u = t - p["t0"]; f = int(u * FPS + 1e-6); e = p["e"]
     if p["tipo"] == "plano":
         im = Image.open(f"{R}/planos/{p['x']}_{min(f, _n(p['x']) - 1):04d}.jpg").convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
         if e.get("titulo"):
-            a = ease((u - 0.5) / 0.5) * ease((p["d"] - 0.5 - u) / 0.4); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); y = 690; s = 1.06 - 0.06 * ease((u - 0.5) / 0.6)
-            d.text((W / 2, y), "MUNDIAL DE TRUCO", font=F("negra", int(140 * s)), fill=(255, 214, 90), anchor="mm", stroke_width=10, stroke_fill=NOCHE); d.text((W / 2, y + 112), "DE INTELIGENCIAS ARTIFICIALES", font=F("negra", 52), fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=NOCHE); o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o)
+            titulo(im, u, ease((min(p["d"], 4.6) - 0.3 - u) / 0.45))          # entero desde el primer cuadro: es lo primero que se ve
         if e.get("grupo"): cartel_grupo(im, e["grupo"], u, p["d"])
     elif p["tipo"] == "mano":
         im = cuadro_mano(p, f).convert("RGBA"); av = p["n"] - 1; sc = {q["id"]: marcador(q["id"], av) for q in PS}; s = {"A": p["plan"]["inicio"]["A"], "B": p["plan"]["inicio"]["B"]}
@@ -174,7 +185,6 @@ def cuadro(PZ, TOT, nf):
     else: im = tablas(u, p["d"])
     relato(im, u, p["rel"])
     if getattr(G, "MUESTRA", None): d = ImageDraw.Draw(im); borde(d, (28, H - 24), G.MUESTRA, F("negra", 20), (255, 255, 255, 200), 3, "lm") if p["tipo"] != "mano" else borde(d, (W / 2, 92), G.MUESTRA, F("negra", 16), (255, 255, 255, 200), 3, "mm")
-    if t < 0.4: im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - t / 0.4)))))
     if t > TOT - 0.5: im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * min(1, (t - TOT + 0.5) / 0.5)))))
     return im.convert("RGB")
 

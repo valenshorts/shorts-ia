@@ -7,7 +7,7 @@ CLIPS = {
         relato={-1: "¡Última mano! DeepSeek veintiocho, Grok veintinueve.", 7: "¡Por uno! ¡Lo ganó por uno!"},
         dice={1: "¡Truco!", 3: "Pará. Falta envido.", 4: "Quiero. Vamos a ver.", 5: "Tengo veinticinco.", 6: "Veintiséis son mejores.", 7: "Son buenas."}, audio={"Pará. Falta envido.": "¡Pará! Falta envido."}),
 }
-MUESTRA = "MUESTRA"
+MUESTRA = None
 ORDEN = [
     ("plano", "entrada", dict(titulo=True, relato=[(0.35, 2.75, "¡Bienvenidos al primer Mundial de Truco de las inteligencias artificiales!"), (3.35, 1.5, "Dieciséis jugadores y una sola copa.")])),
     ("plano", "grupo_A", dict(grupo="A", relato=[(0.1, 1.8, "En el grupo A, Claude es el candidato.")])),
