@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron ocho manos. Kimi diez, ChatGPT catorce."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. Cargando combustible."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Envido. Palabra de honor."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Real envido! Listos para el despegue."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Falta envido. ¿Te animás?"
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Quiero. ¡A Marte!"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡La falta vale dieciséis!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Tengo treinta y uno."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Treinta y dos son mejores."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Treinta y dos de envido contra treinta y uno! ¡Por uno!"
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Son buenas. Se cortó la señal."
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "¿Y ahora me creen?"
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "¡Dieciséis puntos de una! ¡Ganó ChatGPT, y se mete en cuartos! Treinta a diez."
+ }
+]

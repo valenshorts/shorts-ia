@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano diecisiete. El Comandante Copilot contra Siri, la Distraída. Quince iguales."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! ¿Me tocaba a mí?"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Primero está el envido. Es el protocolo."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "No quiero. ¿Qué era?"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Truco! ¿Ya lo dije?"
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero retruco. Ganamos altura."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Y a dónde vamos?"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Siri tenía el ancho de basto!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Pero a Copilot le quedaba un tres!"
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Cuatro puntos! Diecinueve a quince."
+ }
+]

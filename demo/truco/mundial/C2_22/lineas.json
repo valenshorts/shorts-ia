@@ -1,0 +1,37 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veintidós."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. Pista a la vista."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero. ¡Uy, qué linda la plaza!"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo veintiocho."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Son buenas. ¿Era hoy?"
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Gracias por volar con nosotros."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Ganó Copilot! Treinta a dieciséis."
+ }
+]

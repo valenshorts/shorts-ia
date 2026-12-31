@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron dos manos. La tía trece, Gemini veinticuatro."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Falta envido. Y tortas fritas."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero. Esta me la sé."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo siete, tesoro."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Treinta y dos son mejores."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Son buenas. Me salió cruda."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Siete de envido contra treinta y dos! ¡Qué coraje, la tía!"
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "De esta me voy a acordar."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ganó Gemini! Treinta a trece. ¡Tres de tres!"
+ }
+]

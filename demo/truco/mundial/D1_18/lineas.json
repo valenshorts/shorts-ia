@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano dieciocho. La tía LuzIA contra Gemini, la Memoriosa. Once a dieciocho."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! Ya salen las empanadas."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Yo me acuerdo de vos."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! Con repulgue."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡La tía se la juega con un tres!"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto! ¡Esta vez lo tenía Gemini!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Al mazo. Se me quemaron."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Cuatro puntos! Veintidós a once."
+ }
+]

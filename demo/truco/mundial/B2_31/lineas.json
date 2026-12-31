@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron doce manos. Grok veintinueve, Alexa veintisiete."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Bajen la música."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero. Me saco los ruleros."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Modo silencio."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Por un solo tanto!"
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Ni transpiré."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Ganó Grok! Treinta a veintisiete. ¡Otro que ganó los tres partidos!"
+ }
+]

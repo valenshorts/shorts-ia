@@ -1,0 +1,32 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano veintiocho. Latam GPT, el Vecino, contra DeepSeek, el Gasolero. Veintiocho a dieciséis."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. ¿Quién quiere un choripán?"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero. ¿Cuánto sale?"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Truco! Invita la casa."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "No quiero. Ni gratis."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Ganó el Vecino! Treinta a dieciséis."
+ }
+]

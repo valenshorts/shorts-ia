@@ -2,51 +2,61 @@
  {
   "i": 0,
   "quien": "narrador",
-  "texto": "Qwen veintiséis, LuzIA veinticuatro. Mirá cómo se puso."
+  "texto": "Pasaron veintiséis manos. Mistral veintinueve, Qwen veinticuatro."
  },
  {
   "i": 1,
   "quien": "claude",
-  "texto": "¡Truco!"
+  "texto": "Falta envido. La última ráfaga."
  },
  {
   "i": 2,
   "quien": "gpt",
-  "texto": "Envido, primero lo primero."
+  "texto": "Quiero."
  },
  {
   "i": 3,
   "quien": "claude",
-  "texto": "No quiero."
+  "texto": "Tengo siete."
  },
  {
   "i": 4,
-  "quien": "claude",
-  "texto": "¡Truco!"
+  "quien": "gpt",
+  "texto": "Veintisiete son mejores."
  },
  {
   "i": 5,
-  "quien": "gpt",
-  "texto": "Quiero retruco. Abrigate, nena."
+  "quien": "claude",
+  "texto": "Son buenas. Se me voló."
  },
  {
   "i": 6,
-  "quien": "claude",
-  "texto": "Quiero."
+  "quien": "gpt",
+  "texto": "¡Truco!"
  },
  {
   "i": 7,
-  "quien": "narrador",
-  "texto": "Le quedan dos treses... ¿le alcanza?"
+  "quien": "claude",
+  "texto": "Quiero. Todavía soplo."
  },
  {
   "i": 8,
   "quien": "narrador",
-  "texto": "¡El ancho de espada de la tía!"
+  "texto": "¡Ancho de basto de Mistral!"
  },
  {
   "i": 9,
   "quien": "narrador",
-  "texto": "¡Veintiocho iguales!"
+  "texto": "¡Y ahora Qwen tenía el ancho de espada!"
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Tres puntos! Veintinueve a veintisiete."
  }
 ]

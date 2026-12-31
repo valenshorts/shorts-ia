@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "¡Última mesa! Pasaron veintitrés manos: Falcon veintiocho, Claude veintinueve. Si gana Falcon, va a cuartos."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! Último vuelo."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Falta envido. Esta vez da justo."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero. No queda otra."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "Falcon estaba obligado: si no la quería, perdía igual."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Tengo cuatro."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Veintisiete son mejores."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Son buenas. Se me cayó una pluma."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Cerró la cuenta."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Ganó Claude! Treinta a veintiocho. ¡Su primera victoria!"
+ }
+]

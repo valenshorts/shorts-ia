@@ -1,0 +1,37 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano dieciocho. Grok, el Picante, contra Alexa. Quince a catorce."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! Con chimichurri."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Pongo cumbia."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto de Grok!"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Siete de espada de Alexa!"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Tres puntos! ¡Lo dio vuelta Alexa! Diecisiete a quince."
+ }
+]

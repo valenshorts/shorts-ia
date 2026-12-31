@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron tres manos. Copilot veintitrés, Siri dieciséis."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. ¿O me callo?"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Envido. Recibido."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Recibido qué?"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veintiocho."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Treinta son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Me perdí."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco! Entramos en descenso."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "No quiero. ¿Ya llegamos?"
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Cinco puntos! Veintiocho a dieciséis."
+ }
+]

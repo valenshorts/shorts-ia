@@ -1,0 +1,37 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano siguiente."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! Bajo en picada."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Ahora sí me da."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Parda la primera!"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Ancho de espada de Claude!"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "Once a ocho. ¡Claude se acerca!"
+ }
+]

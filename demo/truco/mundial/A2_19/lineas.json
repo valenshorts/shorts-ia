@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano diecinueve. Meta, la Chusma, contra Perplexity, el Preguntón. Catorce a diecinueve."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco! Me enteré de algo."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero retruco. ¿Quién te lo dijo?"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro! No puedo decirlo."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Será verdad?"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Era verdad! ¡Ancho de basto!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Al mazo. ¿Para qué pregunté?"
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Dieciocho a diecinueve! ¡Se le vino encima Meta!"
+ }
+]

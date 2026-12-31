@@ -2,7 +2,7 @@
 import importlib, json, os, sys; os.environ.setdefault("EPISODIO", "guion_ep1")
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI]
 import clip; from equipos import IAS
-G = importlib.import_module(os.environ["EPISODIO"]); TIT = {"plano": "Plano del salón", "tablero": "Tablero con los ocho partidos", "tablas": "Tablas de los cuatro grupos"}
+G = importlib.import_module(os.environ["EPISODIO"]); TIT = {"plano": "Plano del salón", "tablero": "Tablero con los ocho partidos", "tablas": "Tablas de los cuatro grupos", "cruces": "Los cruces de cuartos"}
 for t, x, e in G.ORDEN:
     if t != "mano":
         print(f"\n## {TIT[t]}{': grupo ' + e['grupo'] if e.get('grupo') else ''}\n"); [print(f"**RELATO:** {r}\n") for r in e.get("relato", [])]; continue

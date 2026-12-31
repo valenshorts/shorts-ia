@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Mano treinta y uno. Los dos ya están afuera, pero nadie se quiere ir sin ganar un partido."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Falta envido. Agárrense."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Veintinueve son mejores."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Chau."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Y se hizo la calma."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ganó Mistral! Treinta a veintisiete."
+ }
+]

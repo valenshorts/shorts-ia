@@ -29,7 +29,7 @@ if G.FECHA == 1: o += [P("Ganar suma 3 y perder 0. Si empatan en puntos, desempa
 f = [[P(f"<b>{x}</b>", ch) for x in ("", "Fecha 1 (episodio 1)", "Fecha 2", "Fecha 3")]]
 for g in M["grupos"]: f.append([P(f"<b>{g}</b>", t)] + [P("<br/>".join(f"{IAS[p['uno']]['dice']} - {IAS[p['dos']]['dice']}" for p in M["partidos"] if p["grupo"] == g and p["fecha"] == n), ch) for n in (1, 2, 3)])
 T = Table(f, colWidths=[38, 108, 108, 108]); T.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, C.HexColor("#CCCCCC")), ("VALIGN", (0, 0), (-1, -1), "MIDDLE")])); o += ([T] if G.FECHA == 1 else []) + [P("El guion", h2), P("En rojo va tu relato. El resto lo dicen los personajes.", ch)]
-TIT = {"plano": getattr(G, "TIT_PLANO", "El salón"), "tablero": "Los ocho contadores en pantalla", "tablas": "Las tablas de los grupos"}
+TIT = {"plano": getattr(G, "TIT_PLANO", "El salón"), "tablero": "Los ocho contadores en pantalla", "tablas": "Las tablas de los grupos", "cruces": "Los cruces de cuartos"}
 for tp, x, e in G.ORDEN:
     if tp != "mano":
         b = [P(e.get("pdf") or TIT[tp] + (f": grupo {e['grupo']}" if e.get("grupo") else ""), h2)] + [P(z, r) for z in e.get("relato", [])] + ([P(f"En pantalla: {e['cartel'].lower()}", ch)] if e.get("cartel") else [])

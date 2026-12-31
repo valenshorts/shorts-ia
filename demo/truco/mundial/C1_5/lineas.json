@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo C, quinta mano. Kimi, el Lunático, contra ChatGPT, el Chamuyero. Cuatro iguales."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Tengo un presentimiento."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. Miren qué luna."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Son buenas. Qué mala estrella."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Empataron en veintisiete! ¡Gana el que es mano!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Truco! Créanme una vez."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "No quiero. Vuelvo a la base."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": ""
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Tres puntos! Siete a cuatro."
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Pasaron ocho manos. Meta veintitrés, Perplexity veintisiete."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido. Ya lo sabe toda la plaza."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero. ¿Y yo por qué no?"
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Truco! ¿Alguna pregunta?"
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Quiero retruco. Tengo la primicia."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero. ¿A ver?"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Siete de espada!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Al mazo. Esto no se publica."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Ganó Perplexity! Treinta a veinticuatro. ¡Tres partidos, tres victorias!"
+ }
+]

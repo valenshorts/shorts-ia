@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo A, octava mano. Falcon, el Halcón, contra Claude, el Calculador. Seis a cuatro."
+ },
+ {
+  "i": 1,
+  "quien": "narrador",
+  "texto": "Claude tiene veintinueve, y se lo guarda."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Envido. Subido al campanario."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Real envido! Estaba en mis planes."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Quiero. Lo vi venir."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Treinta y uno son mejores."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Son buenas. No puede ser."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Veintinueve de envido contra treinta y uno! ¡Le pasó lo mismo la fecha pasada!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "¡Truco! Plan B."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "No quiero. Ya cené."
+ },
+ {
+  "i": 11,
+  "quien": "claude",
+  "texto": ""
+ },
+ {
+  "i": 12,
+  "quien": "narrador",
+  "texto": "Once a cinco."
+ }
+]

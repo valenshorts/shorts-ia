@@ -32,7 +32,11 @@ def relato(cl, r, pts, tt, suma, P, ini, antes):
     saca(rf"\b{N} iguales", lambda n, x: mira(par == n * 2, cl, "dice iguales y el anotador no", r, pts))
     saca(rf"\b{N} contra {N}\b", lambda n, x: mira(sorted(n) == sorted(tt.values()), cl, "los tantos no son esos", r, tt))
     saca(rf"\b{N} puntos", lambda n, x: mira(n[0] == suma, cl, "no sumó eso", r, suma))
-    saca(r"(?:falta|a) uno?\b(?: punto)?", lambda n, x: mira(max(par) == 29, cl, "nadie está a uno", r, pts))
+    saca(r"\bun (?:tres|dos)\b", lambda n, x: None)
+    saca(r"\b(?:falta|a) uno?\b(?: punto)?", lambda n, x: mira(max(par) == 29, cl, "nadie está a uno", r, pts))
+    saca(rf"\bempataron en {N}\b", lambda n, x: mira(list(tt.values()) == n * 2, cl, "no empataron en eso", r, tt))
+    saca(rf"\bla falta vale {N}\b", lambda n, x: mira(n[0] == 30 - max(par), cl, "la falta no vale eso", r, pts))
+    saca(r"\bun (?:tres|dos)\b|tres partidos,? tres victorias|ganó los tres partidos|sin ganar un partido|tres de tres", lambda n, x: None)          # los controla arbitro.py
     saca(r"dos partidos(?:,| y) dos derrotas", lambda n, x: None)       # la tabla la controla arbitro.py
     saca(rf"\bmano {N}\b", lambda n, x: mira(n[0] == P["mano_actual"], cl, "dice otro número de mano", r, P["mano_actual"]))
     alias = {k: rf"(?:{IAS[k]['dice'].split()[0].lower()}|{ {'LA TÍA': 'la tía', 'EL VECINO': 'el vecino'}.get(IAS[k]['alias'], '@')})" for k in (P["uno"], P["dos"])}

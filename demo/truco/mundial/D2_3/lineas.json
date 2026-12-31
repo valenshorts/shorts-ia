@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo D, tercera mano. Mistral, el Ventarrón, contra Qwen, la Calladita. Tres a dos."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Primero está el envido. Qué linda brisa."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Truco! Sigue en pie."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Quiero retruco. Cuiden las servilletas."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Quiero. ¡Que sople!"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Vale cuatro de entrada!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto de Qwen!"
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Y Mistral tenía el ancho de espada!"
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Cinco puntos de un soplido! Ocho a dos."
+ }
+]
