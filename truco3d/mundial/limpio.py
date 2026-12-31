@@ -22,12 +22,21 @@ def texto(im, xy, t, f, col, a=1.0, ancla="la", sombra=1.0):          # lo usa a
 
 
 def aplicar(M):
-    g = M.__dict__
+    g = M.__dict__; import importlib, clip
+    nuevo = getattr(importlib.import_module(clip.EP), "FECHA", 1) > 1          # 31/12 (Valentín): desde el episodio 2, una sola letra (la de los subtítulos) y cada nombre con el color de su personaje
+    if nuevo:
+        base = g["fuente"]; g["fuente"] = lambda n, s: base("vt", s if n == "vt" else round(s * 1.34)); quien = {"claude": os.environ.get("IZQUIERDA"), "gpt": os.environ.get("RIVAL")}
+
+    def color(k, vivo):
+        if not nuevo: return (255, 255, 255, 255) if vivo else (176, 182, 196, 255)
+        c = clip.COLOR[quien[k]][:3]
+        while 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 118: c = tuple(v + (255 - v) * 0.12 for v in c)
+        return tuple(int(v * (1 if vivo else 0.72)) for v in c) + (255,)
 
     def panel(lz, k, s, t, quedan, act, hab, pop=None):
         z = g["medidas"](s["mano_n"]); CP, SEP = z["cp"], z["sep"]; x0, y0, w = g["caja_panel"](k, s["mano_n"]); izq = g["PANEL"][k][0] == "izq"; yc = y0 + z["yc"]; vivo = act is None or act == k
-        nom = M.CORTO[k]; f = g["fuente"]("silkb", 26); d = ImageDraw.Draw(lz)          # 31/12 (Valentín): el nombre, con la misma letra que los textos de los puntos
-        g["texto_borde"](d, (x0 if izq else x0 + w - d.textlength(nom, font=f), y0 + z["ico"] / 2 - 14), nom, f, (255, 255, 255, 255) if vivo else (176, 182, 196, 255), borde=3)
+        nom = M.CORTO[k]; f = g["fuente"]("silkb", 32 if nuevo else 26); d = ImageDraw.Draw(lz)          # 31/12 (Valentín): el nombre, con la misma letra que los textos de los puntos
+        g["texto_borde"](d, (x0 if izq else x0 + w - d.textlength(nom, font=f), y0 + z["ico"] / 2 - (24 if nuevo else 14)), nom, f, color(k, vivo), borde=3)
         cs = [c for c in M.MANOS[s["mano_n"]]["cartas"][k] if c in quedan]
         for i, c in enumerate(cs):
             x = x0 + i * (CP + SEP) if izq else x0 + w - (len(cs) - i) * (CP + SEP) + SEP; im = g["carta"](c, CP) if vivo else g["tono"](c, CP, 0.55)

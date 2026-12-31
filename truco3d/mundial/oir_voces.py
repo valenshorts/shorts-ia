@@ -25,6 +25,7 @@ for n in (1, 2, 3, 4, 5, 6):
     if os.path.exists(f): [IX.setdefault(q, {}).setdefault(t, f"{DD}/voces_ep{n}/{x[0]}") for q, v in json.load(open(f)).items() for t, x in v.items()]
 for t, _, e in G.ORDEN:
     if t != "mano": L += [("entre manos", "relator", r, IX["relator"][r]) for r in e.get("relato", [])]
+if os.environ.get("SOLO"): L = [x for x in L if any(z in x[2] for z in os.environ["SOLO"].replace("_", " ").split("|"))]          # segunda escucha de las dudosas, con el modelo grande y sin pista
 print(len(L), "líneas para escuchar", flush=True); mal = 0
 import torch
 from speechbrain.inference.speaker import EncoderClassifier
@@ -36,8 +37,8 @@ for q, v in IX.items():
     if a: C.setdefault(V[q], []).append(np.concatenate(a)[:16000 * 40])
 C = {k: huella(np.concatenate(v)) for k, v in C.items()}; quien = {}; [quien.setdefault(x, []).append(q) for q, x in V.items()]
 from faster_whisper import WhisperModel
-W = WhisperModel("medium", device="cpu", compute_type="int8")
-PISTA = "Truco argentino: envido, real envido, falta envido, quiero retruco, vale cuatro, al mazo. ChatGPT, Copilot, Claude, Meta AI, DeepSeek, Grok, Alexa, Latam GPT, Siri, Kimi, Gemini, Mistral, Qwen, LuzIA, Perplexity, Falcon."
+W = WhisperModel(os.environ.get("MODELO", "medium"), device="cpu", compute_type="int8")
+PISTA = None if os.environ.get("SOLO") else "Truco argentino: envido, real envido, falta envido, quiero retruco, vale cuatro, al mazo. ChatGPT, Copilot, Claude, Meta AI, DeepSeek, Grok, Alexa, Latam GPT, Siri, Kimi, Gemini, Mistral, Qwen, LuzIA, Perplexity, Falcon."
 for cl, q, tx, f in L:
     a = audio(f); s, _ = W.transcribe(np.concatenate([np.zeros(4800, np.float32), a, np.zeros(8000, np.float32)]), language="es", beam_size=5, initial_prompt=PISTA); o = " ".join(x.text.strip() for x in s)
     r = difflib.SequenceMatcher(None, " ".join(llano(tx)), " ".join(llano(o))).ratio(); h = huella(np.tile(a, max(1, int(48000 / len(a)) + 1))[:max(len(a), 48000)]); S = sorted(((float(h @ c), k) for k, c in C.items()), reverse=True); suya = float(h @ C[V[q]]) if V[q] in C else None

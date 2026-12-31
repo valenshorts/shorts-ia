@@ -1,3 +1,5 @@
-# qué episodio escuchar; cambiar el intento para repetir
+# Escuchar las voces de un episodio (workflow truco_mundial_voces.yml). SOLO= y MODELO= para una segunda escucha de las dudosas.
 EPISODIO=guion_ep2
-INTENTO=2
+MODELO=large-v3
+SOLO=Pasaron_doce|Pasaron_quince|Se_lo_lleva|acercá_la_silla|otra_cosa|no_era_chamuyo|le_alcanza_con
+INTENTO=3
