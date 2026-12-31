@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Siri veinticinco, Kimi veintidós."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Falta envido. De la Tierra a la Luna."
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "¿Con cuatro canta la falta? ¡Está loco!"
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Quiero. Ahora sí te escuché."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Son buenas. Me caí de la luna."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Se estrelló Kimi!"
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¿Algo más en que pueda ayudarte?"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Final! Siri treinta, Kimi veintidós."
+ }
+]

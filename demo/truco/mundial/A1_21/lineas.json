@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Volvemos con Claude. Diecisiete iguales."
+ },
+ {
+  "i": 1,
+  "quien": "narrador",
+  "texto": "Mirá lo callada que está Meta. ¡Algo tiene!"
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "¡Real envido! Esto lo cuento en todos lados."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Quiero. Lo tengo calculado."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Tengo treinta y dos."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Cayó Claude! ¡Meta fue a la pesca y lo pescó!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Miren, miren. Chusmeen tranquilos."
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "La cuenta no daba. Al mazo."
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Veintitrés a diecisiete. Peligra el candidato."
+ }
+]

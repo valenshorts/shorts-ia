@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo B. DeepSeek y Grok, primera mano."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "¡Real envido!"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "¡Treinta! ¡A casa!"
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Se lo ganó por uno!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "No quiero. No pienso gastar."
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "Arrancamos bien, muchachos."
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "Seis a cero. ¡Qué arranque de Grok!"
+ }
+]

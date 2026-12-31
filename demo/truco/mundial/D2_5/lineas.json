@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo D. Qwen, la Calladita, contra la tía LuzIA."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero, mi amor. Vení."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero retruco. ¿Comiste algo?"
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Se animó la Calladita!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Quiero, corazón."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto! Ocho a dos arriba Qwen."
+ }
+]

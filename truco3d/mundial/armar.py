@@ -128,10 +128,10 @@ def piezas(R):
 
 _v = {}
 def voz_relato(tx):
-    """(audio o None, segundos) de una frase del relato que va entre las manos. Se graban en demo/truco/mundial/relato/ con su indice.json (texto -> archivo)."""
+    """(audio o None, segundos) de una frase del relato que va entre las manos. Salen de demo/truco/mundial/voces_ep1/indice.json (cortar.py)."""
     if not _v:
-        r = f"{REPO}/demo/truco/mundial/relato/indice.json"; _v.update(json.load(open(r)) if os.path.exists(r) else {"": ""})
-    if tx in _v: x = wav(f"{REPO}/demo/truco/mundial/relato/{_v[tx]}"); return x, len(x) / SR
+        r = f"{REPO}/demo/truco/mundial/voces_ep1/indice.json"; _v.update({k: x[0] for k, x in json.load(open(r))["relator"].items()} if os.path.exists(r) else {"": ""})
+    if tx in _v: x = wav(f"{REPO}/demo/truco/mundial/voces_ep1/{_v[tx]}"); return x, len(x) / SR
     return None, len(tx) / 15 + 0.2
 
 

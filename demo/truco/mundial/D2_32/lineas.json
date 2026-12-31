@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "¡Esta define! El que la gana se lo lleva."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Envido. Bajito, que duermen."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo veintiséis."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Treinta son mejores, mi vida."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡La tía lo dio vuelta!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "¿Te sirvo más fideos?"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Treinta a veintiocho! ¡No lo puedo creer!"
+ }
+]

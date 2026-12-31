@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Claude veintidós, Meta veintinueve. No puede fallar."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido, querido."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "No tiene nada, pero ya no le queda otra."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Tengo seis."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Veintidós son mejores."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Eso no estaba en mis cálculos."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Se terminó! ¡Perdió Claude!"
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "¡Corran la voz!"
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡El candidato arranca con derrota!"
+ }
+]

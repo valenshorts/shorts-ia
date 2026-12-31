@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Veinticinco a veinticuatro arriba Falcon. Esto está al rojo vivo."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Envido. Desde acá veo todo."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Real envido! ¿Y desde ahí qué ves?"
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Suben, suben y suben!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Tengo veintinueve."
+ },
+ {
+  "i": 7,
+  "quien": "gpt",
+  "texto": "Son buenas. No la vi venir."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Falcon tenía lo mismo, pero gana el que es mano!"
+ },
+ {
+  "i": 9,
+  "quien": "claude",
+  "texto": "Y soy mano. ¿Alguna otra pregunta?"
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "¡Siete puntos de una! ¡Lo dio vuelta Perplexity!"
+ }
+]

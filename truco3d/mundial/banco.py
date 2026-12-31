@@ -5,6 +5,7 @@
 import json, os, re, subprocess as sp, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(AQUI)); sys.path.append(AQUI)
 RAMA = "origin/truco-a6-yanquis"; CARPETAS = ("a6e_partido", "a6c_partido", "a6b_partido", "a6_partido", "prueba9_partido", "prueba8_partido", "prueba7_partido", "prueba6_partido")
+NUEVAS = f"{REPO}/demo/truco/mundial/voces_ep1"          # lo grabado para el Mundial (cortar.py)
 git = lambda *a: sp.run(["git", "-C", REPO, *a], capture_output=True, check=True).stdout
 
 
@@ -20,10 +21,11 @@ def indice():
 def voces(cl):
     import clip
     D = clip.guion()[cl]; P = json.load(open(f"{AQUI}/partidos/{D['p']}.json")); B = json.load(open(f"{AQUI}/banco.json")); real = {"claude": P["uno"], "gpt": P["dos"]}; d = f"{REPO}/demo/truco/mundial/{cl}"
-    sp.run([sys.executable, "-B", f"{AQUI}/../prueba4/guion_duelo.py"], check=True, capture_output=True, env=dict(os.environ, PARTIDO="m_" + cl, CARPETA_VOCES=f"mundial/{cl}")); L = json.load(open(f"{d}/lineas.json")); os.makedirs(f"{d}/voces", exist_ok=True); T, falta = {}, []
+    sp.run([sys.executable, "-B", f"{AQUI}/../prueba4/guion_duelo.py"], check=True, capture_output=True, env=dict(os.environ, PARTIDO="m_" + cl, CARPETA_VOCES=f"mundial/{cl}")); L = json.load(open(f"{d}/lineas.json")); os.makedirs(f"{d}/voces", exist_ok=True); T, falta = {}, []; N = json.load(open(f"{NUEVAS}/indice.json")) if os.path.exists(f"{NUEVAS}/indice.json") else {}
     for l in L:
-        q = real.get(l["quien"], "narrador"); x = B.get(q, {}).get(D.get("audio", {}).get(l["texto"], l["texto"]))
-        if x: open(f"{d}/voces/{l['i']:02d}.wav", "wb").write(git("show", f"{RAMA}:demo/truco/{x[0]}")); T[l["i"]] = dict(x[1], quien=l["quien"])
+        q = real.get(l["quien"], "narrador"); a = D.get("audio", {}).get(l["texto"], l["texto"]); x = B.get(q, {}).get(a); y = N.get("relator" if q == "narrador" else q, {}).get(a)
+        if y: open(f"{d}/voces/{l['i']:02d}.wav", "wb").write(open(f"{NUEVAS}/{y[0]}", "rb").read()); T[l["i"]] = dict(y[1], quien=l["quien"])
+        elif x: open(f"{d}/voces/{l['i']:02d}.wav", "wb").write(git("show", f"{RAMA}:demo/truco/{x[0]}")); T[l["i"]] = dict(x[1], quien=l["quien"])
         else: falta.append((q, l["texto"]))
     json.dump(T, open(f"{d}/voces/tiempos.json", "w"), ensure_ascii=False, indent=1); return falta
 

@@ -1,0 +1,52 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Qwen veintiséis, LuzIA veinticuatro. Mirá cómo se puso."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Envido, primero lo primero."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Abrigate, nena."
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Le quedan dos treses... ¿le alcanza?"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada de la tía!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Veintiocho iguales!"
+ }
+]

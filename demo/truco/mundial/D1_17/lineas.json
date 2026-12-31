@@ -2,7 +2,7 @@
  {
   "i": 0,
   "quien": "narrador",
-  "texto": "Gemini contra Mistral. Va ganando dieciséis a ocho."
+  "texto": "Gemini le gana a Mistral dieciséis a ocho."
  },
  {
   "i": 1,
@@ -22,7 +22,7 @@
  {
   "i": 4,
   "quien": "gpt",
-  "texto": "Tengo poco."
+  "texto": "Tengo cero."
  },
  {
   "i": 5,
@@ -37,7 +37,7 @@
  {
   "i": 7,
   "quien": "narrador",
-  "texto": "¡Cero de tanto! ¡Se la jugó con cero!"
+  "texto": "¡Qué caradura! ¡Se la jugó igual!"
  },
  {
   "i": 8,
@@ -52,7 +52,7 @@
  {
   "i": 10,
   "quien": "claude",
-  "texto": "Veintiocho en mesa."
+  "texto": "Yo las voy anotando."
  },
  {
   "i": 11,

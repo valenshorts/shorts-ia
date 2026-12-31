@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Alexa quince, Latam GPT diecisiete."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "No quiero, vecina."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "¡Y el truco!"
+ },
+ {
+  "i": 4,
+  "quien": "narrador",
+  "texto": "¡Le cantó las dos cosas juntas!"
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Quiero, eso sí."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Prendo el fuego."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Quiero, que tengo los ruleros puestos."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Van por los cuatro puntos!"
+ },
+ {
+  "i": 10,
+  "quien": "gpt",
+  "texto": "Quiero, pase nomás."
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "¡Ancho de espada! ¡Se la quedó el Vecino!"
+ }
+]

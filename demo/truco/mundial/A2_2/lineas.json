@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo A, Perplexity contra Falcon."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! Te vi desde arriba."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero retruco. ¿Tenés fuentes?"
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Vale cuatro, y recién van dos manos!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero. ¿Será cierto?"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Me voy al mazo. Consultá otra fuente."
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Se fue! Cinco a cero para el Halcón."
+ }
+]

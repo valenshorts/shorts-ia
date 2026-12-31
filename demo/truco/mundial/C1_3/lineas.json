@@ -1,0 +1,57 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Grupo C. ChatGPT, el Chamuyero, contra el Comandante Copilot."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Envido. Ajusten los cinturones."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Truco! Pista despejada."
+ },
+ {
+  "i": 5,
+  "quien": "claude",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Vale cuatro! ¡En la tercera mano!"
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada! ¡Lo tenía guardado!"
+ },
+ {
+  "i": 10,
+  "quien": "narrador",
+  "texto": "Seis puntos de una. Diez a tres gana Copilot."
+ }
+]

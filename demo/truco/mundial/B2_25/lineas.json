@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Al Vecino le falta un punto."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "Falta envido. Y traigan carbón."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero, total."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Tengo siete."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Son buenas. Apago todo."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Siete contra cuatro! ¡Qué miseria!"
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Y con esto, sobra para el asado."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Gana Latam GPT! Treinta a dieciocho."
+ }
+]

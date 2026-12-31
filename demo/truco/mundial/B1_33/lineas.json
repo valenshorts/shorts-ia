@@ -2,7 +2,7 @@
  {
   "i": 0,
   "quien": "narrador",
-  "texto": "¡Última mano! DeepSeek veintiocho, Grok veintinueve."
+  "texto": "¡Y queda uno solo! DeepSeek veintiocho, Grok veintinueve."
  },
  {
   "i": 1,
@@ -32,16 +32,21 @@
  {
   "i": 6,
   "quien": "claude",
-  "texto": "Son buenas."
+  "texto": "Otra vez por uno."
  },
  {
   "i": 7,
   "quien": "narrador",
-  "texto": "¡Por uno! ¡Lo ganó por uno!"
+  "texto": "¡Por uno! ¡Otra vez por uno!"
  },
  {
   "i": 8,
   "quien": "gpt",
-  "texto": "Veintiséis en mesa."
+  "texto": "Más seguro que nunca."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Lo gana Grok! ¡Qué final, señores!"
  }
 ]

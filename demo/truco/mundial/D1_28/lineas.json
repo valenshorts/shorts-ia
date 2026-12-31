@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "A Gemini le falta un punto, y arranca cantando."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Quiero, voilà."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Tengo veintisiete."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Son buenas."
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Lo quiso con uno de tanto!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Me acuerdo de todo. De esta también."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡Ganó Gemini! Treinta a diecisiete."
+ }
+]

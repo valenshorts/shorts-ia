@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Siri diecisiete, Kimi doce. Atentos acá."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! Hoy hay luna llena."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Quiero. ¿Qué me preguntaste?"
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!"
+ },
+ {
+  "i": 5,
+  "quien": "narrador",
+  "texto": "¡Los dos se tienen una fe bárbara!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "Quiero. Creo que quise."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada en la última!"
+ },
+ {
+  "i": 8,
+  "quien": "narrador",
+  "texto": "¡Y Kimi se pone a uno!"
+ }
+]

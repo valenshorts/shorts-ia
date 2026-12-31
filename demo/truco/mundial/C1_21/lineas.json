@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "ChatGPT está catorce a veintinueve. Milagro o nada."
+ },
+ {
+  "i": 1,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 2,
+  "quien": "gpt",
+  "texto": "Primero la falta: falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver."
+ },
+ {
+  "i": 4,
+  "quien": "claude",
+  "texto": "Tengo veinticinco."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Son buenas. Turbulencia leve."
+ },
+ {
+  "i": 6,
+  "quien": "narrador",
+  "texto": "¡Le ganó el tanto! ¡Sigue vivo!"
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "¡Truco!"
+ },
+ {
+  "i": 8,
+  "quien": "gpt",
+  "texto": "Quiero. Iniciamos el descenso."
+ },
+ {
+  "i": 9,
+  "quien": "narrador",
+  "texto": "¡Pero no! ¡Tres de oro, y se terminó!"
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Por uno. ¡Por uno!"
+ },
+ {
+  "i": 11,
+  "quien": "narrador",
+  "texto": "Treinta y uno a quince. ¡Goleada de Copilot!"
+ }
+]

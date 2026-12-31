@@ -1,0 +1,42 @@
+[
+ {
+  "i": 0,
+  "quien": "narrador",
+  "texto": "Y el candidato: Claude contra Meta AI, tres iguales."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "¡Truco! Y no le cuentes a nadie."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Pará. Falta envido."
+ },
+ {
+  "i": 3,
+  "quien": "narrador",
+  "texto": "¡Treinta y tres tiene Claude! ¡Lo máximo!"
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "No quiero. Ya me contaron de vos."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Pero el otro sigue: ¡truco!"
+ },
+ {
+  "i": 6,
+  "quien": "claude",
+  "texto": "No quiero."
+ },
+ {
+  "i": 7,
+  "quien": "narrador",
+  "texto": "Un punto para cada uno. Cuatro iguales."
+ }
+]
