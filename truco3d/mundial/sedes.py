@@ -676,6 +676,12 @@ def recorrido(sede, t):
     i = min(n - 2, max(0, int(np.searchsorted(T_, t, "right")) - 1)); h = T_[i + 1] - T_[i]; u = min(1, max(0, (t - T_[i]) / h)); v = (2 * u ** 3 - 3 * u * u + 1) * V[i] + (u ** 3 - 2 * u * u + u) * h * M[i] + (3 * u * u - 2 * u ** 3) * V[i + 1] + (u ** 3 - u * u) * h * M[i + 1]; return tuple(v[:3]), tuple(v[3:6]), float(v[6])
 
 
+def traslado(sede, i, j, u):
+    """La cámara viaja de la mesa i a la j (desde 0), de u = 0 a 1: sale de la toma "general" del motor, sube por encima de las cabezas y baja en la "general" de la otra. Las mesas no se mueven."""
+    xy = {"club": OCHO, "plaza": RONDA, "teatro": ARCO, "estadio": [(-2.2, 0.0), (2.2, 0.0)]}[sede]; (p, a, l) = T.CAMS["general"]; A, B = Vector((*xy[i], 0)), Vector((*xy[j], 0)); s = u * u * u * (u * (6 * u - 15) + 10); f = math.sin(math.pi * s); c = A.lerp(B, s)
+    return tuple(c + Vector(p) + Vector((0, -0.35 * f, 1.30 * f))), tuple(c + Vector(a) + Vector((0, 0.15 * f, -0.10 * f))), l + (26 - l) * f
+
+
 _luz0 = {}
 def _prender(k, u):
     """Sube o baja (0 a 1) todas las luces y materiales que emiten cuyo nombre empieza con k."""
@@ -736,6 +742,10 @@ def main():
             if cam in CAMS[sede]: p, a, l = CAMS[sede][cam]
             else: v = [float(x) for x in cam.split(",")]; p, a, l = v[:3], v[3:6], v[6]
             posar(float(t), p); momento(sede, 6.0); poner_cam(p, a, l, 5.6 if cam == "cerca" else None); bpy.context.scene.render.filepath = os.path.abspath(sal); t1 = time.time(); bpy.ops.render.render(write_still=True); print(cam, "render", round(time.time() - t1, 1), flush=True)
+
+    elif modo == "traslado":          # python3 sedes.py traslado club 2 7 1.6 carpeta i/n   (de la mesa 2 a la 7 en 1,6 s)
+        a, b, dur = int(sys.argv[3]) - 1, int(sys.argv[4]) - 1, float(sys.argv[5]); sal = os.path.abspath(sys.argv[6]); os.makedirs(sal, exist_ok=True); i, n = map(int, (sys.argv[7] if len(sys.argv) > 7 else "0/1").split("/")); F = list(range(0, int(dur * FPSV) + 1, int(os.environ.get("SALTO", 1)))); F = F[i * len(F) // n:(i + 1) * len(F) // n]; momento(sede, 6.0)
+        for f in F: p, q, l = traslado(sede, a, b, f / int(dur * FPSV)); posar(6 + f / FPSV, p); poner_cam(p, q, l); bpy.context.scene.render.filepath = f"{sal}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True)
 
     elif modo == "paseo":
         sal = os.path.abspath(sys.argv[3]); os.makedirs(sal, exist_ok=True); i, n = map(int, sys.argv[4].split("/")); salto = int(os.environ.get("SALTO", 1)); F = list(range(0, int(PASEO[sede][-1][0] * FPSV), salto)); F = F[i * len(F) // n:(i + 1) * len(F) // n]; t1 = time.time()

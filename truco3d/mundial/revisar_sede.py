@@ -49,4 +49,21 @@ def mesas(sede):
     print(f"mesas: {len(G) // 2}, {'todo a la vista' if not mal else str(mal) + ' para corregir'}")
 
 
+
+def traslados(sede):
+    """La cámara pasa por encima de todo: ningún viaje entre dos mesas cruza un objeto ni pasa a menos de 25 cm de una cabeza."""
+    sc = bpy.context.scene; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); n = len(S.SENTADOS); mal = set()
+    for i in range(n):
+        for j in range(n):
+            if i == j: continue
+            Q = [Vector(S.traslado(sede, i, j, u)[0]) for u in np.linspace(0, 1, 41)]
+            for p, q in zip(Q, Q[1:]):
+                for d, L in ((q - p, (q - p).length), (Vector((0, 0, -1)), 0.25), (Vector((1, 0, 0)), 0.25), (Vector((-1, 0, 0)), 0.25)):
+                    if L < 1e-5: continue
+                    ok, loc, _, _, ob, _ = sc.ray_cast(dg, p, d.normalized(), distance=L)
+                    if ok: mal.add((i + 1, j + 1, ob.name.split(".")[0], round(loc.x, 1), round(loc.y, 1), round(loc.z, 1)))
+    print(f"traslados: {n * (n - 1)}, {'libres' if not mal else str(len(mal)) + ' choques: ' + str(sorted(mal)[:8])}")
+
+
 revisar(sys.argv[1]); mesas(sys.argv[1])
+if sys.argv[1] != "cancha": traslados(sys.argv[1])
