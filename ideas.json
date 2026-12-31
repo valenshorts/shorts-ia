@@ -6739,6 +6739,32 @@
     "estructura": "prontuario"
   },
   {
+    "id": "271",
+    "title": "La garrapata engorda cien veces arriba de tu perro",
+    "yt_title": "Carta de alguien que te odia 🐾",
+    "narration": "La garrapata espera en el pasto con las patas delanteras estiradas: no salta ni vuela, detecta el aliento, el olor y el calor. Come durante días, engorda unas 100 veces y se aparea sobre el animal mientras come. La garrapata marrón del perro pone hasta 5.000 huevos y puede vivir adentro de la casa. Fuentes: CDC, Universidad de Florida y Universidad de Alberta.",
+    "scenes": [
+      {
+        "image": "cartoon garrapata"
+      }
+    ],
+    "tags": [
+      "animales",
+      "garrapata",
+      "perros",
+      "curiosidades"
+    ],
+    "playlist": "Animales increíbles",
+    "highlight": [
+      "orto",
+      "culpa"
+    ],
+    "question": "¿Quién firma la carta en tu casa? 🐶",
+    "tiktok": "Este bicho engorda cien veces de una sentada, y alguien de tu casa te escribió una carta para contártelo 🐾💌 ¿Le pusiste la pipeta este mes? #garrapata #perros #mascotas #sabiasque #boludatos",
+    "desde": "2027-01-11",
+    "estructura": "carta"
+  },
+  {
     "id": "171",
     "title": "El koala de bebé come caca de su mamá",
     "yt_title": "El koala de bebé come caca de su mamá 🐨",
