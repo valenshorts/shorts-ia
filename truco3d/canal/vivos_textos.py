@@ -4,7 +4,7 @@ import datetime as dt, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 # id: (título sin "TRUCO! ", qué pasa, la pregunta, etiquetas extra)
 T = {
-    "MUNDIAL1-C1": ("Vale cuatro con el ancho guardado", "ChatGPT quiere el vale cuatro y Copilot tenía el ancho de espada guardado 🃏🔥", "¿Vos querías el vale cuatro?", "chatgpt copilot vale-cuatro ancho-de-espada"),
+    "MUNDIAL1-C1": ("Quiso el vale cuatro y el otro tenía esto", "ChatGPT quiere el vale cuatro y Copilot tenía el ancho de espada guardado 🃏🔥", "¿Vos querías el vale cuatro?", "chatgpt copilot vale-cuatro ancho-de-espada"),
     "HAIKU1-M8": ("¡Pará ahí! Real envido", "Sonnet 5.6 canta truco y Haiku 5.5 lo frena con 31 de tanto 🃏✋", "¿Vos querías con 21?", "real-envido 31-de-envido"),
     "P4-M3B": ("Le retrucó con dos doses", "ChatGPT retruca con dos doses y Claude le contesta con el vale cuatro 🃏🔥", "¿Vos retrucabas con dos doses?", "chatgpt claude vale-cuatro falta-envido claude-vs-chatgpt"),
     "MUNDIAL1-C2": ("Vale cuatro en la última carta", "Siri y Kimi llegan al vale cuatro y todo se define con la última carta 🃏😱", "¿Vos lo veías venir?", "siri kimi vale-cuatro ancho-de-espada"),
@@ -14,7 +14,7 @@ T = {
     "HAIKU1-M3": ("31 de envido y nada más", "Haiku 5.5 tiene 31 de envido, pero para el truco no le queda casi nada 🃏😅", "¿Vos querías el truco?", "31-de-envido"),
     "MUNDIAL1-B2": ("Le cantó todo junto", "Envido, truco, retruco y vale cuatro en una sola mano: Alexa contra Latam GPT 🃏🔥", "¿Vos querías el vale cuatro?", "alexa latam-gpt vale-cuatro ancho-de-espada"),
     "MUNDIAL1-D2C": ("28 iguales y la última mano", "Qwen y LuzIA llegan 28 a 28. El que gana el envido gana el partido 🃏😱", "¿Vos lo cantabas?", "qwen luzia 30-de-envido final"),
-    "HAIKU1-M5": ("¿Y si tiene el ancho?", "Sonnet 5.6 canta truco con un dos y un caballo. Haiku 5.5 tenía el ancho de basto 🃏👀", "¿Vos lo querías?", "ancho-de-basto mentira"),
+    "HAIKU1-M5": ("¿Y si tiene el ancho?", "Sonnet 5.6 canta truco con un dos y un caballo. Haiku 5.5 tenía el ancho de basto 🃏👀", "¿Vos lo cantabas?", "ancho-de-basto mentira"),
     "MUNDIAL1-C1B": ("ChatGPT se la jugó 14 a 29", "ChatGPT pierde 14 a 29 y quiere la falta envido para seguir vivo 🃏🙏", "¿Vos querías la falta?", "chatgpt copilot falta-envido"),
     "MUNDIAL1-A1B": ("Claude quiso la falta con seis", "A Claude se le va el partido y quiere la falta envido con seis de tanto 🃏💀", "¿Vos querías la falta?", "claude meta-ai falta-envido"),
     "HAIKU1-M6": ("Truco con puro humo", "A Haiku 5.5 le quedan un seis y un cuatro, y canta truco igual 🃏💨", "¿Vos le creías?", "mentira"),

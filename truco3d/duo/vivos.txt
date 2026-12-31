@@ -1,4 +1,5 @@
 # Qué shorts vivos se hacen (truco3d/duo/vivos.py). Cambiar esto y subirlo lanza el workflow truco_vivos.
-TANDA=muestra2
+TANDA=muestra3
 IDS="MUNDIAL1-C1"
 PARTES=16
+DE="53038270970"

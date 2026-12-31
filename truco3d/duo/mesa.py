@@ -37,8 +37,8 @@ CAMS_V = {
     "hombro_claude": ((1.80, -0.95, 1.62), (-0.591, 0.0, 1.143), 36.9),
     "hombro_gpt": ((-1.80, -0.95, 1.62), (0.591, 0.0, 1.143), 36.9),
     "muestra": ((0.0, -1.15, 1.95), (0.0, -0.02, 0.77), 26),
-    "cerca_claude": ((0.06, 0.0, 2.12), (-0.025, 0.0, 0.77), 44),          # 31/12, shorts vivos: las cartas de cerca, casi desde arriba: ninguna cabeza se mete adelante
-    "cerca_gpt": ((-0.06, 0.0, 2.12), (0.025, 0.0, 0.77), 44),
+    "cerca_claude": ((0.04, 0.0, 2.12), (-0.045, 0.0, 0.77), 42),          # 31/12, shorts vivos: las cartas de cerca, casi desde arriba: ninguna cabeza se mete adelante
+    "cerca_gpt": ((-0.04, 0.0, 2.12), (0.045, 0.0, 0.77), 42),
 }
 ABRE_V = {"cerca_claude": 0, "cerca_gpt": 0, "general": 42, "alta_claude": {"claude": 26, "gpt": 0}, "alta_gpt": {"claude": 0, "gpt": 26}, "claude": 30, "gpt": 30, "hombro_claude": 10, "hombro_gpt": 10, "muestra": 38}
 

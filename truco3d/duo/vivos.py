@@ -17,7 +17,8 @@ import numpy as np
 import partido as X
 from PIL import Image, ImageDraw, ImageFilter
 M, FPS, SR = X.M, X.FPS, X.M.SR          # FPS es la grilla de tiempos (240): cada cuadro del video se renderiza en su instante justo, también en los tramos acelerados
-C = next(c for c in json.load(open(f"{AQUI}/vivos.json", encoding="utf-8")) if c["id"] == ID)
+_nom = lambda x: {k: _nom(v) for k, v in x.items()} if isinstance(x, dict) else [_nom(v) for v in x] if isinstance(x, list) else x.replace("{A}", M.CORTO["claude"].upper()).replace("{B}", M.CORTO["gpt"].upper()) if isinstance(x, str) else x
+C = _nom(next(c for c in json.load(open(f"{AQUI}/vivos.json", encoding="utf-8")) if c["id"] == ID))
 X.interfaz.una_letra(M); X.interfaz.leible(M); SALON = os.environ["LUGAR"] == "salon"; X.LAZO = 12; M.P["clip"] = True; M.SIN_OSCURO = True
 D_FIN, D_SEC, D_PIERDE, D_MAS, V_CARTA, V_BAZA = 1.0, 1.25, 0.85, 1.05, 1.5, 2.6
 OTRO, eps = X.OTRO, 1e-6
@@ -35,7 +36,9 @@ def oido(s):
         else:
             q = int(0.02 * SR); e = np.sqrt(np.convolve(v ** 2, np.ones(q) / q, "same")); on = np.flatnonzero(e > 0.035 * e.max()); s["_oido"] = (on[0] / SR, (on[-1] - on[0]) / SR)
         k = C.get("corta", {}).get(str(round(s["t0"], 2)))          # una frase que solo se entiende dentro del episodio se corta en la pausa
-        if k: s["_oido"] = (s["_oido"][0], k["dura"]); s["texto"] = k["texto"]; s["dv"] = s["_oido"][0] + k["dura"]
+        if k:
+            if "dura" not in k: a = int((s["_oido"][0] + 0.45) * SR); m = int(0.09 * SR); k["dura"] = next(j for j in range(a, len(e) - m, 240) if e[j:j + m].max() < 0.10 * e.max()) / SR - s["_oido"][0] + 0.03
+            s["_oido"] = (s["_oido"][0], k["dura"]); s["texto"] = k["texto"]; s["dv"] = s["_oido"][0] + k["dura"]
     return s["_oido"]
 
 
@@ -79,17 +82,18 @@ def voz(s, o, corre=0.0):
 
 
 def armar():
-    x, d = oido(FRIO); pieza("frio", FRIO["voz0"] + x + 0.03, FRIO["voz0"] + x + d + 0.05, s=FRIO); voz(FRIO, 0.0, 0.03); SON.append(("golpe", 0.0, 0.55))
+    x, d = oido(FRIO); pieza("frio", FRIO["voz0"] + x + 0.03, FRIO["voz0"] + x + d + 0.05, cam=QUIEN, s=FRIO); voz(FRIO, 0.0, 0.03); SON.append(("golpe", 0.0, 0.55))
     t = P[-1]["b"]
     if C.get("secreto"): S = C["secreto"]; pieza("secreto", t, t + C.get("d_secreto", D_SEC), cam=S["de"]); SON.append(("aire", P[-1]["o"], 0.16)); SON.append(("golpe", P[-1]["o"] + 0.05, 0.30))
     corte = P[-1]["o1"]; SON.append(("aire", corte - 0.18, 0.14)); k = 0; nv = 0
+    des = [seg(t) for t in C.get("despues", [])]
     for s in MANO:
-        if s["t0"] > REMATE["t0"] + eps: break
+        if s["t0"] > REMATE["t0"] + eps and s not in des: continue
         if s in SACA or s["tipo"] == "puntos" or s is RELATO_REMATE: continue
         if s["tipo"] == "narra" and s["d"] < 1.1: s["_suelto"] = True; continue          # relato arriba de la jugada: solo si se pide como relato del remate
         if s is REMATE and "tira" in s and "i" not in s:
             ap = s["t_tiro"] + s["d_vuelo"]; p = pieza("remate", s["t0"], ap + 0.95, cam=CERCA, s=s); o = p["o"] + ap - s["t0"]; p["golpe"] = o; SON.extend([("silencio", o - 0.42, 0.40), ("roce", p["o"] + 0.08, 0.35), ("carta", o - 0.03, 1.7), ("bombo", o - 0.01, 1.0)])
-            if RELATO_REMATE: voz(RELATO_REMATE, o + 0.10)
+            if RELATO_REMATE: voz(RELATO_REMATE, o + 0.16)
         elif s["tipo"] == "tira":
             ap = s["t_tiro"] + s["d_vuelo"]; p = pieza("mano", s["t0"], s["t1"], V_CARTA, CERCA, s); o = p["o"] + (ap - s["t0"]) / V_CARTA; k += 1; SON.extend([("roce", o - 0.30, 0.25), ("carta", o - 0.03, 1.4), ("tono", o, k)])
         elif s["tipo"] == "baza": pieza("mano", s["t0"], s["t1"], V_BAZA, CERCA, s)
@@ -111,7 +115,8 @@ def armar():
     seca = REMATE["tipo"] == "tira"; pieza("mas", pr["t0"], pr["t0"] + (0.8 if seca and RELATO_REMATE else D_MAS), cam=CERCA if seca else GANA, s=pr); SON.append(("puntos", P[-1]["o"] + 0.12, 0.45)); SON.append(("golpe", P[-1]["o"] + 0.12, 0.35))
     if RELATO_REMATE and "_en" in RELATO_REMATE: voz(RELATO_REMATE, P[-1]["o"] + 0.05)
     t = pr["t0"] + 0.25
-    if C.get("pierde", True): pieza("pierde", t, t + D_PIERDE, cam=OTRO[GANA])
+    pq = C.get("pierde_quien", OTRO[GANA])
+    if pq != C.get("final_quien", QUIEN): pieza("pierde", t, t + D_PIERDE, cam=pq)          # si perdió el mismo que gritó, su cara es la del final
     q = C.get("final_quien", QUIEN); falta = max((o + d for _, o, _, d in VOZ), default=0) + 0.10 - (P[-1]["o1"] + D_FIN); pieza("final", t, t + D_FIN + max(0, falta), cam=q)
 
 
@@ -130,7 +135,7 @@ for p in P:
     v = (p["a"] - 0.05, p["b"] + 0.05)
     if p["tipo"] == "secreto": X.ACT[p["cam"]].caras.append(((p["a"], v[1]), HUNDIDO if C["secreto"].get("cara") == "hundido" else PILLO))
     elif p["tipo"] == "pierde": X.ACT[p["cam"]].caras.append((v, HUNDIDO))
-    elif p["tipo"] == "final": X.ACT[p["cam"]].caras.append((v, (CONTENTO if C.get("final_cara") != "pillo" else PILLO) if p["cam"] == GANA else HUNDIDO))
+    elif p["tipo"] == "final": X.ACT[p["cam"]].caras.append((v, dict(contento=CONTENTO, pillo=PILLO, hundido=HUNDIDO)[C.get("final_cara", "contento" if p["cam"] == GANA else "hundido")]))
 
 
 # ---------------------------------------------------------------- imagen
@@ -210,7 +215,7 @@ def cuadro_grito(p, u):
 def cuadro_secreto(p, u):
     S = C["secreto"]; im = base(0); y0 = debajo_de_la_boca(p["cam"], p["cam"]); e = M.salir(min(1, u / 0.16)) if u < 0.16 else 1.0; cs = S.get("cartas", []); d = ImageDraw.Draw(im); h = 1636 - y0
     if cs:
-        w = min(300 if len(cs) == 1 else 236, int(h / 1.54)); cy = y0 + h / 2; an = w + (len(cs) - 1) * int(w * 0.62); x0 = 80 + w / 2
+        w = min((300, 236, 190)[len(cs) - 1], int(h / 1.54)); cy = y0 + h / 2; an = w + (len(cs) - 1) * int(w * 0.62); x0 = 80 + w / 2
         for i, c in enumerate(cs): naipe(im, c, x0 + i * w * 0.62, cy + 260 * (1 - e), w, 7 - 14 * i / max(1, len(cs) - 1) if len(cs) > 1 else 5)
         xt = 80 + an + 34; an_t = 868 - xt; L = S["texto"]; tam = 150
         while max(d.textlength(l, font=M.fuente("silkb", tam)) for l in L) > an_t or len(L) * tam * 0.98 > h: tam -= 2
@@ -270,7 +275,7 @@ def relato(im, o):
 def hud_cerca(im, s, pts):
     """De cerca las cartas se ven en la mesa: quedan solo la libreta y de quién es cada fila."""
     ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); M.anotador(ov, pts); d = ImageDraw.Draw(ov); f = M.fuente("silkb", 46); a, b = GANA, OTRO[GANA]
-    for k, y in ((a, 598), (b, 1056)): n = M.CORTO[k]; M.texto_borde(d, (868 - d.textlength(n, font=f), y), n, f, M.COL[k] + (255,), borde=5)
+    for k, y in ((a, 598), (b, 1056)) if C.get("camara") == "muestra" else ((a, 636), (b, 1122)): n = M.CORTO[k]; M.texto_borde(d, (868 - d.textlength(n, font=f), y), n, f, M.COL[k] + (255,), borde=5)
     im.alpha_composite(ov)
 
 
@@ -330,6 +335,19 @@ def bombo(f0=52, d=0.8, golpe=1.0):
     t = np.arange(int(d * SR)) / SR; r = np.random.default_rng(7).normal(size=len(t)); x = np.sin(2 * np.pi * (f0 * t + 5.5 * (1 - np.exp(-t * 20)))) * np.exp(-t * 5.5) + 0.25 * golpe * r * np.exp(-t * 90); return (x / np.abs(x).max()).astype(np.float32)
 
 
+FONDO = {"salon": "salon.wav", "bodegon": "bodegon.wav"}          # cada lugar con su sonido; uno nuevo tiene que sumarse acá o no se arma
+
+
+def medir_mezcla(v, fx, cama):
+    """Línea por línea: cuánto más fuerte es la voz que el fondo y que los efectos. Si alguna queda tapada, no se arma el video."""
+    db = lambda x: 20 * math.log10(float(np.sqrt((x.astype(np.float64) ** 2).mean())) + 1e-9); L, mal = [], []
+    for s, o, x, d in VOZ:
+        i, k = int(o * SR), int((o + d) * SR); q = dict(t=round(o, 2), quien=s["quien"], texto=s["texto"], sobre_fondo=round(db(v[i:k]) - db(cama[i:k]), 1), sobre_efectos=round(db(v[i:k]) - db(fx[i:k]), 1)); L.append(q)
+        if q["sobre_fondo"] < 18 or q["sobre_efectos"] < 9: mal.append(q)
+    json.dump(L, open(f"{SAL}/mezcla.json", "w"), ensure_ascii=False, indent=1)
+    if mal: raise SystemExit(f"{ID}: la voz queda tapada\n  " + "\n  ".join(map(str, mal)))
+
+
 def sonido(sal):
     """La mezcla se arma acá, con el reloj del short: voces, cartas, golpes que suben con la apuesta y el fondo del lugar, que se corta justo antes del remate."""
     import wave
@@ -354,10 +372,12 @@ def sonido(sal):
         elif q == "canto": poner(fx, bombo(48 + 7 * v, 0.45), t, 0.20 + 0.06 * min(v, 5))
         elif q == "tono": poner(fx, bombo(60 * 2 ** (v / 6), 0.35, 0.3), t, 0.42 + 0.06 * min(v, 5))
         elif q == "silencio": i, k = int(t * SR), int(v * SR); r = int(0.05 * SR); amb[i:i + k] = 0; amb[max(0, i - r):i] *= np.linspace(1, 0, r)[-min(r, i):] if i else 1
-    a = _wav(S + ("bodegon.wav" if os.environ["LUGAR"] in ("salon", "bodegon") else "chicharras.wav")); a = a / (np.sqrt((a ** 2).mean()) + 1e-9)
-    ult = max([t for q, t, _ in SON if q == "bombo"], default=DUR); sube = 1 + 0.5 * np.clip((np.arange(N) / SR - ult) / 0.4, 0, 1)
-    e = np.abs(voz_); q = int(0.12 * SR); c = np.cumsum(np.insert(e.astype(np.float64), 0, 0)); e = np.concatenate([(c[q:] - c[:-q]) / q, np.zeros(q - 1)]); duck = 1 - 0.35 * np.clip(e / (np.percentile(e[e > 1e-4], 90) + 1e-9), 0, 1)
-    est = np.stack([voz_ + fx * 0.8 + np.resize(np.roll(a, -int(d * SR)), N) * 0.042 * duck * amb * sube for d in (3.0, 10.3)], 1).astype(np.float32); r = int(0.004 * SR); est[-r:] *= np.linspace(1, 0, r)[:, None]; est *= 0.89 / (np.abs(est).max() + 1e-9)
+    # 31/12 (Valentín): "los sonidos de fondo... que concuerde con cada setting, que no sea tan fuerte para que no mate a mi voz". El fondo es el del lugar y todo baja cuando alguien habla.
+    a = _wav(S + FONDO[os.environ["LUGAR"]]); a = a / (np.sqrt((a ** 2).mean()) + 1e-9); ult = max([t for q, t, _ in SON if q == "bombo"], default=DUR); sube = 1 + 0.25 * np.clip((np.arange(N) / SR - ult) / 0.4, 0, 1)
+    habla = np.zeros(N, np.float32); r0, r1 = int(0.06 * SR), int(0.22 * SR)          # 1 mientras se habla: entra 60 ms antes y suelta en 220 ms
+    for s, o, x, d in VOZ: i, k = int(o * SR), min(N, int((o + d) * SR)); habla[i:k] = 1; h0 = max(0, i - r0); habla[h0:i] = np.maximum(habla[h0:i], np.linspace(0, 1, i - h0)); h1 = min(N, k + r1); habla[k:h1] = np.maximum(habla[k:h1], np.linspace(1, 0, h1 - k))
+    n_voz = float(np.sqrt((voz_[habla > 0.99] ** 2).mean())); piso = n_voz * 10 ** (-19 / 20); cama = [np.resize(np.roll(a, -int(d * SR)), N) * piso * amb * sube * (1 - 0.55 * habla) for d in (3.0, 10.3)]; fx = fx * 0.8 * (1 - 0.62 * habla)
+    medir_mezcla(voz_, fx, cama[0]); est = np.stack([voz_ + fx + c for c in cama], 1).astype(np.float32); r = int(0.004 * SR); est[-r:] *= np.linspace(1, 0, r)[:, None]; est *= 0.89 / (np.abs(est).max() + 1e-9)
     with wave.open(sal, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((est * 32767).astype(np.int16).tobytes())
 
 
@@ -368,9 +388,22 @@ def controlar():
         if not tiene(S["de"], c): E.append(f"el secreto dice que {S['de']} tiene {c} y no es cierto")
     todos = [(" ".join(S.get("texto", [])), S.get("cartas", []))] + [(" ".join(x["texto"]), x.get("cartas", [])) for x in C.get("carteles", {}).values()]
     for tx, cs in todos:
-        if "MÁS ALTA" in tx and "2.ª" not in tx and cs != ["1e"]: E.append(f"{tx!r}: la más alta es solo el ancho de espada")
+        if "MÁS ALTA" in tx and ".ª" not in tx and cs != ["1e"]: E.append(f"{tx!r}: la más alta es solo el ancho de espada")
         if "2.ª MÁS ALTA" in tx and cs != ["1b"]: E.append(f"{tx!r}: la segunda es solo el ancho de basto")
+        if "3.ª MÁS ALTA" in tx and cs != ["7e"]: E.append(f"{tx!r}: la tercera es solo el siete de espada")
     if "tira" in REMATE and REMATE["tipo"] == "tira" and C.get("premio", "truco") == "truco" and REMATE["quien"] != GANA and not any(s["tipo"] == "baza" and s["gana"] == "parda" for s in MANO): E.append("el remate no lo tira el que gana")
+    import re
+    def envido(k):
+        v = lambda c: 0 if int(c[:-1]) >= 10 else int(c[:-1]); cs = m["cartas"][k]; return max([v(c) for c in cs] + [20 + v(a) + v(b) for i, a in enumerate(cs) for b in cs[i + 1:] if a[-1] == b[-1]])
+    dichos = [(S.get("de"), S.get("texto", []))] + ([(OTRO[S["de"]], C["otro"])] if C.get("otro") else []) + [(seg(float(t)).get("quien"), x["texto"]) for t, x in C.get("carteles", {}).items()]
+    for k, x in dichos:
+        for n in re.findall(r"TIENE (?:SOLO )?(\d+|CERO)(?![.\d])", " ".join(x)):
+            if envido(k) != int(n.replace("CERO", "0")): E.append(f"{' '.join(x)!r}: {k} tiene {envido(k)} de envido")
+    for t, x in C.get("carteles", {}).items():
+        if "1 A 1" in " ".join(x["texto"]):
+            g_ = [s["gana"] for s in MANO0 if s["tipo"] == "baza" and s["t0"] < float(t)]
+            if sorted(g_) != ["A", "B"]: E.append(f"en {t} no van 1 a 1: {g_}")
+    if REMATE.get("_oido") is None and "i" in REMATE: E.append("el remate no suena")
     for s in MANO0:
         if s["tipo"] == "puntos" and s["por"] == "truco" and "NO QUERID" not in s["motivo"] and "MAZO" not in s["motivo"]:
             c = [x for x in MANO0 if x.get("canto") and "TRUCO" in x["canto"] + ("TRUCO" if "VALE" in x["canto"] else "") and not x.get("respuesta")]
