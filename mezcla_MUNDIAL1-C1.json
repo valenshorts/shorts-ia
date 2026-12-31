@@ -1,0 +1,72 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 27.7,
+  "sobre_efectos": 24.2
+ },
+ {
+  "t": 2.33,
+  "quien": "claude",
+  "texto": "Envido.",
+  "sobre_fondo": 27.4,
+  "sobre_efectos": 28.0
+ },
+ {
+  "t": 3.38,
+  "quien": "gpt",
+  "texto": "Envido. Ajusten los cinturones.",
+  "sobre_fondo": 27.4,
+  "sobre_efectos": 28.6
+ },
+ {
+  "t": 5.63,
+  "quien": "claude",
+  "texto": "No quiero.",
+  "sobre_fondo": 27.7,
+  "sobre_efectos": 168.3
+ },
+ {
+  "t": 7.28,
+  "quien": "gpt",
+  "texto": "¡Truco! Pista despejada.",
+  "sobre_fondo": 22.5,
+  "sobre_efectos": 23.8
+ },
+ {
+  "t": 9.07,
+  "quien": "claude",
+  "texto": "Quiero retruco.",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 24.0
+ },
+ {
+  "t": 10.33,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 22.4
+ },
+ {
+  "t": 11.48,
+  "quien": "narrador",
+  "texto": "¡Vale cuatro!",
+  "sobre_fondo": 23.6,
+  "sobre_efectos": 166.4
+ },
+ {
+  "t": 12.62,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver.",
+  "sobre_fondo": 26.5,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 18.61,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada! ¡Lo tenía guardado!",
+  "sobre_fondo": 24.6,
+  "sobre_efectos": 21.8
+ }
+]
