@@ -14,7 +14,8 @@ def indice():
     for c in CARPETAS:
         L = json.loads(git("show", f"{RAMA}:demo/truco/{c}/lineas.json")); T = json.loads(git("show", f"{RAMA}:demo/truco/{c}/voces/tiempos.json"))
         for l in L:
-            if str(l["i"]) in T and l["quien"] != "narrador": D.setdefault(l["quien"], {}).setdefault(l["texto"], [f"{c}/voces/{l['i']:02d}.wav", T[str(l["i"])]])
+            if str(l["i"]) in T and l["quien"] != "narrador" and not (l["quien"] == "claude" and c.startswith("prueba")):          # en los prueba*, Claude hablaba con la voz clonada de Valentín (31/12)
+                D.setdefault(l["quien"], {}).setdefault(l["texto"], [f"{c}/voces/{l['i']:02d}.wav", T[str(l["i"])]])
     json.dump(D, open(f"{AQUI}/banco.json", "w"), ensure_ascii=False); print({q: len(v) for q, v in D.items()})
 
 

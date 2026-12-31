@@ -5,7 +5,7 @@ CLIPS = {
     # ---- arranque
     "A1_5": dict(p="f1_A1", mano=5,
         relato={-1: "Y el candidato: Claude contra Meta AI, tres iguales.", 4: "¡Treinta y tres tiene Claude! ¡Lo máximo!", 10: "Un punto para cada uno. Cuatro iguales."},
-        dice={2: "¡Truco! Y no le cuentes a nadie.", 4: "Pará. Falta envido.", 5: "No quiero. Ya me contaron de vos.", 7: "Pero el otro sigue: ¡truco!", 8: "No quiero."}, audio={"Pará. Falta envido.": "¡Pará! Falta envido."}),
+        dice={2: "¡Truco! Y no le cuentes a nadie.", 4: "Eh... Falta envido.", 5: "No quiero. Ya me contaron de vos.", 7: "Pero el otro sigue: ¡truco!", 8: "No quiero."}),
     "C1_3": dict(p="f1_C1", mano=3,
         relato={-1: "Grupo C. ChatGPT, el Chamuyero, contra el Comandante Copilot.", 7: "¡Vale cuatro! ¡En la tercera mano!", 16: "¡El ancho de espada! ¡Lo tenía guardado!", 18: "Seis puntos de una. Diez a tres gana Copilot."},
         dice={1: "Envido.", 2: "Envido. Ajusten los cinturones.", 3: "No quiero.", 5: "¡Truco! Pista despejada.", 6: "Quiero retruco.", 7: "¡Quiero vale cuatro!", 8: "Quiero. Vamos a ver.", }, audio={"Quiero retruco.": "¡Quiero retruco!", "Envido.": "¡Envido!"}),

@@ -1,5 +1,5 @@
 """La interfaz del Mundial, minimalista (31/12, Valentín: "que sea más minimalista todo"). Pisa las piezas del a 6 que ya puso duo/interfaz.py:
-sin letra pixelada, sin apodos, sin "HABLA", sin carteles. Quedan el nombre con sus cartas, las cartas jugadas, la libreta y el subtítulo (que es el de la muestra, sin tocar)."""
+sin letra pixelada, sin apodos, sin "HABLA", sin carteles. Quedan el nombre con sus cartas y las cartas jugadas. El subtítulo, la libreta y los textos de los puntos son los del pica pica, sin tocar."""
 import math, os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); FU = os.path.join(AQUI, "..", "canal", "marca", "fuentes"); _f = {}
@@ -34,20 +34,10 @@ def aplicar(M):
                 u = pop[c]; e = 0.6 + 0.4 * M.salir(u); j = M.con_alfa(im.resize((max(1, int(im.width * e)), max(1, int(im.height * e))), Image.BICUBIC), M.ease(u / 0.4)); lz.alpha_composite(j, (int(x + (im.width - j.width) / 2), int(yc + (im.height - j.height) / 2)))
             else: lz.alpha_composite(im, (int(x), int(yc)))
 
-    def resalte_puntos(lz, ov, s, t, pts, p_ant, u_p):
-        a, b = s["tramo"]; k = M.ease((t - a) / 0.25) * (1 - M.ease((t - (b - 0.3)) / 0.3)); eq = s["eq"]; col = M.COL[M.EQUIPOS[eq][0]]; AX, AY, AW, AH = g["AX"], g["AY"], g["AW"], g["AH"]
-        capa = Image.new("RGBA", (M.W, M.H), (0, 0, 0, int(95 * k))); ImageDraw.Draw(capa).rectangle((AX - 14, AY - 10, AX + AW + 14, AY + AH + 14), fill=(0, 0, 0, 0)); lz.alpha_composite(capa.filter(ImageFilter.GaussianBlur(10))); g["anotador"](ov, pts, p_ant, u_p, resalta=eq, brillo=k * 0.6)
-        tl, D = t - s["t0"], s["t1"] - s["t0"]; sig = s is not M.SEGS[-1] and M.SEGS[M.SEGS.index(s) + 1]["tipo"] == "puntos"; al = M.ease(tl / 0.22) * (1 if not sig else 1 - M.ease((tl - (D - 0.15)) / 0.15)) * k; xr = AX - 34 + 30 * (1 - M.ease(tl / 0.3))
-        texto(ov, (xr, AY + 66), f"+{s['suma']}", letra(84, 900), col, al, "ra"); m = (s.get("motivo") or "").lower(); texto(ov, (xr, AY + 168), m[:1].upper() + m[1:], letra(27, 500), (255, 255, 255), al, "ra")
-
+    # 31/12 (Valentín, con el episodio visto): "para sumarle los puntos, quiero que estén los textos que estuvieron en los anteriores videos, no este nuevo".
+    # El "+N", quién suma, el porqué y la libreta quedan como en el pica pica (montaje6.resalte_puntos y anotador): no pisarlos acá.
     g["NOMBRE_LINDO"] = {k: M.CORTO[k] for k in M.ORDEN}
     try:
         import sys; sys.path.append(AQUI); from equipos import IAS; g["NOMBRE_LINDO"] = {k: next((v["dice"] for v in IAS.values() if v["nombre"] == M.CORTO[k]), M.CORTO[k]) for k in M.ORDEN}
     except ImportError: pass
-    pixel, anota = g["fuente"], g["anotador"]          # los subtítulos quedan con la letra de la muestra (31/12, Valentín); la libreta va con la limpia
-
-    def anotador(*a, **k):
-        g["fuente"] = lambda n, z: letra(int(z * 0.95), 800 if n == "silkb" else 500)
-        try: return anota(*a, **k)
-        finally: g["fuente"] = pixel
-    g.update(panel=panel, anotador=anotador, resalte_puntos=resalte_puntos, aviso=lambda *a, **k: None)
+    g.update(panel=panel, aviso=lambda *a, **k: None)

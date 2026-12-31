@@ -5434,5 +5434,31 @@
 ]
 }
 ]
+},
+"claude": {
+"Eh... Falta envido.": [
+"claude__eh_falta_envido.wav",
+{
+"quien": "claude",
+"dur": 1.92,
+"palabras": [
+[
+0.0,
+0.7,
+"Eh..."
+],
+[
+0.82,
+1.2,
+"Falta"
+],
+[
+1.32,
+1.92,
+"envido."
+]
+]
+}
+]
 }
 }
