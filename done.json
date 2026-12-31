@@ -1274,8 +1274,7 @@
     "youtube_id": "ZrmWXaLf9_A",
     "date": "2026-12-30",
     "style": "manual",
-    "publish_at": "2026-12-30T22:00:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-30T22:00:00Z"
   },
   "213": {
     "title": "La reina de las termitas pone 20 mil huevos por día",
@@ -1323,6 +1322,14 @@
     "date": "2027-01-01",
     "style": "manual",
     "publish_at": "2027-01-01T12:30:00Z",
+    "comment_pending": true
+  },
+  "226": {
+    "title": "El zorro gris argentino: roba zapatillas y se hace el muerto",
+    "youtube_id": "JTTde5kpALo",
+    "date": "2027-01-01",
+    "style": "manual",
+    "publish_at": "2027-01-01T15:00:00Z",
     "comment_pending": true
   }
 }
