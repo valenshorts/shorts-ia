@@ -1,0 +1,306 @@
+{
+ "id": "280",
+ "title": "Hachiko esperó casi diez años y tenía pinchos de pollo en la panza",
+ "nota": "Papel nuevo. Tanda de enero (pedida por Valentín el 31/12). NO publicar sin que la vea.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este perro hijo de puta esperó casi diez años a un muerto. Vos no esperás ni el delivery."
+  },
+  {
+   "key": "e2",
+   "text": "Tokio, mil novecientos veinticinco. Hachiko iba a la estación a buscar al dueño. Y un día el boludo no volvió."
+  },
+  {
+   "key": "e3",
+   "text": "Se había muerto en el laburo. ¿Y el perro? Fue igual. Y al otro día. Y al otro, el muy cabezón."
+  },
+  {
+   "key": "e4",
+   "text": "¿Y la gente lo mimaba? Las pelotas. Lo cagaban a patadas y le pintaban la cara, los forros."
+  },
+  {
+   "key": "e5",
+   "text": "Hasta que salió en el diario. Ahí lo amaban todos, los soretes. Le hicieron una estatua, y él fue a la inauguración."
+  },
+  {
+   "key": "e6",
+   "text": "Se murió en la calle. Lo abren, ¿y qué mierda tenía en la panza? Cuatro pinchos de brochette."
+  },
+  {
+   "key": "e7",
+   "text": "En la estación vendían pollo asado, boludo. ¿Iba por amor o por el pollo?"
+  },
+  {
+   "key": "cierre",
+   "text": "No se sabe. Pero fue todos los días. A vos no te esperan ni con la parrilla prendida, salchicha."
+  }
+ ],
+ "keywords": [
+  "diez",
+  "muerto",
+  "delivery",
+  "hachiko",
+  "estación",
+  "dueño",
+  "igual",
+  "patadas",
+  "cara",
+  "diario",
+  "estatua",
+  "calle",
+  "cuatro",
+  "pinchos",
+  "pollo",
+  "amor",
+  "días",
+  "parrilla"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "vaginas",
+   "vag*nas"
+  ],
+  [
+   "tetas",
+   "t*tas"
+  ],
+  [
+   "teta",
+   "t*ta"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "cagaban",
+   "c*gaban"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "meado",
+   "me*do"
+  ],
+  [
+   "guacha",
+   "g*acha"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "asquerosa",
+   "asquerosa"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "Hachiko esperó casi diez años y tenía pinchos de pollo en la panza",
+  "yt_title": "Lo que encontraron adentro de Hachiko 🐕",
+  "narration": "Hachiko siguió yendo a la estación de Shibuya casi diez años después de la muerte de su dueño, el profesor Ueno, en mayo de 1925. Al principio lo maltrataban; se hizo famoso por el diario en 1932 y estuvo en la inauguración de su estatua en 1934. Murió en 1935; en la autopsia encontraron cuatro pinchos de yakitori, que no fueron la causa de su muerte. En la Universidad de Tokio discuten si iba por el dueño o por la comida. Fuentes: Universidad de Tokio y Wikipedia.",
+  "scenes": [
+   {
+    "image": "cartoon hachiko"
+   }
+  ],
+  "tags": [
+   "animales",
+   "hachiko",
+   "perros",
+   "historia",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "diez",
+   "muerto"
+  ],
+  "question": "¿Amor o pollo? 🍢",
+  "tiktok": "Este bicho te hizo llorar en una película, pero nadie te contó lo que le encontraron en la panza 🐕🍢 ¿Amor o pollo? #hachiko #perros #japon #historia #boludatos",
+  "desde": "2027-01-17",
+  "estructura": "caso"
+ }
+}

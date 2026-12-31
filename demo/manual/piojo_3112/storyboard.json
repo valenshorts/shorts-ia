@@ -1,0 +1,307 @@
+{
+ "id": "283",
+ "title": "El piojo te escribe una carta y te cuenta cómo llegó",
+ "nota": "Papel nuevo. Tanda de enero (pedida por Valentín el 31/12). NO publicar sin que la vea.",
+ "pause": 0.12,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "key": "hook",
+   "text": "Este piojo hijo de puta vive en tu cabeza, no paga alquiler y encima te escribe."
+  },
+  {
+   "key": "e2",
+   "text": "Estimado: gracias por el lugar. Calentito y con comida. Morfo varias veces por día, y pagás vos, gil."
+  },
+  {
+   "key": "e3",
+   "text": "Ya sé lo que dicen: que soy de los sucios. Mentira, boludo. Cabeza limpia o mugrienta, me chupa un huevo."
+  },
+  {
+   "key": "e4",
+   "text": "Y no salto ni vuelo. ¿Entonces cómo mierda llegué? Esperá, que esa es la mejor parte."
+  },
+  {
+   "key": "e5",
+   "text": "Mi señora pone hasta diez huevos por día. Diez. Y te los pega al pelo, atrás de la oreja, la turra."
+  },
+  {
+   "key": "e6",
+   "text": "En un mes somos un barrio. Y vos diciendo que es el shampoo, chanta."
+  },
+  {
+   "key": "e7",
+   "text": "Eso sí, no me sueltes, forro. Sin tu sangre, en dos días soy boleta."
+  },
+  {
+   "key": "cierre",
+   "text": "Posdata: llegué caminando, de cabeza a cabeza. O sea que alguien se te acercó. Festejá, que no pasa nunca, piojoso."
+  }
+ ],
+ "keywords": [
+  "cabeza",
+  "alquiler",
+  "escribe",
+  "comida",
+  "pagás",
+  "sucios",
+  "mentira",
+  "salto",
+  "vuelo",
+  "llegué",
+  "diez",
+  "pega",
+  "oreja",
+  "barrio",
+  "shampoo",
+  "sueltes",
+  "dos",
+  "caminando",
+  "acercó",
+  "festejá"
+ ],
+ "caption_replace": [
+  [
+   "uno ocho te",
+   "1.8T"
+  ],
+  [
+   "puta",
+   "p*ta"
+  ],
+  [
+   "puto",
+   "p*to"
+  ],
+  [
+   "putas",
+   "p*tas"
+  ],
+  [
+   "putos",
+   "p*tos"
+  ],
+  [
+   "boludo",
+   "b*ludo"
+  ],
+  [
+   "boluda",
+   "b*luda"
+  ],
+  [
+   "concha",
+   "c*ncha"
+  ],
+  [
+   "pelotudo",
+   "pel*tudo"
+  ],
+  [
+   "pelotuda",
+   "pel*tuda"
+  ],
+  [
+   "forro",
+   "f*rro"
+  ],
+  [
+   "forra",
+   "f*rra"
+  ],
+  [
+   "turra",
+   "t*rra"
+  ],
+  [
+   "turro",
+   "t*rro"
+  ],
+  [
+   "cagar",
+   "c*gar"
+  ],
+  [
+   "cagada",
+   "c*gada"
+  ],
+  [
+   "mierda",
+   "m*erda"
+  ],
+  [
+   "reconcha",
+   "rec*ncha"
+  ],
+  [
+   "orto",
+   "o*to"
+  ],
+  [
+   "pedo",
+   "p*do"
+  ],
+  [
+   "cagón",
+   "c*gón"
+  ],
+  [
+   "cagamos",
+   "c*gamos"
+  ],
+  [
+   "cagarse",
+   "c*garse"
+  ],
+  [
+   "pelotudos",
+   "pel*tudos"
+  ],
+  [
+   "mierdita",
+   "m*erdita"
+  ],
+  [
+   "forros",
+   "f*rros"
+  ],
+  [
+   "caga",
+   "c*ga"
+  ],
+  [
+   "soretes",
+   "s*retes"
+  ],
+  [
+   "sorete",
+   "s*rete"
+  ],
+  [
+   "cagando",
+   "c*gando"
+  ],
+  [
+   "boludeces",
+   "b*ludeces"
+  ],
+  [
+   "pedos",
+   "p*dos"
+  ],
+  [
+   "carajo",
+   "c*rajo"
+  ],
+  [
+   "boludos",
+   "b*ludos"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "putea",
+   "p*tea"
+  ],
+  [
+   "putean",
+   "p*tean"
+  ],
+  [
+   "puteada",
+   "p*teada"
+  ],
+  [
+   "culo",
+   "c*lo"
+  ],
+  [
+   "cagó",
+   "c*gó"
+  ],
+  [
+   "cagan",
+   "c*gan"
+  ],
+  [
+   "mea",
+   "m*a"
+  ],
+  [
+   "reputa",
+   "rep*ta"
+  ],
+  [
+   "pendejo",
+   "p*ndejo"
+  ],
+  [
+   "vaginas",
+   "vag*nas"
+  ],
+  [
+   "tetas",
+   "t*tas"
+  ],
+  [
+   "teta",
+   "t*ta"
+  ],
+  [
+   "cagarte",
+   "c*garte"
+  ],
+  [
+   "cagaban",
+   "c*gaban"
+  ],
+  [
+   "cagazo",
+   "c*gazo"
+  ],
+  [
+   "meado",
+   "me*do"
+  ],
+  [
+   "guacha",
+   "g*acha"
+  ],
+  [
+   "cogiendo",
+   "c*giendo"
+  ],
+  [
+   "asquerosa",
+   "asquerosa"
+  ]
+ ],
+ "sfx": [],
+ "idea": {
+  "title": "El piojo te escribe una carta y te cuenta cómo llegó",
+  "yt_title": "Carta de tu inquilino 💌",
+  "narration": "El piojo de la cabeza come sangre varias veces por día y la hembra pone de seis a diez huevos diarios, pegados al pelo cerca de la oreja y la nuca. No salta ni vuela: pasa caminando, de cabeza a cabeza. No tiene que ver con la limpieza y muere en uno o dos días si se cae. Fuentes: CDC y Universidad de Minnesota.",
+  "scenes": [
+   {
+    "image": "cartoon piojo"
+   }
+  ],
+  "tags": [
+   "animales",
+   "piojos",
+   "escuela",
+   "curiosidades"
+  ],
+  "playlist": "Animales increíbles",
+  "highlight": [
+   "cabeza",
+   "alquiler"
+  ],
+  "question": "¿Te picó la cabeza? 😅",
+  "tiktok": "Este bicho te mandó una carta desde tu propia cabeza y al final te cuenta cómo llegó 💌 ¿Ya te estás rascando? #piojos #escuela #mamas #curiosidades #boludatos",
+  "desde": "2027-01-19",
+  "estructura": "carta"
+ }
+}
