@@ -77,7 +77,7 @@ def cartel(ruta, tam, fondo, marco, lineas):
     im = Image.new("RGB", tam, fondo); d = ImageDraw.Draw(im); r = np.random.default_rng(3)
     for _ in range(70): x, y = r.integers(0, tam[0]), r.integers(0, tam[1]); d.line((x, y, x + int(r.integers(-160, 160)), y + int(r.integers(-30, 30))), fill=tuple(min(255, a + 7) for a in fondo), width=int(r.integers(4, 26)))
     d.rectangle((18, 18, tam[0] - 18, tam[1] - 18), outline=marco, width=5)
-    for t, y, s, c, f in lineas: d.text((tam[0] / 2, y), t, fill=c, font=ImageFont.truetype(os.path.join(FU, f), s), anchor="mm")
+    for t, y, s, c, f in lineas: d.text((tam[0] / 2, y), t, fill=c, font=(lambda z: ImageFont.truetype(os.path.join(FU, "..", "..", "..", "prueba4", "fuentes", "VT323-Regular.ttf"), z))(int(min(s * 1.4, (tam[0] - 90) / (0.4 * len(t))))), anchor="mm")          # 31/12: la letra de los subtítulos, también en los carteles
     im.save(ruta); return ruta
 
 

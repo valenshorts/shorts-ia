@@ -91,7 +91,7 @@ def silla(k):
 def etiqueta(ruta, fondo, tinta, lineas, filete):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (900, 420), fondo); d = ImageDraw.Draw(im)
-    fu = [f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf") if os.path.exists(f)]
+    fu = [f for f in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prueba4", "fuentes", "VT323-Regular.ttf"), "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf") if os.path.exists(f)]
     d.rectangle((14, 14, 886, 406), outline=filete, width=8); d.rectangle((30, 30, 870, 390), outline=filete, width=3)
     for rep in (225, 675):
         for t, y, s in lineas:
@@ -134,9 +134,21 @@ def vaso(xy, nivel, vid, liq, espuma, hielo, semilla):
 
 
 OBST = [(-0.30, 0.44, 0.036), (0.30, 0.50, 0.036), (-0.02, 0.53, 0.042), (0.12, 0.44, 0.046)]      # vasos y botellas, para la validación de las cartas
+if os.environ.get("LUGAR") == "salon": OBST = [(-0.300, 0.560, 0.034), (0.300, 0.560, 0.034), (-0.215, 0.492, 0.036), (0.215, 0.492, 0.036)]          # en el Mundial, agua
+
+
+def agua(padre=None):
+    """31/12 (Valentín): en el Mundial no hay Fernet. Para cada jugador, su botellita de agua sin marca y su vaso (la misma de mundial/sedes.py)."""
+    pet = mat("pet", (0.86, 0.95, 1.0), 0.04, trans=1.0, alfa=0.30); aq = mat("agua_b", (0.62, 0.84, 0.95), 0.03, trans=0.9, alfa=0.45); ta = mat("tapa_agua", (0.05, 0.28, 0.70), 0.4); et = mat("faja", (0.30, 0.62, 0.90), 0.5); vi = mat("vidrio_v", (1, 1, 1), 0.02, trans=1.0, alfa=0.28); out = []
+    pf = [(0.024, 0), (0.030, 0.005), (0.031, 0.04), (0.029, 0.058), (0.031, 0.075), (0.031, 0.130), (0.027, 0.152), (0.015, 0.178), (0.0125, 0.188), (0.0125, 0.203)]; rr = lambda z: 0.026 + 0.007 * z / 0.105
+    for s, h, niv in ((-1, 0.070, 6), (1, 0.052, 5)):
+        b = vacio("botella", (s * 0.300, 0.560, TAPA), padre); torno("pet", pf, pet, padre=b, n=28); torno("agua", [(max(0.004, r - 0.003), z + 0.002) for r, z in pf[:niv]], aq, padre=b, n=24); torno("tapa", [(0.0155, 0.191), (0.0155, 0.210), (0.012, 0.213)], ta, padre=b, n=18); torno("faja", [(0.0318, 0.078), (0.0318, 0.122)], et, padre=b, n=28, tapas=False)
+        v = vacio("vaso", (s * 0.215, 0.492, TAPA), padre); torno("vaso", [(0.016, 0), (0.026, 0), (0.033, 0.105), (0.0308, 0.105), (rr(0.010) - 0.0025, 0.010), (0.002, 0.010)], vi, padre=v, n=26, tapas=False); torno("agua", [(0.002, 0.0105), (rr(0.0105) - 0.003, 0.0105), (rr(h) - 0.003, h)], aq, padre=v, n=22); out += [b, v]
+    return out
 
 
 def bebidas():
+    if os.environ.get("LUGAR") == "salon": return agua()
     e1, e2 = "/tmp/eti_f.png", "/tmp/eti_c.png"
     etiqueta(e1, (232, 220, 186), (28, 58, 38), [("FERNET", 150, 84), ("DEL PAGO", 235, 48), ("amargo de campo", 300, 30)], (28, 58, 38))
     etiqueta(e2, (150, 22, 24), (246, 236, 214), [("COLA", 175, 110), ("la de siempre", 275, 38)], (246, 236, 214))

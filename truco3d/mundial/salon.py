@@ -8,7 +8,7 @@ from lugares import luz, madera, tubo
 from equipos import IAS
 import gorros
 
-FU = os.path.join(AQUI, "..", "canal", "marca", "fuentes"); CG = dict(A=(1.0, 0.55, 0.05), B=(0.10, 0.45, 1.0), C=(1.0, 0.10, 0.10), D=(0.14, 0.70, 0.18))
+LETRA = os.path.join(AQUI, "..", "prueba4", "fuentes", "VT323-Regular.ttf"); FU = os.path.join(AQUI, "..", "canal", "marca", "fuentes"); CG = dict(A=(1.0, 0.55, 0.05), B=(0.10, 0.45, 1.0), C=(1.0, 0.10, 0.10), D=(0.14, 0.70, 0.18))
 LUGAR = [(-3.25, 1.50), (3.25, 1.50), (-1.95, 4.15), (1.95, 4.15), (-5.4, 4.5), (5.4, 4.5), (0.0, 6.8)]          # las otras siete mesas
 XS, YS, ZS = 10.5, 11.5, 7.0
 M_ = json.load(open(f"{AQUI}/mundial.json")); PARTIDOS = [p for p in M_["partidos"] if p["fecha"] == int(os.environ.get("FECHA", 1))]
@@ -46,8 +46,11 @@ def luces(hora=None):
 def pantalla(ruta):
     """El tablero gigante del fondo: el nombre del torneo y los cuatro grupos."""
     from PIL import Image, ImageDraw, ImageFont
-    F = lambda s: ImageFont.truetype(os.path.join(FU, "ArchivoBlack.ttf"), s); W, H = 2000, 760; im = Image.new("RGB", (W, H), (8, 16, 44)); d = ImageDraw.Draw(im)
+    F = lambda s: ImageFont.truetype(LETRA, int(s * 1.45)); W, H = 2000, 760; im = Image.new("RGB", (W, H), (8, 16, 44)); d = ImageDraw.Draw(im)
     for x in range(-H, W, 90): d.line((x, H, x + H, 0), fill=(12, 24, 62), width=30)
+    if os.environ.get("VERT"):          # en vertical la libreta y las cartas jugadas tapan los costados: el cartel dice lo suyo en el medio
+        for t, y, z, c in (("MUNDIAL", 165, 235, (255, 214, 90)), ("DE TRUCO", 400, 235, (255, 214, 90)), ("FASE DE GRUPOS", 620, 120, (235, 240, 255))): d.text((1056, y), t, fill=c, font=F(z), anchor="mm")
+        im.save(ruta); return ruta
     d.text((W / 2, 105), "MUNDIAL DE TRUCO", fill=(255, 214, 90), font=F(150), anchor="mm"); d.text((W / 2, 222), "FASE DE GRUPOS", fill=(235, 240, 255), font=F(66), anchor="mm")
     for i, (g, ks) in enumerate(M_["grupos"].items()):
         x = 40 + i * 485; c = tuple(int(255 * v ** 0.45) for v in CG[g]); d.rounded_rectangle((x, 290, x + 465, 735), 22, fill=(18, 32, 78)); d.rounded_rectangle((x, 290, x + 465, 368), 22, fill=c); d.text((x + 232, 329), f"GRUPO {g}", fill=(8, 14, 34), font=F(50), anchor="mm")
@@ -64,7 +67,7 @@ def plano(nombre, ruta, w, h, loc, giro=0, emis=0.0):
 
 def bandera(ruta, g):
     from PIL import Image, ImageDraw, ImageFont
-    F = lambda s: ImageFont.truetype(os.path.join(FU, "ArchivoBlack.ttf"), s); c = tuple(int(255 * v ** 0.45) for v in CG[g]); im = Image.new("RGB", (400, 1000), c); d = ImageDraw.Draw(im)
+    F = lambda s: ImageFont.truetype(LETRA, int(s * 1.45)); c = tuple(int(255 * v ** 0.45) for v in CG[g]); im = Image.new("RGB", (400, 1000), c); d = ImageDraw.Draw(im)
     d.rectangle((22, 22, 378, 978), outline=(255, 255, 255), width=8); d.text((200, 190), "GRUPO", fill=(255, 255, 255), font=F(78), anchor="mm"); d.text((200, 500), g, fill=(255, 255, 255), font=F(420), anchor="mm"); d.text((200, 830), "TRUCO", fill=(255, 255, 255), font=F(78), anchor="mm"); im.save(ruta); return ruta
 
 
@@ -107,7 +110,7 @@ def mesa_llena(i, p, xy, rng):
     """Una mesa de atrás con sus dos jugadores, las cartas en la mano y alguna jugada."""
     import mesa as T, escena1v1 as E
     from animar import Actor
-    Z = sys.modules["personajes"]; g = vacio(f"mesa_{i}", (*xy, 0)); piezas = T.mesa(); [setattr(o, "parent", g) for o in piezas]
+    Z = sys.modules["personajes"]; g = vacio(f"mesa_{i}", (*xy, 0)); piezas = T.mesa(); [setattr(o, "parent", g) for o in piezas]; T.agua(g)
     mazo = list(json.loads(json.dumps(["1e", "1b", "7e", "7o", "3e", "3b", "2o", "2c", "12e", "11b", "10o", "6c", "5e", "4b", "3o", "12c", "2e", "7c", "11o", "1c"]))); rng.shuffle(mazo); tir = int(rng.integers(0, 4))
     for lado, k in (("claude", p["uno"]), ("gpt", p["dos"])):
         s = T.silla(lado); s.parent = g; loc = (xy[0] + T.LADO[lado] * T.R, xy[1], 0); P = Z.Personaje("m_" + k, loc, T.YAW[lado]); A = Actor(k, 11 + 7 * i + (lado == "gpt"), 9.0); raiz = Matrix.Translation(loc) @ Matrix.Rotation(T.YAW[lado], 4, "Z"); n = max(1, 3 - (tir + (lado == "gpt")) // 2)

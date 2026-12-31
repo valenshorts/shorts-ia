@@ -12,7 +12,7 @@ HOMBRO = (0.19, -0.04, 0.88)
 BRAZO, ANTE = 0.27, 0.27        # largo fijo: nunca se estiran
 CUELLO_Z = 1.02                 # donde se apoya la cabeza: sobre ese punto cabecea
 ESCALA = 0.72                   # tamaño del disco (antes 0.80, con una mesa más grande)
-FUENTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "canal", "marca", "fuentes", "ArchivoBlack.ttf")
+FUENTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prueba4", "fuentes", "VT323-Regular.ttf")          # 31/12 (Valentín): la misma letra en todo, también en la cara
 
 EXTRA = {}          # accesorios que suma otro módulo: nombre -> función(personaje, bola, cubo, P)
 FICHAS = {
@@ -91,7 +91,7 @@ class Personaje:
         n = 40; an = np.linspace(math.pi, 2 * math.pi, n); r = 0.15
         self.risa = P(malla("risa", [(r * math.cos(a), r * math.sin(a), z) for z in (0.0, 0.010) for a in an], [tuple(range(n, 2 * n))] + [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)] + [(n - 1, 0, n, 2 * n - 1)], M, False)); self.risa.location = (0, -0.07, 0.045)
         self.risa_d = cubo((0, -0.088, 0.053), (0.112, 0.016, 0.006), DI); self.risa_l = bola(0.06, (0, -0.185, 0.05), (1.15, 0.42, 0.15), LE)
-        cu = bpy.data.curves.new("nombre", "FONT"); cu.body, cu.size, cu.align_x, cu.align_y, cu.extrude = f["nombre"], f["tam"], "CENTER", "CENTER", 0.006
+        cu = bpy.data.curves.new("nombre", "FONT"); cu.body, cu.size, cu.align_x, cu.align_y, cu.extrude = f["nombre"], min(0.150, 0.74 / max(5, len(f["nombre"])) * 1.55), "CENTER", "CENTER", 0.006
         cu.font = bpy.data.fonts.load(FUENTE, check_existing=True); o = bpy.data.objects.new("nombre", cu); bpy.context.scene.collection.objects.link(o); o.location = (0, -0.3, 0.035); cu.materials.append(A); P(o)
         if f.get("gorro") == "paja":        # anteojos redondos y sombrero de paja
             MA = mat("marco", (0.03, 0.03, 0.03), 0.3, metal=0.3); PA = mat("paja", (0.86, 0.72, 0.42), 0.8); CI = mat("cinta", (0.12, 0.12, 0.14), 0.5)
