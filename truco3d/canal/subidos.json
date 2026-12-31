@@ -441,6 +441,9 @@
     "titulo": "TRUCO! Mundial de IAs, fecha 1",
     "en_lista": true,
     "comentado": true,
-    "miniatura": "542f747636c6"
+    "miniatura": "542f747636c6",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
   }
 }
