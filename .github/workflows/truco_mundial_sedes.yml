@@ -48,6 +48,6 @@ jobs:
         with: {pattern: "s-*", path: r, merge-multiple: true}
       - run: |
           set -eo pipefail; . truco3d/mundial/sedes.txt; ls r | wc -l; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir sal
-          ffmpeg -y -loglevel error -framerate 60 -i r/%05d.jpg -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -movflags +faststart sal/$SEDE.mp4; ls -la sal; cd sal
+          ffmpeg -y -loglevel error -framerate ${FPSV:-60} -i r/%05d.jpg -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -movflags +faststart sal/$SEDE.mp4; ls -la sal; cd sal
           git init -q -b render-sede-$SEDE && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com && git add . && git commit -qm "Sede $SEDE (sin publicar)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" render-sede-$SEDE
