@@ -89,8 +89,17 @@ def lista(yt, vid, nombre):
                                         CFG.get('descripcion_listas', {}).get(nombre, '')},
                                         'status': {'privacyStatus': 'public'}}).execute()['id']
             print(f'  lista nueva: {nombre}')
-        yt.playlistItems().insert(part='snippet', body={'snippet': {'playlistId': pid, 'resourceId': {
-            'kind': 'youtube#video', 'videoId': vid}}}).execute()
+        esta = lambda: yt.playlistItems().list(part='id', playlistId=pid, videoId=vid).execute().get('items')
+        for i in range(4):          # recién creada, YouTube puede contestar 409 aunque haya entrado (31/12): se mira y, si no está, se reintenta
+            try:
+                if not esta():
+                    yt.playlistItems().insert(part='snippet', body={'snippet': {'playlistId': pid, 'resourceId': {
+                        'kind': 'youtube#video', 'videoId': vid}}}).execute()
+                break
+            except Exception:
+                if i == 3:
+                    raise
+                time.sleep(10)
         print(f'  {vid} en la lista {nombre}: https://www.youtube.com/playlist?list={pid}')
         return True
     except Exception as e:
