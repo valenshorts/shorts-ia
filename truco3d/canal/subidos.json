@@ -358,7 +358,7 @@
     "publish_at": "2026-12-31T15:00:00Z",
     "titulo": "TRUCO! Vale cuatro con los dos anchos",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "f347f3a690d2"
   },
   "SONNET1-M2": {
@@ -434,5 +434,13 @@
     "en_lista": true,
     "comentado": false,
     "miniatura": "b8a0e83c1f01"
+  },
+  "MUNDIAL1": {
+    "youtube_id": "BmIP9n2RaTc",
+    "publish_at": "2026-12-31T22:00:00Z",
+    "titulo": "TRUCO! Mundial de IAs, fecha 1",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "542f747636c6"
   }
 }
