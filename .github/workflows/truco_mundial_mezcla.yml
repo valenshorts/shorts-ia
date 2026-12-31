@@ -1,0 +1,23 @@
+name: Truco Mundial (sonido, segunda revisión)
+# Arma el sonido de un episodio (sin renderizar nada: alcanza con el guion y las voces), pasa el control de mezcla.py y después lo escucha oir_mezcla.py.
+# truco3d/mundial/mezcla.txt: EPISODIO=guion_epN. Solo lee. No gasta créditos.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/mundial/mezcla.txt]
+permissions: {contents: read}
+jobs:
+  oir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow "torch>=2.6" --extra-index-url https://download.pytorch.org/whl/cpu && pip install -q faster-whisper "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" "librosa>=0.10"
+      - run: |
+          set -eo pipefail; set -a; FPSV=60 FPSA=60; . truco3d/mundial/mezcla.txt; set +a; export SALIDA_R=$PWD/r; mkdir -p r
+          for c in $(python3 -c "import sys, os, importlib; sys.path.insert(0, 'truco3d/mundial'); print(*[x for t, x, _ in importlib.import_module(os.environ['EPISODIO']).ORDEN if t == 'mano'])"); do truco3d/mundial/lote.sh $c plan | tail -n 1; done
+          python3 truco3d/mundial/armar.py r sonido r/s.wav | grep -v "^  "; python3 truco3d/mundial/oir_mezcla.py r/s.wav

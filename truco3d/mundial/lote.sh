@@ -8,6 +8,7 @@ P
 )
 python3 truco3d/mundial/arbitro.py exigir || exit 9          # con una falla no se renderiza
 SEDE=$(python3 -c "import sys,importlib,os; sys.path.insert(0,'truco3d/mundial'); print(getattr(importlib.import_module(os.environ['EPISODIO']),'SEDE',''))"); [ -z "$SEDE" ] || export SEDE
+[ -z "$SEDE" ] || eval $(python3 -c "import sys,importlib,os; sys.path.insert(0,'truco3d/mundial'); import viajes; print('export DESDE=1.5' if '$C' in viajes.viajes(importlib.import_module(os.environ['EPISODIO'])) else '')")          # los primeros cuadros los tapa el viaje de la cámara
 T=TRAMO_$C; [ -z "${!T}" ] || export TRAMO=${!T}
 export LUGAR=salon PARTIDO=m_$C CARPETA_VOCES=mundial/$C; R=${SALIDA_R:-/tmp/mundial}/$C; mkdir -p $R
 exec ${MOTOR:-python3} truco3d/duo/partido.py demo/truco/mundial/$C/voces $R $M "$@"

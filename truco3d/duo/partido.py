@@ -300,6 +300,7 @@ def base(nf):
     if not vivo and r not in _F: _F[r] = Image.open(r).convert("RGB").resize((M.W, M.H), Image.LANCZOS)
     if _B.get("f") != f:          # 29/12: el video va a 60 y los jugadores a 30: cada cuadro de jugadores se compone una sola vez
         if not os.path.exists(f"{SAL}/a/a{f:05d}.png") and f >= int(TOTAL * FPS) - 3: f = max(k for k in range(f - 3, f) if os.path.exists(f"{SAL}/a/a{k:05d}.png"))          # el total cambia un cuadro según los fps del video
+        if VIAJE and f < int(VIAJE * FPS) and not os.path.exists(f"{SAL}/a/a{f:05d}.png"): f = int((VIAJE - 0.1) * FPS)          # tapado por la cámara que llega de la otra mesa: no se renderiza
         a = Image.open(f"{SAL}/a/a{f:05d}.png").convert("RGBA")
         if a.size != (M.W, M.H): a = a.resize((M.W, M.H), Image.LANCZOS)
         im = (fondo_vivo(hora, cam, t) if vivo else _F[r]).copy(); im.paste(a, (0, 0), a); _B.update(f=f, im=V.brillo(im))
@@ -480,6 +481,7 @@ def main():
         os.makedirs(f"{SAL}/a", exist_ok=True); fr = [int(float(x) * FPS) for x in ARG.split(",")] if MODO == "algunos" else range(i * NF // n, min(NF, (i + 1) * NF // n + 1))      # +1: el montaje a 60 del mismo bloque pisa el primer cuadro del siguiente
         if MODO == "actores" and os.environ.get("TRAMO"):          # TRAMO=5.0-12.5 (segundos): solo ese pedazo de la mano, para una prueba corta
             a_, b_ = (float(x) for x in os.environ["TRAMO"].split("-")); fr = range(int(a_ * FPS), min(NF, int(b_ * FPS) + 2)); fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
+        if MODO == "actores" and os.environ.get("DESDE") and not os.environ.get("TRAMO"): fr = range(int(float(os.environ["DESDE"]) * FPS), NF); fr = fr[i * len(fr) // n:min(len(fr), (i + 1) * len(fr) // n + 1)]
         if MODO == "actores" and os.environ.get("REHACER"):
             fr = [f for x in os.environ["REHACER"].split(",") for f in range(int(x.split("-")[0]), int(x.split("-")[1]) + 1)]; fr = fr[i * len(fr) // n:(i + 1) * len(fr) // n]
         E = None; t0 = time.time()

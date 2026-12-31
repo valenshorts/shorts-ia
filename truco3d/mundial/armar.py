@@ -38,7 +38,7 @@ def tira(im, sc, actual=None):
     """Los contadores: ocho partidos arriba, chiquitos y sin cajas. El que se está viendo, en blanco; los demás, apagados."""
     k = (tuple(sorted(sc.items())), actual)
     if k not in _tira:
-        _tira.clear(); A, X0, Y = 172, 272, 34; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((X0 - 12, Y - 24, X0 + 8 * A + 12, Y + 24), 24, fill=NOCHE + (205,))
+        _tira.clear(); A, Y = 172, 34; X0 = W // 2 - A * len(PS) // 2; o = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((X0 - 12, Y - 24, X0 + len(PS) * A + 12, Y + 24), 24, fill=NOCHE + (205,))
         for i, p in enumerate(PS):
             x = X0 + i * A + A / 2; a, b, fin = sc[p["id"]]; on = p["id"] == actual; al = 1.0 if on else 0.78
             if on: d.rounded_rectangle((x - A / 2 + 6, Y - 20, x + A / 2 - 6, Y + 21), 21, fill=(255, 206, 92, 255))
@@ -78,16 +78,16 @@ def _sombra():
 
 _fondo = []
 def fondo():
-    if not _fondo: b = Image.open(f"{R}/planos/entrada_0149.jpg").convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14)); _fondo.append(Image.blend(b, Image.new("RGB", (W, H), NOCHE), 0.62))
+    if not _fondo: r = next((x for x in (f"{R}/planos/entrada_{n:04d}.jpg" for n in ((180, 90, 30, 0) if NUEVO else (149,))) if os.path.exists(x)), None); b = (Image.open(r) if r else Image.new("RGB", (W, H), (40, 46, 70))).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14)); _fondo.append(Image.blend(b, Image.new("RGB", (W, H), NOCHE), 0.62))
     return _fondo[0].copy().convert("RGBA")
 
 
 def tablero(t, dur, u0, u1, visto={}):          # visto: la última mano que ya se mostró de cada partido; el contador nunca vuelve para atrás
-    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), f"FECHA {FECHA}", fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9))
+    im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), FASE.get(FECHA, f"FECHA {FECHA}"), fill=(255, 214, 90), font=F("negra", 74), anchor="mm"); u = u0 + (u1 - u0) * ease((t - 0.7) / max(0.5, dur - 1.9))
     for i, p in enumerate(PS):
-        a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
+        a = ease((t - 0.06 * i) / 0.3); x, y = (90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182) if len(PS) == 8 else (90 + i % 2 * 880, 330 + i // 2 * 190) if len(PS) == 4 else (530, 454 - 95 * (len(PS) - 1) + i * 190)
         if a <= 0: continue
-        c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], max(u, visto.get(p["id"], 0))); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
+        c = CG.get(p["grupo"], (255, 206, 92)); o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], max(u, visto.get(p["id"], 0))); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"] if FECHA < 4 else str(i + 1), fill=NOCHE, font=F("negra", 42), anchor="mm")
         for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=color(k) if NUEVO else (255, 255, 255), font=F("negra", z), anchor=an)
         g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL", fill=c, font=F("negra", 24), anchor="mm") if fin else q.rounded_rectangle((453, 109, 481, 115), 3, fill=(255, 255, 255, 120))
         o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (x, int(y + 26 * (1 - a))))
@@ -110,15 +110,25 @@ def tablas(t, dur, hasta=FECHA):
     return im
 
 
-def cruces(t, dur):
-    """Los cuartos: 1A-2B, 1B-2A, 1C-2D, 1D-2C."""
-    import jugar; T = {g: [f["k"] for f in v] for g, v in jugar.tabla(M, 3).items()}; im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), "CUARTOS DE FINAL", fill=(255, 214, 90), font=F("negra", 74), anchor="mm")
-    for i, (a, b) in enumerate(("AB", "BA", "CD", "DC")):
+FASE = {4: "CUARTOS DE FINAL", 5: "SEMIFINALES", 6: "LA FINAL"}
+GRUPO = {k: g for g, v in M["grupos"].items() for k in v}
+
+
+def cruces(t, dur, fase=4):
+    """Los partidos de cuartos, semis o la final. Salen de clasificados.py: nunca escritos a mano. El color del borde es el del grupo de cada uno."""
+    import clasificados; L = clasificados.cruces(fase); im = fondo(); d = ImageDraw.Draw(im); Y = 170 if len(L) == 4 else 540 - 93 * len(L); d.text((W / 2, 96 if len(L) == 4 else Y - 90), FASE[fase], fill=(255, 214, 90), font=F("negra", 74), anchor="mm")
+    for i, (u, v) in enumerate(L):
         z = ease((t - 0.35 - 0.5 * i) / 0.35)
         if z <= 0: continue
-        u, v = T[a][0], T[b][1]; o = Image.new("RGBA", (1240, 168), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, 1239, 167), 24, fill=NOCHE + (238,)); q.rounded_rectangle((0, 0, 16, 167), 8, fill=CG[a] + (255,)); q.rectangle((1224, 8, 1239, 159), fill=CG[b] + (255,))
+        a, b = GRUPO[u], GRUPO[v]; o = Image.new("RGBA", (1240, 168), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, 1239, 167), 24, fill=NOCHE + (238,)); q.rounded_rectangle((0, 0, 16, 167), 8, fill=CG[a] + (255,)); q.rectangle((1224, 8, 1239, 159), fill=CG[b] + (255,))
         o.alpha_composite(cara(u, 124), (44, 22)); o.alpha_composite(cara(v, 124), (1072, 22)); q.text((196, 84), IAS[u]["nombre"], fill=color(u), font=F("vt", 74), anchor="lm"); q.text((1044, 84), IAS[v]["nombre"], fill=color(v), font=F("vt", 74), anchor="rm"); q.text((620, 84), "CONTRA", fill=(255, 255, 255), font=F("vt", 44), anchor="mm")
-        o.putalpha(o.split()[3].point(lambda x: int(x * z))); im.alpha_composite(o, (340, int(170 + i * 186 + 24 * (1 - z))))
+        o.putalpha(o.split()[3].point(lambda x: int(x * z))); im.alpha_composite(o, (340, int(Y + i * 186 + 24 * (1 - z))))
+    return im
+
+
+def campeon(t, dur):
+    """El cierre de la final: la cara grande del que ganó. Sale del resultado del partido."""
+    x = next(p for p in M["partidos"] if p["fecha"] == 6); r = JU[x["id"]]["manos"][-1]["marcador"]; k = x["uno"] if r["A"] > r["B"] else x["dos"]; im = fondo(); a = ease(t / 0.5); s = 460; c = cara(k, s, (255, 206, 92)).copy(); c.putalpha(c.split()[3].point(lambda v: int(v * a))); im.alpha_composite(c, (W // 2 - s // 2, int(200 + 30 * (1 - a)))); limpio.texto(im, (W / 2, 110), "CAMPEÓN DEL MUNDIAL", F("negra", 74), (255, 214, 90), a, "mm", 0.6); limpio.texto(im, (W / 2, 740), IAS[k]["nombre"], F("negra", 96), color(k), a, "mm", 0.6)
     return im
 
 
@@ -245,7 +255,8 @@ def cuadro(PZ, TOT, nf):
         a = 1 - ease(u / 0.22) if not p.get("viaje") else 0
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
     elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"], vistas(PZ, p))
-    elif p["tipo"] == "cruces": im = cruces(u, p["d"])
+    elif p["tipo"] == "cruces": im = cruces(u, p["d"], e.get("fase", FECHA + 1 if FECHA == 3 else FECHA))
+    elif p["tipo"] == "campeon": im = campeon(u, p["d"])
     else: im = tablas(u, p["d"], e.get("hasta", FECHA))
     if e.get("cartel"): cartel(im, e["cartel"], u, p["d"])
     relato(im, u, p["rel"], 1060 if p["tipo"] == "mano" else 1500)          # los tableros llegan más abajo: el relato, en dos renglones como mucho
