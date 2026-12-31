@@ -9,12 +9,13 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI); REPO = os.path.dirname(K); sys.path.append(AQUI)
 import importlib, limpio
 from equipos import IAS
-G = importlib.import_module(os.environ.get("EPISODIO", "guion_muestra")); W, H, FPS, SR = 1920, 1080, 30, 48000; FECHA = getattr(G, "FECHA", 1)
+G = importlib.import_module(os.environ.get("EPISODIO", "guion_muestra")); FECHA = getattr(G, "FECHA", 1); NUEVO = FECHA > 1; W, H, FPS, SR = 1920, 1080, 60 if NUEVO else 30, 48000          # 31/12 (Valentín): desde el episodio 2, 60 cuadros de verdad y una sola letra
 M = json.load(open(f"{AQUI}/mundial.json")); PS = [p for p in M["partidos"] if p["fecha"] == FECHA]; PS.sort(key=lambda p: p["id"]); JU = {p["id"]: json.load(open(f"{AQUI}/partidos/{p['id']}.json")) for p in PS}
 CG = dict(A=(255, 196, 61), B=(88, 196, 255), C=(255, 112, 112), D=(126, 222, 128)); NOCHE = (10, 16, 32)
 _f = {}
 def a_mont(n): return f"{K}/canal/marca/fuentes/Mont{dict(negra=800, gorda=900, fina=500)[n]}.ttf"
 def F(n, s):
+    if NUEVO: s, n = (s if n == "vt" else round(s * 1.34)), "vt"          # la de los subtítulos en todo: "la tipografía siempre tiene que ser la misma"
     r = f"{K}/prueba4/fuentes/{dict(vt='VT323-Regular', silk='Silkscreen-Bold')[n]}.ttf" if n in ("vt", "silk") else a_mont(n)
     if (n, s) not in _f: _f[(n, s)] = ImageFont.truetype(r, s)
     return _f[(n, s)]
@@ -87,14 +88,14 @@ def tablero(t, dur, u0, u1, visto={}):          # visto: la última mano que ya 
         a = ease((t - 0.06 * i) / 0.3); x, y = 90 + (i // 2 % 2) * 880, 176 + [0, 1, 0, 1, 2, 3, 2, 3][i] * 182
         if a <= 0: continue
         c = CG[p["grupo"]]; o = Image.new("RGBA", (860, 172), (0, 0, 0, 0)); q = ImageDraw.Draw(o); s1, s2, fin = marcador(p["id"], max(u, visto.get(p["id"], 0))); q.rounded_rectangle((0, 0, 859, 171), 24, fill=NOCHE + (235,)); q.rounded_rectangle((0, 0, 58, 171), 24, fill=c + (255,)); q.rectangle((30, 0, 58, 171), fill=c + (255,)); q.text((29, 86), p["grupo"], fill=NOCHE, font=F("negra", 42), anchor="mm")
-        for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=(255, 255, 255), font=F("negra", z), anchor=an)
+        for k, fx, nx, an in ((p["uno"], 78, 208, "lm"), (p["dos"], 736, 726, "rm")): o.alpha_composite(cara(k, 112), (fx, 30)); z = next(q_ for q_ in range(30, 12, -1) if q.textlength(IAS[k]["nombre"], font=F("negra", q_)) < 168); q.text((nx, 50), IAS[k]["nombre"], fill=color(k) if NUEVO else (255, 255, 255), font=F("negra", z), anchor=an)
         g1, g2 = ((255, 214, 90) if fin and s1 > s2 else (255, 255, 255)), ((255, 214, 90) if fin and s2 > s1 else (255, 255, 255)); q.text((335, 112), str(s1), fill=g1, font=F("negra", 78), anchor="mm"); q.text((598, 112), str(s2), fill=g2, font=F("negra", 78), anchor="mm"); q.text((467, 112), "FINAL", fill=c, font=F("negra", 24), anchor="mm") if fin else q.rounded_rectangle((453, 109, 481, 115), 3, fill=(255, 255, 255, 120))
         o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (x, int(y + 26 * (1 - a))))
     return im
 
 
-def tablas(t, dur):
-    sys.argv_ = sys.argv; import jugar; T = jugar.tabla(M, FECHA); im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 70), "ASÍ QUEDARON LOS GRUPOS", fill=(255, 214, 90), font=F("negra", 60), anchor="mm"); d.text((W / 2, 128), "pasan los dos primeros de cada uno", fill=(255, 255, 255), font=F("negra", 27), anchor="mm")
+def tablas(t, dur, hasta=FECHA):
+    sys.argv_ = sys.argv; import jugar; T = jugar.tabla(M, hasta); im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 70), "ASÍ QUEDARON LOS GRUPOS" if hasta == FECHA else "ASÍ LLEGAN LOS GRUPOS", fill=(255, 214, 90), font=F("negra", 60), anchor="mm"); d.text((W / 2, 128), "pasan los dos primeros de cada uno", fill=(255, 255, 255), font=F("negra", 27), anchor="mm")
     for gi, g in enumerate("ABCD"):
         a = ease((t - 0.18 * gi) / 0.35)
         if a <= 0: continue
@@ -103,10 +104,37 @@ def tablas(t, dur):
         for i, f in enumerate(T[g]):
             y = 101 + i * 69
             if i < 2: q.rounded_rectangle((12, y - 33, 847, y + 33), 14, fill=c + (46,))
-            q.text((40, y), str(i + 1), fill=c, font=F("negra", 32), anchor="mm"); o.alpha_composite(cara(f["k"], 60), (72, y - 30)); q.text((156, y), IAS[f["k"]]["nombre"], fill=(255, 255, 255), font=F("negra", 32), anchor="lm"); df = f["pf"] - f["pc"]
-            for x, tx, col in ((560, str(f["pj"]), (205, 212, 228)), (665, f"{df:+d}", (205, 212, 228)), (785, str(f["pts"]), (255, 214, 90))): q.text((x, y), tx, fill=col, font=F("negra", 32), anchor="mm")
+            q.text((40, y), str(i + 1), fill=c, font=F("negra", 32), anchor="mm"); o.alpha_composite(cara(f["k"], 60), (72, y - 30)); q.text((156, y), IAS[f["k"]]["nombre"], fill=color(f["k"]) if NUEVO else (255, 255, 255), font=F("negra", 32), anchor="lm"); df = f["pf"] - f["pc"]
+            for x, tx, col in ((560, str(f["pj"]), (205, 212, 228)), (665, f"{df:+d}" if df else "0", (205, 212, 228)), (785, str(f["pts"]), (255, 214, 90))): q.text((x, y), tx, fill=col, font=F("negra", 32), anchor="mm")
         o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (90 + gi % 2 * 880, int(162 + gi // 2 * 370 + 24 * (1 - a))))
     return im
+
+
+def cruces(t, dur):
+    """Los cuartos: 1A-2B, 1B-2A, 1C-2D, 1D-2C."""
+    import jugar; T = {g: [f["k"] for f in v] for g, v in jugar.tabla(M, 3).items()}; im = fondo(); d = ImageDraw.Draw(im); d.text((W / 2, 96), "CUARTOS DE FINAL", fill=(255, 214, 90), font=F("negra", 74), anchor="mm")
+    for i, (a, b) in enumerate(("AB", "BA", "CD", "DC")):
+        z = ease((t - 0.35 - 0.5 * i) / 0.35)
+        if z <= 0: continue
+        u, v = T[a][0], T[b][1]; o = Image.new("RGBA", (1240, 168), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, 1239, 167), 24, fill=NOCHE + (238,)); q.rounded_rectangle((0, 0, 16, 167), 8, fill=CG[a] + (255,)); q.rectangle((1224, 8, 1239, 159), fill=CG[b] + (255,))
+        o.alpha_composite(cara(u, 124), (44, 22)); o.alpha_composite(cara(v, 124), (1072, 22)); q.text((196, 84), IAS[u]["nombre"], fill=color(u), font=F("vt", 74), anchor="lm"); q.text((1044, 84), IAS[v]["nombre"], fill=color(v), font=F("vt", 74), anchor="rm"); q.text((620, 84), "CONTRA", fill=(255, 255, 255), font=F("vt", 44), anchor="mm")
+        o.putalpha(o.split()[3].point(lambda x: int(x * z))); im.alpha_composite(o, (340, int(170 + i * 186 + 24 * (1 - z))))
+    return im
+
+
+def color(k):
+    """El color del personaje, aclarado lo justo para que se lea sobre el azul noche."""
+    import clip; c = np.array(clip.COLOR[k][:3], float)
+    while (c @ [0.2126, 0.7152, 0.0722]) < 118: c = c + (255 - c) * 0.12
+    return tuple(int(x) for x in c)
+
+
+def cartel(im, tx, u, dur):
+    """El recordatorio de suscribirse: abajo a la derecha, en los últimos segundos de la pieza."""
+    a = ease((u - max(0.6, dur - 5.2)) / 0.35) * ease((dur - u) / 0.25)
+    if a <= 0: return
+    f = F("vt", 66); w = int(f.getlength(tx)) + 150; o = Image.new("RGBA", (w, 96), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.rounded_rectangle((0, 0, w - 1, 95), 48, fill=(226, 32, 44, 255), outline=(255, 255, 255, 255), width=4); q.polygon([(46, 28), (46, 68), (80, 48)], fill=(255, 255, 255)); q.text((102, 48), tx, fill=(255, 255, 255), font=f, anchor="lm")
+    o.putalpha(o.split()[3].point(lambda v: int(v * a))); im.alpha_composite(o, (W - w - 48, int(44 - 20 * (1 - a))))
 
 
 # ---------------------------------------------------------------- línea de tiempo
@@ -133,18 +161,20 @@ def borde(d, xy, t, f, c, b=4, anchor="mm"): d.text(xy, t, font=f, fill=c, ancho
 
 
 _w = {}
+def voces_relato():
+    """{frase: [archivo, tiempos]} del relator, de todos los episodios (banco.nuevas): lo del episodio 1 se reusa."""
+    if not _w: import banco; _w.update(banco.nuevas().get("relator", {}))
+    return _w
+
+
 def voz_palabras(tx):
     """A qué segundo empieza cada palabra del relato."""
-    if not _w: r = f"{REPO}/demo/truco/mundial/voces_ep1/indice.json"; _w.update({k: [q[0] for q in x[1]["palabras"]] for k, x in json.load(open(r))["relator"].items()} if os.path.exists(r) else {"": 0})
-    return _w.get(tx)
+    x = voces_relato().get(tx); return [q[0] for q in x[1]["palabras"]] if x else None
 
 
-_v = {}
 def voz_relato(tx):
-    """(audio o None, segundos) de una frase del relato que va entre las manos. Salen de demo/truco/mundial/voces_ep1/indice.json (cortar.py)."""
-    if not _v:
-        r = f"{REPO}/demo/truco/mundial/voces_ep1/indice.json"; _v.update({k: x[0] for k, x in json.load(open(r))["relator"].items()} if os.path.exists(r) else {"": ""})
-    if tx in _v: x = wav(f"{REPO}/demo/truco/mundial/voces_ep1/{_v[tx]}"); return x, len(x) / SR
+    """(audio o None, segundos) de una frase del relato que va entre las manos."""
+    if tx in voces_relato(): x = wav(voces_relato()[tx][0]); return x, len(x) / SR
     return None, len(tx) / 15 + 0.2
 
 
@@ -197,7 +227,9 @@ def cuadro(PZ, TOT, nf):
         a = 1 - ease(u / 0.22)
         if a > 0 and p["t0"] > 0: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * a))))
     elif p["tipo"] == "tablero": im = tablero(u, p["d"], *e["avance"], vistas(PZ, p))
-    else: im = tablas(u, p["d"])
+    elif p["tipo"] == "cruces": im = cruces(u, p["d"])
+    else: im = tablas(u, p["d"], e.get("hasta", FECHA))
+    if e.get("cartel"): cartel(im, e["cartel"], u, p["d"])
     relato(im, u, p["rel"], 1060 if p["tipo"] == "mano" else 1500)          # los tableros llegan más abajo: el relato, en dos renglones como mucho
     if getattr(G, "MUESTRA", None): d = ImageDraw.Draw(im); borde(d, (28, H - 24), G.MUESTRA, F("negra", 20), (255, 255, 255, 200), 3, "lm") if p["tipo"] != "mano" else borde(d, (W / 2, 92), G.MUESTRA, F("negra", 16), (255, 255, 255, 200), 3, "mm")
     if t > TOT - 0.5: im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * min(1, (t - TOT + 0.5) / 0.5)))))
