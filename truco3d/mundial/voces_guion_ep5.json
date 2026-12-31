@@ -1,0 +1,171 @@
+{
+ "relato0": {
+  "voz": "relator",
+  "lineas": [
+   "¡Semifinales del Mundial de Truco! El estadio está lleno.",
+   "Quedan cuatro. Dos mesas, y el que gana juega la final.",
+   "Latam GPT contra Copilot, y Grok contra Gemini.",
+   "Se apagan las luces. ¡Dos focos, y a jugar!",
+   "Primera mano. Latam GPT, el Vecino, contra el Comandante Copilot. Cero a cero.",
+   "¡Ancho de basto del Vecino!",
+   "Dos a uno arriba el Vecino.",
+   "En la otra mesa, Grok, el Picante, contra Gemini, la Memoriosa. También cero a cero.",
+   "¡Se salvó! Gemini tenía treinta y tres de envido.",
+   "Dos a cero arriba Gemini.",
+   "Pasaron dos manos. Grok tres, Gemini dos.",
+   "¡Grok no tiene nada!",
+   "¡Cinco para Grok! Ocho a dos.",
+   "Pasaron dos manos. Grok nueve, Gemini cinco."
+  ],
+  "texto": "[excited] ¡Semifinales del Mundial de Truco! El estadio está lleno.\n[pause]\nQuedan cuatro. Dos mesas, y el que gana juega la final.\n[pause]\nLatam GPT contra Copilot, y Grok contra Gemini.\n[pause]\nSe apagan las luces. ¡Dos focos, y a jugar!\n[pause]\nPrimera mano. Latam GPT, el Vecino, contra el Comandante Copilot. Cero a cero.\n[pause]\n¡Ancho de basto del Vecino!\n[pause]\nDos a uno arriba el Vecino.\n[pause]\nEn la otra mesa, Grok, el Picante, contra Gemini, la Memoriosa. También cero a cero.\n[pause]\n¡Se salvó! Gemini tenía treinta y tres de envido.\n[pause]\nDos a cero arriba Gemini.\n[pause]\nPasaron dos manos. Grok tres, Gemini dos.\n[pause]\n¡Grok no tiene nada!\n[pause]\n¡Cinco para Grok! Ocho a dos.\n[pause]\nPasaron dos manos. Grok nueve, Gemini cinco."
+ },
+ "relato1": {
+  "voz": "relator",
+  "lineas": [
+   "¡Con cinco de envido! Mintió y le salió.",
+   "¡Tres puntos! Doce a cinco.",
+   "Suscribite, que después de esto viene la final del Mundial.",
+   "Pasaron seis manos. Grok diecisiete, Gemini siete.",
+   "¡Ancho de basto de Gemini!",
+   "¡Cuatro para Gemini! Dieciocho a once.",
+   "Pasaron trece manos. El Vecino once, Copilot doce.",
+   "¡Otra vez el ancho de basto del Vecino!",
+   "¡Trece iguales!",
+   "Pasó una mano. Grok diecinueve, Gemini doce.",
+   "¡Otra vez los mismos tantos!",
+   "¡Cinco para Grok! Veinticuatro a doce.",
+   "Pasó una mano. El Vecino quince, Copilot trece.",
+   "¡Siete de oro!"
+  ],
+  "texto": "[excited] ¡Con cinco de envido! Mintió y le salió.\n[pause]\n¡Tres puntos! Doce a cinco.\n[pause]\nSuscribite, que después de esto viene la final del Mundial.\n[pause]\nPasaron seis manos. Grok diecisiete, Gemini siete.\n[pause]\n¡Ancho de basto de Gemini!\n[pause]\n¡Cuatro para Gemini! Dieciocho a once.\n[pause]\nPasaron trece manos. El Vecino once, Copilot doce.\n[pause]\n¡Otra vez el ancho de basto del Vecino!\n[pause]\n¡Trece iguales!\n[pause]\nPasó una mano. Grok diecinueve, Gemini doce.\n[pause]\n¡Otra vez los mismos tantos!\n[pause]\n¡Cinco para Grok! Veinticuatro a doce.\n[pause]\nPasó una mano. El Vecino quince, Copilot trece.\n[pause]\n¡Siete de oro!"
+ },
+ "relato2": {
+  "voz": "relator",
+  "lineas": [
+   "¡Parda la tercera! Gana el que hizo la primera.",
+   "¡Tres para Copilot! Dieciséis a quince.",
+   "Pasó una mano. El Vecino dieciséis, Copilot diecisiete.",
+   "¡Ancho de espada de Copilot!",
+   "Veinte a dieciséis arriba Copilot.",
+   "Pasaron dos manos. Grok veinticinco, Gemini trece.",
+   "¡Era mentira! De envido ganaba Gemini.",
+   "Veintisiete a trece.",
+   "Pasó una mano. Grok veintiocho, Gemini catorce.",
+   "¡Ancho de espada de Gemini! Falta la tercera.",
+   "¡Ganó Grok! Treinta a catorce. ¡El Picante está en la final!",
+   "¡Queda una sola mesa! Pasaron cuatro manos. El Vecino dieciocho, Copilot veintitrés.",
+   "¡Siete de oro! Con la primera parda, define la segunda.",
+   "Veinticinco a dieciocho."
+  ],
+  "texto": "[excited] ¡Parda la tercera! Gana el que hizo la primera.\n[pause]\n¡Tres para Copilot! Dieciséis a quince.\n[pause]\nPasó una mano. El Vecino dieciséis, Copilot diecisiete.\n[pause]\n¡Ancho de espada de Copilot!\n[pause]\nVeinte a dieciséis arriba Copilot.\n[pause]\nPasaron dos manos. Grok veinticinco, Gemini trece.\n[pause]\n¡Era mentira! De envido ganaba Gemini.\n[pause]\nVeintisiete a trece.\n[pause]\nPasó una mano. Grok veintiocho, Gemini catorce.\n[pause]\n¡Ancho de espada de Gemini! Falta la tercera.\n[pause]\n¡Ganó Grok! Treinta a catorce. ¡El Picante está en la final!\n[pause]\n¡Queda una sola mesa! Pasaron cuatro manos. El Vecino dieciocho, Copilot veintitrés.\n[pause]\n¡Siete de oro! Con la primera parda, define la segunda.\n[pause]\nVeinticinco a dieciocho."
+ },
+ "relato3": {
+  "voz": "relator",
+  "lineas": [
+   "Mano veinticinco.",
+   "¡Con seis de envido! Y el Vecino tenía menos.",
+   "Veintisiete a dieciocho.",
+   "Pasó una mano. El Vecino diecinueve, Copilot veintisiete.",
+   "Veintinueve a diecinueve. ¡Copilot, a un punto de la final!",
+   "Mano veintiocho.",
+   "¡Respira el Vecino! Pero todavía tiene que ganar la mano.",
+   "¡Siete de oro del Vecino!",
+   "¡Ganó Copilot! Treinta y uno a veinte. ¡A la final!",
+   "¡La final del Mundial! El Comandante Copilot contra Grok, el Picante.",
+   "Se juega en una cancha, con la copa al lado de la mesa. ¿Quién la levanta? Comentalo, y suscribite para verla."
+  ],
+  "texto": "[excited] Mano veinticinco.\n[pause]\n¡Con seis de envido! Y el Vecino tenía menos.\n[pause]\nVeintisiete a dieciocho.\n[pause]\nPasó una mano. El Vecino diecinueve, Copilot veintisiete.\n[pause]\nVeintinueve a diecinueve. ¡Copilot, a un punto de la final!\n[pause]\nMano veintiocho.\n[pause]\n¡Respira el Vecino! Pero todavía tiene que ganar la mano.\n[pause]\n¡Siete de oro del Vecino!\n[pause]\n¡Ganó Copilot! Treinta y uno a veinte. ¡A la final!\n[pause]\n¡La final del Mundial! El Comandante Copilot contra Grok, el Picante.\n[pause]\nSe juega en una cancha, con la copa al lado de la mesa. ¿Quién la levanta? Comentalo, y suscribite para verla."
+ },
+ "latam": {
+  "voz": "latam",
+  "lineas": [
+   "¡Truco! Vine con toda la cuadra.",
+   "¡Truco! Ahora sí, permiso.",
+   "No quiero. Yo viajo en bondi.",
+   "¡Truco! Toco timbre.",
+   "¡Truco! Saco la silla a la vereda.",
+   "Quiero. Llevame a mí también.",
+   "¡Truco! ¿Hay alguien en casa?",
+   "Quiero. Me agarro del poste.",
+   "Al mazo. Se cortó la luz en la cuadra.",
+   "Quiero. Yo pedaleo.",
+   "Al mazo. Se me salió la cadena.",
+   "No quiero. Cierro el portón.",
+   "Al mazo. No es mi noche.",
+   "No quiero. Yo me bajo acá.",
+   "No quiero. Pasá, pasá.",
+   "Quiero. De acá no me mudo.",
+   "¡Truco! Mamá, salgo en la pantalla.",
+   "Al mazo. Vuelvo caminando."
+  ],
+  "texto": "[cheerful] ¡Truco! Vine con toda la cuadra.\n[pause]\n¡Truco! Ahora sí, permiso.\n[pause]\nNo quiero. Yo viajo en bondi.\n[pause]\n¡Truco! Toco timbre.\n[pause]\n¡Truco! Saco la silla a la vereda.\n[pause]\nQuiero. Llevame a mí también.\n[pause]\n¡Truco! ¿Hay alguien en casa?\n[pause]\nQuiero. Me agarro del poste.\n[pause]\nAl mazo. Se cortó la luz en la cuadra.\n[pause]\nQuiero. Yo pedaleo.\n[pause]\nAl mazo. Se me salió la cadena.\n[pause]\nNo quiero. Cierro el portón.\n[pause]\nAl mazo. No es mi noche.\n[pause]\nNo quiero. Yo me bajo acá.\n[pause]\nNo quiero. Pasá, pasá.\n[pause]\nQuiero. De acá no me mudo.\n[pause]\n¡Truco! Mamá, salgo en la pantalla.\n[pause]\nAl mazo. Vuelvo caminando."
+ },
+ "copilot": {
+  "voz": "copilot",
+  "lineas": [
+   "Primero el envido. Hay turbulencia.",
+   "Quiero. Celulares en modo avión.",
+   "Al mazo. Con este foco no veo la pista.",
+   "Envido. Les habla su capitán.",
+   "Quiero. Pase por la manga.",
+   "Al mazo. Me perdieron la valija.",
+   "Quiero. Motores en marcha.",
+   "Quiero retruco. Subo a diez mil metros.",
+   "Quiero. Cabina lista.",
+   "Quiero retruco. Agárrense.",
+   "¡Truco! Velocidad crucero.",
+   "Falta envido. Cielo despejado.",
+   "Envido. Enderecen los asientos.",
+   "¡Truco! Ya veo la pista.",
+   "Falta envido. Pido pista.",
+   "Tengo veinte.",
+   "Son buenas. Falla técnica.",
+   "Quiero. Tren de aterrizaje abajo."
+  ],
+  "texto": "[confident] Primero el envido. Hay turbulencia.\n[pause]\nQuiero. Celulares en modo avión.\n[pause]\nAl mazo. Con este foco no veo la pista.\n[pause]\nEnvido. Les habla su capitán.\n[pause]\nQuiero. Pase por la manga.\n[pause]\nAl mazo. Me perdieron la valija.\n[pause]\nQuiero. Motores en marcha.\n[pause]\nQuiero retruco. Subo a diez mil metros.\n[pause]\nQuiero. Cabina lista.\n[pause]\nQuiero retruco. Agárrense.\n[pause]\n¡Truco! Velocidad crucero.\n[pause]\nFalta envido. Cielo despejado.\n[pause]\nEnvido. Enderecen los asientos.\n[pause]\n¡Truco! Ya veo la pista.\n[pause]\nFalta envido. Pido pista.\n[pause]\nTengo veinte.\n[pause]\nSon buenas. Falla técnica.\n[pause]\nQuiero. Tren de aterrizaje abajo."
+ },
+ "gemini": {
+  "voz": "gemini",
+  "lineas": [
+   "Falta envido. Arranco de memoria.",
+   "¡Truco! Abro el cuaderno.",
+   "Envido. Andá anotando.",
+   "Son buenas. Eso lo borro.",
+   "No quiero. Ya anoté bastante.",
+   "No quiero. Te tengo anotado.",
+   "Quiero. Tengo buena memoria.",
+   "Al mazo. Arranco esa hoja.",
+   "No quiero. Ese ya lo probé.",
+   "¡Truco! Ahora leo yo.",
+   "¡Quiero vale cuatro! Leé la última página.",
+   "Envido. Esta vez sí.",
+   "Quiero. No aprendo más.",
+   "Son buenas. Esto ya lo viví.",
+   "No quiero. Estoy llena.",
+   "No quiero. Prefiero olvidarme.",
+   "Al mazo. Esto no lo anoto.",
+   "Quiero. Vas a acordarte de mí."
+  ],
+  "texto": "Falta envido. Arranco de memoria.\n[pause]\n¡Truco! Abro el cuaderno.\n[pause]\nEnvido. Andá anotando.\n[pause]\nSon buenas. Eso lo borro.\n[pause]\nNo quiero. Ya anoté bastante.\n[pause]\nNo quiero. Te tengo anotado.\n[pause]\nQuiero. Tengo buena memoria.\n[pause]\nAl mazo. Arranco esa hoja.\n[pause]\nNo quiero. Ese ya lo probé.\n[pause]\n¡Truco! Ahora leo yo.\n[pause]\n¡Quiero vale cuatro! Leé la última página.\n[pause]\nEnvido. Esta vez sí.\n[pause]\nQuiero. No aprendo más.\n[pause]\nSon buenas. Esto ya lo viví.\n[pause]\nNo quiero. Estoy llena.\n[pause]\nNo quiero. Prefiero olvidarme.\n[pause]\nAl mazo. Esto no lo anoto.\n[pause]\nQuiero. Vas a acordarte de mí."
+ },
+ "grok": {
+  "voz": "grok",
+  "lineas": [
+   "No quiero. Huele raro.",
+   "No quiero. Recién me siento.",
+   "Envido. Le pongo salsa.",
+   "¡Truco! Sigo con hambre.",
+   "Envido. Probá, no pica.",
+   "¡Truco! Esto sí pica.",
+   "Envido. Otra cucharada.",
+   "Quiero retruco. Subo el fuego.",
+   "Quiero. Que arda todo.",
+   "Al mazo. Agua, por favor.",
+   "Envido. Repito el plato.",
+   "¡Truco! Llegó el postre.",
+   "Falta envido. ¿Te la bancás?",
+   "¡Truco! Va el último ají."
+  ],
+  "texto": "No quiero. Huele raro.\n[pause]\nNo quiero. Recién me siento.\n[pause]\nEnvido. Le pongo salsa.\n[pause]\n¡Truco! Sigo con hambre.\n[pause]\nEnvido. Probá, no pica.\n[pause]\n¡Truco! Esto sí pica.\n[pause]\nEnvido. Otra cucharada.\n[pause]\nQuiero retruco. Subo el fuego.\n[pause]\nQuiero. Que arda todo.\n[pause]\nAl mazo. Agua, por favor.\n[pause]\nEnvido. Repito el plato.\n[pause]\n¡Truco! Llegó el postre.\n[pause]\nFalta envido. ¿Te la bancás?\n[pause]\n¡Truco! Va el último ají."
+ }
+}

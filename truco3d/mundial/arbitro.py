@@ -272,6 +272,8 @@ class Relato:
             m(rf"\b({quienes}),? a un punto\b", lambda z: pts[C["silla"][s.quien(z[1], P)]] == 29 or F("no está a un punto", pts))
             m(rf"\bsi dice que no,? pierde igual", lambda z: par[1] == 29 or F("no estaba obligado", pts))
             m(r"\bel primero en semifinales\b", lambda z: (C["fecha"] == 4 and llega and C["cerrados"] == 0) or F("no es el primero en llegar", C["cerrados"])); m(r"^ a semifinales|\ba semifinales\b", lambda z: (C["fecha"] == 4 and llega) or F("nadie pasó a semifinales"))
+            m(rf"\bcon {NUM} de envido\b", lambda z: (C["canta_env"] and tt[C["canta_env"]] == n_(z[1])) or F("el que cantó no tenía ese envido", tt)); m(rf"\bde envido ganaba ({quienes})", lambda z: C["env_gana"] == C["silla"][s.quien(z[1], P)] or F("de envido no ganaba ese", tt))
+            m(rf"\b({quienes}) es el campeón\b", lambda z: (C["fecha"] == 6 and s.quien(z[1], P) in llega) or F("ese no es el campeón")); m(rf"\b({quienes}) está en la final\b", lambda z: (C["fecha"] == 5 and s.quien(z[1], P) in llega) or F("ese no está en la final")); m(r"^ a la final\b", lambda z: (C["fecha"] == 5 and llega) or F("nadie pasó a la final")); m(r"\ba un punto de la final\b", lambda z: (C["fecha"] == 5 and max(pts.values()) == 29) or F("no está a un punto de la final", pts))
             m(rf"\b(?:por un solo tanto)\b", lambda z: uno(C) or F("no fue por uno", tt)); m(r"\b(?:queda una sola|última) mesa\b", lambda z: C["siguen"] == 1 or F("siguen jugando más mesas", C["siguen"]))
             m(rf"\bla falta vale {NUM}\b", lambda z: n_(z[1]) == 30 - par[1] or F("la falta no vale eso", pts))
             m(r"\btres partidos,? tres victorias\b|\bganó los tres partidos\b|\btres de tres\b", lambda z: any(k in llega and len(C["hist"][k]) == 3 and all(x["gana"] == k for x in C["hist"][k]) for k in P) or F("no ganó los tres"))
@@ -306,6 +308,7 @@ class Relato:
                 m(rf"\b({quienes}):? está a un punto", lambda z: H.get(s.quien(z[1], P)) == 29 or F("no está a un punto", H)); m(r"\bcuartos de final\b", lambda z: C["fecha"] == 4 or F("no son los cuartos")); m(r"\blas semifinales\b", lambda z: C["fecha"] in (4, 5) or F("no son las semifinales")); m(r"\bla final\b", lambda z: True)
             m(r"\b([a-z]+) (?:contra|se la juega con(?:tra)?) ([a-z]+)", lambda z: any({x["uno"], x["dos"]} == {s.quien(z[1], P), s.quien(z[2], P)} and x["fecha"] == C["hasta"] + 1 for x in C["M"]["partidos"]) or F("ese cruce no es el de la fecha que viene"))
             m(r"\bse salva\b", lambda z: (nombres(r.lower()) and C["destino"][nombres(r.lower())[0]] == "puede") or F("ya no se puede salvar"))
+            m(rf"\bquedan {NUM}(?= +$)", lambda z: C["fecha"] > 3 and n_(z[1]) == 2 * len({x["id"] for x in C["M"]["partidos"] if x["fecha"] == C["fecha"]}) or F("no quedan esos jugadores")); m(rf"\bganó los {NUM} partidos que jugó\b", lambda z: (lambda w: all(x["uno"] != w and x["dos"] != w or C["R"].get(x["id"], (0,))[0] == w for x in C["M"]["partidos"]) and n_(z[1]) == sum(w in (x["uno"], x["dos"]) and x["id"] in C["R"] for x in C["M"]["partidos"]))(C["R"].get("f6_F1", (0,))[0]) or F("no ganó esos partidos")); m(rf"\b{NUM} focos\b", lambda z: C["sede"] == "estadio" and n_(z[1]) == 2 or F("en esta sede no hay esos focos"))
             m(rf"\b{NUM} mesas\b", lambda z: n_(z[1]) == len({x["id"] for x in C["M"]["partidos"] if x["fecha"] == C["fecha"]}) or F("no son esas mesas"))
             m(rf"\b{NUM} (?:vienen|personajes|jugadores)\b", lambda z: n_(z[1]) == 16 or F("son dieciséis")); m(rf"\b{NUM} ya perdieron una vez\b", lambda z: n_(z[1]) == 8 or F("son ocho los que perdieron"))
             m(r"\b(primera|segunda|tercera|última) fecha\b", lambda z: (dict(primera=1, segunda=2, tercera=3, última=3)[z[1]] in (C["fecha"], C["fecha"] + 1)) or F("esa no es la fecha"))
@@ -360,7 +363,7 @@ def controlar(ep, G=None):
             for i in fecha:
                 x = next(y for y in M["partidos"] if y["id"] == i); z = JUG[i]["manos"][min(av, largo(i)) - 1]["marcador"] if av else dict(A=0, B=0); marca[x["uno"]], marca[x["dos"]] = z["A"], z["B"]; rival[x["uno"]], rival[x["dos"]] = x["dos"], x["uno"]
             if av < reloj and tp == "tablero": MAL.append((tp, "el tablero va para atrás", av, reloj))
-            C = dict(marca=marca, rival=rival, tabla=tabla(M, R, hasta), M=M, R={i: (x_["uno"] if a > b else x_["dos"],) for i, (a, b) in R.items() for x_ in M["partidos"] if x_["id"] == i}, hasta=hasta, fecha=G.FECHA, destino=destino(M, R, hasta) if hasta > 1 and tp in ("tablas", "cruces") and G.FECHA < 4 else {k: "puede" for k in NOMBRE}, cruces=clasificados.cruces(e.get("fase", G.FECHA) if tp == "cruces" else G.FECHA, M, R) if G.FECHA > 3 else None)
+            C = dict(sede=getattr(G, "SEDE", None), marca=marca, rival=rival, tabla=tabla(M, R, hasta), M=M, R={i: (x_["uno"] if a > b else x_["dos"],) for i, (a, b) in R.items() for x_ in M["partidos"] if x_["id"] == i}, hasta=hasta, fecha=G.FECHA, destino=destino(M, R, hasta) if hasta > 1 and tp in ("tablas", "cruces") and G.FECHA < 4 else {k: "puede" for k in NOMBRE}, cruces=clasificados.cruces(e.get("fase", G.FECHA) if tp == "cruces" else G.FECHA, M, R) if G.FECHA > 3 else None)
             for r in e.get("relato", []): textos.append(("relator", r)); rel(f"{tp} {cl if tp == 'plano' else ''}").frase(r, C)
             continue
         D, P, m, ini = clip._mano(cl); g = clip.lineas("m_" + cl); cv = clip.crudo("m_" + cl)["manos"][0]; ev = cv["eventos"]; real = {"claude": P["uno"], "gpt": P["dos"]}; silla = {v: k for k, v in real.items()}; F = lambda t, *a, w=cl: MAL.append((w, t, *a)); i0 = {"claude": ini["A"], "gpt": ini["B"]}
@@ -388,7 +391,7 @@ def controlar(ep, G=None):
             r = g.RELATO.get((1, i))
             if not r: continue
             textos.append(("relator", r)); suma = max(A.linea[i][k] - i0[k] for k in i0) if i >= 0 else 0
-            C = dict(base, termino=i >= 0 and all(x["tipo"] in ("puntos", "muestra") for x in ev[i + 1:]), bazas={x["n"]: x["gana"] for x in ev[:i + 1] if x["tipo"] == "baza"}, pts=A.linea[i] if i >= 0 else i0, mesa=A.mesa_en[i] if i >= 0 else [], tantos=i >= 0 and A.tantos_en[i] >= 2, suma=suma, nivel_dicho=niv, mazo=any(x["tipo"] == "mazo" for x in ev[:i + 1]))
+            C = dict(base, termino=i >= 0 and all(x["tipo"] in ("puntos", "muestra") for x in ev[i + 1:]), bazas={x["n"]: x["gana"] for x in ev[:i + 1] if x["tipo"] == "baza"}, pts=A.linea[i] if i >= 0 else i0, mesa=A.mesa_en[i] if i >= 0 else [], tantos=i >= 0 and A.tantos_en[i] >= 2, canta_env=next((x["quien"] for x in reversed(ev[:i + 1]) if x["tipo"] == "canto" and "ENVIDO" in x["canto"]), None), suma=suma, nivel_dicho=niv, mazo=any(x["tipo"] == "mazo" for x in ev[:i + 1]))
             if i < 0 or not A.tantos_en[i]:          # un tanto que nadie cantó: el relator lo puede contar solo si el que mira ve las cartas
                 C["tantos"] = False
             rel(cl).frase(r, C)
@@ -463,6 +466,13 @@ def probar():
         caso("nombra a un eliminado en una mano", "no está clasificado", D("Q1_27", 7, "¡Ganó el Vecino! Treinta a veintiocho. ¡Lo espera Claude!", "relato"), e4, b4); caso("un personaje le habla a un eliminado", "no está clasificado", D("Q4_31", 4, "Son buenas. Te toca a vos, Meta."), e4, b4)
         caso("cruce de cuartos equivocado", "no es el que sale", lambda G: G.ORDEN[1][2]["relato"].__setitem__(0, "Perplexity contra Falcon."), e4, b4); caso("cruce de semis equivocado", "no es el que sale", lambda G: G.ORDEN[-1][2]["relato"].__setitem__(0, "Las semifinales: Latam GPT contra Grok, y Copilot contra Gemini."), e4, b4)
         caso("una mano de otra fase", "no es de esta fase", lambda G: G.CLIPS["Q1_7"].__setitem__("p", "f3_A1"), e4, b4); caso("tres pardas que no fueron", "no fueron las tres", D("Q2_28", 16, "¡Las tres pardas!", "relato"), e4, b4)
+    if os.path.exists(f"{AQUI}/guion_ep5.py"):
+        e5 = "guion_ep5"; b5 = {repr(x) for x in con(e5, lambda G: None)}
+        caso("envido que no tenía", "no tenía ese envido", D("S2_7", 2, "¡Con ocho de envido! Mintió y le salió.", "relato"), e5, b5); caso("a la final el que perdió", "está en la final|no gana", D("S2_21", 12, "¡Ganó Grok! Treinta a catorce. ¡Gemini está en la final!", "relato"), e5, b5)
+        caso("final equivocada", "no es el que sale", lambda G: G.ORDEN[-1][2]["relato"].__setitem__(0, "¡La final del Mundial! Latam GPT contra Grok."), e5, b5); caso("a un punto y no", "a un punto de la final", D("S1_25", 12, "Veintisiete a dieciocho. ¡A un punto de la final!", "relato"), e5, b5)
+    if os.path.exists(f"{AQUI}/guion_ep6.py"):
+        e6 = "guion_ep6"; b6 = {repr(x) for x in con(e6, lambda G: None)}
+        caso("campeón equivocado", "no es el campeón|no gana", D("F1_26", 7, "¡Ganó Grok! Treinta a veintidós. ¡Copilot es el campeón del Mundial de Truco!", "relato"), e6, b6); caso("invicto de más", "no ganó esos", lambda G: G.ORDEN[-1][2]["relato"].__setitem__(0, "Ganó los siete partidos que jugó."), e6, b6)
     print(sum(OKS), "de", len(OKS)); return all(OKS)
 
 

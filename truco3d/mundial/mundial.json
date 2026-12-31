@@ -221,6 +221,27 @@
    "grupo": "Q",
    "uno": "gemini",
    "dos": "gpt"
+  },
+  {
+   "id": "f5_S1",
+   "fecha": 5,
+   "grupo": "S",
+   "uno": "latam",
+   "dos": "copilot"
+  },
+  {
+   "id": "f5_S2",
+   "fecha": 5,
+   "grupo": "S",
+   "uno": "grok",
+   "dos": "gemini"
+  },
+  {
+   "id": "f6_F1",
+   "fecha": 6,
+   "grupo": "F",
+   "uno": "copilot",
+   "dos": "grok"
   }
  ]
 }
