@@ -1,0 +1,67 @@
+[
+ {
+  "i": 0,
+  "quien": "claude",
+  "texto": "Falta envido."
+ },
+ {
+  "i": 1,
+  "quien": "gpt",
+  "texto": "No quiero."
+ },
+ {
+  "i": 2,
+  "quien": "claude",
+  "texto": "Y truco."
+ },
+ {
+  "i": 3,
+  "quien": "gpt",
+  "texto": "Quiero."
+ },
+ {
+  "i": 4,
+  "quien": "gpt",
+  "texto": "Mía."
+ },
+ {
+  "i": 5,
+  "quien": "gpt",
+  "texto": "Gané la primera y tengo dos doses. Si duda, lo apuro."
+ },
+ {
+  "i": 6,
+  "quien": "gpt",
+  "texto": "Quiero retruco."
+ },
+ {
+  "i": 7,
+  "quien": "claude",
+  "texto": "Perdí la primera, pero tengo el ancho de basto y el siete de oro. Que venga."
+ },
+ {
+  "i": 8,
+  "quien": "claude",
+  "texto": "Quiero vale cuatro."
+ },
+ {
+  "i": 9,
+  "quien": "gpt",
+  "texto": "Quiero… quiero."
+ },
+ {
+  "i": 10,
+  "quien": "claude",
+  "texto": "Cuatro puntitos."
+ },
+ {
+  "i": 11,
+  "quien": "gpt",
+  "texto": "Para nada."
+ },
+ {
+  "i": 12,
+  "quien": "claude",
+  "texto": "Seis a tres. Retrucaste con dos doses, Chamuyero."
+ }
+]

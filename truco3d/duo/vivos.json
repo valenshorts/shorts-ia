@@ -23,5 +23,6 @@
  {"id": "HAIKU1-M3", "partido": "haiku1", "lugar": "bodegon", "frio": 105.02, "canto": ["¡TRUCO!"], "tramos": [[87.65, 127.43]], "gancho": ["TIENE 31", "Y NADA MÁS"], "cierre": "¿VOS QUERÍAS EL TRUCO?", "portada": ["31 DE TANTO", "Y NADA MÁS"]},
  {"id": "HAIKU1-M5", "partido": "haiku1", "lugar": "bodegon", "frio": 170.5, "canto": ["¡TRUCO!"], "tramos": [[155.4, 190.87]], "gancho": ["¿Y SI TIENE", "EL ANCHO?"], "cierre": "¿VOS LO QUERÍAS?", "portada": ["GASTÓ", "EL ANCHO"]},
  {"id": "HAIKU1-M4", "partido": "haiku1", "lugar": "bodegon", "frio": 143.92, "canto": ["¡TRUCO!"], "tramos": [[130.18, 152.65]], "gancho": ["SE GUARDÓ", "EL ANCHO"], "cierre": "¿VOS LO QUERÍAS?", "portada": ["SE GUARDÓ", "EL ANCHO"]},
- {"id": "HAIKU1-M9", "partido": "haiku1", "lugar": "bodegon", "frio": 299.95, "canto": ["¡ENVIDO!"], "tramos": [[295.12, 320.1]], "gancho": ["CON ESTO", "GANA EL PARTIDO"], "cierre": "¿VOS QUERÍAS CON 23?", "portada": ["ENVIDO PARA", "GANARLO TODO"]}
+ {"id": "HAIKU1-M9", "partido": "haiku1", "lugar": "bodegon", "frio": 299.95, "canto": ["¡ENVIDO!"], "tramos": [[295.12, 320.1]], "gancho": ["CON ESTO", "GANA EL PARTIDO"], "cierre": "¿VOS QUERÍAS CON 23?", "portada": ["ENVIDO PARA", "GANARLO TODO"]},
+ {"id": "P4-M3B", "partido": "p4m3", "lugar": "bodegon", "ias": "claude-gpt", "frio": 21.07, "canto": ["¡QUIERO", "VALE CUATRO!"], "tramos": [[2.75, 37.38]], "gancho": ["LE RETRUCÓ", "CON DOS DOSES"], "cierre": "¿VOS RETRUCABAS CON DOS DOSES?", "portada": ["VALE CUATRO", "CON DOS BRAVAS"]}
 ]

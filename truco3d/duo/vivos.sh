@@ -7,7 +7,7 @@ sys.path.insert(0, 'truco3d/mundial'); c = next(c for c in json.load(open('truco
 if p.startswith('m_'):
     import os; os.environ['EPISODIO'] = c.get('episodio', 'guion_ep1'); import clip
     D = clip.guion()[p[2:]]; P = json.load(open(f"truco3d/mundial/partidos/{D['p']}.json")); print(f"export EPISODIO={os.environ['EPISODIO']} LUGAR=salon MUNDIAL={D['p']} IZQUIERDA={P['uno']} RIVAL={P['dos']} CARPETA_VOCES=mundial/{p[2:]} V=demo/truco/mundial/{p[2:]}/voces")
-else: print(f"export LUGAR={c['lugar']} V=demo/truco/{p}/voces")
+else: print(f"export LUGAR={c['lugar']} V=demo/truco/{p}/voces" + (f" MUNDIAL={c['ias']}" if c.get('ias') else ""))
 P
 )
 R=${SALIDA_R:-/tmp/vivos}/$I; mkdir -p $R; [ ! -d demo/truco/$PARTIDO/retratos ] || export RETRATOS=demo/truco/$PARTIDO/retratos

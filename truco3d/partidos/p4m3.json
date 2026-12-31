@@ -1,0 +1,166 @@
+{
+ "a": 15,
+ "origen": "partido4, mano 3 (19/12)",
+ "inicio": {
+  "claude": 1,
+  "gpt": 3
+ },
+ "final": {
+  "claude": 6,
+  "gpt": 3
+ },
+ "ganador": "claude",
+ "manos": [
+  {
+   "n": 1,
+   "mano": "claude",
+   "cartas": {
+    "claude": [
+     "1b",
+     "7o",
+     "4o"
+    ],
+    "gpt": [
+     "5b",
+     "2c",
+     "2b"
+    ]
+   },
+   "envido": {
+    "claude": 31,
+    "gpt": 27
+   },
+   "eventos": [
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "FALTA ENVIDO"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "no_quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "TRUCO",
+     "farol": false
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "4o",
+     "nombre": "4 de oro",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "5b",
+     "nombre": "5 de basto",
+     "baza": 1
+    },
+    {
+     "quien": "gpt",
+     "tipo": "baza",
+     "n": 1,
+     "gana": "gpt"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "canto",
+     "canto": "RETRUCO",
+     "farol": false
+    },
+    {
+     "quien": "claude",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "claude",
+     "tipo": "canto",
+     "canto": "VALE CUATRO",
+     "farol": false
+    },
+    {
+     "quien": "gpt",
+     "tipo": "quiero"
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2c",
+     "nombre": "2 de copa",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "7o",
+     "nombre": "siete de oro",
+     "baza": 2
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 2,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "tirar",
+     "carta": "1b",
+     "nombre": "ancho de basto",
+     "baza": 3
+    },
+    {
+     "quien": "gpt",
+     "tipo": "tirar",
+     "carta": "2b",
+     "nombre": "2 de basto",
+     "baza": 3
+    },
+    {
+     "quien": "claude",
+     "tipo": "baza",
+     "n": 3,
+     "gana": "claude"
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 1,
+     "por": "envido",
+     "marcador": {
+      "claude": 2,
+      "gpt": 3
+     }
+    },
+    {
+     "quien": "claude",
+     "tipo": "puntos",
+     "suma": 4,
+     "por": "truco",
+     "marcador": {
+      "claude": 6,
+      "gpt": 3
+     }
+    }
+   ],
+   "puntos_mano": {
+    "claude": 5,
+    "gpt": 0
+   },
+   "marcador": {
+    "claude": 6,
+    "gpt": 3
+   },
+   "picante": 19,
+   "n_real": 3
+  }
+ ]
+}

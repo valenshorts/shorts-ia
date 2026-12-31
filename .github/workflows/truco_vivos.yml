@@ -32,13 +32,14 @@ jobs:
     strategy: {fail-fast: false, max-parallel: 17, matrix: {x: "${{ fromJSON(needs.leer.outputs.lista) }}"}}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/p4m3/\n/demo/truco/sonidos/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q bpy==5.3.1 numpy pillow
       - name: Render
         run: |
           set -o pipefail; export SALIDA_R=$PWD/r; mkdir -p r; S=truco3d/duo/vivos.sh; f() { sed '/Saved/d;/CUEW/d'; }
+          case ${{ matrix.x.n }} in HAIKU1-*-0|P4-M3B-0) p=haiku1; case ${{ matrix.x.c }} in P4-M3B) p=p4m3; export MUNDIAL=1;; esac; VERT= PARTIDO=$p LUGAR=bodegon python3 truco3d/duo/partido.py demo/truco/$p/voces ret retratos | f; unset MUNDIAL; mkdir -p r/${{ matrix.x.c }}; cp ret/ret_*.png r/${{ matrix.x.c }}/;; esac          # las caritas de los paneles
           $S ${{ matrix.x.c }} fondos ${{ matrix.x.k }} | f; ANCHO=900 MUESTRAS=12 $S ${{ matrix.x.c }} actores ${{ matrix.x.k }} | f; du -sh r
       - uses: actions/upload-artifact@v4
         with: {name: "vv-${{ matrix.x.n }}", path: r/, retention-days: 7, compression-level: 0}
@@ -51,7 +52,7 @@ jobs:
     strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.leer.outputs.ids) }}"}}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/sonidos/\n/fonts/", sparse-checkout-cone-mode: false, filter: "blob:none"}
+        with: {sparse-checkout: "/truco3d/\n!/truco3d/canal/videos/\n/demo/truco/mundial/\n/demo/truco/haiku1/\n/demo/truco/p4m3/\n/demo/truco/sonidos/\n/fonts/", sparse-checkout-cone-mode: false, filter: "blob:none"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
@@ -60,7 +61,7 @@ jobs:
         run: |
           set -eo pipefail; export SALIDA_R=$PWD/r; mkdir -p r s; S=truco3d/duo/vivos.sh
           for n in ${{ needs.leer.outputs.de || github.run_id }}; do gh run download $n -R ${{ github.repository }} -p "vv-$ID-*" -D z/$n || true; for d in z/$n/*/; do [ ! -d $d ] || cp -rlf $d/. r/; done; done
-          if [ $(python3 -c "import json;print(next(c for c in json.load(open('truco3d/duo/vivos.json')) if c['id']=='$ID')['partido'])") = haiku1 ] && [ ! -d demo/truco/haiku1/retratos ]; then echo "sin retratos: caras de la lámina"; fi
+          case $ID in HAIKU1-*) if [ ! -f r/$ID/ret_gpt_n.png ]; then for n in ${{ needs.leer.outputs.de }}; do gh run download $n -R ${{ github.repository }} -p "vv-HAIKU1-*-0" -D zz || true; done; cp $(find zz -name 'ret_*.png') r/$ID/ -f; fi;; esac
           $S $ID probar; $S $ID montar; $S $ID portada; mv r/$ID/$ID.mp4 r/$ID/$ID.jpg s/
           python3 truco3d/truco.py control s/$ID.mp4 --hoja s/problemas_$ID.jpg | tee s/control_$ID.txt || true
       - uses: actions/upload-artifact@v4
