@@ -336,7 +336,7 @@ def club():
     control(7.0, Y1 - 1.75, alto=False); cartel(2.9, 0.44, (7.05, Y1 - 0.30, 2.42), [("MESA DE CONTROL", 0.5, 0.46, 0.92, (255, 255, 255))], NOCHE, emis=0.35, borde=DOR)
     # el emblema en el piso de la entrada y dos cámaras de la transmisión
     fi = mat("fil_red", (0.80, 0.50, 0.12), 0.7); torno("redondel", [(1.36, 0.0145), (0.01, 0.0145)], fi, n=96, tapas=False).location = (0, 2.2, 0); torno("redondel", [(1.31, 0.017), (0.01, 0.017)], mat("red_az", (0.008, 0.026, 0.105), 0.9, tela=0.3), n=96, tapas=False).location = (0, 2.2, 0); o = cartel(1.8, 1.8, (0, 2.2, 0.0195), [], (22, 40, 82), rug=0.9, emb=[(0.5, 0.5, 0.485, DOR)]); o.rotation_euler = (-math.pi / 2, 0, 0)
-    ops = tv(-2.62, 2.2, 0, math.radians(155)) + tv(2.62, 2.2, 0, math.radians(205)); oficiales(ops + [(-6.45, 2.3, 0, 1.1, False), (6.45, 2.3, 0, -1.1, False)])
+    ops = tv(-3.9, 7.1, 0, math.radians(28)) + tv(3.9, 7.1, 0, math.radians(-28)); oficiales(ops + [(-6.45, 2.3, 0, 1.1, False), (6.45, 2.3, 0, -1.1, False)])
     # luz: sol de tarde que entra por los ventanales de la izquierda, y las campanas
     luz("sol", "SUN", (0, 0, 5), 11.0, (1.0, 0.68, 0.36), math.radians(0.8), a=(9.4, 2.6, 0.6)); luz("cielo_t", "AREA", (0, 1.5, 4.9), 110, (0.95, 0.95, 1.0), 9.0, a=(0, 1.5, 0)); luz("frente", "AREA", (0, -7.2, 3.8), 70, (1.0, 0.93, 0.85), 5.0, a=(0, 2.0, 1.0)); luz("fondo", "AREA", (0, 6.6, 4.6), 130, (1.0, 0.92, 0.82), 5.0, a=(0, Y1, 2.4))
     sentar([(a, b_, xy) for (a, b_), xy in zip(fecha(2), OCHO)], pano((0.018, 0.150, 0.070), madera("marco_club", (0.10, 0.048, 0.02), (0.20, 0.10, 0.044), (0.31, 0.17, 0.08), (5, 5, 1), 0.4, 0.3, 9)), None, (88, 30), color=(1.0, 0.90, 0.74), alto=3.4)
@@ -499,7 +499,7 @@ def teatro():
     oficiales(tv(6.55, 2.5, 0, math.radians(-42))); luz("tras", "AREA", (0, -7.6, 5.5), 70, (1.0, 0.70, 0.50), 2.0, a=(0, -3.6, 2.5)); luz("arania_l", "AREA", (0, 12, 7.6), 480, (1.0, 0.72, 0.42), 3.5, a=(0, 12, 0)); luz("cupula_l", "AREA", (0, 12, 9.4), 160, (1.0, 0.76, 0.48), 3.0, a=(0, 12.5, 12.5)); luz("honor", "AREA", (0, 14.5, 6.6), 230, (1.0, 0.72, 0.42), 3.0, a=(0, 22, 4.6))
     for s in (-1, 1): luz("palcos", "AREA", (s * 3.0, 11.5, 6.0), 230, (1.0, 0.70, 0.40), 3.0, a=(s * 9.2, 12.5, 4.0)); luz("contra_t", "AREA", (s * 4.2, 4.2, 5.6), 95, (1.0, 0.74, 0.46), 1.2, a=(s * 2.6, 0.6, 1.0))
     luz("copa_l", "AREA", (0, 1.6, 4.6), 80, (1.0, 0.86, 0.62), 0.6, a=(0, 4.0, 1.7))
-    sentar([("claude", "deepseek", ARCO[0]), ("meta", "grok", ARCO[1]), ("gpt", "gemini", ARCO[2]), ("copilot", "mistral", ARCO[3])], pano((0.330, 0.014, 0.036), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (150, 40), color=(1.0, 0.92, 0.80), alto=4.2)
+    sentar([("claude", "deepseek", ARCO[0]), ("meta", "grok", ARCO[1]), ("gpt", "gemini", ARCO[2]), ("copilot", "mistral", ARCO[3])], pano((0.185, 0.005, 0.016), madera("marco_t", (0.05, 0.02, 0.01), (0.105, 0.044, 0.02), (0.17, 0.08, 0.036), (5, 5, 1), 0.25, 0.6, 9)), (oro, mat("tapizado", (0.25, 0.008, 0.024), 0.8, tela=0.8)), (130, 40), color=(1.0, 0.92, 0.80), alto=4.2)
 
 
 # ================================================================ 4. SEMIFINALES: EL ESTADIO CUBIERTO
@@ -583,7 +583,7 @@ def cancha():
                 l = math.hypot(x1 - x0, y1 - y0); s = acc
                 while s < l: pts.append((x0 + (x1 - x0) * s / l, y0 + (y1 - y0) * s / l, z0 + pz * f + 0.03)); s += 0.68
                 acc = s - l
-    pts = [p for p in pts if abs((math.atan2(p[1], p[0]) * 20 / math.pi) % 1 - 0.5) < 0.485]; publico(pts, (0, 0), rng, brillo=1.10, ojos=False, lleno=0.93); print("público de la cancha:", len(pts), flush=True)
+    pts = [p for p in pts if abs((math.atan2(p[1], p[0]) * 20 / math.pi) % 1 - 0.5) < 0.485]; publico(pts, (0, 0), rng, brillo=1.45, ojos=False, lleno=0.93); print("público de la cancha:", len(pts), flush=True)
     # cinta de carteles, trapos en la bandeja alta y pantalla de la cabecera
     ps = [([("MUNDIAL DE TRUCO", 0.5, 0.46, 0.95, DOR)], [(0.07, 0.5, 0.40, DOR), (0.93, 0.5, 0.40, DOR)]), ([("LA FINAL", 0.5, 0.46, 0.95, (255, 255, 255))], [(0.25, 0.5, 0.40, DOR), (0.75, 0.5, 0.40, DOR)])]; ba = [cartel(7.9, 1.05, (0, 0, -90), a, NOCHE, 0, 0.9, emb=e) for a, e in ps]
     for i in range(13):
@@ -603,7 +603,7 @@ def cancha():
         for i in range(6):
             for j in range(4): o = torno("foco_t", [(0.01, 0), (0.62, 0)], lm, n=16, tapas=False); o.parent = p; o.location = (-4.25 + 1.7 * i, -0.36, -2.5 + 1.67 * j); o.rotation_euler = (math.pi / 2, 0, 0)
         hl = bpy.data.materials.new(f"halo{k}"); nt = hl.node_tree; N, L = nt.nodes.new, nt.links.new; em = N("ShaderNodeEmission"); em.name = "halo"; em.inputs[0].default_value = (0.72, 0.86, 1.0, 1); em.inputs[1].default_value = 0.8; t_ = N("ShaderNodeBsdfTransparent"); mx = N("ShaderNodeMixShader"); tc = N("ShaderNodeTexCoord"); gd = N("ShaderNodeTexGradient"); gd.gradient_type = "SPHERICAL"; mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / 17,) * 3; L(tc.outputs["Object"], mp.inputs[0]); L(mp.outputs[0], gd.inputs[0]); rr = rampa(nt, [(0.0, (0, 0, 0)), (0.5, (0.06, 0.06, 0.06)), (1.0, (0.55, 0.55, 0.55))]); L(gd.outputs[0], rr.inputs[0]); L(rr.outputs[0], mx.inputs[0]); L(t_.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes["Material Output"].inputs[0]); o = torno("halo", [(0.01, 0), (17, 0)], hl, n=40, tapas=False); o.parent = p; o.location = (0, -0.9, 0); o.rotation_euler = (math.pi / 2, 0, 0); o.visible_shadow = False; o.visible_diffuse = False
-        luz(f"torre{k}", "AREA", (x * 0.97, y * 0.97, H + 2), 21000, (0.90, 0.95, 1.0), 8.0, a=(0, y * 0.10, 0))
+        luz(f"torre{k}", "AREA", (x * 0.97, y * 0.97, H + 2), 25000, (0.90, 0.95, 1.0), 8.0, a=(0, y * 0.10, 0))
     luz("final_m", "SPOT", (0, -1.0, 9.0), 3800, (1.0, 0.88, 0.70), 0.35, a=(0, 0.4, 0.6)); bpy.data.lights["final_m"].spot_size = 0.60; haz((0, -0.9, 13.0), (0, 0, 0.0), 2.2, (1.0, 0.86, 0.62), 0.022); luz("copa_f", "SPOT", (2.6, -2.8, 6.0), 700, (1.0, 0.88, 0.66), 0.2, a=(2.0, 0.9, 1.6)).data.spot_size = 0.30
     # los catorce que perdieron, en primera fila
     sentar([("claude", "gpt", (0.0, 0.0))], pano((0.055, 0.240, 0.520), madera("marco_f", (0.10, 0.048, 0.02), (0.21, 0.105, 0.045), (0.33, 0.18, 0.08), (5, 5, 1), 0.22, 0.7, 9)), (mat("silla_f", (0.86, 0.55, 0.14), 0.3, metal=0.8), mat("tapiz_f", (0.66, 0.70, 0.74), 0.7, tela=0.4)), (130, 44), color=(1.0, 0.95, 0.88), alto=4.4, numeros=False)
@@ -628,7 +628,7 @@ CAMS = {
     "club": {"general": ((0.0, -6.7, 2.50), (0.0, 3.6, 1.70), 19.5), "cerca": ((1.35, 1.95, 2.45), (1.60, 4.42, 0.98), 30), "camino": ((-3.35, -2.75, 1.85), (-0.7, 3.4, 1.10), 24), "copa": ((1.05, 10.55, 2.75), (-0.75, 2.0, 1.15), 21)},
     "plaza": {"general": ((-5.4, -5.6, 2.55), (1.7, 6.2, 2.35), 20), "cerca": ((-2.15, -2.80, 2.40), (-1.90, -0.28, 0.98), 30), "camino": ((-6.5, 0.4, 1.95), (1.0, 4.4, 1.55), 22)},
     "teatro": {"general": ((-5.6, -3.6, 2.35), (1.5, 6.5, 2.75), 19), "cerca": ((-1.75, -1.15, 2.40), (-1.50, 1.37, 0.98), 30), "camino": ((0.0, -4.3, 2.0), (0.0, 7.0, 3.0), 19)},
-    "estadio": {"general": ((-2.3, -7.9, 1.75), (0.25, 2.4, 3.45), 17), "cerca": ((-2.45, -2.50, 2.40), (-2.20, 0.02, 0.98), 30), "camino": ((-4.9, -2.9, 1.85), (1.4, 1.6, 1.62), 23)},
+    "estadio": {"general": ((-2.3, -8.0, 1.75), (0.25, 2.4, 3.62), 16.5), "cerca": ((-2.45, -2.50, 2.40), (-2.20, 0.02, 0.98), 30), "camino": ((-4.9, -2.9, 1.85), (1.4, 1.6, 1.62), 23)},
     "cancha": {"general": ((-0.75, -5.0, 1.80), (0.55, 3.2, 2.50), 20), "cerca": ((-0.25, -2.50, 2.40), (0.0, 0.02, 0.98), 30), "camino": ((0.0, -66.0, 31.0), (0.0, 6.0, 1.0), 26)},
 }
 EXPO = {"club": 0.15, "plaza": 0.35, "teatro": 0.60, "estadio": 0.55, "cancha": 0.25}
@@ -640,6 +640,8 @@ PASEO = {
     "estadio": [(0, (0.0, -9.6, 6.6), (0.0, 1.0, 5.9), 22), (1.6, (0.0, -9.6, 5.6), (0.0, 1.0, 3.4), 21), (3.8, (-2.6, -5.0, 2.2), (-1.9, 1.0, 1.35), 24), (5.0, (-2.75, -3.1, 1.85), (-1.95, 0.3, 1.18), 25), (6.4, (-2.55, -3.0, 1.82), (-1.90, 0.3, 1.17), 26), (8.2, (0.4, -3.9, 1.85), (1.2, 0.5, 1.25), 25), (9.4, (2.55, -3.1, 1.82), (1.95, 0.3, 1.17), 25), (10, (2.65, -3.05, 1.82), (1.92, 0.3, 1.17), 25)],
     "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 3.0), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 2.6), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.8, -3.9, 1.90), (0.25, 1.0, 1.52), 22), (8.2, (-1.2, -3.9, 1.88), (0.35, 1.0, 1.55), 22), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.55), 22)],
 }
+# segundos del paseo que se numeran en el plano del dossier
+MARCAS = dict(club=[0, 2.4, 5.2, 8.0, 9.7], plaza=[0, 4.0, 5.8, 8.0, 9.7], teatro=[0, 3.8, 6.0, 9.6], estadio=[0, 5.6, 8.2, 9.7], cancha=[4.4, 6.0, 10.0])
 FPSV = int(os.environ.get("FPSV", 60))
 
 
