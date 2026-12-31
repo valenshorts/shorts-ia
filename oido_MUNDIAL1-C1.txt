@@ -1,0 +1,11 @@
+OK  1.00   0.00 gpt       ¡Quiero vale cuatro!
+OK  1.00   2.33 claude    Envido.
+OK  1.00   3.38 gpt       Envido. Ajusten los cinturones.
+OK  1.00   5.63 claude    No quiero.
+OK  1.00   7.28 gpt       ¡Truco! Pista despejada.
+OK  1.00   9.07 claude    Quiero retruco.
+OK  1.00  10.33 gpt       ¡Quiero vale cuatro!
+OK  1.00  11.48 narrador  ¡Vale cuatro!
+OK  1.00  12.62 claude    Quiero. Vamos a ver.
+OK  1.00  18.55 narrador  ¡El ancho de espada! ¡Lo tenía guardado!
+MUNDIAL1-C1: 10 voces, 0 para mirar

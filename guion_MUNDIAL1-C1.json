@@ -1,0 +1,108 @@
+{
+ "id": "MUNDIAL1-C1",
+ "dura": 22.050000000000004,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 0.99,
+   "quien": "gpt",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 2.33,
+   "d": 0.78,
+   "quien": "claude",
+   "texto": "Envido."
+  },
+  {
+   "t": 3.38,
+   "d": 2.12,
+   "quien": "gpt",
+   "texto": "Envido. Ajusten los cinturones."
+  },
+  {
+   "t": 5.63,
+   "d": 0.82,
+   "quien": "claude",
+   "texto": "No quiero."
+  },
+  {
+   "t": 7.28,
+   "d": 1.64,
+   "quien": "gpt",
+   "texto": "¡Truco! Pista despejada."
+  },
+  {
+   "t": 9.07,
+   "d": 1.13,
+   "quien": "claude",
+   "texto": "Quiero retruco."
+  },
+  {
+   "t": 10.33,
+   "d": 1.02,
+   "quien": "gpt",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 11.48,
+   "d": 1.0,
+   "quien": "narrador",
+   "texto": "¡Vale cuatro!"
+  },
+  {
+   "t": 12.62,
+   "d": 1.53,
+   "quien": "claude",
+   "texto": "Quiero. Vamos a ver."
+  },
+  {
+   "t": 18.55,
+   "d": 2.33,
+   "quien": "narrador",
+   "texto": "¡El ancho de espada! ¡Lo tenía guardado!"
+  }
+ ],
+ "carteles": [
+  [
+   2.28,
+   1.05,
+   "EL OTRO NO LO SABE"
+  ],
+  [
+   7.23,
+   1.78,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   9.02,
+   1.27,
+   "RETRUCO 3 PUNTOS"
+  ],
+  [
+   10.28,
+   1.15,
+   "VALE CUATRO 4 PUNTOS"
+  ],
+  [
+   12.57,
+   1.67,
+   "TIENE LA 2.ª MÁS ALTA"
+  ],
+  [
+   16.88,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 3,
+   "B": 6
+  },
+  {
+   "A": 3,
+   "B": 10
+  }
+ ]
+}
