@@ -1,0 +1,101 @@
+{
+ "sounds": [
+  {
+   "name": "cafe",
+   "want": "busy restaurant murmur",
+   "sound": "cafe/busy",
+   "dur": 60,
+   "n": 3,
+   "loop": false
+  },
+  {
+   "name": "grillos",
+   "want": "crickets at night",
+   "sound": "night/crickets",
+   "dur": 60,
+   "n": 2,
+   "loop": false
+  },
+  {
+   "name": "arboles",
+   "want": "wind in the trees",
+   "sound": "wind/trees",
+   "dur": 60,
+   "loop": false
+  },
+  {
+   "name": "sala",
+   "want": "room tone",
+   "sound": "room_tone/quiet",
+   "dur": 60,
+   "loop": false
+  },
+  {
+   "name": "grito",
+   "want": "a crowd cheering",
+   "sound": "crowd/cheer",
+   "n": 10
+  },
+  {
+   "name": "aplauso",
+   "want": "audience applauding",
+   "sound": "applause/audience",
+   "n": 4
+  },
+  {
+   "name": "vaso",
+   "want": "clinking glasses",
+   "sound": "glass/clink",
+   "n": 4
+  },
+  {
+   "name": "tos",
+   "want": "a man coughing",
+   "n": 2
+  },
+  {
+   "name": "bombo",
+   "want": "a big open bass drum booming",
+   "sound": "kick/deep",
+   "n": 6
+  },
+  {
+   "name": "campana",
+   "want": "a church bell",
+   "sound": "note/church_bell"
+  },
+  {
+   "name": "carta",
+   "want": "a playing card dealt on a table",
+   "sound": "paper/card",
+   "n": 3
+  },
+  {
+   "name": "telon",
+   "want": "a curtain drawn",
+   "sound": "curtain/draw"
+  },
+  {
+   "name": "foco",
+   "want": "a big power switch",
+   "n": 2
+  },
+  {
+   "name": "madera",
+   "want": "a wooden floor creaking",
+   "n": 3
+  },
+  {
+   "name": "llave",
+   "want": "a huge industrial power switch thrown in a large hall",
+   "sound": "switch/industrial",
+   "n": 2
+  },
+  {
+   "name": "guirnalda",
+   "want": "a switch on a panel flipped",
+   "sound": "switch/panel",
+   "n": 2
+  }
+ ]
+}
