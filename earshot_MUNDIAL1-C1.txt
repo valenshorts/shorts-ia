@@ -1,69 +1,98 @@
 == fondo solo (salon)
 (earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.62it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.62it/s]
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 17.20it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.61it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.73it/s]
 (earshot: downloading the listening model MIT/ast-finetuned-audioset-10-10-0.4593@f826b80 (about 346 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
-37.69 s busy, 1.8 onsets/s, loudness range 3 LU. Sounds most like: an office ambience (z +3.1), high heels walking (z +3.1), a busy cafe (z +2.9) [clear reading]. Other readings: a horse galloping (nature, z +2.1). Character: reverberant sound in a large hall. AudioSet: Speech 0.25, Cattle, bovinae 0.25, Sliding door 0.17. peak -3.1 dBFS, -19.9 LUFS, brightness 904 Hz, bandwidth 6.5 kHz, mono. Windows that read differently: 0:00.00-0:10.00 an office ambience (z +2.5; AudioSet Cattle, bovinae 0.25); 0:27.69-0:37.69 high heels walking (z +3.2; AudioSet Speech 0.21).
+37.68 s busy, 2.6 onsets/s, loudness range 3 LU. Sounds most like: an office ambience (z +3.6), a busy cafe (z +3.2), high heels walking (z +3.1) [clear reading]. Other readings: a cash register (everyday, z +2.4). Unvalidated hint: a crowd talking (z +3.0). Character: reverberant sound in a large hall. AudioSet: Speech 0.31, Livestock, farm animals, working animals 0.17, Sliding door 0.16. peak -3.1 dBFS, -23.7 LUFS, brightness 1.3 kHz, bandwidth 10.2 kHz, mono. Uniform: all 6 analysed 10 s windows read as an office ambience.
 
 top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
-   +3.1  an office ambience  [ambience]  cos 0.226
-   +3.1  high heels walking  [foley]  cos 0.216
-   +2.9  a busy cafe  [ambience]  cos 0.148
-   +2.5  people talking in the background  [ambience]  cos 0.104
-   +2.3  footsteps on wood  [foley]  cos 0.153
-   +2.2  dominoes falling  [foley]  cos 0.209
-   +2.1  a horse galloping  [nature]  cos 0.173
-   +2.1  a crowd cheering  [ambience]  cos 0.119
-unvalidated hints (music genre / mood, instruments, voice): a crowd talking (+2.8), people laughing (+2.1), children laughing (+1.7), a man shouting (+1.7), a man speaking (+1.6)
-best per category: transitions: a downlifter falling sweep (+1.3); impacts: a door slam (+1.8); ui: a button being pressed (+0.6); keyboard: a keyboard typing fast (+0.5); foley: high heels walking (+3.1); water: bubbles underwater (+1.0); nature: a horse galloping (+2.1); chimes: church bells (+1.1); ambience: an office ambience (+3.1); everyday: applause (+1.9); music_genre: rock music with electric guitars (+1.0); music_mood: energetic and driving music (+0.4); instruments: a grand piano (+1.3); voice: a crowd talking (+2.8); quality: a reverberant sound in a large hall (+3.7); production: white noise (+1.0)
-audioset: Speech 0.25, Cattle, bovinae 0.25, Sliding door 0.17, Livestock, farm animals, working animals 0.16, Moo 0.13
-measurements: duration 37.693, peak_dbfs -3.1, true_peak_dbtp -3.0, rms_dbfs -22.3, lufs -19.9, lra_lu 2.9, attack_ms 47.0, brightness_hz 904, bandwidth_hz 6450, noise_floor_dbfs -25.4, flatness 0.0, harmonic_ratio 0.628, onset_count 68, onsets_per_s 1.8, width mono, digital_silence_frac 0.0004
-salon.wav: 'the murmur of an audience in a large indoor hall' -> strong (unvalidated: music / instrument / voice description) (z +4.4; would rank #1 among 322 vocabulary descriptions; cosine 0.31). Forced choice vs your alternatives: 'the murmur of an audience in a large indoor hall' 99%, 'a busy restaurant with clinking dishes' 1%, 'street traffic' <1%, 'rain falling' <1%, 'a forest with birds' <1%. It sounds most like: 'an office ambience' (z +3.1), 'high heels walking' (z +3.1), 'a busy cafe' (z +2.9), 'a crowd talking' (z +2.8).
-salon.wav: uncertain (p_real 0.65, mean of 10 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 10 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.7. No window leans synthesized (lowest p_real 0.57); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.
-  - evidence below is from the most real-sounding window, 0:32.00-0:36.00 (p_real 0.73)
-  - CLAP head (decides p_real): score +0.9 (toward real); closest reference prompt 'filtered white noise' (synth side, cos 0.18; best on the other side 'a field recording of a real place', cos 0.15; prompt cosines are weak context, not the decision)
-  0:00.00-0:04.00  p_real 0.71  uncertain
-  0:04.00-0:08.00  p_real 0.60  uncertain
-  0:08.00-0:12.00  p_real 0.57  uncertain
-  0:12.00-0:16.00  p_real 0.61  uncertain
-  0:16.00-0:20.00  p_real 0.68  uncertain
-  0:20.00-0:24.00  p_real 0.72  uncertain
-  0:24.00-0:28.00  p_real 0.67  uncertain
-  0:28.00-0:32.00  p_real 0.65  uncertain
-  0:32.00-0:36.00  p_real 0.73  uncertain
-  0:33.69-0:37.69  p_real 0.59  uncertain
+   +3.6  an office ambience  [ambience]  cos 0.284
+   +3.2  a busy cafe  [ambience]  cos 0.193
+   +3.1  high heels walking  [foley]  cos 0.237
+   +2.7  people talking in the background  [ambience]  cos 0.135
+   +2.4  a cash register  [everyday]  cos 0.240
+   +2.3  footsteps on wood  [foley]  cos 0.174
+   +2.3  applause  [everyday]  cos 0.201
+   +2.2  dominoes falling  [foley]  cos 0.222
+unvalidated hints (music genre / mood, instruments, voice): a crowd talking (+3.0), people laughing (+2.0), a woman speaking (+1.9), a man speaking (+1.8), children laughing (+1.6)
+best per category: transitions: a downlifter falling sweep (+0.9); impacts: a door slam (+1.5); ui: a button being pressed (+0.7); keyboard: a keyboard typing fast (+0.4); foley: high heels walking (+3.1); water: a waterfall (+0.8); nature: a horse galloping (+1.9); chimes: church bells (+1.2); ambience: an office ambience (+3.6); everyday: a cash register (+2.4); music_genre: rock music with electric guitars (+1.3); music_mood: energetic and driving music (+0.6); instruments: a grand piano (+1.2); voice: a crowd talking (+3.0); quality: a reverberant sound in a large hall (+3.4); production: white noise (+1.1)
+audioset: Speech 0.31, Livestock, farm animals, working animals 0.17, Sliding door 0.16, Ping 0.12, Clip-clop 0.11
+measurements: duration 37.68, peak_dbfs -3.1, true_peak_dbtp -3.1, rms_dbfs -26.5, lufs -23.7, lra_lu 3.2, attack_ms 74.0, brightness_hz 1273, bandwidth_hz 10240, noise_floor_dbfs -29.5, flatness 0.0002, harmonic_ratio 0.57, onset_count 97, onsets_per_s 2.57, width mono, digital_silence_frac 0.0006
+salon.wav: 'the murmur of an audience in a large indoor hall' -> strong (unvalidated: music / instrument / voice description) (z +4.3; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'the murmur of an audience in a large indoor hall' 97%, 'a busy restaurant with clinking dishes' 3%, 'street traffic' <1%, 'rain falling' <1%, 'a forest with birds' <1%. It sounds most like: 'an office ambience' (z +3.6), 'a busy cafe' (z +3.2), 'high heels walking' (z +3.1), 'a crowd talking' (z +3.0).
+salon.wav: uncertain (p_real 0.56, mean of 10 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 4 of 10 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.3. Leaning synthesized: 0:04.00-0:12.00, 0:20.00-0:28.00; none at or below the 4 s-window threshold 0.17.
+  - evidence below is from the most real-sounding window, 0:12.00-0:16.00 (p_real 0.74)
+  - CLAP head (decides p_real): score +1.0 (toward real); closest reference prompt 'filtered white noise' (synth side, cos 0.17; best on the other side 'a field recording of a real place', cos 0.17; prompt cosines are weak context, not the decision)
+  0:00.00-0:04.00  p_real 0.58  uncertain
+  0:04.00-0:08.00  p_real 0.41  uncertain, leans synthesized
+  0:08.00-0:12.00  p_real 0.48  uncertain, leans synthesized
+  0:12.00-0:16.00  p_real 0.74  uncertain
+  0:16.00-0:20.00  p_real 0.60  uncertain
+  0:20.00-0:24.00  p_real 0.48  uncertain, leans synthesized
+  0:24.00-0:28.00  p_real 0.40  uncertain, leans synthesized
+  0:28.00-0:32.00  p_real 0.61  uncertain
+  0:32.00-0:36.00  p_real 0.68  uncertain
+  0:33.68-0:37.68  p_real 0.60  uncertain
   note: a long file's p_real is the mean of its window probabilities; its verdict uses file-level thresholds lo 0.4 / hi 0.77 read from held-out long files (119 files, only 23 synthesized: weak calibration). Each window is calibrated on held-out 4 s clips (lo 0.17 / hi 0.77). Windows find stretches made entirely of code synthesis; a code-made layer under a louder real mix is usually missed, so judge the source files and stems too. It hears how a sound sounds, not where it came from (clean pro-synthesized UI tones read as code-synthesized): see eval/realness/RESULTS.md
+== truco3d/sonidos/pruebas/salon_b.wav
+37.68 s busy, 2.6 onsets/s, loudness range 3 LU. Sounds most like: an office ambience (z +3.6), a busy cafe (z +3.2), high heels walking (z +3.1) [clear reading]. Other readings: a cash register (everyday, z +2.4). Unvalidated hint: a crowd talking (z +3.0). Character: reverberant sound in a large hall. AudioSet: Speech 0.31, Livestock, farm animals, working animals 0.17, Sliding door 0.16. peak -3.1 dBFS, -23.7 LUFS, brightness 1.3 kHz, bandwidth 10.2 kHz, mono. Uniform: all 6 analysed 10 s windows read as an office ambience.
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +3.6  an office ambience  [ambience]  cos 0.284
+   +3.2  a busy cafe  [ambience]  cos 0.193
+   +3.1  high heels walking  [foley]  cos 0.237
+   +2.7  people talking in the background  [ambience]  cos 0.135
+   +2.4  a cash register  [everyday]  cos 0.240
+   +2.3  footsteps on wood  [foley]  cos 0.174
+   +2.3  applause  [everyday]  cos 0.201
+   +2.2  dominoes falling  [foley]  cos 0.222
+unvalidated hints (music genre / mood, instruments, voice): a crowd talking (+3.0), people laughing (+2.0), a woman speaking (+1.9), a man speaking (+1.8), children laughing (+1.6)
+best per category: transitions: a downlifter falling sweep (+0.9); impacts: a door slam (+1.5); ui: a button being pressed (+0.7); keyboard: a keyboard typing fast (+0.4); foley: high heels walking (+3.1); water: a waterfall (+0.8); nature: a horse galloping (+1.9); chimes: church bells (+1.2); ambience: an office ambience (+3.6); everyday: a cash register (+2.4); music_genre: rock music with electric guitars (+1.3); music_mood: energetic and driving music (+0.6); instruments: a grand piano (+1.2); voice: a crowd talking (+3.0); quality: a reverberant sound in a large hall (+3.4); production: white noise (+1.1)
+audioset: Speech 0.31, Livestock, farm animals, working animals 0.17, Sliding door 0.16, Ping 0.12, Clip-clop 0.11
+salon_b.wav: 'the murmur of an audience in a large indoor hall' -> strong (unvalidated: music / instrument / voice description) (z +4.3; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'the murmur of an audience in a large indoor hall' 96%, 'a busy restaurant with clinking dishes' 3%, 'a cow mooing' <1%, 'footsteps on a wooden floor' 1%. It sounds most like: 'an office ambience' (z +3.6), 'a busy cafe' (z +3.2), 'high heels walking' (z +3.1), 'a crowd talking' (z +3.0).
+== truco3d/sonidos/pruebas/salon_c.wav
+37.68 s busy, 3.5 onsets/s, loudness range 3 LU. Sounds most like: an office ambience (z +3.4), a busy cafe (z +3.3), people talking in the background (z +2.8) [clear reading]. Other readings: high heels walking (foley, z +2.8), applause (everyday, z +2.3). Unvalidated hint: a crowd talking (z +3.2). Character: reverberant sound in a large hall. AudioSet: Speech 0.43, Sliding door 0.34, Subway, metro, underground 0.18. peak -3.1 dBFS, -21.0 LUFS, brightness 1.3 kHz, bandwidth 10.2 kHz, mono. Windows that read differently: 0:05.00-0:15.00 a busy cafe (z +3.5; AudioSet Speech 0.37); 0:27.68-0:37.68 an office ambience (z +2.8; AudioSet Speech 0.34).
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +3.4  an office ambience  [ambience]  cos 0.261
+   +3.3  a busy cafe  [ambience]  cos 0.193
+   +2.8  people talking in the background  [ambience]  cos 0.135
+   +2.8  high heels walking  [foley]  cos 0.197
+   +2.5  a crowd cheering  [ambience]  cos 0.165
+   +2.3  applause  [everyday]  cos 0.197
+   +2.1  dominoes falling  [foley]  cos 0.208
+   +2.1  a cash register  [everyday]  cos 0.207
+unvalidated hints (music genre / mood, instruments, voice): a crowd talking (+3.2), people laughing (+2.0), a man shouting (+2.0), a man speaking (+1.9), a woman speaking (+1.8)
+best per category: transitions: a downlifter falling sweep (+1.1); impacts: a door slam (+1.2); ui: a button being pressed (+0.3); keyboard: a keyboard typing fast (+0.6); foley: high heels walking (+2.8); water: a waterfall (+1.0); nature: a horse galloping (+1.7); chimes: church bells (+0.9); ambience: an office ambience (+3.4); everyday: applause (+2.3); music_genre: rock music with electric guitars (+1.2); music_mood: energetic and driving music (+0.6); instruments: a snare roll (+1.0); voice: a crowd talking (+3.2); quality: a reverberant sound in a large hall (+3.3); production: a distorted clipped recording (+1.3)
+audioset: Speech 0.43, Sliding door 0.34, Subway, metro, underground 0.18, Door 0.14, Train 0.13
+salon_c.wav: 'the murmur of an audience in a large indoor hall' -> strong (unvalidated: music / instrument / voice description) (z +4.3; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'the murmur of an audience in a large indoor hall' 96%, 'a busy restaurant with clinking dishes' 4%, 'a cow mooing' <1%, 'footsteps on a wooden floor' <1%. It sounds most like: 'an office ambience' (z +3.4), 'a busy cafe' (z +3.3), 'a crowd talking' (z +3.2), 'people talking in the background' (z +2.8).
 == video terminado
-a.wav: 22.059 s, peak -1.4 dBFS (true peak -0.9 dBTP); -14.6 LUFS, LRA 3.9 LU; noise floor -42.6 dBFS, attack 149 ms, decay 303 ms, brightness 1777 Hz, bandwidth 20480 Hz; bands sub -24.5 low -5.6 lowmid -2.4 mid -9.2 presence -17.4 air -24.6 top -42.3 dB.
-a.wav: 0:00.00-0:22.06 (22.1 s). Loudness -14.6 LUFS integrated, true peak -0.9 dBTP, LRA 3.9 LU; loudest 0:08.00-0:11.00 (-14.0 LUFS short-term). True peak -0.9 dBTP is above -1 dBTP (risk of overs after encoding). 7 stop-down(s)/gap(s): 0:01.60 0.5 s drop, 0:03.90 0.3 s drop, 0:07.70 0.3 s drop, 0:13.00 0.5 s drop, 0:15.20 0.5 s drop. No steady beat grid (pulse clarity 0.08 < 0.15). 3 section(s): 0:00.00-0:04.35 trap beat?, vocal chop; 0:04.35-0:14.10 trap beat, vocal chop, confident and cool; 0:14.10-0:22.06 glitch hop music?, vocal chop. 103 events (4.7/s); 12 tagged (4 voice, 3 ui, 2 foley, 2 hit, 1 drum; tags are hints). Strongest accents over a running bed: 0:13.58 +36 dB (chat message pop), 0:05.08 +35 dB (spoken word), 0:12.67 +33 dB (short vocal sound).
+a.wav: 22.059 s, peak -1.4 dBFS (true peak -1.0 dBTP); -14.6 LUFS, LRA 4.1 LU; noise floor -42.7 dBFS, attack 157 ms, decay 301 ms, brightness 1781 Hz, bandwidth 20480 Hz; bands sub -24.6 low -5.6 lowmid -2.4 mid -9.2 presence -17.4 air -24.8 top -42.6 dB.
+a.wav: 0:00.00-0:22.06 (22.1 s). Loudness -14.6 LUFS integrated, true peak -1.0 dBTP, LRA 4.1 LU; loudest 0:08.00-0:11.00 (-14.0 LUFS short-term). 4 stop-down(s)/gap(s): 0:03.90 0.3 s drop, 0:07.70 0.3 s drop, 0:13.00 0.5 s drop, 0:18.00 0.4 s drop. No steady beat grid (pulse clarity 0.07 < 0.15). 3 section(s): 0:00.00-0:02.30 trap beat, vocal chop, confident and cool | voice: man speaking; 0:02.30-0:13.60 trap beat, vocal chop; 0:13.60-0:22.06 glitch hop music?, vocal chop. 104 events (4.7/s); 12 tagged (3 voice, 3 foley, 3 ui, 2 hit, 1 note; tags are hints). Strongest accents over a running bed: 0:02.77 +35 dB (glockenspiel note), 0:05.08 +35 dB (spoken word), 0:12.68 +34 dB (short vocal sound).
 
 SECTIONS
-  0:00.00-0:04.35  trap beat?, vocal chop  -14 LUFS
-  0:04.35-0:14.10  trap beat, vocal chop, confident and cool  -14 LUFS
-  0:14.10-0:22.06  glitch hop music?, vocal chop  -15 LUFS
+  0:00.00-0:02.30  trap beat, vocal chop, confident and cool | voice: man speaking  -16 LUFS
+  0:02.30-0:13.60  trap beat, vocal chop  -14 LUFS
+  0:13.60-0:22.06  glitch hop music?, vocal chop  -15 LUFS
 
 TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
-== 0:00.00-0:04.35  trap beat?, vocal chop  (+16 untagged onsets, 3.7/s)
- 0:01.60  GAP    drop 0.50 s (-35 LUFS)
- 0:02.92  VOICE  short vocal sound / glockenspiel note            -4.4 dBFS +31.0 dB    90 ms   458 Hz
- 0:03.90  GAP    drop 0.35 s (-40 LUFS)
-== 0:04.35-0:14.10  trap beat, vocal chop, confident and cool  (+49 untagged onsets, 5.0/s)
- 0:05.08  VOICE  spoken word / chat message pop                   -4.1 dBFS +35.0 dB   160 ms   467 Hz  | strong accent (summary)
- 0:05.72  FOLEY  bubble pop / chat message pop                    -3.4 dBFS +28.8 dB   152 ms   215 Hz
- 0:05.77  FOLEY  bubble pop / chat message pop                    -3.4 dBFS +28.8 dB    95 ms   237 Hz
- 0:07.70  GAP    drop 0.30 s (-38 LUFS)
- 0:08.04  UI     chat message pop / bubble pop                    -4.8 dBFS +30.8 dB   122 ms   407 Hz
- 0:10.68  UI     chat message pop / whip pan whoosh transition    -5.6 dBFS   silent   150 ms   512 Hz
- 0:11.57  VOICE  short vocal sound / chat message pop             -3.6 dBFS +29.6 dB   225 ms  1.1 kHz
- 0:12.67  VOICE  short vocal sound / punchy impact hit            -2.5 dBFS +33.4 dB   294 ms   680 Hz  | strong accent (summary)
- 0:13.00  GAP    drop 0.50 s (-40 LUFS)
- 0:13.58  UI     chat message pop / spoken word                   -2.7 dBFS +35.5 dB   476 ms   710 Hz  | strong accent (summary)
-== 0:14.10-0:22.06  glitch hop music?, vocal chop  (+26 untagged onsets, 3.3/s)
- 0:15.20  GAP    drop 0.45 s (-36 LUFS)
- 0:15.81  DRUM   kick drum / wooden block hit                     -2.0 dBFS +27.7 dB   293 ms   925 Hz
- 0:16.85  GAP    drop 0.35 s (-34 LUFS)
- 0:17.95  GAP    drop 0.45 s (-63 LUFS)
- 0:18.44  HIT    punchy impact hit / footsteps on wood            -1.9 dBFS   silent   757 ms   318 Hz
- 0:18.53  HIT    punchy impact hit / chat message pop             -1.9 dBFS   silent   397 ms   124 Hz
+== 0:00.00-0:02.30  trap beat, vocal chop, confident and cool | voice: man speaking  (+10 untagged onsets, 4.3/s)
+== 0:02.30-0:13.60  trap beat, vocal chop  (+51 untagged onsets, 4.5/s)
+ 0:02.77  NOTE   glockenspiel note / short vocal sound            -4.1 dBFS +35.4 dB   130 ms   475 Hz  | strong accent (summary)
+ 0:03.90  GAP    drop 0.35 s (-41 LUFS)
+ 0:04.30  VOICE  spoken word / chat message pop                   -4.2 dBFS +29.0 dB  1168 ms   957 Hz
+ 0:05.08  VOICE  spoken word / chat message pop                   -4.0 dBFS +34.9 dB   160 ms   468 Hz  | strong accent (summary)
+ 0:05.72  FOLEY  bubble pop / chat message pop                    -3.3 dBFS +29.0 dB   152 ms   215 Hz
+ 0:05.77  FOLEY  bubble pop / chat message pop                    -3.3 dBFS +29.0 dB    95 ms   236 Hz
+ 0:07.70  GAP    drop 0.30 s (-39 LUFS)
+ 0:08.04  UI     chat message pop / bubble pop                    -4.7 dBFS +31.4 dB   119 ms   405 Hz
+ 0:12.02  UI     chat message pop / short vocal sound             -7.7 dBFS +34.0 dB    50 ms  1.6 kHz
+ 0:12.68  VOICE  short vocal sound / punchy impact hit            -2.3 dBFS +34.2 dB   280 ms   646 Hz  | strong accent (summary)
+ 0:13.00  GAP    drop 0.50 s (-39 LUFS)
+ 0:13.56  HIT    punchy impact hit / spoken word                  -2.7 dBFS +34.1 dB  2000 ms   765 Hz
+== 0:13.60-0:22.06  glitch hop music?, vocal chop  (+31 untagged onsets, 3.7/s)
+ 0:14.82  FOLEY  wooden block hit                                 -2.5 dBFS +26.8 dB   314 ms   965 Hz
+ 0:18.00  GAP    drop 0.40 s (-66 LUFS)
+ 0:18.44  HIT    punchy impact hit / spacebar press               -2.2 dBFS   silent   760 ms   326 Hz
+ 0:18.53  UI     toggle switch click / punchy impact hit          -2.2 dBFS   silent   655 ms   132 Hz
 
 NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
