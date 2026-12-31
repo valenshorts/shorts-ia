@@ -19,7 +19,7 @@
 **Lo que no puede entender** (un chiste, una frase suelta) lo lista como LEER. Se lee al lado de las cartas y recién ahí `arbitro.py leidas`. Si la frase cambia, hay que leerla de nuevo.
 
 **Doble control siempre (Valentín, 31/12: "no pares nunca de corregir 2 veces las cosas")**
-Todo pasa por el control automático y además por una segunda revisión independiente, hecha por alguien que no lo hizo: guiones, voces (`oir_voces.py`: whisper con pista y, lo dudoso, el modelo grande sin pista, más la huella de voz), lugares, personajes y video terminado. Si se corrige algo, se corre todo de nuevo.
+Todo pasa por el control automático y además por una segunda revisión independiente, hecha por alguien que no lo hizo: guiones, voces (`oir_voces.py`: whisper con pista y, lo dudoso, el modelo grande sin pista, más la huella de voz), lugares, personajes y video terminado. Si se corrige algo, se corren las dos de nuevo. En cada pedido de aprobación va una línea "Doble chequeo: hecho", con qué miró cada revisión y qué encontró (Valentín, 31/12 20:30). Si falta una, no se le manda.
 
 **Antes de mandarle un guion a Valentín**
 1. `arbitro.py exigir` en cero.
