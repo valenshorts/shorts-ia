@@ -148,3 +148,18 @@ def parlante_cabeza(M, lz, cam, k, z, t):
     cp = Image.new("RGBA", (90, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(cp)
     for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)): M.parlante(d, 14 + dx, 13 + dy, 2.2, (0, 0, 0, 255), t)
     M.parlante(d, 14, 13, 2.2, (255, 255, 255, 255), t); lz.alpha_composite(cp, (int(X - 45), int(Y - 60)))
+
+
+# ---------------------------------------------------------------- 31/12 (Valentín): "La tipografía siempre tiene que ser la misma, la de los subtítulos"
+def una_letra(M, escala=1.5):
+    """Todo lo que se escribe en pantalla va en VT323. Las que eran Silkscreen se agrandan para que tengan el mismo peso y suben un poco: así quedan centradas donde estaban."""
+    from PIL import ImageFont
+    g, _f, _tb = M.__dict__, {}, M.texto_borde; ruta = os.path.join(AQUI, "..", "prueba4", "fuentes", "VT323-Regular.ttf")
+
+    def fuente(nombre, s):
+        s = int(s)
+        if (nombre, s) not in _f: f = ImageFont.truetype(ruta, s if nombre == "vt" else int(round(s * escala))); f.sube = 0 if nombre == "vt" else round(s * 0.10); f.size = s; _f[(nombre, s)] = f          # .size queda en el tamaño pedido: hay cálculos que lo usan
+        return _f[(nombre, s)]
+
+    def texto_borde(d, xy, txt, f, fill, borde=3, sombra=True): return _tb(d, (xy[0], xy[1] - getattr(f, "sube", 0)), txt, f, fill, borde, sombra)
+    g["fuente"], g["texto_borde"] = fuente, texto_borde

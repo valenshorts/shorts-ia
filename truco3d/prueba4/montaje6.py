@@ -869,7 +869,7 @@ def anotador(lz, p, p_ant=None, u=1.0, resalta=None, brillo=0.0):
             num = str(p[eq])
             f = fuente("silk", 24)
         tw = d.textlength(num, font=f)
-        d.text((cx - tw / 2, AH - 33), num, font=f, fill=TINTA + (255,))
+        d.text((cx - tw / 2, AH - 33 - 2 * getattr(f, "sube", 0)), num, font=f, fill=TINTA + (255,))
     sh = Image.new("RGBA", (AW + 40, AH + 40), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle((20, 22, AW + 20, AH + 22), fill=(0, 0, 0, 90))
     lz.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (AX - 20, AY - 20))

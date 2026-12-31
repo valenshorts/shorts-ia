@@ -16,7 +16,7 @@ import partido as X
 from PIL import Image, ImageDraw, ImageFilter
 M, FPS, SR = X.M, X.FPS, X.M.SR
 C = next(c for c in json.load(open(f"{AQUI}/vivos.json", encoding="utf-8")) if c["id"] == ID)
-SALON = os.environ["LUGAR"] == "salon"; X.LAZO = 12; M.P["clip"] = True          # sin fundidos y con la pista de voces sola: el fondo se mezcla acá
+X.interfaz.una_letra(M); SALON = os.environ["LUGAR"] == "salon"; X.LAZO = 12; M.P["clip"] = True          # sin fundidos y con la pista de voces sola: el fondo se mezcla acá
 D_FIN, D_GANCHO = 1.35, 2.6
 _b = sorted({s["t0"] for s in M.SEGS} | {s["t1"] for s in M.SEGS})
 
@@ -191,10 +191,10 @@ def main():
         im = f0.resize((1080, 1920), Image.LANCZOS, box=((W - w) / 2, (H - a_) * 0.47, (W + w) / 2, (H - a_) * 0.47 + a_)); c = Image.open(f"{SAL}/p/{ID}.png").convert("RGBA"); im.paste(c, (0, 0), c)
         m = Image.new("L", (1, 1920), 0); [m.putpixel((0, y), int(255 * min(1, max(0, (y - 1090) / 190)))) for y in range(1920)]; im.paste(Image.new("RGB", im.size, (22, 18, 34)), (0, 0), m.resize(im.size)); d = ImageDraw.Draw(im); y = 1310
         for tx, col in zip(C["portada"], ((255, 255, 255), (255, 212, 48))):
-            for z in range(200, 40, -2):
-                f = ImageFont.truetype(f"{M.REPO}/fonts/Montserrat.ttf", z); f.set_variation_by_axes([900])
+            for z in range(250, 40, -2):
+                f = M.fuente("vt", z)          # la misma letra que en el video
                 if f.getlength(tx) <= 900: break
-            d.text((540, y), tx, font=f, fill=col, anchor="ma", stroke_width=14, stroke_fill=(14, 11, 22)); y += int(f.size * 1.08)
+            d.text((540, y), tx, font=f, fill=col, anchor="ma", stroke_width=12, stroke_fill=(14, 11, 22)); y += int(f.size * 0.86)
         im.save(f"{SAL}/{ID}.jpg", quality=93)
 
 
