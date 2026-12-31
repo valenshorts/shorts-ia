@@ -402,7 +402,7 @@ def plaza():
         if k not in (3, 4): tubo((x, y, 0), (x, y, 4.15), 0.05, hi, 0.04, 10); torno("base_p", [(0.16, 0), (0.15, 0.10), (0.06, 0.18)], hi, n=16).location = (x, y, 0)
         tr.append(((0, 4.05, 6.9), (x, y, zp[k]), 0.70 if k in (3, 4) else 0.85)); a, c = po[k], po[(k + 1) % 16]
         if k not in (3, 11): tr.append(((*a, zp[k]), (*c, zp[(k + 1) % 16]), 0.45))
-    lamparitas(tr, rng); al_ = [(k, g) for k, g in ((9, "A"), (7, "B"), (0, "C"), (14, "D"))]
+    lamparitas(tr, rng); al_ = [(k, g) for k, g in ((6, "A"), (8, "B"), (0, "C"), (14, "D"))]
     for k, g in al_: x, y = po[k]; tubo((x - 0.5, y - 0.06, 3.95), (x + 0.5, y - 0.06, 3.95), 0.014, hi, None, 6); bandera_grupo(g, (x, y - 0.09, 2.88), emis=0.35)
     # arco de entrada, alfombra, cordón, control y fiscales
     for s in (-1, 1): caja("pilar", (0.42, 0.42, 4.75), (s * 3.9, 13.6, 2.37), mat("pilar_az", (0.010, 0.026, 0.10), 0.6), 0.02); caja("tapa_p", (0.52, 0.52, 0.10), (s * 3.9, 13.6, 4.78), fo, 0.02)
