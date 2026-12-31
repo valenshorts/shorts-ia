@@ -255,6 +255,16 @@ GR = json.load(open(f"{AQUI}/mundial.json")); IAS = S0.IAS
 def fecha(n): return [(p["uno"], p["dos"]) for g in "ABCD" for p in GR["partidos"] if p["fecha"] == n and p["id"].split("_")[1][0] == g]
 
 
+def persiana(x, y, z, w, h, baja):
+    """Persiana de enrollar, de tablitas de madera, con su taparrollo. baja = cuánto cae (0 abierta, 1 cerrada)."""
+    ma = mat("persiana", (0.30, 0.165, 0.070), 0.55, capa=0.15); s = 1 if x > 0 else -1; n = 26; p = h / n; V, F = [], []
+    for i in range(n):
+        for a, b_ in ((-1, 0.0), (1, 0.0), (1, -p * 0.92), (-1, -p * 0.92)): V.append((-s * (0.012 if b_ == 0 else 0.0), a * w / 2, -i * p + b_))
+        F.append((4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3))
+    o = malla("persiana", V, F, ma, False); o.location = (x, y, z); o.modifiers.new("g", "SOLIDIFY").thickness = 0.010; o.scale = (1, 1, max(0.02, baja)); caja("taparrollo", (0.17, w + 0.10, 0.20), (x, y, z + 0.08), ma, 0.02)
+    caja("liston", (0.035, w, 0.045), (x, y, z - h * baja), ma, 0.006, None).name = "liston_p"; tubo((x - s * 0.02, y + w / 2 + 0.10, z), (x - s * 0.02, y + w / 2 + 0.10, z - 1.9), 0.008, mat("cinta_p", (0.55, 0.50, 0.40), 0.8), None, 6); return o
+
+
 # ================================================================ 1. FECHA 2: EL CLUB DEL BARRIO
 def club():
     rng = np.random.default_rng(5); X, Y0, Y1, H, HP = 9.6, -8.5, 11.0, 5.2, 7.2
@@ -279,6 +289,7 @@ def club():
             if i == 0: cuad("pared", [(s * X, Y0, 3.0), (s * X, y, 3.0), (s * X, y, 4.7), (s * X, Y0, 4.7)], cre)
             for q in (0, w / 3, 2 * w / 3, w): caja("m", (0.06, 0.045, 1.7), (s * X, y + q, 3.85), fe, 0.004)
             for z in (3.0, 3.85, 4.7): caja("m", (0.06, w, 0.045), (s * X, y + w / 2, z), fe, 0.004)
+            persiana(s * (X - 0.045), y + w / 2, 4.74, w + 0.14, 1.78, 0.30 if s < 0 else 0.42)
             v = cuad("vidrio", [(s * (X + 0.35), y - 0.6, 2.6), (s * (X + 0.35), y + w + 0.6, 2.6), (s * (X + 0.35), y + w + 0.6, 5.1), (s * (X + 0.35), y - 0.6, 5.1)], vi); v.visible_shadow = False
     cuad("fondo_z", [(-X, Y1, 0), (X, Y1, 0), (X, Y1, 2.1), (-X, Y1, 2.1)], ver); malla("fondo", [(-X, Y1, 2.1), (X, Y1, 2.1), (X, Y1, H), (0, Y1, HP), (-X, Y1, H)], [(0, 1, 2, 3, 4)], cre, False); caja("filete", (2 * X, 0.05, 0.09), (0, Y1 - 0.02, 2.12), fil, 0.01); malla("atras", [(-X, Y0, 0), (X, Y0, 0), (X, Y0, H), (0, Y0, HP), (-X, Y0, H)], [(0, 1, 2, 3, 4)], cre, False)
     ch = ondulado("chapa_techo", (0.34, 0.36, 0.36), 2.2, eje="Y"); hi = mat("cabreada", (0.05, 0.16, 0.12), 0.45, metal=0.5)
@@ -336,7 +347,7 @@ def club():
     control(7.0, Y1 - 1.75, alto=False); cartel(2.9, 0.44, (7.05, Y1 - 0.30, 2.42), [("MESA DE CONTROL", 0.5, 0.46, 0.92, (255, 255, 255))], NOCHE, emis=0.35, borde=DOR)
     # el emblema en el piso de la entrada y dos cámaras de la transmisión
     fi = mat("fil_red", (0.80, 0.50, 0.12), 0.7); torno("redondel", [(1.36, 0.0145), (0.01, 0.0145)], fi, n=96, tapas=False).location = (0, 2.2, 0); torno("redondel", [(1.31, 0.017), (0.01, 0.017)], mat("red_az", (0.008, 0.026, 0.105), 0.9, tela=0.3), n=96, tapas=False).location = (0, 2.2, 0); o = cartel(1.8, 1.8, (0, 2.2, 0.0195), [], (22, 40, 82), rug=0.9, emb=[(0.5, 0.5, 0.485, DOR)]); o.rotation_euler = (-math.pi / 2, 0, 0)
-    ops = tv(-3.9, 7.1, 0, math.radians(28)) + tv(3.9, 7.1, 0, math.radians(-28)); oficiales(ops + [(-6.45, 2.3, 0, 1.1, False), (6.45, 2.3, 0, -1.1, False)])
+    ops = tv(-4.85, 9.75, 0, math.radians(24)) + tv(4.85, 9.75, 0, math.radians(-24)); oficiales(ops + [(-6.45, 2.3, 0, 1.1, False), (6.45, 2.3, 0, -1.1, False)])
     # luz: sol de tarde que entra por los ventanales de la izquierda, y las campanas
     luz("sol", "SUN", (0, 0, 5), 11.0, (1.0, 0.68, 0.36), math.radians(0.8), a=(9.4, 2.6, 0.6)); luz("cielo_t", "AREA", (0, 1.5, 4.9), 110, (0.95, 0.95, 1.0), 9.0, a=(0, 1.5, 0)); luz("frente", "AREA", (0, -7.2, 3.8), 70, (1.0, 0.93, 0.85), 5.0, a=(0, 2.0, 1.0)); luz("fondo", "AREA", (0, 6.6, 4.6), 130, (1.0, 0.92, 0.82), 5.0, a=(0, Y1, 2.4))
     sentar([(a, b_, xy) for (a, b_), xy in zip(fecha(2), OCHO)], pano((0.018, 0.150, 0.070), madera("marco_club", (0.10, 0.048, 0.02), (0.20, 0.10, 0.044), (0.31, 0.17, 0.08), (5, 5, 1), 0.4, 0.3, 9)), None, (88, 30), color=(1.0, 0.90, 0.74), alto=3.4)
@@ -386,10 +397,11 @@ def plaza():
         if o.parent is None: o.location.z = 0.35
     cartel(0.42, 0.42, (0, 3.15 - 0.365, 0.35 + 0.60), [], (5, 5, 8), emis=0.6, emb=[(0.5, 0.5, 0.46, DOR)]); hi = mat("hierro_n", (0.022, 0.024, 0.028), 0.4, metal=0.8); tubo((0, 4.05, 0.3), (0, 4.05, 7.0), 0.075, hi, 0.05, 14); esfera("bocha", 0.13, (0, 4.05, 7.1), fo)
     # dieciséis guirnaldas del mástil a los postes, como una carpa de luz
-    tr = []; po = [(10.9 * math.cos(math.radians(11.25 + 22.5 * k)), 3.4 + 10.4 * math.sin(math.radians(11.25 + 22.5 * k))) for k in range(16)]
+    tr = []; po = [(10.9 * math.cos(math.radians(11.25 + 22.5 * k)), 3.4 + 10.4 * math.sin(math.radians(11.25 + 22.5 * k))) for k in range(16)]; po[3], po[4] = (3.9, 13.6), (-3.9, 13.6); zp = [4.86 if k in (3, 4) else 4.1 for k in range(16)]     # las dos del fondo se atan al arco
     for k, (x, y) in enumerate(po):
-        tubo((x, y, 0), (x, y, 4.15), 0.05, hi, 0.04, 10); torno("base_p", [(0.16, 0), (0.15, 0.10), (0.06, 0.18)], hi, n=16).location = (x, y, 0); tr.append(((0, 4.05, 6.9), (x, y, 4.1), 0.85)); a, c = po[k], po[(k + 1) % 16]
-        if k != 11: tr.append(((*a, 4.1), (*c, 4.1), 0.45))
+        if k not in (3, 4): tubo((x, y, 0), (x, y, 4.15), 0.05, hi, 0.04, 10); torno("base_p", [(0.16, 0), (0.15, 0.10), (0.06, 0.18)], hi, n=16).location = (x, y, 0)
+        tr.append(((0, 4.05, 6.9), (x, y, zp[k]), 0.70 if k in (3, 4) else 0.85)); a, c = po[k], po[(k + 1) % 16]
+        if k not in (3, 11): tr.append(((*a, zp[k]), (*c, zp[(k + 1) % 16]), 0.45))
     lamparitas(tr, rng); al_ = [(k, g) for k, g in ((9, "A"), (7, "B"), (0, "C"), (14, "D"))]
     for k, g in al_: x, y = po[k]; tubo((x - 0.5, y - 0.06, 3.95), (x + 0.5, y - 0.06, 3.95), 0.014, hi, None, 6); bandera_grupo(g, (x, y - 0.09, 2.88), emis=0.35)
     # arco de entrada, alfombra, cordón, control y fiscales
@@ -397,9 +409,9 @@ def plaza():
     caja("viga", (7.9, 0.30, 1.05), (0, 13.6, 4.05), mat("viga_az", (0.010, 0.026, 0.10), 0.6), 0.02); cartel(7.6, 0.98, (0, 13.43, 4.05), [("MUNDIAL DE TRUCO", 0.5, 0.46, 0.98, DOR)], NOCHE, emis=1.1, borde=DOR, emb=[(0.075, 0.5, 0.36, DOR), (0.925, 0.5, 0.36, DOR)]); [cartel(2.1, 0.62, (q, 13.42, 3.15), [("FECHA 3", 0.5, 0.46, 0.95, (255, 255, 255))], NOCHE, emis=0.9, borde=DOR) for q in (-2.3, 2.3)]
     alfombra(-0.5, 0.5, -8.5, 1.62); alfombra(-0.5, 0.5, 5.18, 13.6); El = lambda a, q: (8.35 * q * math.cos(math.radians(a)), 3.4 + 7.95 * q * math.sin(math.radians(a))); an = np.linspace(-60, 82, 14); cordon([(El(an[i], 1), El(an[i + 1], 1)) for i in range(13)] + [(El(180 - an[i], 1), El(180 - an[i + 1], 1)) for i in range(13)], paso=2.4)
     control(4.35, 8.75, hora="21:04"); oficiales([(-2.75, 3.4, 0, 1.2, False), (2.75, 3.4, 0, -1.2, False)])
-    pts = [(*El(a, 1.075 + 0.075 * f), 0.0) for f in range(3) for a in np.arange(-58 + 2 * (f % 2), 239, 4.0) if not 82 < a < 98]; publico(pts, (0, 3.4), rng, parado=True, brillo=0.80, lleno=0.90)
+    pts = [(*El(a, 1.075 + 0.075 * f), 0.0) for f in range(3) for a in np.arange(-58 + 2 * (f % 2), 229, 4.0) if not 82 < a < 98]; publico(pts, (0, 3.4), rng, parado=True, brillo=0.80, lleno=0.90)
     ven = []
-    for a, n, c in ((14, "EMPANADAS", (0.10, 0.36, 0.70)), (38, "CHORIPÁN", (0.62, 0.07, 0.05)), (61, "LIMONADA", (0.70, 0.46, 0.05)), (119, "TORTAS FRITAS", (0.10, 0.36, 0.70)), (142, "CHOCLOS", (0.12, 0.40, 0.16)), (166, "CHORIPÁN", (0.62, 0.07, 0.05))): x, y = 13.4 * math.cos(math.radians(a)), 3.4 + 12.4 * math.sin(math.radians(a)); g_ = math.atan2(-(x * 0.55), y + 8); puesto(x, y, g_, n, c, rng); ven.append((x - 0.55 * math.sin(g_), y + 0.55 * math.cos(g_), 0.12))
+    for a, n, c in ((7, "EMPANADAS", (0.10, 0.36, 0.70)), (38, "CHORIPÁN", (0.62, 0.07, 0.05)), (119, "TORTAS FRITAS", (0.10, 0.36, 0.70)), (142, "CHOCLOS", (0.12, 0.40, 0.16)), (166, "CHORIPÁN", (0.62, 0.07, 0.05))): x, y = 13.4 * math.cos(math.radians(a)), 3.4 + 12.4 * math.sin(math.radians(a)); g_ = math.atan2(-(x * 0.55), y + 8); puesto(x, y, g_, n, c, rng); ven.append((x - 0.55 * math.sin(g_), y + 0.55 * math.cos(g_), 0.12))
     publico(ven, (0, 0), rng, parado=True, brillo=1.0, lleno=1.0, nombre="vendedores"); hj = mat_hoja("hoja_pl", (0.030, 0.075, 0.020), (0.085, 0.14, 0.035), 0.45); tro = madera("tronco_pl", (0.08, 0.06, 0.045), (0.16, 0.12, 0.09), (0.26, 0.2, 0.15), (3, 3, 0.5), 0.95, 0, 6); cs, rs = [], []
     for x, y, h in ((-17.5, 9, 7.5), (-12.6, 18.5, 8.0), (-7.6, 20.5, 7.0), (16.8, 10, 7.6), (13.6, 18, 7.8), (-20, 17, 9), (20.5, 18, 8.8), (-15, 1.5, 6.4), (15.4, 2.0, 6.4)): c, r_ = arbol(x, y, h, rng, hj, tro); cs += c; rs += r_; luz("l_arbol", "AREA", (x * 0.94, y - 1.6, 0.3), 42, (1.0, 0.66, 0.34), 0.6, a=(x, y, h * 0.8))
     hojas_copa("follaje", cs, rs, hj, 15000, 0.30, rng); iglesia(5.4, 27.0)
