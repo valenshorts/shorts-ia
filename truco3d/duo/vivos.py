@@ -181,11 +181,11 @@ def texto_grande(d, cx, y, lineas, tam, col, ancho, borde=9, e=1.0, paso=0.98):
     return y + len(lineas) * tam * paso
 
 
-def cartel(im, lineas, u, D, col=(255, 236, 140), tam=76, cartas=(), ancho=484, y=262):
+def cartel(im, lineas, u, D, col=(255, 236, 140), tam=76, cartas=(), ancho=484, y=262, cx=530):
     """Un cartel por vez, arriba, entre la libreta y las cartas jugadas. Con cartas: la carta en grande y el texto abajo."""
     a = M.ease(u / 0.10) * (1 - M.ease((u - D + 0.12) / 0.12))
     if a <= 0: return
-    capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa); texto_grande(d, 530, y, lineas, tam, col, ancho, 7, 1 + 0.16 * math.exp(-u / 0.06))
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa); texto_grande(d, cx, y, lineas, tam, col, ancho, 7, 1 + 0.16 * math.exp(-u / 0.06))
     for i, c in enumerate(cartas): naipe(capa, c, 185 + 110 * i, 1010, 200, 6 - 10 * i)
     im.alpha_composite(M.con_alfa(capa, a))
 
@@ -205,7 +205,7 @@ Y_G = debajo_de_la_boca(QUIEN, QUIEN)
 
 def cuadro_grito(p, u):
     im = base(0); d = ImageDraw.Draw(im); largo = len(FRIO["texto"].split()) > len(" ".join(C["canto"]).split()); n = len(C["canto"]); tope = 1636; tam = 170
-    if largo: tope = 1636 - int(68 * 0.92) * min(2, len(M.lineas_texto(d, FRIO["texto"].split(), M.fuente("vt", 68), M.ANCHO_SUBT))) - 14
+    if largo: tope = 1636 - int(80 * 0.92) * min(2, len(M.lineas_texto(d, FRIO["texto"].split(), M.fuente("vt", 80), M.ANCHO_SUBT))) - 14
     while Y_G + tam * (1.0 * (n - 1) + 1.05) > tope or max(d.textlength(l, font=M.fuente("silkb", tam)) for l in C["canto"]) > 750: tam -= 2
     texto_grande(d, M.CX, Y_G, C["canto"], tam, (255, 214, 48), 776, 11, 1 + 0.10 * math.exp(-u / 0.07))
     if largo: M.subt(im, FRIO, FRIO["voz0"] + oido(FRIO)[0] + 0.03 + u, etiqueta=False, y1=1636)
@@ -264,12 +264,12 @@ def relato(im, o):
     """El relato de Valentín: su etiqueta y palabra por palabra, con el reloj del short."""
     for s, o0, x, d_v in VOZ:
         if s["tipo"] != "narra" or not o0 <= o < o0 + d_v + 0.12: continue
-        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); f = M.fuente("vt", 68); ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if (AHORA["pj"][0]["cam"] or "").startswith("cerca") else M.medidas(N_MANO)["ysub"]) - 62 * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
+        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); f = M.fuente("vt", 78); ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if (AHORA["pj"][0]["cam"] or "").startswith("cerca") else M.medidas(N_MANO)["ysub"]) - 72 * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
         d.ellipse((x_ - 32, y - 33, x_ - 12, y - 13), fill=(255, 70, 70), outline=(0, 0, 0), width=3); M.texto_borde(d, (x_, y - 42), et, g, (255, 224, 110, 255), borde=4)
         for l in ls:
             v = " ".join(l[:max(0, n)]); n -= len(l)
             if v: M.texto_borde(d, (M.CX_SUBT - d.textlength(" ".join(l), font=f) / 2, y), v, f, (255, 255, 255, 255), borde=4)
-            y += 62
+            y += 72
 
 
 def hud_cerca(im, s, pts):
@@ -282,7 +282,7 @@ def hud_cerca(im, s, pts):
 def mas(im, s, u, D):
     """El "+N" con quién suma y por qué, como en los videos anteriores, pero sin oscurecer la jugada."""
     v = dict(s); s.update(t0=0.0, t1=D, tramo=(0.0, D)); ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    try: M.resalte_puntos(im, ov, s, u, s["pts_nuevos"], s["pts"], M.ease((u - 0.05) / 0.35))
+    try: M.resalte_puntos(im, ov, s, min(u + 0.16, D - 0.01), s["pts_nuevos"], s["pts"], M.ease((u - 0.05) / 0.35))
     finally: s.clear(); s.update(v)
     im.alpha_composite(ov)
 
@@ -311,7 +311,7 @@ def cuadro(i):
         k = next((q for q in P if q.get("env")), None)
         if k and k["o1"] <= o < k["o1"] + 0.95: mas(im, ENV, o - k["o1"], 0.95)
         for a, D, L, col, tam, cs in CARTELES:
-            if a <= o < a + D: cartel(im, L, o - a, D, col, tam, cs)
+            if a <= o < a + D: cartel(im, L, o - a, D, col, tam, cs, **(dict(ancho=580, cx=578) if cer else {}))
         if p is P[1 + bool(C.get("secreto"))] and u < 0.14: im.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, int(150 * (1 - u / 0.14)))))
     if p["tipo"] == "remate" and p.get("golpe") and 0 <= o - p["golpe"] < 0.10: im.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, int(110 * (1 - (o - p["golpe"]) / 0.10)))))
     assert not M.FUERA_ZONA, f"{ID}, {o:.2f} s: texto fuera de la zona segura: {M.FUERA_ZONA[:3]}"
@@ -417,6 +417,9 @@ def controlar():
     if E: raise SystemExit(f"{ID}: NO PASA\n  " + "\n  ".join(E))
 
 
+def _bytes(j): return cuadro(j).tobytes()
+
+
 def main():
     i, n = (int(x) for x in ARG.split("/")) if MODO in ("fondos", "actores") else (0, 1); usados = sorted({(hora, camara(p, j)) for p, j in LINEA}); q_p = C.get("portada_quien", QUIEN); K_PORT = f"portada_{q_p}"; t_port = C.get("portada_t", FRIO["voz0"] + oido(FRIO)[0] + 0.30)
     if MODO == "ver":
@@ -463,7 +466,9 @@ def main():
     elif MODO == "montar":
         controlar(); sale = f"{SAL}/{ID}.mp4"; sonido(sale + ".wav"); e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", sale + ".wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; ga = -14.5 - float(e.rsplit("I:", 1)[1].split()[0])
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-i", sale + ".wav", "-map", "0:v", "-map", "1:a", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.80:level=false", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sale], stdin=subprocess.PIPE)
-        for j in range(len(LINEA)): ff.stdin.write(cuadro(j).tobytes())
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(os.cpu_count() or 2) as pool:          # un cuadro por núcleo, en orden
+            for b in pool.imap(_bytes, range(len(LINEA)), chunksize=12): ff.stdin.write(b)
         ff.stdin.close(); assert ff.wait() == 0; os.remove(sale + ".wav"); print("OK", sale, f"{DUR:.1f} s")
     elif MODO == "portada":
         r = f"{SAL}/f/fondo_{hora}_{q_p}" + ("_00.jpg" if SALON else ".png"); r = r if os.path.exists(r) else f"{SAL}/f/fondo_{hora}_{QUIEN}" + ("_00.jpg" if SALON else ".png"); f0 = Image.open(r).convert("RGB"); W, H = f0.size; w, a_ = W / 1.435, H / 1.435

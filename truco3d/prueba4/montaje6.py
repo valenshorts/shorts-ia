@@ -932,7 +932,7 @@ def validar_vertical(desde, hasta, cortes=()):
     errores = []
     manos_ = sorted({x["mano_n"] for x in SEGS if x.get("mano_n") and x["t1"] > desde and x["t0"] < hasta
                      and not any(c0 <= x["t0"] and x["t1"] <= c1 for c0, c1 in cortes)})
-    fz = fuente("vt", 68)
+    fz = fuente("vt", globals().get("TAM_SUBT", (68, 58))[0])
     paso = int(fz.size * 0.92)
     for n in manos_:
         duelo = MANOS[n]["duelo"]
@@ -998,7 +998,7 @@ def subt(lz, s, t, etiqueta=True, y1=None):
     d = ImageDraw.Draw(lz)
     if y1 is None:
         y1 = medidas(s["mano_n"])["ysub"] if s.get("mano_n") else (1262 if VERT else 1052)
-    f = fuente("vt", (68 if canto else 58) if VERT else (62 if canto else 50))
+    f = fuente("vt", globals().get("TAM_SUBT", (68, 58))[0 if canto else 1] if VERT else (62 if canto else 50))
     lns = lineas_texto(d, pal, f, ANCHO_SUBT)
     vis = palabras_vistas(s, t, len(pal))
     idx, k0 = [], 0

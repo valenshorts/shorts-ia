@@ -172,7 +172,7 @@ def leible(M):
         while L(c) < meta: c = [v + (255 - v) * 0.06 for v in c]
         return tuple(int(v) for v in c)
     for k in M.ORDEN: M.COL[k] = claro(M.COL[k])
-    M.APODO.update({k: M.CORTO[k] for k in M.ORDEN}); M.__dict__["NOMBRE_REAL"] = {k: "" for k in M.ORDEN}; M.__dict__["TAM_NOMBRE"], M.__dict__["TAM_QUIEN"], M.__dict__["TAM_LIMPIO"] = 26, 31, 34; M.__dict__["TAM_MAS"] = (124, 42, 38)
+    M.APODO.update({k: M.CORTO[k] for k in M.ORDEN}); M.__dict__["NOMBRE_REAL"] = {k: "" for k in M.ORDEN}; M.__dict__["TAM_NOMBRE"], M.__dict__["TAM_QUIEN"], M.__dict__["TAM_LIMPIO"] = 26, 31, 34; M.__dict__["TAM_MAS"] = (124, 42, 38); M.__dict__["TAM_SUBT"] = (80, 72)
     med = M.medidas
     def medidas(n=None):
         d = dict(med(n))
