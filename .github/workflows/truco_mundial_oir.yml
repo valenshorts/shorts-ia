@@ -1,0 +1,31 @@
+name: Truco Mundial (escuchar el video)
+# Escucha el video de la rama render-mundial: earshot (línea de tiempo, niveles) y whisper (qué se entiende y cuándo). Solo lee.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [truco3d/mundial/oir.txt]
+permissions: {contents: read}
+jobs:
+  oir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {que: [texto, sonido, medida]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: render-mundial, sparse-checkout: "/*liviano.mp4", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; ffmpeg -y -loglevel error -i *liviano.mp4 -vn -ac 2 -ar 48000 a.wav; ls -la
+      - if: matrix.que == 'texto'
+        run: |
+          pip install -q faster-whisper; ffmpeg -y -loglevel error -i a.wav -ac 1 -ar 16000 m.wav
+          python - <<'P'
+          import wave, numpy as np; from faster_whisper import WhisperModel
+          w = wave.open("m.wav"); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+          s, _ = WhisperModel("medium", compute_type="int8").transcribe(a, language="es", vad_filter=True, initial_prompt="Partido de truco argentino: envido, real envido, falta envido, truco, quiero retruco, quiero vale cuatro.")
+          for x in s: print(f"SEG {x.start:7.2f} {x.end:7.2f} {x.text.strip()}", flush=True)
+          P
+      - if: matrix.que != 'texto'
+        run: |
+          pip install -q "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu && pip install -q "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" "librosa>=0.10"
+          if [ ${{ matrix.que }} = medida ]; then earshot measure a.wav; earshot critique a.wav --fast | head -60; else earshot timeline a.wav --detail low | head -170; fi
