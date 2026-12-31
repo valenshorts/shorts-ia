@@ -395,8 +395,15 @@ def arbol(x, y, alto, rng, hj, tr):
     return cs, [alto * 0.24, alto * 0.25, alto * 0.21, alto * 0.16]
 
 
+def luna(sd, radio=1.3):
+    """La luna, aparte del resplandor: la rampa del cielo tiene 256 pasos y no puede dibujar algo tan chico (salía de 10 grados). radio en grados."""
+    nt = bpy.context.scene.world.node_tree; N, L = nt.nodes.new, nt.links.new; e = nt.nodes["Background"].inputs[0]; de = e.links[0].from_socket; tc = N("ShaderNodeTexCoord"); no = N("ShaderNodeVectorMath"); no.operation = "NORMALIZE"; L(tc.outputs["Generated"], no.inputs[0])
+    di = N("ShaderNodeVectorMath"); di.operation = "DISTANCE"; L(no.outputs[0], di.inputs[0]); di.inputs[1].default_value = tuple(sd); r = math.radians(radio); mr = N("ShaderNodeMapRange"); L(di.outputs["Value"], mr.inputs["Value"]); mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = r, r * 0.95
+    mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; q = {i.identifier: i for i in mx.inputs}; L(mr.outputs[0], q["Factor_Float"]); L(de, q["A_Color"]); q["B_Color"].default_value = (0.80, 0.78, 0.66, 1); L([o for o in mx.outputs if o.identifier == "Result_Color"][0], e)
+
+
 def plaza():
-    rng = np.random.default_rng(9); sd = lugares.cielo("noche", -0.44, dict(alto=0.235, halo=[(0.0, (0, 0, 0)), (0.93, (0, 0, 0)), (0.995, (0.020, 0.028, 0.045)), (0.99984, (0.05, 0.062, 0.085)), (0.99988, (0.80, 0.78, 0.66))])); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 1.6
+    rng = np.random.default_rng(9); sd = lugares.cielo("noche", -0.44, dict(alto=0.235, halo=[(0.0, (0, 0, 0)), (0.93, (0, 0, 0)), (0.995, (0.020, 0.028, 0.045)), (1.0, (0.05, 0.062, 0.085))])); luna(sd); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 1.6
     # adoquines: piedras redondeadas, cada una con su gris
     pi = bpy.data.materials.new("adoquin"); nt = pi.node_tree; b = nt.nodes["Principled BSDF"]; N, L = nt.nodes.new, nt.links.new; tc = N("ShaderNodeTexCoord"); vo = N("ShaderNodeTexVoronoi"); ent(vo, "Scale").default_value = 5.6; ent(vo, "Randomness").default_value = 0.42; L(tc.outputs["Object"], ent(vo, "Vector")); v2 = N("ShaderNodeTexVoronoi"); v2.feature = "DISTANCE_TO_EDGE"; ent(v2, "Scale").default_value = 5.6; ent(v2, "Randomness").default_value = 0.42; L(tc.outputs["Object"], ent(v2, "Vector"))
     sp = N("ShaderNodeSeparateColor"); L(vo.outputs["Color"], sp.inputs[0]); r = rampa(nt, [(0.0, (0.105, 0.100, 0.098)), (0.5, (0.175, 0.165, 0.155)), (1.0, (0.26, 0.24, 0.215))]); L(sp.outputs[0], r.inputs[0]); e = rampa(nt, [(0.0, (0.12, 0.12, 0.12)), (0.07, (1, 1, 1))]); L(v2.outputs[0], e.inputs[0]); mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; ent(mx, "Factor_Float").default_value = 1.0; L(r.outputs[0], ent(mx, "A_Color")); L(e.outputs[0], ent(mx, "B_Color")); L([q for q in mx.outputs if q.identifier == "Result_Color"][0], ent(b, "Base Color")); ent(b, "Roughness").default_value = 0.42
@@ -663,10 +670,10 @@ EXPO = {"club": 0.15, "plaza": 0.35, "teatro": 0.60, "estadio": 0.55, "cancha": 
 # recorrido de 10 segundos: (segundo, posición, mira, lente). Dos claves iguales seguidas = la cámara está parada en esa mesa.
 PASEO = {
     "club": [(0, (0.0, -7.2, 2.9), (0.0, 3.4, 1.60), 21), (2.4, (0.0, -4.5, 2.10), (-0.7, 1.8, 1.25), 23), (4.4, (-1.05, -2.85, 1.80), (-1.55, 0.2, 1.10), 26), (6.2, (-1.15, -2.72, 1.76), (-1.58, 0.1, 1.09), 27), (7.0, (-0.25, -2.25, 1.85), (0.1, 2.6, 1.25), 24), (8.0, (0.15, -0.55, 1.82), (1.1, 3.9, 1.18), 25), (9.2, (1.32, 1.42, 1.76), (1.60, 4.4, 1.14), 27), (10, (1.36, 1.48, 1.75), (1.60, 4.4, 1.14), 27)],
-    "plaza": [(0, (-7.2, -9.0, 6.9), (0.6, 5.0, 1.5), 20), (1.4, (-6.8, -8.7, 6.2), (0.6, 5.0, 1.6), 20), (2.8, (-4.6, -7.5, 3.0), (-0.3, 3.4, 1.45), 21), (4.0, (-1.9, -4.7, 2.15), (-1.3, 1.6, 1.35), 23), (5.0, (-2.4, -3.35, 1.85), (-1.75, 0.0, 1.16), 26), (6.4, (-2.5, -3.25, 1.82), (-1.80, 0.0, 1.15), 27), (8.0, (-5.2, -1.9, 1.85), (-3.0, 2.2, 1.20), 25), (9.4, (-6.55, -0.95, 1.80), (-4.1, 2.2, 1.18), 25), (10, (-6.62, -0.88, 1.80), (-4.1, 2.25, 1.18), 25)],
+    "plaza": [(0, (-7.2, -9.0, 6.9), (0.6, 5.0, 1.5), 20), (1.4, (-6.8, -8.7, 6.2), (0.6, 5.0, 1.6), 20), (2.8, (-4.6, -7.5, 3.0), (-0.3, 3.4, 1.45), 21), (4.0, (-1.9, -4.7, 2.15), (-1.3, 1.6, 1.35), 23), (5.0, (-2.4, -3.35, 1.85), (-1.75, 0.0, 1.16), 26), (6.4, (-2.5, -3.25, 1.82), (-1.80, 0.0, 1.15), 27), (8.0, (-5.2, -1.9, 1.85), (-3.0, 2.2, 1.20), 25), (9.4, (-7.05, -0.95, 1.80), (-4.3, 2.2, 1.18), 25), (10, (-7.12, -0.88, 1.80), (-4.3, 2.25, 1.18), 25)],
     "teatro": [(0, (0.0, -7.2, 1.9), (0.0, 4.0, 1.9), 22), (2.0, (0.0, -6.6, 2.1), (0.0, 7.0, 2.6), 21), (3.8, (0.0, -4.6, 2.5), (0.0, 9.0, 3.1), 20), (5.4, (-2.1, -2.6, 1.95), (-1.5, 2.4, 1.45), 24), (6.7, (-2.0, -2.2, 1.85), (-1.45, 2.2, 1.38), 25), (8.6, (1.35, -2.1, 1.85), (1.65, 2.4, 1.45), 25), (9.5, (1.75, -2.1, 1.85), (1.75, 2.4, 1.45), 25), (10, (1.78, -2.1, 1.85), (1.76, 2.4, 1.45), 25)],
     "estadio": [(0, (0.0, -9.6, 6.6), (0.0, 1.0, 5.9), 22), (1.6, (0.0, -9.6, 5.6), (0.0, 1.0, 3.4), 21), (3.8, (-2.6, -5.0, 2.2), (-1.9, 1.0, 1.35), 24), (5.0, (-2.75, -3.1, 1.85), (-1.95, 0.3, 1.18), 25), (6.4, (-2.55, -3.0, 1.82), (-1.90, 0.3, 1.17), 26), (8.2, (0.4, -3.9, 1.85), (1.2, 0.5, 1.25), 25), (9.4, (2.55, -3.1, 1.82), (1.95, 0.3, 1.17), 25), (10, (2.65, -3.05, 1.82), (1.92, 0.3, 1.17), 25)],
-    "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 3.0), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 2.6), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.8, -3.9, 1.90), (0.25, 1.0, 1.74), 19), (8.2, (-1.2, -3.9, 1.88), (0.35, 1.0, 1.78), 19), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.78), 19)],
+    "cancha": [(0, (0.0, -67.0, 33.0), (0.0, 4.0, 10.5), 24), (1.2, (0.0, -64.0, 30.5), (0.0, 4.0, 9.0), 24), (4.4, (-1.6, -10.5, 4.0), (0.2, 3.0, 2.2), 22), (6.0, (-1.0, -4.0, 1.90), (0.38, 1.0, 1.74), 19), (8.2, (-0.85, -3.95, 1.88), (0.35, 1.0, 1.78), 19), (10, (-0.7, -3.9, 1.86), (0.45, 1.0, 1.78), 19)],
 }
 # segundos del paseo que se numeran en el plano del dossier
 MARCAS = dict(club=[0, 2.4, 5.2, 8.0, 9.7], plaza=[0, 4.0, 5.8, 8.0, 9.7], teatro=[0, 3.8, 6.0, 9.6], estadio=[0, 5.6, 8.2, 9.7], cancha=[4.4, 6.0, 10.0])
@@ -758,7 +765,7 @@ def main():
 
     elif modo == "paseo":
         sal = os.path.abspath(sys.argv[3]); os.makedirs(sal, exist_ok=True); i, n = map(int, sys.argv[4].split("/")); salto = int(os.environ.get("SALTO", 1)); F = list(range(0, int(PASEO[sede][-1][0] * FPSV), salto)); F = F[i * len(F) // n:(i + 1) * len(F) // n]; t1 = time.time()
-        for f in F: t = f / FPSV; p, a, l = recorrido(sede, t); posar(t, p); momento(sede, t); poner_cam(p, a, l); bpy.context.scene.render.filepath = f"{sal}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True)
+        for f in F: t = f / FPSV; p, a, l = recorrido(sede, t); posar(t, p); momento(sede, t); poner_cam(p, a, l); sede == "cancha" and __import__("hinchada").despejar(bpy.context.scene.camera); bpy.context.scene.render.filepath = f"{sal}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True)
         print(len(F), "cuadros,", round((time.time() - t1) / max(1, len(F)), 2), "s por cuadro", flush=True)
 
 

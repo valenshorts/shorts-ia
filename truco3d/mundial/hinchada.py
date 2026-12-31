@@ -106,6 +106,25 @@ def mover(t, lluvia=1.0):
     e = o.data.attributes["esc"].data; b = MOV.setdefault("esc", np.array([x.value for x in e])); e.foreach_set("value", np.where(np.arange(n) / n < lluvia, b, 0.0)); o.data.update()
 
 
+def despejar(cam):
+    """Papelitos que cruzarían un cartel: se achican de a poco al acercarse, así ninguno arma una tilde ni tapa una letra. Llamar después de mover la cámara."""
+    if not MOV: return
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view as wc; from mathutils import Vector
+    sc = bpy.context.scene; bpy.context.view_layer.update(); pos = cam.matrix_world.translation; R = []
+    for o in bpy.data.objects:
+        if not o.get("texto") or (pos - o.matrix_world.translation).dot(o.matrix_world.to_3x3() @ Vector((0, -1, 0))) <= 0: continue
+        c = [wc(sc, cam, o.matrix_world @ v.co) for v in o.data.vertices]
+        if min(q.z for q in c) > 0: R.append((min(q.x for q in c), max(q.x for q in c), min(q.y for q in c), max(q.y for q in c)))
+    o = MOV["lluvia"][0]; e = o.data.attributes["esc"].data; C = [wc(sc, cam, o.matrix_world @ v.co) for v in o.data.vertices]; k = 0
+    for i, c in enumerate(C):
+        if c.z <= 0 or not e[i].value or not (-0.1 < c.x < 1.1 and -0.1 < c.y < 1.1): continue
+        r = 0.05 * 40 / max(c.z, 0.5) / 1000          # lo que ocupa el papelito en pantalla
+        d = min((max(max(a - c.x, c.x - b, 0) * 1.78, max(g - c.y, c.y - q, 0)) for a, b, g, q in R), default=1.0); f = min(1.0, max(0.0, (d - 0.004 - 2 * r) / 0.022))
+        if f < 1: e[i].value *= f; k += 1
+    o.data.update(); return k
+
+
 if __name__ == "__main__":
     import sys
     from PIL import Image, ImageDraw
