@@ -1,8 +1,12 @@
 # Qué video se arma. RUN: corridas de "Truco Mundial (render por partes)" de donde salen las tomas (si siguen andando, las espera).
-RUN="52873359710"
-CLIPS="B1_1 A2_2 C1_3 D2_5 A1_5 C2_15 D1_17 B2_20 A1_21 C1_21 A2_23 C2_24 B2_25 D1_28 A1_28 D2_30 D2_32 B1_33"
-EPISODIO=guion_ep1
-NOMBRE=episodio1
-# armado del episodio 1, intento 2
-# intento 6 (5 falló al pegar: faltaba limpio.texto). 5: (31/12, con el episodio visto): la frase de Claude con la voz de Valentín, corregida; los textos de los puntos y los nombres, con la letra del pica pica; el número de la libreta cuenta los palitos. Se montan de nuevo las 18 manos (sin render)
-HECHO="52991315924"
+RUN="53047340171"
+CLIPS="D2_2 A2_3"
+EPISODIO=guion_prueba2
+NOMBRE=prueba2
+FPSV=60
+FPSA=60
+LAZO=48
+FPS_LAZO=12
+TRAMO_D2_2=28.3-38.6
+TRAMO_A2_3=0-18.7
+# prueba corta del episodio 2, intento 1
