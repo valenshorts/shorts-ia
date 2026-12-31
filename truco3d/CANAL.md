@@ -85,3 +85,9 @@ semana entera de contenido con UNA sola tanda de voces.
 Cada Short nuevo de la cola necesita `truco3d/canal/miniaturas/<id>.jpg` vertical: segundo y texto en
 `truco3d/canal/miniaturas/textos.json` + `python3 truco3d/canal/miniatura_short.py <id>`, mirarla y subirla con el video.
 YouTube e Instagram la toman solos. TikTok por API no acepta imagen.
+
+## Lista del Mundial (Valentín, 31/12: "metémelo en una lista de reproducción al mundial, para que no se pierda después")
+- Lista pública "Mundial de Truco de IAs". Todo video de `cola.json` cuyo id EMPIEZA con `MUNDIAL` entra solo al subirse, episodios y shorts:
+  usar `MUNDIAL2`, `MUNDIAL3`… para los episodios y `MUNDIAL1-M3` para los shorts (con `"partido": "MUNDIAL1"`). No hay que hacer nada más.
+- Se suma a la lista de siempre (`playlist`), no la reemplaza. La regla está en `config.json` (`listas_por_id`); para otra lista en un video suelto, campo `listas`.
+- `estado.py` (workflow "Canal de truco (estado, solo lee)"): `ids=listas` muestra las listas del canal y `ids=ultimos`, lo último subido.

@@ -85,14 +85,24 @@ def lista(yt, vid, nombre):
         r = yt.playlists().list(part='snippet', mine=True, maxResults=50).execute()
         pid = next((p['id'] for p in r.get('items', []) if p['snippet']['title'] == nombre), None)
         if not pid:
-            pid = yt.playlists().insert(part='snippet,status', body={'snippet': {'title': nombre},
+            pid = yt.playlists().insert(part='snippet,status', body={'snippet': {'title': nombre, 'description':
+                                        CFG.get('descripcion_listas', {}).get(nombre, '')},
                                         'status': {'privacyStatus': 'public'}}).execute()['id']
+            print(f'  lista nueva: {nombre}')
         yt.playlistItems().insert(part='snippet', body={'snippet': {'playlistId': pid, 'resourceId': {
             'kind': 'youtube#video', 'videoId': vid}}}).execute()
+        print(f'  {vid} en la lista {nombre}: https://www.youtube.com/playlist?list={pid}')
         return True
     except Exception as e:
         print(f'  sin lista ({str(e)[:160]})')
         return False
+
+
+def listas_extra(k, x):
+    """Además de su `playlist`: las de `listas` en la cola y las que le tocan por el comienzo del id (config.json, listas_por_id).
+    31/12 (Valentín): todo lo que empieza con MUNDIAL entra solo en la lista del Mundial, episodios y shorts."""
+    L = list(x.get('listas', [])) + [n for pre, n in CFG.get('listas_por_id', {}).items() if k.startswith(pre)]
+    return [n for n in dict.fromkeys(L) if n != x.get('playlist')]
 
 
 def huella(f):
@@ -191,7 +201,8 @@ def main():
     retit = [k for k, v in subidos.items() if k in por_id and por_id[k]['titulo'] != v.get('titulo')]
     minis = [k for k, v in subidos.items() if (C / 'miniaturas' / f'{k}.jpg').exists()
              and v.get('miniatura') != huella(C / 'miniaturas' / f'{k}.jpg')]   # nueva o cambiada
-    if not pend and not arreglos and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC') \
+    faltan = lambda k: [n for n in listas_extra(k, por_id[k]) if n not in subidos[k].get('listas_ok', [])]
+    if not pend and not arreglos and not any(k in por_id and faltan(k) for k in subidos) and not minis and not retit and not sacar and not os.environ.get('ARREGLAR_DESC') \
             and not os.environ.get('PUBLICAR_YA'):
         print('Canal de truco: nada para subir'); return
     rt = token()
@@ -295,6 +306,11 @@ def main():
             if desprogramar(yt, subidos, x['id']):
                 subidos[x['id']]['reemplaza_a'] = subidos[x['id']].pop('desprogramar')
         sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for k in [k for k in subidos if k in por_id and faltan(k)]:          # al final, así entra también lo que se subió recién
+        for n in faltan(k):
+            if lista(yt, subidos[k]['youtube_id'], n):
+                subidos[k].setdefault('listas_ok', []).append(n)
+                sp.write_text(json.dumps(subidos, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

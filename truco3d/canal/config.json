@@ -16,6 +16,12 @@
     "claude",
     "cartas españolas"
   ],
+  "listas_por_id": {
+    "MUNDIAL": "Mundial de Truco de IAs"
+  },
+  "descripcion_listas": {
+    "Mundial de Truco de IAs": "Todos los episodios y las mejores manos del primer Mundial de Truco de las IAs: 16 personajes, 4 grupos y una sola copa 🏆"
+  },
   "credito_cartas": "Cartas: baraja española de Basquetteur (Wikimedia Commons, CC BY-SA 3.0).",
   "comentario_largo": "¿Quién juega mejor al truco, Claude o ChatGPT? 🃏 Comentá quién querés que juegue el próximo partido: ¿revancha, Gemini o Grok? 👇",
   "comentario_short": "🃏 El partido completo, mano por mano: {link:partido}\n¿Vos qué hacías en esta mano? 👇",
