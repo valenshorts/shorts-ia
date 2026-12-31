@@ -1,9 +1,9 @@
 """Corta las tandas grabadas (tandas.py) en una voz por línea, con los tiempos de cada palabra.
-  python3 cortar.py <carpeta con <tanda>.mp3 y <tanda>.json {words}>   ->  demo/truco/mundial/voces_ep1/*.wav + indice.json"""
+  python3 cortar.py <carpeta con <tanda>.mp3 y <tanda>.json {words}> <guion_epN>  ->  demo/truco/mundial/voces_epN/*.wav + indice.json"""
 import json, os, re, subprocess as sp, sys, unicodedata, wave
 import numpy as np
-AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(AQUI)); SAL = f"{REPO}/demo/truco/mundial/voces_ep1"; SR = 48000
-T = json.load(open(f"{AQUI}/voces_nuevas.json")); E = sys.argv[1]; os.makedirs(SAL, exist_ok=True); IX = {}
+AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(AQUI)); EP = sys.argv[2] if len(sys.argv) > 2 else "guion_ep1"; SAL = f"{REPO}/demo/truco/mundial/{EP.replace('guion', 'voces')}"; SR = 48000
+T = json.load(open(f"{AQUI}/{"voces_nuevas" if EP == "guion_ep1" else "voces_" + EP}.json")); E = sys.argv[1]; os.makedirs(SAL, exist_ok=True); IX = {}
 slug = lambda t: re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()).strip("_")[:44]
 for k, v in T.items():
     x = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", f"{E}/{k}.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32); h = SR // 200; n = len(x) // h; e = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)); um = e.max() * 0.03

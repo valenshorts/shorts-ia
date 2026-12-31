@@ -20,20 +20,21 @@ _sube = P6.minimo_sube
 P6.minimo_sube = lambda canto, vale, mano, duelo=False: _sube(canto, vale, mano, False)
 
 
-def partido(a=30, semilla=None, uno=None, dos=None):
+def partido(a=30, semilla=None, uno=None, dos=None, dif=False, desde=None):
+    """dif: en los grupos, el que está por ganar busca la diferencia de tantos (Valentín, 31/12). Desde la fecha 2."""
     import revisar6 as R
     from equipos import IAS
     srng = random.SystemRandom(); semilla = semilla if semilla is not None else srng.randrange(10 ** 9)
     if uno: P6.PERS[UNO], P6.PERS[DOS] = IAS[uno]["pers"], IAS[dos]["pers"]
-    rng = random.Random(semilla); MO.semilla(semilla); pts = {"A": 0, "B": 0}; mano = srng.choice([UNO, DOS]); manos, anuladas = [], []
+    rng = random.Random(semilla); MO.semilla(semilla); pts = dict(desde or {"A": 0, "B": 0}); mano = srng.choice([UNO, DOS]); manos, anuladas = [], []
     while max(pts.values()) < a:
         mazo = list(P6.MAZO); srng.shuffle(mazo); cartas = {p: [] for p in P6.J}; otro = DOS if mano == UNO else UNO; antes = dict(pts)
         for _ in range(3):
             for p in (mano, otro): cartas[p].append(mazo.pop())
         for p in P6.J:          # los cuatro asientos vacíos del motor de seis: cartas de relleno, nadie las mira
             if p not in (UNO, DOS): cartas[p] = [mazo.pop() for _ in range(3)]
-        m = P6.Mano6(rng, srng, pts, len(manos) + 1, otro, a, cartas, act=[mano, otro], duelo=1); m.jugar(); m.anotar(); r = m.resumen(); r["duelo"] = None
-        mal = [f for f in R.revisar(dict(a=a, manos=manos + [r])) if f[0] == r["n"]]
+        m = P6.Mano6(rng, srng, pts, len(manos) + 1, otro, a, cartas, act=[mano, otro], duelo=1); m.dif = dif; m.jugar(); m.anotar(); r = m.resumen(); r["duelo"] = None
+        mal = [f for f in R.revisar(dict(a=a, inicio=desde, manos=manos + [r])) if f[0] == r["n"]]
         if mal: anuladas.append((r["n"], mal[0][1])); pts.update(antes); continue
         manos.append(r); mano = otro
     return dict(a=a, semilla=semilla, ganador=max("AB", key=lambda q: pts[q]), final=dict(pts), manos=manos, anuladas=anuladas, uno=uno, dos=dos)
@@ -73,7 +74,7 @@ def sorteo():
 
 def _jugar(x):
     r = f"{AQUI}/partidos/{x['id']}.json"
-    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"]); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
+    if not os.path.exists(r): P = partido(uno=x["uno"], dos=x["dos"], dif=x["fecha"] > 1); json.dump(P, open(r, "w"), ensure_ascii=False, indent=0)
     return x, json.load(open(r))
 
 

@@ -16,7 +16,7 @@ def fuerza(cs):
 def revisar(P):
     fl, a = [], P["a"]
     ini_ = 0
-    pts = {"A": 0, "B": 0}
+    pts = dict(P.get("inicio") or {"A": 0, "B": 0})
     for m in P["manos"]:
         ev, n = m["eventos"], m["n"]
         quedan = {p: list(m["cartas"][p]) for p in m["act"]}

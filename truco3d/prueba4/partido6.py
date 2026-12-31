@@ -136,6 +136,20 @@ def una_brava_sola(quedan, conocidas, ganadas):
     return not ganadas and len(quedan) >= 2 and len(buenas) <= 1
 
 class Mano6:
+    dif = False          # 31/12 (Valentín): en los grupos del Mundial desempata la diferencia de tantos (lo prende mundial/jugar.py)
+
+    def comodo(self, eq):
+        """El que está por ganar, lejos del otro (su ejemplo: 29 a 20): perder esta mano, aunque sea cara, no le hace perder el
+        partido. Con cartas muy seguras juega por la mayor diferencia; con cartas flojas, como siempre."""
+        b = self.base()
+        return self.dif and b[eq] >= self.a - 3 and b[OTRO_EQ[eq]] <= self.a - 9
+
+    def tanto_seguro(self, q):
+        return self.comodo(EQ[q]) and self.env_jugador(q) >= 30 - int(self.mano_eq == EQ[q]) and self.p_envido(q) >= 0.88
+
+    def mano_segura(self, q, p=None):
+        return self.comodo(EQ[q]) and self.con_cartas(q) and (self.p_mano(q) if p is None else p) >= 0.85
+
     def __init__(self, rng, srng, puntos, n, reparte, a=30, cartas=None, act=None, duelo=None):
         self.rng, self.puntos, self.n, self.a = rng, puntos, n, a
         self.reparte, self.duelo = reparte, duelo
@@ -463,6 +477,10 @@ class Mano6:
             self.preguntar_tantos(q)
         e_mio = self.e_mio(q)
         if self.a_uno(eq) and not self.a_uno(OTRO_EQ[eq]):
+            if self.tanto_seguro(q):
+                return self._cadena_envido(q, "real envido", False, "diferencia")
+            if self.mano_segura(q):
+                return False          # se calla el tanto: con esas cartas gana más con el truco
             return self._cadena_envido(q, "falta envido", False, "le_falta_uno")
         if self.a_uno(eq):       # 23/12: 29 iguales. Nadie puede decir que no: se canta la falta solo si es más probable ganarla
             if self.p_envido(q) > max(0.6, self.p_mano(q)):
@@ -545,10 +563,14 @@ class Mano6:
             ev_no = self.V(er, 0, v_no)
             sube = None
             e_r = self.e_mio(resp)
+            if self.a_uno(er) and ult in ("envido", "envido envido") and self.tanto_seguro(resp):
+                cadena.append((resp, "real envido", False, "diferencia")); actual = resp
+                self.ev(resp, "canto", canto="REAL ENVIDO", farol=False, marca="diferencia")
+                continue
             # (a uno de ganar: subir a la falta solo si la falta no vale más que lo que ya está cantado; en el pica
             # pica vale 6 y no conviene)
             if (ult != "falta envido" and self.a_uno(er) and not self.a_uno(EQ[actual])
-                    and self.falta_vale() <= max(v_q, 1)):
+                    and self.falta_vale() <= max(v_q, 1) and not self.mano_segura(resp)):
                 cadena.append((resp, "falta envido", False, "le_falta_uno")); actual = resp
                 self.ev(resp, "canto", canto="FALTA ENVIDO", farol=False, marca="le_falta_uno")
                 continue
@@ -722,12 +744,13 @@ class Mano6:
         if not self.bazas and not self.env_cerrado and len(self.env_paso) < 2 and q not in pies:
             return
         apretar = self.perder_es_perder(eq) and self.a_uno(otro)
-        if self.a_uno(eq) and not apretar:
-            return
         nivel = self.truco_nivel
-        if nivel and self.base()[eq] + self.truco_val >= self.a:
+        sobra = (self.a_uno(eq) and not apretar) or (nivel and self.base()[eq] + self.truco_val >= self.a)
+        if sobra and not self.comodo(eq):
             return                      # 22/12: lo querido ya le alcanza para ganar: subir regala un punto
         pt, qui, pq = self.p_mano(q, dividir=True)
+        if sobra and not self.mano_segura(q, pt):
+            return
         segura = pt >= 0.995
         cartas = self.con_cartas(q)
         b0 = self.V
@@ -736,7 +759,7 @@ class Mano6:
         ev_canto = (1 - qui) * b0(eq, vno) + qui * (pq * b0(eq, vq) + (1 - pq) * b0(eq, 0, vq))
         ev_callo = pt * b0(eq, act) + (1 - pt) * b0(eq, 0, act)
         farol = False
-        if segura or forzado or (apretar and (nivel == 0 or cartas)):
+        if sobra or segura or forzado or (apretar and (nivel == 0 or cartas)):
             pass
         elif pt >= PERS[q]["truco"][nivel] and cartas and ev_canto >= ev_callo:
             pass
@@ -749,7 +772,7 @@ class Mano6:
         while True:
             canto = ["TRUCO", "RETRUCO", "VALE CUATRO"][nivel]
             self.ev(q, "canto", canto=canto if nivel == 0 else "QUIERO " + canto, farol=farol, chance=round(pt, 2),
-                    marca="apretar" if apretar and not segura and pt < PERS[q]["truco"][0] else None)
+                    marca="diferencia" if sobra else "apretar" if apretar and not segura and pt < PERS[q]["truco"][0] else None)
             resp = self.pie[OTRO_EQ[EQ[q]]]
             if nivel == 0 and not self.bazas and not self.env_cerrado and not self.jugadas[resp]:
                 n0 = len(self.eventos)
@@ -772,7 +795,8 @@ class Mano6:
             ev_n = self.V(er, 0, vno)
             alcanza = self.base()[er] + vq >= self.a      # 22/12: si con querer ya gana, no sube (regala un punto)
             perdido = ev_n <= 0                            # si no quiere, se termina el partido
-            if nivel < 2 and not self.a_uno(er) and not alcanza and (pr >= 0.995 or (perdido and self.con_cartas(resp)) or (
+            sobra = (self.a_uno(er) or alcanza) and self.mano_segura(resp, pr)
+            if nivel < 2 and (sobra or (not self.a_uno(er) and not alcanza)) and (sobra or pr >= 0.995 or (perdido and self.con_cartas(resp)) or (
                     pr >= PERS[resp]["truco"][nivel + 1] and self.con_cartas(resp))):
                 q, nivel, farol, pt = resp, nivel + 1, False, pr
                 self.truco_val, self.truco_quiero, self.truco_nivel = nivel + 1, er, nivel
