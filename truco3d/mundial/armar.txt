@@ -1,7 +1,5 @@
-# Qué video se arma. RUN: corridas de "Truco Mundial (render por partes)" de donde salen las tomas.
-RUN="52850585626"
-CLIPS="D1_17 B1_33"
-EPISODIO=guion_muestra
-NOMBRE=muestra
-# armado 2
-# armado 3
+# Qué video se arma. RUN: corridas de "Truco Mundial (render por partes)" de donde salen las tomas (si siguen andando, las espera).
+RUN="52873359710"
+CLIPS="B1_1 A2_2 C1_3 D2_5 A1_5 C2_15 D1_17 B2_20 A1_21 C1_21 A2_23 C2_24 B2_25 D1_28 A1_28 D2_30 D2_32 B1_33"
+EPISODIO=guion_ep1
+NOMBRE=episodio1

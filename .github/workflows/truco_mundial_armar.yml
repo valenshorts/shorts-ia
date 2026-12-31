@@ -6,10 +6,22 @@ on:
   push:
     branches: ["claude/**"]
     paths: [truco3d/mundial/armar.txt]
-permissions: {contents: write, actions: read}
+permissions: {contents: write, actions: write}
 concurrency: {group: truco-mundial-armar, cancel-in-progress: false}
 jobs:
+  esperar:          # si el render todavía está andando, lo espera; si alguna parte falla, la relanza hasta dos veces
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "/truco3d/mundial/armar.txt", sparse-checkout-cone-mode: false, filter: "blob:none"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          . truco3d/mundial/armar.txt; A=repos/${{ github.repository }}/actions/runs
+          for n in $RUN; do v=0; while :; do s=$(gh api $A/$n --jq '.status+" "+(.conclusion//"")' || echo "red "); echo "$(date -u +%H:%M) $n $s"
+            case "$s" in "completed success"*) break;; completed*) v=$((v+1)); [ $v -le 2 ] || exit 1; gh api -X POST $A/$n/rerun-failed-jobs; sleep 60;; esac; sleep 45; done; done
   repartir:
+    needs: esperar
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs: {lista: "${{ steps.a.outputs.lista }}"}
