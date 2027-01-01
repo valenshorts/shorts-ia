@@ -1,0 +1,72 @@
+{
+ "id": "MUNDIAL1-C2B",
+ "dura": 17.716666666666665,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.77,
+   "quien": "gpt",
+   "texto": "Falta envido. De la Tierra a la Luna."
+  },
+  {
+   "t": 4.12,
+   "d": 0.49,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 4.88,
+   "d": 2.8,
+   "quien": "gpt",
+   "texto": "Falta envido. De la Tierra a la Luna."
+  },
+  {
+   "t": 7.82,
+   "d": 2.31,
+   "quien": "narrador",
+   "texto": "¿Con cuatro canta la falta? ¡Está loco!"
+  },
+  {
+   "t": 10.27,
+   "d": 1.85,
+   "quien": "claude",
+   "texto": "Quiero. Ahora sí te escuché."
+  },
+  {
+   "t": 12.25,
+   "d": 0.9,
+   "quien": "claude",
+   "texto": "Tengo veintinueve."
+  },
+  {
+   "t": 13.28,
+   "d": 2.29,
+   "quien": "gpt",
+   "texto": "Son buenas. Me caí de la luna."
+  },
+  {
+   "t": 15.72,
+   "d": 1.15,
+   "quien": "narrador",
+   "texto": "¡Se estrelló Kimi!"
+  }
+ ],
+ "carteles": [
+  [
+   4.07,
+   0.77,
+   "SIRI NO LO SABE"
+  ],
+  [
+   4.83,
+   2.93,
+   "FALTA ENVIDO 5 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 30,
+   "B": 22
+  }
+ ]
+}

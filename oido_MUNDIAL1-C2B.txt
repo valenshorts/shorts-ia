@@ -1,0 +1,9 @@
+OK  1.00   0.00 gpt       Falta envido. De la Tierra a la Luna.
+OK  1.00   4.12 claude    ¡Truco!
+OK  1.00   4.88 gpt       Falta envido. De la Tierra a la Luna.
+OK  1.00   7.82 narrador  ¿Con cuatro canta la falta? ¡Está loco!
+OK  1.00  10.27 claude    Quiero. Ahora sí te escuché.
+OK  1.00  12.25 claude    Tengo veintinueve.
+OK  1.00  13.28 gpt       Son buenas. Me caí de la luna.
+OK  1.00  15.72 narrador  ¡Se estrelló Kimi!
+MUNDIAL1-C2B: 8 voces, 0 para mirar
