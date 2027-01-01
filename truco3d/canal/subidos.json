@@ -390,7 +390,7 @@
     "publish_at": "2027-01-01T15:00:00Z",
     "titulo": "TRUCO! Retruco con pura mentira",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "548ee56ab0a4"
   },
   "SONNET1-M8": {
@@ -472,5 +472,65 @@
     "en_lista": true,
     "comentado": false,
     "miniatura": "b2e699fdd348"
+  },
+  "MUNDIAL1-C1": {
+    "youtube_id": "rTWX63TUfoA",
+    "publish_at": "2027-01-03T23:30:00Z",
+    "titulo": "TRUCO! Quiso el vale cuatro y el otro tenía esto",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "ea4469b9775a",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-C2": {
+    "youtube_id": "oNuXmbGIA8o",
+    "publish_at": "2027-01-04T15:00:00Z",
+    "titulo": "TRUCO! Vale cuatro en la última carta",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "945719f83a8e",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "HAIKU1-M1": {
+    "youtube_id": "czbA5wYuKEA",
+    "publish_at": "2027-01-04T19:30:00Z",
+    "titulo": "TRUCO! Tenía los dos anchos y se hizo el tonto",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "70d6194385c2"
+  },
+  "MUNDIAL1-D2": {
+    "youtube_id": "ne4mZ4a368k",
+    "publish_at": "2027-01-04T23:30:00Z",
+    "titulo": "TRUCO! La calladita cantó vale cuatro",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "5a67eacadeed",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-A1": {
+    "youtube_id": "ySkjhlDY-Vs",
+    "publish_at": "2027-01-05T15:00:00Z",
+    "titulo": "TRUCO! Claude cayó con 30 de envido",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "b9216d32ee75",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "HAIKU1-M3": {
+    "youtube_id": "GYCYTRkAGag",
+    "publish_at": "2027-01-05T19:30:00Z",
+    "titulo": "TRUCO! Mucho tanto, poca pólvora",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "dd0fb5c4320e"
   }
 }
