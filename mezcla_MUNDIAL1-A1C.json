@@ -1,0 +1,30 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Truco! Y no le cuentes a nadie.",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 27.4
+ },
+ {
+  "t": 3.77,
+  "quien": "gpt",
+  "texto": "¡Truco! Y no le cuentes a nadie.",
+  "sobre_fondo": 25.4,
+  "sobre_efectos": 31.0
+ },
+ {
+  "t": 6.35,
+  "quien": "claude",
+  "texto": "Eh... Falta envido.",
+  "sobre_fondo": 25.9,
+  "sobre_efectos": 28.0
+ },
+ {
+  "t": 8.28,
+  "quien": "gpt",
+  "texto": "No quiero. Ya me contaron de vos.",
+  "sobre_fondo": 23.1,
+  "sobre_efectos": 19.5
+ }
+]

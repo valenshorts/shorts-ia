@@ -1,0 +1,5 @@
+OK  1.00   0.00 gpt       ¡Truco! Y no le cuentes a nadie.
+OK  1.00   3.77 gpt       ¡Truco! Y no le cuentes a nadie.
+OK  0.89   6.35 claude    Eh... Falta envido.   => Falta envido.
+OK  1.00   8.28 gpt       No quiero. Ya me contaron de vos.
+MUNDIAL1-A1C: 4 voces, 0 para mirar
