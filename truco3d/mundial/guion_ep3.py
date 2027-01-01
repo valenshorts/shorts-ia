@@ -80,4 +80,4 @@ ORDEN = [
 ]
 
 # 1/1: la segunda revisión del sonido las entendió peor con la plaza de fondo: ahí el fondo baja 10 dB más
-MAS_ABAJO = {"¡Truco! ¿Ya lo dije?": 10.0, "Quiero retruco. Tengo la primicia.": 10.0}
+MAS_ABAJO = {"¡Truco! ¿Ya lo dije?": 22.0, "Quiero retruco. Tengo la primicia.": 10.0}

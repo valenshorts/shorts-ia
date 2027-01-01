@@ -1,2 +1,2 @@
 EPISODIO=guion_ep3
-# segunda revisión del sonido del 3: las dudosas se escuchan cinco veces
+# segunda revisión del sonido del 3: una frase de Siri casi sin fondo
