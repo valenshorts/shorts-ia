@@ -1,7 +1,7 @@
 == fondo solo (salon)
 (earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  8.38it/s]Fetching 8 files: 100%|██████████| 8/8 [00:06<00:00,  1.19it/s]Fetching 8 files: 100%|██████████| 8/8 [00:06<00:00,  1.23it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  8.23it/s]Fetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.32it/s]Fetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.36it/s]
 (earshot: downloading the listening model MIT/ast-finetuned-audioset-10-10-0.4593@f826b80 (about 346 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
 37.68 s busy, 3.5 onsets/s, loudness range 3 LU. Sounds most like: an office ambience (z +3.4), a busy cafe (z +3.3), people talking in the background (z +2.8) [clear reading]. Other readings: high heels walking (foley, z +2.8), applause (everyday, z +2.3). Unvalidated hint: a crowd talking (z +3.2). Character: reverberant sound in a large hall. AudioSet: Speech 0.43, Sliding door 0.34, Subway, metro, underground 0.18. peak -3.1 dBFS, -21.0 LUFS, brightness 1.3 kHz, bandwidth 10.2 kHz, mono. Windows that read differently: 0:05.00-0:15.00 a busy cafe (z +3.5; AudioSet Speech 0.37); 0:27.68-0:37.68 an office ambience (z +2.8; AudioSet Speech 0.34).
 
@@ -34,34 +34,34 @@ salon.wav: uncertain (p_real 0.52, mean of 10 4 s windows; file thresholds lo 0.
   0:33.68-0:37.68  p_real 0.54  uncertain
   note: a long file's p_real is the mean of its window probabilities; its verdict uses file-level thresholds lo 0.4 / hi 0.77 read from held-out long files (119 files, only 23 synthesized: weak calibration). Each window is calibrated on held-out 4 s clips (lo 0.17 / hi 0.77). Windows find stretches made entirely of code synthesis; a code-made layer under a louder real mix is usually missed, so judge the source files and stems too. It hears how a sound sounds, not where it came from (clean pro-synthesized UI tones read as code-synthesized): see eval/realness/RESULTS.md
 == video terminado
-a.wav: 19.392 s, peak -0.8 dBFS (true peak -0.8 dBTP); -14.8 LUFS, LRA 5.7 LU; noise floor -42.4 dBFS, attack 298 ms, decay 338 ms, brightness 1895 Hz, bandwidth 20480 Hz; bands sub -26.8 low -7.1 lowmid -1.8 mid -9.1 presence -17.1 air -25.7 top -42.4 dB.
-a.wav: 0:00.00-0:19.39 (19.4 s). Loudness -14.8 LUFS integrated, true peak -0.8 dBTP, LRA 5.7 LU; loudest 0:07.00-0:10.00 (-13.7 LUFS short-term). True peak -0.8 dBTP is above -1 dBTP (risk of overs after encoding). 5 stop-down(s)/gap(s): 0:02.95 0.3 s drop, 0:06.55 0.6 s drop, 0:10.10 0.5 s drop, 0:11.50 0.6 s drop, 0:14.20 0.8 s drop. No steady beat grid (pulse clarity 0.08 < 0.15). 3 section(s): 0:00.00-0:07.10 trap beat?, vocal chop | voice: man shouting; 0:07.10-0:15.10 trap beat, vocal chop; 0:15.10-0:19.39 trap beat?, vocal chop. 91 events (4.7/s); 12 tagged (6 voice, 3 hit, 2 ui, 1 key; tags are hints). Strongest accents over a running bed: 0:03.31 +32 dB, 0:09.71 +31 dB (short vocal sound), 0:05.61 +31 dB (short vocal sound).
+a.wav: 19.392 s, peak -2.2 dBFS (true peak -2.1 dBTP); -14.8 LUFS, LRA 5.7 LU; noise floor -42.4 dBFS, attack 69 ms, decay 338 ms, brightness 1906 Hz, bandwidth 20480 Hz; bands sub -26.8 low -7.1 lowmid -1.8 mid -9.1 presence -17.1 air -25.6 top -42.0 dB.
+a.wav: 0:00.00-0:19.39 (19.4 s). Loudness -14.8 LUFS integrated, true peak -2.1 dBTP, LRA 5.7 LU; loudest 0:07.00-0:10.00 (-13.7 LUFS short-term). 5 stop-down(s)/gap(s): 0:02.95 0.3 s drop, 0:06.55 0.6 s drop, 0:10.10 0.5 s drop, 0:11.50 0.6 s drop, 0:14.20 0.8 s drop. No steady beat grid (pulse clarity 0.08 < 0.15). 3 section(s): 0:00.00-0:07.10 trap beat? | voice: man shouting; 0:07.10-0:15.10 trap beat?, vocal chop | voice: voice-over narration; 0:15.10-0:19.39 trap beat?, vocal chop. 88 events (4.5/s); 12 tagged (7 voice, 2 hit, 1 ui, 1 foley, 1 key; tags are hints). Strongest accents over a running bed: 0:03.31 +32 dB, 0:09.71 +31 dB (short vocal sound), 0:05.61 +31 dB (short vocal sound).
 
 SECTIONS
-  0:00.00-0:07.10  trap beat?, vocal chop | voice: man shouting  -14 LUFS
-  0:07.10-0:15.10  trap beat, vocal chop  -15 LUFS
+  0:00.00-0:07.10  trap beat? | voice: man shouting  -14 LUFS
+  0:07.10-0:15.10  trap beat?, vocal chop | voice: voice-over narration  -15 LUFS
   0:15.10-0:19.39  trap beat?, vocal chop  -14 LUFS
 
 TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
-== 0:00.00-0:07.10  trap beat?, vocal chop | voice: man shouting  (+26 untagged onsets, 3.7/s)
- 0:00.00  UI     chat message pop / spoken word                   -5.0 dBFS   silent  2000 ms  1.0 kHz
+== 0:00.00-0:07.10  trap beat? | voice: man shouting  (+26 untagged onsets, 3.7/s)
+ 0:00.00  VOICE  spoken word / chat message pop                   -4.8 dBFS   silent  2000 ms  1.0 kHz
  0:02.95  GAP    drop 0.35 s (-39 LUFS)
- 0:03.31  -      high onset                                       -3.4 dBFS +31.7 dB  1163 ms   656 Hz  | strong accent (summary)
- 0:03.55  UI     chat message pop / spoken word                   -3.4 dBFS   silent   240 ms   713 Hz
- 0:04.21  VOICE  spoken word / chat message pop                   -5.0 dBFS   silent   180 ms   964 Hz
- 0:04.76  VOICE  spoken word                                      -2.3 dBFS +29.2 dB   502 ms   404 Hz
- 0:05.61  VOICE  short vocal sound / chat message pop             -4.3 dBFS +30.7 dB   663 ms   286 Hz  | strong accent (summary)
- 0:05.65  VOICE  short vocal sound                                -4.3 dBFS +30.7 dB   605 ms   320 Hz
+ 0:03.31  -      high onset                                       -3.5 dBFS +31.7 dB  1165 ms   656 Hz  | strong accent (summary)
+ 0:03.55  UI     chat message pop / spoken word                   -3.5 dBFS   silent   240 ms   714 Hz
+ 0:04.21  VOICE  spoken word / chat message pop                   -4.9 dBFS   silent   180 ms   960 Hz
+ 0:04.76  VOICE  spoken word                                      -2.3 dBFS +29.3 dB   502 ms   404 Hz
+ 0:05.61  VOICE  short vocal sound / chat message pop             -4.4 dBFS +30.7 dB   663 ms   286 Hz  | strong accent (summary)
+ 0:05.65  VOICE  short vocal sound                                -4.4 dBFS +30.7 dB   605 ms   320 Hz
  0:06.55  GAP    drop 0.60 s (-36 LUFS)
-== 0:07.10-0:15.10  trap beat, vocal chop  (+37 untagged onsets, 4.6/s)
- 0:07.22  HIT    punchy impact hit / kick drum                    -0.8 dBFS +29.6 dB   541 ms   936 Hz
- 0:08.48  VOICE  short vocal sound / whip pan whoosh transition   -6.3 dBFS   silent   130 ms  1.6 kHz
+== 0:07.10-0:15.10  trap beat?, vocal chop | voice: voice-over narration  (+36 untagged onsets, 4.5/s)
+ 0:08.48  VOICE  short vocal sound / whip pan whoosh transition   -6.2 dBFS   silent   130 ms  1.6 kHz
  0:09.71  VOICE  short vocal sound / punchy impact hit            -2.2 dBFS +31.1 dB   348 ms   516 Hz  | strong accent (summary)
  0:10.10  GAP    drop 0.50 s (-40 LUFS)
  0:11.50  GAP    drop 0.60 s (-36 LUFS)
+ 0:12.16  FOLEY  wooden block hit / kick drum                     -2.4 dBFS +28.8 dB   309 ms   980 Hz
  0:14.20  GAP    drop 0.85 s (-48 LUFS)
- 0:15.09  HIT    punchy impact hit / footsteps on wood            -2.4 dBFS   silent   542 ms   318 Hz
-== 0:15.10-0:19.39  trap beat?, vocal chop  (+15 untagged onsets, 3.5/s)
+ 0:15.09  HIT    punchy impact hit / footsteps on wood            -2.4 dBFS   silent   542 ms   317 Hz
+== 0:15.10-0:19.39  trap beat?, vocal chop  (+13 untagged onsets, 3.0/s)
  0:15.18  HIT    punchy impact hit / footsteps on wood            -2.5 dBFS   silent   453 ms   129 Hz
  0:18.77  KEY?   spacebar press / small object dropping on a ta  -13.4 dBFS +10.1 dB   622 ms  1.0 kHz
 
