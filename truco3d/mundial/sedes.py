@@ -185,6 +185,7 @@ def posar(t, cam=None, quietas=()):
         if A.mesa in quietas: d.update(izq=R_["izq_mesa"], der=R_["der"], boca=(0, 0.96, 0.15, 0), parp=0, ceja=0.1, ceja_izq=0, frunce=0, entrecierra=0, sorpresa=0, incl=2, giro=0, **QUIETO)
         if cam is not None:
             p = P.raiz.location; f = math.degrees(math.atan2(cam[1] - p.y, cam[0] - p.x) - (0 if s < 0 else math.pi)); f = (f + 180) % 360 - 180; d["abre"] = max(-74, min(74, f * 0.86)) if abs(f) < 150 else math.copysign(40, f)
+            if A.mesa in quietas: g_ = T.CAMS["general"][0]; w_ = max(0.0, 1 - (Vector(cam) - Vector((p.x - s * T.R + g_[0], p.y + g_[1], g_[2]))).length / 1.6); w_ = w_ * w_ * (3 - 2 * w_); d["abre"] += (s * T.ABRE["general"] - d["abre"]) * w_          # al salir y al llegar, la cabeza igual que en la toma general de la mano
         for a, l in A.hab:
             if a <= t % 26 < a + l and A.mesa not in quietas: d["boca"] = (0.25 + 0.55 * abs(math.sin(t * 11)), 1, 0.1, 0)
         P.posar(d)

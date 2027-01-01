@@ -388,7 +388,8 @@ def cuadro(nf):
         M.hud(ov, dict(s, turno=None), t, pts, pop=pop, quedan=quedan, jug=[]); M.aviso(ov, [(f"MANO {M.MANOS[n].get('n_real', n)}", (255, 236, 140), 30), (f"REPARTE {M.CORTO[M.MANOS[n]['reparte']]}", (255, 255, 255), 24)], tl, D, y=112); return M.fin(lz, t, ov)
     cam = toma(t)[1][1]
     if tp == "linea" and cam in ("alta", "general") and M.habla_de(s, t) and not s.get("piensa") and not s.get("muestra"): interfaz.parlante_cabeza(M, lz, cam, s["quien"], acerca(t), t)
-    M.hud(ov, s, t, pts, p_ant, u_p, baza_viva=s if tp == "baza" else None)
+    M.hud(ov, dict(s, turno=None) if tp == "narra" else s, t, pts, p_ant, u_p,          # mientras relata, ninguno iluminado: "¡se lo ganó por uno!" con el otro prendido se entiende al revés (31/12)
+          baza_viva=s if tp == "baza" else None)
     if tp == "baza":
         x = [(f"{M.ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), ("PARDA", (255, 236, 140), 26)] if s["gana"] == "parda" else [(f"{M.ORDINAL[s['n']]} MANO:", (255, 255, 255), 22), (M.NOM_EQ[s["gana"]], M.COL[s["jugador"]], 26)]; M.aviso(ov, x, tl, D)
     if s.get("muestra"): resalte_muestra(lz, s, t, nf)
@@ -475,7 +476,7 @@ def main():
     i, n = (int(x) for x in ARG.split("/")) if "/" in ARG else (0, 1); NF = int(TOTAL * FPS)
     if MODO == "plan":          # lo que necesita mundial/armar.py para pegar esta mano con las demás
         import json
-        json.dump(dict(total=TOTAL, reparte=next((s["t0"] for s in SEGS if s["tipo"] == "reparto"), 0), camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); np.save(f"{SAL}/partes.npy", np.stack(M.PARTES).astype(np.float32)); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
+        json.dump(dict(total=TOTAL, acerca=acerca(TOTAL - 1e-3), reparte=next((s["t0"] for s in SEGS if s["tipo"] == "reparto"), 0), camaras=sorted({c for _, c, _ in TOMAS}), puntos=[(s["t0"] + 0.2, s["pts_nuevos"]) for s in SEGS if s["tipo"] == "puntos"], inicio=M.P["inicio"], relato=[dict(t=s["voz0"], d=s["dv"], texto=s["texto"], i=s["i"]) for s in SEGS if s["tipo"] == "narra"], voces=[(s["voz0"], s["voz0"] + s["dv"], s["quien"], s["texto"]) for s in SEGS if "i" in s and s["tipo"] != "narra"]), open(f"{SAL}/plan.json", "w"), ensure_ascii=False, indent=1); M.audio_clip = M.audio(); np.save(f"{SAL}/pista.npy", M.audio_clip); np.save(f"{SAL}/partes.npy", np.stack(M.PARTES).astype(np.float32)); print(f"{TOTAL:.2f} s", len(TOMAS), "tomas", sorted({c for _, c, _ in TOMAS})); return
     if MODO == "probar":
         print(f"{TOTAL:.1f} s, {NF} cuadros, {len(TOMAS)} tomas, fondos: {len({(h, c) for _, c, h in TOMAS})}"); print("cabezas OK")
         for k in [0] + list(MOV):

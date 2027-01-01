@@ -171,7 +171,7 @@ def piezas(R):
                 q, L = 0.35, []
                 for tx in p["rel"]: dv = voz_relato(tx)[1]; L.append((q, dv, tx)); q += dv + 0.22
                 p["rel"] = L; p["d"] = d = round(max(d if tipo != "plano" else 0, q + 0.25) * FPS) / FPS
-        if p.get("viaje") and out and out[-1]["tipo"] == "mano": p["antes"] = (out[-1]["x"], round(out[-1]["d"] * FPS))
+        if p.get("viaje") and out and out[-1]["tipo"] == "mano": p["antes"] = (out[-1]["x"], round(out[-1]["d"] * FPS), out[-1]["plan"].get("acerca", 1.045))
         out.append(p); t += d
     return out, t
 
@@ -219,11 +219,13 @@ def con_viaje(im, p, u):
     if _vj[0] != r:
         import montaje1v1 as V1; j = Image.open(r).convert("RGB").resize((W, H), Image.LANCZOS); j = V1.brillo(j); _vj[:] = r, Image.fromarray(np.clip(np.asarray(j, float) * V1.VIN, 0, 255).astype(np.uint8)).convert("RGBA")          # el mismo acabado que las manos
     v = _vj[1]; z = ease((u - V_DUR + 0.05) / 0.28)
-    if u < ENTRA and p.get("antes"): return Image.blend(ultimo(*p["antes"]), v, ease((u + 1 / FPS) / ENTRA))          # sale fundida de lo último que se vio de la otra mesa
+    if u < 0.55 and p.get("antes"):          # arranca con el mismo acercamiento con el que terminó la otra mano, y lo va soltando
+        zf = 1 + (p["antes"][2] - 1) * (1 - ease(u / 0.55)); w, h = W / zf, H / zf; v = v.resize((W, H), Image.BICUBIC, box=((W - w) / 2, max(0, H * 0.45 - h / 2), (W + w) / 2, max(0, H * 0.45 - h / 2) + h))          # el mismo encuadre que montaje_duelo.zoom
+    if u < ENTRA and p.get("antes"): return Image.blend(ultimo(*p["antes"][:2]), v, ease((u + 1 / FPS) / ENTRA))          # sale fundida de lo último que se vio de la otra mesa
     return v.copy() if z <= 0 else Image.blend(v, im, z)
 
 
-ENTRA, _ult = 0.30, {}
+ENTRA, _ult = 0.17, {}
 def ultimo(x, n):
     """El último cuadro que se vio de una mano (el n), entero."""
     if x not in _ult:
