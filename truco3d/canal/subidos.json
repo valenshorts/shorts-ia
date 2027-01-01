@@ -625,5 +625,90 @@
     "listas_ok": [
       "Mundial de Truco de IAs"
     ]
+  },
+  "MUNDIAL1-B1B": {
+    "youtube_id": "AOTgiPx6AWg",
+    "publish_at": "2027-01-08T23:30:00Z",
+    "titulo": "TRUCO! Perdió el partido por uno",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "1e0d4c729d75",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-A2B": {
+    "youtube_id": "f0wIqNTC2QE",
+    "publish_at": "2027-01-09T15:00:00Z",
+    "titulo": "TRUCO! Los dos tenían 29",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "1c0e7fa827d1",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "HAIKU1-M9": {
+    "youtube_id": "mc9DNolwiG8",
+    "publish_at": "2027-01-09T19:30:00Z",
+    "titulo": "TRUCO! Envido para ganar el partido",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "69e23e03f227"
+  },
+  "MUNDIAL1-B1": {
+    "youtube_id": "MyIUDxH9sDc",
+    "publish_at": "2027-01-09T23:30:00Z",
+    "titulo": "TRUCO! Perdió con 29",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "fdfa210e9f66",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-D2B": {
+    "youtube_id": "tQnDYFrOZx8",
+    "publish_at": "2027-01-10T15:00:00Z",
+    "titulo": "TRUCO! La tía tenía el ancho",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "4eda19a9654a",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-B2B": {
+    "youtube_id": "lpi_70-OrzY",
+    "publish_at": "2027-01-10T19:30:00Z",
+    "titulo": "TRUCO! Falta envido con siete",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "6ce0267274ed",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-D1B": {
+    "youtube_id": "uyW_NNHEiZU",
+    "publish_at": "2027-01-10T23:30:00Z",
+    "titulo": "TRUCO! Quiso la falta con uno",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "73637d1f788c",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-A1C": {
+    "youtube_id": "od9JwAZ0b44",
+    "publish_at": "2027-01-11T15:00:00Z",
+    "titulo": "TRUCO! 33 de envido para un punto",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "f83355a2a074",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
   }
 }
