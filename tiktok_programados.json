@@ -37,6 +37,13 @@
       "anotado": "2026-12-26"
     },
     {
+      "cuando": "03/01 19:00",
+      "carpeta": "solitario_george",
+      "id": "265",
+      "titulo": "El Solitario George: el último de su especie que no la quiso poner",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "03/01 21:30",
       "carpeta": "garrapata",
       "id": "271",
@@ -51,10 +58,24 @@
       "anotado": "2026-12-26"
     },
     {
+      "cuando": "04/01 19:00",
+      "carpeta": "tordo",
+      "id": "266",
+      "titulo": "El tordo deja los hijos en nidos ajenos y no cría a ninguno",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "04/01 21:30",
       "carpeta": "babosa_banana",
       "id": "272",
       "titulo": "La babosa banana la tiene tan larga como el cuerpo",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "05/01 13:00",
+      "carpeta": "escarabajo_nuevo",
+      "id": "252",
+      "titulo": "El escarabajo bombardero tira chorros a cien grados con la cola (papel nuevo)",
       "anotado": "2027-01-01"
     },
     {
@@ -72,6 +93,13 @@
       "anotado": "2027-01-01"
     },
     {
+      "cuando": "06/01 13:00",
+      "carpeta": "estrella_nueva",
+      "id": "253",
+      "titulo": "La estrella de mar no tiene cerebro y come con el estómago afuera (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "06/01 19:00",
       "carpeta": "canguro",
       "id": "275",
@@ -83,6 +111,13 @@
       "carpeta": "paloma",
       "id": "276",
       "titulo": "La paloma reconoce tu cara aunque te cambies la ropa",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "07/01 13:00",
+      "carpeta": "perezoso_nuevo",
+      "id": "256",
+      "titulo": "El perezoso baja una vez por semana solo para ir al baño (papel nuevo)",
       "anotado": "2027-01-01"
     },
     {
@@ -100,6 +135,13 @@
       "anotado": "2027-01-01"
     },
     {
+      "cuando": "08/01 13:00",
+      "carpeta": "zangano_nuevo",
+      "id": "255",
+      "titulo": "El zángano lo hace una sola vez en la vida y se muere (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "08/01 19:00",
       "carpeta": "gorila",
       "id": "279",
@@ -111,6 +153,13 @@
       "carpeta": "hachiko",
       "id": "280",
       "titulo": "Hachiko esperó casi diez años y tenía pinchos de pollo en la panza",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "09/01 13:00",
+      "carpeta": "moscardon_nuevo",
+      "id": "258",
+      "titulo": "El ura, el moscardón que te usa de incubadora (papel nuevo)",
       "anotado": "2027-01-01"
     },
     {
@@ -128,10 +177,73 @@
       "anotado": "2027-01-01"
     },
     {
+      "cuando": "10/01 13:00",
+      "carpeta": "jirafa_nueva",
+      "id": "257",
+      "titulo": "La jirafa nace cayendo de dos metros y duerme media hora por día (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "10/01 19:00",
       "carpeta": "piojo",
       "id": "283",
       "titulo": "El piojo te escribe una carta y te cuenta cómo llegó",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "10/01 21:30",
+      "carpeta": "elefante_marino",
+      "id": "284",
+      "titulo": "El elefante marino de Valdés: tres de cada cien ganan, el resto mira",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "11/01 13:00",
+      "carpeta": "pez_gota_nuevo",
+      "id": "260",
+      "titulo": "El pez gota no es feo, lo deformamos nosotros (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "11/01 19:00",
+      "carpeta": "comadreja",
+      "id": "285",
+      "titulo": "La comadreja no es una rata: es pariente del canguro",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "11/01 21:30",
+      "carpeta": "mono_ham",
+      "id": "286",
+      "titulo": "Ham, el chimpancé que llegó al espacio antes que un yanqui",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "12/01 13:00",
+      "carpeta": "pepino_nuevo",
+      "id": "259",
+      "titulo": "El pepino de mar respira por atrás y tiene un pez de inquilino (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "12/01 19:00",
+      "carpeta": "camello",
+      "id": "287",
+      "titulo": "El camello no guarda agua en la joroba y eso rosa no es la lengua",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "13/01 13:00",
+      "carpeta": "pato_nuevo",
+      "id": "254",
+      "titulo": "El pato zambullidor argentino la tiene más larga que el cuerpo (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "14/01 13:00",
+      "carpeta": "pollo_mike_nuevo",
+      "id": "261",
+      "titulo": "Mike, el pollo que vivió un año y medio sin cabeza (papel nuevo)",
       "anotado": "2027-01-01"
     },
     {
