@@ -2,6 +2,69 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
+      "cuando": "01/01 19:00",
+      "carpeta": "cucaracha_nueva",
+      "id": "247",
+      "titulo": "La cucaracha vive una semana sin cabeza (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "02/01 13:00",
+      "carpeta": "calamar_nuevo",
+      "id": "249",
+      "titulo": "El calamar: tres corazones, sangre azul y cerebro de dona (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "02/01 19:00",
+      "carpeta": "panda_nuevo",
+      "id": "248",
+      "titulo": "El panda es carnívoro y come pasto (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "02/01 21:30",
+      "carpeta": "lombriz_solitaria",
+      "id": "270",
+      "titulo": "La lombriz solitaria mide diez metros y se embaraza sola",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "03/01 13:00",
+      "carpeta": "pez_payaso_nuevo",
+      "id": "250",
+      "titulo": "El pez payaso: todos nacen machos y el papá de Nemo tendría que ser la mamá (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "03/01 21:30",
+      "carpeta": "garrapata",
+      "id": "271",
+      "titulo": "La garrapata engorda cien veces arriba de tu perro",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "04/01 13:00",
+      "carpeta": "anguila_nueva",
+      "id": "251",
+      "titulo": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos (papel nuevo)",
+      "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "04/01 21:30",
+      "carpeta": "babosa_banana",
+      "id": "272",
+      "titulo": "La babosa banana la tiene tan larga como el cuerpo",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "05/01 19:00",
+      "carpeta": "vinchuca",
+      "id": "273",
+      "titulo": "La vinchuca te pica cerca de la boca y hace caca al lado",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "12/12 13:00",
       "carpeta": "pez_bruja",
       "id": "162",
@@ -349,41 +412,6 @@
       "carpeta": "balano",
       "id": "235",
       "titulo": "El balano tiene la pija ocho veces más larga que el cuerpo",
-      "anotado": "2026-12-26"
-    },
-    {
-      "cuando": "01/01 19:00",
-      "carpeta": "cucaracha_nueva",
-      "id": "247",
-      "titulo": "La cucaracha vive una semana sin cabeza (papel nuevo)",
-      "anotado": "2026-12-26"
-    },
-    {
-      "cuando": "02/01 13:00",
-      "carpeta": "calamar_nuevo",
-      "id": "249",
-      "titulo": "El calamar: tres corazones, sangre azul y cerebro de dona (papel nuevo)",
-      "anotado": "2026-12-26"
-    },
-    {
-      "cuando": "02/01 19:00",
-      "carpeta": "panda_nuevo",
-      "id": "248",
-      "titulo": "El panda es carnívoro y come pasto (papel nuevo)",
-      "anotado": "2026-12-26"
-    },
-    {
-      "cuando": "03/01 13:00",
-      "carpeta": "pez_payaso_nuevo",
-      "id": "250",
-      "titulo": "El pez payaso: todos nacen machos y el papá de Nemo tendría que ser la mamá (papel nuevo)",
-      "anotado": "2026-12-26"
-    },
-    {
-      "cuando": "04/01 13:00",
-      "carpeta": "anguila_nueva",
-      "id": "251",
-      "titulo": "La anguila: nadie la vio reproducirse y Freud le buscó los huevos (papel nuevo)",
       "anotado": "2026-12-26"
     }
   ],
