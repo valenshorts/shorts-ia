@@ -1,0 +1,7 @@
+OK  1.00   0.00 claude    Falta envido.
+OK  1.00   2.43 claude    Falta envido.
+OK  1.00   3.68 gpt       Quiero, voilà.
+OK  1.00   5.08 claude    Tengo veintisiete.
+OK  1.00   6.30 gpt       Son buenas.
+OK  1.00   7.20 narrador  ¡Lo quiso con uno de tanto!
+MUNDIAL1-D1B: 6 voces, 0 para mirar

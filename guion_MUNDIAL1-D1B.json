@@ -1,0 +1,55 @@
+{
+ "id": "MUNDIAL1-D1B",
+ "dura": 10.05,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.08,
+   "quien": "claude",
+   "texto": "Falta envido."
+  },
+  {
+   "t": 2.43,
+   "d": 1.11,
+   "quien": "claude",
+   "texto": "Falta envido."
+  },
+  {
+   "t": 3.68,
+   "d": 1.26,
+   "quien": "gpt",
+   "texto": "Quiero, voilà."
+  },
+  {
+   "t": 5.08,
+   "d": 1.08,
+   "quien": "claude",
+   "texto": "Tengo veintisiete."
+  },
+  {
+   "t": 6.3,
+   "d": 0.76,
+   "quien": "gpt",
+   "texto": "Son buenas."
+  },
+  {
+   "t": 7.2,
+   "d": 1.69,
+   "quien": "narrador",
+   "texto": "¡Lo quiso con uno de tanto!"
+  }
+ ],
+ "carteles": [
+  [
+   2.38,
+   1.25,
+   "GEMINI NO LO SABE"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 30,
+   "B": 17
+  }
+ ]
+}
