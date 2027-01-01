@@ -1,4 +1,5 @@
-# Qué shorts vivos se hacen (truco3d/duo/vivos.py). Cambiar esto y subirlo lanza el workflow truco_vivos.
-TANDA=tanda2
-IDS="MUNDIAL1-C2 HAIKU1-M1 MUNDIAL1-D2 MUNDIAL1-A1 HAIKU1-M3 MUNDIAL1-B2 MUNDIAL1-D2C HAIKU1-M5 MUNDIAL1-C1B MUNDIAL1-A1B HAIKU1-M6 MUNDIAL1-A2 MUNDIAL1-D1 P4-M3B MUNDIAL1-C2B MUNDIAL1-B1B MUNDIAL1-A2B HAIKU1-M9 MUNDIAL1-B1 MUNDIAL1-D2B MUNDIAL1-B2B MUNDIAL1-D1B MUNDIAL1-A1C"
+# Qué shorts vivos se hacen (truco3d/duo/vivos.py). Cambiar esto y subirlo lanza el workflow. Con DE se rehace solo el montaje.
+TANDA=tanda2b
+IDS="MUNDIAL1-C2 HAIKU1-M1 MUNDIAL1-D2 MUNDIAL1-A1"
 PARTES=9
+DE="53056839883"
