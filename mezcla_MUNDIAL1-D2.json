@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 27.3,
+  "sobre_efectos": 24.9
+ },
+ {
+  "t": 3.17,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 30.0,
+  "sobre_efectos": 24.6
+ },
+ {
+  "t": 3.8,
+  "quien": "gpt",
+  "texto": "Quiero, mi amor. Vení.",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 7.37,
+  "quien": "gpt",
+  "texto": "Quiero retruco. ¿Comiste algo?",
+  "sobre_fondo": 24.3,
+  "sobre_efectos": 23.0
+ },
+ {
+  "t": 9.63,
+  "quien": "claude",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 25.3
+ },
+ {
+  "t": 10.93,
+  "quien": "narrador",
+  "texto": "¡Se animó la Calladita!",
+  "sobre_fondo": 25.4,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 12.32,
+  "quien": "gpt",
+  "texto": "Quiero, corazón.",
+  "sobre_fondo": 27.6,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 16.34,
+  "quien": "narrador",
+  "texto": "¡Ancho de basto! Ocho a dos arriba Qwen.",
+  "sobre_fondo": 24.3,
+  "sobre_efectos": 22.1
+ }
+]

@@ -1,0 +1,9 @@
+OK  1.00   0.00 claude    ¡Quiero vale cuatro!
+OK  1.00   3.17 claude    ¡Truco!
+OK  1.00   3.80 gpt       Quiero, mi amor. Vení.
+OK  1.00   7.37 gpt       Quiero retruco. ¿Comiste algo?
+OK  1.00   9.63 claude    ¡Quiero vale cuatro!
+OK  1.00  10.93 narrador  ¡Se animó la Calladita!
+OK  1.00  12.32 gpt       Quiero, corazón.
+OK  0.97  16.34 narrador  ¡Ancho de basto! Ocho a dos arriba Qwen.
+MUNDIAL1-D2: 8 voces, 0 para mirar

@@ -1,0 +1,92 @@
+{
+ "id": "MUNDIAL1-D2",
+ "dura": 19.78333333333334,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.13,
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 3.17,
+   "d": 0.5,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 3.8,
+   "d": 1.75,
+   "quien": "gpt",
+   "texto": "Quiero, mi amor. Vení."
+  },
+  {
+   "t": 7.37,
+   "d": 2.13,
+   "quien": "gpt",
+   "texto": "Quiero retruco. ¿Comiste algo?"
+  },
+  {
+   "t": 9.63,
+   "d": 1.16,
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 10.93,
+   "d": 1.25,
+   "quien": "narrador",
+   "texto": "¡Se animó la Calladita!"
+  },
+  {
+   "t": 12.32,
+   "d": 1.22,
+   "quien": "gpt",
+   "texto": "Quiero, corazón."
+  },
+  {
+   "t": 16.34,
+   "d": 2.43,
+   "quien": "narrador",
+   "texto": "¡Ancho de basto! Ocho a dos arriba Qwen."
+  }
+ ],
+ "carteles": [
+  [
+   3.12,
+   0.63,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   3.75,
+   1.9,
+   "LUZIA NO LO SABE"
+  ],
+  [
+   7.32,
+   2.27,
+   "RETRUCO 3 PUNTOS"
+  ],
+  [
+   9.58,
+   1.3,
+   "VALE CUATRO 4 PUNTOS"
+  ],
+  [
+   12.27,
+   1.37,
+   "TIENE LOS DOS SIETES BRAVOS"
+  ],
+  [
+   14.62,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 8,
+   "B": 2
+  }
+ ]
+}
