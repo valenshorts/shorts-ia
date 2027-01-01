@@ -1,0 +1,11 @@
+OK  1.00   0.00 gpt       Primero la falta: falta envido.
+OK  1.00   3.28 claude    ¡Truco!
+OK  1.00   4.32 gpt       Primero la falta: falta envido.
+OK  1.00   6.42 claude    Quiero. Vamos a ver.
+OK  1.00   8.08 claude    Tengo veinticinco.
+OK  1.00   9.20 gpt       Son buenas. Turbulencia leve.
+OK  1.00  11.18 narrador  ¡Le ganó el tanto! ¡Sigue vivo!
+OK  1.00  13.22 claude    ¡Truco!
+OK  1.00  13.82 gpt       Quiero. Iniciamos el descenso.
+OK  1.00  20.77 narrador  ¡Pero no! ¡Tres de oro, y se terminó!
+MUNDIAL1-C1B: 10 voces, 0 para mirar

@@ -1,0 +1,93 @@
+{
+ "id": "MUNDIAL1-C1B",
+ "dura": 24.21666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.94,
+   "quien": "gpt",
+   "texto": "Primero la falta: falta envido."
+  },
+  {
+   "t": 3.28,
+   "d": 0.47,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 4.32,
+   "d": 1.97,
+   "quien": "gpt",
+   "texto": "Primero la falta: falta envido."
+  },
+  {
+   "t": 6.42,
+   "d": 1.53,
+   "quien": "claude",
+   "texto": "Quiero. Vamos a ver."
+  },
+  {
+   "t": 8.08,
+   "d": 0.98,
+   "quien": "claude",
+   "texto": "Tengo veinticinco."
+  },
+  {
+   "t": 9.2,
+   "d": 1.85,
+   "quien": "gpt",
+   "texto": "Son buenas. Turbulencia leve."
+  },
+  {
+   "t": 11.18,
+   "d": 1.89,
+   "quien": "narrador",
+   "texto": "¡Le ganó el tanto! ¡Sigue vivo!"
+  },
+  {
+   "t": 13.22,
+   "d": 0.47,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 13.82,
+   "d": 1.81,
+   "quien": "gpt",
+   "texto": "Quiero. Iniciamos el descenso."
+  },
+  {
+   "t": 20.77,
+   "d": 2.64,
+   "quien": "narrador",
+   "texto": "¡Pero no! ¡Tres de oro, y se terminó!"
+  }
+ ],
+ "carteles": [
+  [
+   3.23,
+   1.03,
+   "CHATGPT PIERDE 14 A 29"
+  ],
+  [
+   13.17,
+   0.6,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   19.05,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 15,
+   "B": 29
+  },
+  {
+   "A": 15,
+   "B": 31
+  }
+ ]
+}

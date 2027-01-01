@@ -1,0 +1,72 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Primero la falta: falta envido.",
+  "sobre_fondo": 26.0,
+  "sobre_efectos": 26.5
+ },
+ {
+  "t": 3.28,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 31.0,
+  "sobre_efectos": 26.6
+ },
+ {
+  "t": 4.32,
+  "quien": "gpt",
+  "texto": "Primero la falta: falta envido.",
+  "sobre_fondo": 25.1,
+  "sobre_efectos": 28.3
+ },
+ {
+  "t": 6.42,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver.",
+  "sobre_fondo": 25.9,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 8.08,
+  "quien": "claude",
+  "texto": "Tengo veinticinco.",
+  "sobre_fondo": 23.9,
+  "sobre_efectos": 167.7
+ },
+ {
+  "t": 9.2,
+  "quien": "gpt",
+  "texto": "Son buenas. Turbulencia leve.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 11.18,
+  "quien": "narrador",
+  "texto": "¡Le ganó el tanto! ¡Sigue vivo!",
+  "sobre_fondo": 26.8,
+  "sobre_efectos": 28.4
+ },
+ {
+  "t": 13.22,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 30.7,
+  "sobre_efectos": 23.4
+ },
+ {
+  "t": 13.82,
+  "quien": "gpt",
+  "texto": "Quiero. Iniciamos el descenso.",
+  "sobre_fondo": 26.6,
+  "sobre_efectos": 166.8
+ },
+ {
+  "t": 20.77,
+  "quien": "narrador",
+  "texto": "¡Pero no! ¡Tres de oro, y se terminó!",
+  "sobre_fondo": 23.5,
+  "sobre_efectos": 22.3
+ }
+]
