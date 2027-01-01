@@ -48,8 +48,9 @@ class Personaje:
         for lado, s in (("izq", 1), ("der", -1)):
             tr = [self._cil(r, BRAZO, (0, 0, 0), self.cuerpo, 24) for r in (0.046, 0.042)]
             codo = esfera("codo", 0.047, (0, 0, 0), self.cuerpo); gu = esfera("guante", 0.060, (0, 0, 0), self.guante, (1.0, 1.2, 0.7))
-            for o in (*tr, codo, gu): o.parent = self.raiz
-            self.br[lado] = dict(s=s, a=tr[0], b=tr[1], codo=codo, guante=gu)
+            mu = esfera("codo", 0.042, (0, 0, 0), self.cuerpo)          # la punta del antebrazo, redondeada: sin esto se veía un corte plano
+            for o in (*tr, codo, gu, mu): o.parent = self.raiz
+            self.br[lado] = dict(s=s, a=tr[0], b=tr[1], codo=codo, guante=gu, mu=mu)
         self.reposo = dict(izq=((0.165, -0.345, 0.868), "abanico"), der=((-0.215, -0.335, 0.822), "mesa"))
         self._cara()
 
@@ -144,7 +145,7 @@ class Personaje:
         else: raise SystemExit(f"BRAZO: el brazo de {self.k} se mete en la mesa")
         for o, p, q in ((b["a"], H, C), (b["b"], C, M)):
             o.location = (p + q) / 2; o.rotation_euler = (q - p).to_track_quat("Z", "Y").to_euler()
-        b["codo"].location = C
+        b["codo"].location = C; b["mu"].location = M
         R = Euler(rot if rot is not None else (0, 0, 0)).to_matrix(); b["guante"].rotation_euler = rot or (0, 0, 0)
         b["guante"].location = M + R @ Vector((0, -0.045, 0.0)) if pose != "abanico" else M + Vector((-0.040, -0.052, 0.012))
 

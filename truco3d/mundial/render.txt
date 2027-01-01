@@ -1,8 +1,10 @@
-CLIPS="A2_3"
+CLIPS="D2_2 A2_3"
 EPISODIO=guion_prueba2
-PARTES=11
-PLANOS=7
+PARTES=9
+PARTES_D2_2=6
+PLANOS=5
 FONDOS=" "
+TRAMO_D2_2=28.48-38.6
 TRAMO_A2_3=1.5-18.7
 FPSV=60
 FPSA=60
@@ -15,4 +17,4 @@ MUESTRAS_A=8
 LIMPIEZA_A=BALANCED
 ANCHO_F=1280
 MUESTRAS_F=14
-# prueba corta del episodio 2, segunda vuelta: viaje sin cartas en las dos mesas y primeros planos sin la botella atrás del panel. Los fondos son los de la primera (53047340171)
+# prueba corta del episodio 2, tercera vuelta: con lo que encontraron las dos revisiones. Los fondos son los de la primera (53047340171)

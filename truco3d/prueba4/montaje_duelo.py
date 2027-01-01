@@ -458,7 +458,8 @@ def habla_de(s, t):
     return None
 
 def activo_de(s, t):
-    """El que juega ahora: el que habla o tira; si no, al que le toca."""
+    """El que juega ahora: el que habla o tira; si no, al que le toca. Mientras habla el relator, ninguno: "¡se lo ganó por uno!" con el otro iluminado se entiende al revés (31/12)."""
+    if s["tipo"] == "narra": return None
     if s["tipo"] in ("linea", "tira") and s["quien"] in COL and s["quien"] != "narrador":
         return s["quien"]
     return s.get("turno")

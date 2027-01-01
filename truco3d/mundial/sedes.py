@@ -137,6 +137,7 @@ AUSENTE, AUSENTE_XY, MODELOS, SENTADOS, SOLO_LUZ = None, (0.0, 0.0), {}, [], Fal
 
 
 CARTAS = {}          # las cartas de cada mesa
+QUIETO = dict(yaw=0, pitch=0, roll=0, mira=(0, 2))
 
 
 def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0, 0.93, 0.82), cartelito=None, alto=3.6, semilla=77, numeros=True):
@@ -181,7 +182,7 @@ def posar(t, cam=None, quietas=()):
             for h in (o, *o.children_recursive): h.hide_render = i in quietas
     for P, A, s, lado in S0.GENTE:
         d = A.pose(t % 26); d["abre"] = s * 40
-        if A.mesa in quietas: d["izq"], d["der"] = R_["izq_mesa"], R_["der"]
+        if A.mesa in quietas: d.update(izq=R_["izq_mesa"], der=R_["der"], boca=(0, 0.96, 0.15, 0), parp=0, ceja=0.1, ceja_izq=0, frunce=0, entrecierra=0, sorpresa=0, incl=2, giro=0, **QUIETO)
         if cam is not None:
             p = P.raiz.location; f = math.degrees(math.atan2(cam[1] - p.y, cam[0] - p.x) - (0 if s < 0 else math.pi)); f = (f + 180) % 360 - 180; d["abre"] = max(-74, min(74, f * 0.86)) if abs(f) < 150 else math.copysign(40, f)
         for a, l in A.hab:

@@ -145,6 +145,7 @@ def dirigir():
                     fu = "CUATRO" in s["canto"] or "FALTA" in s["canto"]; D.g(j(q), v + 0.35, sorpresa=0.85 if fu else 0.35, ceja=0.8 if fu else 0.45, sonrisa=-0.05 if fu else 0.1); D.g(j(q), v + 1.3, sorpresa=0, ceja=0.2)
                     D.g(q, t1 - 0.1, incl=3.5, ceja=0.3)
                 elif s.get("respuesta") == "no_quiero": D.g(q, v, frunce=0.1, ceja=-0.15, sonrisa=-0.3, lado=-0.5, incl=0.5); D.g(j(q), v + 0.5, sonrisa=0.65, ceja=0.5)
+                elif "son mejores" in (s.get("texto") or "").lower(): D.g(q, v, frunce=0, ceja=0.45, sonrisa=0.5, incl=4); D.g(j(q), v + 0.5, sonrisa=-0.3, ceja=0.15)
                 elif "son_buenas" in s: D.g(q, v, sonrisa=-0.35, ceja=0.1, frunce=0.15); D.g(j(q), v + 0.4, sonrisa=0.6)
                 elif s.get("final"): g = M.EQUIPOS[P["ganador"]][0] == q; D.g(q, v, sonrisa=0.95 if g else -0.2, ceja=0.8 if g else 0.0, frunce=0 if g else 0.35, incl=4 if g else 1)
                 else: D.g(q, v, frunce=0, ceja=0.45, sonrisa=0.35, incl=4)
@@ -190,10 +191,12 @@ def crear_escena(n, hora, fondo, detalle=1.0):
             inv = self.raiz[k].inverted(); iq = inv.to_quaternion()
             if donde == "abanico":
                 off = float(self.slot[c](t)); i = self.plan.MANO[k].index(c); a = math.radians(off * 15); q = Euler((math.radians(68), 0, math.pi)).to_quaternion() @ Quaternion((0, 0, 1), -a)
+                if getattr(self, "cam", "") in ("general", "alta"): q = Euler((0, 0, math.radians(GIRO_AB) * mesa.LADO[k])).to_quaternion() @ q          # en los planos abiertos, el abanico un poco abierto hacia la cámara: de canto parecía una varilla (31/12)
                 return E.AB + Vector((0, 0, -0.085)) + (q @ Vector((0, 1, 0))) * 0.095 + (q @ Vector((0, 0, 1))) * 0.0016 * i, q
             i = self.plan.MANO[k].index(c); s = mesa.LADO[k]
-            if donde == "mazo": return inv @ self.mz, iq @ Euler((math.pi, 0, 0.15)).to_quaternion()
-            if donde == "pila": return inv @ Vector((s * 0.33, 0.03 * s + 0.01 * i, mesa.TAPA + 0.0012 + 0.0011 * i)), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.25 * (i - 1))).to_quaternion()
+            pila = 0.0011 * (5 - 2 * i - (k != self.mov["orden"][0])) if donde == "mazo" else 0          # en el mazo, una arriba de la otra: todas en el mismo lugar se veían negras
+            if donde == "mazo": return inv @ (self.mz + Vector((0, 0, pila))), iq @ Euler((math.pi, 0, 0.15)).to_quaternion()
+            if donde == "pila": return inv @ Vector((s * 0.33, 0.03 * s + 0.01 * i, mesa.TAPA + 0.0012 + 0.0011 * (2 - i))), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.25 * (i - 1))).to_quaternion()
             if donde == "aparte": return inv @ Vector((s * 0.365, 0.02 * s, mesa.TAPA + 0.0010)), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.12)).to_quaternion()
             if donde == "tapada": p, y = mesa.lugar_muestra(k, 0); return inv @ (p + Vector((0, 0, 0.0011 * i))), iq @ Euler((math.pi, 0, y + 0.10 * (i - 1))).to_quaternion()
             p, y = (mesa.lugar_jugada if donde[0] == "mesa" else mesa.lugar_muestra)(k, donde[1]); return inv @ p, iq @ Euler((0, 0, y)).to_quaternion()
@@ -205,6 +208,10 @@ def crear_escena(n, hora, fondo, detalle=1.0):
             if u >= 1: return p1, q1
             if q0.dot(q1) < 0: q1 = -q1
             s_ = suave(u); alto = 0.05 if de == "mazo" else 0.055
+            if de == "pila" and a == "abanico":          # las tres juntas, como un solo taco que se abre: cada una por su lado se atravesaban y una carta se veía mitad dorso, mitad frente (31/12)
+                m = self.plan.MANO[k][1]; (c0, b0), (c1, b1) = self.local(k, de, t, m), self.local(k, a, t, m); b1 = -b1 if b0.dot(b1) < 0 else b1; i0, i1 = b0.inverted(), b1.inverted()
+                g0, g1 = i0 @ q0, i1 @ q1; g1 = -g1 if g0.dot(g1) < 0 else g1; b = b0.slerp(b1, suave(min(1, u * 1.12)))
+                return c0.lerp(c1, s_) + Vector((0, 0, alto * math.sin(math.pi * s_))) + b @ (i0 @ (p0 - c0)).lerp(i1 @ (p1 - c1), s_), b @ g0.slerp(g1, s_)
             return p0.lerp(p1, s_) + Vector((0, 0, alto * math.sin(math.pi * s_))), q0.slerp(q1, suave(min(1, u * 1.12)))
 
         def muneca(self, p, lado, u):
@@ -271,7 +278,7 @@ CAM_FIJA = None                  # para probar encuadres: todas las tomas con es
 def mano_en(t):
     n = 0
     for k, m in MOV.items():
-        if t >= m["t0"] - 1e-6: n = k
+        if t >= m["t0"] - (0.40 if n == 0 else 0) - 1e-6: n = k          # en la primera, un rato antes: la mano tiene que viajar hasta el mazo, no aparecer ahí
     return n
 
 
@@ -287,6 +294,9 @@ if fallas and not os.environ.get("PROBAR_ENCUADRE"): raise SystemExit("INTERFAZ:
 
 def toma(t):
     i = max(j for j, x in enumerate(TOMAS) if t >= x[0] - 1e-6); return i, TOMAS[i]
+
+
+GIRO_AB = float(os.environ.get("GIRO_AB", 21))
 
 
 def despejar(cam):
@@ -498,7 +508,7 @@ def main():
             if os.path.exists(r) and MODO == "actores": continue
             t = f / FPS; _, (_, cam, hora) = toma(t); q = mano_en(t)
             if E is None or (E.n, E.hora) != (q, hora): E = crear_escena(q, hora, False)
-            E.poner(t); mesa.camara(cam); despejar(cam); E.render(r)
+            E.cam = cam; E.poner(t); mesa.camara(cam); despejar(cam); E.render(r)
         print(f"{len(fr)} cuadros en {time.time() - t0:.0f} s", flush=True)
     elif MODO == "retratos":
         import mesa

@@ -25,7 +25,8 @@ def qwen(s, bola, cubo, P):             # rodete negro, flequillo y palito
 def mistral(s, bola, cubo, P):          # bufanda al viento y jopo
     B = mat("bufanda", (0.72, 0.07, 0.08), 0.8); W = mat("raya", (0.95, 0.93, 0.9), 0.8); J = mat("jopo", (0.25, 0.13, 0.05), 0.55)
     o = P(s._toro(0.17, 0.055, (0, -0.47, -0.02), B, n=48)); o.rotation_euler = (R(90), 0, 0); o.scale = (1.25, 1, 1)
-    for x, y, rz in ((0.2, -0.55, -35), (0.36, -0.6, -60)): cubo((x, y, 0.02), (0.055, 0.13, 0.018), B, R(rz)); cubo((x, y, 0.04), (0.056, 0.012, 0.004), W, R(rz))
+    for x, y, rz in ((0.2, -0.55, -35), (0.285, -0.585, -66), (0.36, -0.6, -60)): cubo((x, y, 0.02), (0.055, 0.13, 0.018), B, R(rz))
+    cubo((0.36, -0.6, 0.04), (0.056, 0.012, 0.004), W, R(-60))          # una sola raya
     for th, ln, a in ((150, 0.24, 8), (125, 0.3, 14), (100, 0.34, 18), (75, 0.32, 22), (52, 0.26, 26)):
         x, y = 0.4 * math.cos(R(th)), 0.4 * math.sin(R(th)); dx, dy = math.cos(R(a)), math.sin(R(a)); cono(P, 0.07, ln, (x + dx * ln / 2, y + dy * ln / 2, -0.015), (0, R(90), R(a)), J)
 
