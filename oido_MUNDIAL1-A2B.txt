@@ -1,0 +1,9 @@
+OK  1.00   0.00 claude    ¡Real envido! ¿Y desde ahí qué ves?
+OK  1.00   4.15 claude    Envido.
+OK  1.00   5.00 gpt       Envido. Desde acá veo todo.
+OK  1.00   7.33 claude    ¡Real envido! ¿Y desde ahí qué ves?
+OK  1.00  10.32 gpt       Quiero.
+OK  1.00  10.83 claude    Tengo veintinueve.
+OK  1.00  11.88 gpt       Son buenas. No la vi venir.
+OK  1.00  13.80 narrador  ¡Falcon tenía lo mismo, pero gana el que es mano!
+MUNDIAL1-A2B: 8 voces, 0 para mirar

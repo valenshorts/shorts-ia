@@ -1,0 +1,77 @@
+{
+ "id": "MUNDIAL1-A2B",
+ "dura": 16.65,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.81,
+   "quien": "claude",
+   "texto": "¡Real envido! ¿Y desde ahí qué ves?"
+  },
+  {
+   "t": 4.15,
+   "d": 0.71,
+   "quien": "claude",
+   "texto": "Envido."
+  },
+  {
+   "t": 5.0,
+   "d": 2.2,
+   "quien": "gpt",
+   "texto": "Envido. Desde acá veo todo."
+  },
+  {
+   "t": 7.33,
+   "d": 2.84,
+   "quien": "claude",
+   "texto": "¡Real envido! ¿Y desde ahí qué ves?"
+  },
+  {
+   "t": 10.32,
+   "d": 0.38,
+   "quien": "gpt",
+   "texto": "Quiero."
+  },
+  {
+   "t": 10.83,
+   "d": 0.92,
+   "quien": "claude",
+   "texto": "Tengo veintinueve."
+  },
+  {
+   "t": 11.88,
+   "d": 1.78,
+   "quien": "gpt",
+   "texto": "Son buenas. No la vi venir."
+  },
+  {
+   "t": 13.8,
+   "d": 2.39,
+   "quien": "narrador",
+   "texto": "¡Falcon tenía lo mismo, pero gana el que es mano!"
+  }
+ ],
+ "carteles": [
+  [
+   4.1,
+   0.85,
+   "ENVIDO 2 PUNTOS"
+  ],
+  [
+   4.95,
+   2.33,
+   "FALCON TAMBIÉN TIENE 29"
+  ],
+  [
+   7.28,
+   2.98,
+   "REAL ENVIDO 7 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 31,
+   "B": 25
+  }
+ ]
+}

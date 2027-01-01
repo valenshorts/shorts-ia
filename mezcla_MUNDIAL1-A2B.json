@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "¡Real envido! ¿Y desde ahí qué ves?",
+  "sobre_fondo": 26.5,
+  "sobre_efectos": 28.2
+ },
+ {
+  "t": 4.15,
+  "quien": "claude",
+  "texto": "Envido.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 26.1
+ },
+ {
+  "t": 5.0,
+  "quien": "gpt",
+  "texto": "Envido. Desde acá veo todo.",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 28.5
+ },
+ {
+  "t": 7.33,
+  "quien": "claude",
+  "texto": "¡Real envido! ¿Y desde ahí qué ves?",
+  "sobre_fondo": 24.8,
+  "sobre_efectos": 28.6
+ },
+ {
+  "t": 10.32,
+  "quien": "gpt",
+  "texto": "Quiero.",
+  "sobre_fondo": 25.2,
+  "sobre_efectos": 167.1
+ },
+ {
+  "t": 10.83,
+  "quien": "claude",
+  "texto": "Tengo veintinueve.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 167.1
+ },
+ {
+  "t": 11.88,
+  "quien": "gpt",
+  "texto": "Son buenas. No la vi venir.",
+  "sobre_fondo": 25.9,
+  "sobre_efectos": 18.6
+ },
+ {
+  "t": 13.8,
+  "quien": "narrador",
+  "texto": "¡Falcon tenía lo mismo, pero gana el que es mano!",
+  "sobre_fondo": 24.7,
+  "sobre_efectos": 24.7
+ }
+]
