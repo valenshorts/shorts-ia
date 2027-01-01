@@ -10,6 +10,8 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(AQUI); SR = 48000
 VOZ = dict(relator=-16.0, otro=-17.0)          # cada frase queda a este volumen
 ABAJO = dict(relator=20.0, otro=18.0)          # el fondo entero, tantos dB por debajo de esa frase (20 dB es lo que pide la norma de accesibilidad para voz con fondo)
+def mas_abajo(txt):          # MAS_ABAJO del guion: frases que la segunda revisión (oír con el fondo puesto) entendió peor. Ahí el fondo baja otros tantos dB
+    import importlib; return getattr(importlib.import_module(os.environ["EPISODIO"]), "MAS_ABAJO", {}).get(txt, 0.0) if os.environ.get("EPISODIO") else 0.0
 PICO = 9.0          # ningún golpe del fondo (0,1 s) se acerca a menos de esto de la frase que tapa
 BANDAS = [(250, 700, 9.0), (700, 1800, 11.0), (1800, 4500, 11.0)]          # donde se entienden las palabras: dB que la voz tiene que llevarle al fondo
 AMB_LIBRE, AMB_HABLAN, MUS_LIBRE, MUS_HABLAN, FX_HABLAN = -33.0, -40.0, -27.0, -39.0, -5.0          # LUFS del ambiente y de la música cuando nadie habla / cuando hablan; dB que bajan los efectos
@@ -100,7 +102,7 @@ def mezclar(voz, fx, mus, amb, F):
 
 def faltan(Ev, El, Bv, Bl, f):
     """[(qué, cuántos dB faltan)] de una frase."""
-    a, b, q, _ = f; v = nivel_voz(Ev, a, b); out = [("el fondo", ABAJO[quien(q)] - (v - db(El.media(a, b)))), ("un golpe del fondo", PICO - (v - db(El.ventanas(a, b).max())))]
+    a, b, q, x_ = f; v = nivel_voz(Ev, a, b); out = [("el fondo", ABAJO[quien(q)] + mas_abajo(x_) - (v - db(El.media(a, b)))), ("un golpe del fondo", PICO - (v - db(El.ventanas(a, b).max())))]
     for (lo, hi, pide), V, B in zip(BANDAS, Bv, Bl): w = V.ventanas(a, b); w = w[w > np.percentile(w, 90) * 10 ** -1.5]; out.append((f"el fondo entre {lo} y {hi} Hz", pide - (10 * np.log10(w.mean() + 1e-12) - 10 * np.log10(B.media(a, b) + 1e-12))))
     return out
 

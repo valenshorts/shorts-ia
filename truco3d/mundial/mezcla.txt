@@ -1,2 +1,2 @@
 EPISODIO=guion_ep3
-# segunda revisión del sonido del 3
+# segunda revisión del sonido del 3, con el fondo más bajo en las dos frases que se entendían peor

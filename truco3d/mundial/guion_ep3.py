@@ -78,3 +78,6 @@ ORDEN = [
     ("tablas", 20.0, dict(hasta=3, relato=["Pero no le alcanzó. Claude, Falcon y Meta terminan con tres puntos, y Claude tiene la peor diferencia.", "Falcon y Meta empatan hasta en la diferencia. Pasa Falcon, que le ganó a Meta en la segunda fecha.", "Claude, afuera del Mundial."])),
     ("cruces", 12.0, dict(cartel="SUSCRIBITE", relato=["Los cuartos: Perplexity contra Latam GPT, Grok contra Falcon, Copilot contra la tía LuzIA y Gemini contra ChatGPT.", "Se juegan en el Teatro El Dorado. ¿Quién gana? Dejalo en los comentarios, y suscribite para verlo."])),
 ]
+
+# 1/1: la segunda revisión del sonido las entendió peor con la plaza de fondo: ahí el fondo baja 10 dB más
+MAS_ABAJO = {"¡Truco! ¿Ya lo dije?": 10.0, "Quiero retruco. Tengo la primicia.": 10.0}
