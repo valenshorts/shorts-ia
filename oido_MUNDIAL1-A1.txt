@@ -1,0 +1,7 @@
+OK  1.00   0.00 gpt       ¡Real envido! Esto lo cuento en todos lados.
+OK  1.00   4.47 claude    Envido.
+OK  1.00   5.52 gpt       ¡Real envido! Esto lo cuento en todos lados.
+OK  1.00   8.82 claude    Quiero. Lo tengo calculado.
+OK  1.00  10.73 gpt       Tengo treinta y dos.
+OK  1.00  11.85 narrador  ¡Cayó Claude! ¡Meta fue a la pesca y lo pescó!
+MUNDIAL1-A1: 6 voces, 0 para mirar

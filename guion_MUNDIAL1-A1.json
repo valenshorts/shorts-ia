@@ -1,0 +1,64 @@
+{
+ "id": "MUNDIAL1-A1",
+ "dura": 14.7,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 3.12,
+   "quien": "gpt",
+   "texto": "¡Real envido! Esto lo cuento en todos lados."
+  },
+  {
+   "t": 4.47,
+   "d": 0.72,
+   "quien": "claude",
+   "texto": "Envido."
+  },
+  {
+   "t": 5.52,
+   "d": 3.15,
+   "quien": "gpt",
+   "texto": "¡Real envido! Esto lo cuento en todos lados."
+  },
+  {
+   "t": 8.82,
+   "d": 1.78,
+   "quien": "claude",
+   "texto": "Quiero. Lo tengo calculado."
+  },
+  {
+   "t": 10.73,
+   "d": 0.98,
+   "quien": "gpt",
+   "texto": "Tengo treinta y dos."
+  },
+  {
+   "t": 11.85,
+   "d": 2.75,
+   "quien": "narrador",
+   "texto": "¡Cayó Claude! ¡Meta fue a la pesca y lo pescó!"
+  }
+ ],
+ "carteles": [
+  [
+   4.42,
+   1.05,
+   "CLAUDE TIENE 30"
+  ],
+  [
+   5.47,
+   3.3,
+   "REAL ENVIDO 5 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 17,
+   "B": 22
+  },
+  {
+   "A": 17,
+   "B": 23
+  }
+ ]
+}
