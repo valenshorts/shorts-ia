@@ -1,0 +1,79 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "¿Dormirme? Quiero retruco, bien despierto.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 28.3
+ },
+ {
+  "t": 4.27,
+  "quien": "gpt",
+  "texto": "Arranco con todo. ¿Qué me contestás?",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 20.5
+ },
+ {
+  "t": 6.6,
+  "quien": "claude",
+  "texto": "Uh, qué arranque. Tomá, llevate esa.",
+  "sobre_fondo": 26.8,
+  "sobre_efectos": 21.9
+ },
+ {
+  "t": 10.05,
+  "quien": "gpt",
+  "texto": "Me quedan un diez y un dos. Nada. Que se asuste solo.",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 165.3
+ },
+ {
+  "t": 13.97,
+  "quien": "gpt",
+  "texto": "¡Truco! Gané la primera, no te duermas.",
+  "sobre_fondo": 27.7,
+  "sobre_efectos": 31.8
+ },
+ {
+  "t": 16.82,
+  "quien": "claude",
+  "texto": "¿Dormirme? Quiero retruco, bien despierto.",
+  "sobre_fondo": 24.5,
+  "sobre_efectos": 30.0
+ },
+ {
+  "t": 19.9,
+  "quien": "gpt",
+  "texto": "Quiero. A ver si tenés algo.",
+  "sobre_fondo": 25.9,
+  "sobre_efectos": 166.8
+ },
+ {
+  "t": 21.8,
+  "quien": "gpt",
+  "texto": "Ahí va. ¿Con qué le pegás?",
+  "sobre_fondo": 26.7,
+  "sobre_efectos": 19.4
+ },
+ {
+  "t": 23.63,
+  "quien": "claude",
+  "texto": "Ahí tenés el algo. Saludá a la señora.",
+  "sobre_fondo": 27.5,
+  "sobre_efectos": 20.8
+ },
+ {
+  "t": 26.32,
+  "quien": "claude",
+  "texto": "Y de postre, este regalito.",
+  "sobre_fondo": 27.5,
+  "sobre_efectos": 20.1
+ },
+ {
+  "t": 28.22,
+  "quien": "gpt",
+  "texto": "Ya sé que me lo vas a cobrar.",
+  "sobre_fondo": 27.0,
+  "sobre_efectos": 19.3
+ }
+]

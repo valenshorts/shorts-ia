@@ -1,0 +1,12 @@
+OK  1.00   0.00 claude    ¿Dormirme? Quiero retruco, bien despierto.
+OK  1.00   4.27 gpt       Arranco con todo. ¿Qué me contestás?
+OK  1.00   6.60 claude    Uh, qué arranque. Tomá, llevate esa.
+OK  1.00  10.05 gpt       Me quedan un diez y un dos. Nada. Que se asuste solo.
+OK  1.00  13.97 gpt       ¡Truco! Gané la primera, no te duermas.
+OK  1.00  16.82 claude    ¿Dormirme? Quiero retruco, bien despierto.
+OK  1.00  19.90 gpt       Quiero. A ver si tenés algo.
+OK  1.00  21.80 gpt       Ahí va. ¿Con qué le pegás?
+OK  1.00  23.63 claude    Ahí tenés el algo. Saludá a la señora.
+OK  1.00  26.32 claude    Y de postre, este regalito.
+OK  1.00  28.22 gpt       Ya sé que me lo vas a cobrar.
+HAIKU1-M1: 11 voces, 0 para mirar

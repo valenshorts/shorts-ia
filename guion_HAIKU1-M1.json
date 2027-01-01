@@ -1,0 +1,95 @@
+{
+ "id": "HAIKU1-M1",
+ "dura": 32.71666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.91,
+   "quien": "claude",
+   "texto": "¿Dormirme? Quiero retruco, bien despierto."
+  },
+  {
+   "t": 4.27,
+   "d": 2.2,
+   "quien": "gpt",
+   "texto": "Arranco con todo. ¿Qué me contestás?"
+  },
+  {
+   "t": 6.6,
+   "d": 3.01,
+   "quien": "claude",
+   "texto": "Uh, qué arranque. Tomá, llevate esa."
+  },
+  {
+   "t": 10.05,
+   "d": 3.77,
+   "quien": "gpt",
+   "texto": "Me quedan un diez y un dos. Nada. Que se asuste solo."
+  },
+  {
+   "t": 13.97,
+   "d": 2.71,
+   "quien": "gpt",
+   "texto": "¡Truco! Gané la primera, no te duermas."
+  },
+  {
+   "t": 16.82,
+   "d": 2.94,
+   "quien": "claude",
+   "texto": "¿Dormirme? Quiero retruco, bien despierto."
+  },
+  {
+   "t": 19.9,
+   "d": 1.76,
+   "quien": "gpt",
+   "texto": "Quiero. A ver si tenés algo."
+  },
+  {
+   "t": 21.8,
+   "d": 1.7,
+   "quien": "gpt",
+   "texto": "Ahí va. ¿Con qué le pegás?"
+  },
+  {
+   "t": 23.63,
+   "d": 2.25,
+   "quien": "claude",
+   "texto": "Ahí tenés el algo. Saludá a la señora."
+  },
+  {
+   "t": 26.32,
+   "d": 1.77,
+   "quien": "claude",
+   "texto": "Y de postre, este regalito."
+  },
+  {
+   "t": 28.22,
+   "d": 1.5,
+   "quien": "gpt",
+   "texto": "Ya sé que me lo vas a cobrar."
+  }
+ ],
+ "carteles": [
+  [
+   4.22,
+   2.33,
+   "HAIKU 5.5 NO LO SABE"
+  ],
+  [
+   13.92,
+   2.85,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   16.77,
+   3.08,
+   "RETRUCO 3 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 3,
+   "B": 0
+  }
+ ]
+}
