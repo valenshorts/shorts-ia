@@ -1,17 +1,18 @@
-CLIPS="D2_2 A2_3"
+CLIPS="A2_3"
 EPISODIO=guion_prueba2
-PARTES=10
-PLANOS=6
-TRAMO_D2_2=28.3-38.6
+PARTES=11
+PLANOS=7
+FONDOS=" "
 TRAMO_A2_3=1.5-18.7
 FPSV=60
 FPSA=60
 LAZO=48
 FPS_LAZO=12
 ANCHO_P=1408
-MUESTRAS_P=14
+MUESTRAS_P=12
 ANCHO_A=1408
-MUESTRAS_A=12
+MUESTRAS_A=8
+LIMPIEZA_A=BALANCED
 ANCHO_F=1280
-MUESTRAS_F=16
-# prueba corta del episodio 2: 60 cuadros de verdad, cámara de la mesa 8 a la 2
+MUESTRAS_F=14
+# prueba corta del episodio 2, segunda vuelta: viaje sin cartas en las dos mesas y primeros planos sin la botella atrás del panel. Los fondos son los de la primera (53047340171)

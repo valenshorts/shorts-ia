@@ -289,6 +289,14 @@ def toma(t):
     i = max(j for j, x in enumerate(TOMAS) if t >= x[0] - 1e-6); return i, TOMAS[i]
 
 
+def despejar(cam):
+    """En los primeros planos, la botella y el vaso quedan justo atrás de las cartas del rival en el panel y asoma solo la tapita: ahí no van (31/12)."""
+    import bpy, mesa
+    for g in bpy.data.objects:
+        if g.name.split(".")[0] in ("botella", "vaso") and g.type == "EMPTY" and abs(g.matrix_world.translation.x) < mesa.R and abs(g.matrix_world.translation.y) < 1:
+            for h in g.children_recursive: h.hide_render = cam in ("claude", "gpt")
+
+
 # ---------------------------------------------------------------- montaje
 def base(nf):
     """Fondo + jugadores de ese cuadro, con la cámara empujando despacio."""
@@ -490,7 +498,7 @@ def main():
             if os.path.exists(r) and MODO == "actores": continue
             t = f / FPS; _, (_, cam, hora) = toma(t); q = mano_en(t)
             if E is None or (E.n, E.hora) != (q, hora): E = crear_escena(q, hora, False)
-            E.poner(t); mesa.camara(cam); E.render(r)
+            E.poner(t); mesa.camara(cam); despejar(cam); E.render(r)
         print(f"{len(fr)} cuadros en {time.time() - t0:.0f} s", flush=True)
     elif MODO == "retratos":
         import mesa

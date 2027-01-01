@@ -136,6 +136,9 @@ def sillas_modelo(estilo):
 AUSENTE, AUSENTE_XY, MODELOS, SENTADOS, SOLO_LUZ = None, (0.0, 0.0), {}, [], False          # la mesa del partido, cuando la arma el motor (sede_motor.py)
 
 
+CARTAS = {}          # las cartas de cada mesa
+
+
 def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0, 0.93, 0.82), cartelito=None, alto=3.6, semilla=77, numeros=True):
     """Las mesas con sus dos jugadores. mesas = [(uno, dos, (x, y))]. Cada mesa queda fija en su lugar. None = asiento vacío, sin cartas."""
     import escena1v1 as E
@@ -144,7 +147,7 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
     rng = np.random.default_rng(semilla); Z = S0.fichas(); Z.FUENTE = LETRA          # 31/12 (Valentín): "toda la misma letra en todo", también el nombre en la cara
     for f_ in Z.FICHAS.values(): f_["tam"] = min(0.150, 0.74 / max(5, len(f_["nombre"])) * 1.55) if not f_.get("vt") else f_["tam"]; f_["vt"] = True
     global SENTADOS
-    SENTADOS = [tuple(m[:2]) for m in mesas]; S0.GENTE.clear(); lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; T._mat.clear()
+    SENTADOS = [tuple(m[:2]) for m in mesas]; S0.GENTE.clear(); CARTAS.clear(); lento, Z.Personaje._cil = Z.Personaje._cil, S0.cil_rapido; T._mat.clear()
     ag = agua(); si = sillas_modelo(estilo_silla); modelos = [estilo_mesa, ag, *si.values()]
     MODELOS.update(mesa=estilo_mesa, agua=ag, sillas=si, numeros=numeros, cartelito=None)
     for i, (uno, dos, xy) in enumerate(mesas):
@@ -157,8 +160,9 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
         mazo = ["1e", "1b", "7e", "7o", "3e", "3b", "2o", "2c", "12e", "11b", "10o", "6c", "5e", "4b", "3o", "12c", "2e", "7c", "11o", "1c"]; rng.shuffle(mazo); tir = int(rng.integers(0, 4))
         for lado, k in (("claude", uno), ("gpt", dos)) if i != AUSENTE and uno else ():
             loc = (xy[0] + T.LADO[lado] * T.R, xy[1], 0); P = Z.Personaje("m_" + k, loc, T.YAW[lado]); A = Actor(k, 11 + 7 * i + (lado == "gpt"), 30.0); raiz = Matrix.Translation(loc) @ Matrix.Rotation(T.YAW[lado], 4, "Z"); n = max(1, 3 - (tir + (lado == "gpt")) // 2)
-            for j in range(n): o = T.carta(str(mazo.pop())); q, r = E.pose_abanico(j, n); o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
-            for j in range(3 - n): o = T.carta(str(mazo.pop())); q, y = T.lugar_jugada(lado, j); o.location = q + Vector((*xy, 0)); o.rotation_euler = (0, 0, y)
+            A.mesa = i
+            for j in range(n): o = T.carta(str(mazo.pop())); CARTAS.setdefault(i, []).append(o); q, r = E.pose_abanico(j, n); o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
+            for j in range(3 - n): o = T.carta(str(mazo.pop())); CARTAS.setdefault(i, []).append(o); q, y = T.lugar_jugada(lado, j); o.location = q + Vector((*xy, 0)); o.rotation_euler = (0, 0, y)
             r = np.random.default_rng(50 + 13 * i + (lado == "gpt")); t = r.uniform(0.2, 1.0); A.hab = []; u = 0
             while t < 27: A.mirar(t, ("rival", "cartas", "mesa", "rival")[(u + i + (lado == "gpt")) % 4]); A.gesto(t, ceja=r.uniform(0, 0.6), sonrisa=r.choice([-0.3, 0.15, 0.45, 0.8]), incl=r.uniform(1, 6)); t += r.uniform(1.3, 2.6); u += 1
             t = r.uniform(0.3, 3.0)
@@ -169,14 +173,19 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
     Z.Personaje._cil = lento; S0.posar_gente(0.5)
 
 
-def posar(t, cam=None):
-    """Un instante de todas las mesas. Con cam, cada uno abre la cara hacia la cámara, sin dejar de jugar."""
+def posar(t, cam=None, quietas=()):
+    """Un instante de todas las mesas. Con cam, cada uno abre la cara hacia la cámara, sin dejar de jugar. quietas = mesas entre una mano y otra: manos apoyadas, sin cartas, callados."""
+    from escena1v1 import REPOSO as R_
+    for i, L in CARTAS.items():
+        for o in L:
+            for h in (o, *o.children_recursive): h.hide_render = i in quietas
     for P, A, s, lado in S0.GENTE:
         d = A.pose(t % 26); d["abre"] = s * 40
+        if A.mesa in quietas: d["izq"], d["der"] = R_["izq_mesa"], R_["der"]
         if cam is not None:
             p = P.raiz.location; f = math.degrees(math.atan2(cam[1] - p.y, cam[0] - p.x) - (0 if s < 0 else math.pi)); f = (f + 180) % 360 - 180; d["abre"] = max(-74, min(74, f * 0.86)) if abs(f) < 150 else math.copysign(40, f)
         for a, l in A.hab:
-            if a <= t % 26 < a + l: d["boca"] = (0.25 + 0.55 * abs(math.sin(t * 11)), 1, 0.1, 0)
+            if a <= t % 26 < a + l and A.mesa not in quietas: d["boca"] = (0.25 + 0.55 * abs(math.sin(t * 11)), 1, 0.1, 0)
         P.posar(d)
     for P, A in MIRONES: d = A.pose(t % 26); d["izq"] = (Vector((0.150, -0.235, 0.640)), "mesa", (0, 0, -0.1)); d["der"] = (Vector((-0.150, -0.235, 0.640)), "mesa", (0, 0, 0.1)); P.posar(d)
 

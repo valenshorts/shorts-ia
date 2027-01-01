@@ -171,6 +171,7 @@ def piezas(R):
                 q, L = 0.35, []
                 for tx in p["rel"]: dv = voz_relato(tx)[1]; L.append((q, dv, tx)); q += dv + 0.22
                 p["rel"] = L; p["d"] = d = round(max(d if tipo != "plano" else 0, q + 0.25) * FPS) / FPS
+        if p.get("viaje") and out and out[-1]["tipo"] == "mano": p["antes"] = (out[-1]["x"], round(out[-1]["d"] * FPS))
         out.append(p); t += d
     return out, t
 
@@ -217,7 +218,17 @@ def con_viaje(im, p, u):
     a, b = p["viaje"]; k = min(int(u * FPS + 1e-6), int(V_DUR * FPS)); r = f"{R}/planos/viaje_{a + 1}_{b + 1}_{k:04d}.jpg"
     if _vj[0] != r:
         import montaje1v1 as V1; j = Image.open(r).convert("RGB").resize((W, H), Image.LANCZOS); j = V1.brillo(j); _vj[:] = r, Image.fromarray(np.clip(np.asarray(j, float) * V1.VIN, 0, 255).astype(np.uint8)).convert("RGBA")          # el mismo acabado que las manos
-    v = _vj[1]; z = ease((u - V_DUR + 0.05) / 0.28); return v.copy() if z <= 0 else Image.blend(v, im, z)
+    v = _vj[1]; z = ease((u - V_DUR + 0.05) / 0.28)
+    if u < ENTRA and p.get("antes"): return Image.blend(ultimo(*p["antes"]), v, ease((u + 1 / FPS) / ENTRA))          # sale fundida de lo último que se vio de la otra mesa
+    return v.copy() if z <= 0 else Image.blend(v, im, z)
+
+
+ENTRA, _ult = 0.30, {}
+def ultimo(x, n):
+    """El último cuadro que se vio de una mano (el n), entero."""
+    if x not in _ult:
+        b = sp.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(0, n - 12) / FPS:.4f}", "-i", f"{R}/{x}.mp4", "-frames:v", "11", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout; _ult[x] = Image.frombytes("RGB", (W, H), b[-W * H * 3:]).convert("RGBA")
+    return _ult[x]
 
 
 _np = {}

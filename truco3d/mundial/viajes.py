@@ -33,7 +33,7 @@ def render(sal, i, n):
         r = os.path.abspath(f"{sal}/{k}_{f:04d}.jpg"); t = f / FPS
         if os.path.exists(r): continue
         if k == "entrada": p, a, l = S.recorrido(sede, t); S.posar(t, p); S.momento(sede, t); S.poner_cam(p, a, l)
-        else: x, y = (int(z) - 1 for z in k.split("_")[1:]); S.momento(sede, 6.0); p, a, l = S.traslado(sede, x, y, f / int(DUR * FPS)); S.posar(6 + t, p); S.poner_cam(p, a, l)
+        else: x, y = (int(z) - 1 for z in k.split("_")[1:]); S.momento(sede, 6.0); p, a, l = S.traslado(sede, x, y, f / int(DUR * FPS)); S.posar(6 + t, p, (x, y)); S.poner_cam(p, a, l)
         if sede == "cancha": __import__("hinchada").despejar(bpy.context.scene.camera)
         bpy.context.scene.render.filepath = r; bpy.ops.render.render(write_still=True)
     print(len(L), "cuadros")
