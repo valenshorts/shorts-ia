@@ -1,0 +1,10 @@
+OK  1.00   0.00 gpt       Pará. Falta envido, querido.
+OK  1.00   3.33 claude    ¡Truco!
+OK  1.00   3.97 gpt       Pará. Falta envido, querido.
+OK  1.00   6.12 claude    Quiero.
+OK  1.00   6.70 narrador  No tiene nada, pero ya no le queda otra.
+OK  1.00   9.13 claude    Tengo seis.
+OK  1.00  10.12 gpt       Veintidós son mejores.
+OK  1.00  11.50 claude    Eso no estaba en mis cálculos.
+OK  1.00  13.57 narrador  ¡Se terminó! ¡Perdió Claude!
+MUNDIAL1-A1B: 9 voces, 0 para mirar

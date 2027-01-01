@@ -1,0 +1,65 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido, querido.",
+  "sobre_fondo": 26.1,
+  "sobre_efectos": 26.7
+ },
+ {
+  "t": 3.33,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 30.6,
+  "sobre_efectos": 26.6
+ },
+ {
+  "t": 3.97,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido, querido.",
+  "sobre_fondo": 25.3,
+  "sobre_efectos": 28.5
+ },
+ {
+  "t": 6.12,
+  "quien": "claude",
+  "texto": "Quiero.",
+  "sobre_fondo": 25.6,
+  "sobre_efectos": 167.9
+ },
+ {
+  "t": 6.7,
+  "quien": "narrador",
+  "texto": "No tiene nada, pero ya no le queda otra.",
+  "sobre_fondo": 24.3,
+  "sobre_efectos": 166.6
+ },
+ {
+  "t": 9.13,
+  "quien": "claude",
+  "texto": "Tengo seis.",
+  "sobre_fondo": 26.7,
+  "sobre_efectos": 167.2
+ },
+ {
+  "t": 10.12,
+  "quien": "gpt",
+  "texto": "Veintidós son mejores.",
+  "sobre_fondo": 24.2,
+  "sobre_efectos": 166.8
+ },
+ {
+  "t": 11.5,
+  "quien": "claude",
+  "texto": "Eso no estaba en mis cálculos.",
+  "sobre_fondo": 26.0,
+  "sobre_efectos": 19.5
+ },
+ {
+  "t": 13.57,
+  "quien": "narrador",
+  "texto": "¡Se terminó! ¡Perdió Claude!",
+  "sobre_fondo": 25.1,
+  "sobre_efectos": 23.2
+ }
+]

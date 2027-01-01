@@ -1,0 +1,78 @@
+{
+ "id": "MUNDIAL1-A1B",
+ "dura": 16.416666666666664,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.98,
+   "quien": "gpt",
+   "texto": "Pará. Falta envido, querido."
+  },
+  {
+   "t": 3.33,
+   "d": 0.49,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 3.97,
+   "d": 2.01,
+   "quien": "gpt",
+   "texto": "Pará. Falta envido, querido."
+  },
+  {
+   "t": 6.12,
+   "d": 0.44,
+   "quien": "claude",
+   "texto": "Quiero."
+  },
+  {
+   "t": 6.7,
+   "d": 2.29,
+   "quien": "narrador",
+   "texto": "No tiene nada, pero ya no le queda otra."
+  },
+  {
+   "t": 9.13,
+   "d": 0.84,
+   "quien": "claude",
+   "texto": "Tengo seis."
+  },
+  {
+   "t": 10.12,
+   "d": 1.25,
+   "quien": "gpt",
+   "texto": "Veintidós son mejores."
+  },
+  {
+   "t": 11.5,
+   "d": 1.92,
+   "quien": "claude",
+   "texto": "Eso no estaba en mis cálculos."
+  },
+  {
+   "t": 13.57,
+   "d": 1.68,
+   "quien": "narrador",
+   "texto": "¡Se terminó! ¡Perdió Claude!"
+  }
+ ],
+ "carteles": [
+  [
+   3.28,
+   0.63,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   3.92,
+   2.15,
+   "META AI NO LO SABE"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 22,
+   "B": 30
+  }
+ ]
+}
