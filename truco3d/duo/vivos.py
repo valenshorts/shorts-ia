@@ -157,16 +157,16 @@ def base(nf):
         x = np.asarray(im, float) / 255; x = np.clip(x, 0, 1) ** 1.75 * 1.04; g_ = x.mean(2, keepdims=True); im = Image.fromarray((np.clip(g_ + (x - g_) * 1.25, 0, 1) * 255).astype(np.uint8))
     else: im = V.brillo(im)
     g = p.get("golpe")
-    if g is not None and AHORA["o"] >= g and p["tipo"] == "remate": e = AHORA["o"] - g; z += 0.10 * math.exp(-e / 0.10) + 0.05 * M.ease(e / 0.12); dx, dy = 14 * math.sin(e * 60) * math.exp(-e / 0.12), 12 * math.cos(e * 52) * math.exp(-e / 0.12)
+    if g is not None and AHORA["o"] >= g and p["tipo"] == "remate": e = AHORA["o"] - g; z += 0.10 * math.exp(-e / 0.10) + (0.05 if C.get("camara") == "muestra" else 0.03) * M.ease(e / 0.12); dx, dy = 14 * math.sin(e * 60) * math.exp(-e / 0.12), 12 * math.cos(e * 52) * math.exp(-e / 0.12)
     s = p["s"]
     if s and s.get("canto") and not s.get("respuesta") and p["tipo"] == "mano": z += 0.06 * math.exp(-u / 0.10)
     return Image.fromarray(np.clip(np.asarray(M.zoom(im, z, 0.5, 0.45, dx=dx, dy=dy), float) * V.VIN, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
 def acerca(p, u):
-    if p["tipo"] == "mas" and P[P.index(p) - 1]["tipo"] == "remate" and p["cam"] == CERCA: return 1.09
+    if p["tipo"] == "mas" and P[P.index(p) - 1]["tipo"] == "remate" and p["cam"] == CERCA: return 1.09 if C.get("camara") == "muestra" else 1.03
     c = p["cam"] or ""
-    return (1.04 if c.startswith("cerca") else 1.0) + (0 if c.startswith("cerca") and p["tipo"] != "remate" else 0.035 * u)
+    return (1.04 if c.startswith("cerca") and C.get("camara") == "muestra" else 1.0) + (0 if c.startswith("cerca") and p["tipo"] != "remate" else 0.035 * u)
 
 
 X.base = base; X.acerca = lambda t: 1.0
@@ -177,7 +177,9 @@ def texto_grande(d, cx, y, lineas, tam, col, ancho, borde=9, e=1.0, paso=0.98):
     """Renglones del mismo tamaño, el mayor que entra. Devuelve dónde terminan."""
     while max(d.textlength(l, font=M.fuente("silkb", tam)) for l in lineas) > ancho: tam -= 2
     e = min(e, (ancho - 4) / max(d.textlength(l, font=M.fuente("silkb", tam)) for l in lineas))          # el rebote no se sale del ancho
-    for i, l in enumerate(lineas): f = M.fuente("silkb", max(8, int(tam * e))); M.texto_borde(d, (cx - d.textlength(l, font=f) / 2, y + i * tam * paso - (f.size - tam) / 2), l, f, (col[i] if isinstance(col, list) else col)[:3] + (255,), borde=borde)
+    f = M.fuente("silkb", max(8, int(tam * e)))
+    for b in (borde, 0):          # primero todos los bordes y después todas las letras: el borde de un renglón no muerde las letras del de arriba
+        for i, l in enumerate(lineas): M.texto_borde(d, (cx - d.textlength(l, font=f) / 2, y + i * tam * paso - (f.size - tam) / 2), l, f, (col[i] if isinstance(col, list) else col)[:3] + (255,), borde=b, sombra=bool(b))
     return y + len(lineas) * tam * paso
 
 
@@ -264,18 +266,18 @@ def relato(im, o):
     """El relato de Valentín: su etiqueta y palabra por palabra, con el reloj del short."""
     for s, o0, x, d_v in VOZ:
         if s["tipo"] != "narra" or not o0 <= o < o0 + d_v + 0.12: continue
-        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); f = M.fuente("vt", 78); ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if (AHORA["pj"][0]["cam"] or "").startswith("cerca") else M.medidas(N_MANO)["ysub"]) - 72 * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
+        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); cer = (AHORA["pj"][0]["cam"] or "").startswith("cerca"); f = M.fuente("vt", 66 if cer else 78); k_ = 61 if cer else 72; ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if cer else M.medidas(N_MANO)["ysub"]) - k_ * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
         d.ellipse((x_ - 32, y - 33, x_ - 12, y - 13), fill=(255, 70, 70), outline=(0, 0, 0), width=3); M.texto_borde(d, (x_, y - 42), et, g, (255, 224, 110, 255), borde=4)
         for l in ls:
             v = " ".join(l[:max(0, n)]); n -= len(l)
             if v: M.texto_borde(d, (M.CX_SUBT - d.textlength(" ".join(l), font=f) / 2, y), v, f, (255, 255, 255, 255), borde=4)
-            y += 72
+            y += k_
 
 
 def hud_cerca(im, s, pts):
     """De cerca las cartas se ven en la mesa: quedan solo la libreta y de quién es cada fila."""
     ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); M.anotador(ov, pts); d = ImageDraw.Draw(ov); f = M.fuente("silkb", 46); a, b = GANA, OTRO[GANA]
-    for k, y in ((a, 598), (b, 1056)) if C.get("camara") == "muestra" else ((a, 636), (b, 1122)): n = M.CORTO[k]; M.texto_borde(d, (868 - d.textlength(n, font=f), y), n, f, M.COL[k] + (255,), borde=5)
+    for k, y in ((a, 598), (b, 1056)) if C.get("camara") == "muestra" else ((a, 588), (b, 1032)): n = M.CORTO[k]; M.texto_borde(d, (868 - d.textlength(n, font=f), y), n, f, M.COL[k] + (255,), borde=5)
     im.alpha_composite(ov)
 
 
@@ -302,7 +304,10 @@ def cuadro(i):
         cer = p["cam"] == CERCA
         if cer:
             im = base(0); hud_cerca(im, s, s["pts"])
-            if "i" in s: M.subt(im, s, t, y1=1636)
+            if "i" in s:
+                v_ = M.TAM_SUBT; M.__dict__["TAM_SUBT"] = (66, 66)          # un poco más chico, para no tapar las cartas de la fila de abajo
+                try: M.subt(im, s, t, y1=1636)
+                finally: M.__dict__["TAM_SUBT"] = v_
         X.toma = lambda t_, c=camara(p, j): (0, (0.0, c, hora)); tj = t
         if s and s["tipo"] == "tira": tj = max(t, min(s["t_tiro"] + s["d_vuelo"] + 0.001, s["t1"] - 0.01)) if t >= s["t_tiro"] + s["d_vuelo"] - 0.02 else t
         try: im = im if cer else X.cuadro(tj * M.FPS).convert("RGBA")
@@ -465,20 +470,27 @@ def main():
     elif MODO == "sonido": sonido(f"{SAL}/{ID}.wav"); print("OK", DUR)
     elif MODO == "montar":
         controlar(); sale = f"{SAL}/{ID}.mp4"; sonido(sale + ".wav"); e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", sale + ".wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; ga = -14.5 - float(e.rsplit("I:", 1)[1].split()[0])
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-i", sale + ".wav", "-map", "0:v", "-map", "1:a", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.76:level=false", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sale], stdin=subprocess.PIPE)
+        for op in (["-aac_pns", "0"], ["-aac_pns", "0", "-aac_coder", "fast"], ["-aac_pns", "0", "-b:a", "320k"]):          # el codificador puede inventar picos (+5 dB) al comprimir: se mide ya comprimido y, si se pasa, se prueba otro modo
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sale + ".wav", "-af", f"volume={ga:.2f}dB,alimiter=limit=0.76:level=false", "-c:a", "aac", "-b:a", "192k", *op, sale + ".m4a"], check=True)
+            pico = float(subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", sale + ".m4a", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("Peak:", 1)[1].split()[0])
+            if pico <= -1: break
+        assert pico <= -0.5, f"{ID}: el sonido satura al comprimir, pico {pico} dB"
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.FPS), "-i", "-", "-i", sale + ".m4a", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", sale], stdin=subprocess.PIPE)
         import multiprocessing as mp
         with mp.get_context("fork").Pool(os.cpu_count() or 2) as pool:          # un cuadro por núcleo, en orden
             for b in pool.imap(_bytes, range(len(LINEA)), chunksize=12): ff.stdin.write(b)
-        ff.stdin.close(); assert ff.wait() == 0; os.remove(sale + ".wav"); print("OK", sale, f"{DUR:.1f} s")
+        ff.stdin.close(); assert ff.wait() == 0; os.remove(sale + ".wav"); os.remove(sale + ".m4a"); print("OK", sale, f"{DUR:.1f} s")
     elif MODO == "portada":
         r = f"{SAL}/f/fondo_{hora}_{q_p}" + ("_00.jpg" if SALON else ".png"); r = r if os.path.exists(r) else f"{SAL}/f/fondo_{hora}_{QUIEN}" + ("_00.jpg" if SALON else ".png"); f0 = Image.open(r).convert("RGB"); W, H = f0.size; w, a_ = W / 1.435, H / 1.435
         im = f0.resize((1080, 1920), Image.LANCZOS, box=((W - w) / 2, (H - a_) * 0.47, (W + w) / 2, (H - a_) * 0.47 + a_)); c = Image.open(f"{SAL}/p/{ID}.png").convert("RGBA"); im.paste(c, (0, 0), c)
         m = Image.new("L", (1, 1920), 0); [m.putpixel((0, y), int(255 * min(1, max(0, (y - 1040) / 190)))) for y in range(1920)]; im.paste(Image.new("RGB", im.size, (22, 18, 34)), (0, 0), m.resize(im.size)); im = im.convert("RGBA"); cs = C.get("portada_cartas", (C.get("secreto") or {}).get("cartas", [])); d = ImageDraw.Draw(im); y = 1240
+        R_ = []
         for tx, col in zip(C["portada"], ((255, 255, 255), (255, 212, 48))):
             for z in range(240, 40, -2):
                 f = M.fuente("vt", z)
                 if f.getlength(tx) <= 900: break
-            d.text((540, y), tx, font=f, fill=col, anchor="ma", stroke_width=12, stroke_fill=(14, 11, 22)); y += int(f.size * 0.86)
+            d.text((540, y), tx, font=f, fill=col, anchor="ma", stroke_width=12, stroke_fill=(14, 11, 22)); R_.append((y, tx, f, col)); y += int(f.size * 0.92)
+        for y, tx, f, col in R_: d.text((540, y), tx, font=f, fill=col, anchor="ma")          # las letras arriba de todos los bordes
         for k, c in enumerate(cs): naipe(im, c, (860 if q_p == "gpt" else 220) + (k - (len(cs) - 1) / 2) * 150, 1010, 290, (-9 if q_p == "gpt" else 9) + 8 * (k - (len(cs) - 1) / 2) * -1)
         im.convert("RGB").save(f"{SAL}/{ID}.jpg", quality=93)
 
