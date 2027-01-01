@@ -1301,8 +1301,7 @@
     "youtube_id": "nv4JG6fC-FQ",
     "date": "2026-12-31",
     "style": "manual",
-    "publish_at": "2026-12-31T22:00:00Z",
-    "comment_pending": true
+    "publish_at": "2026-12-31T22:00:00Z"
   },
   "224": {
     "title": "La chinche te chupa la sangre en tu colchón y coge a puñaladas",
@@ -1358,6 +1357,14 @@
     "date": "2027-01-02",
     "style": "manual",
     "publish_at": "2027-01-02T12:30:00Z",
+    "comment_pending": true
+  },
+  "230": {
+    "title": "El elefante caga 150 kilos por día y le tiene miedo a las abejas",
+    "youtube_id": "xqRuBaKB51Y",
+    "date": "2027-01-02",
+    "style": "manual",
+    "publish_at": "2027-01-02T15:00:00Z",
     "comment_pending": true
   }
 }
