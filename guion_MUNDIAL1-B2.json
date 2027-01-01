@@ -1,0 +1,103 @@
+{
+ "id": "MUNDIAL1-B2",
+ "dura": 21.650000000000002,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 0.94,
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 2.3,
+   "d": 0.85,
+   "quien": "claude",
+   "texto": "Envido."
+  },
+  {
+   "t": 3.35,
+   "d": 1.23,
+   "quien": "gpt",
+   "texto": "No quiero, vecina."
+  },
+  {
+   "t": 4.72,
+   "d": 0.7,
+   "quien": "claude",
+   "texto": "¡Y el truco!"
+  },
+  {
+   "t": 5.55,
+   "d": 1.21,
+   "quien": "gpt",
+   "texto": "Quiero, eso sí."
+  },
+  {
+   "t": 7.58,
+   "d": 2.09,
+   "quien": "gpt",
+   "texto": "Quiero retruco. Prendo el fuego."
+  },
+  {
+   "t": 9.82,
+   "d": 2.15,
+   "quien": "claude",
+   "texto": "Quiero, que tengo los ruleros puestos."
+  },
+  {
+   "t": 14.75,
+   "d": 0.97,
+   "quien": "claude",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 15.87,
+   "d": 1.38,
+   "quien": "gpt",
+   "texto": "Quiero, pase nomás."
+  },
+  {
+   "t": 19.06,
+   "d": 2.09,
+   "quien": "narrador",
+   "texto": "¡Ancho de espada! ¡Se la quedó el Vecino!"
+  }
+ ],
+ "carteles": [
+  [
+   2.25,
+   1.05,
+   "ALEXA NO LO SABE"
+  ],
+  [
+   4.67,
+   0.83,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   7.53,
+   2.23,
+   "RETRUCO 3 PUNTOS"
+  ],
+  [
+   14.7,
+   1.12,
+   "VALE CUATRO 4 PUNTOS"
+  ],
+  [
+   17.33,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 16,
+   "B": 17
+  },
+  {
+   "A": 16,
+   "B": 21
+  }
+ ]
+}
