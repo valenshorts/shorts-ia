@@ -1,0 +1,8 @@
+OK  1.00   0.00 gpt       ¡Truco! Ahora sí, a jugarla de verdad.
+OK  1.00   4.03 claude    Envido. Ya le tomé el gustito.
+OK  1.00   6.52 gpt       No quiero, con uno no te alcanza.
+OK  0.93   8.97 claude    Goteando se llena, pibe.   => Voteándose llena, pibe.
+OK  1.00  10.67 gpt       Te cierro la canilla.
+OK  1.00  12.08 gpt       ¡Truco! Ahora sí, a jugarla de verdad.
+OK  1.00  14.93 claude    No quiero. Jugala solo, que yo descanso.
+HAIKU1-M6: 7 voces, 0 para mirar

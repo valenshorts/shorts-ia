@@ -1,0 +1,70 @@
+{
+ "id": "HAIKU1-M6",
+ "dura": 20.633333333333336,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.68,
+   "quien": "gpt",
+   "texto": "¡Truco! Ahora sí, a jugarla de verdad."
+  },
+  {
+   "t": 4.03,
+   "d": 2.35,
+   "quien": "claude",
+   "texto": "Envido. Ya le tomé el gustito."
+  },
+  {
+   "t": 6.52,
+   "d": 2.3,
+   "quien": "gpt",
+   "texto": "No quiero, con uno no te alcanza."
+  },
+  {
+   "t": 8.97,
+   "d": 1.55,
+   "quien": "claude",
+   "texto": "Goteando se llena, pibe."
+  },
+  {
+   "t": 10.67,
+   "d": 0.98,
+   "quien": "gpt",
+   "texto": "Te cierro la canilla."
+  },
+  {
+   "t": 12.08,
+   "d": 2.71,
+   "quien": "gpt",
+   "texto": "¡Truco! Ahora sí, a jugarla de verdad."
+  },
+  {
+   "t": 14.93,
+   "d": 2.71,
+   "quien": "claude",
+   "texto": "No quiero. Jugala solo, que yo descanso."
+  }
+ ],
+ "carteles": [
+  [
+   3.98,
+   2.48,
+   "SONNET 5.6 NO LO SABE"
+  ],
+  [
+   12.03,
+   2.85,
+   "TRUCO 2 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 10,
+   "B": 5
+  },
+  {
+   "A": 10,
+   "B": 6
+  }
+ ]
+}

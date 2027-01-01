@@ -1,0 +1,51 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Truco! Ahora sí, a jugarla de verdad.",
+  "sobre_fondo": 24.7,
+  "sobre_efectos": 28.1
+ },
+ {
+  "t": 4.03,
+  "quien": "claude",
+  "texto": "Envido. Ya le tomé el gustito.",
+  "sobre_fondo": 26.1,
+  "sobre_efectos": 31.1
+ },
+ {
+  "t": 6.52,
+  "quien": "gpt",
+  "texto": "No quiero, con uno no te alcanza.",
+  "sobre_fondo": 26.3,
+  "sobre_efectos": 166.8
+ },
+ {
+  "t": 8.97,
+  "quien": "claude",
+  "texto": "Goteando se llena, pibe.",
+  "sobre_fondo": 28.1,
+  "sobre_efectos": 18.8
+ },
+ {
+  "t": 10.67,
+  "quien": "gpt",
+  "texto": "Te cierro la canilla.",
+  "sobre_fondo": 26.2,
+  "sobre_efectos": 17.6
+ },
+ {
+  "t": 12.08,
+  "quien": "gpt",
+  "texto": "¡Truco! Ahora sí, a jugarla de verdad.",
+  "sobre_fondo": 27.8,
+  "sobre_efectos": 29.9
+ },
+ {
+  "t": 14.93,
+  "quien": "claude",
+  "texto": "No quiero. Jugala solo, que yo descanso.",
+  "sobre_fondo": 25.6,
+  "sobre_efectos": 20.5
+ }
+]
