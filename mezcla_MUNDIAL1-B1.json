@@ -1,0 +1,51 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Real envido!",
+  "sobre_fondo": 26.5,
+  "sobre_efectos": 25.6
+ },
+ {
+  "t": 2.73,
+  "quien": "claude",
+  "texto": "Envido.",
+  "sobre_fondo": 28.4,
+  "sobre_efectos": 26.8
+ },
+ {
+  "t": 3.78,
+  "quien": "gpt",
+  "texto": "¡Real envido!",
+  "sobre_fondo": 25.3,
+  "sobre_efectos": 27.3
+ },
+ {
+  "t": 5.33,
+  "quien": "claude",
+  "texto": "Quiero.",
+  "sobre_fondo": 27.6,
+  "sobre_efectos": 168.4
+ },
+ {
+  "t": 5.92,
+  "quien": "claude",
+  "texto": "Tengo veintinueve.",
+  "sobre_fondo": 24.9,
+  "sobre_efectos": 167.0
+ },
+ {
+  "t": 7.18,
+  "quien": "gpt",
+  "texto": "¡Treinta! ¡A casa!",
+  "sobre_fondo": 22.9,
+  "sobre_efectos": 17.9
+ },
+ {
+  "t": 8.68,
+  "quien": "narrador",
+  "texto": "¡Se lo ganó por uno!",
+  "sobre_fondo": 22.7,
+  "sobre_efectos": 21.5
+ }
+]

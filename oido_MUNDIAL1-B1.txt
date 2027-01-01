@@ -1,0 +1,8 @@
+OK  1.00   0.00 gpt       ¡Real envido!
+OK  1.00   2.73 claude    Envido.
+OK  1.00   3.78 gpt       ¡Real envido!
+OK  1.00   5.33 claude    Quiero.
+OK  1.00   5.92 claude    Tengo veintinueve.
+OK  1.00   7.18 gpt       ¡Treinta! ¡A casa!
+OK  0.94   8.68 narrador  ¡Se lo ganó por uno!   => Si, lo gano por uno.
+MUNDIAL1-B1: 7 voces, 0 para mirar

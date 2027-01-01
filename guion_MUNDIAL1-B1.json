@@ -1,0 +1,70 @@
+{
+ "id": "MUNDIAL1-B1",
+ "dura": 11.533333333333333,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.39,
+   "quien": "gpt",
+   "texto": "¡Real envido!"
+  },
+  {
+   "t": 2.73,
+   "d": 0.69,
+   "quien": "claude",
+   "texto": "Envido."
+  },
+  {
+   "t": 3.78,
+   "d": 1.42,
+   "quien": "gpt",
+   "texto": "¡Real envido!"
+  },
+  {
+   "t": 5.33,
+   "d": 0.45,
+   "quien": "claude",
+   "texto": "Quiero."
+  },
+  {
+   "t": 5.92,
+   "d": 1.13,
+   "quien": "claude",
+   "texto": "Tengo veintinueve."
+  },
+  {
+   "t": 7.18,
+   "d": 1.36,
+   "quien": "gpt",
+   "texto": "¡Treinta! ¡A casa!"
+  },
+  {
+   "t": 8.68,
+   "d": 1.08,
+   "quien": "narrador",
+   "texto": "¡Se lo ganó por uno!"
+  }
+ ],
+ "carteles": [
+  [
+   2.68,
+   1.05,
+   "DEEPSEEK TIENE 29"
+  ],
+  [
+   3.73,
+   1.55,
+   "REAL ENVIDO 5 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 0,
+   "B": 5
+  },
+  {
+   "A": 0,
+   "B": 6
+  }
+ ]
+}
