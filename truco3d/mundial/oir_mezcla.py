@@ -31,11 +31,15 @@ for f in [f"{K}/sonidos/sedes/{s}.ogg"] + sorted(f"{K}/sonidos/sedes/{x}" for x 
 # 1 ------------------------------------------------ que se entienda cada palabra
 from faster_whisper import WhisperModel
 M = WhisperModel(os.environ.get("MODELO", "medium"), device="cpu", compute_type="int8"); X, V = leer("/tmp/m.m4a"), leer(W[:-4] + ".voz.wav"); PISTA = "Truco argentino: envido, real envido, falta envido, quiero retruco, vale cuatro, al mazo. ChatGPT, Copilot, Claude, Meta, DeepSeek, Grok, Alexa, Latam GPT, Siri, Kimi, Gemini, Mistral, Qwen, LuzIA, Perplexity, Falcon."
+V2 = W[:-4] + ".voz.wav"; sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", V2, "-c:a", "aac", "-b:a", "160k", "/tmp/v.m4a"], check=True); VC = leer("/tmp/v.m4a")          # la voz sola, comprimida igual que la mezcla: si no, se culpa al fondo de lo que hace la compresión
 def oye(x, a, b): return " ".join(z.text.strip() for z in M.transcribe(np.concatenate([np.zeros(3200, np.float32), x[int(max(0, a - 0.06) * 16000):int((b + 0.12) * 16000)], np.zeros(6400, np.float32)]), language="es", beam_size=5, initial_prompt=PISTA)[0])
 n = 0
 for a, b, q, tx in fr:
     o = oye(X, a, b); r = igual(tx, o)
     if r >= 0.95: n += 1; continue
-    o2 = oye(V, a, b); r2 = igual(tx, o2); malo = r < r2 - 0.06; print(f"{'TAPA' if malo else 'igual'}  {a:7.1f}  con fondo {r:.2f}  sin fondo {r2:.2f}  {q}: {tx}  =>  {o}  |  {o2}", flush=True)
+    o2 = oye(V, a, b); r2 = igual(tx, o2); malo = r < r2 - 0.06
+    if malo:          # una sola escucha de una frase de dos segundos baila: se repite con cinco cortes distintos, con y sin fondo, y deciden las medianas
+        C = [(0.0, 0.0), (0.06, 0.10), (0.12, 0.0), (0.0, 0.15), (0.14, 0.18)]; c, d = ([igual(tx, oye(x, a - i, b + j)) for i, j in C] for x in (X, VC)); print(f"REPITE  {a:7.1f}  con fondo {[round(v, 2) for v in c]}  sin fondo {[round(v, 2) for v in d]}"); r, r2 = float(np.median(c)), float(np.median(d)); malo = r < r2 - 0.06
+    print(f"{'TAPA' if malo else 'igual'}  {a:7.1f}  con fondo {r:.2f}  sin fondo {r2:.2f}  {q}: {tx}  =>  {o}  |  {o2}", flush=True)
     if malo: MAL.append(f"{a:7.1f} s  con el fondo se entiende peor ({r:.2f} contra {r2:.2f}): {tx} => {o}")
 print(f"PALABRAS  {n} de {len(fr)} frases salen exactas con el fondo puesto"); print("SEGUNDA REVISIÓN:", len(MAL), "para corregir"); [print("  ", x) for x in MAL]; sys.exit(bool(MAL))
