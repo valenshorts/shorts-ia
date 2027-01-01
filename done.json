@@ -1308,8 +1308,7 @@
     "youtube_id": "0HMdglJrgaM",
     "date": "2026-12-31",
     "style": "manual",
-    "publish_at": "2027-01-01T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2027-01-01T00:30:00Z"
   },
   "225": {
     "title": "El bonobo arregla todas las peleas cogiendo y mandan las hembras",
@@ -1365,6 +1364,14 @@
     "date": "2027-01-02",
     "style": "manual",
     "publish_at": "2027-01-02T15:00:00Z",
+    "comment_pending": true
+  },
+  "231": {
+    "title": "El lobo marino copó el puerto de Mar del Plata: cientos y todos machos",
+    "youtube_id": "Pb1HgnYqb2s",
+    "date": "2027-01-02",
+    "style": "manual",
+    "publish_at": "2027-01-02T17:30:00Z",
     "comment_pending": true
   }
 }
