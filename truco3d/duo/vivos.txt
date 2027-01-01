@@ -1,5 +1,5 @@
 # Qué shorts vivos se hacen (truco3d/duo/vivos.py). Cambiar esto y subirlo lanza el workflow. Con DE se rehace solo el montaje.
-TANDA=tanda2b
-IDS="MUNDIAL1-C2 HAIKU1-M1 MUNDIAL1-D2 MUNDIAL1-A1"
+TANDA=tanda2c
+IDS="MUNDIAL1-B2 MUNDIAL1-C1B MUNDIAL1-A2B MUNDIAL1-A2 MUNDIAL1-D1 MUNDIAL1-A1 MUNDIAL1-C2B"
 PARTES=9
 DE="53056839883"
