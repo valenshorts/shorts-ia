@@ -2,11 +2,25 @@
   "_nota": "Lo que está programado a mano en TikTok (hora AR). Lo mantiene canal.py tt marcar/borrar.",
   "programados": [
     {
+      "cuando": "01/01 17:30",
+      "carpeta": "pollo_mike_nuevo",
+      "id": "261",
+      "titulo": "Mike, el pollo que vivió un año y medio sin cabeza (papel nuevo)",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "01/01 19:00",
       "carpeta": "cucaracha_nueva",
       "id": "247",
       "titulo": "La cucaracha vive una semana sin cabeza (papel nuevo)",
       "anotado": "2026-12-26"
+    },
+    {
+      "cuando": "01/01 21:30",
+      "carpeta": "camello",
+      "id": "287",
+      "titulo": "El camello no guarda agua en la joroba y eso rosa no es la lengua",
+      "anotado": "2027-01-01"
     },
     {
       "cuando": "02/01 13:00",
