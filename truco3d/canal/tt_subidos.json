@@ -253,5 +253,120 @@
     "modo": "programado_studio",
     "programado_para": "2027-01-03T19:30:00Z",
     "fecha": "2026-12-29T21:07:00Z"
+  },
+  "MUNDIAL1-C1": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-03T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-C2": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-04T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "HAIKU1-M1": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-04T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-D2": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-04T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-A1": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-05T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "HAIKU1-M3": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-05T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-B2": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-05T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-D2C": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-06T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "HAIKU1-M5": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-06T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-C1B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-06T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-A1B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-07T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "HAIKU1-M6": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-07T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-A2": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-07T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-D1": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-08T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-C2B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-08T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-B1B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-08T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-A2B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-09T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "HAIKU1-M9": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-09T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-B1": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-09T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-D2B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-10T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-B2B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-10T19:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-D1B": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-10T23:30:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
+  },
+  "MUNDIAL1-A1C": {
+    "modo": "programado_studio",
+    "programado_para": "2027-01-11T15:00:00Z",
+    "fecha": "2027-01-01T17:33:12Z"
   }
 }
