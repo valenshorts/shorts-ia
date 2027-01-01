@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "Envido. Callaste mucho con ese cinco.",
+  "sobre_fondo": 25.1,
+  "sobre_efectos": 28.4
+ },
+ {
+  "t": 4.83,
+  "quien": "claude",
+  "texto": "Envido. Callaste mucho con ese cinco.",
+  "sobre_fondo": 27.0,
+  "sobre_efectos": 30.4
+ },
+ {
+  "t": 7.8,
+  "quien": "gpt",
+  "texto": "Si arrugo, le queda uno solo. Voy, y a rezar.",
+  "sobre_fondo": 25.4,
+  "sobre_efectos": 165.3
+ },
+ {
+  "t": 11.47,
+  "quien": "gpt",
+  "texto": "Quiero. A ver qué mostrás.",
+  "sobre_fondo": 27.9,
+  "sobre_efectos": 167.0
+ },
+ {
+  "t": 13.1,
+  "quien": "gpt",
+  "texto": "Tengo veintitrés.",
+  "sobre_fondo": 29.1,
+  "sobre_efectos": 167.7
+ },
+ {
+  "t": 14.27,
+  "quien": "claude",
+  "texto": "Veintisiete son mejores.",
+  "sobre_fondo": 26.2,
+  "sobre_efectos": 18.8
+ }
+]

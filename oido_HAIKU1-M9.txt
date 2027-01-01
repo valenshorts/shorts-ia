@@ -1,0 +1,7 @@
+OK  1.00   0.00 claude    Envido. Callaste mucho con ese cinco.
+OK  1.00   4.83 claude    Envido. Callaste mucho con ese cinco.
+OK  0.98   7.80 gpt       Si arrugo, le queda uno solo. Voy, y a rezar.
+OK  1.00  11.47 gpt       Quiero. A ver qué mostrás.
+OK  1.00  13.10 gpt       Tengo veintitrés.
+OK  1.00  14.27 claude    Veintisiete son mejores.
+HAIKU1-M9: 6 voces, 0 para mirar

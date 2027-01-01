@@ -1,0 +1,60 @@
+{
+ "id": "HAIKU1-M9",
+ "dura": 18.933333333333334,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.79,
+   "quien": "claude",
+   "texto": "Envido. Callaste mucho con ese cinco."
+  },
+  {
+   "t": 4.83,
+   "d": 2.82,
+   "quien": "claude",
+   "texto": "Envido. Callaste mucho con ese cinco."
+  },
+  {
+   "t": 7.8,
+   "d": 3.53,
+   "quien": "gpt",
+   "texto": "Si arrugo, le queda uno solo. Voy, y a rezar."
+  },
+  {
+   "t": 11.47,
+   "d": 1.5,
+   "quien": "gpt",
+   "texto": "Quiero. A ver qué mostrás."
+  },
+  {
+   "t": 13.1,
+   "d": 1.03,
+   "quien": "gpt",
+   "texto": "Tengo veintitrés."
+  },
+  {
+   "t": 14.27,
+   "d": 1.68,
+   "quien": "claude",
+   "texto": "Veintisiete son mejores."
+  }
+ ],
+ "carteles": [
+  [
+   4.78,
+   2.97,
+   "ENVIDO PARA GANAR TODO"
+  ],
+  [
+   7.75,
+   3.67,
+   "HAIKU 5.5 TIENE 23"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 15,
+   "B": 8
+  }
+ ]
+}
