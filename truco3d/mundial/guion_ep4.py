@@ -71,3 +71,7 @@ ORDEN = [
     ("mano", "Q1_23", {}), ("mano", "Q1_24", {}), ("mano", "Q2_24", {}), ("mano", "Q3_26", {}), ("mano", "Q1_26", {}), ("mano", "Q1_27", {}), ("mano", "Q2_27", {}), ("mano", "Q2_28", {}), ("mano", "Q4_29", {}), ("mano", "Q4_30", {}), ("mano", "Q4_31", {}),
     ("cruces", 13.0, dict(fase=5, cartel="SUSCRIBITE", relato=["Las semifinales: Latam GPT contra Copilot, y Grok contra Gemini.", "Se juegan en un estadio, con miles de personas. ¿Quién llega a la final? Comentalo, y suscribite para verlo."])),
 ]
+
+
+# 1/1: la segunda revisión del sonido la entendió peor con el teatro de fondo: ahí el fondo baja más
+MAS_ABAJO = {"Falta envido. Ya encargué la pizza.": 18.0}

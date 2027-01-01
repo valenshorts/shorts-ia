@@ -1,2 +1,2 @@
 EPISODIO=guion_ep4
-# segunda revisión del sonido de cuartos
+# segunda revisión del sonido de cuartos: una frase con menos fondo
