@@ -1,0 +1,51 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 27.3,
+  "sobre_efectos": 24.5
+ },
+ {
+  "t": 2.47,
+  "quien": "gpt",
+  "texto": "¡Truco! Hoy hay luna llena.",
+  "sobre_fondo": 26.5,
+  "sobre_efectos": 30.4
+ },
+ {
+  "t": 4.65,
+  "quien": "claude",
+  "texto": "Quiero. ¿Qué me preguntaste?",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 166.5
+ },
+ {
+  "t": 7.37,
+  "quien": "claude",
+  "texto": "Quiero retruco.",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 22.8
+ },
+ {
+  "t": 8.35,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 24.5,
+  "sobre_efectos": 24.9
+ },
+ {
+  "t": 9.65,
+  "quien": "claude",
+  "texto": "Quiero. Creo que quise.",
+  "sobre_fondo": 24.0,
+  "sobre_efectos": 165.9
+ },
+ {
+  "t": 15.26,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada en la última!",
+  "sobre_fondo": 24.0,
+  "sobre_efectos": 14.3
+ }
+]

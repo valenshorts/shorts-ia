@@ -1,0 +1,8 @@
+OK  1.00   0.00 gpt       ¡Quiero vale cuatro!
+OK  1.00   2.47 gpt       ¡Truco! Hoy hay luna llena.
+OK  1.00   4.65 claude    Quiero. ¿Qué me preguntaste?
+OK  1.00   7.37 claude    Quiero retruco.
+OK  1.00   8.35 gpt       ¡Quiero vale cuatro!
+OK  1.00   9.65 claude    Quiero. Creo que quise.
+OK  1.00  15.26 narrador  ¡El ancho de espada en la última!
+MUNDIAL1-C2: 7 voces, 0 para mirar
