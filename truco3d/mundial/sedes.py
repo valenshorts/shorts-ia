@@ -172,6 +172,18 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
         x, y = xy; e1, e2 = luz_mesa; luz("l_mesa", "AREA", (x, y - 0.4, alto), e1, color, 1.0, a=(x, y, 0.9)).visible_glossy = False; o_ = luz("charco", "SPOT", (x, y, alto + 0.6), e1 * 2.2, (1.0, 0.82, 0.55), 0.12, a=(x, y, 0.0)); o_.data.spot_size = math.radians(48); o_.data.spot_blend = 0.55; o_.visible_glossy = False; luz("l_cara", "AREA", (x, y - 2.4, 2.6), e2, (1.0, 0.95, 0.90), 1.4, a=(x, y, 1.2)).visible_glossy = False
     for m in modelos: m.location.z -= 60; m.hide_render = True
     Z.Personaje._cil = lento; S0.posar_gente(0.5)
+    sin_sol()
+
+
+def sin_sol():
+    """El sol del club entra por las ventanas y pega en la cancha, las mesas y los cuerpos, pero no en las caras: una franja de sol encima cambia el color del personaje y tapa el gesto."""
+    sol = bpy.data.objects.get("sol")
+    if not sol: return
+    c = bpy.data.collections.get("sin_sol") or bpy.data.collections.new("sin_sol"); sol.light_linking.receiver_collection = c
+    for r in [o for o in bpy.data.objects if o.type == "EMPTY" and o.name.startswith("cab_")]:
+        for o in r.children_recursive:
+            if o.type != "EMPTY" and o.name not in c.objects: c.objects.link(o)
+    for x in c.collection_objects: x.light_linking.link_state = "EXCLUDE"
 
 
 def posar(t, cam=None, quietas=()):

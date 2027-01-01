@@ -193,7 +193,7 @@ def mazo(xy=(-0.36, -0.52), giro=0.15, n=28):
 def lugar_muestra(k, j):
     """Las cartas del tanto ("N en mesa"): a la izquierda de su dueño, separadas y a la vista."""
     s = LADO[k]
-    return Vector((s * (0.135 + 0.215 * j), -s * 0.305, TAPA + 0.0008)), YAW[k] + math.pi + math.radians(2 - 5 * j)
+    return Vector((s * (0.112 + 0.212 * j), -s * 0.305, TAPA + 0.0008)), YAW[k] + math.pi + math.radians(2 - 5 * j)
 
 
 def camara(nombre):

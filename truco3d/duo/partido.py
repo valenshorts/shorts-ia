@@ -176,6 +176,7 @@ def crear_escena(n, hora, fondo, detalle=1.0):
             r0 = (m or next(iter(MOV.values()), dict(reparte="claude")))["reparte"]          # antes de repartir, el mazo ya está del lado del que va a repartir
             if r0 == "gpt":
                 for o in [o for o in bpy.data.objects if o.name.startswith("carta_dorso")]: o.location.x = -o.location.x
+            if os.environ.get("SEDE") == "club": __import__("sedes").sin_sol()
             self.mz = Vector(((-0.36 if r0 == "claude" else 0.36), -0.52, mesa.TAPA + 0.031))
             # lugar en el abanico: se acomoda suave cuando sale una carta
             self.slot = {}
@@ -198,7 +199,7 @@ def crear_escena(n, hora, fondo, detalle=1.0):
             pila = 0.0011 * (5 - 2 * i - (k != self.mov["orden"][0])) if donde == "mazo" else 0          # en el mazo, una arriba de la otra: todas en el mismo lugar se veían negras
             if donde == "mazo": return inv @ (self.mz + Vector((0, 0, pila))), iq @ Euler((math.pi, 0, 0.15)).to_quaternion()
             if donde == "pila": return inv @ Vector((s * 0.33, 0.03 * s + 0.01 * i, mesa.TAPA + 0.0012 + 0.0011 * (2 - i))), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.25 * (i - 1))).to_quaternion()
-            if donde == "aparte": return inv @ Vector((s * 0.365, 0.02 * s, mesa.TAPA + 0.0010)), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.12)).to_quaternion()
+            if donde == "aparte": return inv @ Vector((s * 0.342, 0.055, mesa.TAPA + 0.0010)), iq @ Euler((math.pi, 0, mesa.YAW[k] + 0.12)).to_quaternion()
             if donde == "tapada": p, y = mesa.lugar_muestra(k, 0); return inv @ (p + Vector((0, 0, 0.0011 * i))), iq @ Euler((math.pi, 0, y + 0.10 * (i - 1))).to_quaternion()
             p, y = (mesa.lugar_jugada if donde[0] == "mesa" else mesa.lugar_muestra)(k, donde[1]); return inv @ p, iq @ Euler((0, 0, y)).to_quaternion()
 
@@ -227,6 +228,7 @@ def crear_escena(n, hora, fondo, detalle=1.0):
                 mez = lambda a, b, u: (a[0].lerp(b[0], suave(u)), a[1] if suave(u) < 0.45 else b[1], a[2].lerp(b[2], suave(u)))
                 if m:
                     cs = self.plan.MANO[k]; sube = m["sube"]
+                    if any(x[3] == ("muestra", 1) and t >= x[0] for c in cs for x in m["cartas"][c]): mesa_i = (mesa_i[0] + Vector((-0.01, 0.075, 0)), mesa_i[1], mesa_i[2])          # con dos cartas del tanto en la mesa, la mano se apoya más cerca del cuerpo y no las tapa
                     # el que reparte: la mano del lado de la cámara va al mazo y larga las cartas
                     if m["reparte"] == k:
                         lado = "der" if k == "claude" else "izq"; mzl = self.raiz[k].inverted() @ self.mz; w, r = self.muneca(mzl, lado, 1.0); w = w + Vector((0, 0.0, 0.012)); t0 = m["t0"]; fin = t0 + B_REP + PASO * 6

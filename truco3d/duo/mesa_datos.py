@@ -14,6 +14,6 @@ def donde(mov, k, cartas):
     out, s = [], LADO[k]
     for c in cartas:
         d = mov["cartas"][c][-1][3]
-        if d[0] == "muestra": out.append((s * (0.135 + 0.215 * d[1]), -s * 0.305, YAW[k] + math.pi + math.radians(2 - 5 * d[1])))
+        if d[0] == "muestra": out.append((s * (0.112 + 0.212 * d[1]), -s * 0.305, YAW[k] + math.pi + math.radians(2 - 5 * d[1])))
         elif d[0] == "mesa": out.append((s * 0.135, (1 - d[1]) * 0.150, YAW[k] + math.pi + math.radians((d[1] - 1) * 4 + 1.5)))
     return out
