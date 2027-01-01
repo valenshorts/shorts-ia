@@ -1,0 +1,60 @@
+{
+ "id": "MUNDIAL1-D2C",
+ "dura": 13.466666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.5,
+   "quien": "gpt",
+   "texto": "Envido. Bajito, que duermen."
+  },
+  {
+   "t": 3.85,
+   "d": 2.53,
+   "quien": "gpt",
+   "texto": "Envido. Bajito, que duermen."
+  },
+  {
+   "t": 6.52,
+   "d": 0.47,
+   "quien": "claude",
+   "texto": "Quiero."
+  },
+  {
+   "t": 7.47,
+   "d": 1.13,
+   "quien": "claude",
+   "texto": "Tengo veintiséis."
+  },
+  {
+   "t": 8.73,
+   "d": 1.75,
+   "quien": "gpt",
+   "texto": "Treinta son mejores, mi vida."
+  },
+  {
+   "t": 10.62,
+   "d": 1.4,
+   "quien": "narrador",
+   "texto": "¡La tía lo dio vuelta!"
+  }
+ ],
+ "carteles": [
+  [
+   3.8,
+   2.67,
+   "28 A 28: DEFINE TODO"
+  ],
+  [
+   6.47,
+   0.95,
+   "QWEN TIENE 26"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 28,
+   "B": 30
+  }
+ ]
+}

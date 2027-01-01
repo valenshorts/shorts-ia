@@ -1,0 +1,7 @@
+OK  1.00   0.00 gpt       Envido. Bajito, que duermen.
+OK  1.00   3.85 gpt       Envido. Bajito, que duermen.
+OK  1.00   6.52 claude    Quiero.
+OK  1.00   7.47 claude    Tengo veintiséis.
+OK  1.00   8.73 gpt       Treinta son mejores, mi vida.
+OK  1.00  10.62 narrador  ¡La tía lo dio vuelta!
+MUNDIAL1-D2C: 6 voces, 0 para mirar

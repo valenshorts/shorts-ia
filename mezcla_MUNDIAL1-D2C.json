@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Envido. Bajito, que duermen.",
+  "sobre_fondo": 26.1,
+  "sobre_efectos": 27.5
+ },
+ {
+  "t": 3.85,
+  "quien": "gpt",
+  "texto": "Envido. Bajito, que duermen.",
+  "sobre_fondo": 25.1,
+  "sobre_efectos": 31.1
+ },
+ {
+  "t": 6.52,
+  "quien": "claude",
+  "texto": "Quiero.",
+  "sobre_fondo": 27.7,
+  "sobre_efectos": 168.5
+ },
+ {
+  "t": 7.47,
+  "quien": "claude",
+  "texto": "Tengo veintiséis.",
+  "sobre_fondo": 24.6,
+  "sobre_efectos": 167.0
+ },
+ {
+  "t": 8.73,
+  "quien": "gpt",
+  "texto": "Treinta son mejores, mi vida.",
+  "sobre_fondo": 23.8,
+  "sobre_efectos": 18.8
+ },
+ {
+  "t": 10.62,
+  "quien": "narrador",
+  "texto": "¡La tía lo dio vuelta!",
+  "sobre_fondo": 22.9,
+  "sobre_efectos": 22.6
+ }
+]
