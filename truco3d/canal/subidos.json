@@ -532,5 +532,98 @@
     "en_lista": true,
     "comentado": false,
     "miniatura": "dd0fb5c4320e"
+  },
+  "MUNDIAL1-B2": {
+    "youtube_id": "cEmb5q2seRk",
+    "publish_at": "2027-01-05T23:30:00Z",
+    "titulo": "TRUCO! Le cantó todo junto",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "e5539272efae",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-D2C": {
+    "youtube_id": "DZ6otBSkbFg",
+    "publish_at": "2027-01-06T15:00:00Z",
+    "titulo": "TRUCO! 28 iguales y la última mano",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "d70096c3028b",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "HAIKU1-M5": {
+    "youtube_id": "GpXsnTKTpC4",
+    "publish_at": "2027-01-06T19:30:00Z",
+    "titulo": "TRUCO! ¿Y si tiene el ancho?",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "8e8cbf64883c"
+  },
+  "MUNDIAL1-C1B": {
+    "youtube_id": "tZ2E3moh5vw",
+    "publish_at": "2027-01-06T23:30:00Z",
+    "titulo": "TRUCO! ChatGPT se la jugó 14 a 29",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "af1868574fb1",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-A1B": {
+    "youtube_id": "uLNDQ1iJTEw",
+    "publish_at": "2027-01-07T15:00:00Z",
+    "titulo": "TRUCO! Claude quiso la falta con seis",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "0cd871119a27",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "HAIKU1-M6": {
+    "youtube_id": "jXbAWPCO-Tg",
+    "publish_at": "2027-01-07T19:30:00Z",
+    "titulo": "TRUCO! Truco con puro humo",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "c5a87df891bd"
+  },
+  "MUNDIAL1-A2": {
+    "youtube_id": "DqBMyR4zNVk",
+    "publish_at": "2027-01-07T23:30:00Z",
+    "titulo": "TRUCO! Vale cuatro y se fue al mazo",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "ef48b4506362",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-D1": {
+    "youtube_id": "3LnYTr9EZF4",
+    "publish_at": "2027-01-08T15:00:00Z",
+    "titulo": "TRUCO! Cantó envido con cero",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "b8488fb5a280",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
+  },
+  "MUNDIAL1-C2B": {
+    "youtube_id": "T_g-d7Fy-wU",
+    "publish_at": "2027-01-08T19:30:00Z",
+    "titulo": "TRUCO! Falta envido con cuatro",
+    "en_lista": true,
+    "comentado": false,
+    "miniatura": "d8ae9513c54c",
+    "listas_ok": [
+      "Mundial de Truco de IAs"
+    ]
   }
 }
