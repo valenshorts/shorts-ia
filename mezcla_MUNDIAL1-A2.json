@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 27.2,
+  "sobre_efectos": 23.8
+ },
+ {
+  "t": 2.3,
+  "quien": "gpt",
+  "texto": "¡Truco! Te vi desde arriba.",
+  "sobre_fondo": 27.5,
+  "sobre_efectos": 29.3
+ },
+ {
+  "t": 4.03,
+  "quien": "claude",
+  "texto": "Quiero retruco. ¿Tenés fuentes?",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 28.3
+ },
+ {
+  "t": 6.15,
+  "quien": "gpt",
+  "texto": "Quiero.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 167.1
+ },
+ {
+  "t": 9.02,
+  "quien": "gpt",
+  "texto": "¡Quiero vale cuatro!",
+  "sobre_fondo": 26.6,
+  "sobre_efectos": 23.6
+ },
+ {
+  "t": 10.13,
+  "quien": "claude",
+  "texto": "Quiero. ¿Será cierto?",
+  "sobre_fondo": 24.8,
+  "sobre_efectos": 166.6
+ },
+ {
+  "t": 13.68,
+  "quien": "claude",
+  "texto": "Me voy al mazo. Consultá otra fuente.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 19.1
+ },
+ {
+  "t": 16.03,
+  "quien": "narrador",
+  "texto": "¡Se fue! Cinco a cero para el Halcón.",
+  "sobre_fondo": 24.0,
+  "sobre_efectos": 24.1
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "id": "MUNDIAL1-A2",
+ "dura": 18.883333333333336,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 0.94,
+   "quien": "gpt",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 2.3,
+   "d": 1.6,
+   "quien": "gpt",
+   "texto": "¡Truco! Te vi desde arriba."
+  },
+  {
+   "t": 4.03,
+   "d": 1.97,
+   "quien": "claude",
+   "texto": "Quiero retruco. ¿Tenés fuentes?"
+  },
+  {
+   "t": 6.15,
+   "d": 0.38,
+   "quien": "gpt",
+   "texto": "Quiero."
+  },
+  {
+   "t": 9.02,
+   "d": 0.97,
+   "quien": "gpt",
+   "texto": "¡Quiero vale cuatro!"
+  },
+  {
+   "t": 10.13,
+   "d": 1.74,
+   "quien": "claude",
+   "texto": "Quiero. ¿Será cierto?"
+  },
+  {
+   "t": 13.68,
+   "d": 2.21,
+   "quien": "claude",
+   "texto": "Me voy al mazo. Consultá otra fuente."
+  },
+  {
+   "t": 16.03,
+   "d": 2.15,
+   "quien": "narrador",
+   "texto": "¡Se fue! Cinco a cero para el Halcón."
+  }
+ ],
+ "carteles": [
+  [
+   2.25,
+   1.73,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   3.98,
+   2.12,
+   "PERPLEXITY NO LO SABE"
+  ],
+  [
+   8.97,
+   1.12,
+   "VALE CUATRO 4 PUNTOS"
+  ],
+  [
+   12.95,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 0,
+   "B": 5
+  }
+ ]
+}
