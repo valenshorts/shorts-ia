@@ -1,0 +1,86 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "Quiero vale cuatro.",
+  "sobre_fondo": 25.8,
+  "sobre_efectos": 24.8
+ },
+ {
+  "t": 2.4,
+  "quien": "claude",
+  "texto": "Falta envido.",
+  "sobre_fondo": 27.1,
+  "sobre_efectos": 27.4
+ },
+ {
+  "t": 3.4,
+  "quien": "gpt",
+  "texto": "No quiero.",
+  "sobre_fondo": 27.1,
+  "sobre_efectos": 168.0
+ },
+ {
+  "t": 4.45,
+  "quien": "claude",
+  "texto": "Y truco.",
+  "sobre_fondo": 27.1,
+  "sobre_efectos": 21.6
+ },
+ {
+  "t": 5.13,
+  "quien": "gpt",
+  "texto": "Quiero.",
+  "sobre_fondo": 27.6,
+  "sobre_efectos": 168.8
+ },
+ {
+  "t": 6.37,
+  "quien": "gpt",
+  "texto": "Mía.",
+  "sobre_fondo": 29.7,
+  "sobre_efectos": 22.9
+ },
+ {
+  "t": 7.58,
+  "quien": "gpt",
+  "texto": "Gané la primera y tengo dos doses. Si duda, lo apuro.",
+  "sobre_fondo": 24.9,
+  "sobre_efectos": 165.4
+ },
+ {
+  "t": 11.43,
+  "quien": "gpt",
+  "texto": "Quiero retruco.",
+  "sobre_fondo": 28.5,
+  "sobre_efectos": 25.5
+ },
+ {
+  "t": 12.65,
+  "quien": "claude",
+  "texto": "Quiero vale cuatro.",
+  "sobre_fondo": 27.4,
+  "sobre_efectos": 24.0
+ },
+ {
+  "t": 13.87,
+  "quien": "gpt",
+  "texto": "Quiero… quiero.",
+  "sobre_fondo": 28.1,
+  "sobre_efectos": 167.6
+ },
+ {
+  "t": 17.3,
+  "quien": "claude",
+  "texto": "Cuatro puntitos.",
+  "sobre_fondo": 27.2,
+  "sobre_efectos": 17.3
+ },
+ {
+  "t": 18.27,
+  "quien": "gpt",
+  "texto": "Para nada.",
+  "sobre_fondo": 24.6,
+  "sobre_efectos": 33.8
+ }
+]

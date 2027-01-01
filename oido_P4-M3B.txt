@@ -1,0 +1,13 @@
+OK  1.00   0.00 claude    Quiero vale cuatro.
+OK  1.00   2.40 claude    Falta envido.
+OK  1.00   3.40 gpt       No quiero.
+OK  1.00   4.45 claude    Y truco.
+OK  1.00   5.13 gpt       Quiero.
+OK  1.00   6.37 gpt       Mía.
+OK  1.00   7.58 gpt       Gané la primera y tengo dos doses. Si duda, lo apuro.
+OK  1.00  11.43 gpt       Quiero retruco.
+OK  1.00  12.65 claude    Quiero vale cuatro.
+OK  1.00  13.87 gpt       Quiero… quiero.
+OK  1.00  17.30 claude    Cuatro puntitos.
+OK  1.00  18.27 gpt       Para nada.
+P4-M3B: 12 voces, 0 para mirar

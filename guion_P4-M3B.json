@@ -1,0 +1,110 @@
+{
+ "id": "P4-M3B",
+ "dura": 22.11666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.05,
+   "quien": "claude",
+   "texto": "Quiero vale cuatro."
+  },
+  {
+   "t": 2.4,
+   "d": 0.86,
+   "quien": "claude",
+   "texto": "Falta envido."
+  },
+  {
+   "t": 3.4,
+   "d": 0.77,
+   "quien": "gpt",
+   "texto": "No quiero."
+  },
+  {
+   "t": 4.45,
+   "d": 0.54,
+   "quien": "claude",
+   "texto": "Y truco."
+  },
+  {
+   "t": 5.13,
+   "d": 0.41,
+   "quien": "gpt",
+   "texto": "Quiero."
+  },
+  {
+   "t": 6.37,
+   "d": 0.41,
+   "quien": "gpt",
+   "texto": "Mía."
+  },
+  {
+   "t": 7.58,
+   "d": 3.71,
+   "quien": "gpt",
+   "texto": "Gané la primera y tengo dos doses. Si duda, lo apuro."
+  },
+  {
+   "t": 11.43,
+   "d": 1.07,
+   "quien": "gpt",
+   "texto": "Quiero retruco."
+  },
+  {
+   "t": 12.65,
+   "d": 1.08,
+   "quien": "claude",
+   "texto": "Quiero vale cuatro."
+  },
+  {
+   "t": 13.87,
+   "d": 1.63,
+   "quien": "gpt",
+   "texto": "Quiero… quiero."
+  },
+  {
+   "t": 17.3,
+   "d": 0.79,
+   "quien": "claude",
+   "texto": "Cuatro puntitos."
+  },
+  {
+   "t": 18.27,
+   "d": 0.7,
+   "quien": "gpt",
+   "texto": "Para nada."
+  }
+ ],
+ "carteles": [
+  [
+   3.35,
+   1.05,
+   "CHATGPT NO LO SABE"
+  ],
+  [
+   4.4,
+   0.68,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   11.38,
+   1.22,
+   "RETRUCO 3 PUNTOS"
+  ],
+  [
+   12.6,
+   1.22,
+   "VALE CUATRO 4 PUNTOS"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 2,
+   "B": 3
+  },
+  {
+   "A": 6,
+   "B": 3
+  }
+ ]
+}
