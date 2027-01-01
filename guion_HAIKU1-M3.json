@@ -1,0 +1,81 @@
+{
+ "id": "HAIKU1-M3",
+ "dura": 23.883333333333333,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.64,
+   "quien": "claude",
+   "texto": "¡Truco! Mucho tanto, poca pólvora."
+  },
+  {
+   "t": 3.98,
+   "d": 3.1,
+   "quien": "claude",
+   "texto": "Con ese tanto, lo que le queda es bajo. Aprieto."
+  },
+  {
+   "t": 7.22,
+   "d": 2.67,
+   "quien": "claude",
+   "texto": "¡Truco! Mucho tanto, poca pólvora."
+  },
+  {
+   "t": 10.02,
+   "d": 2.4,
+   "quien": "gpt",
+   "texto": "Quiero. Todavía me quedan dos buenas."
+  },
+  {
+   "t": 12.55,
+   "d": 2.21,
+   "quien": "claude",
+   "texto": "¿Dos buenas? Vamos sacando la primera."
+  },
+  {
+   "t": 14.9,
+   "d": 1.5,
+   "quien": "gpt",
+   "texto": "Sacada. ¿Y ahora?"
+  },
+  {
+   "t": 16.83,
+   "d": 2.27,
+   "quien": "gpt",
+   "texto": "Es la última. A ver quién se la queda."
+  },
+  {
+   "t": 19.23,
+   "d": 1.67,
+   "quien": "claude",
+   "texto": "Me la quedé yo. Gracias."
+  }
+ ],
+ "carteles": [
+  [
+   3.93,
+   3.23,
+   "GANÓ LA PRIMERA"
+  ],
+  [
+   7.17,
+   2.8,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   16.78,
+   2.4,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 4,
+   "B": 3
+  },
+  {
+   "A": 6,
+   "B": 3
+  }
+ ]
+}

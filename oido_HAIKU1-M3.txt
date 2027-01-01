@@ -1,0 +1,9 @@
+OK  1.00   0.00 claude    ¡Truco! Mucho tanto, poca pólvora.
+OK  1.00   3.98 claude    Con ese tanto, lo que le queda es bajo. Aprieto.
+OK  1.00   7.22 claude    ¡Truco! Mucho tanto, poca pólvora.
+OK  1.00  10.02 gpt       Quiero. Todavía me quedan dos buenas.
+OK  1.00  12.55 claude    ¿Dos buenas? Vamos sacando la primera.
+OK  1.00  14.90 gpt       Sacada. ¿Y ahora?
+OK  1.00  16.83 gpt       Es la última. A ver quién se la queda.
+OK  1.00  19.23 claude    Me la quedé yo. Gracias.
+HAIKU1-M3: 8 voces, 0 para mirar

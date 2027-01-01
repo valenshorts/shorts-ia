@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "¡Truco! Mucho tanto, poca pólvora.",
+  "sobre_fondo": 24.9,
+  "sobre_efectos": 28.0
+ },
+ {
+  "t": 3.98,
+  "quien": "claude",
+  "texto": "Con ese tanto, lo que le queda es bajo. Aprieto.",
+  "sobre_fondo": 25.1,
+  "sobre_efectos": 47.4
+ },
+ {
+  "t": 7.22,
+  "quien": "claude",
+  "texto": "¡Truco! Mucho tanto, poca pólvora.",
+  "sobre_fondo": 27.3,
+  "sobre_efectos": 31.7
+ },
+ {
+  "t": 10.02,
+  "quien": "gpt",
+  "texto": "Quiero. Todavía me quedan dos buenas.",
+  "sobre_fondo": 26.8,
+  "sobre_efectos": 167.0
+ },
+ {
+  "t": 12.55,
+  "quien": "claude",
+  "texto": "¿Dos buenas? Vamos sacando la primera.",
+  "sobre_fondo": 27.8,
+  "sobre_efectos": 20.8
+ },
+ {
+  "t": 14.9,
+  "quien": "gpt",
+  "texto": "Sacada. ¿Y ahora?",
+  "sobre_fondo": 27.4,
+  "sobre_efectos": 18.9
+ },
+ {
+  "t": 16.83,
+  "quien": "gpt",
+  "texto": "Es la última. A ver quién se la queda.",
+  "sobre_fondo": 25.3,
+  "sobre_efectos": 20.8
+ },
+ {
+  "t": 19.23,
+  "quien": "claude",
+  "texto": "Me la quedé yo. Gracias.",
+  "sobre_fondo": 24.0,
+  "sobre_efectos": 19.7
+ }
+]
