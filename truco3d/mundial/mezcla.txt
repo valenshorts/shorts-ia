@@ -1,2 +1,2 @@
-EPISODIO=guion_prueba2
-# prueba corta, tramo nuevo
+EPISODIO=guion_ep3
+# segunda revisión del sonido del 3
