@@ -1,0 +1,7 @@
+OK  1.00   0.00 gpt       Envido.
+OK  1.00   2.02 gpt       Envido.
+OK  1.00   2.85 claude    Quiero.
+OK  1.00   3.65 gpt       Tengo cero.
+OK  1.00   4.68 claude    Veintiocho son mejores.
+OK  0.98   6.52 narrador  ¡Qué caradura! ¡Se la jugó igual!
+MUNDIAL1-D1: 6 voces, 0 para mirar

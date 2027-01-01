@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Envido.",
+  "sobre_fondo": 28.7,
+  "sobre_efectos": 23.6
+ },
+ {
+  "t": 2.02,
+  "quien": "gpt",
+  "texto": "Envido.",
+  "sobre_fondo": 27.9,
+  "sobre_efectos": 27.1
+ },
+ {
+  "t": 2.85,
+  "quien": "claude",
+  "texto": "Quiero.",
+  "sobre_fondo": 28.3,
+  "sobre_efectos": 168.2
+ },
+ {
+  "t": 3.65,
+  "quien": "gpt",
+  "texto": "Tengo cero.",
+  "sobre_fondo": 24.9,
+  "sobre_efectos": 167.1
+ },
+ {
+  "t": 4.68,
+  "quien": "claude",
+  "texto": "Veintiocho son mejores.",
+  "sobre_fondo": 23.7,
+  "sobre_efectos": 18.7
+ },
+ {
+  "t": 6.52,
+  "quien": "narrador",
+  "texto": "¡Qué caradura! ¡Se la jugó igual!",
+  "sobre_fondo": 22.7,
+  "sobre_efectos": 23.9
+ }
+]

@@ -1,0 +1,64 @@
+{
+ "id": "MUNDIAL1-D1",
+ "dura": 8.716666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 0.66,
+   "quien": "gpt",
+   "texto": "Envido."
+  },
+  {
+   "t": 2.02,
+   "d": 0.69,
+   "quien": "gpt",
+   "texto": "Envido."
+  },
+  {
+   "t": 2.85,
+   "d": 0.43,
+   "quien": "claude",
+   "texto": "Quiero."
+  },
+  {
+   "t": 3.65,
+   "d": 0.89,
+   "quien": "gpt",
+   "texto": "Tengo cero."
+  },
+  {
+   "t": 4.68,
+   "d": 1.69,
+   "quien": "claude",
+   "texto": "Veintiocho son mejores."
+  },
+  {
+   "t": 6.52,
+   "d": 2.09,
+   "quien": "narrador",
+   "texto": "¡Qué caradura! ¡Se la jugó igual!"
+  }
+ ],
+ "carteles": [
+  [
+   1.97,
+   0.83,
+   "ENVIDO 2 PUNTOS"
+  ],
+  [
+   2.8,
+   0.8,
+   "GEMINI NO LO SABE"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 18,
+   "B": 8
+  },
+  {
+   "A": 19,
+   "B": 8
+  }
+ ]
+}
