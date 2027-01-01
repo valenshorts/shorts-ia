@@ -435,6 +435,7 @@ def _bytes(j): return cuadro(j).tobytes()
 
 def main():
     i, n = (int(x) for x in ARG.split("/")) if MODO in ("fondos", "actores") else (0, 1); usados = sorted({(hora, camara(p, j)) for p, j in LINEA}); q_p = C.get("portada_quien", QUIEN); K_PORT = f"portada_{q_p}"; t_port = C.get("portada_t", FRIO["voz0"] + oido(FRIO)[0] + 0.30)
+    t_port = next((t_port + d * g for d in [x * 0.05 for x in range(20)] for g in (1, -1) if max(X.ACT[q_p].pose(t_port + d * g + e)["parp"] for e in (-0.03, 0, 0.03)) < 0.05), t_port)          # que la portada no caiga en un parpadeo
     if MODO == "ver":
         for s in M.SEGS: print(f"{s['t0']:7.2f} {s['t1'] - s['t0']:5.2f} {s['tipo']:8} {s.get('quien') or '':8} {X.toma(s['t0'] + 0.01)[1][1]:13} {'(P) ' if s.get('piensa') else ''}{s.get('texto', '')} {s.get('tira', '')} {s.get('canto') or ''}")
     elif MODO == "segs":
@@ -458,6 +459,15 @@ def main():
         else:
             for h, c in usados[i::n]: E = X.crear_escena(0, h, True, float(os.environ.get("DETALLE", 1))); X.CAM_FIJA = c; E.poner(0.5); mesa.camara(c); E.render(f"{SAL}/f/fondo_{h}_{c}.png")
         print("fondos listos", flush=True)
+    elif MODO == "tapa":          # solo la cara y el fondo de la portada (después, `portada` la arma)
+        import bpy, mesa
+        os.makedirs(f"{SAL}/f", exist_ok=True); os.makedirs(f"{SAL}/p", exist_ok=True); os.environ.update(ANCHO="960", MUESTRAS="18")
+        if SALON: import salon
+        E = X.crear_escena(0, hora, True, *([] if SALON else [float(os.environ.get("DETALLE", 1))])); X.CAM_FIJA = q_p; E.poner(0.5)
+        if SALON: bpy.context.scene.render.image_settings.file_format = "JPEG"; bpy.context.scene.render.image_settings.quality = 93; salon.posar_gente(0, 24)
+        mesa.camara(q_p); E.render(f"{SAL}/f/fondo_{hora}_{q_p}" + ("_00.jpg" if SALON else ".png")); bpy.context.scene.render.image_settings.file_format = "PNG"
+        for g, k in ((1, "claude"), (-1, "gpt")): mesa.CAMS[f"portada_{k}"] = ((0.66 * g, -1.10, 1.46), (-0.74 * g, 0.0, 1.174), 42.9); mesa.ABRE[f"portada_{k}"] = 30
+        X.CAM_FIJA = K_PORT; os.environ.update(ANCHO="1080", MUESTRAS="16"); E = X.crear_escena(N_MANO, hora, False); E.poner(t_port); mesa.camara(K_PORT); E.render(f"{SAL}/p/{ID}.png")
     elif MODO in ("actores", "algunos"):
         import mesa
         os.makedirs(f"{SAL}/a", exist_ok=True); t0 = time.time(); X.CAM_FIJA = None; T = {}
