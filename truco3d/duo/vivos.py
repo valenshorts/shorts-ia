@@ -256,17 +256,22 @@ def carteles():
         if p is prim: L.append((p["o"], p["o1"] - p["o"], C["otro"], (255, 255, 255), 84, ())); continue
         if m: L.append((p["o"], m.get("dura", max(0.9, p["o1"] - p["o"])), m["texto"], (255, 255, 255), 84, tuple(m.get("cartas", ())))); continue
         if s.get("canto") and not s.get("respuesta") and cuanto_vale(s) and ("TRUCO" in s["canto"] or "CUATRO" in s["canto"] or C.get("premio") == "envido"): n = cuanto_vale(s); L.append((p["o"], p["o1"] - p["o"], [s["canto"].replace("QUIERO ", ""), f"{n} PUNTO" + "S" * (n > 1)], (255, 214, 48), 58 + 9 * min(n, 6), ()))
+    k = next((q for q in P if q.get("env")), None)
+    if k:          # el "+N" del envido va en el mismo lugar: el cartel que sigue espera a que termine
+        v0, v1 = k["o1"], k["o1"] + D_ENV
+        L = [(v1, max(0.9, a + D - v1), *x) if v0 <= a < v1 else (a, D, *x) for a, D, *x in L]; L = [(a, min(D, L[i + 1][0] - a) if i + 1 < len(L) else D, *x) for i, (a, D, *x) in enumerate(L)]
     return L
 
 
+D_ENV = min([0.95] + [max(0.7, q["o1"] - q["o"]) for i, q in enumerate(P) if i and P[i - 1].get("env")])          # el "+N" dura lo que el plano que sigue, hasta 0,95 s
 CARTELES = carteles()
 
 
-def relato(im, o):
+def relato(im, o, abajo=False):
     """El relato de Valentín: su etiqueta y palabra por palabra, con el reloj del short."""
     for s, o0, x, d_v in VOZ:
         if s["tipo"] != "narra" or not o0 <= o < o0 + d_v + 0.12: continue
-        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); cer = (AHORA["pj"][0]["cam"] or "").startswith("cerca"); f = M.fuente("vt", 66 if cer else 78); k_ = 61 if cer else 72; ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if cer else M.medidas(N_MANO)["ysub"]) - k_ * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
+        t = s["voz0"] + x + o - o0; d = ImageDraw.Draw(im); W_ = s["texto"].split(); cer = abajo or (AHORA["pj"][0]["cam"] or "").startswith("cerca"); f = M.fuente("vt", 66 if cer else 78); k_ = 61 if cer else 72; ls = M.lineas_texto(d, W_, f, M.ANCHO_SUBT); n = M.palabras_vistas(s, t, len(W_)); y = (1636 if cer else M.medidas(N_MANO)["ysub"]) - k_ * len(ls); g = M.fuente("silkb", 31); et = "RELATO DE VALENTÍN"; w = d.textlength(et, font=g); x_ = M.CX_SUBT - w / 2
         d.ellipse((x_ - 32, y - 33, x_ - 12, y - 13), fill=(255, 70, 70), outline=(0, 0, 0), width=3); M.texto_borde(d, (x_, y - 42), et, g, (255, 224, 110, 255), borde=4)
         for l in ls:
             v = " ".join(l[:max(0, n)]); n -= len(l)
@@ -284,6 +289,9 @@ def hud_cerca(im, s, pts):
 def mas(im, s, u, D):
     """El "+N" con quién suma y por qué, como en los videos anteriores, pero sin oscurecer la jugada."""
     v = dict(s); s.update(t0=0.0, t1=D, tramo=(0.0, D)); ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    if s.get("motivo", "").count("+") > 1: s["motivo"] = s["motivo"].split("+")[-1].strip()          # "ENVIDO + ENVIDO + REAL ENVIDO QUERIDO" no se lee en un celular: queda el último canto
+    if camara(*AHORA["pj"]) == "general":          # atrás está el cartel del Mundial: un panel, para que no se mezclen las letras
+        a = M.ease(u / 0.12) * (1 - M.ease((u - D + 0.15) / 0.15)); pa = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(pa).rounded_rectangle((262, 232, 830, 520), 22, fill=(18, 20, 40, int(235 * a))); im.alpha_composite(pa)
     try: M.resalte_puntos(im, ov, s, min(u + 0.16, D - 0.01), s["pts_nuevos"], s["pts"], M.ease((u - 0.05) / 0.35))
     finally: s.clear(); s.update(v)
     im.alpha_composite(ov)
@@ -299,7 +307,7 @@ def cuadro(i):
         else: M.hud(ov, dict(v, pts=s["pts"], turno=None), v["t1"] - 0.01, s["pts"]); im.alpha_composite(ov)
         mas(im, s, u, p["n"] / M.FPS + 0.4); relato(im, o)
     elif p["tipo"] == "pierde": im = base(0); relato(im, o)
-    elif p["tipo"] == "final": im = base(0); d = ImageDraw.Draw(im); texto_grande(d, M.CX, Y_G if p["cam"] == QUIEN else debajo_de_la_boca(p["cam"], p["cam"]), C["pregunta"], 170 if len(C["pregunta"]) < 3 else 140, (255, 214, 48), 776, 11, 1 + 0.10 * math.exp(-u / 0.07))
+    elif p["tipo"] == "final": im = base(0); d = ImageDraw.Draw(im); texto_grande(d, M.CX, Y_G if p["cam"] == QUIEN else debajo_de_la_boca(p["cam"], p["cam"]), C["pregunta"], 170 if len(C["pregunta"]) < 3 else 140, (255, 214, 48), 776, 11, 1 + 0.10 * math.exp(-u / 0.07)); relato(im, o, True)
     else:
         cer = p["cam"] == CERCA
         if cer:
@@ -314,7 +322,7 @@ def cuadro(i):
         finally: X.toma = _toma
         relato(im, o)
         k = next((q for q in P if q.get("env")), None)
-        if k and k["o1"] <= o < k["o1"] + 0.95: mas(im, ENV, o - k["o1"], 0.95)
+        if k and k["o1"] <= o < k["o1"] + D_ENV: mas(im, ENV, o - k["o1"], D_ENV)
         for a, D, L, col, tam, cs in CARTELES:
             if a <= o < a + D: cartel(im, L, o - a, D, col, tam, cs, **(dict(ancho=580, cx=578) if cer else {}))
         if p is P[1 + bool(C.get("secreto"))] and u < 0.14: im.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, int(150 * (1 - u / 0.14)))))
