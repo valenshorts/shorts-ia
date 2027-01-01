@@ -1,0 +1,86 @@
+{
+ "id": "MUNDIAL1-D2B",
+ "dura": 20.150000000000006,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.37,
+   "quien": "gpt",
+   "texto": "Quiero retruco. Abrigate, nena."
+  },
+  {
+   "t": 3.72,
+   "d": 0.5,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 4.72,
+   "d": 2.06,
+   "quien": "gpt",
+   "texto": "Envido, primero lo primero."
+  },
+  {
+   "t": 6.92,
+   "d": 0.86,
+   "quien": "claude",
+   "texto": "No quiero."
+  },
+  {
+   "t": 7.92,
+   "d": 0.5,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 8.55,
+   "d": 2.4,
+   "quien": "gpt",
+   "texto": "Quiero retruco. Abrigate, nena."
+  },
+  {
+   "t": 11.08,
+   "d": 0.47,
+   "quien": "claude",
+   "texto": "Quiero."
+  },
+  {
+   "t": 16.71,
+   "d": 1.75,
+   "quien": "narrador",
+   "texto": "¡El ancho de espada de la tía!"
+  }
+ ],
+ "carteles": [
+  [
+   3.67,
+   1.0,
+   "QWEN NO LO SABE"
+  ],
+  [
+   8.57,
+   0.0,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   8.57,
+   2.47,
+   "RETRUCO 3 PUNTOS"
+  ],
+  [
+   14.98,
+   0.9,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 26,
+   "B": 25
+  },
+  {
+   "A": 26,
+   "B": 28
+  }
+ ]
+}

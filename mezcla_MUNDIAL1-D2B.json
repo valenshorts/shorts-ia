@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Abrigate, nena.",
+  "sobre_fondo": 26.1,
+  "sobre_efectos": 27.5
+ },
+ {
+  "t": 3.72,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 27.4,
+  "sobre_efectos": 26.1
+ },
+ {
+  "t": 4.72,
+  "quien": "gpt",
+  "texto": "Envido, primero lo primero.",
+  "sobre_fondo": 25.4,
+  "sobre_efectos": 28.6
+ },
+ {
+  "t": 6.92,
+  "quien": "claude",
+  "texto": "No quiero.",
+  "sobre_fondo": 26.6,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 7.92,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 20.7
+ },
+ {
+  "t": 8.55,
+  "quien": "gpt",
+  "texto": "Quiero retruco. Abrigate, nena.",
+  "sobre_fondo": 24.5,
+  "sobre_efectos": 26.7
+ },
+ {
+  "t": 11.08,
+  "quien": "claude",
+  "texto": "Quiero.",
+  "sobre_fondo": 26.6,
+  "sobre_efectos": 168.5
+ },
+ {
+  "t": 16.71,
+  "quien": "narrador",
+  "texto": "¡El ancho de espada de la tía!",
+  "sobre_fondo": 24.5,
+  "sobre_efectos": 20.7
+ }
+]

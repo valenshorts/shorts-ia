@@ -1,0 +1,9 @@
+OK  1.00   0.00 gpt       Quiero retruco. Abrigate, nena.
+OK  1.00   3.72 claude    ¡Truco!
+OK  1.00   4.72 gpt       Envido, primero lo primero.
+OK  1.00   6.92 claude    No quiero.
+OK  1.00   7.92 claude    ¡Truco!
+OK  1.00   8.55 gpt       Quiero retruco. Abrigate, nena.
+OK  1.00  11.08 claude    Quiero.
+OK  1.00  16.71 narrador  ¡El ancho de espada de la tía!
+MUNDIAL1-D2B: 8 voces, 0 para mirar
