@@ -1,0 +1,51 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido.",
+  "sobre_fondo": 26.2,
+  "sobre_efectos": 26.1
+ },
+ {
+  "t": 2.93,
+  "quien": "claude",
+  "texto": "¡Truco!",
+  "sobre_fondo": 28.5,
+  "sobre_efectos": 25.5
+ },
+ {
+  "t": 3.75,
+  "quien": "gpt",
+  "texto": "Pará. Falta envido.",
+  "sobre_fondo": 25.3,
+  "sobre_efectos": 27.8
+ },
+ {
+  "t": 5.5,
+  "quien": "claude",
+  "texto": "Quiero. Vamos a ver.",
+  "sobre_fondo": 24.7,
+  "sobre_efectos": 166.9
+ },
+ {
+  "t": 7.08,
+  "quien": "claude",
+  "texto": "Tengo veinticinco.",
+  "sobre_fondo": 25.5,
+  "sobre_efectos": 167.0
+ },
+ {
+  "t": 8.18,
+  "quien": "gpt",
+  "texto": "Veintiséis son mejores.",
+  "sobre_fondo": 22.3,
+  "sobre_efectos": 18.7
+ },
+ {
+  "t": 10.02,
+  "quien": "narrador",
+  "texto": "¡Por uno!",
+  "sobre_fondo": 26.9,
+  "sobre_efectos": 21.5
+ }
+]

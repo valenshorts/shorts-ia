@@ -1,0 +1,8 @@
+OK  1.00   0.00 gpt       Pará. Falta envido.
+OK  1.00   2.93 claude    ¡Truco!
+OK  1.00   3.75 gpt       Pará. Falta envido.
+OK  1.00   5.50 claude    Quiero. Vamos a ver.
+OK  1.00   7.08 claude    Tengo veinticinco.
+OK  1.00   8.18 gpt       Veintiséis son mejores.
+OK  1.00  10.02 narrador  ¡Por uno!
+MUNDIAL1-B1B: 7 voces, 0 para mirar

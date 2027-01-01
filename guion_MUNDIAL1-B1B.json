@@ -1,0 +1,66 @@
+{
+ "id": "MUNDIAL1-B1B",
+ "dura": 12.866666666666667,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 1.58,
+   "quien": "gpt",
+   "texto": "Pará. Falta envido."
+  },
+  {
+   "t": 2.93,
+   "d": 0.45,
+   "quien": "claude",
+   "texto": "¡Truco!"
+  },
+  {
+   "t": 3.75,
+   "d": 1.61,
+   "quien": "gpt",
+   "texto": "Pará. Falta envido."
+  },
+  {
+   "t": 5.5,
+   "d": 1.44,
+   "quien": "claude",
+   "texto": "Quiero. Vamos a ver."
+  },
+  {
+   "t": 7.08,
+   "d": 0.97,
+   "quien": "claude",
+   "texto": "Tengo veinticinco."
+  },
+  {
+   "t": 8.18,
+   "d": 1.7,
+   "quien": "gpt",
+   "texto": "Veintiséis son mejores."
+  },
+  {
+   "t": 10.02,
+   "d": 0.52,
+   "quien": "narrador",
+   "texto": "¡Por uno!"
+  }
+ ],
+ "carteles": [
+  [
+   2.88,
+   0.82,
+   "DEEPSEEK TIENE 25"
+  ],
+  [
+   3.7,
+   1.75,
+   "FALTA ENVIDO 1 PUNTO"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 28,
+   "B": 30
+  }
+ ]
+}
