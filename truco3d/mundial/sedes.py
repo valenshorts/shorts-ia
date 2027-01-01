@@ -112,7 +112,7 @@ def agua():
     for s, h, niv in ((-1, 0.070, 6), (1, 0.052, 5)):
         b = vacio("botella", (s * 0.300, 0.560, TAPA), g); torno("pet", pf, pet, padre=b, n=28); torno("agua", [(max(0.004, r - 0.003), z + 0.002) for r, z in pf[:niv]], aq, padre=b, n=24); torno("tapa", [(0.0155, 0.191), (0.0155, 0.210), (0.012, 0.213)], ta, padre=b, n=18); torno("faja", [(0.0318, 0.078), (0.0318, 0.122)], et, padre=b, n=28, tapas=False)
         v = vacio("vaso", (s * 0.215, 0.492, TAPA), g); rr = lambda z: 0.026 + 0.007 * z / 0.105; torno("vaso", [(0.016, 0), (0.026, 0), (0.033, 0.105), (0.0308, 0.105), (rr(0.010) - 0.0025, 0.010), (0.002, 0.010)], vi, padre=v, n=26, tapas=False); torno("agua", [(0.002, 0.0105), (rr(0.0105) - 0.003, 0.0105), (rr(h) - 0.003, h)], aq, padre=v, n=22)
-    caja("mazo", (T.CW, T.CH, 0.028), (-0.33, -0.50, TAPA + 0.0145), mat("canto_mazo", (0.86, 0.84, 0.78), 0.6), 0.002, g).rotation_euler = (0, 0, 0.15); c = T.carta("dorso"); c.parent = g; c.location = (-0.33, -0.50, TAPA + 0.0295); c.rotation_euler = (math.pi, 0, 0.15); return g
+    caja("mazo", (T.CW, T.CH, 0.028), (-0.36, -0.52, TAPA + 0.0145), mat("canto_mazo", (0.86, 0.84, 0.78), 0.6), 0.002, g).rotation_euler = (0, 0, 0.15); c = T.carta("dorso"); c.parent = g; c.location = (-0.36, -0.52, TAPA + 0.0295); c.rotation_euler = (math.pi, 0, 0.15); return g
 
 
 def numero(n, xy, fondo=(14, 40, 92), tinta=(255, 255, 255)):
@@ -162,7 +162,7 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
         for lado, k in (("claude", uno), ("gpt", dos)) if i != AUSENTE and uno else ():
             loc = (xy[0] + T.LADO[lado] * T.R, xy[1], 0); P = Z.Personaje("m_" + k, loc, T.YAW[lado]); A = Actor(k, 11 + 7 * i + (lado == "gpt"), 30.0); raiz = Matrix.Translation(loc) @ Matrix.Rotation(T.YAW[lado], 4, "Z"); n = max(1, 3 - (tir + (lado == "gpt")) // 2)
             A.mesa = i
-            for j in range(n): o = T.carta(str(mazo.pop())); CARTAS.setdefault(i, []).append(o); q, r = E.pose_abanico(j, n); o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
+            for j in range(n): o = T.carta(str(mazo.pop())); CARTAS.setdefault(i, []).append(o); q, r = E.pose_abanico(j, n); g_ = Euler((0, 0, math.radians(21) * T.LADO[lado])).to_quaternion(); q = E.AB + g_ @ (Vector(q) - E.AB); r = g_ @ r; o.rotation_mode = "QUATERNION"; o.location = raiz @ q; o.rotation_quaternion = raiz.to_quaternion() @ r
             for j in range(3 - n): o = T.carta(str(mazo.pop())); CARTAS.setdefault(i, []).append(o); q, y = T.lugar_jugada(lado, j); o.location = q + Vector((*xy, 0)); o.rotation_euler = (0, 0, y)
             r = np.random.default_rng(50 + 13 * i + (lado == "gpt")); t = r.uniform(0.2, 1.0); A.hab = []; u = 0
             while t < 27: A.mirar(t, ("rival", "cartas", "mesa", "rival")[(u + i + (lado == "gpt")) % 4]); A.gesto(t, ceja=r.uniform(0, 0.6), sonrisa=r.choice([-0.3, 0.15, 0.45, 0.8]), incl=r.uniform(1, 6)); t += r.uniform(1.3, 2.6); u += 1
@@ -175,8 +175,11 @@ def sentar(mesas, estilo_mesa, estilo_silla=None, luz_mesa=(78, 26), color=(1.0,
 
 
 def posar(t, cam=None, quietas=()):
-    """Un instante de todas las mesas. Con cam, cada uno abre la cara hacia la cámara, sin dejar de jugar. quietas = mesas entre una mano y otra: manos apoyadas, sin cartas, callados."""
+    """Un instante de todas las mesas. Con cam, cada uno abre la cara hacia la cámara, sin dejar de jugar. quietas = {mesa: lado del mazo (-1 o 1)}, las que están entre una mano y otra: manos apoyadas, sin cartas, callados."""
     from escena1v1 import REPOSO as R_
+    for i, l_ in dict(quietas).items():
+        for h in bpy.data.objects[f"mesa_{i}"].children_recursive:
+            if h.name.split(".")[0] in ("mazo", "carta_dorso"): h.location.x = 0.36 * l_
     for i, L in CARTAS.items():
         for o in L:
             for h in (o, *o.children_recursive): h.hide_render = i in quietas

@@ -55,7 +55,7 @@ def luces(hora=None):
     for o in bpy.data.objects:
         if o.type == "LIGHT": continue
         o.visible_camera = False
-        if o in suyos or o.parent or max(o.dimensions) < 2.5 or o.name.startswith("piso") or any(m.type == "NODES" for m in o.modifiers): o.hide_render = True
+        if o in suyos or (o.parent and o.matrix_world.translation.z < 2) or (max(o.dimensions) < 2.5 and o.matrix_world.translation.z < 2) or o.name.startswith("piso") or any(m.type == "NODES" for m in o.modifiers): o.hide_render = True
 
 
 def posar_gente(t, abre=36): S.posar(t, (0.0, -3.4, 1.5))

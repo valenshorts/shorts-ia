@@ -24,7 +24,16 @@ def viajes(G):
     return out
 
 
-def cuadros(G, fps): return [("entrada", f) for t, x, _ in G.ORDEN if t == "plano" for f in range(int(ENTRADA * fps))] + [(f"viaje_{a + 1}_{b + 1}", f) for a, b in sorted(set(viajes(G).values())) for f in range(int(DUR * fps) + 1)]
+def lados(G):
+    """{mano: (lado del mazo en la mesa de la que viene, en la que llega)}: i si repartía el de la izquierda, d si el de la derecha."""
+    def l(x): C = G.CLIPS[x]; M = json.load(open(f"{AQUI}/partidos/{C['p']}.json"))["manos"]; return "i" if next(m for m in M if m["n"] == C["mano"])["reparte"] == "claude" else "d"
+    L = [x for t, x, _ in G.ORDEN if t == "mano"]; return {x: l(L[L.index(x) - 1]) + l(x) for x in viajes(G)}
+
+
+def nombre(G, x): a, b = viajes(G)[x]; return f"viaje_{a + 1}_{b + 1}_{lados(G)[x]}"
+
+
+def cuadros(G, fps): return [("entrada", f) for t, x, _ in G.ORDEN if t == "plano" for f in range(int(ENTRADA * fps))] + [(k, f) for k in sorted({nombre(G, x) for x in viajes(G)}) for f in range(int(DUR * fps) + 1)]
 
 
 def render(sal, i, n):
@@ -33,7 +42,7 @@ def render(sal, i, n):
         r = os.path.abspath(f"{sal}/{k}_{f:04d}.jpg"); t = f / FPS
         if os.path.exists(r): continue
         if k == "entrada": p, a, l = S.recorrido(sede, t); S.posar(t, p); S.momento(sede, t); S.poner_cam(p, a, l)
-        else: x, y = (int(z) - 1 for z in k.split("_")[1:]); S.momento(sede, 6.0); p, a, l = S.traslado(sede, x, y, f / int(DUR * FPS)); S.posar(6 + t, p, (x, y)); S.poner_cam(p, a, l)
+        else: x, y = (int(z) - 1 for z in k.split("_")[1:3]); q = {x: -1 if k[-2] == "i" else 1, y: -1 if k[-1] == "i" else 1}; S.momento(sede, 6.0); p, a, l = S.traslado(sede, x, y, f / int(DUR * FPS)); S.posar(6 + t, p, q); S.poner_cam(p, a, l)
         if sede == "cancha": __import__("hinchada").despejar(bpy.context.scene.camera)
         bpy.context.scene.render.filepath = r; bpy.ops.render.render(write_still=True)
     print(len(L), "cuadros")

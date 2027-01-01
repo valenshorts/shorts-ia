@@ -173,9 +173,10 @@ def crear_escena(n, hora, fondo, detalle=1.0):
             pl = type("Plan", (), dict(MANO={"claude": [], "gpt": []}, EN_MESA=[], TIRADAS=[], GOLPES=GOLPES, ACTORES=ACT))
             if m: pl.MANO = {k: [c for c in m["cartas"] if m["dueno"][c] == k] for k in M.ORDEN}
             super().__init__(pl, hora, fondo, detalle)
-            if m and m["reparte"] == "gpt":
+            r0 = (m or next(iter(MOV.values()), dict(reparte="claude")))["reparte"]          # antes de repartir, el mazo ya está del lado del que va a repartir
+            if r0 == "gpt":
                 for o in [o for o in bpy.data.objects if o.name.startswith("carta_dorso")]: o.location.x = -o.location.x
-            self.mz = Vector(((-0.36 if not m or m["reparte"] == "claude" else 0.36), -0.52, mesa.TAPA + 0.031))
+            self.mz = Vector(((-0.36 if r0 == "claude" else 0.36), -0.52, mesa.TAPA + 0.031))
             # lugar en el abanico: se acomoda suave cuando sale una carta
             self.slot = {}
             for k in M.ORDEN:

@@ -215,7 +215,7 @@ _vj = [None, None]
 def con_viaje(im, p, u):
     """Los primeros 1,6 s: la cámara llega de la otra mesa. Al final se funde con la toma general de la mano, que es la misma cámara."""
     if u >= V_DUR + 0.25: return im
-    a, b = p["viaje"]; k = min(int(u * FPS + 1e-6), int(V_DUR * FPS)); r = f"{R}/planos/viaje_{a + 1}_{b + 1}_{k:04d}.jpg"
+    k = min(int(u * FPS + 1e-6), int(V_DUR * FPS)); r = f"{R}/planos/{VJ.nombre(G, p['x'])}_{k:04d}.jpg"
     if _vj[0] != r:
         import montaje1v1 as V1; j = Image.open(r).convert("RGB").resize((W, H), Image.LANCZOS); j = V1.brillo(j); _vj[:] = r, Image.fromarray(np.clip(np.asarray(j, float) * V1.VIN, 0, 255).astype(np.uint8)).convert("RGBA")          # el mismo acabado que las manos
     v = _vj[1]; z = ease((u - V_DUR + 0.05) / 0.28)
