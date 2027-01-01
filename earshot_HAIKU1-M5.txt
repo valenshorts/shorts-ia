@@ -1,0 +1,78 @@
+== fondo solo (bodegon)
+(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.58it/s]Fetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.58it/s]
+(earshot: downloading the listening model MIT/ast-finetuned-audioset-10-10-0.4593@f826b80 (about 346 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+60.00 s busy, 1.5 onsets/s, loudness range 4 LU. Sounds most like: a busy cafe (z +4.4), an office ambience (z +4.3), people talking in the background (z +3.0) [clear reading]. Other readings: a cash register (everyday, z +2.8), high heels walking (foley, z +2.0). Unvalidated hint: a crowd talking (z +3.5). Character: reverberant sound in a large hall, loud. AudioSet: Speech 0.41, Music 0.18, Livestock, farm animals, working animals 0.18. peak -6.5 dBFS, -30.4 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, mono. Windows that read differently: 0:20.00-0:30.00 a busy cafe (z +4.2; AudioSet Speech 0.36); 0:30.00-0:40.00 an office ambience (z +4.4; AudioSet Drawer open or close 0.16).
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +4.4  a busy cafe  [ambience]  cos 0.287
+   +4.3  an office ambience  [ambience]  cos 0.334
+   +3.0  people talking in the background  [ambience]  cos 0.157
+   +2.8  a cash register  [everyday]  cos 0.271
+   +2.1  a microwave beep  [everyday]  cos 0.206
+   +2.0  high heels walking  [foley]  cos 0.132
+   +1.7  a printer printing  [everyday]  cos 0.179
+   +1.7  a crowd cheering  [ambience]  cos 0.105
+unvalidated hints (music genre / mood, instruments, voice): a crowd talking (+3.5), a man speaking (+2.5), a woman speaking (+2.3), people laughing (+1.9), a person coughing (+1.8)
+best per category: transitions: a rising riser building tension (+0.8); impacts: a body falling on the ground (+1.4); ui: a soft UI button tap (+0.6); keyboard: a keyboard typing fast (+0.8); foley: high heels walking (+2.0); water: an object plunging into water (+0.6); nature: a bird flapping its wings (+1.1); chimes: church bells (+0.5); ambience: a busy cafe (+4.4); everyday: a cash register (+2.8); music_genre: house music (+0.3); music_mood: confident and cool music (+0.5); instruments: a choir (+1.4); voice: a crowd talking (+3.5); quality: a reverberant sound in a large hall (+3.3); production: a distorted clipped recording (+1.2)
+audioset: Speech 0.41, Music 0.18, Livestock, farm animals, working animals 0.18, Cattle, bovinae 0.16, Drawer open or close 0.16
+measurements: duration 60.0, peak_dbfs -6.5, true_peak_dbtp -6.5, rms_dbfs -33.3, lufs -30.4, lra_lu 3.6, attack_ms 282.0, brightness_hz 2264, bandwidth_hz 20480, noise_floor_dbfs -36.7, flatness 0.0065, harmonic_ratio 0.59, onset_count 92, onsets_per_s 1.53, width mono, digital_silence_frac 0.0006
+bodegon.wav: 'the murmur of an audience in a large indoor hall' -> strong (unvalidated: music / instrument / voice description) (z +4.8; would rank #1 among 322 vocabulary descriptions; cosine 0.36). Forced choice vs your alternatives: 'the murmur of an audience in a large indoor hall' 87%, 'a busy restaurant with clinking dishes' 13%, 'street traffic' <1%, 'rain falling' <1%, 'a forest with birds' <1%. It sounds most like: 'a busy cafe' (z +4.4), 'an office ambience' (z +4.3), 'a crowd talking' (z +3.5), 'people talking in the background' (z +3.0).
+bodegon.wav: uncertain (p_real 0.74, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.0. No window leans synthesized (lowest p_real 0.57); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.
+  - evidence below is from the most real-sounding window, 0:20.00-0:24.00 (p_real 0.88)
+  - CLAP head (decides p_real): score +1.8 (toward real); closest reference prompt 'a real recording made with a microphone' (real side, cos 0.21; best on the other side 'a cheap synthesized beep', cos 0.02; prompt cosines are weak context, not the decision)
+  - quiet source (RMS -33 dBFS, peak -7 dBFS): judged after +3 dB of gain (very quiet input bends the CLAP features; level otherwise barely moves p_real, see RESULTS.md)
+  0:00.00-0:04.00  p_real 0.67  uncertain
+  0:04.00-0:08.00  p_real 0.77  uncertain
+  0:08.00-0:12.00  p_real 0.69  uncertain
+  0:12.00-0:16.00  p_real 0.57  uncertain
+  0:16.00-0:20.00  p_real 0.80  real or pro-produced
+  0:20.00-0:24.00  p_real 0.88  real or pro-produced
+  0:24.00-0:28.00  p_real 0.67  uncertain
+  0:28.00-0:32.00  p_real 0.81  real or pro-produced
+  0:32.00-0:36.00  p_real 0.75  uncertain
+  0:36.00-0:40.00  p_real 0.74  uncertain
+  0:40.00-0:44.00  p_real 0.84  real or pro-produced
+  0:44.00-0:48.00  p_real 0.64  uncertain
+  0:48.00-0:52.00  p_real 0.74  uncertain
+  0:52.00-0:56.00  p_real 0.79  real or pro-produced
+  0:56.00-1:00.00  p_real 0.81  real or pro-produced
+  note: a long file's p_real is the mean of its window probabilities; its verdict uses file-level thresholds lo 0.4 / hi 0.77 read from held-out long files (119 files, only 23 synthesized: weak calibration). Each window is calibrated on held-out 4 s clips (lo 0.17 / hi 0.77). Windows find stretches made entirely of code synthesis; a code-made layer under a louder real mix is usually missed, so judge the source files and stems too. It hears how a sound sounds, not where it came from (clean pro-synthesized UI tones read as code-synthesized): see eval/realness/RESULTS.md
+== video terminado
+a.wav: 24.576 s, peak -2.3 dBFS (true peak -2.3 dBTP); -14.5 LUFS, LRA 3.1 LU; noise floor -44.8 dBFS, attack 4 ms, decay 860 ms, brightness 1616 Hz, bandwidth 16254 Hz; bands sub -38.4 low -6.3 lowmid -2.0 mid -11.0 presence -13.4 air -30.1 top -50.9 dB.
+a.wav: 0:00.00-0:24.58 (24.6 s). Loudness -14.5 LUFS integrated, true peak -2.3 dBTP, LRA 3.1 LU; loudest 0:07.50-0:10.50 (-13.8 LUFS short-term). 9 stop-down(s)/gap(s): 0:00.40 0.3 s drop, 0:02.65 0.8 s drop, 0:05.00 0.5 s drop, 0:06.15 0.3 s drop, 0:08.15 0.3 s drop. Quiet tail 1.6 s (drop). No steady beat grid (pulse clarity 0.07 < 0.15). 3 section(s): 0:00.00-0:15.10 funk music?, vocal chop | voice: voice-over narration; 0:15.10-0:20.30 voice: voice-over narration; 0:20.30-0:24.58 amb: office ambience. 124 events (5.0/s); 12 tagged (4 ui, 4 voice, 2 note, 1 foley, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:15.49 +36 dB (whip pan whoosh transition), 0:05.77 +34 dB (short vocal sound), 0:08.65 +34 dB (short vocal sound).
+
+SECTIONS
+  0:00.00-0:15.10  funk music?, vocal chop | voice: voice-over narration  -14 LUFS
+  0:15.10-0:20.30  voice: voice-over narration  -14 LUFS
+  0:20.30-0:24.58  amb: office ambience  -16 LUFS
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:15.10  funk music?, vocal chop | voice: voice-over narration  (+62 untagged onsets, 4.1/s)
+ 0:00.00  FOLEY  wooden block hit / chat message pop              -4.5 dBFS +31.2 dB   101 ms   482 Hz
+ 0:00.40  GAP    drop 0.35 s (-38 LUFS)
+ 0:00.93  NOTE   glockenspiel note / short vocal sound            -4.8 dBFS +31.9 dB   220 ms   633 Hz
+ 0:02.65  GAP    drop 0.85 s (-35 LUFS)
+ 0:04.15  UI     chat message pop / glockenspiel note            -15.4 dBFS +32.1 dB    70 ms  4.8 kHz
+ 0:05.00  GAP    drop 0.45 s (-41 LUFS)
+ 0:05.77  VOICE  short vocal sound / chat message pop             -6.0 dBFS +34.1 dB   110 ms   368 Hz  | strong accent (summary)
+ 0:06.15  GAP    drop 0.30 s (-43 LUFS)
+ 0:06.53  UI     chat message pop / spoken word                   -5.8 dBFS +31.3 dB   370 ms   466 Hz
+ 0:08.15  GAP    drop 0.35 s (-39 LUFS)
+ 0:08.65  VOICE  short vocal sound / glockenspiel note            -4.9 dBFS +34.0 dB   210 ms   642 Hz  | strong accent (summary)
+ 0:10.50  GAP    drop 0.40 s (-42 LUFS)
+ 0:13.37  UI     chat message pop / bubble pop                    -3.9 dBFS +32.4 dB   843 ms   665 Hz
+ 0:13.94  UI     chat message pop / spoken word                   -5.0 dBFS   silent    80 ms   705 Hz
+ 0:14.65  GAP    drop 0.40 s (-42 LUFS)
+== 0:15.10-0:20.30  voice: voice-over narration  (+31 untagged onsets, 6.0/s)
+ 0:15.49  WHOOSH whip pan whoosh transition / chat message pop    -2.3 dBFS +35.9 dB   230 ms   974 Hz  | strong accent (summary)
+ 0:16.25  GAP    drop 0.40 s (-37 LUFS)
+ 0:17.70  GAP    drop 0.40 s (-40 LUFS)
+ 0:18.11  VOICE  spoken word / chat message pop                   -4.3 dBFS +31.4 dB  2000 ms   846 Hz
+ 0:18.16  VOICE  spoken word / bubble pop                         -3.3 dBFS +31.4 dB   523 ms   702 Hz
+== 0:20.30-0:24.58  amb: office ambience  (+19 untagged onsets, 4.4/s)
+ 0:21.92  NOTE   glockenspiel note / notification ding           -15.3 dBFS +30.6 dB   130 ms  2.1 kHz
+ 0:22.95  GAP    drop 1.63 s (-35 LUFS) = tail
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.

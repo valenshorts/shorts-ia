@@ -1,0 +1,65 @@
+[
+ {
+  "t": 0.0,
+  "quien": "claude",
+  "texto": "¡Truco! Ahora el que se anima soy yo.",
+  "sobre_fondo": 25.2,
+  "sobre_efectos": 27.5
+ },
+ {
+  "t": 3.62,
+  "quien": "claude",
+  "texto": "Un dos y un caballo. No es mucho, pero que lo piense él.",
+  "sobre_fondo": 25.0,
+  "sobre_efectos": 48.4
+ },
+ {
+  "t": 7.68,
+  "quien": "claude",
+  "texto": "¡Truco! Ahora el que se anima soy yo.",
+  "sobre_fondo": 27.8,
+  "sobre_efectos": 31.2
+ },
+ {
+  "t": 10.12,
+  "quien": "gpt",
+  "texto": "Quiero. ¿Y tenés con qué?",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 166.7
+ },
+ {
+  "t": 12.18,
+  "quien": "claude",
+  "texto": "Tengo, tengo. Vení a comprobarlo.",
+  "sobre_fondo": 28.1,
+  "sobre_efectos": 20.5
+ },
+ {
+  "t": 14.38,
+  "quien": "gpt",
+  "texto": "Fui. Pisá esa si podés.",
+  "sobre_fondo": 27.8,
+  "sobre_efectos": 20.0
+ },
+ {
+  "t": 16.65,
+  "quien": "gpt",
+  "texto": "Me queda un seis. A rezar.",
+  "sobre_fondo": 25.7,
+  "sobre_efectos": 165.3
+ },
+ {
+  "t": 18.83,
+  "quien": "gpt",
+  "texto": "Último cartucho.",
+  "sobre_fondo": 22.9,
+  "sobre_efectos": 17.8
+ },
+ {
+  "t": 19.98,
+  "quien": "claude",
+  "texto": "Lo pisé sin despeinarme.",
+  "sobre_fondo": 26.6,
+  "sobre_efectos": 19.5
+ }
+]

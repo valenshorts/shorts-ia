@@ -1,0 +1,87 @@
+{
+ "id": "HAIKU1-M5",
+ "dura": 24.566666666666666,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.26,
+   "quien": "claude",
+   "texto": "¡Truco! Ahora el que se anima soy yo."
+  },
+  {
+   "t": 3.62,
+   "d": 3.92,
+   "quien": "claude",
+   "texto": "Un dos y un caballo. No es mucho, pero que lo piense él."
+  },
+  {
+   "t": 7.68,
+   "d": 2.29,
+   "quien": "claude",
+   "texto": "¡Truco! Ahora el que se anima soy yo."
+  },
+  {
+   "t": 10.12,
+   "d": 1.93,
+   "quien": "gpt",
+   "texto": "Quiero. ¿Y tenés con qué?"
+  },
+  {
+   "t": 12.18,
+   "d": 2.06,
+   "quien": "claude",
+   "texto": "Tengo, tengo. Vení a comprobarlo."
+  },
+  {
+   "t": 14.38,
+   "d": 1.83,
+   "quien": "gpt",
+   "texto": "Fui. Pisá esa si podés."
+  },
+  {
+   "t": 16.65,
+   "d": 2.04,
+   "quien": "gpt",
+   "texto": "Me queda un seis. A rezar."
+  },
+  {
+   "t": 18.83,
+   "d": 1.0,
+   "quien": "gpt",
+   "texto": "Último cartucho."
+  },
+  {
+   "t": 19.98,
+   "d": 1.59,
+   "quien": "claude",
+   "texto": "Lo pisé sin despeinarme."
+  }
+ ],
+ "carteles": [
+  [
+   3.57,
+   4.07,
+   "SONNET 5.6 NO LO SABE"
+  ],
+  [
+   7.63,
+   2.43,
+   "TRUCO 2 PUNTOS"
+  ],
+  [
+   18.78,
+   1.15,
+   "1 A 1: LA ÚLTIMA GANA"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 7,
+   "B": 5
+  },
+  {
+   "A": 9,
+   "B": 5
+  }
+ ]
+}

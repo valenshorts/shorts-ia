@@ -1,0 +1,10 @@
+OK  1.00   0.00 claude    ¡Truco! Ahora el que se anima soy yo.
+OK  1.00   3.62 claude    Un dos y un caballo. No es mucho, pero que lo piense él.
+OK  1.00   7.68 claude    ¡Truco! Ahora el que se anima soy yo.
+OK  1.00  10.12 gpt       Quiero. ¿Y tenés con qué?
+OK  1.00  12.18 claude    Tengo, tengo. Vení a comprobarlo.
+OK  0.95  14.38 gpt       Fui. Pisá esa si podés.   => Fui, pisa eso si podes.
+OK  1.00  16.65 gpt       Me queda un seis. A rezar.
+OK  1.00  18.83 gpt       Último cartucho.
+OK  1.00  19.98 claude    Lo pisé sin despeinarme.
+HAIKU1-M5: 9 voces, 0 para mirar
