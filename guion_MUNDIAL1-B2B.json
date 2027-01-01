@@ -1,0 +1,60 @@
+{
+ "id": "MUNDIAL1-B2B",
+ "dura": 12.566666666666668,
+ "voces": [
+  {
+   "t": 0.0,
+   "d": 2.18,
+   "quien": "gpt",
+   "texto": "Falta envido. Y traigan carbón."
+  },
+  {
+   "t": 3.53,
+   "d": 2.21,
+   "quien": "gpt",
+   "texto": "Falta envido. Y traigan carbón."
+  },
+  {
+   "t": 5.88,
+   "d": 1.07,
+   "quien": "claude",
+   "texto": "Quiero, total."
+  },
+  {
+   "t": 7.1,
+   "d": 0.67,
+   "quien": "gpt",
+   "texto": "Tengo siete."
+  },
+  {
+   "t": 7.9,
+   "d": 1.68,
+   "quien": "claude",
+   "texto": "Son buenas. Apago todo."
+  },
+  {
+   "t": 9.72,
+   "d": 2.51,
+   "quien": "narrador",
+   "texto": "¡Siete contra cuatro! ¡Qué miseria!"
+  }
+ ],
+ "carteles": [
+  [
+   3.48,
+   2.35,
+   "FALTA ENVIDO 1 PUNTO"
+  ],
+  [
+   5.83,
+   1.22,
+   "ALEXA TIENE 4"
+  ]
+ ],
+ "puntos": [
+  {
+   "A": 18,
+   "B": 30
+  }
+ ]
+}

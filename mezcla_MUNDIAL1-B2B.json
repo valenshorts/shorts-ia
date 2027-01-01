@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "quien": "gpt",
+  "texto": "Falta envido. Y traigan carbón.",
+  "sobre_fondo": 26.4,
+  "sobre_efectos": 27.1
+ },
+ {
+  "t": 3.53,
+  "quien": "gpt",
+  "texto": "Falta envido. Y traigan carbón.",
+  "sobre_fondo": 25.9,
+  "sobre_efectos": 30.6
+ },
+ {
+  "t": 5.88,
+  "quien": "claude",
+  "texto": "Quiero, total.",
+  "sobre_fondo": 24.8,
+  "sobre_efectos": 166.6
+ },
+ {
+  "t": 7.1,
+  "quien": "gpt",
+  "texto": "Tengo siete.",
+  "sobre_fondo": 26.9,
+  "sobre_efectos": 167.2
+ },
+ {
+  "t": 7.9,
+  "quien": "claude",
+  "texto": "Son buenas. Apago todo.",
+  "sobre_fondo": 22.5,
+  "sobre_efectos": 18.2
+ },
+ {
+  "t": 9.72,
+  "quien": "narrador",
+  "texto": "¡Siete contra cuatro! ¡Qué miseria!",
+  "sobre_fondo": 23.3,
+  "sobre_efectos": 24.8
+ }
+]

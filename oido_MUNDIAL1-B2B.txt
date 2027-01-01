@@ -1,0 +1,7 @@
+OK  1.00   0.00 gpt       Falta envido. Y traigan carbón.
+OK  1.00   3.53 gpt       Falta envido. Y traigan carbón.
+OK  1.00   5.88 claude    Quiero, total.
+OK  1.00   7.10 gpt       Tengo siete.
+OK  1.00   7.90 claude    Son buenas. Apago todo.
+OK  1.00   9.72 narrador  ¡Siete contra cuatro! ¡Qué miseria!
+MUNDIAL1-B2B: 6 voces, 0 para mirar
