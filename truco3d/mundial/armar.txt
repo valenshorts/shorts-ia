@@ -1,5 +1,6 @@
 # Qué video se arma. RUN: corridas de "Truco Mundial (render por partes)" de donde salen las tomas (si siguen andando, las espera).
-RUN="53047340171 53060923239 53072157383"
+RUN="53076092803"
+FONDOS=si
 CLIPS="D2_2 A2_3"
 EPISODIO=guion_prueba2
 NOMBRE=prueba2
@@ -9,4 +10,4 @@ LAZO=48
 FPS_LAZO=12
 TRAMO_D2_2=28.48-38.6
 TRAMO_A2_3=0-18.7
-# prueba corta del episodio 2, intento 5
+# prueba corta del episodio 2, intento 6
