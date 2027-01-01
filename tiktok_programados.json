@@ -65,6 +65,62 @@
       "anotado": "2027-01-01"
     },
     {
+      "cuando": "05/01 21:30",
+      "carpeta": "oveja_dolly",
+      "id": "274",
+      "titulo": "La oveja Dolly se llama así por Dolly Parton",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "06/01 19:00",
+      "carpeta": "canguro",
+      "id": "275",
+      "titulo": "La cangura tiene tres vaginas y pone embarazos en pausa",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "06/01 21:30",
+      "carpeta": "paloma",
+      "id": "276",
+      "titulo": "La paloma reconoce tu cara aunque te cambies la ropa",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "07/01 19:00",
+      "carpeta": "orca",
+      "id": "277",
+      "titulo": "La orca le corta la comida al hijo de treinta años",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "07/01 21:30",
+      "carpeta": "alacran_sin_cola",
+      "id": "278",
+      "titulo": "El alacrán que se corta la cola y se queda sin ano",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "08/01 19:00",
+      "carpeta": "gorila",
+      "id": "279",
+      "titulo": "El gorila pesa doscientos kilos y mide tres centímetros",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "08/01 21:30",
+      "carpeta": "hachiko",
+      "id": "280",
+      "titulo": "Hachiko esperó casi diez años y tenía pinchos de pollo en la panza",
+      "anotado": "2027-01-01"
+    },
+    {
+      "cuando": "09/01 19:00",
+      "carpeta": "oso_tapon",
+      "id": "281",
+      "titulo": "El oso pasa seis meses sin ir al baño y se arma un tapón",
+      "anotado": "2027-01-01"
+    },
+    {
       "cuando": "12/12 13:00",
       "carpeta": "pez_bruja",
       "id": "162",
