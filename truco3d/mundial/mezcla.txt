@@ -1,2 +1,2 @@
-EPISODIO=guion_ep3
-# segunda revisión del sonido del 3: una frase de Siri casi sin fondo
+EPISODIO=guion_ep4
+# segunda revisión del sonido de cuartos
