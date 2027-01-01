@@ -382,7 +382,7 @@
     "publish_at": "2026-12-31T23:30:00Z",
     "titulo": "TRUCO! Cantó truco con un cuatro",
     "en_lista": true,
-    "comentado": false,
+    "comentado": true,
     "miniatura": "33c40dd2e97d"
   },
   "SONNET1-M4": {
