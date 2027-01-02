@@ -1343,8 +1343,7 @@
     "youtube_id": "Ro3HluZ_39U",
     "date": "2027-01-01",
     "style": "manual",
-    "publish_at": "2027-01-02T00:30:00Z",
-    "comment_pending": true
+    "publish_at": "2027-01-02T00:30:00Z"
   },
   "247": {
     "title": "La cucaracha vive una semana sin cabeza (papel nuevo)",
@@ -1400,6 +1399,14 @@
     "date": "2027-01-03",
     "style": "manual",
     "publish_at": "2027-01-03T15:00:00Z",
+    "comment_pending": true
+  },
+  "235": {
+    "title": "El balano tiene la pija ocho veces más larga que el cuerpo",
+    "youtube_id": "T1yqUaITUr0",
+    "date": "2027-01-03",
+    "style": "manual",
+    "publish_at": "2027-01-03T17:30:00Z",
     "comment_pending": true
   }
 }
