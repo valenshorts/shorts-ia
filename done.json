@@ -1336,8 +1336,7 @@
     "youtube_id": "UL38fbWTsxs",
     "date": "2027-01-01",
     "style": "manual",
-    "publish_at": "2027-01-01T22:00:00Z",
-    "comment_pending": true
+    "publish_at": "2027-01-01T22:00:00Z"
   },
   "229": {
     "title": "El tigre: mea para atrás, el meo huele a arroz y falla 9 de cada 10",
@@ -1393,6 +1392,14 @@
     "date": "2027-01-03",
     "style": "manual",
     "publish_at": "2027-01-03T12:30:00Z",
+    "comment_pending": true
+  },
+  "234": {
+    "title": "Paul, el pulpo que cantó el 4 a 0 de Alemania a la Argentina",
+    "youtube_id": "o2NzEAgx4_M",
+    "date": "2027-01-03",
+    "style": "manual",
+    "publish_at": "2027-01-03T15:00:00Z",
     "comment_pending": true
   }
 }
